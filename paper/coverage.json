@@ -596,6 +596,28 @@
     ],
     "scope": "Extremal rational rules for a moment class, field-uniform widths and rounded pressure integration. / 矩约束下的极值有理求积、全场相对宽度及压强积分舍入。"
   },
+  "222": {
+    "state": "integrated",
+    "targets": [
+      "lem:perimeter",
+      "lem:area-count",
+      "thm:contour-rate",
+      "eq:circle-density",
+      "app:contour-count"
+    ],
+    "scope": "Nested contours, area-resolved walks and stretched exponential decay for q below 2/7. / 嵌套轮廓、分面积游走与 q 小于 2/7 时的伸展指数衰减。"
+  },
+  "223": {
+    "state": "integrated",
+    "targets": [
+      "app:contour-tail",
+      "eq:contour-long",
+      "thm:cold-response",
+      "eq:cold-integrals",
+      "eq:cold-absolute"
+    ],
+    "scope": "Four tails, field derivatives through curvature and two integrated low-temperature responses. / 四组余项、直到曲率的场导数与两种积分响应。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

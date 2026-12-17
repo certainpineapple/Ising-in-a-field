@@ -52,6 +52,12 @@ describe Gauss, Radau and Lobatto bounds. The proof here derives both
 rules for the law of the squared cosine, with endpoint support supplied
 separately by a zero-free sector.
 
+For the low-temperature angular expansion see
+[Biskup, Borgs, Chayes and Kotecký, equations (2.23) and (2.24)](https://arxiv.org/pdf/math-ph/0312041#page=11).
+For the graph determinant see [Bass](https://doi.org/10.1142/S0129167X92000357).
+The contour section proves the weighted closed-walk identity with reciprocal
+edge weights and bounds the coefficient tails perimeter by perimeter.
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -81,3 +87,5 @@ Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文�
 匹配矩与根点闭游走的关系见 Abért、Csikvári 和 Hubai 的定理 2.2。Butera 与 Pernici 表 I 用于核对正方格二聚体密度的前 24 项。行列式使用仓库的反演多项式，不依赖该文对负活度奇点的级数估计。
 
 Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 Lobatto 求积界见 Golub 与 Meurant。文中对余弦平方的分布给出两套求积界的直接证明，支撑上界由无零扇形另行证明。
+
+低温下零点角度的展开见 Biskup、Borgs、Chayes 与 Kotecký 的式 (2.23) 和 (2.24)。图的行列式公式见 Bass。文中给出反向边权互为倒数时的带权闭游走恒等式证明，再按轮廓周长控制系数余项。

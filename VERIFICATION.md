@@ -541,6 +541,31 @@ between consecutive decimal grid points of spacing 1e-36. For q at most 1/2
 the degree-only comparison uses the full support and has no finite uniform
 width by this test.
 
+## Low-temperature contours
+
+```sh
+python scripts/test_contours.py -v
+python scripts/check_contours.py
+python scripts/contour_tail.py --verify data/contour_tail.json
+python scripts/contour_response.py --q 1/5 --y 999999/1000000
+```
+
+Six tests passed. Direct closed-walk enumeration agreed through length 12.
+A separate test enumerated all 512 spin configurations on a three by three
+box, including a nested square and degree-four contacts. The spin and
+contour product sums agreed for three cutoff and weight choices. The tests
+also reject invalid radii and compare response intervals to the inverse
+method at three temperatures and two positive fields.
+
+The [report](output/checks/contours.json) records area digests through length
+96, the decay test at 5/16, three large-perimeter bounds, four weighted
+tails per temperature, relative errors and a pointwise example. All 141
+[radii](data/contour_tail.json) passed. Verification uses the standard
+library, including an integer search for the fractional power ceiling.
+An optional NumPy run of `python scripts/contour_tail.py --save build/contour_tail.json`
+recovered the saved bytes here. Only the pointwise evaluation uses the
+pressure table. Zero field in this section means the right limit.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -620,6 +645,10 @@ The clone check on `1a0182a` flagged three source line links after a
 formatting edit. The corrected checkout `dc313a4` passed the concordance,
 four walk tests and the determinant and path calculations. Its two PDF
 editions matched at every rendered page, with 438 labels and 35 references.
+
+A clean clone of `0c9f3f9` passed the concordance, the six quadrature
+tests and the seven uniform-width calculations. Both rebuilt editions had
+454 labels and 37 references. Every rendered page matched.
 
 ## Concordance
 
@@ -710,5 +739,9 @@ mathematical correctness of a proof.
 独立检出 `1a0182a` 时发现排版后有三处源码行号偏移。修订版 `dc313a4` 通过对照表、四项游走测试与行列式和路径复算。两版均为 438 个标签、35 条文献，逐页渲染一致。
 
 谱求积六项测试通过，含 25 原子分布的 1 至 16 阶两套规则、四原子分布的分段积分与独立对数比较、奇异矩、端点、无表 5 阶、相对宽度单调性以及与反演和 Schur 区间取交。[46 阶报告](output/checks/spectrum.json)给出七组温度的全场界及两个单点例子。全场宽度针对精确求积，单点结果另含向外舍入。外部输入的支撑上界需独立证明。
+
+独立检出 `0c9f3f9` 后通过对照表、六项求积测试与七组全场宽度复算。两版均为 454 个标签、37 条文献，逐页渲染一致。
+
+低温轮廓六项测试通过。闭游走按面积枚举到长度 12，另在三乘三方盒逐一核对 512 个自旋构型，用三组参数比较配分和。三组温度的 141 个半径均通过有理核验，NumPy 搜索在本机重新生成相同文件。[复算报告](output/checks/contours.json)列出面积摘要、四组余项、相对误差及弱场算例。余项计算独立于压强系数表，单点求值另用前 46 阶压强系数。零场指正场右极限。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

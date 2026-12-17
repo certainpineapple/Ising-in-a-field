@@ -1,0 +1,320 @@
+\section{\bi{Low-temperature control up to the activity circle}{低温下直到活度圆周的控制}}\label{sec:contours}
+\bi{For a low-temperature expansion of the positions of the zeros
+see Biskup, Borgs, Chayes and Koteck\'y
+\cite[Section 2, equations (2.23)--(2.24)]{BBCK}.
+Here the object to bound is the whole tail of
+$\log J(x)=\sum_{j\ge1}c_jx^j$. In this section $x$ again denotes
+complex activity. The estimates are uniform in the angle and use the
+plus phase. They do not assume a single analytic pressure branch
+through phase coexistence.}
+{零点位置的低温展开可参见 Biskup、Borgs、Chayes 和 Koteck\'y 的文献\cite[第 2 节，式 (2.23)--(2.24)]{BBCK}。这里要控制 $\log J(x)=\sum_{j\ge1}c_jx^j$ 的整个余项。本节 $x$ 重新表示复活度。估计对辐角一致，采用正相，不假定存在穿过两相共存点的单一解析压强分支。}
+
+\subsection{\bi{Nested even components}{嵌套的偶度分量}}
+\bi{Represent every spin in a rectangle by a unit cell. Keep the
+exterior plus. The edges separating opposite spins form an even
+subgraph of the grid of cell boundaries. Conversely an even edge set
+determines all spins. Indeed a path of adjacent cells from infinity
+changes sign each time it crosses the edge set. Two paths give the
+same parity since every closed path is a sum modulo two of elementary
+circuits, each surrounding an even-degree vertex. The exterior stays
+plus. Call each nonempty connected component of edges a contour
+$\gamma$, with $k$ edges and vertex set $V(\gamma)$. At a vertex
+of degree four all four edges belong to the same component. Distinct
+contours have disjoint vertex sets, and every such family of even
+components is allowed.}
+{将矩形内的每个自旋画成单位方格，外部固定为正。异号自旋的公共边组成格网的偶度子图。反过来，偶度边集唯一决定全部自旋。从无穷远沿相邻方格行走，每次跨过所选边就变号。由于任意闭路模二可分解成围绕单个格网顶点的基本回路，而每个顶点的度为偶数，两条路径给出的奇偶性一致。矩形外部保持为正。称非空边连通分量为轮廓 $\gamma$，边数为 $k$，顶点集为 $V(\gamma)$。在四价点，四条边属于同一分量。不同轮廓的顶点集不交，反之每族顶点互异的偶度分量都允许。}
+
+\bi{For a single contour label each face by the parity of crossings
+from outside. Write $N_F$ for the number of cells in a bounded face
+$F$ and $a(\gamma)=\sum_{F\ {\rm odd}}N_F$.
+Each edge separates opposite parities, so $a\ge1$.
+The contour has an Euler circuit. Its horizontal and vertical step
+counts are at least twice the width and height of the bounding box.
+Consequently $k$ is even, $|V(\gamma)|\le k$ and}
+{对单个轮廓，用从外部跨边次数的奇偶性标记各面。记有界面 $F$ 的方格数为 $N_F$，并置 $a(\gamma)=\sum_{F\ {\rm odd}}N_F$。每条边分隔奇偶两种面，故 $a\ge1$。轮廓有欧拉回路，其水平、竖直步数各至少为外接框宽、高的两倍。于是 $k$ 为偶数，$|V(\gamma)|\le k$，并有}
+\begin{equation}\label{eq:contour-area}
+ 1\le a(\gamma)\le \operatorname{width}\cdot\operatorname{height}
+                \le k^2/16.
+\end{equation}
+
+\bi{If a second contour disjoint from the first lies in a bounded
+face $F$ of the first, all its bounded faces also lie there. To see
+this, the complement of $F$ is connected to infinity. It consists of
+the connected first contour and its other faces with boundaries, and
+is disjoint from the second contour. Thus it lies in the unbounded
+component of the complement of the second. More generally disjoint
+contours are either nested this way or have disjoint filled interiors.
+Indeed each lies in one face of the other by connectedness. When both
+lie in each other's exterior, each bounded face of one avoids the
+other contour and meets its exterior near the face boundary, hence
+lies wholly in that exterior. This gives an unambiguous grouping by
+outermost contours, also at touching corners of cells.}
+{若另一条与原轮廓不交的轮廓位于原轮廓的有界面 $F$ 内，则其所有有界面也留在 $F$ 中。因为 $F$ 的补集连通到无穷远，它由连通的原轮廓及其余各面连同边界组成，与第二条轮廓不交，故属于第二条轮廓外部的无界分量。一般而言，不交轮廓或如此嵌套，或所围区域互不相交。由连通性，每条轮廓都落在另一条的某一个面内。若互在外部，则第一条的任一有界面都避开第二条轮廓，在靠近面边界处又与第二条的外部相交，故整个面均在其外。于是可唯一地按最外层轮廓分组，方格只在角点相触时也适用。}
+
+\bi{Fix even $l\ge4$ and $0\le w\le1$. Restrict all contours to
+$k\le l$, multiplying each with $k=l$ by $w$. Let $P$ be the
+normalized spin sum with these restrictions, so a family has weight
+$q^{\sum k}w^{\#\{k=l\}}x^{\#\{\text{minus cells}\}}$. For each
+bounded face $F$ use the analogous sum $P_F$ in a plus background with
+all contour vertices strictly inside $F$. Count all its cells in $N_F$,
+even those forced by this restriction. Define the weight}
+{固定偶数 $l\ge4$ 和 $0\le w\le1$。限制所有轮廓满足 $k\le l$，对每个恰有 $l$ 条边的轮廓再乘 $w$。记有此限制的归一化自旋和为 $P$，每族权重为 $q^{\sum k}w^{\#\{k=l\}}x^{\#\{\text{负方格}\}}$。对任意有界面 $F$，在正背景上用同样的规则定义 $P_F$，当然所有轮廓顶点必须严格位于 $F$ 内。即使部分方格因此被固定，仍计入 $N_F$。定义权重}
+\begin{equation}\label{eq:contour-weight}
+ z_\gamma=q^k w^{\mathbf1_{\{k=l\}}} x^{a(\gamma)}
+       \prod_{F\ {\rm odd}}\frac{P_F(1/x)}{P_F(x)} .
+\end{equation}
+\bi{Here $w^0=1$. Let $\Xi$ be the sum of products of these weights
+over all vertex-disjoint families, including the empty one. Wherever
+the internal denominators are nonzero and $x\ne0$, $\Xi=P$.
+Induct on the number of available grid vertices. Fix the outermost
+family, which determines all regions available to further contours.
+Its bounded faces are independent for the product sum. By induction
+each gives $P_F(x)$. An even face retains this factor, while an odd
+face contributes $x^{N_F}P_F(1/x)$ after multiplication by the
+corresponding factors of \eqref{eq:contour-weight}. This complements
+the number of minus cells, exactly as spin reversal inside that face
+requires. Edge lengths and the factor $w$ are unchanged by reversal.
+With no available vertices both sums equal one.}
+{取 $w^0=1$。将这些权重对顶点互不相交的轮廓族求积再求和，包括空族，记为 $\Xi$。当内部分母非零且 $x\ne0$ 时有 $\Xi=P$。对可用格网顶点数归纳。固定最外层轮廓族后，其他轮廓的可用区域已确定。在乘积和中各有界面独立，由归纳假设各给出 $P_F(x)$。偶面保留此因子，奇面与式\eqref{eq:contour-weight}中相应因子相乘后给出 $x^{N_F}P_F(1/x)$。这正是面内自旋翻转所要求的负方格数取补，轮廓长度及 $w$ 因子均不变。无可用顶点时两边均为一。}
+
+\subsection{\bi{Adding one perimeter at a time}{逐个周长加入轮廓}}
+\bi{Let $H_{k,a}$ bound the number of distinct contours up to
+translation at length $k$ and odd area $a$. Distinct orientations
+count separately unless related by translation. A shape has at most
+$k$ placements through a specified vertex, by marking its vertex
+there, and at most $N$ placements in a region of $N$ cells, by marking
+one chosen odd cell. For the latter bound we used the containment of
+the odd cells established above.}
+{以 $H_{k,a}$ 为长度 $k$、奇面总面积 $a$ 的轮廓平移类数的上界。不同朝向若不能平移重合则分开计算。标记一形状在指定顶点处的顶点，可知覆盖该点的放置至多 $k$ 种。固定同一形状的一个奇方格，用它作标记可知在含 $N$ 个方格的区域内至多有 $N$ 种放置。后者用到了上述奇方格包含关系。}
+
+\begin{lemma}\label{lem:perimeter}
+\bi{Take $D>0$, $E=1+2D$, $R,T>1$, $Z\ge R^E$, and put}
+{取 $D>0$，$E=1+2D$，$R,T>1$，$Z\ge R^E$，令}
+\[
+ W_k=\sum_a H_{k,a}(qT)^k Z^a,\quad
+ A_l=\sum_{k\le l} kW_k,\quad
+ B_l=\sum_{k\le l,a} a H_{k,a}(qT)^k Z^a.
+\]
+\bi{Suppose $A_l\le T-1$ and $B_l\le D/E$. Then all the restricted
+physical sums above are nonzero on $|x|\le R$ and on the annulus
+$R^{-1}\le|x|\le R$ obey}
+{若 $A_l\le T-1$ 且 $B_l\le D/E$，则上述所有受限物理配分和在 $|x|\le R$ 上非零，在环域 $R^{-1}\le|x|\le R$ 上满足}
+\begin{equation}\label{eq:perimeter-der}
+ |x\partial_x\log P|\le ND,\qquad
+ |\partial_w\log P|\le NEW_l.
+\end{equation}
+\bi{In a rectangle of $N$ cells define
+$\Delta_l=N^{-1}(\log P|_{w=1}-\log P|_{w=0})$, normalizing both
+logs to vanish at zero. Then}
+{在有 $N$ 个方格的矩形内定义 $\Delta_l=N^{-1}(\log P|_{w=1}-\log P|_{w=0})$，两个对数在原点均取零值。则}
+\begin{equation}\label{eq:perimeter-coeff}
+ \max_{|x|=R}|\Delta_l(x)|\le E W_l,\qquad
+ |[x^j]\Delta_l|\le EW_l R^{-j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{We first prove nonvanishing and the derivative bounds on the
+annulus by induction on the number of available vertices of a
+rectangle or face. The case without contours is immediate. For each
+interior sum the induction hypothesis applies because the vertices of
+the enclosing contour are no longer available. On $|x|=1$ the two
+interior values in the ratio in \eqref{eq:contour-weight} are conjugate.
+Integrating the radial derivative of $\log|P_F|$ from the unit circle
+to either argument costs at most $N_F D\log R$. Summing the two costs
+over odd faces and adding $a\log R$ for the monomial gives at most
+$Ea\log R$. Logarithmic differentiation of the ratios now gives}
+{先对矩形或面内可用顶点数归纳，证明环域中的非零性和导数界。无轮廓时显然。对每个内部配分和，包围它的轮廓顶点不再可用，故可用归纳假设。在 $|x|=1$ 上，式\eqref{eq:contour-weight}的内层比值中两项共轭。从单位圆沿半径积分 $\log|P_F|$ 的径向导数，直到任一自变量，变化量至多 $N_F D\log R$。将两次变化量对奇面求和，另计单项式的 $a\log R$，合计至多 $Ea\log R$。再对比值作对数求导，得到}
+\begin{align*}
+ |z_\gamma|&\le q^k w^{\mathbf1_{\{k=l\}}} Z^a,\\
+ |x\partial_x z_\gamma|&\le q^k Z^a Ea,\\
+ |\partial_w z_\gamma|&\le q^k Z^a(\mathbf1_{\{k=l\}}+2a E W_l).
+\end{align*}
+\bi{For the last line differentiate the explicit power of $w$ as
+a polynomial, including at zero.}
+{末行对显式出现的 $w$ 的幂按多项式求导，故也适用于零点。}
+
+\bi{Hold these weights fixed and write $\Xi(G)$ for the product
+sum restricted to contours all of whose vertices lie in the subset
+$G$ of available vertices. Deleting a vertex here changes no interior
+ratio. For $v\in G$,}
+{固定这些权重，记 $\Xi(G)$ 为限制轮廓的全部顶点均落在可用顶点子集 $G$ 内的乘积和。这里删除顶点不改变任何内层比值。对 $v\in G$，}
+\[
+ \Xi(G)=\Xi(G-v)+
+ \sum_{\gamma:\,v\in V(\gamma)\subseteq G}
+             z_\gamma\Xi(G\setminus V(\gamma)).
+\]
+\bi{A second induction, now on $|G|$, gives nonvanishing and
+$|\Xi(G-v)/\Xi(G)|\le T$. Indeed $\Xi(\varnothing)=1$.
+Divide the identity by $\Xi(G-v)$ and remove each remaining contour
+vertex successively in the ratio. By induction each removal costs
+at most $T$. Thus}
+{再对 $|G|$ 归纳，证明非零性及 $|\Xi(G-v)/\Xi(G)|\le T$。首先 $\Xi(\varnothing)=1$。将恒等式除以 $\Xi(G-v)$，对比值逐一删去该轮廓的其余顶点。由归纳假设每次至多引入因子 $T$。于是}
+\[
+ \left|\frac{\Xi(G)}{\Xi(G-v)}-1\right|
+ \le\sum_{\gamma\ni v}|z_\gamma|T^{|V(\gamma)|-1}
+ \le A_l/T\le1-1/T.
+\]
+\bi{The reverse triangle inequality finishes the second induction.
+In particular this proves nonvanishing for the physical sum by the
+outermost-contour identity. To differentiate that sum, mark the
+contour whose weight is differentiated. All remaining choices give
+$\Xi(G\setminus V(\gamma))$, with ratio to $\Xi(G)$ bounded by $T^k$.
+Using at most $N$ placements per shape gives bounds per cell
+$E B_l\le D$ and $W_l+2E W_l B_l\le E W_l$, proving
+\eqref{eq:perimeter-der}. This closes the first induction without a
+physical interpretation of an arbitrary deleted vertex set.}
+{由反三角不等式完成第二重归纳。结合最外层轮廓恒等式，这也证明物理配分和非零。对该和求导时，指定其权重被求导的轮廓。其余选择给出 $\Xi(G\setminus V(\gamma))$，与 $\Xi(G)$ 的比值模长至多为 $T^k$。每种形状至多有 $N$ 种放置，故两导数的每方格上界分别为 $E B_l\le D$ 和 $W_l+2E W_l B_l\le E W_l$，即式\eqref{eq:perimeter-der}。至此第一重归纳完成，未对任意删点后的集合赋予物理解释。}
+
+\bi{Reducing $q$ continuously to zero preserves both hypotheses.
+At zero the polynomial is one, and no zero crosses $|x|=1$ along
+this path. The argument principle gives nonvanishing throughout the
+unit disk, hence throughout $|x|\le R$ by the annulus estimate. The
+constant term is one since only the all-plus state has no minus cell.
+The logarithm normalized at zero therefore varies continuously in
+$w$ and has derivative $(\partial_w P)/P$ (one can integrate $P'/P$
+from zero). Integrate in $w$ on $|x|=R$, divide by $N$ and apply
+Cauchy's coefficient formula.}
+{连续将 $q$ 减小至零，两项假设始终保持。零处多项式为一，沿途没有零点穿过 $|x|=1$。辩值原理给出单位圆盘内部非零，结合环域估计得到整个 $|x|\le R$ 上的非零性。仅全正态没有负方格，故常数项为一。于是原点取零值的对数随 $w$ 连续变化，导数为 $(\partial_w P)/P$，这也可从原点积分 $P'/P$ 看出。在 $|x|=R$ 对 $w$ 积分，除以 $N$ 后应用 Cauchy 系数公式即得。}
+\end{proof}
+
+\bi{At $w=0$ one recovers the cutoff $l-2$ at weight one.
+Consequently the unrestricted normalized log polynomial divided
+by $N$ is exactly $\sum_{l\ge4,\ l\ {\rm even}}\Delta_l$ as a
+germ, with finitely many terms in every rectangle. We may choose
+the parameters separately for each $l$. A summable majorant for
+the coefficients passes to $c_j$ by Proposition~\ref{prop:plane}.
+For weighted sums of absolute coefficients first apply the triangle
+inequality in finite volume, then take the limit on a finite interval
+of orders, and finally let its upper end increase. This also proves
+that the following estimates require no uniform radius greater than
+one for the untruncated infinite-volume log.}
+{取 $w=0$ 即恢复周长上限为 $l-2$、权因子为一的配分和。因此无截断的归一化配分多项式之对数除以 $N$ 在原点的解析芽恰为 $\sum_{l\ge4,\ l\ {\rm even}}\Delta_l$，每个矩形只有有限项。各 $l$ 可以独立选取参数。由命题\ref{prop:plane}，系数的可和控制可传至 $c_j$。对系数绝对值的加权和，先在有限体积用三角不等式，再对有限阶区间取体极限，最后增加阶数上限。这样就无须假设未截断的无限体积极限对数有统一大于一的收敛半径。}
+
+\subsection{\bi{Counting by signed area}{按带符号面积计数}}
+\bi{Let $b_{k,a}$ count length-$k$ closed walks based at the origin
+with signed area $a$ and with no step immediately reversed, also
+across the last and first steps. Repeated edges are allowed otherwise.
+Write $b_k=\sum_a b_{k,a}$.}
+{令 $b_{k,a}$ 计数从原点出发又回到原点的长 $k$ 游走，带符号面积为 $a$，禁止紧接着沿同一边返回，末步与首步也有此限制。除此之外允许重复边。记 $b_k=\sum_a b_{k,a}$。}
+
+\begin{lemma}\label{lem:area-count}
+\bi{For $1\le a\le\lfloor k^2/16\rfloor$ one may take}
+{当 $1\le a\le\lfloor k^2/16\rfloor$ 时可以取}
+\begin{equation}\label{eq:area-shape}
+ H_{k,a}=\lfloor b_{k,a}/k\rfloor,\qquad
+ \sum_{a\ge1}H_{k,a}\le b_k/(2k).
+\end{equation}
+\bi{Define $A_z$ by giving an edge from $(i,j)$ in direction $(u,v)$
+weight $z^{iv-ju}$ for $|z|=1$. Set $P_0(t)=2$, $P_1(t)=t$ and
+$P_k=tP_{k-1}-3P_{k-2}$. For $k\ge1$ we have}
+{当 $|z|=1$，给从 $(i,j)$ 沿 $(u,v)$ 迈出的一条边赋权 $z^{iv-ju}$，由此定义邻接矩阵 $A_z$。令 $P_0(t)=2$，$P_1(t)=t$，$P_k=tP_{k-1}-3P_{k-2}$。对 $k\ge1$ 有}
+\begin{equation}\label{eq:area-trace}
+ \sum_a b_{k,a} z^{2a}=1+(-1)^k+(P_k(A_z))_{00}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Orient each edge of a contour with the odd cell on its left.
+Equivalently sum the counterclockwise boundaries of its odd cells
+and cancel internal edges. Thus the indegree equals the outdegree
+at each vertex and the total signed area is $a$. The connected
+directed graph has an Euler circuit. Indeed, following unused edges
+can stop only on returning to the starting point, and further circuits
+can be spliced where unused edges meet the tour. Starting the circuit
+at each of its $k$ directed edges and translating to the origin gives
+$k$ distinct walks. Coincidence would give a nonzero translational
+period of the finite edge set or the same first directed edge twice.
+The edge set of a walk recovers its shape up to translation.
+Reflection changes the area sign, giving the second bound in
+\eqref{eq:area-shape}. For any closed walk with $2r$ horizontal and
+$2s$ vertical steps, the area is the sum of the horizontal coordinate
+times the vertical increments. It is an integer of absolute value
+at most $rs\le k^2/16$, since the horizontal range is at most $r$
+and there are $s$ vertical steps of each sign.}
+{将轮廓每条边定向，使奇方格在左侧。等价地，将所有奇方格逆时针边界相加并约去内部边。于是各点入度等于出度，带符号总面积为 $a$。底图连通，故存在有向欧拉回路。具体地，沿未用边走，只有回到起点才会停下。仍有未用边时，可从它们与已有回路的交点出发，把新回路接入。分别从回路的 $k$ 条有向边起步再平移到原点，得到 $k$ 条不同游走。如果重合，就会给出有限边集的非零平移周期，或重复使用同一条有向首边。游走边集确定其形状的平移类。反射改变面积符号，得到式\eqref{eq:area-shape}的第二个界。对水平、竖直步数分别为 $2r,2s$ 的任意闭游走，面积等于水平坐标乘以竖直增量再求和。它是整数，绝对值至多 $rs\le k^2/16$，因为水平跨度至多 $r$，且正负竖直步各有 $s$ 个。}
+
+\bi{For \eqref{eq:area-trace} we give a weighted version of the
+Ihara--Bass determinant calculation \cite{Bass}. Work first on
+a large square torus with $V$ vertices. Assign inverse weights to
+reversed edges and use any such unit weights on seams. Let $T_{ex}$
+indicate that directed edge $e$ ends at $x$. Let $H_{xf}$ be the
+weight of $f$ times the indicator that it starts at $x$, and $J_{ef}$
+the same weight times $\mathbf1_{\{f=\bar e\}}$. Then $J^2=I$,
+$HT=A_z$, $HJT=4I$. The directed step matrix is $TH-J$. The two
+orientations of each of $2V$ edges give
+$\det(I+uJ)=(1-u^2)^{2V}$. Factoring this matrix out and exchanging
+the rectangular factors in the remaining determinant gives}
+{为证式\eqref{eq:area-trace}，给出 Ihara--Bass 行列式计算\cite{Bass}的带权版本。先在有 $V$ 个顶点的大正方环面上计算。反向边的权互为倒数，跨缝边任取满足此条件的单位模权。用 $T_{ex}$ 指示有向边 $e$ 的终点为 $x$，用 $H_{xf}$ 表示 $f$ 的权乘以起点为 $x$ 的指示，$J_{ef}$ 为同一权乘以 $\mathbf1_{\{f=\bar e\}}$。则 $J^2=I$，$HT=A_z$，$HJT=4I$。有向步进矩阵为 $TH-J$。共有 $2V$ 条无向边，每条的两个方向构成一块，故 $\det(I+uJ)=(1-u^2)^{2V}$。提出此矩阵后，在剩余行列式中交换矩形因子，得到}
+\begin{align*}
+ \det(I-u(TH-J))
+ &=(1-u^2)^{2V}
+   \det\left(I-\frac{u H(I-uJ)T}{1-u^2}\right)\\
+ &=(1-u^2)^V\det(I-uA_z+3u^2 I).
+\end{align*}
+\bi{In the negative logarithm of the left side the coefficient of
+$u^k/k$ is the trace of the $k$th power of the directed step matrix.
+Each term is a cyclically allowed closed walk with specified first
+edge, weighted once per step. On the right the scalar factor contributes
+$V(1+(-1)^k)$. The other factor gives $\operatorname{tr}P_k(A_z)$,
+since the power sums of the two roots of $\xi^2-t\xi+3=0$ satisfy
+the displayed recurrence. This also follows by differentiating the
+formal logarithm. Divide by $V$ and take the side length to infinity.
+The fraction of roots within distance $k$ of a seam tends to zero,
+and all contributions there are bounded at fixed $k$ since weights
+have modulus one. Elsewhere the product for a closed walk is
+$z^{2a}$ by summing the directed determinants, unchanged by translation.
+This proves the identity on the circle and hence as Laurent polynomials.}
+{对左侧取负对数，$u^k/k$ 的系数是有向步进矩阵的 $k$ 次幂的迹。其中每项对应一条指定首边并满足首尾限制的闭游走，各步权恰乘一次。右侧标量因子贡献 $V(1+(-1)^k)$。另一因子给出 $\operatorname{tr}P_k(A_z)$，因为 $\xi^2-t\xi+3=0$ 的两根的幂和满足上面的递推。这也可由形式对数求导得到。除以 $V$，令边长趋于无穷。离缝距离不超过 $k$ 的起点所占比例趋零，且各权模长为一，固定 $k$ 时这些贡献有界。其他起点的闭游走权由各步行列式求和得到 $z^{2a}$，不随平移而变。圆周上的恒等式成立，故也有 Laurent 多项式恒等式。}
+\end{proof}
+
+\begin{theorem}\label{thm:contour-rate}
+\bi{For $0<q<\bar q\le2/7$, put $T=35/32$, $D=1/15$,
+$E=17/15$, $\lambda=T\bar q$ and $s=(16/E)\log(\bar q/q)$.
+For every $j\ge1$,}
+{给定 $0<q<\bar q\le2/7$，置 $T=35/32$，$D=1/15$，$E=17/15$，$\lambda=T\bar q$，$s=(16/E)\log(\bar q/q)$。则对每个 $j\ge1$，}
+\begin{equation}\label{eq:contour-rate}
+ |c_j|\le \frac{2E}{3}
+       \frac{\sqrt{3\lambda}}{1-\sqrt{3\lambda}}
+       \exp\left(-\sqrt{2sj\log(1/(3\lambda))}\right).
+\end{equation}
+\bi{All derivatives of each fixed order of the activity series
+converge absolutely and uniformly on $|x|\le1$. The limiting
+distribution of the activity roots has smooth density relative to
+uniform angle $\dd\phi/(2\pi)$,}
+{活度级数的任意固定阶导数均在 $|x|\le1$ 上绝对一致收敛。活度根的极限分布相对于均匀角测度 $\dd\phi/(2\pi)$ 有光滑密度}
+\begin{equation}\label{eq:circle-density}
+ g(\cos\phi)=1-2\sum_{j\ge1}j c_j\cos(j\phi).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{For the $l$th increment choose $R_l=e^{s/l}$ and $Z=R_l^E$.
+If $k\le l$, \eqref{eq:contour-area} gives
+$(qT)^k Z^a\le(qT)^k\exp(sEk/16)=\lambda^k$.
+Since $\lambda\le5/16$, the integer bounds of
+Appendix~\ref{app:contour-count} give}
+{第 $l$ 个增量取 $R_l=e^{s/l}$ 及 $Z=R_l^E$。若 $k\le l$，由式\eqref{eq:contour-area}有 $(qT)^k Z^a\le(qT)^k\exp(sEk/16)=\lambda^k$。因 $\lambda\le5/16$，附录\ref{app:contour-count}中的整数估计给出}
+\[
+ A_l\le\tfrac12\sum_k b_k\lambda^k<3/32=T-1,\qquad
+ B_l\le\tfrac1{32}\sum_k k b_k\lambda^k<1/17=D/E.
+\]
+\bi{By \eqref{eq:area-shape} and the first-step count
+$b_l\le4\cdot3^{l-1}$, $W_l\le2(3\lambda)^l/(3l)$.
+Apply Lemma~\ref{lem:perimeter} and telescope. Bounding the sum
+also by including odd lengths, with $a_*=\log(1/(3\lambda))>0$,}
+{由式\eqref{eq:area-shape}和首步计数 $b_l\le4\cdot3^{l-1}$ 得 $W_l\le2(3\lambda)^l/(3l)$。用引理\ref{lem:perimeter}并作望远镜求和。再将奇数长度也加入上界，记 $a_*=\log(1/(3\lambda))>0$，则}
+\[
+ |c_j|\le\frac{2E}{3}\sum_{l\ge4}\frac{(3\lambda)^l}{l}e^{-sj/l},
+ \qquad \frac{a_*l}2+\frac{sj}l\ge\sqrt{2a_*sj}.
+\]
+\bi{Sum the remaining geometric series from one, using $1/l\le1$,
+to obtain \eqref{eq:contour-rate}. Multiplication by any fixed power
+of $j$ leaves a summable bound, by grouping $r^2\le j<(r+1)^2$.
+For the final assertion, the normalized angular root measures of
+free squares are conjugation symmetric. Their $j$th cosine moments
+tend to $-j c_j$ by the logarithmic factorization used in
+\eqref{eq:trig-moments}. Thus all Fourier coefficients of every weak
+limit equal those of the displayed density. Trigonometric polynomial
+approximation gives equality of measures. Continuity and positivity
+of the measure imply pointwise nonnegativity of the density.}
+{用 $1/l\le1$，将剩余几何级数从一开始求和即得式\eqref{eq:contour-rate}。按 $r^2\le j<(r+1)^2$ 分组可知乘上 $j$ 的任意固定次幂后仍可和。最后，自由方盒的归一化根角测度共轭对称。由式\eqref{eq:trig-moments}所用对数分解，第 $j$ 阶余弦矩趋于 $-j c_j$。于是任意弱极限的全部 Fourier 系数都与所示密度相同。三角多项式逼近给出测度相同，密度连续且测度为正，故密度逐点非负。}
+\end{proof}
