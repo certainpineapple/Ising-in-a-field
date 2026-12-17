@@ -1,0 +1,51 @@
+\section{\bi{Finite arithmetic for the boundary and inverse series}{边界与反演级数的有限算术核验}}\label{app:activity}
+\bi{The program \texttt{scripts/check\_activity.py} performs two distinct
+comparisons. For the first, form the rectangle of \eqref{eq:rectangle}
+with four rows. For each subset of at most four unpinned sites, count
+its internal bonds and add the weight in \eqref{eq:poly} to $Z_*$,
+and also to $Z_+$ if the center is absent. This gives all terms through
+degree four by direct enumeration. Test $Z_*=JZ_+$ against
+\eqref{eq:jcoef}--\eqref{eq:mcoef}. Evaluate the latter equations both
+with and without Lemma~\ref{lem:split}.}
+{程序 \texttt{scripts/check\_activity.py} 作两类比较。第一类取式\eqref{eq:rectangle}的四行矩形。枚举至多四个未固定点组成的子集，计内部键数，将式\eqref{eq:poly}的权重加到 $Z_*$，若集合不含中心点也加到 $Z_+$。这直接给出四阶以内的全部项。用式\eqref{eq:jcoef}和\eqref{eq:mcoef}检验 $Z_*=JZ_+$，并分别在使用和不使用引理\ref{lem:split}的情况下计算递推。}
+
+\bi{For $Y=1/4,9/25,81/100$ compare the two recursions and the log
+derivative through order nine. The separate program
+\texttt{scripts/check\_step.py} takes $Y=9/25$ to order thirteen over
+the rationals and order seventeen modulo $1000003$. In this program,
+after reflection, move a set with rightmost mark below $-n$ until that
+mark reaches $-n$. All distance-$(n-1)$ neighborhoods remain flat, so
+the translation preserves its order-$n$ coefficient. The cache uses
+one bit per site with indices $-2i$ for $i\le0$ and $2i-1$ for $i>0$,
+and a separate field for the order. These fields encode each pair
+of order and set uniquely.}
+{在 $Y=1/4,9/25,81/100$ 处，将两种递推以及对数导数比较到第九阶。另一个程序 \texttt{scripts/check\_step.py} 在 $Y=9/25$ 处用有理数算到十三阶，在模 $1000003$ 下算到十七阶。反射后若最右标记小于 $-n$，程序平移集合直到最右标记到达 $-n$。半径 $n-1$ 的各邻域始终平直，故平移不改变第 $n$ 阶系数。缓存给每点分配一个二进制位，$i\le0$ 时位号为 $-2i$，$i>0$ 时为 $2i-1$，另用独立的低位存阶数。这些位唯一编码每一对阶数和集合。}
+
+\bi{The second comparison takes two integer tables as input. Row $n$ in
+\texttt{data/pressure46.json} represents $d_n$ in increasing powers of $Y$.
+Row $n$ in \texttt{data/inverse46.json} represents $B_n$ in increasing
+powers of $v$. For example, the first seven rows of the second table give}
+{第二类比较以两份整数表为输入。\texttt{data/pressure46.json} 的第 $n$ 行按 $Y$ 升幂表示 $d_n$，\texttt{data/inverse46.json} 的第 $n$ 行按 $v$ 升幂表示 $B_n$。例如第二份表前七行给出}
+\[
+ 2+v,\quad 1,\quad 2,\quad 5,\quad 16+v,\quad
+ 56+6v,\quad 214+36v+2v^2.
+\]
+\bi{Write $z=1/J$. Substitute $r=\sqrt{x}\,z$ into \eqref{eq:phi}
+and multiply by $r$. Since $x z'=-z\sum d_i x^i$, the two identities to check are}
+{令 $z=1/J$，将 $r=\sqrt{x}\,z$ 代入式\eqref{eq:phi} 并乘以 $r$。又有 $x z'=-z\sum d_i x^i$，所以需要核验的两个恒等式为}
+\begin{equation}\label{eq:reverse}
+ (1+x)z=1+\sum_{i\ge1}D_i x^i z^{2i},\qquad
+ n[x^n]z=-\sum_{i=1}^n d_i[x^{n-i}]z .
+\end{equation}
+\bi{Compute $z$ by the second identity and check the first by convolution.
+To evaluate at $Y=a/b$, scale every coefficient of activity degree $n$
+by $b^{2n}$. The coefficient of $x$ in $1+x$ becomes $b^2$.
+Every division by $n$ is checked for zero remainder. For integer $Y$,
+expand \eqref{eq:B} as $\sum_k B_{n,k}Y^{n-k}(1-Y)^{n+k}$ to include
+$Y=0$. Both sides at order $n$ are polynomials of degree at most $2n$
+by the degree bounds and convolution. Agreement at 93 distinct integers
+therefore proves the identity between the two supplied tables through
+degree 46. This test alone does not derive the pressure table from the
+lattice. Nor does positivity of finitely many entries imply positivity
+at every order.}
+{由第二式算 $z$，再用卷积检查第一式。在 $Y=a/b$ 处，把活度 $n$ 阶的每项都乘以 $b^{2n}$，此时 $1+x$ 中一次项的系数变为 $b^2$。每次除以 $n$ 都检查余数为零。对整数 $Y$，把式\eqref{eq:B}写成 $\sum_k B_{n,k}Y^{n-k}(1-Y)^{n+k}$，从而也能代入 $Y=0$。由次数界和卷积，两边的第 $n$ 阶都是次数至多为 $2n$ 的多项式。在 93 个不同整数处相等，就证明两张输入表之间的恒等式成立到第 46 阶。这一核验本身没有从晶格推导出压强表。有限多项的正性也不蕴涵全阶正性。}

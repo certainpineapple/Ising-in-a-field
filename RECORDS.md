@@ -6,7 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Pending treatment / 待整理 | 299 |
+| Derivation in manuscript / 已收入推导 | 2 |
+| Part of the argument / 部分收入 | 1 |
+| Pending treatment / 待整理 | 296 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -264,13 +266,13 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 203 | 从连续正边界事件精确读出平面逆关联长度 | Pending treatment / 待整理 |   |
 | 204 | 贴边关联在体衰减率处仍可求和 | Pending treatment / 待整理 |   |
 | 205 | 正根方程的收敛半径与压力截断的精确衰减率 | Pending treatment / 待整理 |   |
-| 206 | 双向压缩求任意点权矩形及一步压强 | Pending treatment / 待整理 |   |
+| 206 | 双向压缩求任意点权矩形及一步压强 | Part of the argument / 部分收入 | [eq:rectangle](paper/sections/model.tex#L150) Local ratio only. Bidirectional compression remains to be treated. / 已证明矩形局部比值，双向压缩另行整理。 |
 
 ## 207–221　Laurent inversion and zero-free regions · 反演与无零区
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 207 | 以压强为变量的单个 Laurent 方程 | Pending treatment / 待整理 |   |
+| 207 | 以压强为变量的单个 Laurent 方程 | Derivation in manuscript / 已收入推导 | [thm:inverse](paper/sections/inversion.tex#L15) [prop:divisibility](paper/sections/inversion.tex#L116) [eq:reverse](paper/appendices/reproducibility.tex#L36) Laurent equation, real branch, zero-field bound and integer factors. Entrywise positivity at all orders is not claimed here. / 反演、实分支、零场界和整系数因子，本节未断言全阶正性。 |
 | 208 | 高温反演方程的几何收敛与弱场区间 | Pending treatment / 待整理 |   |
 | 209 | 外部复核与高温磁化率的整数递推 | Pending treatment / 待整理 |   |
 | 210 | 已知前 N 个边界矩时的最优指数速度 | Pending treatment / 待整理 |   |
@@ -392,4 +394,4 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 299 | 一个固定的线性方程与逐阶封闭的磁化、压强 | Pending treatment / 待整理 |   |
+| 299 | 一个固定的线性方程与逐阶封闭的磁化、压强 | Derivation in manuscript / 已收入推导 | [thm:step](paper/sections/boundary.tex#L14) [eq:mcoef](paper/sections/boundary.tex#L96) [lem:split](paper/sections/boundary.tex#L131) [cor:activity](paper/sections/boundary.tex#L151) [app:activity](paper/appendices/reproducibility.tex#L1) Existence, coefficient selection, termination, split rule and pressure tails. / 存在性、逐阶选解、有限停止、间隙分解和压强余项。 |

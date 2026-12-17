@@ -1,0 +1,31 @@
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\Large\bfseries\color{ink}\bi{The square-lattice Ising model in a field}{二维有场正方晶格 Ising 模型}\par}
+ \vspace{6pt}
+ {\large \bi{Pressure, magnetization and finite data}{压强、磁化与有限数据}\par}
+ \vspace{9pt}
+ {\small\color{pine}\bi{Research draft for independent review}{供独立复核的研究稿}\par}
+\end{center}
+\begin{abstract}
+\bi{For the nearest-neighbor ferromagnet we recover the infinite-volume pressure
+by advancing one lattice site on a stepped boundary. The update is linear on
+local observables. An asymptotic condition on its two boundary rays specifies
+a unique analytic family of normalized functionals. We turn this condition
+into a finite stopping rule for each order in the minus-spin activity.
+Inverting the pressure variable gives a Laurent series whose absolute
+tail can be controlled up to the zero-field endpoint. We separate the
+infinite-order arguments from finite arithmetic checks.}
+{对于正方晶格最近邻铁磁模型，我们沿台阶形边界增加一个格点，从这一步的配分函数比恢复无限平面压强。局部观测量的更新是线性的。两条边界射线在远处的匹配条件唯一确定一族解析的归一化泛函。利用连通支撑，可以把这个渐近条件化成负自旋活度展开中每一阶的有限停止规则。再用压强作变量进行反演，得到直到零场端点都可控制绝对余项的 Laurent 级数。文中分别给出任意阶的数学论证和有限阶的算术核验。}
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{sections/model}
+\input{sections/boundary}
+\input{sections/inversion}
+\appendix
+\input{appendices/reproducibility}
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

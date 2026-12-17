@@ -1,1 +1,29 @@
-{}
+{
+  "206": {
+    "state": "partial",
+    "targets": [
+      "eq:rectangle"
+    ],
+    "scope": "Local ratio only. Bidirectional compression remains to be treated. / 已证明矩形局部比值，双向压缩另行整理。"
+  },
+  "207": {
+    "state": "integrated",
+    "targets": [
+      "thm:inverse",
+      "prop:divisibility",
+      "eq:reverse"
+    ],
+    "scope": "Laurent equation, real branch, zero-field bound and integer factors. Entrywise positivity at all orders is not claimed here. / 反演、实分支、零场界和整系数因子，本节未断言全阶正性。"
+  },
+  "299": {
+    "state": "integrated",
+    "targets": [
+      "thm:step",
+      "eq:mcoef",
+      "lem:split",
+      "cor:activity",
+      "app:activity"
+    ],
+    "scope": "Existence, coefficient selection, termination, split rule and pressure tails. / 存在性、逐阶选解、有限停止、间隙分解和压强余项。"
+  }
+}

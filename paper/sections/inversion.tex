@@ -1,0 +1,187 @@
+\section{\bi{An inverse equation of state}{以压强为自变量的状态方程}}\label{sec:inverse}
+\bi{The error in Corollary~\ref{cor:activity} grows as $X$ tends to one.
+To obtain an equation with a summable tail at that endpoint, use the
+pressure itself to define the series variable. Put}
+{推论\ref{cor:activity}的误差界在 $X$ 趋于一时增大。为使方程的余项在这个端点依然可和，改用压强本身定义级数变量。令}
+\[
+ J(1)=\lim_{s\uparrow1}J(s)=e^{p(K,0)-2K},\quad
+ R=J(1)^{-1},\quad \rho=\sech^2(4K)=\left(\frac{2Y}{1+Y^2}\right)^2 .
+\]
+\bi{The limit exists by continuity in Proposition~\ref{prop:plane}.
+Here $R$ denotes a positive real number, independent of the boundary
+sequence in Section~\ref{sec:step}.}
+{命题\ref{prop:plane}给出的连续性保证此极限存在。这里的 $R$ 是一个正实数，与第\ref{sec:step}节的边界序列无关。}
+
+\begin{theorem}\label{thm:inverse}
+\bi{For $n\ge1$ put $m=2n-1$ and define}
+{对 $n\ge1$ 令 $m=2n-1$，定义}
+\begin{align}
+ D_n(Y)&=\frac1m[x^n](x-1)J(x)^m
+       =\frac1m[x^n](x-1)(Z_*/Z_+)^m,\label{eq:lagrange}\\
+ \Phi(r)&=r^{-1}+\sum_{n\ge1}D_n(Y)r^{2n-1}.\label{eq:phi}
+\end{align}
+\bi{The rectangle in \eqref{eq:rectangle} suffices. The coefficients obey}
+{式\eqref{eq:rectangle}中的矩形已足够。系数满足}
+\begin{equation}\label{eq:inverse-tail}
+ |D_n|R^m\le\frac{16}{\pi\rho\,m(m+4)},\qquad
+ \sum_{n>N}|D_n|R^{2n-1}
+ \le\frac4{\pi\rho}\left(\frac1{2N+1}+\frac1{2N+3}\right).
+\end{equation}
+\bi{We have $\Phi(R)=2$. For each $h>0$ the equation $\Phi(r)=2\cosh h$
+has exactly one solution in $0<r<R$. At that solution}
+{有 $\Phi(R)=2$。对任意 $h>0$，方程 $\Phi(r)=2\cosh h$ 在 $0<r<R$ 内恰有一个解。在此解处}
+\begin{equation}\label{eq:inverse-m}
+ p=2K-\log r,\qquad
+ M=\sgn(H)\frac{2\sinh h}
+ {r^{-1}-\sum_{n\ge1}(2n-1)D_n r^{2n-1}} .
+\end{equation}
+\bi{The bound in \eqref{eq:inverse-tail} is on the equation. Converting
+a residual to an error in the root requires control of the slope.}
+{式\eqref{eq:inverse-tail}控制方程本身的余项。把方程残差换算成求根误差还需要斜率控制。}
+\end{theorem}
+
+\begin{proof}
+\bi{\emph{Local inversion.} Write $u=e^{-h}$. The physical parameter
+$r=e^{2K-p}=u/J(u^2)$ has derivative one at $u=0$. Its analytic inverse
+there is odd and satisfies $u=rJ(u^2)$. For $F(t)=t^{-1}+t$, write
+the coefficient as a residue at zero. Since the residue of a derivative
+vanishes, for $m>0$ we obtain}
+{\emph{局部反演。}写 $u=e^{-h}$，物理参数 $r=e^{2K-p}=u/J(u^2)$ 在 $u=0$ 处的导数为一。其解析局部反函数是奇函数，满足 $u=rJ(u^2)$。取 $F(t)=t^{-1}+t$，将系数写成零点处的留数。利用导数的留数为零，对 $m>0$ 得}
+\begin{align*}
+ [r^m]F(u(r))
+ &=\operatorname{Res}_{r=0} F(u(r))r^{-m-1}\dd r
+ =\frac1m\operatorname{Res}_{r=0}r^{-m}\dd F(u(r))\\
+ &=\frac1m[t^{m-1}](1-t^{-2})J(t^2)^m.
+\end{align*}
+\bi{For $m=2n-1$ this is \eqref{eq:lagrange}. The only pole contributes
+$r^{-1}$ and there are no even powers. Thus the equation holds for large
+positive $h$. We next prove convergence independently of the inverse.}
+{当 $m=2n-1$ 时这就是式\eqref{eq:lagrange}。唯一的极部为 $r^{-1}$，没有偶次幂。因此方程在充分大的正场成立。下面独立于反函数证明收敛。}
+
+\bi{\emph{Angular bound.} On an even square torus let $P$ be the
+normalized polynomial and $L$ its side length. For $0<s<1$ the ratio
+$P(se^{\ii\theta})/P(s)$ is the characteristic function of the number
+of minus spins. Condition on one color of the checkerboard. The remaining
+$L^2/2$ spins are independent, each with minus probability $a$ satisfying}
+{\emph{角向界。}取边长 $L$ 为偶数的正方形环面，记归一化多项式为 $P$。对 $0<s<1$，比值 $P(se^{\ii\theta})/P(s)$ 是负自旋总数的特征函数。给定棋盘格上一个颜色的自旋后，余下的 $L^2/2$ 个自旋条件独立。每点的条件负概率 $a$ 满足}
+\[
+ 4a(1-a)=\sech^2\left(-\tfrac12\log s+K\sum_{w\sim v}\sigma_w\right)
+ \ge\rho_s:=\sech^2(4K-\tfrac12\log s).
+\]
+\bi{The squared modulus of $1-a+ae^{\ii\theta}$ equals
+$1-4a(1-a)\sin^2(\theta/2)$. Multiply the bounds, take the expectation
+over the conditioned spins by the triangle inequality, then take
+the $L^2$-th root. Proposition~\ref{prop:plane} gives}
+{单点因子 $1-a+ae^{\ii\theta}$ 的模平方为 $1-4a(1-a)\sin^2(\theta/2)$。将界相乘，用三角不等式对已经给定的自旋取平均，再开 $L^2$ 次根。由命题\ref{prop:plane} 得}
+\begin{equation}\label{eq:angle}
+ |J(se^{\ii\theta})|\le J(s)(1-\rho_s\sin^2(\theta/2))^{1/4}.
+\end{equation}
+\bi{Use Cauchy's coefficient formula on $|x|=s$ in \eqref{eq:lagrange}.
+The resulting integrand is bounded by
+$s^{-n}|se^{\ii\theta}-1|J(s)^m(1-\rho_s\sin^2(\theta/2))^{m/4}$,
+with prefactor $1/(2\pi m)$. Let $s\uparrow1$ only in this upper
+bound. After multiplication by $R^m$ and symmetry we find}
+{对式\eqref{eq:lagrange}在 $|x|=s$ 上用 Cauchy 系数公式。积分前因子为 $1/(2\pi m)$，被积函数的模至多为 $s^{-n}|se^{\ii\theta}-1|J(s)^m(1-\rho_s\sin^2(\theta/2))^{m/4}$。只对这个显式上界令 $s\uparrow1$。乘 $R^m$ 并利用对称性得}
+\begin{align*}
+ |D_n|R^m
+ &\le\frac4{\pi m}\int_0^{\pi/2}\sin z\,(1-\rho\sin^2 z)^{m/4}\dd z\\
+ &\le\frac4{\pi m}\int_0^1(1-\rho(1-c))^{m/4}\dd c
+ \le\frac{16}{\pi\rho\,m(m+4)}.
+\end{align*}
+\bi{Here $c=\cos z$ and $1-c^2\ge1-c$. To sum, use
+$4/(m(m+4))=1/m-1/(m+4)$ on the odd integers. This proves
+\eqref{eq:inverse-tail}. The factor $x-1$ is essential to this estimate.}
+{这里用 $c=\cos z$ 及 $1-c^2\ge1-c$。在奇数上用 $4/(m(m+4))=1/m-1/(m+4)$ 相消求和，得到式\eqref{eq:inverse-tail}。这个估计用到了因子 $x-1$。}
+
+\bi{\emph{Coverage of the real interval.} Factor the torus polynomial over
+its $L^2$ roots $e^{\ii\theta_j}$. Taking the real part of the logarithmic
+derivative, the finite-volume magnetization for positive field is}
+{\emph{实区间的覆盖。}将环面多项式按 $L^2$ 个根 $e^{\ii\theta_j}$ 分解。对数求导后取实部，得到正外场下有限体积的磁化}
+\[
+ \frac1{L^2}\sum_{j=1}^{L^2}
+ \frac{1-X^2}{1-2X\cos\theta_j+X^2}
+ \ \ge\ \frac{1-X}{1+X}=\tanh h .
+\]
+\bi{Local uniform convergence gives the same bound for $\partial_h p$.
+Hence $r(h)$ decreases strictly from $R$ to zero. Both sides of
+$\Phi(r(h))=2\cosh h$ are real analytic for $h>0$, so the identity extends
+from large fields to this whole interval. Bijectivity of $r(h)$ and
+strict increase of $\cosh h$ give uniqueness. Differentiation, using
+$r'=-r\partial_h p$, gives \eqref{eq:inverse-m}. Absolute uniform convergence
+of the regular part up to $R$ gives the endpoint value.}
+{局部一致收敛保证 $\partial_h p$ 满足同一界。因此 $r(h)$ 从 $R$ 严格递减到零。等式 $\Phi(r(h))=2\cosh h$ 的两边在 $h>0$ 都是实解析函数，可从大外场延拓至整个区间。由 $r(h)$ 的双射性及 $\cosh h$ 的严格递增性得到唯一性。用 $r'=-r\partial_h p$ 求导即得式\eqref{eq:inverse-m}。正则部分到 $R$ 都绝对一致收敛，故端点等式成立。}
+\end{proof}
+
+\subsection{\bi{Divisibility at both temperature endpoints}{两个温度端点的整除性}}
+\begin{proposition}\label{prop:divisibility}
+\bi{There are integer polynomials $B_n$ such that}
+{存在整系数多项式 $B_n$ 使得}
+\begin{equation}\label{eq:B}
+ D_n(Y)=[Y(1-Y)]^n B_n(v),\qquad v=(1-Y)/Y,\qquad
+ \deg B_n\le n-\lceil2\sqrt{n-1}\rceil .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{The quotient in \eqref{eq:rectangle} has integer polynomial coefficients
+because the denominator has constant term one. The recursion $u=rJ(u^2)$
+determines its coefficients successively in $\Z[Y]$. The reciprocal of
+$u/r$ has the same property. Thus $D_n$ is integral despite the division
+in \eqref{eq:lagrange}. For a nonempty set $S$ occupying $a$ rows and $b$
+columns, at least two horizontal bonds per row and two vertical bonds per
+column cross its boundary. Hence}
+{式\eqref{eq:rectangle}的分母常数项为一，故商的系数属于 $\Z[Y]$。递推 $u=rJ(u^2)$ 可以逐项在 $\Z[Y]$ 中求解，$u/r$ 的倒数也一样。因此式\eqref{eq:lagrange}的除法仍给出整系数。非空集 $S$ 若占据 $a$ 行和 $b$ 列，其边界每行至少有两条水平键，每列至少有两条竖直键。故}
+\[
+ 2\sqrt{|S|}\le a+b\le|\partial S|/2=2|S|-e(S)\le2|S|.
+\]
+\bi{Both degree bounds persist under products of total activity degree
+$k$ since $\sum_i\sqrt{k_i}\ge\sqrt{\sum_i k_i}$. Expanding the reciprocal
+by a geometric series includes only such products. In \eqref{eq:lagrange}
+the two degrees are $k=n-1,n$, so the $Y$ exponents lie between
+$\lceil2\sqrt{n-1}\rceil$ and $2n$, allowing the constant term for $n=1$.}
+{由 $\sum_i\sqrt{k_i}\ge\sqrt{\sum_i k_i}$，对总活度次数为 $k$ 的乘积，上下界仍成立。分母的倒数展开为几何级数后只产生这样的乘积。式\eqref{eq:lagrange}所用的两阶是 $k=n-1,n$，所以 $Y$ 的指数在 $\lceil2\sqrt{n-1}\rceil$ 和 $2n$ 之间，$n=1$ 时允许常数项。}
+
+\bi{For the other endpoint work first on a torus. At $Y=1$ the spins
+are independent with mean $t=(1-x)/(1+x)$. Write $w=\log Y$ and
+$U_e=(1-\sigma_i\sigma_j)/4$ for $e=\{i,j\}$. Then}
+{在另一端点先取有限环面。$Y=1$ 时自旋独立，均值为 $t=(1-x)/(1+x)$。记 $w=\log Y$，对 $e=\{i,j\}$ 记 $U_e=(1-\sigma_i\sigma_j)/4$，则}
+\[
+ \log P= L^2\log(1+x)+\log \E\exp\left(w\sum_e U_e\right).
+\]
+\bi{In the last logarithm the coefficient of $w^j$ is the sum over
+ordered $j$-tuples of edges, repetitions allowed, of $1/j!$ times}
+{最后一个对数的 $w^j$ 系数由有序的 $j$ 元边组求和得到，允许重复。每一组贡献下式除以 $j!$}
+\[
+ [s_1\cdots s_j]\log \E\exp\left(\sum_{\ell=1}^j s_\ell U_{e_\ell}\right).
+\]
+\bi{Indeed, substitute the common variable in the multivariate Taylor
+series and group equal indices by the multinomial formula. For disjoint
+vertex components independence splits the logarithm, killing the mixed
+coefficient. For a connected tuple the log expansion is a sum of products
+of moments on the blocks of a partition of the indices. In a moment
+with $b$ factors each selected product of spin pairs reduces, by
+$\sigma_i^2=1$, to an even number of at most $2b$ distinct spins.
+Its expectation is an even power of $t$. The total degree in $t^2$
+of each product is at most $j$.}
+{这一公式由多元 Taylor 展开后令各变量相同，再按多项式定理合并重复指标得到。若边组分成顶点不交的分量，独立性使对数分裂，混合系数为零。连通边组的对数展开是按指标分块的矩的乘积之和。含 $b$ 个因子的矩里，每个自旋对的乘积利用 $\sigma_i^2=1$ 可约去重复项，只剩偶数个不同点，至多 $2b$ 个。期望因而是 $t$ 的偶次幂，各块乘积对 $t^2$ 的总次数至多为 $j$。}
+
+\bi{For fixed $j$ the surviving tuples have bounded diameter and their
+counts per site stabilize on sufficiently large tori. At fixed $x$-degree
+the same limit agrees coefficientwise in $Y$ with $\log J$ by the local
+support argument, since a connected support of that degree lifts to the
+plane on sufficiently large tori. Substitution of $w=\log(1+(Y-1))$
+and $t^2=1-4x/(1+x)^2$ therefore gives the formal identity}
+{固定 $j$ 时，留下的边组直径有界，在充分大的环面上每点计数稳定。另一方面，固定 $x$ 的次数后，相关连通支撑在充分大的环面上可提升到平面，由局部支撑论证，关于 $Y$ 的每项系数都与 $\log J$ 一致。代入 $w=\log(1+(Y-1))$ 和 $t^2=1-4x/(1+x)^2$，得到形式恒等式}
+\[
+ \log J=\log(1+x)+\sum_{j\ge1}(Y-1)^j H_j\big(x/(1+x)^2\big),
+ \qquad \deg H_j\le j .
+\]
+\bi{On exponentiating $m\log J$, the coefficient of $(Y-1)^j$ is a
+linear combination of $x^k(1+x)^{2n-1-2k}$ for $0\le k\le j$. If
+$j<n$, the exponent is positive and odd. The coefficients of $x^{n-1}$
+and $x^n$ are equal by binomial symmetry. Their difference in
+\eqref{eq:lagrange} vanishes. Thus $(1-Y)^n$ divides $D_n$. Now
+$(1+v)^{2n}D_n(1/(1+v))$ is an integer polynomial of degree at most
+$2n-\lceil2\sqrt{n-1}\rceil$ with a factor $v^n$.
+Dividing it by $v^n$ proves \eqref{eq:B}.}
+{将 $m\log J$ 取指数后，$(Y-1)^j$ 的系数是 $x^k(1+x)^{2n-1-2k}$ 的线性组合，其中 $0\le k\le j$。若 $j<n$，指数为正奇数。由二项式系数的对称性，$x^{n-1}$ 与 $x^n$ 的系数相等，在式\eqref{eq:lagrange}中作差后为零。所以 $(1-Y)^n$ 整除 $D_n$。此时 $(1+v)^{2n}D_n(1/(1+v))$ 为次数至多 $2n-\lceil2\sqrt{n-1}\rceil$ 的整多项式，含因子 $v^n$。除去 $v^n$ 就得到式\eqref{eq:B}。}
+\end{proof}

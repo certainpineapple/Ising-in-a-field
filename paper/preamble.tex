@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,48,72}
+\definecolor{pine}{RGB}{0,95,86}
+\ifChinese
+  \newcommand{\bi}[2]{#2}
+  \IfFontExistsTF{Noto Serif CJK SC}
+    {\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC},BoldFont={Noto Serif CJK SC Bold}]}
+    {\setmainfont{SimSun}[BoldFont={SimHei},ItalicFont={SimSun}]}
+  \IfFontExistsTF{Noto Sans CJK SC}
+    {\setsansfont{Noto Sans CJK SC}}
+    {\setsansfont{Microsoft YaHei}}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1.5pt
+  \linespread{1.22}
+  \setlength{\parindent}{2em}
+  \renewcommand{\contentsname}{目录}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\proofname}{证明}
+  \renewcommand{\abstractname}{摘要}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\figurename}{图}
+\else
+  \newcommand{\bi}[2]{#1}
+  \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Times New Roman}}
+  \IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Arial}}
+  \linespread{1.07}
+\fi
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=pine,urlcolor=pine,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={\bi{The square-lattice Ising model in a field}{二维有场正方晶格 Ising 模型}},pdfauthor={certainpineapple}}
+\urlstyle{same}
+\makeatletter
+\def\ps@running{\def\@oddhead{\normalfont\small\color{ink}\bi{The square-lattice Ising model in a field}{二维有场正方晶格 Ising 模型}\hfil\thepage}%
+ \let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{running}
+\newtheorem{theorem}{\bi{Theorem}{定理}}[section]
+\newtheorem{lemma}[theorem]{\bi{Lemma}{引理}}
+\newtheorem{proposition}[theorem]{\bi{Proposition}{命题}}
+\newtheorem{corollary}[theorem]{\bi{Corollary}{推论}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{\bi{Definition}{定义}}
+\newtheorem{example}[theorem]{\bi{Example}{例}}
+\newtheorem{remark}[theorem]{\bi{Remark}{注}}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}

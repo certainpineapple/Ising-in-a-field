@@ -15,12 +15,19 @@ obstructions. The project does not claim a closed-form solution of the general f
 
 ## How to review the work
 
+- [English manuscript](output/pdf/paper-en.pdf) and [中文论文](output/pdf/paper-zh.pdf) share a
+  [TeX source](paper/manuscript.tex) and use the same theorem and equation numbers.
+- [Boundary equation](paper/sections/boundary.tex) proves existence, uniqueness and a stopping
+  rule. [Inversion](paper/sections/inversion.tex) gives a real equation of state with a
+  summable tail through the zero-field endpoint.
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
 - [AI contributions](AI_CONTRIBUTIONS.md) describes human direction and AI assistance.
 
 ## 二维有场 Ising 模型
+
+[中文论文](output/pdf/paper-zh.pdf)与[英文论文](output/pdf/paper-en.pdf)共用一套 TeX 源文件。当前正文给出台阶边界的解析选解、逐阶停止规则，以及以压强反演求实场状态方程的证明。计算附录区分直接枚举、有限阶递推和两份数据表之间的恒等式核验。
 
 本项目研究正方晶格最近邻铁磁模型的压强、磁化与响应函数。中心问题是怎样从局部数据出发，在一般非零均匀外场下求得具有误差控制的热力学量。其他部分讨论正权表示、转移谱、临界标度和解析形式的限制。
 

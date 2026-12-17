@@ -4,6 +4,43 @@ Each published computation is accompanied by its input conventions, a command an
 description of the comparison. Mathematical arguments, finite arithmetic and numerical evidence
 have different scopes. Manuscript proofs are candidates for independent review.
 
+## Manuscripts
+
+Use Python 3.10 or later. Run these commands from the repository root. The TeX build uses
+XeLaTeX and BibTeX with the LaTeX base, AMS packages, booktabs, geometry, graphicx, xcolor,
+fontspec and hyperref. Install TeX Gyre Termes and Heros plus Noto Serif CJK SC and Noto Sans
+CJK SC, or the Windows fallbacks Times New Roman, Arial, SimSun, SimHei and Microsoft YaHei.
+
+~~~sh
+python scripts/build_paper.py
+python scripts/check_editions.py
+~~~
+
+The build uses a fresh directory for each language and checks the final logs for unresolved
+references, missing characters and overfull boxes. The second command compares all compiled
+labels and bibliography identifiers and checks the source labels. Page numbers can differ.
+
+## Arithmetic
+
+~~~sh
+python scripts/check_activity.py
+python scripts/check_step.py
+~~~
+
+These standard-library commands recompute the results and compare them with the stored reports.
+The larger check uses several million cached integer keys. The option `--write` replaces a report.
+
+| Check | Observed result | Scope |
+| --- | --- | --- |
+| [Activity](output/checks/activity.json) | All 15,276 subsets up to size four on 25 unpinned sites were counted. The quotient agreed to order four. | At Y = 1/4, 9/25 and 81/100, split and unsplit recursions agreed with each other and with the pressure data through degree nine. |
+| [Higher orders](output/checks/step.json) | At Y = 9/25 all coefficients agreed through order 13 over the rationals and order 17 modulo 1000003. | The implementation stored 129,806 and 5,906,821 moments respectively. Cache sizes depend on optimizations. The modular check does not determine the full integer. |
+| [Inversion](output/checks/activity.json) | The residual vanished through degree 46 at the 93 integers from −46 to 46 and the three rational arguments above. | With the degree bound in the appendix this verifies the polynomial relation for the supplied tables. All 700 stored entries of B were nonnegative. |
+
+The two tables originate in finite-strip calculations and a subsequent inversion.
+[Pressure data](data/pressure46.json) are inputs to the full degree-46 identity check.
+The tests above only derive the indicated lower orders independently from the lattice.
+The [inverse data](data/inverse46.json) are checked by substitution into the equation of state.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -19,5 +56,7 @@ It cannot authenticate unpublished files from their fingerprints alone or establ
 mathematical correctness of a proof.
 
 ## 中文说明
+
+先用 XeLaTeX 和 BibTeX 编译，再比较两版的全部标签与文献编号。算术核验使用 Python 标准库，可在不编译的情况下运行。矩形直接枚举覆盖四阶，启用与关闭间隙分解时的三组有理数比较覆盖九阶。另在 Y = 9/25 处精确复算到十三阶，并在模 1000003 下复算到十七阶。两张表之间的多项式恒等式已检验至四十六阶。该项测试把压强表作为输入，不能由此推出已经从晶格独立复算了四十六阶。
 
 上述命令检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
