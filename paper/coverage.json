@@ -971,6 +971,36 @@
     ],
     "scope": "Two-direction high-area coefficients, the first multiple return and the diagonal correction. The reversed-polynomial asymptotic uses the cited absolute cluster bound. / 大面积双方向系数、首次多回返与合并方向后的修正，倒序多项式渐近使用所引绝对团权界。"
   },
+  "257": {
+    "state": "integrated",
+    "targets": [
+      "thm:axis-den",
+      "lem:axis-invert",
+      "lem:axis-gaps",
+      "prop:axis-upper",
+      "prop:axis-projection",
+      "app:axis"
+    ],
+    "scope": "Exact directional denominator, inversion, multiple-resonance bound and leading projection. / 分方向最简分母、反演、多重共振上界及首项投影。"
+  },
+  "258": {
+    "state": "integrated",
+    "targets": [
+      "thm:axis-walk",
+      "prop:axis-nonzero",
+      "app:axis"
+    ],
+    "scope": "Finite particle formula and noncancellation for every ordinary branch. / 有限粒子公式及全部普通分支的不抵消证明。"
+  },
+  "259": {
+    "state": "integrated",
+    "targets": [
+      "prop:axis-one",
+      "prop:axis-two",
+      "app:axis"
+    ],
+    "scope": "Two vacuum resonances, strict sign from interval conflicts and highest pole from the five-site block. / 两个真空共振、区间冲突给出的严格符号及五位置块给出的最高极点。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 89 |
+| Derivation in manuscript / 已收入推导 | 92 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 205 |
+| Pending treatment / 待整理 | 202 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -339,9 +339,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 254 | 反演系数靠近最大次数的一整段显式解 | Derivation in manuscript / 已收入推导 | [thm:inverse-band](paper/sections/inverse_band.tex#L15) [cor:inverse-degree](paper/sections/inverse_band.tex#L118) [app:high-area](paper/appendices/high_area.tex#L1) [eq:band-correct](paper/appendices/high_area.tex#L48) Explicit positive band and exact degrees. Direct proof from the pressure coefficients, a pole calculation, a counterexample outside the range and shape counts. / 系数正性区间与精确次数，压强系数直接证明、极点计算、越界反例及形状计数。 |
 | 255 | 从单方向冻结出发的收敛展开与反演方程 | Derivation in manuscript / 已收入推导 | [lem:directional-disk](paper/sections/complex_bonds.tex#L8) [thm:rod-direct](paper/sections/complex_bonds.tex#L100) [thm:rod-resum](paper/sections/rod_resum.tex#L18) [prop:rod-bracket](paper/sections/rod_resum.tex#L90) [app:rod-trial](paper/appendices/directional.tex#L58) Complex-coupling zero exclusion, error bounds for physical and inverse expansions and verified root brackets. / 复耦合无零域、物理与反演展开的误差界及根区间。 |
 | 256 | 有场压强低温多项式的第二项与首个多团修正 | Derivation in manuscript / 已收入推导 | [thm:area](paper/sections/high_area.tex#L16) [eq:area-two](paper/sections/high_area.tex#L130) [thm:area-diag](paper/sections/area_diagonal.tex#L22) [cor:area-asymptotic](paper/sections/area_diagonal.tex#L84) [app:high-area](paper/appendices/high_area.tex#L1) Two-direction high-area coefficients, the first multiple return and the diagonal correction. The reversed-polynomial asymptotic uses the cited absolute cluster bound. / 大面积双方向系数、首次多回返与合并方向后的修正，倒序多项式渐近使用所引绝对团权界。 |
-| 257 | 分方向压强展开的最小分母 | Pending treatment / 待整理 |   |
-| 258 | 多段共振的一维粒子公式及其非零性 | Pending treatment / 待整理 |   |
-| 259 | 两个与真空同阶混合的极点 | Pending treatment / 待整理 |   |
+| 257 | 分方向压强展开的最小分母 | Derivation in manuscript / 已收入推导 | [thm:axis-den](paper/sections/axis_poles.tex#L17) [lem:axis-invert](paper/sections/axis_poles.tex#L49) [lem:axis-gaps](paper/sections/axis_poles.tex#L102) [prop:axis-upper](paper/sections/axis_poles.tex#L153) [prop:axis-projection](paper/sections/axis_poles.tex#L227) [app:axis](paper/appendices/axis.tex#L1) Exact directional denominator, inversion, multiple-resonance bound and leading projection. / 分方向最简分母、反演、多重共振上界及首项投影。 |
+| 258 | 多段共振的一维粒子公式及其非零性 | Derivation in manuscript / 已收入推导 | [thm:axis-walk](paper/sections/axis_walk.tex#L15) [prop:axis-nonzero](paper/sections/axis_walk.tex#L240) [app:axis](paper/appendices/axis.tex#L1) Finite particle formula and noncancellation for every ordinary branch. / 有限粒子公式及全部普通分支的不抵消证明。 |
+| 259 | 两个与真空同阶混合的极点 | Derivation in manuscript / 已收入推导 | [prop:axis-one](paper/sections/axis_exception.tex#L8) [prop:axis-two](paper/sections/axis_exception.tex#L94) [app:axis](paper/appendices/axis.tex#L1) Two vacuum resonances, strict sign from interval conflicts and highest pole from the five-site block. / 两个真空共振、区间冲突给出的严格符号及五位置块给出的最高极点。 |
 | 260 | 任意长度系数的最短线性递推与整数重建 | Pending treatment / 待整理 |   |
 | 261 | 用有限长度相减与带权外幂切割生成有场压强 | Pending treatment / 待整理 |   |
 | 262 | 给定极点后，冷轴分子还剩多少个系数 | Pending treatment / 待整理 |   |

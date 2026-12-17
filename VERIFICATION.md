@@ -810,6 +810,24 @@ stored tables permitted 90 pressure and 76 inverse comparisons. Only the leading
 two inverse coefficients were evaluated at order 10000. See the
 [finite calculations](paper/appendices/high_area.tex) and [external inputs](CITATIONS.md).
 
+### Directional poles
+
+~~~sh
+python scripts/test_axis_poles.py
+python scripts/check_axis_poles.py
+~~~
+
+Five tests passed. The [report](output/checks/axis_poles.json) reproduced
+143 ordinary leading coefficients modulo 65521 and 21 exceptional ones
+modulo 1000003. All agreed with interpolation and were nonzero. At the
+additional specialization X = 5 modulo 1000003, the reduced denominator
+degrees through order eleven were 1, 4, 8, 14, 23, 34, 50, 71, 98, 131
+and 174. Specialization alone cannot certify the symbolic denominator.
+The strip implementation uses NumPy (tested with 1.26.4) and signed 64-bit
+arrays. Its stated input range is orders 1 to 14, prime modulus greater
+than twice the order and at most 2000003. The interpolation also needs
+enough distinct regular points.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -935,6 +953,11 @@ and 50 references.
 A clean clone of `91e4bc1` passed both builds, the concordance, eight field
 tests and the directional report. All 218 English and 210 Chinese pages
 matched when rendered, with 778 shared labels and 50 references.
+
+Revision `a3bedfd` rebuilt from a separate clone. The concordance, seven
+coefficient tests and the high-area report passed. All 227 English and 219
+Chinese pages matched the committed renderings. There were 817 common
+labels and 52 bibliography entries.
 
 ## Concordance
 
@@ -1068,8 +1091,12 @@ mathematical correctness of a proof.
 
 从远端独立检出 `dbb4680` 后通过两份编译、记录对照、局部求值和联合区域的 17 项测试及外场报告重建。英文 207 页与中文 201 页渲染一致，共有 735 个标签和 50 条参考文献。
 
+分方向极点的五项测试通过。[极点报告](output/checks/axis_poles.json)核对到十一阶，模 65521 的 143 个普通首项与模 1000003 的 21 个例外首项都与条带插值一致且非零。另在模 1000003、X = 5 下核对了各阶最大公因式。这些有限域取值只检验计算。条带程序使用 NumPy，阶数限于 1 至 14，素数模须大于阶数的两倍且不超过 2000003，插值还需要足够多的不同正则点。
+
 极点及大面积系数的七项测试通过。[核对报告](output/checks/high_area.json)记录了 36 个极点乘子、324 个反演形状计数、792 个压强形状计数、55 个对数矩形系数与 274 组合并方向的比较。已存两表分别覆盖 90 个压强位置与 76 个反演位置。第一万阶仅计算反演多项式的最高两项。
 
 从远端独立检出 `91e4bc1` 后通过两份编译、记录对照、八项外场测试及分方向报告重建。英文 218 页与中文 210 页渲染一致，共有 778 个标签和 50 条参考文献。
+
+从远端独立检出 `a3bedfd` 后通过两份编译、记录对照、七项系数测试与大面积报告重建。英文 227 页与中文 219 页渲染一致，共有 817 个标签和 52 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
