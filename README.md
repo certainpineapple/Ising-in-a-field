@@ -96,6 +96,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   A separate [component expansion](paper/sections/components.tex) controls
   omitted large connected sets. See [conditional claims and corrections](DEPENDENCIES.md)
   for the precise dependencies of the stronger critical statements.
+- [Physical response denominators](paper/sections/spin_physical.tex) give the
+  exact susceptibility pole orders away from the two real roots. A separate
+  [integer calculation](paper/appendices/spin.tex) recovers [26 rational functions](data/spin12.json).
+  [Field coefficients](paper/sections/spin_filter.tex) further bound the dimension
+  of the low-temperature interpolation problem.
 - [Fourth field derivative](paper/sections/spin_even.tex) treats both families
   of even roots of unity. The proof of [joint independence](paper/sections/spin_independence.tex)
   uses independent couplings on the two lattice axes. It does not cover the isotropic diagonal.
@@ -237,6 +242,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
 
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
+
+[物理响应分母](paper/sections/spin_physical.tex)给出两个实根外的精确磁化率极点阶。[整数矩形计算](paper/appendices/spin.tex)恢复了 [26 个有理函数](data/spin12.json)。[逐场次约束](paper/sections/spin_filter.tex)进一步限制低温插值问题的维数。
 
 [四阶场导数](paper/sections/spin_even.tex)一节处理两类偶数阶单位根。[联合独立性](paper/sections/spin_independence.tex)的证明要求两个方向的耦合独立，不覆盖各向同性对角线。
 

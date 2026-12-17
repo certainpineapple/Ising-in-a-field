@@ -1151,6 +1151,26 @@
     ],
     "scope": "Joint independence of mixed derivatives of the second and fourth field responses, with separate axes and transcendental specializations. / 独立耦合及超越参数特化下二阶与四阶场响应的混合导数联合独立。"
   },
+  "274": {
+    "state": "integrated",
+    "targets": [
+      "thm:physical-orders",
+      "prop:physical-odd",
+      "cor:physical-four",
+      "prop:physical-complexity",
+      "app:spin-physical"
+    ],
+    "scope": "Physical pole bounds and exact linear response orders away from the two real roots. Integer rectangle reconstruction and a separate fixed-order complexity proof. / 物理极点界、实根外线性响应的精确极点阶、整系数矩形重建与固定阶复杂度证明。"
+  },
+  "275": {
+    "state": "integrated",
+    "targets": [
+      "eq:spin-layer",
+      "prop:spin-layers",
+      "eq:spin-dimension"
+    ],
+    "scope": "Layerwise upper bounds with matched loop amplitudes and optional prescribed physical derivatives. A positive upper bound gives no existence result. / 匹配环振幅并可附加物理导数数据时的逐层维数上界，正上界不蕴含存在性。"
+  },
   "276": {
     "state": "integrated",
     "targets": [

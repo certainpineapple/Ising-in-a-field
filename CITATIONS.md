@@ -144,7 +144,17 @@ Our joint argument for the second and fourth field derivatives considers
 the two coupling directions independently. It uses the first poles and
 the polynomial linearization discussed above.
 
+The fixed-response polynomial complexity bound uses the planar determinant
+identity of [Aizenman and Warzel, Theorem 4.1](https://arxiv.org/pdf/1709.06052#page=9).
+The implemented rectangle recurrence uses integer parity counts. Compare
+the isotropic series with [Butera and Comi, Section IV](https://arxiv.org/pdf/hep-lat/0204007#page=7)
+and [Section VI](https://arxiv.org/pdf/hep-lat/0204007#page=16), square lattice
+with spin one half. The reference file and coefficient digests are described
+in [the verification guide](VERIFICATION.md#physical-response-tables).
+
 ## 中文说明
+
+固定响应次数的多项式复杂度论证使用 Aizenman 与 Warzel 的平面行列式恒等式。复算程序使用整数奇偶计数，比较对象为 Butera 与 Comi 第四节与第六节中正方格自旋二分之一的两组展开。
 
 各向同性磁化率的微分代数性问题见 Guttmann、Jensen、Maillard 与 Pantone。本文关于二阶、四阶场导数的联合论证用到了两个独立的耦合变量。
 

@@ -943,6 +943,47 @@ states through order 31. The [table of exponents and outputs](paper/appendices/s
 lists every root used. This checks the indicated endpoint coefficients
 only. No full pressure polynomial of order 62 was reconstructed.
 
+## Physical response tables
+
+~~~sh
+python scripts/test_spin_physical.py
+python scripts/spin_physical.py --build 12 --check
+python scripts/spin_refine.py
+python scripts/spin_filter.py
+~~~
+
+All four tests passed. The rectangle program generated [26 rational functions](data/spin12.json)
+and regenerated the same file byte for byte using four free rectangles with
+widths 39 and 40 and heights 12 and 13. It re-expanded each reconstructed
+row through horizontal degree 39. Integer long division gives the reduced
+degrees in the [appendix](paper/appendices/spin.tex). Two extra factors
+cancel beyond the sharpened bounds. These are the fourth and fifth
+cyclotomic polynomials at vertical degrees seven and eleven respectively
+for the fourth derivative. The dimension computation reproduced the four
+columns of [the layer table](paper/sections/spin_filter.tex). Only orders up
+to ten have both extra response layers available in the deposited table.
+
+The regression test of the reference values uses digests of normalized rational
+numbers. To compare directly using Poppler, supply a local copy of
+[Butera and Comi, arXiv hep-lat/0204007v1](https://arxiv.org/pdf/hep-lat/0204007).
+
+~~~sh
+python scripts/check_spin_reference.py path/to/paper.pdf
+~~~
+
+The direct comparison passed on the file with SHA-256
+`1ab145d7cac329a0ac7cbc740ea7ebee0f16c07eb9a568fa2ad32211f7e9d2ca`.
+The parser uses page layout and may need adjustment with other PDF
+editions or text extractors. The comparisons include order zero.
+For each response the digest input is the sequence of reduced fractions
+with a single ASCII space between entries, omitting denominator one.
+There is no trailing newline.
+
+| Derivative | Last order in the coupling | SHA-256 |
+|---|---:|---|
+| 2 | 25 | `0f51881760c4412279a932c1e5bb0ae157d16d888954803f8bf631c72a1b4da7` |
+| 4 | 23 | `8a50e832a186ea02b01590494e614aee6e50308d588480210e211940586ad310` |
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1103,6 +1144,11 @@ Revision `943aa83` passed the independent clone build, concordance,
 three spin tests, 205 pole checks and ten leading coefficient comparisons.
 All 273 English and 263 Chinese pages matched after rendering. The two
 editions had 958 common labels and 62 references.
+
+A separate checkout of `410e9fa` passed the two builds, concordance,
+three spin tests and all 15 signed two-field comparisons. Its 280 English
+and 269 Chinese pages matched when rendered. Both editions had 976 labels
+and 63 bibliography entries.
 
 ## Concordance
 
@@ -1265,5 +1311,9 @@ mathematical correctness of a proof.
 独立检出 `943aa83` 后通过两版编译、对照表、三项自旋测试、205 组极点及十组最高阶系数核验。英文 273 页与中文 263 页逐页渲染一致，两版共有 958 个标签及 62 条文献。
 
 四阶场导数另有 15 个带符号的端点振幅逐项匹配。最大条带高 14，用 16384 个状态算至 31 阶，核对范围仅为所列端点。
+
+独立检出 `410e9fa` 后通过两份编译、对照表、三项自旋测试和 15 项带符号振幅核验。英文 280 页与中文 269 页逐页渲染一致，976 个标签和 63 条文献相符。
+
+物理响应的四项测试通过。四个矩形的整数运算重新生成 26 个有理函数，文件逐字节一致。另用原论文 PDF 逐项比较了 26 个二阶响应系数与 24 个四阶响应系数，包含常数项。分层维数表给出加入指定数据后的条件上界。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

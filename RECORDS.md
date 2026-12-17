@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 107 |
+| Derivation in manuscript / 已收入推导 | 109 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 2 |
-| Pending treatment / 待整理 | 186 |
+| Pending treatment / 待整理 | 184 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -361,8 +361,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 271 | 一次场插入与奇数粒子极点的精确权重 | Derivation in manuscript / 已收入推导 | [thm:spin-odd](paper/sections/spin_odd.tex#L20) [lem:spin-minor](paper/sections/spin_odd.tex#L157) [eq:spin-resolvent](paper/sections/spin_odd.tex#L225) [app:spin](paper/appendices/spin.tex#L1) The first pole and leading multiplier of each odd root order for the directionally expanded susceptibility. / 磁化率方向展开对应各奇数阶单位根的首次极点和最高阶乘子。 |
 | 272 | 两次场插入与四阶磁响应的一族极点 | Derivation in manuscript / 已收入推导 | [thm:spin-even](paper/sections/spin_even.tex#L10) [lem:spin-effective](paper/sections/spin_even.tex#L61) [lem:spin-pair](paper/sections/spin_even.tex#L183) [eq:spin-pair-weight](paper/sections/spin_even.tex#L376) [app:spin-even](paper/appendices/spin.tex#L78) Fourth derivative for roots of order divisible by four. Includes analytic basis matching, complementary minors and signed checks. / 阶数为四的倍数时的四阶场导数，含解析基匹配、互补子式及带符号核验。 |
 | 273 | 二阶和四阶场响应之间有无有限阶代数微分关系 | Derivation in manuscript / 已收入推导 | [thm:spin-independence](paper/sections/spin_independence.tex#L16) [eq:spin-linear](paper/sections/spin_independence.tex#L48) Joint independence of mixed derivatives of the second and fourth field responses, with separate axes and transcendental specializations. / 独立耦合及超越参数特化下二阶与四阶场响应的混合导数联合独立。 |
-| 274 | 物理场响应的方向分母、奇偶消去与整数复算 | Pending treatment / 待整理 |   |
-| 275 | 用场次数分辨极点，对一般非零场增加约束 | Pending treatment / 待整理 |   |
+| 274 | 物理场响应的方向分母、奇偶消去与整数复算 | Derivation in manuscript / 已收入推导 | [thm:physical-orders](paper/sections/spin_physical.tex#L7) [prop:physical-odd](paper/sections/spin_physical.tex#L103) [cor:physical-four](paper/sections/spin_physical.tex#L155) [prop:physical-complexity](paper/sections/spin_physical.tex#L188) [app:spin-physical](paper/appendices/spin.tex#L111) Physical pole bounds and exact linear response orders away from the two real roots. Integer rectangle reconstruction and a separate fixed-order complexity proof. / 物理极点界、实根外线性响应的精确极点阶、整系数矩形重建与固定阶复杂度证明。 |
+| 275 | 用场次数分辨极点，对一般非零场增加约束 | Derivation in manuscript / 已收入推导 | [eq:spin-layer](paper/sections/spin_filter.tex#L19) [prop:spin-layers](paper/sections/spin_filter.tex#L31) [eq:spin-dimension](paper/sections/spin_filter.tex#L100) Layerwise upper bounds with matched loop amplitudes and optional prescribed physical derivatives. A positive upper bound gives no existence result. / 匹配环振幅并可附加物理导数数据时的逐层维数上界，正上界不蕴含存在性。 |
 | 276 | 四阶场响应的另一族极点与全部偶数阶的首项 | Derivation in manuscript / 已收入推导 | [thm:spin-even](paper/sections/spin_even.tex#L10) [eq:spin-split](paper/sections/spin_even.tex#L188) [eq:spin-short](paper/sections/spin_even.tex#L276) [eq:spin-long](paper/sections/spin_even.tex#L307) [eq:spin-even](paper/sections/spin_even.tex#L33) [app:spin-even](paper/appendices/spin.tex#L78) Unequal prefix lengths for orders congruent to two modulo four and the first pole for all even orders at least four. / 模四余二时的不等前缀及全部不小于四的偶数阶单位根的首次极点。 |
 | 277 | 每个场次数的最短跃迁及逐边分配 | Pending treatment / 待整理 |   |
 | 278 | 用只出现一次的键拆分共振跃迁 | Pending treatment / 待整理 |   |

@@ -107,3 +107,87 @@ field. It tests the sign before squaring. The case $q=14$
 uses the vector numerator of order 31. It makes no claim
 of reconstructing the entire pressure coefficient of order 62.}
 {程序 \texttt{spin\_even\_check.py} 在素域内将这 15 个条目与 $(v/2)^2 L(q,\rho)$ 比较，检验平方前的符号。$q=14$ 用的是第 31 阶向量分子。这项计算只覆盖第 62 阶压强系数中所需的端点数据。}
+
+\subsection{\bi{Integer reconstruction of two physical responses}{两种物理响应的整数重建}}\label{app:spin-physical}
+
+\bi{The implementation in \texttt{spin\_physical.py}
+evaluates \eqref{eq:physical-source} by columns. This
+particular calculation has $2^m$ states at height $m$.
+For each column act with $I+sX_iX_{i+1}$ for each vertical
+edge and $I+zX_i$ for each potential source. The bit vector
+then specifies the required outgoing horizontal edges
+by even parity at each vertex. Between columns multiply
+by $r^N$ and at the free ends require zero horizontal bits.
+Keep powers of $z$ through four, of $s$ through $n$ and of
+$r$ through $a$. At width at most $L=a+1$ put}
+{程序 \texttt{spin\_physical.py} 逐列计算式\eqref{eq:physical-source}。这一具体计算在高度 $m$ 时有 $2^m$ 个状态。每一列对每条竖边作用 $I+sX_iX_{i+1}$，每个可能场源作用 $I+zX_i$。逐点的偶校验条件使所得位串唯一决定出射横边。列间乘 $r^N$，自由端要求横边全零。保留 $z$ 至四次、$s$ 至 $n$ 次、$r$ 至 $a$ 次。在宽度至多 $L=a+1$ 时置}
+\[
+ C=\left(\sum_{k=0}^4\binom{mL}{k}\right)
+   \left(\sum_{k=0}^n\binom{(m-1)L}{k}\right).
+\]
+\bi{Given source and vertical choices all horizontal
+bits are forced from the left, also in a partial product.
+Thus before taking logs every coefficient is a nonnegative
+integer at most $C$. Storing the powers of $r$ as digits
+in base $2^{\lfloor\log_2 C\rfloor+1}$ causes no carries.
+Truncation discards high digits only. After unpacking
+use integer series division by $P_0$ with constant one.
+With $U=P_1/P_0$, $V=2P_2/P_0-U^2$, we get}
+{给定场源和竖边选择，从左端起所有横边就都确定，部分乘积也满足同样的计数界。因此在取对数前，各系数均是至多 $C$ 的非负整数。将 $r$ 的各次系数存成以 $2^{\lfloor\log_2 C\rfloor+1}$ 为底的各位，不发生进位。截断只舍去高位。解包后以常数项一的 $P_0$ 作整系数级数除法。置 $U=P_1/P_0$、$V=2P_2/P_0-U^2$，则}
+\[
+ \log\mathcal P=\log P_0+U z^2+\tfrac12 V z^4+O(z^6),
+ \qquad z=H-H^3/3+O(H^5).
+\]
+\bi{The second and fourth derivatives are therefore $2U$
+and $12V-16U$. Take the two backward differences using
+widths $a,a+1$ and heights $n,n+1$, and add $1,-2$
+respectively from the independent site log.}
+{故二阶和四阶导数分别为 $2U$ 及 $12V-16U$。在宽 $a,a+1$ 和高 $n,n+1$ 上作两次后向差分，最后由独立格点对数分别加回 $1,-2$。}
+
+\bi{For reconstruction use $Q$ with exponent $b+2j-1$ at
+one and $(b-1)_+$ at minus one. For $q\ge3$ in the first
+response use zero for even $q$ or $d=b-(q^2-1)/2<0$,
+otherwise $d+1$ reduced by one for odd $d<q$.
+For the fourth derivative use Corollary~\ref{cor:physical-four}
+without the extra improvement at $(q,b)=(3,5)$.
+For $D=\deg Q$ we have
+$r^D Q(1/r)=(-1)^{b+2j-1}Q(r)$ because only $\mathcal C_1$
+is antireciprocal. Thus by \eqref{eq:physical-inverse}
+the numerator $QA_{b,j}$ is palindromic in the box
+$0,\ldots,D$. It takes only $\lfloor D/2\rfloor+1$
+initial coefficients to recover it. For $n=12$ we have
+maximum $D=46,72$ in the two cases. Set $a=39$, three
+orders beyond the required 36. Re-expansion matches all
+computed entries and both $13$ by $13$ overlaps are symmetric.}
+{重建时分母 $Q$ 在一点取指数 $b+2j-1$，在负一点取 $(b-1)_+$。对 $q\ge3$ 的线性响应，当 $q$ 为偶数或 $d=b-(q^2-1)/2<0$ 时取零，其余取 $d+1$，若 $d$ 为小于 $q$ 的奇数再减一。对四阶导数用推论\ref{cor:physical-four}，不采用 $(q,b)=(3,5)$ 的额外改进。令 $D=\deg Q$，因只有 $\mathcal C_1$ 反互反，故 $r^D Q(1/r)=(-1)^{b+2j-1}Q(r)$。于是由式\eqref{eq:physical-inverse}，分子 $QA_{b,j}$ 在次数框 $0,\ldots,D$ 中回文，只需前 $\lfloor D/2\rfloor+1$ 个系数即可恢复。对 $n=12$，两种情形的最大 $D$ 分别为 $46,72$。取 $a=39$，比所需的 36 阶多算三阶。再展开与所算全部条目一致，两块 $13$ 行 $13$ 列的重叠区均对称。}
+
+\bi{File \texttt{data/spin12.json} lists $N,D$ as ascending
+coefficient arrays for the numerator and denominator before
+reduction. Each row is indexed by $j,b$. Exact division
+by the allowed cyclotomic factors in \texttt{spin\_refine.py}
+gives the following reduced degrees.}
+{文件 \texttt{data/spin12.json} 中的 $N,D$ 分别按升幂存放约分前的分子、分母系数数组。行索引为 $j,b$。程序 \texttt{spin\_refine.py} 用允许的分圆因子作精确长除，得到以下最简分母次数。}
+\begin{center}
+\small
+\begin{tabular}{c*{13}{r}}
+\toprule
+$b$ &0&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$\chi_2$&1&2&4&4&10&8&18&20&26&28&34&36&46\\
+$\chi_4$&3&4&6&6&14&14&24&24&36&38&52&50&72\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Relative to the sharper physical bounds there are two
+extra cancellations, one $\mathcal C_4$ at $(j,b)=(2,7)$
+and one $\mathcal C_5$ at $(2,11)$. These statements refer
+to this finite table. At total degree at most 25 one
+direction always has degree at most 12, so symmetry recovers
+the entire isotropic series in this range. Substituting
+$r=s=\tanh\beta$ via $t'=1-t^2$, $t(0)=0$, gives agreement
+with Butera and Comi \cite[Secs.~IV, VI]{ButeraComi} on all
+26 printed coefficients of the second derivative and all
+24 of the fourth for the square lattice at spin $1/2$.
+The comparison uses rational numbers including the constant
+terms.}
+{相对改进的物理界还有两处额外约分，$(j,b)=(2,7)$ 处少一个 $\mathcal C_4$，$(2,11)$ 处少一个 $\mathcal C_5$。这是这张有限表中的比较。总次数至多为 25 时至少有一个方向次数不超过 12，故由对称性可恢复此范围的全部各向同性级数。用 $t'=1-t^2$、$t(0)=0$ 代入 $r=s=\tanh\beta$，与 Butera 和 Comi \cite[第四、六节]{ButeraComi} 中正方格自旋 $1/2$ 的二阶导数 26 项和四阶导数 24 项全部一致。比较使用包含常数项的精确有理数。}
