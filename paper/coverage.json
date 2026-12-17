@@ -347,6 +347,50 @@
     ],
     "scope": "Two padding limits reconstruct the irreducible triple. Finite word sets bound pressure from above. / 两种补零极限重建不可约三元组。有限字集给出压强上界。"
   },
+  "199": {
+    "state": "integrated",
+    "targets": [
+      "lem:run-local",
+      "thm:run-atom",
+      "prop:run-kernel",
+      "thm:renewal",
+      "prop:run-cheb"
+    ],
+    "scope": "Boundary moments, the isolated atom, convergence past the positive root, truncation inequalities and the Chebyshev bound. / 边界矩、孤立原子、正根外的收敛余量、截断不等式和 Chebyshev 界。"
+  },
+  "200": {
+    "state": "integrated",
+    "targets": [
+      "lem:run-path",
+      "thm:run-leading",
+      "eq:run-covers",
+      "eq:run-coeff",
+      "eq:run-leading"
+    ],
+    "scope": "Shortest endpoint paths, interval covers, the tie at length four and the leading error at every fixed cutoff. / 端点最短路径、区间覆盖、长度四时的同阶贡献和任意固定截断的首项。"
+  },
+  "201": {
+    "state": "corrected",
+    "targets": [
+      "thm:run-matrix",
+      "app:runs",
+      "eq:run-crt",
+      "ex:run-cancel",
+      "eq:run-direct",
+      "eq:run-widths"
+    ],
+    "scope": "The old verifier rejected vanishing leading residues. Corrected at q=1/10 modulo 29. Replay leaves all 24 stored ratios at q=1/2 unchanged. / 原程序误拒首项模素数消失的情形。用 q=1/10、模 29 修订核验。q=1/2 的 24 组原数据重算不变。"
+  },
+  "202": {
+    "state": "integrated",
+    "targets": [
+      "lem:run-local",
+      "thm:run-atom",
+      "eq:run-strip",
+      "thm:renewal"
+    ],
+    "scope": "Finite strip proof of the atom and root, independent of the compact equations and variational hierarchy. / 仅用有限条带证明谱原子和正根，不依赖紧算子方程与变分层级。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

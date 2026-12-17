@@ -6,9 +6,10 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 35 |
+| Derivation in manuscript / 已收入推导 | 38 |
 | Subsumed by another argument / 已合并 | 1 |
-| Pending treatment / 待整理 | 263 |
+| Superseded with explanation / 已修订 | 1 |
+| Pending treatment / 待整理 | 259 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -259,10 +260,10 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 196 | 一个标量函数的角向递推与压强读数 | Derivation in manuscript / 已收入推导 | [thm:angular](paper/sections/angular.tex#L26) [eq:angular-Z](paper/sections/angular.tex#L81) [eq:angular-tail](paper/sections/angular.tex#L39) [eq:angular-slope](paper/sections/angular.tex#L46) [app:angular](paper/appendices/series.tex#L86) Finite sector identity, analytic uniqueness, the slope and truncation bounds with arithmetic checks. / 有限扇区恒等式、解析唯一性、斜率和截断界及算术核验。 |
 | 197 | 从角向标量方程读出压强的孤立极点和下一谱端 | Derivation in manuscript / 已收入推导 | [lem:word-trace](paper/sections/kernels.tex#L13) [lem:letter-gap](paper/sections/kernels.tex#L73) [thm:ang-pole](paper/sections/kernels.tex#L115) [eq:ang-rate](paper/sections/kernels.tex#L122) [eq:ang-moment](paper/sections/kernels.tex#L148) The leading pole and exact error ratio for the half-row spectral edge. No bulk correlation identification is made. / 首极点与半行谱端给出的精确误差比，未与体内关联长度等同。 |
 | 198 | 由标量函数的两个取值方式构造基本三元组 | Derivation in manuscript / 已收入推导 | [lem:word-padding](paper/sections/kernels.tex#L187) [thm:kernel-reconstruct](paper/sections/kernels.tex#L225) [eq:kernel-gram](paper/sections/kernels.tex#L266) [eq:kernel-pressure](paper/sections/kernels.tex#L247) [eq:kernel-test](paper/sections/kernels.tex#L290) Two padding limits reconstruct the irreducible triple. Finite word sets bound pressure from above. / 两种补零极限重建不可约三元组。有限字集给出压强上界。 |
-| 199 | 连续正边界事件的孤立谱点与单个正根 | Pending treatment / 待整理 |   |
-| 200 | 端点绕行与正根截断的全部首项 | Pending treatment / 待整理 |   |
-| 201 | 连续边界概率的矩阵列算法与有理数求根 | Pending treatment / 待整理 |   |
-| 202 | 正根方程的短证明与有限条带复核 | Pending treatment / 待整理 |   |
+| 199 | 连续正边界事件的孤立谱点与单个正根 | Derivation in manuscript / 已收入推导 | [lem:run-local](paper/sections/runs.tex#L25) [thm:run-atom](paper/sections/runs.tex#L110) [prop:run-kernel](paper/sections/runs.tex#L214) [thm:renewal](paper/sections/runs.tex#L259) [prop:run-cheb](paper/sections/runs.tex#L314) Boundary moments, the isolated atom, convergence past the positive root, truncation inequalities and the Chebyshev bound. / 边界矩、孤立原子、正根外的收敛余量、截断不等式和 Chebyshev 界。 |
+| 200 | 端点绕行与正根截断的全部首项 | Derivation in manuscript / 已收入推导 | [lem:run-path](paper/sections/runs.tex#L73) [thm:run-leading](paper/sections/runs.tex#L350) [eq:run-covers](paper/sections/runs.tex#L356) [eq:run-coeff](paper/sections/runs.tex#L362) [eq:run-leading](paper/sections/runs.tex#L371) Shortest endpoint paths, interval covers, the tie at length four and the leading error at every fixed cutoff. / 端点最短路径、区间覆盖、长度四时的同阶贡献和任意固定截断的首项。 |
+| 201 | 连续边界概率的矩阵列算法与有理数求根 | Superseded with explanation / 已修订 | [thm:run-matrix](paper/sections/runs.tex#L416) [app:runs](paper/appendices/runs.tex#L1) [eq:run-crt](paper/appendices/runs.tex#L14) [ex:run-cancel](paper/appendices/runs.tex#L32) [eq:run-direct](paper/appendices/runs.tex#L96) [eq:run-widths](paper/appendices/runs.tex#L108) The old verifier rejected vanishing leading residues. Corrected at q=1/10 modulo 29. Replay leaves all 24 stored ratios at q=1/2 unchanged. / 原程序误拒首项模素数消失的情形。用 q=1/10、模 29 修订核验。q=1/2 的 24 组原数据重算不变。 |
+| 202 | 正根方程的短证明与有限条带复核 | Derivation in manuscript / 已收入推导 | [lem:run-local](paper/sections/runs.tex#L25) [thm:run-atom](paper/sections/runs.tex#L110) [eq:run-strip](paper/sections/runs.tex#L141) [thm:renewal](paper/sections/runs.tex#L259) Finite strip proof of the atom and root, independent of the compact equations and variational hierarchy. / 仅用有限条带证明谱原子和正根，不依赖紧算子方程与变分层级。 |
 | 203 | 从连续正边界事件精确读出平面逆关联长度 | Pending treatment / 待整理 |   |
 | 204 | 贴边关联在体衰减率处仍可求和 | Pending treatment / 待整理 |   |
 | 205 | 正根方程的收敛半径与压力截断的精确衰减率 | Pending treatment / 待整理 |   |

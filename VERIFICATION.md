@@ -291,6 +291,46 @@ derives the operations. The entrywise kernels are available through
 `Angular(Y).kernels(n, w, v)`, with Y = q² a rational number,
 n the order and w and v ordinary strings of zeros and ones.
 
+## Runs of plus spins
+
+~~~sh
+python scripts/check_boundary.py --quick
+python scripts/test_boundary.py -v
+python scripts/check_boundary.py
+~~~
+
+At q = 1/2 the full check regenerated all five fields of the
+[saved ratios](data/corner_boundary23.json) including the dimensions at
+each step. Four primes with a 94-bit product lift the coefficients and
+one more checks them. The final dimension in all fields is 15. All 24
+ratios through degree 23 matched the original data. The quick check
+skips generating the residues. Both modes check the lift, renewal
+identity, predicted leading terms, positive root substitution as a
+formal series, the pressure comparison through degree 23 and all
+[reported enclosures](output/checks/boundary.json).
+
+Six tests passed. These include low-order comparison with the angular
+recursion, exact enumeration of interval covers up to length five,
+rejection of changed residues and numerators, and the case when
+rounding reduces the lower bound on the atom weight to zero. At
+X = 1/4, 1/2, 9/10 the two pressure intervals from boundary runs
+contain the interval computed using 47 moments at the same coupling.
+The pinned strip check uses floating point and widths two to five at
+three parameter pairs. The proof of isolation in the infinite limit
+is in the [manuscript](paper/sections/runs.tex).
+
+**Correction.** The previous leading-order test required exact equality
+of real and modular orders. At q = 1/10 modulo 29 the two contributions
+to the sixth-degree term of the fourth renewal coefficient cancel.
+The verifier checks the residue of that coefficient and absence of
+earlier terms. The seventh-degree residue is nine. The test compares
+all computed entries through degree seven with rational reduction.
+The [worked example](paper/appendices/runs.tex) shows the cancellation.
+
+To reproduce one enclosure use `python scripts/corner_root.py --x 9/10`.
+For a fresh file use
+`python scripts/corner_boundary.py --q 1/2 --k 12 --check --save recomputed23.json`.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -321,6 +361,10 @@ PDFs rendered identically to the stored versions at the resolution above.
 The independent checkout of `23d4649` passed the concordance, both builds
 with 244 labels and fourteen references, and all six half-row tests. All
 pages rendered identically to their committed counterparts at 980 pixels.
+
+The independent clone of `d349ae2` passed both builds with 272 labels
+and fourteen references. The concordance, six scalar tests and both
+angular examples passed. All pages rendered identically at 980 pixels.
 
 ## Concordance
 
@@ -367,5 +411,11 @@ mathematical correctness of a proof.
 独立检出 `23d4649` 后，对照表、两版论文编译和六项半行测试均通过。244 个标签和 14 条文献相符。两版逐页渲染一致。
 
 角向标量递推的六项测试通过。核验涵盖 X = 7/15 时从一阶和二阶方角分别扩张一步，对长度不超过三的所有字直接枚举并作级数除法至三阶，以及选定字的额外补零检验。另一个三原子示例只验误差分子的恒等式。q = 3/5 处生成系数后再读取压强表，有理数七阶、模 1000003 十阶均吻合。第十阶系数乘十的余数为 981082。程序缓存子集和，高阶时内存需求增长很快。
+
+独立检出 `d349ae2` 后，两版论文各有 272 个标签、14 条文献。对照表、六项角向测试及有理数和模素数两次递推均通过，逐页渲染一致。
+
+连续正边界概率的完整复算在 q = 1/2 处重新生成五个素数域的数据及逐步维数。前四个素数乘积为 94 位，另加一个素数核对，各域最终维数均为 15。24 个概率比的 23 阶系数与原件一致。快速模式跳过生成余数。两种模式都核验居中重建、更新恒等式、首项、正根形式代回、压强表比较及三个实场参数的区间。六项测试通过，包括与角向递推的低阶比较、枚举至长度五的区间覆盖、篡改数据检出、原子权重下界向下舍入至零、模素数首项抵消及有限条带检验。条带部分在三组参数、宽度二至五使用浮点数。三个实场参数下，两种边界压强区间都包含同一耦合处 47 阶矩给出的区间。
+
+**核验程序修订**  原检查要求实数和模素数的首项阶数完全相同。当 q = 1/10、模 29 时，第四个更新系数的两个六阶贡献抵消，七阶余数为九。修订后直接核对预测阶的余数并检查更低阶为零。有理数约化与模素数计算至七阶逐项相符。q = 1/2 的已存数据不受影响。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

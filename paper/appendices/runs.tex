@@ -1,0 +1,120 @@
+\section{\bi{Boundary probability certificates}{边界概率证书}}\label{app:runs}
+\subsection{\bi{Reconstructing conditional probabilities}{重建条件概率}}
+\bi{Write $R_j^{\rm cond}=1/r_j=u_j/u_{j+1}$ to distinguish
+it from the angular ratio in \eqref{eq:ang-two}. The series is
+a quotient of two pinned polynomials with unit constant terms.
+By \eqref{eq:poly}, their coefficients at degree $i$ are integral
+polynomials in $Y$ of degree at most $2i$. In the recursion
+for division the products at degrees $l,i-l$ have degree
+at most $2l+2(i-l)=2i$. Coefficient stabilization gives the
+same property for $R_j^{\rm cond}$. Also \eqref{eq:run-local}
+and Cauchy's estimate give $|[x^i]R_j^{\rm cond}|\le\gamma_j$
+for $i\ge1$. For reduced $Y=A/B$ it follows that}
+{记 $R_j^{\rm cond}=1/r_j=u_j/u_{j+1}$，以区别于式\eqref{eq:ang-two}中的角向比值。此级数为两份常数项为一的固定边界多项式之商。由式\eqref{eq:poly}，它们第 $i$ 阶系数均为 $Y$ 的整系数多项式，次数至多 $2i$。在除法递推中，$l$ 阶与 $i-l$ 阶相乘，次数至多为 $2l+2(i-l)=2i$。由系数稳定性，$R_j^{\rm cond}$ 也有此性质。又由式\eqref{eq:run-local}及 Cauchy 估计，$i\ge1$ 时 $|[x^i]R_j^{\rm cond}|\le\gamma_j$。故对既约 $Y=A/B$ 有}
+\begin{equation}\label{eq:run-crt}
+ B^{2i}[x^i]R_j^{\rm cond}\in\Z\cap[-B^{2i},B^{2i}] .
+\end{equation}
+\bi{Determine these integers for $i<2k$ from distinct usable
+primes with product greater than $2B^{2(2k-1)}$ by centered
+Chinese remaindering. Two candidates in the indicated interval
+cannot differ by a nonzero multiple of that product. We also
+check a further prime. The divisibility and Gram conditions of
+Section~\ref{sec:words} apply in each field. From these ratios
+one recovers $u_0=1$, $u_{j+1}=u_j/R_j^{\rm cond}$, then
+\eqref{eq:renewal}. For $j=2k-1$ the translation count of
+Lemma~\ref{lem:run-local} implies
+$R_j^{\rm cond}=J\bmod x^{2k}$. By \eqref{eq:run-leading},
+$f_i=0\bmod x^{2k}$ for $i>2k$, so substitution in
+$H_{2k}(R_{2k-1}^{\rm cond})=1\bmod x^{2k}$ checks the root
+equation to this precision.}
+{对 $i<2k$，取互异的可用素数使乘积大于 $2B^{2(2k-1)}$，用中国剩余定理取居中代表恢复这些整数。所列区间内的两个候选值之差不可能是该乘积的非零倍数。另加一个素数核对。每个域都要满足第\ref{sec:words}节的整除和 Gram 条件。由这些比值依次求 $u_0=1$、$u_{j+1}=u_j/R_j^{\rm cond}$，再用式\eqref{eq:renewal}。当 $j=2k-1$ 时，由引理\ref{lem:run-local}的平移计数知 $R_j^{\rm cond}=J\bmod x^{2k}$。由式\eqref{eq:run-leading}，对 $i>2k$ 有 $f_i=0\bmod x^{2k}$，故将系数代回 $H_{2k}(R_{2k-1}^{\rm cond})=1\bmod x^{2k}$ 即可核验该精度的正根方程。}
+
+\begin{example}\label{ex:run-cancel}
+\bi{A check of the leading term in positive characteristic
+must allow its coefficient to vanish. At $n=4$ the two terms
+of \eqref{eq:run-coeff} sum to
+$Y^4 a_{\rm p}^3(Y^2+(1-Y)^2)$.
+For $q=1/10$ modulo $29$ one has $q=3$, $Y=9$ and
+$9^2+(-8)^2=145=5\cdot29$. Thus the real order six is
+not preserved. The degree-seven coefficient reduces to nine.
+The verifier checks zeros below the predicted degree and the
+predicted coefficient at that degree, allowing zero. A test
+compares the full rational and modular outputs through seven.
+This correction to the verifier leaves the data at $q=1/2$
+below unchanged.}
+{在正特征下核验首项须允许该项系数变为零。当 $n=4$ 时，式\eqref{eq:run-coeff}两项之和为 $Y^4 a_{\rm p}^3(Y^2+(1-Y)^2)$。取 $q=1/10$，模 $29$ 有 $q=3$、$Y=9$，且 $9^2+(-8)^2=145=5\cdot29$。故实数上的六阶首项消失。七阶系数则约化为九。修订后的程序检查预测阶数以下均为零，再检验该阶系数的具体值，允许取零。测试将有理数与模素数的完整输出逐项比较到七阶。下文 $q=1/2$ 的数据不受此次核验程序修订的影响。}
+\end{example}
+
+\subsection{\bi{Two enclosures from the same input}{同一数据给出的两种区间}}
+\bi{Given coefficients through degree $2k-1$, evaluate each
+$R_j^{\rm cond}$ with the geometric remainder
+$\gamma_j X^{2k}/(1-X)$. Independently apply the disk recursion
+\eqref{eq:schur} directly to the Schur function $C_j/\gamma_j$.
+Its coefficients through degree $2k-2$ are known.
+Replacing the remaining function by the two values $\pm1$
+bounds the answer since the inverse maps are increasing on
+$[-1,1]$ at $X$. In the constant case use that value. Transform
+back by \eqref{eq:run-local} and intersect with the geometric
+interval and $[1,1+\gamma_j X]$. The latter bound follows
+from pinning probabilities at real activity.}
+{给定至 $2k-1$ 阶的系数，求各 $R_j^{\rm cond}$ 的值，几何余项取 $\gamma_j X^{2k}/(1-X)$。另外直接将圆盘递推\eqref{eq:schur}用于 Schur 函数 $C_j/\gamma_j$，其系数已知至 $2k-2$ 阶。逆变换在 $X$ 处对 $[-1,1]$ 单调递增，故以 $\pm1$ 代替余下函数给出两端界。若提前得到常数则取该常数。按式\eqref{eq:run-local}变回，再与几何区间及 $[1,1+\gamma_j X]$ 取交，后一个界来自实活度下固定自旋的概率。}
+
+\bi{For $2\le i\le N$ use interval division on
+$h_i=R_{i-2}^{\rm cond}/R_{i-1}^{\rm cond}-1$.
+Since $r_{i-1}\le b$, intersect with $[0,2qX^2]$ for $i=2$
+or $[0,2Y X^{i+2}]$ otherwise by \eqref{eq:run-bias}.
+Combine with $u_1=1/R_0^{\rm cond}$.
+The polynomial \eqref{eq:run-covers} has nonnegative coefficients,
+so evaluating all lower endpoints and all upper endpoints gives
+valid bounds on each $f_i$. To do this without listing the covers,
+generate $u_j$ by the product in the proof of
+Theorem~\ref{thm:run-leading} and use \eqref{eq:renewal}
+in exact arithmetic for each endpoint list. Round only the final
+coefficients outwards. Rounding the subtractions independently
+would lose the monotonicity argument.}
+{对 $2\le i\le N$，用区间除法计算 $h_i=R_{i-2}^{\rm cond}/R_{i-1}^{\rm cond}-1$。因 $r_{i-1}\le b$，由式\eqref{eq:run-bias}，$i=2$ 时与 $[0,2qX^2]$ 取交，否则与 $[0,2Y X^{i+2}]$ 取交。另有 $u_1=1/R_0^{\rm cond}$。式\eqref{eq:run-covers}的多项式系数非负，所以分别代入全部下端点和全部上端点即可得到每个 $f_i$ 的有效界。为避免枚举覆盖族，按定理\ref{thm:run-leading}证明中的乘积生成 $u_j$，再对各端点列表以精确算术使用式\eqref{eq:renewal}。只对最终系数向外舍入。若将相减步骤分别舍入，便不能直接使用上述单调性论证。}
+
+\bi{Let $H_N^\pm$ be the resulting polynomial bounds. Obtain a
+lower bound on $\alpha_0$ by repeatedly halving the positive
+exponent magnitude until at most $1/2$, using the alternating
+exponential series through an odd degree, and squaring back
+with downward rounding. This gives an upper bound $\theta^+$
+on $\theta$. In the initial interval $[1,\sup R_0^{\rm cond}]$,
+a trial $z$ with $H_N^-(z)>1$ lies above $J$.
+It lies below $J$ if either}
+{以 $H_N^\pm$ 表示所得多项式界。对 $\alpha_0$ 指数的绝对值反复减半至不超过 $1/2$，将交错指数级数截至奇数次，再逐次平方并向下舍入，便得 $\alpha_0$ 的下界，进而得到 $\theta$ 的上界 $\theta^+$。在初始区间 $[1,\sup R_0^{\rm cond}]$ 内，若试探值 $z$ 满足 $H_N^-(z)>1$，则它大于 $J$。若满足下列条件之一，它就小于 $J$，}
+\[
+ H_N^+(z)<1-(\theta^+)^{N-1}
+ \quad\bi{\text{or}}{\text{或}}\quad
+ H_N^+(z)+\frac{\theta^+}{1-\theta^+}f_N^+ z^N<1 .
+\]
+\bi{Use the second test only when $\theta^+<1$.
+These implications follow from \eqref{eq:renewal-tail} and
+monotonicity. Bisect separately for each endpoint, retaining
+only the certified side. The second method uses}
+{仅当 $\theta^+<1$ 时使用第二个检验。这些推论来自式\eqref{eq:renewal-tail}及单调性。分别对两端二分，只保留有证明的一侧。另一种方法直接使用}
+\begin{equation}\label{eq:run-direct}
+ \frac{R_{N-1}^{\rm cond}}{1+2Y X^{N+3}}\le J\le R_{N-1}^{\rm cond}
+ \qquad(N\ge2)
+\end{equation}
+\bi{from \eqref{eq:run-bias}. In both cases transform $z$ to
+$\tfrac12\log(z^2/(q^2 X))$ by rational log bounds.
+For $q=1/2$, $k=12$, $N=24$ the primes $9999991,9999973,9999971,
+9999943$ have a 94-bit product. A further check uses $9999937$.
+The final dimension is 15 in each field. All 24 ratios were
+reconstructed through degree 23. At 104 bits the pressure widths
+are bounded above as follows.}
+{它来自式\eqref{eq:run-bias}。两种方法最后都用有理数对数界将 $z$ 变成 $\tfrac12\log(z^2/(q^2 X))$。当 $q=1/2$、$k=12$、$N=24$ 时，素数 $9999991,9999973,9999971,9999943$ 的乘积为 94 位，另用 $9999937$ 核对。各域上的最终维数均为 15。全部 24 个比值已恢复至 23 阶。使用 104 位精度，压强区间的全宽有如下上界。}
+\begin{equation}\label{eq:run-widths}
+\begin{array}{c|cc}
+ X&\bi{\text{renewal root}}{\text{更新方程正根}}&
+ \bi{\text{last conditional ratio}}{\text{末个条件比值}}\\\hline
+ 1/4&5.14\cdot10^{-14}&1.61\cdot10^{-15}\\
+ 1/2&7.53\cdot10^{-7}&2.89\cdot10^{-8}\\
+ 9/10&0.158&0.057
+\end{array}
+\end{equation}
+\bi{The comparison uses common input data. The widths bound
+the specified finite calculation and do not imply a uniform
+advantage for either method at other parameters.}
+{两种方法共用输入数据。这些宽度针对指定的有限计算，无法据此断言任一方法在其他参数下一致占优。}

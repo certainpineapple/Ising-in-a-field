@@ -9,6 +9,7 @@ later consequences drawn in the manuscript.
 | T. D. Lee and C. N. Yang, [Statistical Theory of Equations of State and Phase Transitions. II. Lattice Gas and Ising Model](https://doi.org/10.1103/PhysRev.87.410) | Circle theorem and the complex-field setting for the ferromagnetic partition function. |
 | J. Borcea and P. Brändén, [Lee–Yang Problems and the Geometry of Multivariate Polynomials](https://arxiv.org/pdf/0810.1007#page=5) | The finite-variable contraction used in Lee–Yang theory. We use a proof for the open unit disk. |
 | D. Gamarnik and D. Katz, [Sequential cavity method for computing free energy and surface pressure](https://arxiv.org/abs/0807.1551) | Thermodynamic growth from local marginals in a modified sublattice. The specific step equation and its coefficient selection require their own argument. |
+| J.-J. Duchamps, J. Pitman and W. Tang, [Renewal sequences and record chains related to multiple zeta sums](https://www.columbia.edu/~wt2319/Renewalseq.pdf#page=13) | Section 4, equations (4.4)–(4.5), reviews Kaluza's criterion for a log-convex sequence to be a renewal sequence. We derive nonnegativity and a radius bound directly from a spectral projection. |
 | OpenAI, [Arithmetic tensor geometry, “Integrating the cut bounds”](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L483-L511) | Motivation for averaging a cost over cuts. That argument integrates logarithmic ranks over projected thresholds. Here we average monomial degrees of minors over discrete paths. |
 | K. Okunishi, Y. Hieida and Y. Akutsu, [Universal asymptotic eigenvalue distribution of density matrices and the corner transfer matrices in the thermodynamic limit](https://arxiv.org/abs/cond-mat/9810239) | The log-squared scale for integrable examples and numerical evidence in other models. The finite-field estimates here require separate bounds. |
 | G. Pisier, [Operator spaces and similarity problems, p. 440](https://emis.de/ft/10109#page=12) | Matrix norms defining the operator Hilbert space. The specific linear map and the thermodynamic formula are derived here. |
@@ -32,3 +33,5 @@ Baxter 用最大遗漏本征值估计截断误差，Chan 讨论硬方块模型�
 Schur 递推是有界解析函数的经典方法。本文将其用于实系数正实部函数，给出同一组矩对磁化和压强的联合限制。
 
 Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文所用的列映射值域条件和直和分类在正文中单独证明。
+
+连续边界事件的概率与压强之间的联系可对照 Gamarnik 和 Katz 的局部边缘概率方法。Duchamps、Pitman 和 Tang 第四节回顾 Kaluza 的对数凸判据。本文用压缩算子的谱界直接证明更新系数非负并给出收敛半径下界。

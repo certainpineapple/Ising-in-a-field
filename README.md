@@ -57,6 +57,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   every pressure coefficient. Its [first pole and two word kernels](paper/sections/kernels.tex)
   recover the growth rate and the irreducible triple. The
   [coefficient code](scripts/corner_scalar.py) needs no spectral input.
+- [Runs of plus spins](paper/sections/runs.tex) give a scalar renewal equation
+  with a positive root strictly inside its disk of convergence. A finite strip
+  proof is included. The [arithmetic appendix](paper/appendices/runs.tex)
+  explains the [24 probability ratios](data/corner_boundary23.json) and
+  [two ways to bound the pressure](output/checks/boundary.json).
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
@@ -83,5 +88,7 @@ obstructions. The project does not claim a closed-form solution of the general f
 [归一化半行方程](paper/sections/half.tex)的解在换基和整体符号意义下唯一。[三个紧算子的三次方程](paper/sections/cubic.tex)用四次方迹表示压强与磁化。分类需要列映射的值域稠密，删去这一条件会出现压强严格偏低的解。
 
 [有限字上的标量方程](paper/sections/angular.tex)逐阶给出压强系数。[首极点和两个核](paper/sections/kernels.tex)可以恢复增长率与不可约三元组。[系数程序](scripts/corner_scalar.py)的输入不含谱数据。
+
+[连续正边界事件](paper/sections/runs.tex)给出标量更新方程，其正根严格落在收敛圆内。正文附有限条带证明。[计算附录](paper/appendices/runs.tex)说明如何重建 [24 个概率比](data/corner_boundary23.json)，列出[两种压强区间](output/checks/boundary.json)及模素数时首项抵消的核验修订。
 
 [研究记录对照表](RECORDS.md)覆盖全部 299 份原始记录。论文和附录按数学问题组织。每项结论以正文写明的量词、假设和证明为准。尚待整理的记录不作为已证明的结果。项目没有宣称已经得到一般有场问题的闭式解。
