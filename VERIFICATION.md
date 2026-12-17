@@ -448,6 +448,30 @@ to each approximation's own limiting amplitude. The floating report includes
 The two-mode deviation at field 1e-72 is about 4.33e-15. The three-mode
 formula passes a tolerance of 1e-22 against its own limit there.
 
+## Noncritical field intervals
+
+```sh
+python scripts/check_phases.py
+python scripts/test_phases.py -v
+```
+
+The [uniform estimates](output/checks/phases.json) use rational arithmetic
+for the ten couplings, including all admissible cuts on the denominator-100
+grid. The two free squares use radii four and five. The reported errors
+are upper bounds with the true quantity as denominator. At q = 1/2,
+the bound for magnetization exceeds two. The field is unrestricted except
+that it must be real and nonzero. The table makes no uniformity assertion
+in temperature.
+
+Five tests passed. These include enumeration of all 512 configurations
+of the 3 by 3 free square at three couplings and an endpoint test at
+q = 9/10. At q = 21/50 a radius-one square fails to yield an upper bound,
+as detected by the program. The tests also check agreement with direct
+inversion at twelve parameter pairs, construction from the degree-five
+sweep with no table reads, and the two extreme cuts at both
+y = 2^(-130) and y = 1 − 2^(-90). The uniform calculation and the
+square transfer use the standard library. The separate sweep test needs NumPy.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -504,6 +528,11 @@ A clean clone of `87e5391` passed the concordance, four reconstruction
 tests, the complete sample replay and the degree-13 rectangle calculation.
 The two editions had 370 common labels and 23 references. All rendered
 pages matched the published versions.
+
+A clean clone of `5f86cd3` passed the concordance, all three critical
+tests and the exact and floating parts of the critical report. The two
+builds had 389 common labels and 24 references. Their rendered pages
+matched the published versions.
 
 ## Concordance
 
@@ -576,5 +605,9 @@ mathematical correctness of a proof.
 独立检出 `87e5391` 后，对照表、四项重建测试、全部样本的重放及矩形法的 13 阶计算通过。重建的两版稿件有 370 个共同标签、23 条文献，逐页渲染一致。
 
 [临界计算报告](output/checks/critical.json)分列有理证书与浮点结果。四个 46 阶补项方程的尾系数与主二项式系数之比下界均超过 0.2423，各自的极限振幅用整数十五次幂比较给出区间。两项情形另用二阶行列式复核。三项测试通过，含导数、系数匹配和小场极限。另附 24 组浮点求值及四组纯幂对照。符号部分仅需标准库，浮点检验使用 mpmath 1.3.0。这些检验没有给出 46 阶近似相对于物理真值的误差界。
+
+独立检出 `5f86cd3` 后，对照表、三项临界测试、有理与浮点报告均通过。重建的两版稿件有 389 个共同标签和 24 条文献，逐页渲染一致。
+
+[非临界区间报告](output/checks/phases.json)包含十组固定温度的全场误差界和两个自由方盒的端点数据。五项测试通过。三组耦合下分别枚举三乘三方盒的全部 512 个构型，在 q = 21/50 时识别出半径一的方盒无法给出上界。另比较十二组参数下的直接反演与分段区间，从五阶扫描禁读原表求值，并检验两个极端切分点与极强、极弱两种外场。表内相对误差以真值作分母，q = 1/2 的磁化误差上界超过二。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

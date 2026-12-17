@@ -496,6 +496,17 @@
     ],
     "scope": "Two powers and a uniform real-field limit. The certified finite root has no proved field-uniform numerical accuracy at 46. / 双分数幂与全实场一致极限。46 阶证书给出正根唯一性，未给出该阶一致误差的数值。"
   },
+  "213": {
+    "state": "integrated",
+    "targets": [
+      "thm:opposite",
+      "prop:free-chi",
+      "eq:uniform-E",
+      "thm:phase-uniform",
+      "app:phases"
+    ],
+    "scope": "Noncritical, fixed-temperature bounds uniform over nonzero real fields. Includes the free-square endpoint and ten rational cases. / 非临界固定温度下对所有非零实场一致的界，包括自由方盒的端点和十组有理参数。"
+  },
   "214": {
     "state": "integrated",
     "targets": [

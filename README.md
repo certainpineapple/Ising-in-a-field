@@ -32,6 +32,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   of exponents. The [finite sign calculation](paper/appendices/critical.tex)
   proves uniqueness for [four degree-46 completions](output/checks/critical.json).
   Their limiting amplitudes belong to the individual approximations.
+- [Noncritical uniform bounds](paper/sections/phases.tex) use a free square
+  for the high-temperature susceptibility and the spontaneous magnetization
+  at low temperature. [Ten estimates](output/checks/phases.json) cover every
+  nonzero real field at their respective fixed temperatures.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -104,6 +108,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [临界系数](paper/sections/critical.tex)一节由已有的实轴磁化定理推导逐项渐近和各固定阶差分的最终符号。这里没有给出符号开始稳定的阶数。
 
 [临界代数近似](paper/sections/completion.tex)对每组固定的指数给出正实场上的一致相对收敛。[有限阶符号检验](paper/appendices/critical.tex)证明[四种 46 阶近似](output/checks/critical.json)各有唯一正根。振幅区间分别对应四个近似方程。
+
+[非临界一致界](paper/sections/phases.tex)在高温用自由方盒夹住磁化率，在低温用自发磁化确定端点。[十组误差上界](output/checks/phases.json)分别对指定温度下的全部非零实场成立。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

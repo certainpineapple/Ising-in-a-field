@@ -32,7 +32,11 @@ The critical coupling uses the square-lattice result of [Beffara and Duminil-Cop
 
 [Caselle and Hasenbusch, Table 5](https://arxiv.org/pdf/hep-th/9911216#page=19) give the field-theory prediction used for comparison of critical magnetization amplitudes in lattice units. The linear systems and the rational sign certificates use no such value.
 
+[Yang's spontaneous magnetization](https://doi.org/10.1103/PhysRev.85.808) fixes the ordered endpoint. The free-square argument is a cut inequality in the tradition of [Simon](https://doi.org/10.1103/PhysRevLett.44.547) and [Lieb](https://doi.org/10.1007/BF01982712). The manuscript gives a coloring argument that includes targets inside the cut, and obtains the susceptibility limit using finite-volume concavity.
+
 ## 中文说明
+
+低温端点取自 Yang 的自发磁化公式。高温自由方盒所用的切割不等式与 Simon 和 Lieb 的工作相关。本文给出包含切割内部点的图着色证明，并用有限体积凹性确定磁化率极限。
 
 临界振幅的场论对照值来自 Caselle 与 Hasenbusch 表 5 的晶格单位。线性方程组和有理数符号证书均未用这个数值作输入。
 

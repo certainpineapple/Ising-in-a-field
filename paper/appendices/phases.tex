@@ -1,0 +1,83 @@
+\section{\bi{Finite field-uniform certificates}{对外场一致的有限证书}}\label{app:phases}
+\bi{For a rational $q=a/b$ in lowest terms, the free square transfer in
+\texttt{inverse\_phases.py} gives weight $b$ to agreement across a bond
+and $a$ to disagreement. The omitted common factor cancels in ratios.
+Let $w=2L+1$ and code a row by $w$ bits, zero for plus. A row with
+$j$ horizontal disagreements gets weight $a^j b^{w-1-j}$. Between
+successive rows apply $\left(\begin{smallmatrix}b&a\\a&b\end{smallmatrix}\right)$
+in each bit independently. Initialize the vector of weights of the
+first row to ones before multiplying in the horizontal weights.}
+{对最简分数 $q=a/b$，程序 \texttt{inverse\_phases.py} 在自由方盒中给同向键权重 $b$，反向键权重 $a$。省略的公因子在比值中相消。取 $w=2L+1$，用 $w$ 位编码一行，零表示正自旋。若一行有 $j$ 条反向横键，其权重为 $a^j b^{w-1-j}$。相邻行间逐位独立施加 $\left(\begin{smallmatrix}b&a\\a&b\end{smallmatrix}\right)$。第一行乘入横键前，权重向量各项初始化为一。}
+
+\bi{Maintain four vectors $Z,U,T,B$. The insertions in their partial
+partition sums are respectively $1$, the spin at the origin if already
+seen (otherwise $1$), that same factor times the total spin so far,
+and that same factor times the total spin weighted by the number of
+edges exiting the entire square. Initially $Z=U=1$ entrywise and
+$T=B=0$. Apply the vertical transfer to all four vectors. For a new
+row let $c$ be its horizontal weight, $s$ its spin sum, $b_*$ its
+exit-weighted spin sum, and $\epsilon$ the central spin on the middle
+row or one otherwise. The update is}
+{保留 $Z,U,T,B$ 四个向量。对应的部分配分和中依次插入一、已经过的原点自旋（尚未经过时取一）、同一因子乘已处理的总自旋，以及同一因子乘按整个方盒出界边数加权的已处理自旋和。初值为逐项 $Z=U=1$ 和 $T=B=0$。四个向量均作纵向转移。对新行记横键权重为 $c$，自旋和为 $s$，出界边加权自旋和为 $b_*$，在中间行取 $\epsilon$ 为中心自旋，其余行取一。更新为}
+\[
+ (Z,U,T,B)\ \longmapsto\
+ \big(cZ,c\epsilon U,c\epsilon(T+sU),c\epsilon(B+b_* U)\big).
+\]
+\bi{Each identity follows by adding the new row's contribution to the
+corresponding insertion. In particular a corner spin is counted twice
+in $b_*$. After the last row sum each vector over all row states.
+By spin reversal the sum of $U$ vanishes. Dividing the totals of $T,B$
+by the total of $Z$ and multiplying the second quotient by $\tanh K$
+gives $S_L,B_L$. At $q=9/10$, $L=5$, equation \eqref{eq:finite-chi}
+gives an interval contained in $[1.24991279,1.24991300]$ and containing
+the smaller interval of Appendix~\ref{app:chi}. At $q=1/2$, $L=4$ it
+gives $[10.22913,20.21891]$ rounded outwards.}
+{各式都来自把新行贡献加到相应插入量。特别地，角点自旋在 $b_*$ 中计两次。最后一行后，对各向量分别求和。自旋翻转保证 $U$ 的总和为零。把 $T,B$ 的总和分别除以 $Z$ 的总和，第二个商再乘 $\tanh K$，即得 $S_L,B_L$。当 $q=9/10$，$L=5$ 时，式\eqref{eq:finite-chi}给出的区间在 $[1.24991279,1.24991300]$ 内，且包含附录\ref{app:chi}中的较窄区间。当 $q=1/2$，$L=4$ 时，向外舍入得到 $[10.22913,20.21891]$。}
+
+\bi{The program \texttt{check\_phases.py} uses the first $46$ rows,
+144 bits for the coefficients and at most 8192 terms of the zero-field
+series. It tests $r=j/100$ for $j=0,\ldots,99$, including $j=100$
+only when an explicit $A<1$ permits it. At $q=1/2$ it uses the free
+square of radius four. For the other high-temperature entries use
+the intersection of the simple-path and arc bounds with $W(1)\le J_0$.
+At low temperature use two outward square roots of
+$1/(1-(2q/(1-q^2))^4)$. Minimize $e$ over the tested cuts.
+With the physical values in the denominators,
+\eqref{eq:phase-ratios} gives the two relative bounds
+$e/(1-e)$ and $2e/(1-e)$, respectively. The following are rounded up.}
+{程序 \texttt{check\_phases.py} 用前 46 行系数，系数精度取 144 位二进制，零场级数至多取 8192 项。测试 $r=j/100$，$j=0,\ldots,99$，仅在有显式 $A<1$ 时加入 $j=100$。在 $q=1/2$ 处使用半径四的自由方盒。其他高温各行取简单路径界、圆弧界及 $W(1)\le J_0$ 的交集。低温时对 $1/(1-(2q/(1-q^2))^4)$ 连作两次向外舍入的平方根。在所试切分点中取 $e$ 最小者。以物理真值为分母，式\eqref{eq:phase-ratios}给出两项相对误差界 $e/(1-e)$ 及 $2e/(1-e)$。下表向上取整。}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $r$ & $|\widehat\delta/\delta-1|$ &
+$|\widehat M/M-1|$\\
+\midrule
+$1/10$&0.85&0.0000468&0.0000936\\
+$1/5$&0.88&0.000836&0.001672\\
+$1/4$&0.88&0.002425&0.004849\\
+$1/3$&0.90&0.01407&0.02813\\
+$2/5$&0.92&0.1268&0.2535\\
+$41/100$&0.92&0.3023&0.6045\\
+$1/2$&0.95&1.050&2.099\\
+$7/10$&1&0.002959&0.005918\\
+$4/5$&1&$6.528\cdot10^{-10}$&$1.306\cdot10^{-9}$\\
+$9/10$&1&$2.036\cdot10^{-22}$&$4.071\cdot10^{-22}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{Each row holds for every $h>0$ at its stated temperature. For
+a particular $y=e^{-h}$ the code compares the target $(1-y)^2/y$
+with the junction value to choose a single piece for rational
+bisection in $z$. On a bracket $[l,u]$ in the polynomial region,
+if all $\bar b_m\ge0$ then $W_N(z)/z$ decreases. Otherwise start
+at $W_N(l)$, allow variation
+$(u-l)\sum_{m\le m_*}m(m+1)|\bar b_m|$ by differentiation, and
+divide by $[l,u]$. On the other piece use the endpoint values of
+the explicit formula. For a bracket with positive lower endpoint
+and positive derivative bound, use $[-\log u,-\log l]$ and
+\eqref{eq:phase-ratios} to enclose the physical increment and
+magnetization. Intersect with $\tanh h\le M\le1$ and also $M\ge M_0$
+at low temperature. Add $\log(J_0/q)$ for the pressure. If an interval
+contains a zero denominator, more bisection steps are needed.}
+{每一行对指定温度下所有 $h>0$ 成立。给定 $y=e^{-h}$ 时，程序将目标值 $(1-y)^2/y$ 与接合点的值比较，选定一个区段，在 $z$ 上用有理数二分。在多项式段的区间 $[l,u]$ 上，若所有 $\bar b_m\ge0$，则 $W_N(z)/z$ 递减。否则从 $W_N(l)$ 出发，求导给出变动界 $(u-l)\sum_{m\le m_*}m(m+1)|\bar b_m|$，再除以 $[l,u]$。另一段用显式公式两端的值。区间下端和导数下界均为正时，用 $[-\log u,-\log l]$ 及式\eqref{eq:phase-ratios}得到真实压强增量和磁化的区间。再与 $\tanh h\le M\le1$ 取交，低温另加 $M\ge M_0$。加回 $\log(J_0/q)$ 即得压强。若分母区间含零，则须增加二分次数。}
