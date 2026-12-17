@@ -6,10 +6,10 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 42 |
+| Derivation in manuscript / 已收入推导 | 44 |
 | Subsumed by another argument / 已合并 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 255 |
+| Pending treatment / 待整理 | 253 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -274,8 +274,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
 | 207 | 以压强为变量的单个 Laurent 方程 | Derivation in manuscript / 已收入推导 | [thm:inverse](paper/sections/inversion.tex#L15) [prop:divisibility](paper/sections/inversion.tex#L116) [eq:reverse](paper/appendices/reproducibility.tex#L36) Laurent equation, real branch, zero-field bound and integer factors. Entrywise positivity at all orders is not claimed here. / 反演、实分支、零场界和整系数因子，本节未断言全阶正性。 |
-| 208 | 高温反演方程的几何收敛与弱场区间 | Pending treatment / 待整理 |   |
-| 209 | 外部复核与高温磁化率的整数递推 | Pending treatment / 待整理 |   |
+| 208 | 高温反演方程的几何收敛与弱场区间 | Derivation in manuscript / 已收入推导 | [thm:arc](paper/sections/weak.tex#L9) [eq:sector](paper/sections/weak.tex#L19) [eq:onsager](paper/sections/weak.tex#L125) [app:weak](paper/appendices/weak.tex#L1) [app:bernstein](paper/appendices/weak.tex#L9) [app:weak-root](paper/appendices/weak.tex#L64) Geometric tail at high temperature and a computable arc for q > 1/2. / 高温几何尾界及 q > 1/2 时可算的圆弧和弱场区间。 |
+| 209 | 外部复核与高温磁化率的整数递推 | Derivation in manuscript / 已收入推导 | [prop:chi](paper/sections/weak.tex#L139) [eq:chi](paper/sections/weak.tex#L150) [app:chi](paper/appendices/weak.tex#L111) Series through 46. Comparison with the OEIS main entry covers 0–26. / 磁化率算至 46 阶，OEIS 主条目对照覆盖 0 至 26 阶。 |
 | 210 | 已知前 N 个边界矩时的最优指数速度 | Derivation in manuscript / 已收入推导 | [thm:filter](paper/sections/filter.tex#L11) [thm:moment-obstruction](paper/sections/filter.tex#L79) [prop:run-filter](paper/sections/filter.tex#L149) [ex:filter](paper/sections/filter.tex#L206) Upper bound for exact Ising moments, worst-case lower bound for a larger class and sufficient polynomial degree. / 精确 Ising 矩的上界、较大测度类的最坏下界与多项式充分次数。 |
 | 211 | 临界点反演系数的逐项渐近、差分和符号 | Pending treatment / 待整理 |   |
 | 212 | 临界温度的一列代数方程与全场一致相对收敛 | Pending treatment / 待整理 |   |

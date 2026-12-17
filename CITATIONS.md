@@ -24,7 +24,13 @@ later consequences drawn in the manuscript.
 | S. Basu, R. Pollack and M.-F. Roy, [Algorithms in Real Algebraic Geometry, Theorems 2.76, 2.77 and 2.80](https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted2.pdf#page=77) | Projection and quantifier elimination over real closed fields for the finite variational maximum and its algebraic selection. |
 | I. Schur, [Über Potenzreihen, die im Innern des Einheitskreises beschränkt sind](https://doi.org/10.1515/crll.1917.147.205) | Classical Schur parameters for analytic disk maps. The manuscript proves the real endpoint and integration bounds used here. |
 
+[Ott, Corollary 1.4](https://arxiv.org/pdf/1905.12928#page=5) supplies analyticity in the high-temperature phase. The explicit smaller sector follows from the deletion argument in the manuscript. The zero-field series uses [Onsager's expression as given by Viswanathan, equation (15)](https://arxiv.org/pdf/1411.2495#page=5).
+
+[Orrick, Nickel, Guttmann and Perk](https://arxiv.org/abs/cond-mat/0103074) give context for the length of known susceptibility series. The finite external comparison uses the [OEIS A002906 main entry](https://github.com/oeis/oeisdata/blob/main/seq/A002/A002906.seq), fields S, T and U, Git blob `93b0538d1a6db57a6309ca2144f5d2ed102d25fa`. The susceptibility in the manuscript differentiates with respect to the dimensionless field. The coefficients in this repository are obtained by inversion.
+
 ## 中文说明
+
+高温压强的解析性取自 Ott 的推论 1.4，显式扇形界由正文的删点论证给出。零场级数采用 Viswanathan 文中式 (15) 所列的 Onsager 公式。Orrick 等人的论文说明已有磁化率级数的长度。外部对照使用 OEIS A002906 主条目中 S、T、U 三行的摘要，仓库中的系数从反演方程计算。
 
 李–杨定理给出复场零点的约束。多变量收缩可在开单位圆盘上直接证明。利用修改后的子格上局部边缘概率求自由能的方法见 Gamarnik 与 Katz。OpenAI 的切割积分启发了本文对路径取平均的论证。此处每一层要控制的是子式中单项式的活度次数。角谱随序号对数平方衰减的尺度已有文献依据，文中的有场证明单独给出。
 

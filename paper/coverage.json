@@ -442,6 +442,27 @@
     ],
     "scope": "Laurent equation, real branch, zero-field bound and integer factors. Entrywise positivity at all orders is not claimed here. / 反演、实分支、零场界和整系数因子，本节未断言全阶正性。"
   },
+  "208": {
+    "state": "integrated",
+    "targets": [
+      "thm:arc",
+      "eq:sector",
+      "eq:onsager",
+      "app:weak",
+      "app:bernstein",
+      "app:weak-root"
+    ],
+    "scope": "Geometric tail at high temperature and a computable arc for q > 1/2. / 高温几何尾界及 q > 1/2 时可算的圆弧和弱场区间。"
+  },
+  "209": {
+    "state": "integrated",
+    "targets": [
+      "prop:chi",
+      "eq:chi",
+      "app:chi"
+    ],
+    "scope": "Series through 46. Comparison with the OEIS main entry covers 0–26. / 磁化率算至 46 阶，OEIS 主条目对照覆盖 0 至 26 阶。"
+  },
   "210": {
     "state": "integrated",
     "targets": [

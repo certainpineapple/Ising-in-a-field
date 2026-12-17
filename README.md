@@ -20,6 +20,10 @@ obstructions. The project does not claim a closed-form solution of the general f
 - [Boundary equation](paper/sections/boundary.tex) proves existence, uniqueness and a stopping
   rule. [Inversion](paper/sections/inversion.tex) gives a real equation of state with a
   summable tail through the zero-field endpoint.
+- [Geometric convergence at high temperature](paper/sections/weak.tex) gives
+  a zero-field susceptibility series. The [interval algorithm](paper/appendices/weak.tex)
+  yields [four field calculations](output/checks/inverse.json) including a weak-field
+  magnetization and a zero-field susceptibility.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -81,6 +85,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [中文论文](output/pdf/paper-zh.pdf)与[英文论文](output/pdf/paper-en.pdf)共用一套 TeX 源文件。当前正文给出台阶边界的解析选解、逐阶停止规则，以及以压强反演求实场状态方程的证明。计算附录区分直接枚举、有限阶递推和两份数据表之间的恒等式核验。
 
 本项目研究正方晶格最近邻铁磁模型的压强、磁化与响应函数。中心问题是怎样从局部数据出发，在一般非零均匀外场下求得具有误差控制的热力学量。[角子式的消失阶](paper/sections/cuts.tex)给出[矩形双向压缩算法](paper/sections/sweep.tex)的维数界。[实场下的角谱](paper/sections/cones.tex)一节给出上下界及中心磁化的误差。
+
+[高温反演级数](paper/sections/weak.tex)在零场端点以几何速度收敛，给出磁化率的温度展开。[区间算法](paper/appendices/weak.tex)附[四组复算数据](output/checks/inverse.json)，包括弱场磁化及零场磁化率。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

@@ -364,6 +364,26 @@ degree four and the predicted discrepancy at degree five holds exactly.
 The error bounds for 23 exact Ising moments are conditional. The saved
 degree-23 Taylor data alone cannot certify this accuracy.
 
+## Weak fields and susceptibility
+
+```sh
+python scripts/pressure_inverse.py --check
+python scripts/test_inverse.py -v
+python scripts/check_inverse.py
+```
+
+The standard library suffices. The first command transforms the pressure table
+and checks all 700 inverse entries. Direct evaluation and reversion also agree
+through degree 46 at Y = 1/4, 9/25 and 81/100. All seven tests passed, covering
+reversion against the order-47 moment data at q = 1/2, comparison with the
+Schur intervals, signed interval powers, zero-field bounds, the Bernstein
+upper bound, weak-field refinement and susceptibility. The
+[report](output/checks/inverse.json) records four enclosures rounded outward
+and 47 calculated coefficients. The external reference is limited to orders
+0–26 of the [OEIS main entry](CITATIONS.md). Its checksum uses SHA-256 on
+the decimal integers joined by commas with no spaces or terminal newline.
+The degree-46 partial sum at t = 1/19 and the enclosure use shared input.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -407,6 +427,10 @@ rendered identically to their stored versions at 980 pixels.
 An independent clone of `6278548` passed the concordance, the two builds
 with 330 labels and seventeen references, and four exact tests. Both
 editions rendered identically to the stored pages at 980 pixels.
+
+A clean clone of `b34af8d` passed the concordance, four filter tests,
+the degree and synthetic-measure checks, and both manuscript builds.
+The 338 common labels, seventeen references and all rendered pages agreed.
 
 ## Concordance
 
@@ -467,5 +491,9 @@ mathematical correctness of a proof.
 独立检出 `6278548` 后，重建的双语稿件有 330 个标签和 17 条文献。对照表及四项精确测试均通过，两版 PDF 逐页渲染一致。
 
 精确矩的程序在 q = 1/2 处重现三组充分平移阶数 31、211、6824 及多项式次数 18、51、493。对带原子和均匀部分的示例测度做了八次有理数二分检验。另四项测试涉及多项式恒等式、加权矩、四个有理节点上的插值及奇异矩阵对的拒绝。插值例子中直至四阶的矩相同，五阶差值与公式相符。23 个精确 Ising 矩对应的精度界有明确前提，不能只凭已有的 23 阶 Taylor 数据使用。
+
+独立检出 `b34af8d` 后，核对了对照表、四项多项式加权测试、次数及示例测度，双语稿件的 338 个标签、17 条文献和全部页面渲染均吻合。
+
+压强到反演多项式的变换核对了全部 700 个存储位置，三个有理温度上的正反变换一致至 46 阶。七项测试全部通过。四组区间及磁化率的 47 个计算系数见[弱场报告](output/checks/inverse.json)。与 OEIS 主条目的外部比对限于 0 至 26 阶。t = 1/19 处部分和与严格区间共用反演表。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

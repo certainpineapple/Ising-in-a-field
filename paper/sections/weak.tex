@@ -1,0 +1,184 @@
+\section{\bi{The inverse series at high temperature}{反演级数的高温行为}}\label{sec:weak}
+\bi{The majorant in \eqref{eq:inverse-tail} suffices for the value of
+$\Phi$ at $R$. Differentiating it there would produce a harmonic series.
+We first remove an arc from the coefficient integral. Write $J_0=J(1)$,
+$t=\tanh K=(1-q)/(1+q)$ and $\chi=\partial_H^2p(K,0)$ when this derivative exists.
+Let $K_c$ denote the zero-field critical coupling.}
+{式\eqref{eq:inverse-tail}的上界足以在 $R$ 处计算 $\Phi$，但对该上界逐项求导会遇到调和级数。先在系数积分中消去一段圆弧。记 $J_0=J(1)$，$t=\tanh K=(1-q)/(1+q)$，在二阶导数存在时记 $\chi=\partial_H^2p(K,0)$。零场临界耦合记作 $K_c$。}
+
+\begin{theorem}\label{thm:arc}
+\bi{For $0<K<K_c$ there exists $0<g<\pi/2$ for which, with $m=2n-1$,}
+{当 $0<K<K_c$ 时，存在 $0<g<\pi/2$ 使得对 $m=2n-1$ 有}
+\begin{equation}\label{eq:arc}
+ |D_n|R^m\le\frac{4A^m}{\pi m},\qquad
+ A=(1-\rho\sin^2g)^{1/4}<1,\qquad
+ \chi=\frac{2}{J_0-\sum_{n\ge1}(2n-1)D_n R^{2n-1}}.
+\end{equation}
+\bi{For $q>1/2$ one can take}
+{若 $q>1/2$，可以取}
+\begin{equation}\label{eq:sector}
+ a=\sqrt{\frac{1-3t}{t(3-t)}},\qquad
+ \beta=\arctan a,\qquad g=\beta-3\arctan(ta).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{By Ott's analyticity theorem \cite[Corollary 1.4]{Ott} and spin
+reversal, the pressure is even and analytic in a complex neighborhood
+of zero field. Choose $g$ so the neighborhood contains the open segment
+$H=-\ii\theta/2$, $|\theta|<2g$. The coefficients of the pressure are
+real. By \eqref{eq:pressure} and analytic continuation from $\Re H>0$,
+the radial limit of $e^{-\ii\theta/2}J(se^{\ii\theta})$ as $s\uparrow1$
+is the real number $\exp(p(K,-\ii\theta/2)-2K)$. Thus on this arc the
+integrand in the Cauchy formula for $mD_n$ tends to}
+{由 Ott 的解析性定理\cite[推论 1.4]{Ott}和自旋翻转，压强在零场的一个复邻域内偶解析。选取 $g$ 使邻域包含开线段 $H=-\ii\theta/2$，$|\theta|<2g$。压强的展开系数为实数。从 $\Re H>0$ 延拓式\eqref{eq:pressure}得知，当 $s\uparrow1$ 时 $e^{-\ii\theta/2}J(se^{\ii\theta})$ 的径向极限是实数 $\exp(p(K,-\ii\theta/2)-2K)$。于是这段弧上 $mD_n$ 的 Cauchy 公式被积函数趋于}
+\[
+ (e^{\ii\theta}-1)e^{-\ii n\theta}J(e^{\ii\theta})^m
+ =2\ii\sin(\theta/2)\big(e^{-\ii\theta/2}J(e^{\ii\theta})\big)^m .
+\]
+\bi{Its real part vanishes. For fixed $n$, \eqref{eq:angle} dominates the
+integrand uniformly for $s\ge1/2$. On the rest of the circle that bound
+gives $\limsup_{s\uparrow1}R|J(se^{\ii\theta})|\le A$. Integrating the
+upper bound, using $\int_{-\pi}^{\pi}2|\sin(\theta/2)|\dd\theta=8$,
+proves the estimate without requiring boundary values on the rest of the
+circle. Consequently the regular part of \eqref{eq:phi} converges up to
+every radius less than $R/A$. Set $\delta=p(K,h)-p(K,0)=\chi h^2/2+O(h^4)$.
+The coefficient of $h^2$ in $\Phi(Re^{-\delta})=2\cosh h$ gives
+$-\chi R\Phi'(R)=2$, proving the susceptibility formula.}
+{它的实部为零。固定 $n$ 后，式\eqref{eq:angle}对 $s\ge1/2$ 给出一致控制。在剩余圆弧上，同一估计给出 $\limsup_{s\uparrow1}R|J(se^{\ii\theta})|\le A$。对上界积分，利用 $\int_{-\pi}^{\pi}2|\sin(\theta/2)|\dd\theta=8$，即可得到系数界，无须假设剩余弧上处处有边界值。因此式\eqref{eq:phi}的正则部分在任意小于 $R/A$ 的半径上收敛。令 $\delta=p(K,h)-p(K,0)=\chi h^2/2+O(h^4)$。比较 $\Phi(Re^{-\delta})=2\cosh h$ 的 $h^2$ 系数即得 $-\chi R\Phi'(R)=2$，从而得到磁化率公式。}
+
+\bi{For the explicit choice, suppose $0<t<1/3$. The derivative of
+$\arctan u-3\arctan(tu)$ has the sign of $1-3t-t(3-t)u^2$, so $g>0$.
+Also $ta^2<1$, whence $\beta+\arctan(ta)<\pi/2$. Consider any finite
+simple graph of maximum degree four with local fields $h_i$ satisfying
+$|\Im h_i|<g$. Let $W_i$ be the ratio of the weights with spin $i$ fixed
+to minus and plus, summing all other spins. Deleting $i$ gives fields
+shifted by $-K$ and $+K$, respectively, on its neighbors. Change the
+shifts from $+K$ to $-K$ one at a time. Factoring the two sums at the
+current neighbor $j$ by its unshifted plus weight gives}
+{为得到显式选择，设 $0<t<1/3$。函数 $\arctan u-3\arctan(tu)$ 的导数与 $1-3t-t(3-t)u^2$ 同号，故 $g>0$。又 $ta^2<1$，所以 $\beta+\arctan(ta)<\pi/2$。取最大度为四或更小的任意有限简单图，局域场满足 $|\Im h_i|<g$。固定第 $i$ 点为负、正，分别对其余自旋求和，记两项之比为 $W_i$。删去 $i$ 后，其邻点上的场分别增加 $-K$ 和 $+K$。将附加场从 $+K$ 到 $-K$ 逐点更换。在当前邻点 $j$ 处，从分子分母提出该点未加附加场的正权，得到}
+\begin{equation}\label{eq:delete-gap}
+ W_i=e^{-2h_i}\prod_{j\sim i}\frac{q+W_j^{(i)}}{1+qW_j^{(i)}} .
+\end{equation}
+\bi{Here $W_j^{(i)}$ uses no shift at $j$ and the current shifts at
+other neighbors. For $w=b e^{\ii\phi}$, $b>0$, $|\phi|<\pi$, the argument
+of $(q+w)/(1+qw)$ is the argument of}
+{其中 $W_j^{(i)}$ 在 $j$ 点无附加场，其他邻点使用更换到当前步骤时的附加场。对 $w=b e^{\ii\phi}$，$b>0$，$|\phi|<\pi$，比值 $(q+w)/(1+qw)$ 的辐角等于下式的辐角}
+\[
+ q(b+b^{-1})+(1+q^2)\cos\phi+\ii(1-q^2)\sin\phi .
+\]
+\bi{For a fixed imaginary part the absolute argument increases as the
+real part decreases. Its maximum occurs at $b=1$ and is
+$2\arctan(t\tan(|\phi|/2))$, by the half-angle formula. Induct on the
+number of vertices to prove nonvanishing and, at every vertex of
+degree at most three, $|\arg W_i|<2\beta$. The empty graph starts the
+induction. Both pinned sums are nonzero by induction since the shifts
+are real. Each neighbor now has degree at most three. Equation
+\eqref{eq:delete-gap} gives a strict bound $2g+6\arctan(ta)=2\beta$
+at degree at most three, and $2\beta+2\arctan(ta)<\pi$ at degree four.
+Thus $1+W_i\ne0$, which finishes the induction.}
+{虚部固定时，实部越小，辐角的绝对值越大。故最大值在 $b=1$ 取得，由半角公式为 $2\arctan(t\tan(|\phi|/2))$。按顶点数同时归纳证明配分函数非零，且度数至多三的点满足 $|\arg W_i|<2\beta$。从空图起步。附加场为实数，所以归纳假设保证两个固定自旋的和均非零。当前各邻点度数至多三。由式\eqref{eq:delete-gap}，度数至多三时辐角绝对值严格小于 $2g+6\arctan(ta)=2\beta$，度数四时严格小于 $2\beta+2\arctan(ta)<\pi$。因此 $1+W_i\ne0$，归纳完成。}
+
+\bi{On a torus the uniform-field zeros in $x$ have modulus one and
+avoid the open arc. Take any weak limit of the probability measures
+giving equal mass to the roots with multiplicity. Integration of
+$\log(1-x/\zeta)$ gives $\log J(x)$ inside the disk. On a small disk
+about each point of the arc the integrand extends holomorphically with
+a uniform bound on compact subsets, by the positive distance from the
+root support. Branches agree by continuation from inside. Near $H=0$
+the pressure so obtained is even by the same finite-volume continuation
+and spin reversal. This proves the required choice of $g$.}
+{对均匀场环面，$x$ 的零点都在单位圆上且避开该开弧。把重数计入后给各根相等质量，取这些概率测度的任意弱极限。在盘内对 $\log(1-x/\zeta)$ 积分得到 $\log J(x)$。弧上每点都有与零点支撑正距离的小圆盘，被积函数在盘内可全纯延拓且在紧集上一致有界。分支由单位圆内的取值确定。有限体积的同一延拓和自旋翻转使所得压强在 $H=0$ 附近为偶函数。因此可以采用给出的 $g$。}
+\end{proof}
+
+\subsection{\bi{Temperature polynomials and susceptibility}{温度多项式与磁化率}}
+\begin{lemma}\label{lem:coeffcap}
+\bi{Every coefficient of $B_n$ in \eqref{eq:B} satisfies}
+{式\eqref{eq:B}中 $B_n$ 的各系数满足}
+\begin{equation}\label{eq:coeffcap}
+ |[v^j]B_n(v)|\le C_n,\qquad C_n=(2n+1)2^{6n+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{On $0<Y<1$, the normalized torus weights at $x=1$ are at most one,
+so $J_0\le2$. Cauchy's formula and \eqref{eq:angle} give
+$|D_n(Y)|\le 2J_0^{2n-1}/(2n-1)\le2^{2n}$. Continuity includes $Y=0,1$.
+Expand $D_n$ in $T_k(2Y-1)$ for $0\le k\le2n$, where
+$T_k(\cos\theta)=\cos(k\theta)$. Cosine orthogonality bounds each
+coefficient by twice the supremum. Taking the real part of
+$(1+\ii\sqrt v)^{2k}$ first for $v\ge0$ gives the polynomial identity}
+{对 $0<Y<1$，环面在 $x=1$ 时每个归一化权重至多为一，故 $J_0\le2$。由 Cauchy 公式和式\eqref{eq:angle}得 $|D_n(Y)|\le 2J_0^{2n-1}/(2n-1)\le2^{2n}$。连续性将此界延至 $Y=0,1$。用 $T_k(2Y-1)$，$0\le k\le2n$ 展开 $D_n$，其中 $T_k(\cos\theta)=\cos(k\theta)$。由余弦的正交性，每个展开系数的绝对值不超过函数上确界的两倍。先对 $v\ge0$ 取 $(1+\ii\sqrt v)^{2k}$ 的实部，得到多项式恒等式}
+\[
+ (1+v)^{2n} T_k\!\left(\frac{1-v}{1+v}\right)=
+ (1+v)^{2n-k}\sum_{i=0}^k(-1)^i\binom{2k}{2i}v^i .
+\]
+\bi{The sum of absolute coefficients on the right is at most
+$2^{2n-k}2^{2k}\le2^{4n}$. Applying this change of variable to
+$D_n$ gives $v^n B_n(v)$. Summing over $k$ proves the bound.}
+{右边各系数绝对值之和不超过 $2^{2n-k}2^{2k}\le2^{4n}$。对 $D_n$ 作同样变换得到 $v^n B_n(v)$。对 $k$ 求和即得所述界。}
+\end{proof}
+
+\bi{We use the zero-field solution in the series form of Onsager's
+equation (109c), reproduced in \cite[Eq.~(15)]{Vis}. In our normalization
+$2e^{-2K}\cosh(2K)=1+Y$ and $4\kappa=2\sinh(2K)/\cosh^2(2K)$ in that
+formula. Hence}
+{采用 Onsager 零场解式 (109c) 的级数形式，亦见文献\cite[式 (15)]{Vis}。本归一化给出 $2e^{-2K}\cosh(2K)=1+Y$，原式的参数满足 $4\kappa=2\sinh(2K)/\cosh^2(2K)$。于是}
+\begin{equation}\label{eq:onsager}
+ J_0=(1+Y)\exp\left(-\sum_{j\ge1}\binom{2j}{j}^{\!2}
+                   \frac{(w/16)^j}{4j}\right),\qquad
+ w=\frac{16Y(1-Y)^2}{(1+Y)^4}.
+\end{equation}
+\bi{Indeed $w=(4\kappa)^2\le1$ by $2u\le1+u^2$ for $u=\sinh(2K)$.
+For $b_j=16^{-j}\binom{2j}j^2$, one has $b_0=1$ and
+$b_{j+1}/b_j=(2j+1)^2/(2j+2)^2\le(3j+1)/(3j+4)$.
+Thus $b_j\le1/(3j+1)$ and the absolute tail of the exponent after $k\ge1$
+terms is bounded by $1/(12k)$ by integration. For $w<1$ it is also at
+most $b_kw^{k+1}/(4(k+1)(1-w))$. This proves convergence even at $w=1$
+and permits passage there by continuity.}
+{事实上取 $u=\sinh(2K)$，由 $2u\le1+u^2$ 得 $w=(4\kappa)^2\le1$。令 $b_j=16^{-j}\binom{2j}j^2$，有 $b_0=1$ 及 $b_{j+1}/b_j=(2j+1)^2/(2j+2)^2\le(3j+1)/(3j+4)$。所以 $b_j\le1/(3j+1)$，积分比较给出指数中第 $k\ge1$ 项之后的绝对尾界 $1/(12k)$。当 $w<1$ 时还可用 $b_kw^{k+1}/(4(k+1)(1-w))$。因此级数在 $w=1$ 也收敛，可由连续性取到该点。}
+
+\begin{proposition}\label{prop:chi}
+\bi{Define the following power series near $t=0$.}
+{在 $t=0$ 附近定义下列幂级数。}
+\begin{align*}
+ U&=\frac{t^2(1-t^2)^2}{(1+t^2)^4},\qquad
+ I=\frac{1+t^2}{(1+t)^2}
+ \exp\left(-\sum_{j\ge1}\binom{2j}j^{\!2}\frac{U^j}{4j}\right),\\
+ S&=\frac{t(1-t)^2}{(1+t)^4 I^2},\qquad v=\frac{4t}{(1-t)^2}.
+\end{align*}
+\bi{The susceptibility has the convergent expansion}
+{磁化率具有收敛展开}
+\begin{equation}\label{eq:chi}
+ \chi^{-1}= I\left(1-\sum_{n\ge1}(2n-1)S^n B_n(v)\right).
+\end{equation}
+\bi{To compute through degree $N$ it suffices to keep $n\le N$ and
+within $B_n$ only powers $v^j$ with $j\le N-n$.}
+{计算至 $N$ 阶只需保留 $n\le N$，每个 $B_n$ 中只需保留 $j\le N-n$ 的 $v^j$ 项。}
+\end{proposition}
+\begin{proof}
+\bi{Substitution of $Y=(1-t)^2/(1+t)^2$ gives $w/16=U$,
+$J_0=2I$, $S=Y(1-Y)/J_0^2$ and $v=(1-Y)/Y$.
+Equation \eqref{eq:arc} and Proposition~\ref{prop:divisibility} give
+\eqref{eq:chi} for positive $t$ close to zero. To justify coefficient
+extraction, $I$ is holomorphic and nonzero near zero by \eqref{eq:onsager}.
+Choose a closed complex disk about zero so small that $|v|\le1/2$
+and $64|S|\le1/2$. Lemma~\ref{lem:coeffcap} bounds $|B_n(v)|$ there
+by $2C_n$. The sum therefore converges uniformly, and its bracket
+has constant term one. This provides the analytic germ and its reciprocal.
+Since $S,v$ have order one in $t$, $S^n v^j$ has order $n+j$.}
+{代入 $Y=(1-t)^2/(1+t)^2$ 得 $w/16=U$，$J_0=2I$，$S=Y(1-Y)/J_0^2$ 及 $v=(1-Y)/Y$。对充分小的正 $t$，式\eqref{eq:arc}和命题\ref{prop:divisibility}给出式\eqref{eq:chi}。为说明可以取系数，由式\eqref{eq:onsager}知 $I$ 在原点附近全纯且非零。取足够小的复闭圆盘，使盘内 $|v|\le1/2$ 且 $64|S|\le1/2$。引理\ref{lem:coeffcap}给出 $|B_n(v)|\le2C_n$。所以级数在该盘上一致收敛，括号内常数项为一。这同时给出了函数及其倒数的解析芽。由于 $S,v$ 关于 $t$ 均为一阶，$S^n v^j$ 的阶数为 $n+j$。}
+
+\bi{There is also a formal check. Write $x=e^{-2h}$ and multiply the
+inverse equation by $r$. This gives}
+{还可进行形式核对。写 $x=e^{-2h}$，将反演方程乘以 $r$，即得}
+\begin{equation}\label{eq:rational-inverse}
+ (1+x)/J(x)=1+\sum_{n\ge1}D_n x^n/J(x)^{2n}.
+\end{equation}
+\bi{By the proof of Proposition~\ref{prop:divisibility}, each coefficient
+in $t$ of $J(x)/(1+x)$ is a polynomial in $x/(1+x)^2$, and $D_n$ has
+order at least $n$. At each fixed order in $t$ both sides are rational
+in $x$ with possible poles only at $-1$. Equality as series at $x=0$
+therefore implies equality near $x=1$. Divide again by $r$ and compare
+the $h^2$ terms as in Theorem~\ref{thm:arc}. This gives the same
+coefficient identity.}
+{由命题\ref{prop:divisibility}的证明，$J(x)/(1+x)$ 的每个 $t$ 系数都是 $x/(1+x)^2$ 的多项式，且 $D_n$ 至少为 $n$ 阶。固定 $t$ 的次数后，两边都是关于 $x$ 的有理函数，只可能在 $-1$ 处有极点。它们在 $x=0$ 处形式展开相等，因而在 $x=1$ 附近相等。再除以 $r$，按定理\ref{thm:arc}比较 $h^2$ 项，得到相同的逐阶恒等式。}
+\end{proof}
