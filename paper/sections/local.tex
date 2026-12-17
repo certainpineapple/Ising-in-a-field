@@ -206,9 +206,9 @@ $b^2 I-C^*C\succeq0$. Equality also requires a zero determinant.
 The sphere constraint, singular vector equations, and comparison to
 all competing pairs are thus first-order statements over the reals
 using real and imaginary parts. Quantifier elimination for real closed
-fields gives a solution over the real algebraic numbers for algebraic
+fields \cite{BPR} gives a solution over the real algebraic numbers for algebraic
 input. No efficient global optimization bound is inferred.}
-{若两对矩阵的距离为 $\delta$，每个张量积逐因子作差。用次乘性和关于 $a$ 的 Cauchy--Schwarz 不等式，$E$ 的变化至多为 $2\delta$。对单位向量 $v_s$ 求值在此度量下是收缩，故 $B$ 的每个求和项变化至多为 $2\delta$，且 $\norm B\le2$。用两个分母均至少为 $1/D$，作分式之差即得界。构造网格时可将各元素的实部和虚部舍入到均匀网格，再归一化非零矩阵对。若环境范数下的舍入误差至多为 $\epsilon<1$，归一化后距离至多为 $2\epsilon$，故可用有限网格上下逼近。另一做法是将 $\norm C\le b$ 写成 $b\ge0$ 且 $b^2 I-C^*C\succeq0$。取等号还要求行列式为零。因此用实部和虚部可将单位球条件、奇异向量方程和与所有竞争者的比较都写成实数域上的一阶命题。由实闭域的量词消去，输入代数数时可在实代数数域内取解。此结论没有给出全局优化的效率界。}
+{若两对矩阵的距离为 $\delta$，每个张量积逐因子作差。用次乘性和关于 $a$ 的 Cauchy--Schwarz 不等式，$E$ 的变化至多为 $2\delta$。对单位向量 $v_s$ 求值在此度量下是收缩，故 $B$ 的每个求和项变化至多为 $2\delta$，且 $\norm B\le2$。用两个分母均至少为 $1/D$，作分式之差即得界。构造网格时可将各元素的实部和虚部舍入到均匀网格，再归一化非零矩阵对。若环境范数下的舍入误差至多为 $\epsilon<1$，归一化后距离至多为 $2\epsilon$，故可用有限网格上下逼近。另一做法是将 $\norm C\le b$ 写成 $b\ge0$ 且 $b^2 I-C^*C\succeq0$。取等号还要求行列式为零。因此用实部和虚部可将单位球条件、奇异向量方程和与所有竞争者的比较都写成实数域上的一阶命题。由实闭域的量词消去\cite{BPR}，输入代数数时可在实代数数域内取解。此结论没有给出全局优化的效率界。}
 \end{proof}
 
 \bi{For computable real parameters, approximation by rational couplings

@@ -6,9 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 21 |
+| Derivation in manuscript / 已收入推导 | 26 |
 | Subsumed by another argument / 已合并 | 1 |
-| Pending treatment / 待整理 | 277 |
+| Pending treatment / 待整理 | 272 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -240,16 +240,16 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 182 | 一次构造的回返算子与平面压强 | Derivation in manuscript / 已收入推导 | [thm:return](paper/sections/returns.tex#L29) [eq:resolvent](paper/sections/returns.tex#L34) [eq:mu-series](paper/sections/returns.tex#L40) [prop:cyclic](paper/sections/returns.tex#L82) [app:returns](paper/appendices/returns.tex#L1) Explicit return map, local limit, pressure, spin and isometry on the cyclic subspace. / 显式回返算子、局部极限、压强、磁化和循环子空间等距性。 |
 | 183 | 由共享位的平方和分解控制远距离磁化响应 | Derivation in manuscript / 已收入推导 | [thm:agler](paper/sections/covariance.tex#L18) [eq:agler-cov](paper/sections/covariance.tex#L29) [lem:groups](paper/sections/covariance.tex#L77) [thm:distant](paper/sections/covariance.tex#L124) [eq:depth](paper/sections/covariance.tex#L151) Multivariate kernel, covariance and sum of remote responses on graphs of degree at most four. / 多元核、协方差及最大度数至多为四的图上的远点响应总和。 |
 | 184 | 回返矩的无排列系数核验 | Derivation in manuscript / 已收入推导 | [prop:pinned](paper/sections/returns.tex#L117) [eq:pinned](paper/sections/returns.tex#L128) [app:returns](paper/appendices/returns.tex#L1) Pinned sets give an independent recurrence for the same moments, checked through order ten. / 固定自旋集合给出同一回返矩的独立递推，核验至十阶。 |
-| 185 | 真实角密度谱与条带中心谱的定量比较 | Pending treatment / 待整理 |   |
-| 186 | 最优压强误差与真实角密度谱尾只差至多一个对数因子 | Pending treatment / 待整理 |   |
+| 185 | 真实角密度谱与条带中心谱的定量比较 | Derivation in manuscript / 已收入推导 | [lem:swap](paper/sections/shift.tex#L25) [eq:plus-power](paper/sections/shift.tex#L88) [eq:period-power](paper/sections/shift.tex#L90) [eq:horizontal](paper/sections/shift.tex#L94) [cor:shift](paper/sections/shift.tex#L140) Mixed seam comparisons, shifted cuts and convergence to the Perron vector without inverse initial overlap. / 混合接缝、偏移切口和不含初始重叠倒数的主向量收敛界。 |
+| 186 | 最优压强误差与真实角密度谱尾只差至多一个对数因子 | Derivation in manuscript / 已收入推导 | [thm:equivalence](paper/sections/equivalence.tex#L2) [prop:one-strip](paper/sections/equivalence.tex#L20) [eq:real-mix](paper/sections/equivalence.tex#L78) [eq:short-trace](paper/sections/equivalence.tex#L113) [eq:improved-rate](paper/sections/equivalence.tex#L179) [prop:block-fold](paper/sections/first.tex#L11) Comparison with the actual fourth-power density tail and a finite strip lower bound. A later block argument sharpens the upper constant. / 真实四次幂密度谱尾的比较与有限条带下界，多格点折叠进一步改进上界常数。 |
 
 ## 187–206　Boundary equations and transfer operators · 边界方程与转移算子
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 187 | 逐个矩阵维数确定真实压强和磁化的第一个误差项 | Pending treatment / 待整理 |   |
-| 188 | 一组局部矩阵递推直接产生有场压强的精确系数 | Pending treatment / 待整理 |   |
-| 189 | 用有理数更新达到首个误差项 | Pending treatment / 待整理 |   |
+| 187 | 逐个矩阵维数确定真实压强和磁化的第一个误差项 | Derivation in manuscript / 已收入推导 | [prop:block-fold](paper/sections/first.tex#L11) [eq:missing](paper/sections/first.tex#L55) [thm:first](paper/sections/first.tex#L59) [eq:first-pressure](paper/sections/first.tex#L65) [eq:first-spin](paper/sections/first.tex#L67) [app:series](paper/appendices/series.tex#L1) Leading pressure and derivative errors at fixed dimension. The ratio to the tail also permits slow dimension growth. / 固定维数的压强误差和导数误差首项，与谱尾的比值结论还允许维数缓慢增长。 |
+| 188 | 一组局部矩阵递推直接产生有场压强的精确系数 | Derivation in manuscript / 已收入推导 | [thm:series](paper/sections/series.tex#L48) [lem:series-space](paper/sections/series.tex#L72) [lem:insert](paper/sections/series.tex#L165) [eq:product-spectrum](paper/sections/series.tex#L249) [eq:series-leads](paper/sections/series.tex#L293) [app:series](paper/appendices/series.tex#L1) Local series algorithm, all lower orders, retained ranks and field operation count. / 局部级数算法、全部低阶系数、保留维数及域运算次数。 |
+| 189 | 用有理数更新达到首个误差项 | Derivation in manuscript / 已收入推导 | [thm:squared-environment](paper/sections/series.tex#L322) [eq:lost-mass](paper/sections/series.tex#L365) [eq:first-trial](paper/sections/series.tex#L325) [app:series](paper/appendices/series.tex#L1) Squared environment construction at complete order cutoffs and separate coefficient checks. / 整阶截断处的环境平方构造及独立系数核验。 |
 | 190 | 非零实场下半行算子方程的存在性和热力学读数 | Pending treatment / 待整理 |   |
 | 191 | 半行算子解在同时换基下唯一 | Pending treatment / 待整理 |   |
 | 192 | 三个正紧算子的三次方程及唯一热力学读数 | Pending treatment / 待整理 |   |

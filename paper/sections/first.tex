@@ -1,0 +1,172 @@
+\section{\bi{The first omitted strong-field term}{强场展开的首个遗漏项}}\label{sec:first}
+\bi{Baxter \cite[Sect.~13.8]{Baxter} used the largest omitted
+eigenvalue of a product of four corners to estimate the error of
+a truncation, with numerical evidence. Chan \cite[Sect.~4]{ChanSeries}
+compared leading eigenvalue orders with the number of correct
+terms for hard squares. We consider the global variational value
+$F_D$ of the Ising model and count all omitted directions at the
+first missing order.}
+{Baxter 在文献\cite[第13.8节]{Baxter}中用四角乘积的最大遗漏本征值估计截断误差，并讨论了数值依据。Chan 在硬方块模型中比较了本征值的首项阶数与级数正确项数\cite[第4节]{ChanSeries}。下面研究 Ising 模型的全局变分值 $F_D$，计入首个遗漏阶的所有遗漏方向。}
+
+\begin{proposition}\label{prop:block-fold}
+\bi{For $k\ge1$ with $(k+1)\mathfrak t_D<1$,}
+{若 $k\ge1$ 且 $(k+1)\mathfrak t_D<1$，则}
+\begin{equation}\label{eq:block-fold}
+ \delta_D\le-\frac1k\log(1-(k+1)\mathfrak t_D).
+\end{equation}
+\bi{Hence $\delta_D\le\mathfrak t_D(1+O(\sqrt{\mathfrak t_D}))$
+as the tail goes to zero, including at fixed field as $D$ increases.}
+{因此谱尾趋零时有 $\delta_D\le\mathfrak t_D(1+O(\sqrt{\mathfrak t_D}))$，包括固定外场而 $D$ 增大的情形。}
+\end{proposition}
+\begin{proof}
+\bi{Keep $k$ consecutive central sites of the open Perron vector
+at width $2m+k$, treating each outer block of $m$ sites as one index.
+Apply Lemma~\ref{lem:tt} to the $k+1$ intervening cuts. If the sum
+$T_*$ of the original discarded weights is below one, the normalized
+truncation has squared overlap at least $1-T_*$ by the distance to
+its span. Balance each internal bond by \eqref{eq:balance}. The $k$
+central pairs then have $\norm E=1$ and $\norm B\le F_D$ after
+padding. Fold each exterior block as in Lemma~\ref{lem:fold}.
+Both environment norms are at most $\sqrt{\lambda_{2m}}$.
+Bounding the product of $k$ central maps and using positivity gives}
+{取宽度 $2m+k$ 开行主本征向量中连续的 $k$ 个中心格点，左右各 $m$ 个格点分别合为一个指标。对中间的 $k+1$ 个切口应用引理\ref{lem:tt}。若原向量各切口的舍弃权重之和 $T_*<1$，则由到截断向量张成空间的距离知，单位化截断向量的重叠平方至少为 $1-T_*$。用式\eqref{eq:balance}配平各内部键。补零后，中心的 $k$ 个矩阵对各自满足 $\norm E=1$、$\norm B\le F_D$。按引理\ref{lem:fold}折叠两个外部块，各环境范数至多为 $\sqrt{\lambda_{2m}}$。估计中心 $k$ 个映射的乘积并用半正定性得到}
+\[
+ (1-T_*)\lambda_{2m+k}\le\lambda_{2m}F_D^k .
+\]
+\bi{Each of the $k+1$ tails tends to $\mathfrak t_D$ at fixed $k,D$.
+Indeed \eqref{eq:plus-power} first replaces infinite height by $m$.
+In Lemma~\ref{lem:swap}, widths in $[m,m+k]$ still give agreement
+below degree $m$, with the vertex bound $8(m+k)^2$. Change one width
+at a time to $m$ and then take the square limit. Thus
+$T_*\to(k+1)\mathfrak t_D$. Sum $k$ consecutive strip log differences
+using \eqref{eq:strip-tail} to get \eqref{eq:block-fold}.
+Choose $k=\lfloor\mathfrak t_D^{-1/2}\rfloor$ and use
+$-\log(1-y)=y+O(y^2)$ to conclude.}
+{固定 $k,D$ 时，$k+1$ 个谱尾各自趋于 $\mathfrak t_D$。事实上先由式\eqref{eq:plus-power}把无限高度换成 $m$。在引理\ref{lem:swap}的证明中，宽度取自 $[m,m+k]$ 时仍匹配到低于 $m$ 的所有阶，点数界变为 $8(m+k)^2$。每次改变一侧宽度到 $m$，再取方盒极限。因此 $T_*\to(k+1)\mathfrak t_D$。按式\eqref{eq:strip-tail}将相邻条带的对数差连续求和 $k$ 次即得式\eqref{eq:block-fold}。取 $k=\lfloor\mathfrak t_D^{-1/2}\rfloor$ 并用 $-\log(1-y)=y+O(y^2)$ 就得到结论。}
+\end{proof}
+
+\bi{Order all finite subsets $I$ of the positive integers by
+increasing $e(I)$ from Theorem~\ref{thm:grades} and then decreasing
+$b(I)$, with ties arbitrary. Denote the list by $(I_j)$, starting
+at $I_1=\varnothing$. Since $c(I)=\alpha^{e(I)}Y^{-2b(I)}$ and
+$0<Y<1$, this orders the leading coefficients within each degree
+from largest to smallest. Put}
+{将正整数的所有有限子集 $I$ 按定理\ref{thm:grades}中的 $e(I)$ 升序排列，同阶按 $b(I)$ 降序排列，再同值时任意排序。所得序列记为 $(I_j)$，首项 $I_1=\varnothing$。因 $c(I)=\alpha^{e(I)}Y^{-2b(I)}$ 且 $0<Y<1$，同阶首项系数已按降序排列。记}
+\begin{equation}\label{eq:missing}
+ \nu_D=4e(I_{D+1}),\qquad
+ \mathcal C_D=\sum_{\substack{j>D\\4e(I_j)=\nu_D}}c(I_j)^4 .
+\end{equation}
+\begin{theorem}\label{thm:first}
+\bi{For fixed $0<q<1$, as $h\to\infty$, $\delta_D/\mathfrak t_D\to1$
+even if $D$ varies with $\log D=o(h)$. For each fixed $D$ we have}
+{固定 $0<q<1$。当 $h\to\infty$ 时，即使 $D$ 随场变化，只要 $\log D=o(h)$，也有 $\delta_D/\mathfrak t_D\to1$。对每个固定 $D$ 有}
+\begin{align}
+ \mathfrak t_D\sim\delta_D&\sim J(X)-F_D(q,X)\sim
+ \mathcal C_D X^{\nu_D},\label{eq:first-pressure}\\
+ \partial_H\mathcal P_D^{\rm loc}-M
+ &\sim\sgn(H)\,2\nu_D\mathcal C_D X^{\nu_D}.\label{eq:first-spin}
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{Fix $D$ first and take a fixed integer $n>2\nu_D+2$.
+The square comparison in the proof of Corollary~\ref{cor:shift}
+gives $t_{n,n;n}(D)-\mathfrak t_D=O_{n,D}(X^{n/2})$ uniformly for
+$0<X\le1/2$, by summing the geometric tail with its linear factor.
+Every relevant subset fits inside this corner since an index $i$
+costs at least $2i-1$. By Theorem~\ref{thm:grades} the normalized
+fourth powers have the leading terms in \eqref{eq:missing}, since
+the sum of fourth powers tends to one. Equal leading coefficients
+may change order without changing the sum at this degree. This proves
+$\mathfrak t_D\sim\mathcal C_D X^{\nu_D}$. In particular
+$\mathfrak t_D\le\mathfrak t_1=O_q(X^4)$ uniformly in $D$.}
+{先固定 $D$，取固定整数 $n>2\nu_D+2$。对带线性因子的几何尾项求和，推论\ref{cor:shift}证明中的方盒比较给出 $t_{n,n;n}(D)-\mathfrak t_D=O_{n,D}(X^{n/2})$，在 $0<X\le1/2$ 上一致。因指标 $i$ 至少消耗 $2i-1$ 阶，有关子集都能放入该角。由定理\ref{thm:grades}，四次幂之和趋于一，故归一化四次幂的首项正是式\eqref{eq:missing}中的各项。首项相同者即使调换顺序也不改变这一阶的和。因此 $\mathfrak t_D\sim\mathcal C_D X^{\nu_D}$。特别地，对全部 $D$ 一致有 $\mathfrak t_D\le\mathfrak t_1=O_q(X^4)$。}
+
+\bi{Now allow $\log D=o(h)$. In Proposition~\ref{prop:one-strip}
+take $j=1$, $L=m=2\lfloor h/(2\mathfrak t_D)\rfloor$, and $l$ the
+nearest even integer to $\sqrt L$. We have $L\ge c_q h e^{8h}$ for
+large $h$ and $L\mathfrak t_D=h+o(1)$. By \eqref{eq:shift},
+$L|t-\mathfrak t_D|=o(1)$, since $\sqrt D=e^{o(h)}$ and
+$\sum_{n\ge L}\beta_n=O((L+1)e^{-hL})$ for $X\le1/2$.
+Also $LX^l=o(1)$, $D\epsilon_{L,L}=o(e^{-h})$ and
+$(1-X)(L-l)t=h+o(1)$, using $h/\sqrt L+hX\to0$. Thus
+$B_*\le D e^{-h/2+o(1)}$ and $D^2 X=D^2e^{-2h}$.
+Substitution gives $L\delta_D\ge h-2\log D-o(1)$.
+Together with Proposition~\ref{prop:block-fold} this proves the
+ratio limit. At fixed $D$, $J-F_D=J(1-e^{-\delta_D})\sim\delta_D$
+since $J(0)=1$. This proves \eqref{eq:first-pressure}.}
+{现在允许 $\log D=o(h)$。在命题\ref{prop:one-strip}中取 $j=1$、$L=m=2\lfloor h/(2\mathfrak t_D)\rfloor$，$l$ 为最接近 $\sqrt L$ 的偶数。对充分大的 $h$ 有 $L\ge c_q h e^{8h}$ 且 $L\mathfrak t_D=h+o(1)$。由式\eqref{eq:shift}得 $L|t-\mathfrak t_D|=o(1)$，因为 $\sqrt D=e^{o(h)}$ 且在 $X\le1/2$ 时 $\sum_{n\ge L}\beta_n=O((L+1)e^{-hL})$。另有 $LX^l=o(1)$、$D\epsilon_{L,L}=o(e^{-h})$，且因 $h/\sqrt L+hX\to0$ 得 $(1-X)(L-l)t=h+o(1)$。故 $B_*\le D e^{-h/2+o(1)}$ 且 $D^2X=D^2e^{-2h}$。代入得到 $L\delta_D\ge h-2\log D-o(1)$。结合命题\ref{prop:block-fold}即得比值极限。固定 $D$ 时由 $J(0)=1$ 有 $J-F_D=J(1-e^{-\delta_D})\sim\delta_D$，式\eqref{eq:first-pressure}得证。}
+
+\bi{To justify differentiation, let $G$ be the degree-$\nu_D$
+Taylor polynomial of $J$ and set $f=G-F_D$. The graph of $F_D$ is
+semialgebraic by real quantifier elimination \cite[Thm.~2.77]{BPR}.
+Indeed a norm $s$ is specified by $s\ge0$, the inequality
+$\norm{Au}^2\le s^2$ for all unit $u$ and equality at some such
+$u$. Insert these constraints for both norms in \eqref{eq:FD},
+separate real and imaginary parts and require that the attained
+quotient bounds every other quotient. The denominator is positive.
+Continuity follows by compactness and the uniform denominator bound.}
+{为说明求导合法，令 $G$ 为 $J$ 到 $\nu_D$ 阶的 Taylor 多项式，取 $f=G-F_D$。由实闭域量词消去\cite[定理2.77]{BPR}，$F_D$ 的图像是半代数集。事实上，一个范数值 $s$ 可以用 $s\ge0$、对任意单位 $u$ 有 $\norm{Au}^2\le s^2$ 且存在这样的 $u$ 取等号来描述。将这组条件用于式\eqref{eq:FD}的两个范数，分离实部和虚部，并要求达到的比值支配任何其他比值。分母严格为正。紧性和分母的一致下界给出连续性。}
+
+\bi{For clarity, the continuous semialgebraic function $f$ is smooth
+with monotone derivative on some interval $(0,a)$. In a finite sign
+description of its graph, at least one nonzero polynomial vanishes
+at each point, since otherwise the graph would have interior. Multiply
+these polynomials, discard factors depending only on $X$ and take
+the square-free part over $\R(X)$. After excluding finitely many
+values of $X$ at poles, leading coefficient zeros and discriminant
+zeros, all roots are simple. Continuity and implicit differentiation
+give a smooth branch. Its second derivative is rational in $X,f(X)$,
+so its sign sets are semialgebraic by projection. In one variable
+such sets are finite unions of points and intervals by polynomial
+signs. Shrinking $a$ fixes the sign of $f''$.}
+{具体而言，连续半代数函数 $f$ 在某个区间 $(0,a)$ 内光滑，且导数单调。在其图像的有限符号描述中，每点至少有一个非零多项式取零，否则图像包含内点。将这些多项式相乘，去掉只依赖 $X$ 的因子，在 $\R(X)$ 上取无重因子部分。去掉极点、最高次系数零点和判别式零点等有限多个 $X$ 值后，各根都是单根。由连续性和隐式求导可得光滑分支。其二阶导数为 $X,f(X)$ 的有理函数，由投影定理，符号集是半代数集。在一个变量上，由多项式符号可知这种集合是有限多个点和区间的并。缩小 $a$ 即可固定 $f''$ 的符号。}
+
+\bi{For $0<\eta<1$, $f'(X)$ lies between the two secant slopes
+on $[(1-\eta)X,X]$ and $[X,(1+\eta)X]$. Divide by
+$\mathcal C_D X^{\nu_D-1}$ and take $X\downarrow0$. Since
+$f(X)\sim\mathcal C_D X^{\nu_D}$, the two limiting slopes are
+$[1-(1-\eta)^{\nu_D}]/\eta$ and $[(1+\eta)^{\nu_D}-1]/\eta$.
+Both tend to $\nu_D$. As $(J-G)'=O(X^{\nu_D})$,
+$\delta_D'=(J'-F_D')/F_D+J'(1/J-1/F_D)$ has the same leading
+term as $f'$. Apply $\partial_H X=-2\sgn(H)X$ to $p-\mathcal P_D^{\rm loc}$.
+At any differentiability point the smooth bound from any maximizing
+pair and leading right singular vector touches the optimum there,
+so their first derivatives agree as well.}
+{取 $0<\eta<1$。$f'(X)$ 位于 $[(1-\eta)X,X]$ 和 $[X,(1+\eta)X]$ 两段割线的斜率之间。除以 $\mathcal C_D X^{\nu_D-1}$ 再令 $X\downarrow0$。因 $f(X)\sim\mathcal C_D X^{\nu_D}$，两斜率极限为 $[1-(1-\eta)^{\nu_D}]/\eta$ 和 $[(1+\eta)^{\nu_D}-1]/\eta$，均随 $\eta\downarrow0$ 趋于 $\nu_D$。又因 $(J-G)'=O(X^{\nu_D})$，$\delta_D'=(J'-F_D')/F_D+J'(1/J-1/F_D)$ 和 $f'$ 有相同首项。对 $p-\mathcal P_D^{\rm loc}$ 使用 $\partial_H X=-2\sgn(H)X$ 即可。在可微点，每组最优矩阵和相应最大右奇异向量给出的光滑下界都在该点接触最优值，故一阶导数也相等。}
+\end{proof}
+
+\bi{The first eight cases illustrate the role of ties.}
+{前八种情形展示了同阶方向的作用。}
+\[
+\begin{array}{c|l|r|l}
+ D&\bi{\text{omitted sets at the first degree}}{\text{首个遗漏阶的遗漏集合}}
+ &\nu_D&\mathcal C_D\\\hline
+ 1&\{1\}&4&\alpha^4\\
+ 2&\{2\}&12&\alpha^{12}\\
+ 3&\{1,2\}&16&\alpha^{16}Y^{-8}\\
+ 4&\{3\}&20&\alpha^{20}\\
+ 5&\{1,3\}&24&\alpha^{24}\\
+ 6&\{4\}&28&\alpha^{28}\\
+ 7&\{2,3\},\{1,4\}&32&\alpha^{32}(Y^{-16}+1)\\
+ 8&\{1,4\}&32&\alpha^{32}
+\end{array}
+\]
+\bi{For $D=1$ the quotient is a sum
+$\sum_s X^s|\langle v_s,a\rangle|^2|\langle v_s,b\rangle|^2$
+over two unit vectors. Taking componentwise absolute values only
+increases the sum. Cauchy--Schwarz bounds it by the maximum with
+$a=b$, attained by the same maximizing vector on both sides.
+Writing $t$ for its component ratio gives}
+{当 $D=1$ 时，比值是两个单位向量上的和 $\sum_s X^s|\langle v_s,a\rangle|^2|\langle v_s,b\rangle|^2$。各分量取绝对值不会减小该和。由 Cauchy--Schwarz 不等式，上界是 $a=b$ 时的最大值，取相同的最优向量即可达到。记其分量比为 $t$，则}
+\[
+ F_1=\max_{t\ge0}\frac{1+X(q+\omega t)^4}{(1+t^2)^2},\qquad
+ t=X(q+\omega t)^3(\omega-qt).
+\]
+\bi{The endpoint at infinity has value $X\omega^4<1$.
+The derivative at zero is positive for $X>0$ and the optimum
+tends to $t=0$ by uniform convergence on the unit quarter-circle.
+Differentiation at the interior maximum gives the second formula.
+Its implicit equation has derivative one in $t$ at $(X,t)=(0,0)$
+after moving the right side to the left. Iterating it from zero
+fixes one more coefficient per step by the factor $X$.}
+{无穷远端点值为 $X\omega^4<1$。$X>0$ 时零点处导数为正，由单位四分之一圆上的一致收敛知最优点趋于 $t=0$。在内部极大点求导即得第二式。将右边移到左边后，隐式方程在 $(X,t)=(0,0)$ 处对 $t$ 的导数为一。因右端含因子 $X$，从零迭代每步多确定一阶系数。}

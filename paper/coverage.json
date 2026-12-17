@@ -191,6 +191,63 @@
     ],
     "scope": "Pinned sets give an independent recurrence for the same moments, checked through order ten. / 固定自旋集合给出同一回返矩的独立递推，核验至十阶。"
   },
+  "185": {
+    "state": "integrated",
+    "targets": [
+      "lem:swap",
+      "eq:plus-power",
+      "eq:period-power",
+      "eq:horizontal",
+      "cor:shift"
+    ],
+    "scope": "Mixed seam comparisons, shifted cuts and convergence to the Perron vector without inverse initial overlap. / 混合接缝、偏移切口和不含初始重叠倒数的主向量收敛界。"
+  },
+  "186": {
+    "state": "integrated",
+    "targets": [
+      "thm:equivalence",
+      "prop:one-strip",
+      "eq:real-mix",
+      "eq:short-trace",
+      "eq:improved-rate",
+      "prop:block-fold"
+    ],
+    "scope": "Comparison with the actual fourth-power density tail and a finite strip lower bound. A later block argument sharpens the upper constant. / 真实四次幂密度谱尾的比较与有限条带下界，多格点折叠进一步改进上界常数。"
+  },
+  "187": {
+    "state": "integrated",
+    "targets": [
+      "prop:block-fold",
+      "eq:missing",
+      "thm:first",
+      "eq:first-pressure",
+      "eq:first-spin",
+      "app:series"
+    ],
+    "scope": "Leading pressure and derivative errors at fixed dimension. The ratio to the tail also permits slow dimension growth. / 固定维数的压强误差和导数误差首项，与谱尾的比值结论还允许维数缓慢增长。"
+  },
+  "188": {
+    "state": "integrated",
+    "targets": [
+      "thm:series",
+      "lem:series-space",
+      "lem:insert",
+      "eq:product-spectrum",
+      "eq:series-leads",
+      "app:series"
+    ],
+    "scope": "Local series algorithm, all lower orders, retained ranks and field operation count. / 局部级数算法、全部低阶系数、保留维数及域运算次数。"
+  },
+  "189": {
+    "state": "integrated",
+    "targets": [
+      "thm:squared-environment",
+      "eq:lost-mass",
+      "eq:first-trial",
+      "app:series"
+    ],
+    "scope": "Squared environment construction at complete order cutoffs and separate coefficient checks. / 整阶截断处的环境平方构造及独立系数核验。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

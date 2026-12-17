@@ -1,0 +1,415 @@
+\section{\bi{Pressure coefficients from local matrix updates}{用局部矩阵更新求压强系数}}\label{sec:series}
+\bi{The next calculation uses neither the maximizing pair in
+\eqref{eq:FD} nor the eigenvector of a large strip. Start with two
+scalars and repeatedly enlarge and compress a pair of matrices.
+The proof uses a periodic row of fixed length to track the effect
+of the compression. All series in this section are germs at $X=0$
+with $q$ fixed in $(0,1)$.}
+{以下计算从两个标量出发，反复扩张和压缩一对矩阵，无须式\eqref{eq:FD}中的最优矩阵对或宽条带的主本征向量。证明用固定长度的周期行跟踪压缩的影响。本节所有级数都是 $X=0$ 处的函数芽，$q$ 固定在 $(0,1)$ 内。}
+
+\subsection{\bi{The update and the claimed precision}{更新规则与精度}}
+\bi{Fix an integer $t\ge1$. Maintain a real self-adjoint matrix pair
+$A$ on an inner product space, initially $A=(1,0)$ on $\R$.
+In orthonormal coordinates the first basis vector $e_0$ is chosen
+so that $A_0(0)=e_0e_0^\top$, $A_1(0)=0$. Work modulo $X^{2t}$.
+One step consists of the following three operations.}
+{固定整数 $t\ge1$。保留一个实内积空间和其上的自伴矩阵对 $A$，初值在 $\R$ 上取 $A=(1,0)$。在正交归一坐标中选择第一个基向量 $e_0$ 使 $A_0(0)=e_0e_0^\top$、$A_1(0)=0$。按模 $X^{2t}$ 运算。每步执行以下三个操作。}
+\begin{enumerate}
+\item \bi{Enlarge to the pair $C$ on a space of twice the dimension
+by one application of \eqref{eq:stack}.}
+{应用一次式\eqref{eq:stack}，扩张为二倍维数空间上的矩阵对 $C$。}
+\item \bi{Find a symmetric matrix $S$ through degree $t-1$ by solving}
+{求解以下方程得到对称矩阵 $S$ 到 $t-1$ 阶，}
+\begin{equation}\label{eq:environment}
+ \mathcal E_C(S)=\sum_i C_i S C_i^\top=\lambda S,\qquad
+ S_{00}=1,\quad S(0)=e_0e_0^\top,\quad \lambda(0)=1 .
+\end{equation}
+\item \bi{Start with $R=S\bmod X^t$. While $R\ne0$ choose a
+diagonal entry $R_{ii}$ of least order $j$ and form}
+{从 $R=S\bmod X^t$ 开始。只要 $R\ne0$，取消失阶最低的对角元 $R_{ii}$，记阶为 $j$，并作}
+\begin{equation}\label{eq:series-pivot}
+ u=R_{:,i}/R_{ii}\bmod X^{t-j},\qquad
+ R\ \longleftarrow\ R-uR_{i,:}\bmod X^t .
+\end{equation}
+\bi{Store $u$ as a polynomial of degree less than $t-j$. Assemble
+its successive values as columns of $U$ and let $P$ project
+orthogonally onto their span. Replace the pair by the restrictions
+of $PC_iP$ to this space.}
+{将 $u$ 存成次数低于 $t-j$ 的多项式。依次把各列组成 $U$，以 $P$ 表示到其列空间的正交投影。将矩阵对换成 $PC_iP$ 在该空间上的限制。}
+\end{enumerate}
+
+\bi{Write $\lambda_0$ for the eigenvalue with constant term one.
+After $t$ steps let}
+{用 $\lambda_0$ 表示常数项为一的本征值。完成 $t$ 步后取}
+\begin{equation}\label{eq:series-read}
+ g_t=\log\lambda_0(B_A)-\log\lambda_0(E_A),\qquad
+ a_j=j[X^j]g_t\quad(1\le j<2t).
+\end{equation}
+\begin{theorem}\label{thm:series}
+\bi{The updates are well defined. Each retained dimension is bounded
+by $D_t=\exp(\pi\sqrt{t/12})$, and the final dimension is exactly}
+{上述更新有良好定义。每步保留维数至多为 $D_t=\exp(\pi\sqrt{t/12})$，最终维数恰为}
+\begin{equation}\label{eq:final-rank}
+ r_t=\#\{I\subset\mathbb N_{>0}\ \bi{\text{finite}}{\text{有限}}:
+                 2e(I)<t\}.
+\end{equation}
+\bi{In \eqref{eq:series-read}, $a_j=d_j$ of
+Corollary~\ref{cor:activity} for every $2t>j$. Thus $g_t=g+O(X^{2t})$
+at the origin. At every $0<X<1$ the following bounds hold,}
+{在式\eqref{eq:series-read}中，对任意 $2t>j$，$a_j$ 等于推论\ref{cor:activity}中的 $d_j$。因此在原点处 $g_t=g+O(X^{2t})$。对每个 $0<X<1$，有}
+\begin{align}
+ \left|p-2K-h-\sum_{j<2t,\ j\ge1}\frac{a_j X^j}{j}\right|
+ &\le\frac{X^{2t}}{2t(1-X)},\label{eq:local-series}\\
+ \left|M-\sgn(H)\left(1-2\sum_{j<2t,\ j\ge1}a_jX^j\right)\right|
+ &\le\frac{2X^{2t}}{1-X}.\nonumber
+\end{align}
+\bi{The arithmetic count is $D_t^3\,\operatorname{poly}(t)$ over
+the coefficient field. This count does not bound rational bit lengths.}
+{在系数域上的算术运算次数为 $D_t^3\,\operatorname{poly}(t)$。此计数没有估计有理数位长。}
+\end{theorem}
+
+\subsection{\bi{Local algebra and the retained space}{局部代数与保留空间}}
+\begin{lemma}\label{lem:series-space}
+\bi{At every step the chosen columns are independent at zero.
+Their number equals the number of eigenvalues of the full
+environment $S$ of order less than $t$, counted with multiplicity.
+In orthonormal coordinates}
+{每步所选各列在零点线性无关。列数恰为完整环境矩阵 $S$ 中消失阶小于 $t$ 的本征值个数，按重数计。在正交归一坐标中，}
+\begin{equation}\label{eq:series-space}
+ \norm{(I-P)S}_F=O(X^t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{View each truncated column as the specified polynomial and lift
+the recursion to analytic germs, compressing by the projection onto
+those actual columns. At zero the enlarged pair has the same
+rank-one normalization as the input. Consequently $E_C(0)$ is the
+projection onto $e_0e_0^\top$, with a simple eigenvalue one.
+The eigenvalue equation with $S_{00}=1$ has an invertible
+linearization in the other entries and $\lambda$ there, hence an
+analytic solution. At order $j>0$ the unknown input contributes
+$\mathcal E_C(0)(S_j)=0$. The $(0,0)$ entry of the known output,
+after subtracting $\sum_{0<k<j}\lambda_k S_{j-k}$, gives
+$\lambda_j$, and subtracting $\lambda_j S_0$ gives $S_j$.
+The same method computes both simple eigenvalues in
+\eqref{eq:series-read} with a single fixed coordinate.
+For small positive $X$ the environment is positive semidefinite.
+Indeed the leading eigenvalue is isolated in modulus, the initial
+rank-one matrix has nonzero overlap of positive sign, and taking
+normalized powers of $\mathcal E_C$ preserves the positive cone.}
+{将每个截断列视为指定的多项式，以到这些实际列的正交投影作压缩，将递推提升为解析函数芽。零点处扩张的矩阵对仍满足输入的秩一归一化。因此 $E_C(0)$ 是到 $e_0e_0^\top$ 的投影，本征值一为单根。固定 $S_{00}=1$ 后，本征方程对其余元素及 $\lambda$ 的线性化在此可逆，故存在解析解。在 $j>0$ 阶，未知输入只贡献 $\mathcal E_C(0)(S_j)=0$。从已知输出减去 $\sum_{0<k<j}\lambda_k S_{j-k}$ 后，其 $(0,0)$ 元给出 $\lambda_j$，再减去 $\lambda_j S_0$ 就得到 $S_j$。式\eqref{eq:series-read}的两个单本征值也可用相同方式固定一个坐标计算。对充分小的正 $X$，环境矩阵半正定。事实上最大模本征值孤立，初始秩一矩阵对该方向有非零正重叠，而 $\mathcal E_C$ 的归一化幂迭代保持半正定锥。}
+
+\bi{Perform the same eliminations first on the full analytic matrix.
+Each Schur complement is positive semidefinite for small positive
+$X$. Hence $|R_{ik}|^2\le R_{ii}R_{kk}$ forces an entry of minimum
+order onto the diagonal, and every entry in the pivot column is
+divisible by $X^j$. The quotient has no negative powers. Its omitted
+terms of order $t-j$ or higher multiply a row of order at least $j$,
+so the update is exact modulo $X^t$. Earlier pivot rows vanish
+in later columns and each new pivot coordinate is one. Thus $U(0)$
+has full column rank. Its first column is $e_0$ at zero and all
+subsequent columns have zero first coordinate. Compression preserves
+the initial normalization.}
+{先在完整解析矩阵上作相同消元。每个 Schur 补在充分小的正 $X$ 时半正定，故 $|R_{ik}|^2\le R_{ii}R_{kk}$ 保证最低阶在对角线上达到，主元列每个元素都能被 $X^j$ 整除。商没有负次幂。略去的 $t-j$ 阶及更高阶项乘以至少 $j$ 阶的行，故更新按模 $X^t$ 精确。此前主元的行在后续各列均为零，而新主元坐标为一。因此 $U(0)$ 满列秩，首列在零点等于 $e_0$，后续列的首坐标均为零。压缩保持了初始的归一化。}
+
+\bi{In particular $S=U\operatorname{diag}(p_i)U^\top+O(X^t)$
+where $p_i$ are the positive pivots. This proves
+\eqref{eq:series-space}. The eigenvalues of $U^\top U$ stay between
+two fixed positive constants. Sandwiching it by the diagonal
+square roots of $p_i$ shows by the minimum-maximum principle that
+the ordered nonzero eigenvalues of the product have the orders
+of the ordered pivots. An additive $O(X^t)$ perturbation preserves
+all those orders and leaves the remaining eigenvalues $O(X^t)$.}
+{特别地，$S=U\operatorname{diag}(p_i)U^\top+O(X^t)$，其中 $p_i$ 为各正主元。这就证明了式\eqref{eq:series-space}。$U^\top U$ 的本征值始终位于两个固定正常数之间。将它左右各乘以主元平方根的对角矩阵，利用极小极大原理可知乘积的有序非零本征值与有序主元的阶数相同。$O(X^t)$ 的加性扰动保持这些阶数，其余本征值均为 $O(X^t)$。}
+
+\bi{We will also use the existence of leading coefficients at
+any prescribed finite order. Apply the preceding count with a
+larger cutoff to the same analytic matrix. Suppose the first $a$
+eigenvalues have smaller order than $j$ and the next $b$ have
+order $j$. For $1\le l\le b$ divide the elementary symmetric
+function of index $a+l$ by that of index $a$ and by $X^{jl}$.
+These quotients are meromorphic at zero and bounded for $X>0$.
+Up to $o(1)$ they are exactly the elementary symmetric functions
+of the $b$ eigenvalues divided individually by $X^j$, since a
+product missing an earlier eigenvalue or using a later one costs
+a higher order. Their limits determine the unordered positive
+leading coefficients by the polynomial with those roots.}
+{后文还要使用任意指定有限阶上首项系数的存在性。对同一解析矩阵用更高截断阶重复上述计数。设前 $a$ 个本征值的阶数低于 $j$，其后 $b$ 个的阶数为 $j$。对 $1\le l\le b$，用第 $a+l$ 个初等对称函数除以第 $a$ 个初等对称函数及 $X^{jl}$。这些商在零点亚纯，从正侧趋近时有界。除去 $o(1)$，它们就是这 $b$ 个本征值各除以 $X^j$ 后的初等对称函数，因为少选一个更低阶本征值或多用一个更高阶本征值都会提高阶数。各商的极限通过以这些数为根的多项式确定无序的正首项系数。}
+\end{proof}
+
+\bi{For rational coordinates set $d=1-q^2$, $G_2=\operatorname{diag}(1,d)$
+and use $v_0=(1,0)^\top$, $v_1=(q,1)^\top$ in this metric.
+In \eqref{eq:stack} replace $\Pi_s$ by $v_s v_s^\top G_2$
+and use $G_2v_s$ as coefficients of $A(v_s)$. A virtual Gram matrix
+$G$ enlarges to $H_*=G_2\otimes G$. Both indices of $S$ are vector
+coordinates. Thus $\mathcal E_C(S)=C_0SC_0^\top+dC_1SC_1^\top$.
+The new data are}
+{为用有理坐标，令 $d=1-q^2$、$G_2=\operatorname{diag}(1,d)$，在该度量下取 $v_0=(1,0)^\top$、$v_1=(q,1)^\top$。在式\eqref{eq:stack}中把 $\Pi_s$ 换为 $v_s v_s^\top G_2$，用 $G_2v_s$ 作 $A(v_s)$ 的系数。虚空间 Gram 矩阵 $G$ 扩张成 $H_*=G_2\otimes G$。$S$ 的两个指标均为向量坐标。因此 $\mathcal E_C(S)=C_0SC_0^\top+dC_1SC_1^\top$。新数据为}
+\begin{equation}\label{eq:series-metric}
+ G'=U^\top H_* U,\qquad A_i'=(G')^{-1}U^\top H_* C_i U .
+\end{equation}
+\bi{This is the coordinate formula for the orthogonal compression.
+A change to orthonormal coordinates sends $S$ to
+$H_*^{1/2}S H_*^{1/2}$, so the bounded invertibility at zero proves
+the same order and error statements. Apply elimination directly
+to the coordinate matrix and use its actual column span. No agreement
+of pivot choices between different bases is needed. The first
+coordinate stays orthogonal to the rest at zero and has norm one,
+so the simple eigenvalue calculation is unchanged. All divisions
+after the shifts in \eqref{eq:series-pivot} have invertible constant
+terms. The calculation takes place over $\mathbb Q(q)$ with pivots
+chosen at the given parameter.}
+{这是正交压缩的坐标公式。换到正交归一坐标后 $S$ 变为 $H_*^{1/2}S H_*^{1/2}$，零点附近一致可逆，故上述阶数及误差结论仍成立。直接对坐标矩阵消元并使用所得实际列空间即可，无须不同基下的主元选择相同。零点处首坐标仍与其余坐标正交且模长为一，故单本征值的求法不变。式\eqref{eq:series-pivot}中移去公因子后，各次除法的分母常数项均可逆。计算可在 $\mathbb Q(q)$ 上完成，主元依给定参数选择。}
+
+\subsection{\bi{Effect of truncation on a periodic row}{截断对周期行的影响}}
+\begin{lemma}\label{lem:insert}
+\bi{For each fixed even $L\ge2t$, one compression changes the
+normalized trace vector of length $L$ by $O(X^t)$. At the end of
+$t$ steps it is within $O(X^t)$ of the unit Perron vector of
+$T_L^{\rm per}$.}
+{固定偶数 $L\ge2t$。一次压缩使长度 $L$ 的归一化迹向量改变 $O(X^t)$。经过 $t$ 步后，它与 $T_L^{\rm per}$ 的单位主本征向量相差 $O(X^t)$。}
+\end{lemma}
+\begin{proof}
+\bi{Work in orthonormal coordinates. The matrices are real symmetric,
+so the alternating trace in \eqref{eq:alternating} becomes an ordinary
+trace of products. In the proof only, scale $C_i$ by the common
+factor $\lambda_0(E_C)^{-1/2}$, normalize $\norm S_F=1$, and write}
+{取正交归一坐标。各矩阵实对称，故式\eqref{eq:alternating}的交替迹化为通常的乘积迹。仅在证明中，将 $C_i$ 同乘 $\lambda_0(E_C)^{-1/2}$，并取 $\norm S_F=1$，写成}
+\[
+ E=E_C=|S\rangle\langle S|+W,\qquad WS=0,\quad
+ \norm W=O(X),\quad Q=I-P,\quad K_0=Q\otimes Q .
+\]
+\bi{The bound on $W$ holds by analyticity and the rank-one value
+at zero. The compressed trace inserts $P=I-Q$ on every bond.
+Expand by subsets. For a nonempty set of insertions of $Q$ separated
+cyclically by $d_1,\ldots,d_s\ge1$ sites, the squared norm of the
+corresponding vector is}
+{$W$ 的界来自解析性和零点的秩一取值。压缩迹在每条键上插入 $P=I-Q$。按子集展开。对一个非空的 $Q$ 插入集合，若沿圈相邻插入之间分别隔 $d_1,\ldots,d_s\ge1$ 个格点，则相应向量的范数平方为}
+\begin{equation}\label{eq:insert}
+ \operatorname{tr}(K_0 E^{d_1}\cdots K_0 E^{d_s}),
+ \qquad \sum_i d_i=L .
+\end{equation}
+\bi{This follows by summing the two copies over the same physical
+word. Write $E^d=|S\rangle\langle S|+W^d$. The term with only $W$
+is $O(X^L)$. In any other term cut the trace at a principal
+projection. At the two ends $K_0 S$ represents $QSQ$, of norm
+$O(X^t)$ by \eqref{eq:series-space}. With a single insertion use
+$K_0^2=K_0$. Thus \eqref{eq:insert} is $O(X^{2t})$. There are
+finitely many subsets at fixed $L$, and both norms tend to one.
+This proves the first assertion.}
+{这是把两个副本按同一物理位串求和的结果。写 $E^d=|S\rangle\langle S|+W^d$。全取 $W$ 的项为 $O(X^L)$。其余每项从一个主投影处切开迹，两端的 $K_0 S$ 表示 $QSQ$，由式\eqref{eq:series-space}其范数为 $O(X^t)$。仅有一个插入时用 $K_0^2=K_0$。故式\eqref{eq:insert}为 $O(X^{2t})$。固定 $L$ 时子集数有限，两个向量的范数均趋于一。这就证明了第一个断言。}
+
+\bi{In a fixed real neighborhood of $e_L$, the map
+$u\mapsto T_L^{\rm per}u/\norm{T_L^{\rm per}u}$ is analytic in
+$u,X$ and constant in $u$ at $X=0$ because the transfer is then
+$e_Le_L^\top$. Its derivative in $u$ is uniformly $O(X)$ on a
+smaller closed ball. Thus one uncompressed step raises the order
+of a difference by at least one. The initial vector differs from the
+analytic Perron vector by $O(X)$, and that vector is fixed by the
+map. After $m$ steps the error is $O(X^{\min(m+1,t)})$ by induction.
+Compared with $m$ uncompressed steps from the same initial point,
+the error is $O(X^t)$ after compression and $O(X^{t+1})$ just
+before it. Constants may depend on $L,t,m$.}
+{在 $e_L$ 的固定实邻域中，映射 $u\mapsto T_L^{\rm per}u/\norm{T_L^{\rm per}u}$ 关于 $u,X$ 解析。因零点处的转移为 $e_Le_L^\top$，该映射在 $X=0$ 时关于 $u$ 为常数。故对 $u$ 的导数在稍小的闭球上一致为 $O(X)$。于是一次未压缩更新将差的阶数至少提高一阶。初始向量与解析主本征向量相差 $O(X)$，后者又是映射的不动点。归纳得 $m$ 步后误差为 $O(X^{\min(m+1,t)})$。若与同一起点的 $m$ 次未压缩更新比较，压缩后的误差为 $O(X^t)$，本次压缩前为 $O(X^{t+1})$。常数可依赖 $L,t,m$。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of the coefficient assertion in Theorem~\ref{thm:series}}{定理\ref{thm:series}中系数结论的证明}]
+\bi{Fix an even $L>2t$. The Rayleigh quotient relative to the top
+eigenvalue differs from one by $O(X^{2t})$, by the squared overlap
+bound in Lemma~\ref{lem:insert} and positivity. Direct contraction
+along the row gives}
+{固定偶数 $L>2t$。由引理\ref{lem:insert}给出的重叠平方界及半正定性，Rayleigh 商与最大本征值之比偏离一的量为 $O(X^{2t})$。逐点沿行收缩给出}
+\[
+ \frac{\langle\psi_A,T_L^{\rm per}\psi_A\rangle}{\norm{\psi_A}^2}
+ =\frac{\operatorname{tr} B_A^L}{\operatorname{tr} E_A^L}.
+\]
+\bi{Each transfer on the right is an analytic perturbation of a
+rank-one orthogonal projection. All eigenvalues except $\lambda_0$
+are $O(X)$ by the norm perturbation bound for symmetric matrices.
+The logarithm per site on the right is $g_t+O(X^L)$. By
+\eqref{eq:horizontal} the logarithm of the top eigenvalue per site is
+$g+O(X^L)$. Hence the two germs agree below degree $2t$. Uniqueness
+of coefficients and $|d_j|\le1$ prove \eqref{eq:local-series}
+without continuing the finite eigenvalue branches across the disk.}
+{右边每个转移都是秩一正交投影的解析扰动。由对称矩阵的范数扰动界，除 $\lambda_0$ 外的本征值都为 $O(X)$。右边的每点对数为 $g_t+O(X^L)$，由式\eqref{eq:horizontal}行转移最大本征值的每点对数为 $g+O(X^L)$。故两个函数芽在低于 $2t$ 的各阶相符。由系数唯一性及 $|d_j|\le1$ 得式\eqref{eq:local-series}，无须把有限矩阵本征值分支延拓到整个圆盘。}
+\end{proof}
+
+\subsection{\bi{Recovering the dimension from products of spectra}{从乘积谱恢复维数}}
+\begin{proof}[\bi{Proof of the rank and cost assertions in Theorem~\ref{thm:series}}{定理\ref{thm:series}中维数与代价结论的证明}]
+\bi{At step $m$ compare the pair just before compression with
+$C^{\rm full}$ obtained by $m$ enlargements and no compression.
+Use $L=2s$, $s>t$, and normalize the two pairs separately as in
+Lemma~\ref{lem:insert}. For either pair define $B$ with one row for
+each word of length $s$, that row being the vectorization of the
+ordered product of its matrices. Reverse the word on the second
+half of the circle. By symmetry of each local matrix the reshaped
+vector is $BB^\top$. Its nonzero singular values equal the nonzero
+eigenvalues of $B^\top B$, and}
+{在第 $m$ 步压缩前，将当前矩阵对与只扩张 $m$ 次而不压缩所得的 $C^{\rm full}$ 比较。取 $L=2s$、$s>t$，如引理\ref{lem:insert}中分别归一化两个矩阵对。对任一矩阵对定义 $B$，每行对应一个长度为 $s$ 的字，内容是相应局部矩阵按序相乘后的向量化。反转圆周后半段的字。由局部矩阵的对称性，向量展平后为 $BB^\top$，其非零奇异值等于 $B^\top B$ 的非零本征值，且}
+\begin{equation}\label{eq:product-spectrum}
+ (B^\top B)_{ab,cd}=(E^s)_{ac,bd}=S_{ac}S_{bd}+O(X^s).
+\end{equation}
+\bi{Indeed the left side sums two copies of each product entry,
+and $E^s=|S\rangle\langle S|+W^s$. The vector norm is
+$(\operatorname{tr}E^{2s})^{1/2}=1+O(X^{2s})$. Hence its normalized
+Schmidt coefficients agree, to additive $O(X^s)$, with all pairwise
+products of eigenvalues of the positive semidefinite $S$.}
+{左边按每个字将乘积矩阵元素的两份副本相乘求和，且 $E^s=|S\rangle\langle S|+W^s$。向量范数为 $(\operatorname{tr}E^{2s})^{1/2}=1+O(X^{2s})$。因此归一化 Schmidt 系数与半正定矩阵 $S$ 本征值的全部两两乘积相差至多 $O(X^s)$。}
+
+\bi{By Lemma~\ref{lem:insert} the two normalized row vectors differ
+by $O(X^{t+1})$ before compression. Singular value perturbation
+and \eqref{eq:product-spectrum} imply equal multisets of leading
+terms through order $t$ for the two product spectra, after adding
+zeros. Each factor spectrum has only one order-zero term, of
+coefficient one. At order $j>0$ remove the products whose two
+orders lie in $1,\ldots,j-1$, already known inductively.
+The remaining multiset is exactly two copies of the order-$j$
+leading coefficients of the factor spectrum. Thus these agree
+as well, even at ties.}
+{由引理\ref{lem:insert}，压缩前两种归一化行向量相差 $O(X^{t+1})$。奇异值扰动界和式\eqref{eq:product-spectrum}表明，补零后两个乘积谱在直到 $t$ 阶的各阶都有相同的首项多重集。每份单谱只有一个零阶项，系数为一。对 $j>0$，去掉两因子阶数都在 $1,\ldots,j-1$ 中的乘积，这些由归纳已经知道。剩余的多重集恰好是单谱第 $j$ 阶首项系数的两份。因此单谱的这些数据也相符，简并时仍然成立。}
+
+\bi{For $C^{\rm full}$ the matrix $E$ before scalar normalization
+is the reflected $T_{2m}$ by the expansion in the proof of
+Proposition~\ref{prop:one-strip}. The eigenvalues of $S$ equal
+the central Schmidt coefficients of its Perron vector. At a fixed
+disk radius $r$ in \eqref{eq:one-port}, the $k$th coefficient is
+$O(X^{2E_k/k})$, where $2E_k/k\ge12\log^2 k/\pi^2$.
+An order less than $t$ therefore implies $k<D_t$. This proves the
+bound at every step.}
+{对于 $C^{\rm full}$，由命题\ref{prop:one-strip}证明中的展开，标量归一化前的 $E$ 就是反射后的 $T_{2m}$。$S$ 的本征值等于该矩阵主本征向量的中心 Schmidt 系数。在式\eqref{eq:one-port}中固定圆盘半径 $r$，则第 $k$ 个系数为 $O(X^{2E_k/k})$，其中 $2E_k/k\ge12\log^2 k/\pi^2$。故阶数低于 $t$ 蕴含 $k<D_t$。这就证明了每步的维数界。}
+
+\bi{At step $m=t$, the full normalized row and a row made by any
+larger fixed number $n$ of full updates are both within $O(X^{t+1})$
+of the periodic Perron vector, by the normalized transfer estimate.
+Apply the same product comparison. Choose $n>4t+4$ large enough
+to contain every set with $2e(I)\le t$. At width $2n$ both the
+Perron tail and the finite square tail differ from $\mathfrak t_D$
+by $O(X^{n/2})$ for fixed $D$, by \eqref{eq:shift} and its proof.
+Consecutive tail differences give each squared Schmidt coefficient
+through order $2t$. Only finitely many indices are needed by the
+bound just proved with cutoff $t+1$. By Theorem~\ref{thm:grades}
+the single spectrum therefore has all leading terms}
+{在第 $m=t$ 步，无压缩的归一化行和任意更大固定次数 $n$ 的无压缩行由归一化转移估计都与周期主本征向量相差 $O(X^{t+1})$。使用相同的乘积谱比较。取足够大的 $n>4t+4$ 使它包含所有 $2e(I)\le t$ 的集合。在宽度 $2n$ 时，对固定 $D$，由式\eqref{eq:shift}及其证明，主本征向量谱尾和有限方盒谱尾与 $\mathfrak t_D$ 之差均为 $O(X^{n/2})$。相邻谱尾相减即可得到各 Schmidt 系数平方到 $2t$ 阶。将刚证的界用于截断阶 $t+1$ 可知只需有限多个指标。故由定理\ref{thm:grades}，单谱具有以下全部首项，}
+\begin{equation}\label{eq:series-leads}
+ c(I)^2 X^{2e(I)},\qquad 2e(I)\le t .
+\end{equation}
+\bi{The degree-zero coefficient comes from unit normalization.
+Counting only orders strictly below $t$ proves \eqref{eq:final-rank}.}
+{零阶系数来自单位归一化。仅计入严格低于 $t$ 阶的方向即证式\eqref{eq:final-rank}。}
+
+\bi{Before compression the dimension is at most $2D_t$. Each
+environment application uses a fixed number of matrix multiplications.
+For $B_A$ apply the two-component formula in Section~\ref{sec:local}.
+Coefficient convolution costs a polynomial in $t$ per scalar product.
+There are at most $2D_t$ pivot updates, each a rank-one subtraction
+costing $O(D_t^2)$ series operations. Invert the constant Gram matrix
+and solve successive orders by dense multiplication. Including the
+$t$ steps gives $D_t^3\operatorname{poly}(t)$ field operations.
+The row of length $L$ is used only in the proof.}
+{压缩前维数至多为 $2D_t$。每次环境作用只需固定次数的矩阵乘法。对 $B_A$ 用第\ref{sec:local}节的双分量公式。每次标量乘法的系数卷积代价为 $t$ 的多项式。每步至多有 $2D_t$ 次主元更新，各自为秩一相减，需要 $O(D_t^2)$ 次级数运算。对 Gram 矩阵的常数项求逆，再用稠密乘法逐阶求解。计入 $t$ 步后共需 $D_t^3\operatorname{poly}(t)$ 次域运算。长度 $L$ 的行仅用于证明。}
+\end{proof}
+
+\subsection{\bi{Attaining the leading error at a complete order}{保留整阶方向时达到首项误差}}
+\bi{A change of the environment used in the elimination improves the
+control of the first omitted term. Use $t+1$ updates at precision
+modulo $X^{2t+1}$. At each step solve \eqref{eq:environment} modulo
+$X^{2t}$ and eliminate on $S^2\bmod X^{2t}$, retaining orders below
+$2t$. In the coordinates of \eqref{eq:series-metric}, the matrix for
+elimination is $S H_* S$. Call the final logarithmic quotient
+$\widetilde g_t$.}
+{改变消元所用的环境可以进一步控制首个遗漏项。按模 $X^{2t+1}$ 作 $t+1$ 次更新。每一步按模 $X^{2t}$ 求解式\eqref{eq:environment}，再对 $S^2\bmod X^{2t}$ 消元，保留低于 $2t$ 的方向。采用式\eqref{eq:series-metric}的坐标时，消元矩阵为 $S H_* S$。记最终的对数商为 $\widetilde g_t$。}
+
+\begin{theorem}\label{thm:squared-environment}
+\bi{The final dimension is $r_t$ of \eqref{eq:final-rank}. Moreover}
+{最终维数为式\eqref{eq:final-rank}的 $r_t$，且}
+\begin{equation}\label{eq:first-trial}
+ g-\widetilde g_t=c_* X^{2t}+O(X^{2t+1}),\qquad
+ c_*=\sum_{2e(I)=t}c(I)^4 .
+\end{equation}
+\bi{An empty sum gives zero. If $2e(I_{r_t+1})=t$, this is the
+same leading error as the global optimum at dimension $r_t$.
+The conclusion concerns a cutoff between complete orders.}
+{空和为零。若 $2e(I_{r_t+1})=t$，这一首项误差与维数 $r_t$ 的全局最优值相同。结论针对整阶之间的截断。}
+\end{theorem}
+\begin{proof}
+\bi{Work with the same normalized environment and orthonormal
+coordinates as in Lemma~\ref{lem:insert}. Lemma~\ref{lem:series-space}
+applied to $S^2$ gives}
+{同引理\ref{lem:insert}，使用归一化的环境矩阵和正交归一坐标。将引理\ref{lem:series-space}用于 $S^2$ 得}
+\[
+ \norm{QS^2}_F=O(X^{2t}),\qquad
+ \norm{QS}_F^2=\operatorname{tr}(QS^2)=O(X^{2t}).
+\]
+\bi{Thus the insertion proof and product comparison still hold,
+and the retained eigenvalue orders of $S$ are exactly those below
+$t$. At the last precompression step the normalized trace vector
+is within $O(X^{t+1})$ of the true Perron vector. Its environment
+has the leading terms \eqref{eq:series-leads} by comparison with
+any larger fixed full update. This gives the dimension assertion.}
+{因此插入论证和乘积谱比较仍成立，所保留的 $S$ 的本征值阶数恰好是低于 $t$ 的各阶。最后一次压缩前，归一化迹向量与真正的主本征向量相差 $O(X^{t+1})$。将其与任意更大固定次数的完整更新比较，可知此时环境矩阵具有式\eqref{eq:series-leads}中的首项，也就得到了维数结论。}
+
+\bi{Write $Sy_i=s_i' y_i$ in an orthonormal eigenbasis, with
+$s_i'$ of order $j_i$, allowing order infinity for zero. Let $P_*$
+project onto orders $j_i<t$. For these indices,
+$\norm{Qy_i}=O(X^{2t-2j_i})$ and
+$s_i'\norm{Qy_i}=O(X^{t+1})$.
+The two projections have equal rank, hence}
+{取正交归一本征基使 $Sy_i=s_i' y_i$，记 $s_i'$ 的阶为 $j_i$，恒零项取无穷阶。以 $P_*$ 表示到 $j_i<t$ 的方向的投影。对这些指标有 $\norm{Qy_i}=O(X^{2t-2j_i})$ 且 $s_i'\norm{Qy_i}=O(X^{t+1})$。两个投影同秩，故}
+\[
+ \norm{P-P_*}_F^2=2\norm{QP_*}_F^2=O(X^4).
+\]
+\bi{The retained part of $S$ contributes $O(X^{t+1})$ in norm
+to $QSQ$. For the remaining part, of size $O(X^t)$, replacing
+$Q$ on each side by $I-P_*$ costs $O(X^{t+2})$. Consequently}
+{$S$ 的保留部分对 $QSQ$ 的范数贡献为 $O(X^{t+1})$。剩余部分的大小为 $O(X^t)$，在其两侧将 $Q$ 换为 $I-P_*$ 的代价为 $O(X^{t+2})$。因此}
+\begin{equation}\label{eq:lost-mass}
+ \norm{QSQ}_F^2=\sum_{j_i\ge t}(s_i')^2+O(X^{2t+1})
+              =c_*X^{2t}+o(X^{2t}).
+\end{equation}
+\bi{Here only the leading terms are needed. The left side is analytic
+in $X$ because the retained columns and the normalized environment
+are analytic. Hence the last remainder is $O(X^{2t+1})$ as well.}
+{这里只使用各首项。由于保留列和归一化环境解析，左边关于 $X$ 解析，所以最后的余项也为 $O(X^{2t+1})$。}
+
+\bi{Take fixed even $L>2t+2$. One insertion in \eqref{eq:insert}
+has squared norm $\norm{QSQ}_F^2+O(X^L)$. With at least two
+insertions, the all-remainder term remains $O(X^L)$. Cutting at
+a principal projection in any other term gives two endpoint factors
+$K_0 S$ and at least one interior block $K_0 E^d K_0$,
+using $K_0^2=K_0$. This block has norm at most
+$\norm{K_0 S}^2+\norm W^d=O(X)$ for $d\ge1$.
+The squared norm for every multiple insertion is therefore
+$O(X^{2t+1})$.}
+{取固定偶数 $L>2t+2$。式\eqref{eq:insert}中单次插入的范数平方为 $\norm{QSQ}_F^2+O(X^L)$。至少两次插入时，全取余项的贡献仍为 $O(X^L)$。其余每项从一个主投影处切开，利用 $K_0^2=K_0$，两端各有因子 $K_0 S$，中间至少有一个块 $K_0 E^d K_0$。对 $d\ge1$，此块范数至多为 $\norm{K_0 S}^2+\norm W^d=O(X)$。所以每组多次插入的范数平方为 $O(X^{2t+1})$。}
+
+\bi{The inner product of single insertions at distinct positions is}
+{不同位置的两个单插入向量的内积为}
+\[
+ \operatorname{tr}\big((Q\otimes I)E^a(I\otimes Q)E^{L-a}\big),
+ \qquad 1\le a<L .
+\]
+\bi{Two remainders give $O(X^L)$. One principal projection gives
+two factors of size $O(X^t)$, from $QS$ and $SQ$, and at least one
+further power of $X$. Two principal projections give
+$\norm{QS}_F^4=O(X^{4t})$. The inner product of a single insertion
+with the uncompressed vector is
+$\operatorname{tr}((Q\otimes I)E^L)=O(X^{2t})$.
+It follows that the sum of the $L$ single insertions has squared
+norm $Lc_*X^{2t}+o(X^{2t})$ and its parallel component is
+$O(X^{2t})$. All multiple insertions together have norm $o(X^t)$.
+Normalization by a factor tending to one and the precompression
+error $O(X^{t+1})$ leave the leading squared perpendicular distance
+to the true Perron direction equal to $Lc_*X^{2t}+o(X^{2t})$.}
+{两个余项给出 $O(X^L)$。一个主投影给出分别来自 $QS$、$SQ$ 的两个 $O(X^t)$ 因子，并且还有至少一个额外的 $X$ 因子。两个主投影给出 $\norm{QS}_F^4=O(X^{4t})$。单插入与未压缩向量的内积为 $\operatorname{tr}((Q\otimes I)E^L)=O(X^{2t})$。因此 $L$ 个单插入向量之和的范数平方为 $Lc_*X^{2t}+o(X^{2t})$，平行分量为 $O(X^{2t})$。多次插入合计范数为 $o(X^t)$。归一化因子趋于一，压缩前的误差为 $O(X^{t+1})$，故最终向量到真正主本征方向的垂直距离平方仍为 $Lc_*X^{2t}+o(X^{2t})$。}
+
+\bi{The relative Rayleigh deficit lies between $1-X$ and one times
+this squared distance by \eqref{eq:period-power}. Take its logarithmic
+loss per site and use the two trace estimates from
+Theorem~\ref{thm:series}. This gives the coefficient in
+\eqref{eq:first-trial}, and analyticity improves the remainder to
+the next integral order. For small $X$ the simple branches have
+largest modulus and the matrices are symmetric, so their ratio
+is an admissible norm trial in \eqref{eq:FD}. Compare with
+\eqref{eq:first-pressure} for the last assertion.}
+{由式\eqref{eq:period-power}，Rayleigh 商的相对缺额介于上述距离平方的 $1-X$ 倍与一倍之间。取每点对数损失，使用定理\ref{thm:series}中的两项迹估计，得到式\eqref{eq:first-trial}的系数。解析性将余项提升到下一整数阶。对小 $X$，单本征值分支的模最大，且矩阵对称，故两者之比是式\eqref{eq:FD}的可行范数试探。与式\eqref{eq:first-pressure}比较即得最后的断言。}
+\end{proof}

@@ -1,0 +1,51 @@
+\section{\bi{Checks of leading orders and the coefficient algorithm}{首项阶数与系数算法的核验}}\label{app:series}
+\bi{For a unit series $f=1+\sum_{j\ge1}f_j X^j$ define
+$u_j=j[X^j]\log f$. Comparing coefficients in
+$X f'=f\sum_{j\ge1}u_jX^j$ gives}
+{对常数项为一的级数 $f=1+\sum_{j\ge1}f_j X^j$，定义 $u_j=j[X^j]\log f$。在 $X f'=f\sum_{j\ge1}u_jX^j$ 中比较系数得到}
+\[
+ u_j=j f_j-\sum_{k=1}^{j-1} f_k u_{j-k}.
+\]
+\bi{Subtract the two sequences for the simple eigenvalues of
+$B_A$ and $E_A$. The comparison table consists of $d_j=j[X^j]g$.
+Its entries are read only after the local computation. At $D=1$
+the scalar implicit recursion of Section~\ref{sec:first} agrees
+through degree three and gives $d_4-4[X^4]\log F_1=4\alpha^4$
+for $q=3/5,5/13,20/29$ by exact arithmetic.}
+{对 $B_A$ 和 $E_A$ 的单本征值分别计算上述序列并相减。比较表中是 $d_j=j[X^j]g$，只在局部计算结束后读取。$D=1$ 时，第\ref{sec:first}节的标量隐式递推在 $q=3/5,5/13,20/29$ 处精确匹配至三阶，并给出 $d_4-4[X^4]\log F_1=4\alpha^4$。}
+
+\bi{For $q=3/5$, the ordinary update with $t=6$ matches all eleven
+coefficients over the rationals. With $t=24$ and modulus $1000003$
+it matches the first 46 residues with maximum retained dimension
+15. The next output is $47[X^{47}]g_{24}\equiv769352$ in this run.
+Order 47 is outside the reference table. For the squared environment
+the table below gives the observed difference
+$d_{2t}-2t[X^{2t}]\widetilde g_t$. All lower orders agree and the
+differences equal the predictions $2t c_*$ of \eqref{eq:first-trial}
+in the indicated arithmetic.}
+{取 $q=3/5$，常规更新在 $t=6$ 时用有理数匹配全部十一项。在 $t=24$、模 $1000003$ 时，前 46 项余数一致，最大保留维数为 15。本次运行的下一项输出为 $47[X^{47}]g_{24}\equiv769352$，第 47 阶超出参考表范围。下表给出环境平方模式下实际计算的差 $d_{2t}-2t[X^{2t}]\widetilde g_t$。所有更低阶均相符，各差值在所列算术下与式\eqref{eq:first-trial}预言的 $2t c_*$ 一致。}
+\[
+\begin{array}{r|r|r|l|l}
+ t&r_t&2t&\bi{\text{arithmetic}}{\text{算术}}&
+ \bi{\text{difference}}{\text{差值}}\\\hline
+ 1&1&2&\mathbb Q&0\\
+ 2&1&4&\mathbb Q&4\alpha^4\\
+ 6&2&12&\mathbb Q&12\alpha^{12}\\
+ 8&3&16&\mathbb Q&16\alpha^{16}Y^{-8}\\
+ 10&4&20&\mathbb Q&20\alpha^{20}\\
+ 12&5&24&\mathbb Q&24\alpha^{24}\\
+ 16&7&32&\bmod\,1000003&860024\\
+ 20&11&40&\bmod\,1000003&277314\\
+ 22&13&44&\bmod\,1000003&971483
+\end{array}
+\]
+\bi{The modular runs check residues and pivot orders for this
+specialization. Reduction can change a leading order or invalidate
+a division at a bad prime. No identity over the rationals is inferred
+from a single prime. A separate high-precision trial at $X=10^{-4}$
+retains the leading $D$ numerical environment eigenvectors. For
+$D=1,\ldots,8$ the ratio of the estimated trial error to
+$\mathcal C_D X^{\nu_D}$ lies between $0.998$ and $1.002$.
+It uses the reference pressure through degree 46. Neither its
+roundoff nor its distance from the global optimum is certified.}
+{模素数计算只检验此特化下的余数和主元阶数。若素数不合适，约化可能改变首项阶数或使除法失效。不能由一个素数推出有理数上的恒等式。另在 $X=10^{-4}$ 处做高精度试探，保留环境矩阵数值上最大的 $D$ 个本征向量。在 $D=1,\ldots,8$ 时，试探误差估计与 $\mathcal C_D X^{\nu_D}$ 的比值都介于 $0.998$ 和 $1.002$ 之间。此处使用了截至 46 阶的参考压强，未对舍入误差或到全局极值的距离作认证。}

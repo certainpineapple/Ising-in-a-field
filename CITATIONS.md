@@ -15,9 +15,14 @@ later consequences drawn in the manuscript.
 | Y.-b. Chan and A. Rechnitzer, [Accurate lower bounds on two-dimensional constraint capacities from corner transfer matrices](https://personal.math.ubc.ca/~andrewr/pubs/ctm_lb.pdf) | An example of using matrix-product trial vectors and a Rayleigh quotient for a growth rate. |
 | J. L. Lebowitz and O. Penrose, [Decay of Correlations](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.31.749) | Exponential decay via a zero-free fugacity region for systems with a symmetric transfer matrix. |
 | J. Fröhlich and P.-F. Rodriguez, [On cluster properties of classical ferromagnets in an external magnetic field](https://arxiv.org/abs/1512.05707) | Clustering in a nonvanishing uniform field. The manuscript derives its finite graph sum estimate separately. |
+| R. J. Baxter, [Exactly Solved Models in Statistical Mechanics, pp. 395–396](https://physics.anu.edu.au/research/ftp/_files/Exactly.pdf#page=406) | Section 13.8, especially equations (13.8.19)–(13.8.21), discusses the largest discarded eigenvalue as a truncation error estimate and the numerical evidence. |
+| Y.-b. Chan, [Series expansions from the corner transfer matrix renormalization group method, Section 4](https://arxiv.org/pdf/1107.1677#page=15) | Leading omitted eigenvalue orders and series accuracy in the hard squares model. The manuscript treats the global Ising variational quotient and sums over ties. |
+| S. Basu, R. Pollack and M.-F. Roy, [Algorithms in Real Algebraic Geometry, Theorems 2.76, 2.77 and 2.80](https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted2.pdf#page=77) | Projection and quantifier elimination over real closed fields for the finite variational maximum and its algebraic selection. |
 
 ## 中文说明
 
 李–杨定理给出复场零点的约束。多变量收缩可在开单位圆盘上直接证明。利用修改后的子格上局部边缘概率求自由能的方法见 Gamarnik 与 Katz。OpenAI 的切割积分启发了本文对路径取平均的论证。此处每一层要控制的是子式中单项式的活度次数。角谱随序号对数平方衰减的尺度已有文献依据，文中的有场证明单独给出。
 
 关于非零场连通关联的指数衰减，见 Lebowitz 与 Penrose、Fröhlich 与 Rodriguez 的结果。本文给出的球外协方差总和估计从有限图上的配分函数恒等式另行推导。
+
+Baxter 用最大遗漏本征值估计截断误差，Chan 讨论硬方块模型中角谱阶数与正确级数项数的关系。正文对有场 Ising 的全局两矩阵极值证明首项，并按同阶遗漏方向求和。实闭域上的投影与量词消去使用 Basu、Pollack 和 Roy 的定理。

@@ -1,0 +1,186 @@
+\section{\bi{The pressure error and the actual spectral tail}{压强误差与实际谱尾}}\label{sec:equivalence}
+\begin{theorem}\label{thm:equivalence}
+\bi{Fix $K,h>0$. For the global optimum in \eqref{eq:FD} and the
+actual limiting tail of Section~\ref{sec:shift},}
+{固定 $K,h>0$。对式\eqref{eq:FD}中的全局极值和第\ref{sec:shift}节的极限实际谱尾，有}
+\begin{align}
+ \limsup_{D\to\infty}\frac{\delta_D}{\mathfrak t_D}
+ &\le2,\qquad
+ \limsup_{D\to\infty}\frac{\mathfrak t_D}{\delta_D\log D}
+ \le\frac4{h(1-X)},\label{eq:equivalence}\\
+ \log\delta_D&=\log\mathfrak t_D+O_{K,h}(1+\log\log D).\label{eq:same-log}
+\end{align}
+\bi{In particular all accumulation points after division of either
+logarithm by $\log^2D$ agree. Proposition~\ref{prop:block-fold}
+below improves the first constant from two to one.}
+{特别地，两个对数除以 $\log^2D$ 后的全部聚点相同。下文命题\ref{prop:block-fold}将第一个常数从二改进到一。}
+\end{theorem}
+
+\subsection{\bi{A finite lower bound from one ordinary strip}{从一条普通条带得到有限下界}}
+\begin{proposition}\label{prop:one-strip}
+\bi{For even integers $2\le l<L$ and any $j,m\ge1$ put
+$t=t_{m,m;\infty}(D)$ and}
+{对偶数 $2\le l<L$ 和任意正整数 $j,m$，令 $t=t_{m,m;\infty}(D)$，并取}
+\[
+ B_*=D\epsilon_{L,m}
+ +D\exp\!\left(\frac{2mX^l}{1-X}\right)
+ [1-(1-X)t]^{(L-l)/2}.
+\]
+\bi{With $a_L$ as in \eqref{eq:horizontal},}
+{沿用式\eqref{eq:horizontal}的 $a_L$，则}
+\begin{equation}\label{eq:finite-gap}
+ \delta_D\ge\frac{-\log(B_*^2+D^2X^j)-j a_L}{jL}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{Take any nonzero pair $A$ scaled to $\norm{E_A}=1$, and put
+$\delta=g-\log\norm{B_A}$. Let $\psi_A(L)$ be its alternating
+trace vector in \eqref{eq:alternating}. For $T=T_L^{\rm per}$ let
+$w$ be the positive unit Perron vector. We first show}
+{任取非零矩阵对 $A$，缩放到 $\norm{E_A}=1$，令 $\delta=g-\log\norm{B_A}$。以 $\psi_A(L)$ 表示式\eqref{eq:alternating}的交替迹向量。记 $w$ 为 $T=T_L^{\rm per}$ 的正单位主本征向量。先证明}
+\begin{equation}\label{eq:period-overlap}
+ |\langle w,\psi_A(L)\rangle|^2
+ \ge e^{-j(L\delta+a_L)}-D^2X^j .
+\end{equation}
+\bi{Use \eqref{eq:stack} with initial pair $A$. The mixed trace
+calculation in the proof of Theorem~\ref{thm:optimal-gap} gives
+$z_j=\norm{\mathcal M_{C_j,A}}\ge z_1^j$ by log convexity,
+where $z_1=\norm{B_A}$. At the fixed length $L$ the trace of
+$(\mathcal M_{C_j,A}\mathcal M_{C_j,A}^*)^{L/2}$ is at least
+$z_j^L$, by retaining the top eigenvalue. Thus}
+{以 $A$ 为初始矩阵对使用式\eqref{eq:stack}。定理\ref{thm:optimal-gap}证明中的混合迹计算由对数凸性给出 $z_j=\norm{\mathcal M_{C_j,A}}\ge z_1^j$，其中 $z_1=\norm{B_A}$。在固定长度 $L$，对 $(\mathcal M_{C_j,A}\mathcal M_{C_j,A}^*)^{L/2}$ 的迹只保留最大本征值就至少得到 $z_j^L$。因而}
+\[
+ \langle\psi_A(L),T^j\psi_A(L)\rangle\ge e^{jL(g-\delta)},\qquad
+ \norm{\psi_A(L)}^2=\operatorname{tr}(E_A E_A^*)^{L/2}\le D^2 .
+\]
+\bi{Divide by $\lambda(T)^j$ and use \eqref{eq:horizontal}.
+The orthogonal complement of $w$ contributes at most $D^2X^j$
+by \eqref{eq:period-power}, proving \eqref{eq:period-overlap}.}
+{除以 $\lambda(T)^j$ 并用式\eqref{eq:horizontal}。由式\eqref{eq:period-power}，$w$ 的正交补贡献至多 $D^2X^j$，即得式\eqref{eq:period-overlap}。}
+
+\bi{Now restart \eqref{eq:stack} from the scalar pair $(1,0)$ and
+call the result after $m$ rows $C$. Then
+$\psi_C(L)=T^me_L$. The two $C_i$ are real symmetric, since
+each recursion sums tensor products of real symmetric matrices.
+Up to reversal of the first $m$ bits, $E_C=\sum_i C_i\otimes C_i$
+is the open row $T_{2m}$. Indeed expanding the recursion gives one
+$\Pi_s$ at each site, a factor $X^s$, a bond $v_s^\top v_t$
+between consecutive sites and $v_s^\top v_0$ at the initial end.
+Summing over the common output bit $i$ supplies the central bond.
+Thus $E_C$ is positive definite as a matrix. Put}
+{现在从标量对 $(1,0)$ 重新启动式\eqref{eq:stack}，记 $m$ 行后所得为 $C$。此时 $\psi_C(L)=T^me_L$。每步递推都将实对称矩阵的张量积求和，所以两个 $C_i$ 都实对称。反转前 $m$ 个位的顺序后，$E_C=\sum_i C_i\otimes C_i$ 正好是开行 $T_{2m}$。事实上展开递推，每站给出一个 $\Pi_s$ 和因子 $X^s$，相邻站之间给出键 $v_s^\top v_t$，初端给出 $v_s^\top v_0$。对共同输出位 $i$ 求和补上中心键。因此 $E_C$ 作为矩阵正定。记}
+\[
+ \Lambda=\norm{E_C},\qquad
+ \mathcal M=\mathcal M_{C,A}/\sqrt\Lambda,\qquad r_*=\norm{\mathcal M}.
+\]
+\bi{The key estimate is}
+{下面的估计是关键，}
+\begin{equation}\label{eq:real-mix}
+ r_*^2\le1-(1-X)t .
+\end{equation}
+\bi{Regard the leading right and left singular vectors of $\mathcal M$
+as unit Frobenius matrices $U,W$ of size $2^m$ by $D$.
+Put $P=(UU^*)^{1/2}, Q=(WW^*)^{1/2}$ and
+$P'=(U^*U)^{1/2},Q'=(W^*W)^{1/2}$. For singular expansions
+$U=\sum_a u_a l_a r_a^*$, $W=\sum_b w_b f_b g_b^*$,
+Cauchy--Schwarz with weights $u_aw_b$ gives}
+{将 $\mathcal M$ 的最大右、左奇异向量视为 $2^m$ 行、$D$ 列的单位 Frobenius 矩阵 $U,W$。取 $P=(UU^*)^{1/2}$、$Q=(WW^*)^{1/2}$ 和 $P'=(U^*U)^{1/2}$、$Q'=(W^*W)^{1/2}$。作奇异展开 $U=\sum_a u_a l_a r_a^*$、$W=\sum_b w_b f_b g_b^*$，用权重 $u_aw_b$ 作 Cauchy--Schwarz 估计得}
+\begin{align*}
+ r_*^2&=\Lambda^{-1}
+ \left|\sum_{i,a,b} u_aw_b(f_b^*C_i l_a)\overline{(g_b^*A_i r_a)}\right|^2\\
+ &\le\langle Q,(E_C/\Lambda)P\rangle_F
+       \langle Q',E_A P'\rangle_F
+ \le\langle Q,(E_C/\Lambda)P\rangle_F .
+\end{align*}
+\bi{Both factors are nonnegative sums of squares. All four matrices
+have unit Frobenius norm. Since $P,Q$ have rank at most $D$, their
+squared overlaps with the unit Perron matrix of $E_C$ are at most
+$1-t$ by the singular value variational principle. The reversal
+on one side preserves the singular values. By \eqref{eq:period-power}
+each diagonal pairing with $E_C/\Lambda$ is at most
+$(1-t)+Xt$. Cauchy--Schwarz for the positive definite form of
+$E_C$ proves \eqref{eq:real-mix}. Mere preservation of the cone
+of positive matrices would not suffice in that last step.}
+{两因子都是非负的平方和，四个矩阵的 Frobenius 范数均为一。$P,Q$ 的秩至多为 $D$，由奇异值变分原理，它们与 $E_C$ 的单位主本征矩阵的重叠平方至多为 $1-t$。单侧反转保持奇异值。由式\eqref{eq:period-power}，各自与 $E_C/\Lambda$ 的对角配对至多为 $(1-t)+Xt$。对 $E_C$ 的正定型用 Cauchy--Schwarz 不等式即得式\eqref{eq:real-mix}。最后一步仅有保正映射的性质还不够。}
+
+\bi{To avoid the dimension $2^mD$ in a trace bound, compare with
+the shorter circumference $l$ using the very same two pairs. Then}
+{为避免在迹估计中引入维数 $2^mD$，对同样的两组矩阵改用较短的周长 $l$ 作比较。此时}
+\begin{align}
+ \frac{\langle\psi_A(L),\psi_C(L)\rangle}{\Lambda^{L/2}}
+ &=\operatorname{tr}(\mathcal M\mathcal M^*)^{L/2}
+ \le r_*^{L-l}\operatorname{tr}(\mathcal M\mathcal M^*)^{l/2}\nonumber\\
+ &\le r_*^{L-l}D\exp(2mX^l/(1-X)).\label{eq:short-trace}
+\end{align}
+\bi{The first bound is termwise in the eigenvalues. The second uses
+$\norm{\psi_A(l)}\le D$ and
+$\norm{\psi_C(l)}^2=\operatorname{tr}E_C^l\le
+\Lambda^l\exp(4mX^l/(1-X))$ by \eqref{eq:period-power}.
+Conversely $\norm{\psi_C(L)}\ge\Lambda^{L/2}$.
+Since its unit normalization is within $\epsilon_{L,m}$ of $w$
+by \eqref{eq:plus-power}, we have
+$|\langle w,\psi_A(L)\rangle|\le B_*$. Combine with
+\eqref{eq:period-overlap} and take an optimal pair.}
+{第一步将本征值逐项比较。第二步用 $\norm{\psi_A(l)}\le D$，以及由式\eqref{eq:period-power}得到的 $\norm{\psi_C(l)}^2=\operatorname{tr}E_C^l\le\Lambda^l\exp(4mX^l/(1-X))$。另一方面 $\norm{\psi_C(L)}\ge\Lambda^{L/2}$。由式\eqref{eq:plus-power}，该向量单位化后与 $w$ 的距离至多为 $\epsilon_{L,m}$，从而 $|\langle w,\psi_A(L)\rangle|\le B_*$。合并式\eqref{eq:period-overlap}并取最优矩阵对即可。}
+\end{proof}
+
+\subsection{\bi{Comparison as the dimension grows}{维数增大时的比较}}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:equivalence}}{定理\ref{thm:equivalence}的证明}]
+\bi{For $2\mathfrak t_D<1$, apply the two commuting projections of
+Proposition~\ref{prop:project-center} to the Perron vector at width
+$2n+1$. By reflection both discarded weights equal
+$t_{n,n+1;\infty}(D)$. For large $n$, \eqref{eq:fold} gives}
+{当 $2\mathfrak t_D<1$ 时，对宽度 $2n+1$ 的主本征向量使用命题\ref{prop:project-center}中的两个交换投影。由反射对称性，两边舍去的权重都是 $t_{n,n+1;\infty}(D)$。对充分大的 $n$，由式\eqref{eq:fold}得}
+\[
+ F_D\ge (1-2t_{n,n+1;\infty}(D))\,\lambda_{2n+1}/\lambda_{2n}.
+\]
+\bi{For fixed $D$ let $n\to\infty$ and use \eqref{eq:shift}
+and \eqref{eq:strip-tail}. This gives
+$\delta_D\le-\log(1-2\mathfrak t_D)$, hence the first limit bound.
+Every $\mathfrak t_D>0$ by Theorem~\ref{thm:corner-lower}. The finite
+argument also shows $\delta_D>0$ independently of strict growth.
+Otherwise take $m=L\to\infty$ through even lengths, $l$ the closest
+even integer to $\sqrt L$, and a fixed $j$ with $D^2X^j<1/2$.
+Then $t\to\mathfrak t_D$ and $B_*\to0$, contradicting
+\eqref{eq:period-overlap}.}
+{固定 $D$ 令 $n\to\infty$，用式\eqref{eq:shift}和\eqref{eq:strip-tail}得 $\delta_D\le-\log(1-2\mathfrak t_D)$，即得第一个极限界。由定理\ref{thm:corner-lower}，各 $\mathfrak t_D>0$。上述有限论证还能独立于严格递增性证明 $\delta_D>0$。否则让 $m=L$ 沿偶数趋于无穷，取 $l$ 为最接近 $\sqrt L$ 的偶数，固定 $j$ 使 $D^2X^j<1/2$。则 $t\to\mathfrak t_D$ 且 $B_*\to0$，与式\eqref{eq:period-overlap}矛盾。}
+
+\bi{Now use the optimal pair and, for sufficiently large $D$, choose}
+{现在取最优矩阵对，对充分大的 $D$ 选择}
+\[
+ L=2\left\lfloor\frac{h}{2\delta_D}\right\rfloor,\qquad m=L,\qquad
+ l=\sqrt L+O(1)\ \bi{\text{even}}{\text{为偶数}},\qquad
+ j=\left\lceil\frac{2\log D+\log 8}{h}\right\rceil .
+\]
+\bi{Here $L\delta_D\le h$ tends to $h$ and $L$ grows faster than
+any power of $D$ by Corollary~\ref{cor:schmidt} and the upper bound
+just proved. Since $j a_L=o(1)$ and $D^2e^{-jh}\le1/8$,
+\eqref{eq:period-overlap} is at least $e^{-jh}/2$ on the right.
+Thus $B_*\ge c_h/D$ with $c_h=e^{-h/2}/4$.
+We have $D\epsilon_{L,L}=o(D^{-1})$, $LX^l=o(1)$ and
+$|t-\mathfrak t_D|=o(L^{-1})$ by \eqref{eq:shift}, as
+$\sum_{n\ge L}\beta_n=O_X((L+1)X^{L/2})$. Subtract the first
+term of $B_*$, take logarithms, and use $-\log(1-y)\ge y$. This gives}
+{此时 $L\delta_D\le h$ 且趋于 $h$，由推论\ref{cor:schmidt}和刚证的上界，$L$ 增长快于 $D$ 的任意固定次幂。由于 $j a_L=o(1)$ 且 $D^2e^{-jh}\le1/8$，式\eqref{eq:period-overlap}右边至少为 $e^{-jh}/2$。所以 $B_*\ge c_h/D$，其中 $c_h=e^{-h/2}/4$。有 $D\epsilon_{L,L}=o(D^{-1})$、$LX^l=o(1)$。又因 $\sum_{n\ge L}\beta_n=O_X((L+1)X^{L/2})$，式\eqref{eq:shift}给出 $|t-\mathfrak t_D|=o(L^{-1})$。减去 $B_*$ 第一项，取对数并用 $-\log(1-y)\ge y$，得到}
+\[
+ (L-l)(1-X)t/2\le 2\log D+O_h(1).
+\]
+\bi{Divide by $\log D$, use $l/L\to0$, and substitute the tail
+and the limit of $L\delta_D$ to get the second bound. Taking
+logarithms of the two comparisons proves \eqref{eq:same-log}.
+Only the asymptotic proof chooses $L$ using $\delta_D$.
+All integers in \eqref{eq:finite-gap} may be chosen independently.}
+{除以 $\log D$，用 $l/L\to0$，再代入实际谱尾与 $L\delta_D$ 的极限就得到第二个界。对两边的比较取对数即证式\eqref{eq:same-log}。只有渐近证明使用 $\delta_D$ 来选择 $L$。式\eqref{eq:finite-gap}中的整数均可独立选择。}
+\end{proof}
+
+\bi{In particular $\mathfrak t_D\ge s_{D+1}^4/T_4$ and
+\eqref{eq:two-sided} sharpen the last constant in \eqref{eq:gap-rate} to}
+{特别地，由 $\mathfrak t_D\ge s_{D+1}^4/T_4$ 和式\eqref{eq:two-sided}，可把式\eqref{eq:gap-rate}的末端常数改进到}
+\begin{equation}\label{eq:improved-rate}
+ \limsup_{D\to\infty}\frac{-\log\delta_D}{\log^2D}
+ \le\frac{8\log(\kappa/(qX))}{(\log 2)^2}.
+\end{equation}
+\bi{The improvement is $2\log\kappa/(\log 2)^2$ since
+$\Gamma=\kappa^5/(qX)^4$. Neither a limiting ratio nor a limiting
+coefficient is required in the argument.}
+{由于 $\Gamma=\kappa^5/(qX)^4$，改进量为 $2\log\kappa/(\log 2)^2$。上述论证不要求比值或对数首项系数具有极限。}

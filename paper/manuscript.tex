@@ -20,12 +20,16 @@ Cut estimates yield a compressed rectangle algorithm and, at fixed
 nonzero field, two-sided bounds on the corner spectrum. The row estimates
 lead to a variational formula in two matrices. Every increase of the matrix
 size strictly improves the optimal pressure bound. A local quadratic
-inequality gives a magnetization interval at the same field. A separate
+inequality gives a magnetization interval at the same field.
+We compare the optimal error to the discarded corner spectrum
+and compute its first strong-field term, including ties. Local
+matrix updates recover pressure coefficients without a global search.
+A separate
 contraction on a tree of deletion histories gives the magnetization
 as a resolvent entry and bounds the sum of distant covariances.
 We separate the
 infinite-order arguments from finite arithmetic checks.}
-{对于正方晶格最近邻铁磁模型，我们沿台阶形边界增加一个格点，从这一步的配分函数比恢复无限平面压强。局部观测量的更新是线性的。两条边界射线在远处的匹配条件唯一确定一族解析的归一化泛函。利用连通支撑，可以把这个渐近条件化成负自旋活度展开中每一阶的有限停止规则。再用压强作变量进行反演，得到直到零场端点都可控制绝对余项的 Laurent 级数。对有限角矩阵，本文还给出每个外幂的首个非零项。利用切割估计，得到矩形压缩算法，并在固定非零外场下给出角谱的双边界。行转移估计导出两矩阵变分公式。矩阵阶数每增加一阶，最优压强下界都严格提高。利用局部二次不等式，还可以在同一外场给出磁化区间。另从删点历史树上的收缩算子得到磁化的预解式表示及远点协方差总和的上界。文中分别给出任意阶的数学论证和有限阶的算术核验。}
+{对于正方晶格最近邻铁磁模型，我们沿台阶形边界增加一个格点，从这一步的配分函数比恢复无限平面压强。局部观测量的更新是线性的。两条边界射线在远处的匹配条件唯一确定一族解析的归一化泛函。利用连通支撑，可以把这个渐近条件化成负自旋活度展开中每一阶的有限停止规则。再用压强作变量进行反演，得到直到零场端点都可控制绝对余项的 Laurent 级数。对有限角矩阵，本文还给出每个外幂的首个非零项。利用切割估计，得到矩形压缩算法，并在固定非零外场下给出角谱的双边界。行转移估计导出两矩阵变分公式。矩阵阶数每增加一阶，最优压强下界都严格提高。利用局部二次不等式，还可以在同一外场给出磁化区间。我们将最优误差与舍弃的角谱尾比较，计入同阶简并后求出强场误差首项，并从局部矩阵更新直接计算压强系数。另从删点历史树上的收缩算子得到磁化的预解式表示及远点协方差总和的上界。文中分别给出任意阶的数学论证和有限阶的算术核验。}
 \end{abstract}
 \tableofcontents
 \clearpage
@@ -45,10 +49,15 @@ infinite-order arguments from finite arithmetic checks.}
 \input{sections/scattering}
 \input{sections/returns}
 \input{sections/covariance}
+\input{sections/shift}
+\input{sections/equivalence}
+\input{sections/first}
+\input{sections/series}
 \appendix
 \input{appendices/reproducibility}
 \input{appendices/transfer}
 \input{appendices/returns}
+\input{appendices/series}
 \clearpage
 \bibliographystyle{plain}
 \bibliography{references}
