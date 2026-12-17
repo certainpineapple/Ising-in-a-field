@@ -26,11 +26,14 @@ and compute its first strong-field term, including ties. Local
 matrix updates recover pressure coefficients without a global search.
 At nonzero real field we construct a normalized half-row solution
 and classify the solutions of a cubic system of compact operators
-subject to a dense range condition. A contraction on a tree of deletion histories gives the magnetization
+subject to a dense range condition. Consecutive plus spins along a
+boundary give a renewal equation for the pressure. After a finite
+shift the ratio of successive truncation errors tends to the
+bulk correlation decay factor. A contraction on a tree of deletion histories gives the magnetization
 as a resolvent entry and bounds the sum of distant covariances.
 We separate the
 infinite-order arguments from finite arithmetic checks.}
-{对于正方晶格最近邻铁磁模型，我们沿台阶形边界增加一个格点，从这一步的配分函数比恢复无限平面压强。局部观测量的更新是线性的。两条边界射线在远处的匹配条件唯一确定一族解析的归一化泛函。利用连通支撑，可以把这个渐近条件化成负自旋活度展开中每一阶的有限停止规则。再用压强作变量进行反演，得到直到零场端点都可控制绝对余项的 Laurent 级数。对有限角矩阵，本文还给出每个外幂的首个非零项。利用切割估计，得到矩形压缩算法，并在固定非零外场下给出角谱的双边界。行转移估计导出两矩阵变分公式。矩阵阶数每增加一阶，最优压强下界都严格提高。利用局部二次不等式，还可以在同一外场给出磁化区间。我们将最优误差与舍弃的角谱尾比较，计入同阶简并后求出强场误差首项，并从局部矩阵更新直接计算压强系数。非零实场下，本文构造归一化的半行方程解，并在稠密值域条件下分类紧算子三次方程的全部解。从删点历史树上的收缩算子得到磁化的预解式表示及远点协方差总和的上界。文中分别给出任意阶的数学论证和有限阶的算术核验。}
+{对于正方晶格最近邻铁磁模型，我们沿台阶形边界增加一个格点，从这一步的配分函数比恢复无限平面压强。局部观测量的更新是线性的。两条边界射线在远处的匹配条件唯一确定一族解析的归一化泛函。利用连通支撑，可以把这个渐近条件化成负自旋活度展开中每一阶的有限停止规则。再用压强作变量进行反演，得到直到零场端点都可控制绝对余项的 Laurent 级数。对有限角矩阵，本文还给出每个外幂的首个非零项。利用切割估计，得到矩形压缩算法，并在固定非零外场下给出角谱的双边界。行转移估计导出两矩阵变分公式。矩阵阶数每增加一阶，最优压强下界都严格提高。利用局部二次不等式，还可以在同一外场给出磁化区间。我们将最优误差与舍弃的角谱尾比较，计入同阶简并后求出强场误差首项，并从局部矩阵更新直接计算压强系数。非零实场下，本文构造归一化的半行方程解，并在稠密值域条件下分类紧算子三次方程的全部解。边界上的连续正自旋给出压强的更新方程。作有限次平移后，相邻截断误差之比趋于体内关联的衰减因子。从删点历史树上的收缩算子得到磁化的预解式表示及远点协方差总和的上界。文中分别给出任意阶的数学论证和有限阶的算术核验。}
 \end{abstract}
 \tableofcontents
 \clearpage
@@ -61,6 +64,8 @@ infinite-order arguments from finite arithmetic checks.}
 \input{sections/angular}
 \input{sections/kernels}
 \input{sections/runs}
+\input{sections/bulk}
+\input{sections/radius}
 \appendix
 \input{appendices/reproducibility}
 \input{appendices/transfer}

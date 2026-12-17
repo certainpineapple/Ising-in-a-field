@@ -1,0 +1,171 @@
+\section{\bi{The exact radius after shifting a run}{平移连续段后的精确收敛半径}}\label{sec:radius}
+\bi{Keep $b=1/J$, $\zeta=e^{-\tau}$ and $m_j=u_j/b^j$.
+Given a nonnegative integer $\ell$, normalize the shifted moments
+and define a new renewal series by}
+{沿用 $b=1/J$、$\zeta=e^{-\tau}$ 及 $m_j=u_j/b^j$。对非负整数 $\ell$，将平移后的矩归一化，定义新的更新级数}
+\begin{equation}\label{eq:shifted-run}
+ v_j=\frac{u_{\ell+j}}{u_\ell},\qquad
+ g_n=v_n-\sum_{i=1}^{n-1}g_i v_{n-i},\qquad
+ F_\ell(z)=\sum_{n\ge1}g_n z^n .
+\end{equation}
+\bi{With $\epsilon$ from \eqref{eq:spin-eps} and $\alpha_0$
+from \eqref{eq:run-mass}, one sufficient choice uses only
+the given parameters,}
+{取式\eqref{eq:spin-eps}中的 $\epsilon$ 和式\eqref{eq:run-mass}中的 $\alpha_0$。只依赖已知参数的一个充分选择条件为}
+\begin{equation}\label{eq:shift-choice}
+ B_*=\frac{4}{\epsilon^4(1-X)},\qquad X^\ell B_*\le\alpha_0/2.
+\end{equation}
+\bi{Such a finite $\ell$ always exists. The bound may require
+many extra moments. Neither $J$ nor $\zeta$ is an input to
+the recurrence or the choice of shift.}
+{这样的有限 $\ell$ 总存在，但上述界可能要求许多额外的矩。递推及平移量的选择都不需要输入 $J$ 或 $\zeta$。}
+
+\begin{theorem}\label{thm:shift-radius}
+\bi{For every $\ell\ge0$ one has $g_n>0$ and $F_\ell(J)=1$
+with $J$ the unique positive root of $F_\ell(z)=1$ in its disk.
+Under \eqref{eq:shift-choice},}
+{对每个 $\ell\ge0$ 均有 $g_n>0$ 和 $F_\ell(J)=1$，且 $J$ 是 $F_\ell(z)=1$ 在收敛圆内的唯一正根。在条件\eqref{eq:shift-choice}下，}
+\begin{align}
+ \operatorname{rad} F_\ell&=J/\zeta,\qquad
+ F_\ell(J/\zeta)<\infty,\label{eq:shift-radius}\\
+ \lim_{n\to\infty}\frac{g_{n+1}}{g_n}&=b\zeta,\qquad
+ g_{n+1}\le b\zeta\,g_n\quad(n\ge2).\label{eq:shift-ratio}
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{The probability measure for $v_j/b^j$ is
+$s^\ell(\alpha\delta_1+\nu)/m_\ell$ with the convention
+$s^0=1$. The top mass is $\alpha/m_\ell>0$ and the remaining
+support still contains infinitely many positive points.
+Repeat the multiplication operator and Schur complement argument
+of Theorem~\ref{thm:renewal}. The compression has norm at most
+$b(1-(1-X)\alpha/m_\ell)<b$, so the series converges beyond
+$J$, takes value one at $J$, and has nonnegative coefficients.
+The first is $v_1>0$ and the second is the variance of the
+unscaled coordinate, strictly positive. The terms from the
+second onward are moments of a positive operator at one fixed
+vector. If any later one vanished, that moment measure would
+be concentrated at zero, so the series would be a polynomial
+of degree at most two. Then the moment series would be rational,
+contradicting the argument of Corollary~\ref{cor:run-nonrational}
+for the shifted measure. This proves positivity and uniqueness.}
+{$v_j/b^j$ 的概率测度为 $s^\ell(\alpha\delta_1+\nu)/m_\ell$，约定 $s^0=1$。主原子质量为 $\alpha/m_\ell>0$，其余支撑仍含无穷多个正点。重复定理\ref{thm:renewal}中乘法算子和 Schur 补的论证。压缩算子的范数至多为 $b(1-(1-X)\alpha/m_\ell)<b$，所以级数在 $J$ 以外仍收敛，在 $J$ 处取值一，且系数非负。首项是 $v_1>0$，第二项为未缩放坐标的方差，严格为正。从第二项开始均为正算子在同一向量上的幂矩。若其后有一项为零，则相应矩测度只能集中在零点，故级数将是至多二次的多项式。这样矩级数便有理，与推论\ref{cor:run-nonrational}对平移后测度的论证矛盾。正性与唯一性得证。}
+
+\bi{To determine the radius put $R=1/\zeta>1$ and introduce}
+{为确定收敛半径，令 $R=1/\zeta>1$，引入}
+\begin{align}
+ D_\ell(w)&=\sum_{j\ge0}\frac{m_{\ell+j}-m_{\ell+j+1}}{m_\ell}w^{j+1}
+ =\frac1{m_\ell}\int\frac{w s^\ell(1-s)}{1-ws}\,d\nu(s).
+ \label{eq:edge-D}
+\end{align}
+\bi{The coefficient measure has right endpoint $\zeta$.
+Thus the radius is exactly $R$ by the root argument in
+Theorem~\ref{thm:ang-pole}. Theorem~\ref{thm:edge-sum} and
+$\zeta\le X$ give}
+{系数测度的支撑右端为 $\zeta$。由定理\ref{thm:ang-pole}中的开方极限论证，收敛半径恰为 $R$。由定理\ref{thm:edge-sum}及 $\zeta\le X$ 有}
+\[
+ D_\ell(1)=1-\alpha/m_\ell<1,\qquad
+ D_\ell(R)=\frac1{m_\ell}\int\frac{s^\ell(1-s)}{\zeta-s}\,d\nu(s)
+ \le\frac{X^\ell B_*}{\alpha_0}.
+\]
+\bi{The difference of successive moments gives the first
+identity below near zero. The renewal recursion gives the second,}
+{在零点附近，对相邻矩作差给出下列第一式，更新递推给出第二式，}
+\begin{equation}\label{eq:edge-denom}
+ (1-w)\sum_{j\ge0}v_j(Jw)^j=1-D_\ell(w),\qquad
+ F_\ell(Jw)=1+\frac{w-1}{1-D_\ell(w)} .
+\end{equation}
+\bi{If $D_\ell(R)<1$, including the case of \eqref{eq:shift-choice},
+nonnegative coefficients imply $|D_\ell(w)|\le D_\ell(R)<1$
+for $|w|\le R$. The second expression is analytic on the open
+disk and continuous on its closure. Nonnegativity of $g_n$
+and monotone convergence from the left give a finite sum at $JR$.}
+{若 $D_\ell(R)<1$，特别是满足式\eqref{eq:shift-choice}时，由系数非负，对 $|w|\le R$ 有 $|D_\ell(w)|\le D_\ell(R)<1$。第二个表达式在开圆盘解析，在闭圆盘连续。由 $g_n$ 非负及从左侧的单调收敛知在 $JR$ 处级数之和有限。}
+
+\bi{The function $D_\ell$ cannot be analytic at $R$. Otherwise
+all derivatives there would be the limits from the left of
+the nonnegative differentiated series. For small $\delta>0$
+the convergent Taylor series at $R$ evaluated at $R+\delta$
+could be reordered by nonnegativity, giving the original series
+at $R+\delta$ by the binomial theorem, a contradiction.
+Since $F_\ell(JR)>1$, analyticity of $F_\ell$ there would give
+an analytic extension of $D_\ell$ by
+$1-(w-1)/(F_\ell(Jw)-1)$. This proves the exact radius.
+Finally $g_n$ for $n\ge2$ is a moment sequence, so the successive
+ratios increase weakly to the root limit $1/(JR)=b\zeta$
+by the same moment argument.}
+{$D_\ell$ 不能在 $R$ 处解析。否则该处各阶导数均为非负导数级数从左侧的极限。取足够小的 $\delta>0$，在 $R$ 处展开的 Taylor 级数在 $R+\delta$ 收敛，可由非负性换序，按二项式定理即得原级数在 $R+\delta$ 收敛，矛盾。由于 $F_\ell(JR)>1$，若 $F_\ell$ 在此解析，便可用 $1-(w-1)/(F_\ell(Jw)-1)$ 将 $D_\ell$ 解析延拓，故收敛半径恰如所述。最后，从 $n=2$ 起 $g_n$ 为矩序列，故由同一矩论证，相邻项之比单调不减趋于开方极限 $1/(JR)=b\zeta$。}
+\end{proof}
+
+\begin{corollary}\label{cor:shift-cases}
+\bi{For arbitrary $\ell\ge0$ write $R=1/\zeta$.
+If $D_\ell(R)<1$ all conclusions of Theorem~\ref{thm:shift-radius}
+hold. If $D_\ell(R)=1$ the radius remains $JR$ but the sum there
+diverges. If $D_\ell(R)>1$ the radius is $Jw_*$, where $w_*$ is
+the unique root of $D_\ell(w_*)=1$ in $(1,R)$, and $Jw_*$
+is a simple pole.}
+{任取 $\ell\ge0$，写 $R=1/\zeta$。若 $D_\ell(R)<1$，定理\ref{thm:shift-radius}的全部结论成立。若 $D_\ell(R)=1$，收敛半径仍是 $JR$，但该处的和发散。若 $D_\ell(R)>1$，收敛半径为 $Jw_*$，其中 $w_*$ 是 $D_\ell(w_*)=1$ 在 $(1,R)$ 中的唯一根，且 $Jw_*$ 是简单极点。}
+\end{corollary}
+\begin{proof}
+\bi{The strict lower case was proved above. In the other cases
+$D_\ell$ increases strictly on $[0,R]$ and is less than one at
+one. Up to its first positive crossing $w_*$, allowing $w_*=R$,
+the bound $|D_\ell(w)|\le D_\ell(|w|)<1$ rules out a nearer
+complex singularity. At the crossing the numerator $w_*-1$
+is positive, so the right side of \eqref{eq:edge-denom} diverges
+from the left. At an interior crossing $D_\ell'(w_*)>0$ is finite,
+giving a simple pole. In particular no case has been assumed
+for the unshifted equation.}
+{小于一的情形已证。另两种情形中，$D_\ell$ 在 $[0,R]$ 上严格递增，在一处小于一。记首次达到一的位置为 $w_*$，允许 $w_*=R$。在半径 $w_*$ 的开圆盘中，$|D_\ell(w)|\le D_\ell(|w|)<1$ 排除了更近的复奇点。达到一时分子 $w_*-1$ 为正，故式\eqref{eq:edge-denom}右侧从左发散。若在内部达到一，$D_\ell'(w_*)>0$ 且有限，故得到简单极点。这里未预设未经平移的方程属于哪一种情形。}
+\end{proof}
+
+\begin{theorem}\label{thm:shift-error}
+\bi{Assume $D_\ell(1/\zeta)<1$. Put $P_N(z)=\sum_{n=1}^N g_n z^n$
+and define positive roots $J_N$ and, for $N\ge2$, $J_N^-$ by}
+{设 $D_\ell(1/\zeta)<1$。令 $P_N(z)=\sum_{n=1}^N g_n z^n$，并由下式定义正根 $J_N$ 以及 $N\ge2$ 时的 $J_N^-$，}
+\[
+ P_N(J_N)=1,\qquad
+ P_N(J_N^-)+\frac{X}{1-X}g_N(J_N^-)^N=1 .
+\]
+\bi{Then $J_N^-\uparrow J$ and $J_N\downarrow J$.
+The pressure error $E_N=\log J_N-\log J$ satisfies}
+{则 $J_N^-\uparrow J$ 且 $J_N\downarrow J$。压强误差 $E_N=\log J_N-\log J$ 满足}
+\begin{align}
+ 0<E_N&\le\frac{1-P_N(J)}{P_N(J)},\qquad E_N=o(\zeta^N),\nonumber\\
+ E_N&\sim\frac{\alpha}{m_\ell(1-\zeta)} g_{N+1}J^{N+1},
+ \qquad \lim_{N\to\infty}\frac{E_{N+1}}{E_N}=\zeta .
+ \label{eq:shift-error}
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{All coefficients are positive and the ratio bound in
+\eqref{eq:shift-ratio} gives
+$1-P_N(J)\le g_NJ^N X/(1-X)$. Thus the two roots bracket $J$.
+The upper roots decrease, and $g_1(J_N-J)\le1-P_N(J)\to0$.
+On $[0,J]$ the change from $N$ to $N+1$ in the polynomial for
+the lower root is $z^N(g_{N+1}z-Xg_N)/(1-X)\le0$.
+The lower roots therefore increase. Their distance to $J$ is
+at most $g_N J^N X/((1-X)g_1)$ by the derivative lower bound
+$g_1$, proving convergence.}
+{全部系数为正，由式\eqref{eq:shift-ratio}的比值界得 $1-P_N(J)\le g_NJ^N X/(1-X)$。故两根夹住 $J$。上根递减，且 $g_1(J_N-J)\le1-P_N(J)\to0$。在 $[0,J]$ 上，下根对应的多项式从 $N$ 到 $N+1$ 的变化为 $z^N(g_{N+1}z-Xg_N)/(1-X)\le0$。故下根单调不减。利用导数下界 $g_1$，它与 $J$ 的距离至多为 $g_N J^N X/((1-X)g_1)$，故也收敛。}
+
+\bi{Apply $e^{nE_N}\ge1+E_N$ to each term. This gives
+$1=P_N(J_N)\ge(1+E_N)P_N(J)$ and hence the stated upper
+bound on the error. The omitted terms satisfy
+$1-P_N(J)\le\zeta^{N+1}\sum_{n>N}g_n(J/\zeta)^n$,
+which is $o(\zeta^N)$ by \eqref{eq:shift-radius}.
+The ratio of the tail to $g_{N+1}J^{N+1}$ tends to
+$1/(1-\zeta)$, since its successive summands tend to
+$1,\zeta,\zeta^2,\ldots$ and are dominated by the same
+geometric sequence by \eqref{eq:shift-ratio}.}
+{由于 $e^{nE_N}\ge1+E_N$，有 $1=P_N(J_N)\ge(1+E_N)P_N(J)$。又 $1-P_N(J)\le\zeta^{N+1}\sum_{n>N}g_n(J/\zeta)^n$，由式\eqref{eq:shift-radius}知其为 $o(\zeta^N)$。余项与 $g_{N+1}J^{N+1}$ 之比趋于 $1/(1-\zeta)$，因为除以首项后的各项分别趋于 $1,\zeta,\zeta^2,\ldots$，且由式\eqref{eq:shift-ratio}受同一几何级数控制。}
+
+\bi{Differentiate \eqref{eq:edge-denom} at $w=1$ to obtain
+$JF_\ell'(J)=m_\ell/\alpha$. The root lies strictly inside the
+disk, so $P_N$ and its derivative converge uniformly near $J$.
+The mean value theorem in $\log z$ now gives
+$(1-P_N(J))/E_N\to m_\ell/\alpha$.
+Substituting the tail estimate and using \eqref{eq:shift-ratio}
+again proves \eqref{eq:shift-error}.}
+{在 $w=1$ 处对式\eqref{eq:edge-denom}求导，得到 $JF_\ell'(J)=m_\ell/\alpha$。根严格位于收敛圆内，故 $P_N$ 及其导数在 $J$ 附近一致收敛。对 $\log z$ 使用中值定理即得 $(1-P_N(J))/E_N\to m_\ell/\alpha$。代入余项估计并再次应用式\eqref{eq:shift-ratio}就得到式\eqref{eq:shift-error}。}
+\end{proof}

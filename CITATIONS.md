@@ -15,6 +15,8 @@ later consequences drawn in the manuscript.
 | G. Pisier, [Operator spaces and similarity problems, p. 440](https://emis.de/ft/10109#page=12) | Matrix norms defining the operator Hilbert space. The specific linear map and the thermodynamic formula are derived here. |
 | Y.-b. Chan and A. Rechnitzer, [Accurate lower bounds on two-dimensional constraint capacities from corner transfer matrices](https://personal.math.ubc.ca/~andrewr/pubs/ctm_lb.pdf) | An example of using matrix-product trial vectors and a Rayleigh quotient for a growth rate. |
 | J. L. Lebowitz and O. Penrose, [Decay of Correlations](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.31.749) | Exponential decay via a zero-free fugacity region for systems with a symmetric transfer matrix. |
+| C. M. Fortuin, P. W. Kasteleyn and J. Ginibre, [Correlation inequalities on some partially ordered sets](https://math.bme.hu/~balint/oktatas/perkolacio/percolation_papers/fortuin_kasteleyn_ginibre.pdf) | Proposition 1 gives positive association under the lattice condition. The text proves the binary case used here. |
+| J. L. Lebowitz, [GHS and other inequalities](https://www-fourier.ujf-grenoble.fr/~coquilll/files/Lebowitz_GHS74.pdf) | The duplicate-spin argument for nonpositive third cumulants in nonnegative fields. We give the finite-volume argument before comparing plus-pinned domains. |
 | J. Fröhlich and P.-F. Rodriguez, [On cluster properties of classical ferromagnets in an external magnetic field](https://arxiv.org/abs/1512.05707) | Clustering in a nonvanishing uniform field. The manuscript derives its finite graph sum estimate separately. |
 | R. J. Baxter, [Corner transfer matrices](https://doi.org/10.1016/0378-4371(81)90203-X), Physica A 106 (1981), 18–27 | Background on corner equations and series. The proofs of the range condition and the classification in this manuscript are given separately. |
 | R. J. Baxter, [Exactly Solved Models in Statistical Mechanics, pp. 395–396](https://physics.anu.edu.au/research/ftp/_files/Exactly.pdf#page=406) | Section 13.8, especially equations (13.8.19)–(13.8.21), discusses the largest discarded eigenvalue as a truncation error estimate and the numerical evidence. |
@@ -35,3 +37,5 @@ Schur 递推是有界解析函数的经典方法。本文将其用于实系数�
 Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文所用的列映射值域条件和直和分类在正文中单独证明。
 
 连续边界事件的概率与压强之间的联系可对照 Gamarnik 和 Katz 的局部边缘概率方法。Duchamps、Pitman 和 Tang 第四节回顾 Kaluza 的对数凸判据。本文用压缩算子的谱界直接证明更新系数非负并给出收敛半径下界。
+
+体内与边界的协方差比较使用 Fortuin、Kasteleyn 和 Ginibre 的正关联不等式，以及 Lebowitz 所述的双副本方法证明的 GHS 三点不等式。正文在有限体积中给出所需版本的推导。

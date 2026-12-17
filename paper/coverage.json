@@ -391,6 +391,37 @@
     ],
     "scope": "Finite strip proof of the atom and root, independent of the compact equations and variational hierarchy. / 仅用有限条带证明谱原子和正根，不依赖紧算子方程与变分层级。"
   },
+  "203": {
+    "state": "integrated",
+    "targets": [
+      "lem:association",
+      "lem:spin-chain",
+      "thm:bulk-rate",
+      "eq:edge-compare",
+      "eq:edge-double"
+    ],
+    "scope": "The half-plane edge, strip gaps, three ratios and the subleading half-row spectral edge give the axial bulk decay factor. / 贴边关联、条带谱隙、三个比值和半行次谱端均确定沿晶轴的体衰减因子。"
+  },
+  "204": {
+    "state": "integrated",
+    "targets": [
+      "eq:edge-loss",
+      "thm:edge-sum",
+      "eq:edge-integral",
+      "cor:run-nonrational"
+    ],
+    "scope": "Sequential pinning gives a convolution bound at the endpoint. Both Hankel forms are positive definite. The two generating functions are nonrational. / 依次固定自旋给出端点卷积界。两种 Hankel 型正定，两个生成函数均非有理。"
+  },
+  "205": {
+    "state": "integrated",
+    "targets": [
+      "eq:shift-choice",
+      "thm:shift-radius",
+      "cor:shift-cases",
+      "thm:shift-error"
+    ],
+    "scope": "Exact radius for a sufficient shift, all three radius cases and the leading pressure error. No unconditional rate is assigned to zero shift. / 充分平移后的精确半径、三种半径判据和压强误差首项。未对零平移无条件指定衰减率。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

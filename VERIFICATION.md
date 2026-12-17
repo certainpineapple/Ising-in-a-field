@@ -331,6 +331,21 @@ To reproduce one enclosure use `python scripts/corner_root.py --x 9/10`.
 For a fresh file use
 `python scripts/corner_boundary.py --q 1/2 --k 12 --check --save recomputed23.json`.
 
+## Covariance loss and the shifted series
+
+~~~sh
+python scripts/test_bulk.py -v
+~~~
+
+Four exact checks passed. On a 4 by 3 plus-boundary rectangle at
+q = 3/5 and X = 5/8 the script enumerates 4096 configurations. It tests
+covariance composition for all distinct triples under four pin sets,
+the adjacent-pair lower bound, and both losses from pinning the two
+interior sites of a four-site row. The finite endpoint marginals are
+computed separately. A synthetic three-atom example checks the shifted
+series identity through order 12 for shifts 0, 1 and 5. The infinite
+support, summability and exact radius claims rely on the proofs.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -365,6 +380,11 @@ pages rendered identically to their committed counterparts at 980 pixels.
 The independent clone of `d349ae2` passed both builds with 272 labels
 and fourteen references. The concordance, six scalar tests and both
 angular examples passed. All pages rendered identically at 980 pixels.
+
+Revision `c1447ca` passed a clean build with 302 labels and fifteen
+references. The concordance, six boundary tests and the full replay
+of all five fields and three pressure enclosures passed. Both editions
+rendered identically to their stored versions at 980 pixels.
 
 ## Concordance
 
@@ -417,5 +437,9 @@ mathematical correctness of a proof.
 连续正边界概率的完整复算在 q = 1/2 处重新生成五个素数域的数据及逐步维数。前四个素数乘积为 94 位，另加一个素数核对，各域最终维数均为 15。24 个概率比的 23 阶系数与原件一致。快速模式跳过生成余数。两种模式都核验居中重建、更新恒等式、首项、正根形式代回、压强表比较及三个实场参数的区间。六项测试通过，包括与角向递推的低阶比较、枚举至长度五的区间覆盖、篡改数据检出、原子权重下界向下舍入至零、模素数首项抵消及有限条带检验。条带部分在三组参数、宽度二至五使用浮点数。三个实场参数下，两种边界压强区间都包含同一耦合处 47 阶矩给出的区间。
 
 **核验程序修订**  原检查要求实数和模素数的首项阶数完全相同。当 q = 1/10、模 29 时，第四个更新系数的两个六阶贡献抵消，七阶余数为九。修订后直接核对预测阶的余数并检查更低阶为零。有理数约化与模素数计算至七阶逐项相符。q = 1/2 的已存数据不受影响。
+
+独立检出 `c1447ca` 后重建两版稿件，302 个标签和 15 条文献相符。对照表、六项边界测试以及五个素数域和三组压强区间的完整复算均通过，逐页渲染一致。
+
+协方差损失和平移级数的四项精确检查通过。在 q = 3/5、X = 5/8 的全正外边界 4 乘 3 矩形上枚举 4096 种构型，检验四种固定条件下互异三点的协方差乘法界、邻点下界和依次固定两个中间点的损失。三原子示例在平移量 0、1、5 下逐项核对到 12 阶。无穷支撑、可求和性和精确半径以正文证明为依据。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

@@ -1,0 +1,395 @@
+\section{\bi{The bulk correlation length from boundary probabilities}{由边界概率求体内关联长度}}\label{sec:bulk}
+\bi{Fix $K>0$, $h=|H|>0$ and orient spins along the field.
+Write $U(i,j)$ for the covariance of two spins in a specified
+domain. On the plane write $U(n,s)$ for displacement $(n,s)$,
+and let $a_n$ be the covariance at horizontal separation $n$
+in the first row of the plus half-plane. We first establish the
+comparison inequalities used to change domains.}
+{固定 $K>0$、$h=|H|>0$，以场方向为正。在指定区域中用 $U(i,j)$ 表示两个自旋的协方差。在平面上用 $U(n,s)$ 表示位移 $(n,s)$ 的协方差，并记全正外边界半平面第一行水平间隔 $n$ 的协方差为 $a_n$。先证明改变区域时要用的比较不等式。}
+
+\subsection{\bi{Positive association and the sign of the third cumulant}{正关联与三阶累积量的符号}}
+\begin{lemma}\label{lem:association}
+\bi{In a finite ferromagnetic Ising system with arbitrary real
+fields, increasing real functions have nonnegative covariance.
+For nonnegative fields one further has}
+{在任意实场的有限铁磁 Ising 系统中，两个递增实函数的协方差非负。若各点外场均非负，另有}
+\begin{equation}\label{eq:ghs}
+ \partial_{h_k}\Cov(\sigma_i,\sigma_j)
+ =\E\big[(\sigma_i-\E\sigma_i)(\sigma_j-\E\sigma_j)
+             (\sigma_k-\E\sigma_k)\big]\le0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{We give the binary version of the FKG inequality
+\cite[Prop.~1]{FKG} and the duplicate-spin proof of the GHS
+inequality following \cite{GHS74}. A strictly positive weight
+$w$ on a Boolean cube satisfies the lattice condition if}
+{这里证明 FKG 不等式的二元情形\cite[命题1]{FKG}，并依照文献\cite{GHS74}用双副本方法证明 GHS 不等式。称布尔立方体上的严格正权重 $w$ 满足格条件，若}
+\[
+ w(x\vee y)w(x\wedge y)\ge w(x)w(y)
+\]
+\bi{for coordinatewise maximum and minimum. Under this condition
+prove association by induction. For one bit the covariance is
+the product of the two probabilities times the two increments.
+Condition on the last bit. Both conditional weights inherit
+the condition. The density ratio of the upper slice to the
+lower slice is increasing, by applying the condition to
+$(x,+)$ and $(y,-)$ for $x\le y$. By association on the lower
+slice, tilting by this ratio increases the mean of any increasing
+function of the other bits. Allowing the function itself to
+increase on the upper slice also increases its mean. Thus both
+conditional means are increasing functions of the last bit.
+The total covariance formula proves the induction. For the
+Ising weight each field factor has equality, and for each pair
+the only nontrivial comparison is $e^{2K_{ij}}\ge e^{-2K_{ij}}$.
+Products preserve the condition.}
+{其中并与交分别为逐坐标最大值和最小值。在此条件下归纳证明正关联。只有一位时，协方差等于两个概率与两个增量的乘积。给定最后一位，两个条件权重都继承格条件。对 $x\le y$ 将条件用于 $(x,+)$ 和 $(y,-)$，可知上层相对下层的密度比递增。由下层的正关联，以该比值重新加权会提高其余各位上任一递增函数的均值。若函数本身在上层也增大，均值更不会减小。故两个条件均值都是最后一位的递增函数。由全协方差公式完成归纳。对 Ising 权重，各场因子取等，每个二体因子唯一非平凡的比较是 $e^{2K_{ij}}\ge e^{-2K_{ij}}$。乘积保持此条件。}
+
+\bi{Assume now $h_i\ge0$. Every spin product has nonnegative
+expectation. Indeed expand each bond as
+$\cosh K_{ij}(1+\sigma_i\sigma_j\tanh K_{ij})$ and each
+field factor similarly. After summing over spins, only even
+powers remain and their coefficients are nonnegative.
+For two independent replicas $\sigma,\sigma'$ put
+$t_i=(\sigma_i+\sigma'_i)/2$, $s_i=(\sigma_i-\sigma'_i)/2$,
+and $A=\{i:t_i\ne0\}$. Conditional on $A$, the $t$ spins on
+$A$ and $s$ spins on its complement are independent systems
+with doubled pair couplings and fields $2h_i$ and zero,
+respectively. This follows by adding the two exponents.
+For any spin products $M,N$ their covariance is
+$\tfrac12\E[(M-M')(N-N')]$. Each difference vanishes unless
+its product uses an odd number of sites in $A^c$, in which
+case it is twice the unprimed product. Thus by the preceding
+positivity in each system, the covariance is nonnegative.
+Differentiation in any field or bond therefore shows that
+spin-product means increase weakly with every such parameter.}
+{现设 $h_i\ge0$。任一自旋乘积的期望非负。事实上将每条键展开为 $\cosh K_{ij}(1+\sigma_i\sigma_j\tanh K_{ij})$，各场因子也作类似展开，对自旋求和后只有偶次幂留下，且系数非负。对独立同分布的两个副本 $\sigma,\sigma'$，令 $t_i=(\sigma_i+\sigma'_i)/2$、$s_i=(\sigma_i-\sigma'_i)/2$，并取 $A=\{i:t_i\ne0\}$。给定 $A$ 后，$A$ 上的 $t$ 自旋与其补集上的 $s$ 自旋构成两个独立系统，二体耦合均加倍，各自的场为 $2h_i$ 和零。将两个指数相加即可看出。任意两个自旋乘积 $M,N$ 的协方差是 $\tfrac12\E[(M-M')(N-N')]$。每个差仅当相应乘积使用奇数个 $A^c$ 中的点时才非零，此时等于原乘积的两倍。因此由两个系统中刚证的期望非负性，协方差非负。对任一外场或键参数求导，便知自旋乘积的期望随这些参数单调不减。}
+
+\bi{The law of $A$ has weight $Z_{2h}(A) Z_0(A^c)$, where
+$Z$ uses the doubled couplings on the induced subgraph, with
+no exterior bonds. For either field each $Z(B)$ satisfies
+the lattice condition as a function of $B$. To see this, the
+increment of $\log Z$ on adding $i\notin B$ is}
+{集合 $A$ 的权重为 $Z_{2h}(A)Z_0(A^c)$，其中 $Z$ 只用诱导子图内的加倍耦合，无外部键。对这两种场，$Z(B)$ 作为集合函数均满足格条件。事实上，增加 $i\notin B$ 时 $\log Z$ 的增量为}
+\[
+ \log(2\cosh h_i')+
+ \int_0^1\sum_{j\in B}2K_{ij}
+       \E_{\lambda,B\cup\{i\}}(\sigma_i\sigma_j)\,\dd\lambda ,
+\]
+\bi{where $h_i'$ is the chosen field and $\lambda$ scales all
+incident bonds at $i$. Enlarging $B$ increases this increment,
+since new sites can first be adjoined independently and then
+all missing nonnegative couplings turned on. New terms are
+nonnegative. Summing the increment comparison for sites of
+$B_1\setminus B_2$ starting at $B_1\cap B_2$ and at $B_2$
+proves the lattice condition. Complementation interchanges
+meet and join. Thus the law of $A$ is associated.}
+{其中 $h_i'$ 表示所选的场，$\lambda$ 缩放所有接到 $i$ 的键。扩大 $B$ 不会减小此增量，因为可以先独立添加新点，再打开缺少的各条非负耦合。新增各项也非负。分别从 $B_1\cap B_2$ 与 $B_2$ 出发，依次加上 $B_1\setminus B_2$ 的各点并累加所得比较，即证格条件。取补交换并与交，因而 $A$ 的分布满足正关联。}
+
+\bi{Finally $U(i,j)=2\E(s_i s_j)$, so differentiating gives
+$4\Cov(s_i s_j,t_k)$. Conditional on $A$ the two variables
+are independent, with conditional means respectively decreasing
+and increasing in $A$. Indeed the first is zero when an endpoint
+is in $A$, otherwise a zero-field correlation on $A^c$.
+The second is zero outside $A$ and a nonnegative magnetization
+on $A$. Use the monotonicity just proved under adding sites.
+Association of $A$ gives the desired nonpositive covariance.
+Differentiating the original covariance directly gives the
+centered product in \eqref{eq:ghs}.}
+{最后 $U(i,j)=2\E(s_i s_j)$，所以求导得 $4\Cov(s_i s_j,t_k)$。给定 $A$ 时两变量独立，二者的条件均值分别随 $A$ 递减和递增。第一项在任一端点属于 $A$ 时为零，否则是 $A^c$ 上的零场关联。第二项在 $k$ 不属于 $A$ 时为零，否则是 $A$ 上的非负磁化。这里用了刚证明的添加格点时的单调性。由 $A$ 的正关联即得所需的非正协方差。对原协方差直接求导得到式\eqref{eq:ghs}中的中心化乘积。}
+\end{proof}
+
+\begin{lemma}\label{lem:spin-chain}
+\bi{For three distinct unpinned sites $i,k,j$, and for any
+adjacent unpinned pair $i',j'$ on the square lattice with the
+given uniform parameters and any additional plus pins,}
+{对三个互异且未固定的点 $i,k,j$，以及正方晶格中具有上述均匀参数并允许另加正固定点的任一对相邻自由点 $i',j'$，有}
+\begin{align}
+ U(i,j)&\ge\frac{U(i,k)U(k,j)}{\Var(\sigma_k)}
+            \ge U(i,k)U(k,j),\label{eq:spin-chain}\\
+ U(i',j')&\ge\epsilon:=
+ \frac{4(1-q^2)X^2 q^6}{(1+X^2q^6+2X q^4)^2}>0 .\label{eq:spin-eps}
+\end{align}
+\bi{In nonnegative fields, adding plus pins away from the
+two sites decreases their covariance weakly.}
+{在非负场下，在两个点以外增添正固定点不会增大这两点的协方差。}
+\end{lemma}
+\begin{proof}
+\bi{In finite volume, condition on $\sigma_k$. Conditional
+covariance is nonnegative by Lemma~\ref{lem:association},
+even if fixing a negative spin creates a negative field.
+Each conditional mean is affine in $\sigma_k$ with slope
+$U(i,k)/\Var(\sigma_k)$ or $U(j,k)/\Var(\sigma_k)$.
+The covariance of these two means gives the first bound,
+and $0<\Var(\sigma_k)\le1$ gives the second.}
+{在有限体积中按 $\sigma_k$ 条件化。即使固定负自旋产生负场，引理\ref{lem:association}仍给出条件协方差非负。两个条件均值均为 $\sigma_k$ 的仿射函数，斜率分别为 $U(i,k)/\Var(\sigma_k)$ 和 $U(j,k)/\Var(\sigma_k)$。两均值的协方差给出首个界，再用 $0<\Var(\sigma_k)\le1$ 得第二界。}
+
+\bi{For the adjacent pair condition on all other spins. Its
+fields $a,b'$ have modulus at most $h+3K$. The four weights
+give covariance $4(e^{2K}-e^{-2K})/Z^2$ by the determinant of
+the two-by-two probability table, where}
+{对相邻两点，给定其余全部自旋。两点的场 $a,b'$ 的绝对值至多为 $h+3K$。由二乘二概率表的行列式，四个权重给出协方差 $4(e^{2K}-e^{-2K})/Z^2$，其中}
+\[
+ Z=2e^K\cosh(a+b')+2e^{-K}\cosh(a-b')
+ \le2e^K\cosh(2h+6K)+2e^{-K}.
+\]
+\bi{Separate convexity gives the maximum at a corner, and
+the same-sign corners are larger. Substitution gives
+\eqref{eq:spin-eps}. Conditional means increase in the exterior
+spins since their field derivatives are nonnegative covariances.
+Thus their covariance adds a nonnegative term by association.
+Finally sending each added field to $+\infty$ in \eqref{eq:ghs}
+proves the comparison under pinning.}
+{分别对两个变量的凸性保证最大值在角点，同号角点的值更大。代入即得式\eqref{eq:spin-eps}。条件均值随外部自旋递增，因为对场的导数是非负协方差。由正关联，两均值的协方差只增加非负项。最后在式\eqref{eq:ghs}中将新增的场逐一送到 $+\infty$，得到固定自旋的比较。}
+
+\bi{These relations pass to the strip, half-plane and plane.
+For completeness, any fixed finite set of plus indicators has
+joint mean equal to a product of successive pinning ratios.
+Each has the bound of Lemma~\ref{lem:disk} for the reciprocal
+and a locally bounded inverse. The logarithmic coefficients
+stabilize in each fixed neighborhood by Lemma~\ref{lem:clusters}.
+Cauchy bounds therefore give convergence whenever the marked
+neighborhoods converge. Inclusion and exclusion gives all
+finite spin laws, also for fixed pins. Positive finite local
+conditional probabilities are uniformly bounded away from
+zero since every local field has modulus at most $h+4K$.
+One may pin a whole exterior in finite boxes before taking
+limits. In particular a fixed displacement deep in a strip or
+half-plane tends to its plane value as both edges recede.}
+{这些关系可传到条带、半平面和整平面。具体地，任意有限组正自旋示性函数的乘积期望等于依次固定各点的概率比之积。每个概率比的倒数满足引理\ref{lem:disk}的界，倒数的逆也局部有界。由引理\ref{lem:clusters}，对数系数只看固定邻域即稳定。因而只要标记点的各有限邻域收敛，由 Cauchy 估计即得极限。容斥给出全部有限组自旋的分布，另有固定点时也一样。由于每个局部场的模至多为 $h+4K$，各点取任一符号的条件概率都有一致的正下界。可以先在有限盒中固定整个外部，再取极限。特别地，条带或半平面深处固定间距的关联在相关边界退向无穷时趋于平面值。}
+\end{proof}
+
+\subsection{\bi{The common rate}{共同的衰减因子}}
+\begin{theorem}\label{thm:bulk-rate}
+\bi{The plane rate $\zeta=\lim_{n\to\infty} U(n,0)^{1/n}$ exists,
+$0<\zeta\le X$, and $\tau=-\log\zeta$ is the axial inverse
+correlation length. Put $m_j=u_j/b^j$ and let $\alpha,\nu$ be
+as in \eqref{eq:run-atom}. Then}
+{平面衰减因子 $\zeta=\lim_{n\to\infty} U(n,0)^{1/n}$ 存在，$0<\zeta\le X$，沿晶轴的逆关联长度为 $\tau=-\log\zeta$。令 $m_j=u_j/b^j$，沿用式\eqref{eq:run-atom}的 $\alpha,\nu$，则}
+\begin{align}
+ \zeta&=\lim_{n\to\infty} a_n^{1/n}=\max\supp\nu
+       =\lim_{n\to\infty}\frac{\Delta_{n+1}}{\Delta_n}\nonumber\\
+ &=\lim_{j\to\infty}\frac{b-r_{j+1}}{b-r_j}
+   =\lim_{j\to\infty}\frac{m_{j+1}-\alpha}{m_j-\alpha} .
+ \label{eq:bulk-ratios}
+\end{align}
+\bi{For the open strips $\gamma_m^{\rm gap}=\lambda_2(T_m)/\lambda_m$
+and the half-row number $\eta$ of Lemma~\ref{lem:letter-gap},}
+{对开条带之比 $\gamma_m^{\rm gap}=\lambda_2(T_m)/\lambda_m$ 及引理\ref{lem:letter-gap}中的半行参数 $\eta$，有}
+\begin{equation}\label{eq:bulk-strip}
+ \gamma_m^{\rm gap}\le\zeta,\qquad
+ \lim_{m\to\infty}\gamma_m^{\rm gap}=\zeta=\eta .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\bi{\emph{Plane and strip.} Equations \eqref{eq:spin-chain}
+and \eqref{eq:spin-eps} make $U(n,0)$ supermultiplicative and
+at least $\epsilon^n$. Since it is at most one, the root limit
+is the supremum of the roots. Indeed for fixed $L$ write
+$n=kL+r$ and use $U(n,0)\ge U(L,0)^k\epsilon^r$.
+Reflection and \eqref{eq:spin-chain} at $(n,s)$ between
+$(0,0)$ and $(2n,0)$ give $U(n,s)^2\le U(2n,0)$, hence
+$U(n,s)\le\zeta^n$ for $n\ge1$.}
+{\emph{平面与条带。}式\eqref{eq:spin-chain}和\eqref{eq:spin-eps}保证 $U(n,0)$ 超乘且至少为 $\epsilon^n$。由于它至多为一，开方极限等于各开方值的上确界。事实上固定 $L$，写 $n=kL+r$，即有 $U(n,0)\ge U(L,0)^k\epsilon^r$。在 $(0,0)$ 与 $(2n,0)$ 之间经由 $(n,s)$ 使用式\eqref{eq:spin-chain}并作反射，得到 $U(n,s)^2\le U(2n,0)$，所以 $n\ge1$ 时 $U(n,s)\le\zeta^n$。}
+
+\bi{Write $T_m=FF^\top$, where the column of $F$ for a spin
+configuration $s$ is $\bigotimes_i v_{s_i}$ times the square
+root of its column weight in the proof of Theorem~\ref{thm:run-atom}.
+This matrix is invertible. The entrywise positive transfer matrix
+$W=F^\top F$ in spin coordinates has the same eigenvalues.
+Let $\psi$ be its positive unit Perron vector. For a real column
+function $f$, denote the centered version in the probability
+law $\psi_s^2$ by $f_c$. The two-column correlation in the
+infinite strip is}
+{写 $T_m=FF^\top$，其中 $F$ 在自旋构型 $s$ 处的列为 $\bigotimes_i v_{s_i}$ 乘以定理\ref{thm:run-atom}证明中该列权重的平方根。该矩阵可逆。自旋坐标下逐项为正的转移矩阵 $W=F^\top F$ 与之同谱。记 $\psi$ 为其正的单位主本征向量。对列上的实函数 $f$，记其在概率分布 $\psi_s^2$ 下的中心化形式为 $f_c$。无限长条带中两列间的协方差为}
+\[
+ \Cov_m(f_0,f_n)=
+ \langle\operatorname{diag}(f_c)\psi,(W/\lambda_m)^n
+                  \operatorname{diag}(f_c)\psi\rangle .
+\]
+\bi{This follows by inserting diagonal functions in a periodic
+trace and taking the long complementary arc to infinity.
+The test vector is orthogonal to $\psi$. For an individual
+spin this gives covariance at most $(\gamma_m^{\rm gap})^n\le X^n$
+by \eqref{eq:period-power}. Taking center rows and letting
+$m\to\infty$ gives $U(n,0)^{1/n}\le\liminf_m\gamma_m^{\rm gap}$
+for every $n$, hence $\zeta\le\liminf_m\gamma_m^{\rm gap}\le X$.}
+{在周期迹中插入对角函数，让另一段弧长趋于无穷即可得到该式。试探向量与 $\psi$ 正交。对单个自旋，由式\eqref{eq:period-power}得协方差至多为 $(\gamma_m^{\rm gap})^n\le X^n$。取中间行并令 $m\to\infty$，则每个 $n$ 都有 $U(n,0)^{1/n}\le\liminf_m\gamma_m^{\rm gap}$，故 $\zeta\le\liminf_m\gamma_m^{\rm gap}\le X$。}
+
+\bi{For the opposite bound fix $m$. Take a unit second eigenvector
+$\phi$ and $f(s)=\phi_s/\psi_s$. The preceding covariance is
+exactly $(\gamma_m^{\rm gap})^n$. For $S$ the column spin sum,
+choose $c_m$ at least half the largest absolute change of $f$
+in a single flip. Then $c_mS\pm f$ are both increasing.
+Apply association across two columns with opposite signs and
+add the two inequalities. Mixed terms cancel, giving}
+{反向固定 $m$。取次大本征值的单位本征向量 $\phi$ 并令 $f(s)=\phi_s/\psi_s$。上述协方差恰为 $(\gamma_m^{\rm gap})^n$。记列自旋之和为 $S$，令 $c_m$ 至少为 $f$ 在翻转单个自旋时最大绝对变化的一半。则 $c_mS\pm f$ 均递增。对两列取相反符号使用正关联，将两式相加，交叉项相消，得到}
+\[
+ (\gamma_m^{\rm gap})^n\le c_m^2\Cov_m(S_0,S_n)
+ \le c_m^2\sum_{i,j=1}^m U(n,j-i)\le c_m^2m^2\zeta^n .
+\]
+\bi{The middle inequality pins the exterior of a strip to plus
+in plane boxes using \eqref{eq:ghs}. Take $n$th roots before
+varying $m$. This proves both strip claims.}
+{中间的不等式是在平面盒中用式\eqref{eq:ghs}将条带外部固定为正。先开 $n$ 次方取极限，再改变 $m$。这就证明了关于条带的两个结论。}
+
+\bi{\emph{Half-plane.} Exterior pinning gives $a_n\le U(n,0)$.
+Let $a_{L,d}$ denote the covariance at separation $L$ in row
+$1+d$. Move into that row, use $\lfloor n/L\rfloor$ steps of
+length $L$, finish the remainder in unit steps and return.
+Repeated application of Lemma~\ref{lem:spin-chain} gives}
+{\emph{半平面。}将外部固定为正得 $a_n\le U(n,0)$。记第 $1+d$ 行间隔 $L$ 的协方差为 $a_{L,d}$。先走入该行，再走 $\lfloor n/L\rfloor$ 个长度为 $L$ 的步长，以单位步走完余段，最后返回。反复用引理\ref{lem:spin-chain}得}
+\[
+ a_n\ge\epsilon^{2d+L} a_{L,d}^{\lfloor n/L\rfloor}.
+\]
+\bi{Take lower limits of $n$th roots, then $d\to\infty$ at fixed
+$L$, then the supremum over $L$. This yields
+$\lim_n a_n^{1/n}=\zeta$. For any finite set $S$ of plus pins
+on row one and remaining distinct sites $i,j$ in that row write
+$I_i=(1+\sigma_i)/2$ and $C_{ij}^{S}=\Cov_S(I_i,I_j)$.
+For $l$ the separation we have}
+{先取 $n$ 次方根的下极限，再固定 $L$ 令 $d\to\infty$，最后对 $L$ 取上确界，得到 $\lim_n a_n^{1/n}=\zeta$。对第一行任意有限正固定点集 $S$ 及该行余下的两个不同点 $i,j$，写 $I_i=(1+\sigma_i)/2$、$C_{ij}^{S}=\Cov_S(I_i,I_j)$。设二者间距为 $l$，则}
+\begin{equation}\label{eq:edge-compare}
+ \epsilon^2 a_l\le4 C_{ij}^{S}\le a_l .
+\end{equation}
+\bi{For the lower bound move both endpoints one step into the
+second row at cost $\epsilon^2$ by \eqref{eq:spin-chain}.
+Pin the entire first row afterwards, which only decreases the
+second-row covariance and produces a translated half-plane.
+The upper bound follows by removing the pins.}
+{为得下界，按式\eqref{eq:spin-chain}将两个端点各向第二行走一步，代价为 $\epsilon^2$。随后固定整条第一行，这只会减小第二行的协方差，并产生平移后的半平面。移除固定点则得上界。}
+
+\bi{\emph{Run differences.} For a segment of length $n$ pin
+the interior $S$ and leave the two endpoints free. Their
+conditional plus probabilities are both $r_{n-2}$ and their
+joint probability is $u_n/u_{n-2}$. Thus}
+{\emph{连续段的差分。}取长为 $n$ 的段，固定内部 $S$，两端放开。两端的条件正概率均为 $r_{n-2}$，联合概率为 $u_n/u_{n-2}$。因此}
+\begin{equation}\label{eq:edge-second}
+ e^{\Delta_n}-1=C_{1n}^{S}/r_{n-2}^2,\qquad
+ \epsilon^2 a_{n-1}/8\le\Delta_n\le a_{n-1}.
+\end{equation}
+\bi{Indeed $1/2\le r_{n-2}\le1$ by nonnegative magnetization,
+so the fraction is at most $a_{n-1}\le1$. Use
+$y/2\le\log(1+y)\le y$ on $[0,1]$ and \eqref{eq:edge-compare}.
+In particular $\Delta_n>0$ and $\Delta_n^{1/n}\to\zeta$.}
+{由磁化非负知 $1/2\le r_{n-2}\le1$，故分式至多为 $a_{n-1}\le1$。在 $[0,1]$ 上用 $y/2\le\log(1+y)\le y$ 和式\eqref{eq:edge-compare}即得。特别地，$\Delta_n>0$ 且 $\Delta_n^{1/n}\to\zeta$。}
+
+\bi{Put $\mu=\alpha\delta_1+\nu$ as in \eqref{eq:run-atom}.
+Its moments satisfy}
+{照式\eqref{eq:run-atom}取 $\mu=\alpha\delta_1+\nu$。其矩满足}
+\begin{equation}\label{eq:edge-double}
+ m_{n-1}^2(e^{\Delta_n}-1)=m_n m_{n-2}-m_{n-1}^2
+ =\tfrac12\iint(st)^{n-2}(s-t)^2\,d\mu(s)d\mu(t).
+\end{equation}
+\bi{The strictly positive root limit rules out support of
+$\nu$ only at zero or zero total mass. As in
+\eqref{eq:ang-moment}, the right endpoint of this product
+measure after weighting and pushing forward is $\max\supp\nu$,
+since $\alpha>0$. Because $m_{n-1}\to\alpha$ and
+$e^{\Delta_n}-1\sim\Delta_n$, the root and ratio limits of
+the moments give $\max\supp\nu=\zeta$ and the first ratio
+in \eqref{eq:bulk-ratios}. The other two follow in the same
+way from}
+{严格为正的开方极限排除了 $\nu$ 仅支撑在零点或总质量为零的情形。与式\eqref{eq:ang-moment}相同，因 $\alpha>0$，该乘积测度加权推前后的支撑右端为 $\max\supp\nu$。由 $m_{n-1}\to\alpha$ 和 $e^{\Delta_n}-1\sim\Delta_n$，矩的开方极限与比值极限给出 $\max\supp\nu=\zeta$ 和式\eqref{eq:bulk-ratios}中的第一个比值。其余两个同理，利用}
+\[
+ b-r_j=\frac b{m_j}\int s^j(1-s)\,d\nu(s),\qquad
+ m_j-\alpha=\int s^j\,d\nu(s).
+\]
+
+\bi{\emph{Half-row.} Only this last identification uses the
+infinite construction. Replacing $X$ by the strip bound
+$\gamma_m^{\rm gap}\le\zeta$ in the two-dimensional subspace
+argument of Lemma~\ref{lem:letter-gap} gives $\eta\le\zeta$.
+By \eqref{eq:run-word}, the measure $\mu$ is obtained by
+testing $\Pi_0\otimes T_0$ on $Ue$ with $T_0=A_0/a$.
+The spectrum below one is contained in $[0,\eta]$. Thus
+$\max\supp\nu\le\eta$, proving equality.}
+{\emph{半行。}只有最后这个识别步骤使用无穷维构造。在引理\ref{lem:letter-gap}的二维子空间论证中将 $X$ 换成条带界 $\gamma_m^{\rm gap}\le\zeta$，得到 $\eta\le\zeta$。由式\eqref{eq:run-word}，测度 $\mu$ 来自用 $Ue$ 测试 $\Pi_0\otimes T_0$，其中 $T_0=A_0/a$。小于一的谱包含于 $[0,\eta]$。故 $\max\supp\nu\le\eta$，等号得证。}
+\end{proof}
+
+\subsection{\bi{Summability at the bulk rate}{在体衰减率处的可求和性}}
+\begin{theorem}\label{thm:edge-sum}
+\bi{With $\epsilon$ from \eqref{eq:spin-eps}, one has}
+{取式\eqref{eq:spin-eps}中的 $\epsilon$，则}
+\begin{align}
+ a_n&\ge\frac{\epsilon^4}{4}\sum_{k=1}^{n-1}a_k a_{n-k},&
+ \sum_{n\ge1}a_n\zeta^{-n}&\le\frac4{\epsilon^4},\label{eq:edge-sum}\\
+ \int_{[0,\zeta]}\frac{1-s}{\zeta-s}\,d\nu(s)
+ &=\sum_{j\ge0}(m_j-m_{j+1})\zeta^{-j-1}
+ \le\frac{4}{\epsilon^4(1-\zeta)} .\label{eq:edge-integral}
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{Under any set $S$ of plus pins write $p_i=\E_S I_i$ and
+keep the notation of \eqref{eq:edge-compare}.
+For distinct remaining sites $i,j,k$ let
+$T_{ijk}^S=\E_S[(I_i-p_i)(I_j-p_j)(I_k-p_k)]$.
+Conditioning on $I_k=1$ shifts the mean of $I_i$ by
+$C_{ik}^S/p_k$, and the conditional expectation of the product
+$(I_i-p_i)(I_j-p_j)$ is $C_{ij}^S+T_{ijk}^S/p_k$.
+Hence}
+{在固定正点集 $S$ 下记 $p_i=\E_S I_i$，保留式\eqref{eq:edge-compare}的记号。对互异的自由点 $i,j,k$，令 $T_{ijk}^S=\E_S[(I_i-p_i)(I_j-p_j)(I_k-p_k)]$。按 $I_k=1$ 条件化使 $I_i$ 的均值改变 $C_{ik}^S/p_k$，同时乘积 $(I_i-p_i)(I_j-p_j)$ 的条件期望为 $C_{ij}^S+T_{ijk}^S/p_k$。故}
+\begin{equation}\label{eq:edge-loss}
+ C_{ij}^S-C_{ij}^{S\cup\{k\}}
+ =-\frac{T_{ijk}^S}{p_k}+\frac{C_{ik}^S C_{kj}^S}{p_k^2}
+ \ge C_{ik}^S C_{kj}^S .
+\end{equation}
+\bi{The centered third moment is one eighth of that in
+\eqref{eq:ghs} and hence nonpositive. The other terms are
+nonnegative and $p_k\le1$. In row one take endpoints $0,n$
+and pin the intervening sites in order. Immediately before
+pinning site $k$, \eqref{eq:edge-compare} bounds the right
+side below by $\epsilon^4 a_k a_{n-k}/16$. Sum the losses
+and drop the nonnegative final covariance. The initial
+indicator covariance is $a_n/4$, proving the convolution.}
+{该三阶中心矩为式\eqref{eq:ghs}中相应量的八分之一，因而非正。其余各项非负，且 $p_k\le1$。在第一行取端点 $0,n$，依次固定中间各点。在固定点 $k$ 之前，式\eqref{eq:edge-compare}使右侧至少为 $\epsilon^4 a_k a_{n-k}/16$。累加损失，舍去最后非负的协方差。初始示性函数协方差为 $a_n/4$，卷积不等式得证。}
+
+\bi{For $0<z<1/\zeta$ we know $A(z)=\sum_{n\ge1}a_n z^n$
+converges by \eqref{eq:bulk-ratios}. Thus
+$A(z)\ge\epsilon^4 A(z)^2/4$, giving $A(z)\le4/\epsilon^4$.
+Monotone convergence gives \eqref{eq:edge-sum} at the endpoint.
+Moreover $0<m_j\le1$ and \eqref{eq:edge-second} imply}
+{对 $0<z<1/\zeta$，由式\eqref{eq:bulk-ratios}知 $A(z)=\sum_{n\ge1}a_n z^n$ 收敛。于是 $A(z)\ge\epsilon^4 A(z)^2/4$，得 $A(z)\le4/\epsilon^4$。由单调收敛，端点处也有式\eqref{eq:edge-sum}。又由 $0<m_j\le1$ 及式\eqref{eq:edge-second} 得}
+\[
+ 0<m_j-m_{j+1}=m_j(1-r_j/b)
+ \le\log(b/r_j)=\sum_{k\ge j+1}\Delta_{k+1}
+ \le\sum_{k\ge j+1}a_k .
+\]
+\bi{Multiply by $\zeta^{-j-1}$ and interchange the nonnegative
+sums. Since $\sum_{j=0}^{k-1}\zeta^{-j-1}=
+(\zeta^{-k}-1)/(1-\zeta)$ this gives the right side of
+\eqref{eq:edge-integral}. Substitution of
+$m_j-m_{j+1}=\int s^j(1-s)\,d\nu(s)$ and another monotone
+interchange gives the integral, interpreted initially as an
+extended nonnegative number.}
+{乘以 $\zeta^{-j-1}$ 并交换非负和的次序。因 $\sum_{j=0}^{k-1}\zeta^{-j-1}=(\zeta^{-k}-1)/(1-\zeta)$，即得式\eqref{eq:edge-integral}的右侧上界。代入 $m_j-m_{j+1}=\int s^j(1-s)\,d\nu(s)$，再次用单调收敛交换次序就得到积分，起初允许取扩展非负值。}
+\end{proof}
+
+\begin{corollary}\label{cor:run-nonrational}
+\bi{The measure $\nu$ has no atom at $\zeta$, has infinitely
+many positive support points and integrates $(\zeta-s)^{-1}$.
+For every $d\ge0$ both matrices in Proposition~\ref{prop:run-cheb}
+are positive definite. Neither $\sum_{j\ge0}u_j z^j$ nor
+$H(z)$ in Theorem~\ref{thm:renewal} is rational.}
+{测度 $\nu$ 在 $\zeta$ 没有原子，正半轴上有无穷多个支撑点，且 $(\zeta-s)^{-1}$ 可积。对每个 $d\ge0$，命题\ref{prop:run-cheb}中的两个矩阵均正定。$\sum_{j\ge0}u_j z^j$ 与定理\ref{thm:renewal}中的 $H(z)$ 均非有理函数。}
+\end{corollary}
+\begin{proof}
+\bi{In \eqref{eq:edge-integral}, $1-s\ge1-\zeta>0$.
+Thus the integral excludes an atom at the positive support
+endpoint $\zeta$, which must be approached by infinitely many
+distinct support points. For a nonzero polynomial $Q$,
+both $|Q|^2$ and $t|Q(t)|^2$ have strictly positive integral
+against the moment measure of $u_j$, by continuity and the
+finite number of zeros. This gives positive definiteness.
+Rationality of the moment series would give an eventual
+linear recurrence $\sum_{j=0}^d c_j u_{n+j}=0$ for some
+nonzero coefficient list. In the integral this says that
+$t^{n_0}Q(t)$ with $Q(t)=\sum_j c_j t^j$ is orthogonal to
+every polynomial for sufficiently large $n_0$. Testing against
+$Q$ contradicts the same positivity. Rationality of $H$
+would imply that of the moment series by \eqref{eq:renewal-schur}.
+The argument excludes finite linear recurrences with constant
+coefficients for these sequences.}
+{在式\eqref{eq:edge-integral}中有 $1-s\ge1-\zeta>0$。因此积分排除了正支撑端点 $\zeta$ 上的原子，该端点必由无穷多个不同支撑点逼近。对非零多项式 $Q$，由连续性及零点有限知 $|Q|^2$ 和 $t|Q(t)|^2$ 关于 $u_j$ 的矩测度都有严格正的积分，故两矩阵正定。若矩级数有理，就存在非全零系数使 $\sum_{j=0}^d c_j u_{n+j}=0$ 从某阶起成立。令 $Q(t)=\sum_j c_j t^j$，则对充分大的 $n_0$，积分表明 $t^{n_0}Q(t)$ 与所有多项式正交。取 $Q$ 自身检验就与同一正性矛盾。若 $H$ 有理，由式\eqref{eq:renewal-schur}知矩级数也有理。该论证排除的是这些序列的有限阶常系数线性递推。}
+\end{proof}
