@@ -60,6 +60,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   exclude a common probability in this kernel for $0.56054\le q<1$.
   See the [integer and interval checks](output/checks/chains.json) and the
   [precedent in Jha, Section V](https://arxiv.org/pdf/2504.18744v2#page=6).
+- A [degree-48 approximation](paper/sections/anchor.tex) fits two zero-field
+  quantities and 46 strong-field coefficients with uniform error control.
+- [Coefficient inequalities on finite graphs](paper/sections/replicas.tex)
+  yield a [majority representation](paper/sections/majority.tex) at every
+  temperature. This gives a different family of kernels from the chain integral.
+  The [interval calculator](scripts/majority.py) uses the known prefix of the
+  probability distribution and bounds its remaining mass.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -144,6 +151,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [低温轮廓](paper/sections/contours.tex)给出 q 小于 2/7 时直到活度圆周的系数界。[响应估计](paper/sections/cold_response.tex)覆盖正场与零场右极限。[整数计数附录](paper/appendices/contours.tex)由轮廓推出[四组加权余项](output/checks/contours.json)，这一步无需前 46 阶压强表。
 
 [四条斜条带](paper/sections/strips.tex)可重建压强系数。在 $0<q=e^{-2K}\le 1/4$ 时，[正权链积分](paper/sections/chains.tex)同时表示压强与磁化，并给出连续密度的下界及原子质量。在 $0.56054\le q<1$ 时，[两项检验](paper/sections/chain_exclusion.tex)排除了这个核上对全部正场共用的概率测度。可查阅[计算证书](output/checks/chains.json)及 [Jha 第 V 节](https://arxiv.org/pdf/2504.18744v2#page=6)中的先例。
+
+[48 次近似](paper/sections/anchor.tex)同时匹配两个零场量和前 46 个强场系数，并控制全场相对误差。[有限图逐项不等式](paper/sections/replicas.tex)给出所有温度下的[多数规则表示](paper/sections/majority.tex)。它与链积分使用不同的核。[区间程序](scripts/majority.py)使用已知的前若干项概率并控制剩余质量。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

@@ -66,6 +66,14 @@ probability assumption. The lower bound on the logarithmic moment uses
 the Lee–Yang imaginary-field solution in
 [Matveev and Shrock, equation (2.23)](https://arxiv.org/pdf/hep-lat/9412105#page=6).
 
+The finite-graph proof uses the two-copy decomposition and induction on
+deletion ratios in the [Camia–Jiang–Newman erratum](https://arxiv.org/pdf/2611.09151#page=2).
+That paper treats the expansion of separate imaginary fields at zero.
+The saturation series here uses a common field and $x=1/\cosh^2 h$.
+[Watanabe, Lemma 12.9 and Conjecture 12.11](https://arxiv.org/pdf/2612.02542#page=135)
+relates single-site coefficients to zero moments and asks for a comparison
+between covers. The bond derivative proof concerns fixed graphs.
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -99,3 +107,5 @@ Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 L
 低温下零点角度的展开见 Biskup、Borgs、Chayes 与 Kotecký 的式 (2.23) 和 (2.24)。图的行列式公式见 Bass。文中给出反向边权互为倒数时的带权闭游走恒等式证明，再按轮廓周长控制系数余项。
 
 [Jha 第 V 节式 (16)–(18)](https://arxiv.org/pdf/2504.18744v2#page=6) 已给出链积分核、反演和原子，允许带符号权重。该文的平方间隙为本文的 $1-u$。本文对共用概率测度给出正性成立及不成立的显式温区。对数矩下界使用 Lee–Yang 虚场解，公式见 [Matveev 和 Shrock 式 (2.23)](https://arxiv.org/pdf/hep-lat/9412105#page=6)。
+
+有限图部分的双副本分解和删点比归纳可见 [Camia、Jiang 和 Newman 的勘误](https://arxiv.org/pdf/2611.09151#page=2)。该文在零场处对独立虚场展开。这里用同一场的 $x=1/\cosh^2 h$ 在饱和极限展开。[Watanabe 引理 12.9 和猜想 12.11](https://arxiv.org/pdf/2612.02542#page=135) 将单点系数与零点矩相联系，并研究覆盖之间的比较。本文的键导数证明处理固定图。

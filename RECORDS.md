@@ -6,10 +6,10 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 62 |
+| Derivation in manuscript / 已收入推导 | 66 |
 | Subsumed by another argument / 已合并 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 235 |
+| Pending treatment / 待整理 | 231 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -298,8 +298,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 224 | 低温有场正方格磁化的正权一维链表示 | Derivation in manuscript / 已收入推导 | [thm:chain-positive](paper/sections/chains.tex#L31) [lem:chain-moments](paper/sections/chains.tex#L46) [prop:chain-series](paper/sections/chains.tex#L173) [cor:chain-differences](paper/sections/chains.tex#L208) [cor:chain-bernstein](paper/sections/chains.tex#L233) [app:chain-slope](paper/appendices/chains.tex#L1) Positive density and atom, Abel inversion, chain series and all orders of response for q at most 1/4. / q 不超过 1/4 时的正密度、原子、Abel 反演、链级数和全阶响应。 |
 | 225 | 用反演多项式排除高温的正权链表示 | Derivation in manuscript / 已收入推导 | [prop:chain-minors](paper/sections/chain_exclusion.tex#L8) [app:chain-obstruction](paper/appendices/chains.tex#L113) Integer signs for three moment determinants preclude a common probability for q at least 0.570813. / 三个矩行列式的整数符号排除 q 至少为 0.570813 时的共用概率测度。 |
 | 226 | 用 36 阶重建同一低温定理，避免依赖第 37 至 46 阶 | Derivation in manuscript / 已收入推导 | [thm:four-strips](paper/sections/strips.tex#L22) [lem:chain-slope](paper/sections/chains.tex#L82) [app:chain-slope](paper/appendices/chains.tex#L1) [eq:shell-parseval](paper/appendices/chains.tex#L80) Degree 36 from four strips, with a Parseval tail and a uniform density lower bound. / 四条带重建 36 阶，以 Parseval 尾界得到密度一致下界。 |
-| 227 | 一条同时满足零场压强、自发磁化和 46 阶强场数据的正权链公式 | Pending treatment / 待整理 |   |
-| 228 | 从低温正权链到高温磁化率的全阶约束 | Pending treatment / 待整理 |   |
+| 227 | 一条同时满足零场压强、自发磁化和 46 阶强场数据的正权链公式 | Derivation in manuscript / 已收入推导 | [thm:anchor](paper/sections/anchor.tex#L24) [eq:anchor-errors](paper/sections/anchor.tex#L124) One degree-48 pressure approximation with a positive chain law, both endpoint constraints and uniform relative error bounds. / 同时满足零场两项约束的 48 次压强近似、正权链测度与一致相对误差界。 |
+| 228 | 从低温正权链到高温磁化率的全阶约束 | Derivation in manuscript / 已收入推导 | [prop:majority-Jensen](paper/sections/majority.tex#L214) [prop:majority-finite](paper/sections/majority.tex#L247) [eq:majority-step](paper/sections/majority.tex#L24) [prop:majority-tail](paper/sections/majority.tex#L175) [cor:majority-sign](paper/sections/majority.tex#L157) Direct derivative signs on two ranges, 1081 integer coefficients and a path certificate. The finite graph argument extends the signs to all temperatures. / 两段温区的直接导数证明、1081 个整数系数及路径证书。有限图论证把符号结论推至所有温度。 |
 | 229 | 正边界配分函数的复场无零区与磁化的全阶导数界 | Pending treatment / 待整理 |   |
 | 230 | 有序相正边界方盒的最近复场零点与零场展开 | Pending treatment / 待整理 |   |
 | 231 | 从强场系数同时求全部实场的磁化、磁化率与压强 | Pending treatment / 待整理 |   |
@@ -311,8 +311,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 235 | 任意有限铁磁图在强场端的逐项关联不等式 | Pending treatment / 待整理 |   |
-| 236 | 所有温度的磁化正权展开及其权重分布 | Pending treatment / 待整理 |   |
+| 235 | 任意有限铁磁图在强场端的逐项关联不等式 | Derivation in manuscript / 已收入推导 | [thm:replicas](paper/sections/replicas.tex#L31) [eq:replica-U](paper/sections/replicas.tex#L106) [eq:replica-B](paper/sections/replicas.tex#L109) [cor:replica-powers](paper/sections/replicas.tex#L181) [thm:replica-polynomials](paper/sections/replicas.tex#L197) [cor:replica-integers](paper/sections/replicas.tex#L268) Finite-graph response, deletion and bond monotonicity order by order. Multivariate degree bounds and regular-graph integrality. / 有限图响应、删点比和耦合的逐阶单调性，多变量次数界与正则图整性。 |
+| 236 | 所有温度的磁化正权展开及其权重分布 | Derivation in manuscript / 已收入推导 | [lem:majority-kernels](paper/sections/majority.tex#L15) [thm:majority](paper/sections/majority.tex#L51) [eq:majority-lower](paper/sections/majority.tex#L74) [cor:majority-sign](paper/sections/majority.tex#L157) [prop:majority-tail](paper/sections/majority.tex#L175) Unique majority law with strict weights, stochastic ordering, response signs and tails at every temperature. / 所有温度下的唯一多数规则分布、严格正权重、随机序、响应符号和余项。 |
 | 237 | 用一张与温度、场均无关的有理数表计算实场磁化与压强 | Pending treatment / 待整理 |   |
 | 238 | 压强增量控制任意方向的两点关联衰减 | Pending treatment / 待整理 |   |
 | 239 | 二重覆盖的强场系数比较与压强修正 | Pending treatment / 待整理 |   |

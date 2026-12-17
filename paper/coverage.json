@@ -657,6 +657,25 @@
     ],
     "scope": "Degree 36 from four strips, with a Parseval tail and a uniform density lower bound. / 四条带重建 36 阶，以 Parseval 尾界得到密度一致下界。"
   },
+  "227": {
+    "state": "integrated",
+    "targets": [
+      "thm:anchor",
+      "eq:anchor-errors"
+    ],
+    "scope": "One degree-48 pressure approximation with a positive chain law, both endpoint constraints and uniform relative error bounds. / 同时满足零场两项约束的 48 次压强近似、正权链测度与一致相对误差界。"
+  },
+  "228": {
+    "state": "integrated",
+    "targets": [
+      "prop:majority-Jensen",
+      "prop:majority-finite",
+      "eq:majority-step",
+      "prop:majority-tail",
+      "cor:majority-sign"
+    ],
+    "scope": "Direct derivative signs on two ranges, 1081 integer coefficients and a path certificate. The finite graph argument extends the signs to all temperatures. / 两段温区的直接导数证明、1081 个整数系数及路径证书。有限图论证把符号结论推至所有温度。"
+  },
   "233": {
     "state": "integrated",
     "targets": [
@@ -666,6 +685,29 @@
       "app:chain-obstruction"
     ],
     "scope": "Chain precedent and a log-moment exclusion from q = 0.56054 up to 1 (excluded). / 链表示的文献先例及 0.56054 ≤ q < 1 时的对数矩排除。"
+  },
+  "235": {
+    "state": "integrated",
+    "targets": [
+      "thm:replicas",
+      "eq:replica-U",
+      "eq:replica-B",
+      "cor:replica-powers",
+      "thm:replica-polynomials",
+      "cor:replica-integers"
+    ],
+    "scope": "Finite-graph response, deletion and bond monotonicity order by order. Multivariate degree bounds and regular-graph integrality. / 有限图响应、删点比和耦合的逐阶单调性，多变量次数界与正则图整性。"
+  },
+  "236": {
+    "state": "integrated",
+    "targets": [
+      "lem:majority-kernels",
+      "thm:majority",
+      "eq:majority-lower",
+      "cor:majority-sign",
+      "prop:majority-tail"
+    ],
+    "scope": "Unique majority law with strict weights, stochastic ordering, response signs and tails at every temperature. / 所有温度下的唯一多数规则分布、严格正权重、随机序、响应符号和余项。"
   },
   "299": {
     "state": "integrated",

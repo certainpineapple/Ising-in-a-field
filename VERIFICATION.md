@@ -589,6 +589,34 @@ reconstruction. The logarithmic bounds passed on 64 intervals. To repeat
 the optional search for the 47 short-contour radii at q = 1/5, run
 `python scripts/check_chains.py --write` with NumPy and compare the report.
 
+## Endpoint fitting and the majority probabilities
+
+```sh
+python scripts/test_majority.py -v
+python scripts/check_majority.py
+python scripts/chain_anchor.py --q 1/5 --y 999999/1000000
+python scripts/response_positive.py
+python scripts/majority.py --q 1/2 --y 2/3 -n 46
+```
+
+The seven tests passed. Direct spin sums on five finite graphs at two
+fields matched both marked-component identities and the edge deletion
+formula. The graphs include parallel edges, a zero coupling and isolated
+sites. A separate bond expansion tested all site pairs, edge derivatives,
+vertex deletions and log ratios through order six. Other tests cover the
+integrated monomials, binomial majorities, temperature ordering, interval
+overlaps and rejection of a bad witness.
+
+The [report](output/checks/majority.json) records the three endpoint-fitted
+bounds, the 1,081 positive integers of the finite response check and the
+pressure and magnetization intervals at six temperatures. Direct binomial
+summation and factored polynomial multiplication give identical coefficients.
+The 276 finite masses from the pressure and inverse tables match exactly.
+The [248-entry vector](data/response_gap.json) yields a squared sine gap
+above 0.010935 at q = 29/50 by rational arithmetic. Only regeneration
+with `python scripts/response_positive.py --search` needs NumPy.
+The finite tests are independent checks on formulas in the all-order proof.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -676,6 +704,10 @@ tests and the seven uniform-width calculations. Both rebuilt editions had
 A clean clone of `5ee73c2` passed the concordance, six contour tests,
 the contour report and both builds. All 137 English and 132 Chinese pages
 matched the published renderings, with 476 shared labels and 39 references.
+
+A clean clone of `dc0483e` passed the six chain tests, both builds, the
+concordance and the chain certificate replay. All 149 English and 143 Chinese
+pages rendered identically, with 514 shared labels and 41 references.
 
 ## Concordance
 
@@ -774,5 +806,9 @@ mathematical correctness of a proof.
 四条带及正权链部分通过六项测试。条带的独立计算重现 36 阶以内全部 1368 个系数位置。13 阶由矩形重新生成。[证书](output/checks/chains.json)列出三套密度估计、六阶负行列式、三个行列式的变号检验和对数上界多项式。对数矩的导数检验覆盖 64 个子区间。
 
 从远端独立检出 `5ee73c2` 后，对照表、六项轮廓测试、轮廓报告和两份编译均通过。英文 137 页和中文 132 页逐页渲染一致，两版共有 476 个标签和 39 条参考文献。
+
+端点拟合和多数规则部分的七项测试通过。在五个图、两个场值下直接求和核对标记分量与删边公式，另从键展开检验至六阶。两种算法核对 1081 个正整数，两份系数表在六个温度上给出的 276 个有限权重完全相同。[报告](output/checks/majority.json)另列出三组端点拟合界。九步记忆的 [248 项证书](data/response_gap.json)用有理运算复核。
+
+从远端独立检出 `dc0483e` 后通过六项链表示测试、两份编译、记录对照和链证书重建。英文 149 页与中文 143 页逐页渲染一致，两版共有 514 个标签和 41 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
