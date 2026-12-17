@@ -67,6 +67,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   at that rate. A [shift of the run moments](paper/sections/radius.tex)
   gives the exact convergence radius and the ratio of successive pressure
   errors. The unshifted series has a separate criterion.
+- [Exact boundary moments](paper/sections/filter.tex) give finite pressure
+  bounds. A matching worst-case lower bound is for a larger measure class.
+  The [degree comparisons](output/checks/filters.json) distinguish conditional
+  precision from verification on a synthetic measure.
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
@@ -97,5 +101,7 @@ obstructions. The project does not claim a closed-form solution of the general f
 [连续正边界事件](paper/sections/runs.tex)给出标量更新方程，其正根严格落在收敛圆内。正文附有限条带证明。[计算附录](paper/appendices/runs.tex)说明如何重建 [24 个概率比](data/corner_boundary23.json)，列出[两种压强区间](output/checks/boundary.json)及模素数时首项抵消的核验修订。
 
 [体内与边界的关联](paper/sections/bulk.tex)给出共同的指数衰减因子，并证明在该因子处边界协方差仍可加权求和。[平移连续段的矩](paper/sections/radius.tex)后可确定更新级数的精确收敛半径和压强误差比。未平移时需另验判据。
+
+[精确边界矩](paper/sections/filter.tex)可用于计算有限阶压强界。最坏情形下界适用于更大的测度类。[次数比较](output/checks/filters.json)分别列出条件精度和示例测度上的检验。
 
 [研究记录对照表](RECORDS.md)覆盖全部 299 份原始记录。论文和附录按数学问题组织。每项结论以正文写明的量词、假设和证明为准。尚待整理的记录不作为已证明的结果。项目没有宣称已经得到一般有场问题的闭式解。

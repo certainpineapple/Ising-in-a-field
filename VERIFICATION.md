@@ -346,6 +346,24 @@ computed separately. A synthetic three-atom example checks the shifted
 series identity through order 12 for shifts 0, 1 and 5. The infinite
 support, summability and exact radius claims rely on the proofs.
 
+## Exact-moment bounds and polynomial reweighting
+
+~~~sh
+python scripts/corner_filter.py
+python scripts/test_filter.py -v
+~~~
+
+The [degree report](output/checks/filters.json) reproduced the sufficient
+shifts 31, 211 and 6824 and polynomial degrees 18, 51 and 493 for q = 1/2
+and X = 1/2, 9/10 and 99/100. It also checked eight exact rational
+bisections against a measure with an atom at 8/9 and a uniform component.
+The four additional tests cover the polynomial identity, the reweighted
+moments, interpolation at four rational nodes and rejection of a singular
+matrix pair. In the interpolation example the moments match through
+degree four and the predicted discrepancy at degree five holds exactly.
+The error bounds for 23 exact Ising moments are conditional. The saved
+degree-23 Taylor data alone cannot certify this accuracy.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -385,6 +403,10 @@ Revision `c1447ca` passed a clean build with 302 labels and fifteen
 references. The concordance, six boundary tests and the full replay
 of all five fields and three pressure enclosures passed. Both editions
 rendered identically to their stored versions at 980 pixels.
+
+An independent clone of `6278548` passed the concordance, the two builds
+with 330 labels and seventeen references, and four exact tests. Both
+editions rendered identically to the stored pages at 980 pixels.
 
 ## Concordance
 
@@ -441,5 +463,9 @@ mathematical correctness of a proof.
 独立检出 `c1447ca` 后重建两版稿件，302 个标签和 15 条文献相符。对照表、六项边界测试以及五个素数域和三组压强区间的完整复算均通过，逐页渲染一致。
 
 协方差损失和平移级数的四项精确检查通过。在 q = 3/5、X = 5/8 的全正外边界 4 乘 3 矩形上枚举 4096 种构型，检验四种固定条件下互异三点的协方差乘法界、邻点下界和依次固定两个中间点的损失。三原子示例在平移量 0、1、5 下逐项核对到 12 阶。无穷支撑、可求和性和精确半径以正文证明为依据。
+
+独立检出 `6278548` 后，重建的双语稿件有 330 个标签和 17 条文献。对照表及四项精确测试均通过，两版 PDF 逐页渲染一致。
+
+精确矩的程序在 q = 1/2 处重现三组充分平移阶数 31、211、6824 及多项式次数 18、51、493。对带原子和均匀部分的示例测度做了八次有理数二分检验。另四项测试涉及多项式恒等式、加权矩、四个有理节点上的插值及奇异矩阵对的拒绝。插值例子中直至四阶的矩相同，五阶差值与公式相符。23 个精确 Ising 矩对应的精度界有明确前提，不能只凭已有的 23 阶 Taylor 数据使用。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

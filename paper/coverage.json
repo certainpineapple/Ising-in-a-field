@@ -442,6 +442,16 @@
     ],
     "scope": "Laurent equation, real branch, zero-field bound and integer factors. Entrywise positivity at all orders is not claimed here. / 反演、实分支、零场界和整系数因子，本节未断言全阶正性。"
   },
+  "210": {
+    "state": "integrated",
+    "targets": [
+      "thm:filter",
+      "thm:moment-obstruction",
+      "prop:run-filter",
+      "ex:filter"
+    ],
+    "scope": "Upper bound for exact Ising moments, worst-case lower bound for a larger class and sufficient polynomial degree. / 精确 Ising 矩的上界、较大测度类的最坏下界与多项式充分次数。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
