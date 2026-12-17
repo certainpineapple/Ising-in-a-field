@@ -138,6 +138,31 @@ on its three sweeps. The final printing in this example rounds to floats.
 These small tests do not establish a complexity bound or demonstrate the
 practicality of the conservative schedule at weak field.
 
+## Return operators and covariance
+
+```sh
+python scripts/test_agler.py -v
+python scripts/check_returns.py
+```
+
+The four tests passed. Permutation encoding was inverted for one to six labels.
+Coefficients from both recursions agree with spin enumeration on an isolated
+vertex, a triangle, a triangle with a parallel edge, a four-cycle and the
+complete graph on four vertices, with uniform and inhomogeneous weights.
+For the polynomial kernel, covariance and uniform-field tail test we also
+used a five-vertex graph with root degree four. These checks use fractions.
+
+The [return report](output/checks/returns.json) compares two exact recursions
+at q = 3/5 against the pressure table. The walk through degree five and
+the pinned sets through degree ten can also be run separately using
+`python scripts/agler_walk.py --n 5` and `python scripts/agler_sets.py --n 10`.
+For a different check, the report constructs dense return matrices of orders
+1, 2, 7, 11 and 73 on five small graphs. The excess of the largest singular
+value over one, the norms of the first ten cyclic defects and the error
+against direct enumeration at complex activities are below 10⁻¹². This
+part uses floating point. Passing `--write` to the report script replaces
+the file and is unnecessary for replay.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -145,6 +170,11 @@ numbering, activity, stepped boundary, corner, seven strip and twelve local tria
 The PDF byte streams differed. All pages rendered
 identically with Poppler at 980 pixels on the longer side. That check covers the material
 in that revision.
+
+An independent clone of `90c6b66` rebuilt both editions with identical
+page renderings at the same resolution. It passed the concordance, numbering,
+eight construction tests and four rational tests, and reproduced the
+column-selection and three-sweep demonstrations.
 
 ## Concordance
 
@@ -171,5 +201,9 @@ mathematical correctness of a proof.
 两矩阵的十二组试探分别使用第五和第七组条带的压强上端点。先检验这两个条带，再运行 `python scripts/check_local.py`。局部检验程序只需标准库，按有理数验正定性和二次不等式。另用宽度 39 和 77 的条带生成十二组新试探，均通过有理数检验，部分末位有差异。正文所列区间对应已保存数组。未据此认定试探达到全局最优。
 
 角矩阵与中心构造的八项小尺寸测试、有理数计算的四项测试均通过。宽度 47 的选列演示用浮点数。对 q = 3/5，直接有理数程序分别在 X = 10⁻⁵、10⁻⁹ 运行至 8 位、20 位精度，所得区间包含独立计算的五列条带区间，并达到目标宽度。X = 1/4 时的三次示例扫描各用 96、102、106 次有理数旋转。弱场下保守的先验参数可能代价很高。
+
+独立检出版本 `90c6b66` 后重建两版 PDF，逐页渲染均一致。对照表、编号及最近两组共十二项测试通过，另复现选列和三轮有理数扫描示例。
+
+回返算子的四项测试通过，包括排列编码、与有限图自旋枚举的比较、方格系数以及多元核与协方差。q = 3/5 时，逐路径计算到五阶，固定集合递推到十阶，都与压强表精确相符。另在五张图上直接构造 1、2、7、11、73 阶回返矩阵，收缩性超差、前十个循环向量的等距缺陷和复活度预解式误差均小于 10⁻¹²。矩阵检验使用浮点数。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

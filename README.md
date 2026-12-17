@@ -35,6 +35,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   [Constructive trials](paper/sections/construct.tex) and a
   [rational algorithm](paper/sections/rational.tex) give direct approximations with
   separate real operation and bit cost estimates.
+- [One-site contractions](paper/sections/scattering.tex) define a
+  [return operator](paper/sections/returns.tex) without using a thermodynamic value
+  as input. The [covariance expansion](paper/sections/covariance.tex) bounds the sum
+  outside a ball. [Two coefficient calculations](paper/appendices/returns.tex)
+  give the [return moments](output/checks/returns.json).
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
@@ -51,5 +56,7 @@ obstructions. The project does not claim a closed-form solution of the general f
 [两矩阵变分公式](paper/sections/local.tex)将压强写成一列有限维极值的极限。[逐级严格增长](paper/sections/strict.tex)说明该公式不能在有限级终止。[单场磁化证明](paper/sections/response.tex)及[十二份试探核验](output/checks/local.json)给出相应的误差控制。
 
 固定耦合和非零外场时，[最优压强误差](paper/sections/gap.tex)的负对数与维数的对数平方同阶。[构造局部试探](paper/sections/construct.tex)和[有理数求值](paper/sections/rational.tex)分别估计实数运算次数与位复杂度。
+
+[单点收缩映射](paper/sections/scattering.tex)可构造不依赖外场的[回返算子](paper/sections/returns.tex)，并由[协方差展开](paper/sections/covariance.tex)估计球外响应总和。[回返矩复算](paper/appendices/returns.tex)附有[精确系数与小图检验](output/checks/returns.json)。
 
 [研究记录对照表](RECORDS.md)覆盖全部 299 份原始记录。论文和附录按数学问题组织。每项结论以正文写明的量词、假设和证明为准。尚待整理的记录不作为已证明的结果。项目没有宣称已经得到一般有场问题的闭式解。

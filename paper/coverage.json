@@ -149,6 +149,48 @@
     ],
     "scope": "The two series, their finite errors and evaluation methods combine the preceding results. The saved trial has a separate certificate. / 汇合两个级数、有限维误差和求值方法，保存的试探另有证书。"
   },
+  "181": {
+    "state": "integrated",
+    "targets": [
+      "eq:ports",
+      "eq:scatter",
+      "eq:delete",
+      "thm:scattering",
+      "eq:feedback"
+    ],
+    "scope": "Shared passive bits, contractions, graph deletion and the commuting operator extension. / 共用被动位、收缩映射、图删点与交换算子延拓。"
+  },
+  "182": {
+    "state": "integrated",
+    "targets": [
+      "thm:return",
+      "eq:resolvent",
+      "eq:mu-series",
+      "prop:cyclic",
+      "app:returns"
+    ],
+    "scope": "Explicit return map, local limit, pressure, spin and isometry on the cyclic subspace. / 显式回返算子、局部极限、压强、磁化和循环子空间等距性。"
+  },
+  "183": {
+    "state": "integrated",
+    "targets": [
+      "thm:agler",
+      "eq:agler-cov",
+      "lem:groups",
+      "thm:distant",
+      "eq:depth"
+    ],
+    "scope": "Multivariate kernel, covariance and sum of remote responses on graphs of degree at most four. / 多元核、协方差及最大度数至多为四的图上的远点响应总和。"
+  },
+  "184": {
+    "state": "integrated",
+    "targets": [
+      "prop:pinned",
+      "eq:pinned",
+      "app:returns"
+    ],
+    "scope": "Pinned sets give an independent recurrence for the same moments, checked through order ten. / 固定自旋集合给出同一回返矩的独立递推，核验至十阶。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

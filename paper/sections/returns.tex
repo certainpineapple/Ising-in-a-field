@@ -1,0 +1,153 @@
+\section{\bi{A return operator independent of the field}{不依赖外场的回返算子}}\label{sec:returns}
+\bi{Build a rooted tree of all histories in Section~\ref{sec:scattering},
+first for a finite graph, then for $\Z^2$ rooted at the origin.
+Write $\ast$ for the initial state and $v_\nu$ for the vertex deleted
+upon entering node $\nu$, with $v_\ast=o$. Put
+$\mathcal H=\bigoplus_\nu\mathcal H_\nu$ and let $e$ be the unit vector
+of the scalar root component. Children always delete a neighbor of a
+previously deleted vertex, though possibly not of $v_\nu$. Hence
+the deleted set is connected. Up to depth $n$, the data of the nodes
+are determined by the graph within distance $n+1$ of $o$. In particular
+each level is finite on the square lattice.}
+{按第\ref{sec:scattering}节的规则构造所有历史组成的有根树，先考虑有限图，再考虑以原点为根的 $\Z^2$。记初态为 $\ast$，进入节点 $\nu$ 时删除的点为 $v_\nu$，其中 $v_\ast=o$。令 $\mathcal H=\bigoplus_\nu\mathcal H_\nu$，$e$ 为标量根分量的单位向量。子节点总是删除某个已删点的邻点，未必是 $v_\nu$ 的邻点。因此已删点集连通。深度 $n$ 以内的节点数据由距根 $n+1$ 以内的图决定。特别地，方格上每一层都有限。}
+
+\bi{For a finitely supported vector $a=(a_\nu)$, start at its deepest
+level, set all deeper outputs to zero, and run upwards. Let $C(\nu)$
+denote the children of $\nu$. Set}
+{对有限支撑向量 $a=(a_\nu)$，从支撑的最深层开始向上计算，把更深处的输出置零。记 $C(\nu)$ 为 $\nu$ 的所有子节点。定义}
+\begin{align}
+ \binom{b_\nu}{y_\nu}
+ &=U_\nu\binom{a_\nu}{J_{\nu,1}^*(b_\mu)_{\mu\in C(\nu)}},
+ \label{eq:return-up}\\
+ (Sa)_\ast&=-b_\ast,\qquad
+ ((Sa)_\mu)_{\mu\in C(\nu)}=J_{\nu,0}y_\nu .\label{eq:return-down}
+\end{align}
+\bi{With no active half-edges $b_\nu=a_\nu$ and there is no auxiliary
+output. There is exactly one minus sign, at the root.}
+{没有活动半边时 $b_\nu=a_\nu$，没有辅助输出。负号只在根处出现。}
+
+\begin{theorem}\label{thm:return}
+\bi{The operator $S=S(q)$ extends uniquely to a contraction on
+$\mathcal H$. On a finite graph put $(\mathcal Za)_\nu=z_{v_\nu}a_\nu$.
+For $\max_v|z_v|<1$ we have}
+{算子 $S=S(q)$ 唯一延拓为 $\mathcal H$ 上的收缩算子。在有限图上定义 $(\mathcal Za)_\nu=z_{v_\nu}a_\nu$。若 $\max_v|z_v|<1$，则}
+\begin{equation}\label{eq:resolvent}
+ \langle e,(I-\mathcal Z S)^{-1}e\rangle
+ =\frac{A}{A+z_oB}=\frac{1+M_o}{2}.
+\end{equation}
+\bi{On the plane let $\mu_n=\langle e,S^ne\rangle$. For $h=|H|>0$}
+{在平面上令 $\mu_n=\langle e,S^ne\rangle$。当 $h=|H|>0$ 时有}
+\begin{equation}\label{eq:mu-series}
+ p=2K+h-\sum_{n\ge1}\frac{\mu_n X^n}{n},\qquad
+ M=\sgn(H)\left(1+2\sum_{n\ge1}\mu_n X^n\right).
+\end{equation}
+\bi{The errors after order $n$ are bounded by
+$X^{n+1}/((n+1)(1-X))$ and $2X^{n+1}/(1-X)$, respectively.}
+{截至 $n$ 阶的余项分别以 $X^{n+1}/((n+1)(1-X))$ 和 $2X^{n+1}/(1-X)$ 为界。}
+\end{theorem}
+\begin{proof}
+\bi{By \eqref{eq:return-up} we have
+$\norm{b_\nu}^2+\norm{y_\nu}^2\le
+\norm{a_\nu}^2+\sum_{\mu\in C(\nu)}\norm{b_\mu}^2$.
+Sum over nodes. Every nonroot $b$ cancels and the isometries in
+\eqref{eq:return-down} give $\norm{Sa}^2\le\norm a^2$.
+Finite support is dense. For $a=(I-\mathcal Z S)^{-1}e$ on the
+finite graph we have}
+{由式\eqref{eq:return-up}得 $\norm{b_\nu}^2+\norm{y_\nu}^2\le\norm{a_\nu}^2+\sum_{\mu\in C(\nu)}\norm{b_\mu}^2$。对各节点求和，每个非根的 $b$ 消去，再由式\eqref{eq:return-down}中的等距性得 $\norm{Sa}^2\le\norm a^2$。有限支撑向量稠密。在有限图上取 $a=(I-\mathcal Z S)^{-1}e$，则}
+\[
+ a_\ast=1-z_o b_\ast,\qquad
+ a_\mu=z_{v_\mu}(J_{\nu,0}y_\nu)_\mu\quad(\mu\in C(\nu)).
+\]
+\bi{Induct from the leaves that $b_\nu=T_\nu a_\nu$. Indeed the
+children then return $Z_\nu L_\nu y_\nu$ to the auxiliary input
+of their parent, since $J_{\nu,s}$ never mixes different choices
+of the endpoint $v_\mu$. Solving the local equations gives exactly
+\eqref{eq:feedback}. At the root we get $a_\ast=1-z_o(B/A)a_\ast$,
+proving \eqref{eq:resolvent}.}
+{由叶向上归纳得 $b_\nu=T_\nu a_\nu$。因为 $J_{\nu,s}$ 不混合不同的端点 $v_\mu$，子节点向父节点的辅助输入返回 $Z_\nu L_\nu y_\nu$，解局部方程就得到式\eqref{eq:feedback}。根处有 $a_\ast=1-z_o(B/A)a_\ast$，这就证明了式\eqref{eq:resolvent}。}
+
+\bi{Each application raises the maximum depth by at most one.
+Consequently $S^j e$ for $j\le n$ agrees with its counterpart on
+a square torus of side greater than $2n+4$, after identifying the
+finite histories. With common activity $x$, $|\mu_j|\le1$ permits
+the limit term by term on compact subdisks. On a torus the one-site
+mean is the spatial mean. By Proposition~\ref{prop:plane} and
+Corollary~\ref{cor:activity}, comparison gives $\mu_j=-d_j$ for
+$j\ge1$. Equivalently integrate the mean with respect to $h$ using
+$p-2K-h\to0$ at infinite field. The two bounds follow by summing
+the geometric tails.}
+{一次作用至多把最大深度增加一层。因此识别有限历史后，$j\le n$ 时的 $S^j e$ 与边长大于 $2n+4$ 的正方环面上的对应向量相同。取统一活度 $x$，由 $|\mu_j|\le1$ 可在紧子盘上逐项取极限。环面上的单点平均等于空间平均。由命题\ref{prop:plane}和推论\ref{cor:activity}比较可得 $j\ge1$ 时 $\mu_j=-d_j$。也可以对磁化关于 $h$ 积分，并用无限场时 $p-2K-h\to0$ 确定常数。两个误差界来自几何尾项求和。}
+\end{proof}
+
+\begin{proposition}\label{prop:cyclic}
+\bi{On finite graphs and on the plane, $S$ is isometric on the closed
+span of $(S^ne)_{n\ge0}$. With $a(x)=(I-xS)^{-1}e$, for $|x|,|w|<1$}
+{在有限图及平面上，$S$ 在 $(S^ne)_{n\ge0}$ 的闭线性张成空间上等距。记 $a(x)=(I-xS)^{-1}e$，当 $|x|,|w|<1$ 时有}
+\begin{equation}\label{eq:return-kernel}
+ (1-\bar w x)\langle a(w),a(x)\rangle
+ =\langle e,a(x)\rangle+\langle a(w),e\rangle-1 .
+\end{equation}
+\bi{In particular $M(K,h)=(1-X^2)\sum_\nu\norm{a_\nu(X)}^2$.}
+{特别地，$M(K,h)=(1-X^2)\sum_\nu\norm{a_\nu(X)}^2$。}
+\end{proposition}
+\begin{proof}
+\bi{Start with a finite graph and common $0<x<1$. At the root the
+solution has $a_\ast=F_\ast^0/Z$. Whenever $a_\nu=\beta F_\nu^0$,
+uniqueness of the local feedback gives $y_\nu=\beta Y^0$ and
+$b_\nu=\beta F_\nu^1$. Thus
+$a_\mu=x\beta\alpha_{\nu\mu}F_\mu^0$ by \eqref{eq:delete}. The
+returning child tuple equals $x\beta J_{\nu,1}Y^1$ and lies in
+the range of $J_{\nu,1}$. Its adjoint loses no norm there.
+The principal projection in \eqref{eq:scatter} also loses none.
+All norm inequalities in the sum are therefore equalities.}
+{先在有限图上取统一活度 $0<x<1$。根处的解为 $a_\ast=F_\ast^0/Z$。若 $a_\nu=\beta F_\nu^0$，则局部反馈的唯一性给出 $y_\nu=\beta Y^0$ 和 $b_\nu=\beta F_\nu^1$。故由式\eqref{eq:delete}有 $a_\mu=x\beta\alpha_{\nu\mu}F_\mu^0$。返回的子节点向量组为 $x\beta J_{\nu,1}Y^1$，位于 $J_{\nu,1}$ 的像内，伴随在此不损失范数。式\eqref{eq:scatter}中的主线投影也没有范数损失。因此求和时用到的范数不等式都取等号。}
+
+\bi{Positivity gives $(I-S^*S)a(x)=0$. Comparing the Taylor
+coefficients at zero proves the assertion on the finite cyclic
+subspace. The norm of any polynomial in $S$ applied to $e$, before
+and after one more step, is unchanged on passing from a sufficiently
+large torus to the plane. Take the closure. Now pair
+$a(w)-e=wSa(w)$ with $a(x)-e=xSa(x)$ and expand. This yields
+\eqref{eq:return-kernel} and its real diagonal specialization.
+The argument makes no assertion of unitarity on the full space.}
+{由半正定性得 $(I-S^*S)a(x)=0$。在零点比较 Taylor 系数即证有限图的循环子空间结论。任意 $S$ 的多项式作用于 $e$ 后，再走一步前后的范数从足够大环面传到平面时都不变。取闭包即可。再将 $a(w)-e=wSa(w)$ 与 $a(x)-e=xSa(x)$ 作内积并展开，得到式\eqref{eq:return-kernel}及其实对角特例。这个论证未断言整个空间上的酉性。}
+\end{proof}
+
+\subsection{\bi{Computing the same moments by spin flips}{用单点翻转复算回返矩}}
+\begin{proposition}\label{prop:pinned}
+\bi{On a finite graph let $z_j=xa_j$. For disjoint $D,C$ let
+$g(D,C)$ be the normalized sum with plus on $D$ and minus on $C$.
+Use formal series at zero. For $v\in D$, $R=D\setminus\{v\}$,}
+{在有限图上取 $z_j=xa_j$。对不交的 $D,C$，记 $g(D,C)$ 为 $D$ 上固定正、$C$ 上固定负的归一化配分和。使用零点处形式级数。当 $v\in D$、$R=D\setminus\{v\}$ 时，}
+\[
+ g(D,\varnothing)=g(R,\varnothing)-g(R,\{v\}).
+\]
+\bi{For $v\in C$ let $m_u$ count edges from $v$ to $u$, and let $N$
+be its distinct neighbors outside $D\cup C$. Then}
+{当 $v\in C$ 时，令 $m_u$ 为 $v$ 到 $u$ 的边数，$N$ 为 $D\cup C$ 以外的不同邻点集。则}
+\begin{equation}\label{eq:pinned}
+ g(D,C)=xa_v q^{\deg v-2\sum_{u\in C}m_u}
+ \sum_{T\subseteq N}\prod_{u\in T}(q^{-2m_u}-1)
+ g(D\cup\{v\},(C\setminus\{v\})\cup T).
+\end{equation}
+\bi{These identities determine every coefficient in finitely many
+steps. At $a_j=1$ they give $[x^n]g(\{o\},\varnothing)=\mu_n$ on
+the plane.}
+{这些恒等式在有限步内确定每个系数。取 $a_j=1$ 时，在平面上给出 $[x^n]g(\{o\},\varnothing)=\mu_n$。}
+\end{proposition}
+\begin{proof}
+\bi{The first identity splits the two values at $v$. To get the
+second, flip $v$ from plus to minus while fixing all other spins.
+Each neighbor contributes
+$q^{m_u}(1+(q^{-2m_u}-1)\ind_{t_u=1})$. Separate the pinned
+neighbors and expand the remaining product. The common denominator
+has constant term one. Below degree $|C|$ the coefficient is zero,
+and at that degree the only contributing configuration has minus
+set $C$, giving $q^{|\partial C|}\prod_{u\in C}a_u$. Also
+$g(\varnothing,\varnothing)=1$. For fixed degree the first identity
+either reduces $|D|$ or leads directly to \eqref{eq:pinned}, which
+reduces the degree. This proves termination. A finite computation
+from $o$ sees a bounded neighborhood, so agrees with a sufficiently
+large torus. Apply \eqref{eq:resolvent}.}
+{第一式按 $v$ 的两种取值分解。第二式将 $v$ 从正翻到负，其他自旋固定。每个邻点贡献 $q^{m_u}(1+(q^{-2m_u}-1)\ind_{t_u=1})$。分出已固定的邻点并展开余下乘积。公分母的常数项为一。低于 $|C|$ 阶的系数为零，恰在该阶时唯一贡献来自负自旋集为 $C$ 的构型，给出 $q^{|\partial C|}\prod_{u\in C}a_u$。另有 $g(\varnothing,\varnothing)=1$。在固定阶数下，第一式或减少 $|D|$，或直接转到式\eqref{eq:pinned}使阶数减少。故递推终止。从 $o$ 出发的有限计算只用到有界邻域，与足够大环面一致。使用式\eqref{eq:resolvent}即得结论。}
+\end{proof}

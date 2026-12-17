@@ -6,9 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 17 |
+| Derivation in manuscript / 已收入推导 | 21 |
 | Subsumed by another argument / 已合并 | 1 |
-| Pending treatment / 待整理 | 281 |
+| Pending treatment / 待整理 | 277 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -236,10 +236,10 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 178 | 逐步改变外场，直接构造单个中心芯 | Derivation in manuscript / 已收入推导 | [thm:follow](paper/sections/construct.tex#L165) [eq:field-step](paper/sections/construct.tex#L205) [cor:direct-read](paper/sections/construct.tex#L228) [eq:direct-p](paper/sections/construct.tex#L237) [eq:direct-m](paper/sections/construct.tex#L238) Continuation in activity, loss budget, direct readings and real operation count. / 活度步进、截断损失、直接读数和实数运算计数。 |
 | 179 | 有理数构造和位复杂度 | Derivation in manuscript / 已收入推导 | [lem:rational-rotation](paper/sections/rational.tex#L9) [thm:bit](paper/sections/rational.tex#L72) [eq:rational-tail](paper/sections/rational.tex#L90) [eq:input-error](paper/sections/rational.tex#L201) Rational truncation, bit growth, accuracy and cost of real input. / 有理数截断、位长增长和实参数输入误差与代价。 |
 | 180 | 二维正方格有场 Ising 的两矩阵公式与严格递增的压强级数 | Subsumed by another argument / 已合并 | [cor:positive-series](paper/sections/strict.tex#L141) [cor:m-limit](paper/sections/response.tex#L97) [cor:both-series](paper/sections/rational.tex#L219) [thm:bit](paper/sections/rational.tex#L72) [app:trials](paper/appendices/transfer.tex#L114) The two series, their finite errors and evaluation methods combine the preceding results. The saved trial has a separate certificate. / 汇合两个级数、有限维误差和求值方法，保存的试探另有证书。 |
-| 181 | 把铁磁 Ising 的单点比值分解为收缩映射 | Pending treatment / 待整理 |   |
-| 182 | 一次构造的回返算子与平面压强 | Pending treatment / 待整理 |   |
-| 183 | 由共享位的平方和分解控制远距离磁化响应 | Pending treatment / 待整理 |   |
-| 184 | 回返矩的无排列系数核验 | Pending treatment / 待整理 |   |
+| 181 | 把铁磁 Ising 的单点比值分解为收缩映射 | Derivation in manuscript / 已收入推导 | [eq:ports](paper/sections/scattering.tex#L44) [eq:scatter](paper/sections/scattering.tex#L64) [eq:delete](paper/sections/scattering.tex#L104) [thm:scattering](paper/sections/scattering.tex#L116) [eq:feedback](paper/sections/scattering.tex#L121) Shared passive bits, contractions, graph deletion and the commuting operator extension. / 共用被动位、收缩映射、图删点与交换算子延拓。 |
+| 182 | 一次构造的回返算子与平面压强 | Derivation in manuscript / 已收入推导 | [thm:return](paper/sections/returns.tex#L29) [eq:resolvent](paper/sections/returns.tex#L34) [eq:mu-series](paper/sections/returns.tex#L40) [prop:cyclic](paper/sections/returns.tex#L82) [app:returns](paper/appendices/returns.tex#L1) Explicit return map, local limit, pressure, spin and isometry on the cyclic subspace. / 显式回返算子、局部极限、压强、磁化和循环子空间等距性。 |
+| 183 | 由共享位的平方和分解控制远距离磁化响应 | Derivation in manuscript / 已收入推导 | [thm:agler](paper/sections/covariance.tex#L18) [eq:agler-cov](paper/sections/covariance.tex#L29) [lem:groups](paper/sections/covariance.tex#L77) [thm:distant](paper/sections/covariance.tex#L124) [eq:depth](paper/sections/covariance.tex#L151) Multivariate kernel, covariance and sum of remote responses on graphs of degree at most four. / 多元核、协方差及最大度数至多为四的图上的远点响应总和。 |
+| 184 | 回返矩的无排列系数核验 | Derivation in manuscript / 已收入推导 | [prop:pinned](paper/sections/returns.tex#L117) [eq:pinned](paper/sections/returns.tex#L128) [app:returns](paper/appendices/returns.tex#L1) Pinned sets give an independent recurrence for the same moments, checked through order ten. / 固定自旋集合给出同一回返矩的独立递推，核验至十阶。 |
 | 185 | 真实角密度谱与条带中心谱的定量比较 | Pending treatment / 待整理 |   |
 | 186 | 最优压强误差与真实角密度谱尾只差至多一个对数因子 | Pending treatment / 待整理 |   |
 
