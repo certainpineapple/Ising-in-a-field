@@ -1000,6 +1000,25 @@ heights only use bond orders through 22. The [appendix](paper/appendices/resonan
 lists the roots, parameters and normalization. The formulas are proved
 for the lowest bond degree at a fixed admissible number of field insertions.
 
+### Directional responses through ten field derivatives
+
+~~~sh
+python scripts/resonance_response.py --build 10 --check
+python scripts/resonance_gap.py
+python scripts/resonance_scale.py
+~~~
+
+Two rectangular builds through horizontal degree 48 regenerated the same
+55 fractions. The 22 integer cross products with the lower responses
+agreed. The first program checked noncancellation for 51 leading triples
+and compared 116 leading values modulo 65521. The second compared eight
+values at the next order for six triples across both tables. The finite
+strip transfer gave 126 leading and 55 next-order matches at 15 choices
+of height and weight parameters in the same field. Of those 55 values,
+35 were nonzero. The [appendix](paper/appendices/resonance.tex) specifies
+the truncation rules, the root choices and the difference between the
+bulk and strip tests.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1171,6 +1190,11 @@ four physical-response tests, exact reduction and the dimension counts.
 All 285 English and 274 Chinese pages agreed when rendered. The editions
 had 991 common labels and 65 references.
 
+A separate checkout of `38f6aa2` passed the two builds, concordance,
+30 segment tests, 40 weighted tests and 63 loop comparisons.
+All 293 English and 282 Chinese pages rendered identically.
+Both editions had 1013 common labels and 65 references.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1340,5 +1364,9 @@ mathematical correctness of a proof.
 独立检出 `2526b75` 后通过双语编译、对照表、四项物理响应测试、精确约分及维数计数。英文 285 页、中文 274 页逐页渲染一致，两版共有 991 个标签及 65 条文献。
 
 分段公式的 30 组局部比较、40 组不均匀场与键权比较、63 个带符号的环振幅核验均通过。高度 13、14 的后一项只取键次数不超过 22 的情形。
+
+独立检出 `38f6aa2` 后通过双语编译、对照表、30 组分段检验、40 组独立赋权检验和 63 个环振幅比较。英文 293 页、中文 282 页逐页渲染一致，共有 1013 个标签及 65 条文献。
+
+十阶场导数以内的方向响应由两次矩形计算重建到横向 48 阶。两次所得 55 个分式相同，与低阶表重叠的 22 行整数交叉相乘一致。51 组首项未约分，模 65521 的 116 个最高阶值和两表合并后六组的八个下一阶值均一致。另在 15 组参数下直接算有限条带，126 个最高阶值和 55 个下一阶值相符，后者有 35 个非零。见[复算附录](paper/appendices/resonance.tex)。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

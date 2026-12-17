@@ -1213,6 +1213,36 @@
     ],
     "scope": "Unequal endpoint spin element, signed nonvanishing for all allowed counts, recurrence and finite-field tests. / 不等端点的自旋矩阵元、全部容许次数的非零性、递推及有限域核验。"
   },
+  "280": {
+    "state": "integrated",
+    "targets": [
+      "thm:resonance-response",
+      "eq:resonance-response",
+      "app:response"
+    ],
+    "scope": "First pole, maximal coefficient at every field order and reconstruction through ten field derivatives. / 任意场阶的首个极点、最高阶系数和十阶场导数以内的重建。"
+  },
+  "281": {
+    "state": "corrected",
+    "targets": [
+      "thm:resonance-gap",
+      "lem:resonance-vacancy",
+      "lem:resonance-hole-weight",
+      "eq:resonance-zero-cost",
+      "eq:resonance-threshold",
+      "app:response-scale"
+    ],
+    "scope": "Single-vacancy coefficient and threshold, including the previously omitted zero-bond diagonal terms. / 单空位系数及阈值，补计遗漏的零键对角项。"
+  },
+  "282": {
+    "state": "integrated",
+    "targets": [
+      "thm:response-independence",
+      "thm:response-curves",
+      "cor:response-real"
+    ],
+    "scope": "Joint algebraic independence of all responses and derivatives at several field substitutions with independent couplings. / 耦合独立变化时全部响应及多种场代换下各阶导数的联合代数独立性。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

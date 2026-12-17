@@ -18,6 +18,12 @@ exact evaluation of the remaining ratios.
 
 ## Corrections and scope
 
+- The vertex count in 281 omitted diagonal terms of positive field order
+  with no vertical bonds. The [revised count](paper/sections/resonance_gap.tex)
+  permits one such vertex at the next pole order. That case would have
+  to connect two consecutive blocks in an inadmissible odd number of
+  swaps. The coefficient and its threshold are unchanged.
+
 - In 262 reflecting the area bound after factoring out the prescribed
   vertical zero requires the reduced degree. The corrected index is
   `d-v-j`. The [polygon argument](paper/sections/numerator_freedom.tex)
@@ -46,6 +52,8 @@ exact evaluation of the remaining ratios.
 | 245 | [表格一致误差、单个临界列和两种最坏截断误差的量级](paper/sections/critical_table.tex) | 完整过渡函数和两个极值常数需实轴磁化的双参数局部一致极限。末节列明假设并证明相应推论。056 中的相关部分待核对。 |
 
 [连通分量估计](paper/sections/components.tex)只使用显式磁化包络及实轴临界渐近，不依赖两项条件性加强。该估计只控制舍去首次大分量的误差，保留项中的删点比仍按精确值计算。
+
+281 的顶点计数遗漏了场次数为正而不含竖键的对角项。[修订后的计数](paper/sections/resonance_gap.tex)允许下一阶出现一个这样的顶点。这时需要以不允许的奇数次交换连接两个连续块，故不贡献。系数公式和阈值均保留。
 
 262 在除去指定竖向零点后，反射面积界应使用缩小后的次数，下标改为 `d-v-j`。[多边形论证](paper/sections/numerator_freedom.tex)证明其他条件已蕴含修订后的界，维数表不变。末列只给上界，未证明任意切片都能同时提升。
 

@@ -101,6 +101,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   [integer calculation](paper/appendices/spin.tex) recovers [26 rational functions](data/spin12.json).
   [Field coefficients](paper/sections/spin_filter.tex) further bound the dimension
   of the low-temperature interpolation problem.
+- [All response orders](paper/sections/resonance_response.tex) and the
+  [single-vacancy correction](paper/sections/resonance_gap.tex) give pole
+  coefficients tested against [55 exact fractions](data/responses10.json).
+  The [joint independence theorem](paper/sections/resonance_independence.tex)
+  treats all response orders and several field substitutions. Its
+  real-variable conclusion for magnetization requires two independently
+  varying couplings and a varying positive field.
 - [Locations and multiplicities](paper/sections/resonance_profile.tex)
   identify every term at minimal bond degree. A [local spin determinant](paper/sections/resonance_segment.tex)
   and [factorization at a single bond crossing](paper/sections/resonance_factor.tex)
@@ -249,6 +256,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
 
 [物理响应分母](paper/sections/spin_physical.tex)给出两个实根外的精确磁化率极点阶。[整数矩形计算](paper/appendices/spin.tex)恢复了 [26 个有理函数](data/spin12.json)。[逐场次约束](paper/sections/spin_filter.tex)进一步限制低温插值问题的维数。
+
+[任意场阶](paper/sections/resonance_response.tex)及[单空位修正](paper/sections/resonance_gap.tex)给出极点系数，附[55 个精确分式](data/responses10.json)供比较。[联合独立性定理](paper/sections/resonance_independence.tex)覆盖所有响应阶数和多组外场代换。磁化的实变量结论要求两个耦合独立变化，正外场也要变化。
 
 [逐行与逐键次数](paper/sections/resonance_profile.tex)确定最低键次数的候选项。[局部自旋行列式](paper/sections/resonance_segment.tex)和[单次切口分解](paper/sections/resonance_factor.tex)给出全部带符号的最低阶振幅。[独立赋权核验](paper/appendices/resonance.tex)分别检验端点及整条带。
 

@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 112 |
+| Derivation in manuscript / 已收入推导 | 114 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
-| Superseded with explanation / 已修订 | 2 |
-| Pending treatment / 待整理 | 181 |
+| Superseded with explanation / 已修订 | 3 |
+| Pending treatment / 待整理 | 178 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -367,9 +367,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 277 | 每个场次数的最短跃迁及逐边分配 | Derivation in manuscript / 已收入推导 | [thm:resonance-profile](paper/sections/resonance_profile.tex#L46) [eq:resonance-groups](paper/sections/resonance_profile.tex#L124) [eq:resonance-convert](paper/sections/resonance_profile.tex#L60) [app:resonance](paper/appendices/resonance.tex#L1) Separate field sites, bond multiplicities and conversion of the first vector pole. / 各场位置、逐键重数与向量首次极点的换算。 |
 | 278 | 用只出现一次的键拆分共振跃迁 | Derivation in manuscript / 已收入推导 | [thm:resonance-factor](paper/sections/resonance_factor.tex#L3) [lem:resonance-ratio](paper/sections/resonance_factor.tex#L43) [lem:resonance-attach](paper/sections/resonance_factor.tex#L142) [eq:resonance-chain](paper/sections/resonance_factor.tex#L125) Factorization at singly used cuts with cumulative eigenvalue ratios and tuned two-state projections. / 单次切口分解、累计特征值比及调节后的两态投影。 |
 | 279 | 不等端点上的自旋矩阵元与任意场次数的振幅 | Derivation in manuscript / 已收入推导 | [thm:resonance-segment](paper/sections/resonance_segment.tex#L21) [eq:resonance-integral](paper/sections/resonance_segment.tex#L93) [cor:resonance-positive](paper/sections/resonance_factor.tex#L258) [app:resonance](paper/appendices/resonance.tex#L1) Unequal endpoint spin element, signed nonvanishing for all allowed counts, recurrence and finite-field tests. / 不等端点的自旋矩阵元、全部容许次数的非零性、递推及有限域核验。 |
-| 280 | 任意阶磁响应的首次极点和最高次权重 | Pending treatment / 待整理 |   |
-| 281 | 最高次项因奇偶消失后的下一项 | Pending treatment / 待整理 |   |
-| 282 | 联合全部场响应及有限多个非零场曲线 | Pending treatment / 待整理 |   |
+| 280 | 任意阶磁响应的首次极点和最高次权重 | Derivation in manuscript / 已收入推导 | [thm:resonance-response](paper/sections/resonance_response.tex#L29) [eq:resonance-response](paper/sections/resonance_response.tex#L36) [app:response](paper/appendices/resonance.tex#L83) First pole, maximal coefficient at every field order and reconstruction through ten field derivatives. / 任意场阶的首个极点、最高阶系数和十阶场导数以内的重建。 |
+| 281 | 最高次项因奇偶消失后的下一项 | Superseded with explanation / 已修订 | [thm:resonance-gap](paper/sections/resonance_gap.tex#L23) [lem:resonance-vacancy](paper/sections/resonance_gap.tex#L55) [lem:resonance-hole-weight](paper/sections/resonance_gap.tex#L158) [eq:resonance-zero-cost](paper/sections/resonance_gap.tex#L320) [eq:resonance-threshold](paper/sections/resonance_gap.tex#L33) [app:response-scale](paper/appendices/resonance.tex#L153) Single-vacancy coefficient and threshold, including the previously omitted zero-bond diagonal terms. / 单空位系数及阈值，补计遗漏的零键对角项。 |
+| 282 | 联合全部场响应及有限多个非零场曲线 | Derivation in manuscript / 已收入推导 | [thm:response-independence](paper/sections/resonance_independence.tex#L10) [thm:response-curves](paper/sections/resonance_independence.tex#L83) [cor:response-real](paper/sections/resonance_independence.tex#L131) Joint algebraic independence of all responses and derivatives at several field substitutions with independent couplings. / 耦合独立变化时全部响应及多种场代换下各阶导数的联合代数独立性。 |
 | 283 | 保留一般场变量的前两层极点 | Pending treatment / 待整理 |   |
 | 284 | 一般外场方向系数的反演和重建 | Pending treatment / 待整理 |   |
 | 285 | 用低温最高面积带补入重建所需的部分数据 | Pending treatment / 待整理 |   |

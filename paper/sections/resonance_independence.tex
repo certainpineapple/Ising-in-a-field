@@ -1,0 +1,208 @@
+\section{\bi{All response orders and several field substitutions}{全部响应阶数与多组外场代换}}\label{sec:resonance-independence}
+
+\bi{Keep the field $\mathcal K$ of Laurent series with
+finitely many pole locations per series from
+Section~\ref{sec:spin-independence}. Work first with
+formal expansions on the zero-field high-temperature
+branch and independent coupling variables $r,s$.}
+{沿用第\ref{sec:spin-independence}节的 Laurent 级数域 $\mathcal K$，其中每个级数各自只有有限多个极点位置。先在零场高温支上以相互独立的耦合变量 $r,s$ 作形式展开。}
+
+\begin{theorem}\label{thm:response-independence}
+\bi{The entire family}
+{下列整个函数族}
+\begin{equation}\label{eq:response-independent}
+ X_{aij}=D_r^aD_s^i B_j,\qquad j\ge1,\quad a,i\ge0
+\end{equation}
+\bi{is algebraically independent over $\mathcal K$.
+After the derivatives are taken, at a transcendental
+real $r_0\in(0,1)$ the specialized family is algebraically
+independent over $\C(s)$, and likewise on exchanging the axes.}
+{在 $\mathcal K$ 上代数独立。先求导再令 $r$ 为超越实数 $r_0\in(0,1)$，所得特化族在 $\C(s)$ 上代数独立。交换坐标轴后同样成立。}
+\end{theorem}
+
+\begin{proof}
+\bi{Induct on the largest response index $j$ in a finite
+relation. The case $j=1$ follows from
+Theorem~\ref{thm:spin-independence}. Treat derivatives
+of lower responses polynomially as coefficients. By
+induction the relation remains a nonzero polynomial
+in the group $j$. Use the least-degree linearization
+\eqref{eq:spin-linear} with $A=B_j$, keeping all lower
+responses untruncated. After shifting the coefficients
+in $\mathcal K$ by one common power of $s$ we may assume
+each has no negative powers. Choose the shift before
+taking $l$ in that argument.}
+{按有限关系中最大的响应指标 $j$ 归纳。$j=1$ 由定理\ref{thm:spin-independence}给出。将低阶响应导数的多项式作为系数。由归纳，所得关系关于第 $j$ 组仍是非零多项式。对 $A=B_j$ 用最小次数线性化式\eqref{eq:spin-linear}，保留低阶响应的完整级数。在取该式中的 $l$ 之前，将所有来自 $\mathcal K$ 的系数同乘一个 $s$ 幂，使它们各自都无负次。}
+
+\bi{Take $q$ of the parity of $j$, through odd primes
+or powers of two respectively, tending to infinity.
+For $q>j+2$ put $b=n(q,j)=2P(q,j)$.
+By Theorem~\ref{thm:resonance-response}, $C_{b,j}$
+has its first simple pole at each primitive root of
+order $q$. For each fixed $i<j$ not forbidden,}
+{令 $q$ 与 $j$ 同奇偶，奇数时沿奇素数、偶数时沿二的幂趋于无穷。对 $q>j+2$ 置 $b=n(q,j)=2P(q,j)$。由定理\ref{thm:resonance-response}，$C_{b,j}$ 在每个本原 $q$ 次单位根首次出现简单极点。对每个未禁戒的固定 $i<j$，有}
+\[
+ n(q,i)\ge 2(q-1)+\frac{(q-2)^2}{2i}-\frac i2,
+ \qquad
+ b\le 2(q-1)+\frac{(q-2)^2}{2j}.
+\]
+\bi{The first estimate uses the Cauchy--Schwarz bound
+at the end of the proof of Theorem~\ref{thm:spin-selection}
+on the two ends and $1/a+1/a'\ge2/i$ for $a+a'=2i$.
+The second maximizes the first expression in
+\eqref{eq:spin-cost} over real $d$.
+Consequently all the lower responses and all their
+coupling derivatives are regular coefficientwise
+through order $b+l$ at these roots for large $q$.
+That is the only range needed on the right of
+\eqref{eq:spin-linear}. The argument of
+Theorem~\ref{thm:spin-independence} now forces a nonzero
+polynomial in $b,r$ of bounded $r$ degree to vanish
+at all $\varphi(q)$ primitive roots for infinitely many
+distinct $b$. This is impossible. The same finite column
+minor argument as in that theorem applies to every
+finite subfamily because all entries before specialization
+are rational over $\mathbb Q$.}
+{第一式对两端分别用定理\ref{thm:spin-selection}证明末的柯西不等式估计，再用 $a+a'=2i$ 时 $1/a+1/a'\ge2/i$。第二式把式\eqref{eq:spin-cost}第一种写法的最大化范围放宽到实数 $d$。因此当 $q$ 足够大，全部低阶响应及其耦合导数到 $b+l$ 次为止的各系数在这些根处正则。这就是式\eqref{eq:spin-linear}右侧所需的范围。再按定理\ref{thm:spin-independence}的论证，一个关于 $b,r$ 非零且 $r$ 次数有界的多项式须在无穷多个不同 $b$ 处对全部 $\varphi(q)$ 个本原根消失，矛盾。特化前的所有条目均为有理系数有理函数，故该定理的有限列子式论证适用于任意有限子族。}
+\end{proof}
+
+\bi{To consider several fields at once write}
+{为同时考察多组外场，写}
+\[
+ F(r,s,z)=p(\atanh r,\atanh s,z)-p(\atanh r,\atanh s,0)
+         =\sum_{j\ge1} B_j z^{2j},\qquad D_z=z\partial_z.
+\]
+\bi{Let $\mathcal B_J$ be the field generated over
+$\mathcal K$ by $X_{aij}$ with $j\le J$, for a fixed
+integer $J\ge0$. The series $f_\nu(H)$ below may have
+coefficients in this field. Derivatives are taken before
+substitution, even if the coefficients of a field
+substitution depend on the couplings.}
+{固定整数 $J\ge0$，记 $\mathcal B_J$ 为在 $\mathcal K$ 上由 $j\le J$ 的 $X_{aij}$ 生成的域。下面的级数 $f_\nu(H)$ 可取系数于该域。即使外场代换的系数依赖耦合，也一律先求导后代入。}
+
+\begin{theorem}\label{thm:response-curves}
+\bi{Take finitely many nonzero $f_\nu\in H\mathcal B_J[[H]]$
+with pairwise distinct squares. The family}
+{取有限多个非零 $f_\nu\in H\mathcal B_J[[H]]$，其平方两两不同。函数族}
+\[
+ \left.(D_r^aD_s^iD_z^k F)(r,s,z)\right|_{z=f_\nu(H)},
+   \qquad a,i,k\ge0
+\]
+\bi{is algebraically independent over $\mathcal B_J((H))$.
+Ordinary partial derivatives can be used as well.}
+{在 $\mathcal B_J((H))$ 上代数独立。也可采用普通偏导数。}
+\end{theorem}
+\begin{proof}
+\bi{Each member expands as
+$\sum_{j\ge1}(2j)^k f_\nu^{2j}X_{aij}$.
+The variables $X_{aij}$ for $j>J$ are algebraically
+independent over $\mathcal B_J$, by clearing denominators
+in Theorem~\ref{thm:response-independence}.
+In a polynomial relation each coefficient of $H$ uses
+only finitely many of them because the $f_\nu$ have
+positive order and Laurent coefficients are bounded
+below in degree. Thus each such coefficient must vanish
+as an abstract polynomial in these variables. In particular
+we may set any subset of them to zero coefficientwise.}
+{每个成员展开为 $\sum_{j\ge1}(2j)^k f_\nu^{2j}X_{aij}$。对定理\ref{thm:response-independence}清分母可知，$j>J$ 的变量 $X_{aij}$ 在 $\mathcal B_J$ 上代数独立。在一个多项式关系中，每个 $H$ 次数的系数只含有限个这样的变量，因为 $f_\nu$ 为正阶，而 Laurent 系数的次数有下界。因此各系数作为这些变量的抽象多项式必须恒为零。特别地，可以逐系数把其中任意子集设为零。}
+
+\bi{For each pair $a,i$ in the relation complete the
+list of orders at each participating $\nu$ to
+$0,\ldots,k_\nu$. Put $M=\sum_\nu(k_\nu+1)$ for this
+pair, and keep just $j=J+1,\ldots,J+M$ above $J$.
+The resulting affine map over $\mathcal B_J((H))$
+has linear part obtained by applying $(2x\partial_x)^k$
+at $x=f_\nu^2$ to the monomials
+$x^{J+1},\ldots,x^{J+M}$. If a column combination vanishes,
+the polynomial $x^{J+1}P(x)$ with $\deg P<M$ has a
+zero of order at least $k_\nu+1$ at each indicated
+nonzero point, since the Euler derivatives are triangular
+in the ordinary ones with nonzero diagonal there.
+The points are distinct and the sum of required
+multiplicities is $M$. Hence $P=0$. Each block of
+the affine map is invertible, and different pairs use
+disjoint variables. A nonzero polynomial cannot become
+zero under this substitution. The ordinary derivative
+statement follows from the same triangular changes,
+whose diagonal entries remain units in the Laurent field.}
+{对关系中的每一对 $a,i$，在所涉及的各个 $\nu$ 处把导数阶补全到 $0,\ldots,k_\nu$。对该对指标令 $M=\sum_\nu(k_\nu+1)$，在超过 $J$ 的组中只保留 $j=J+1,\ldots,J+M$。所得 $\mathcal B_J((H))$ 上的仿射映射，其线性部分由在 $x=f_\nu^2$ 处对单项式 $x^{J+1},\ldots,x^{J+M}$ 作用 $(2x\partial_x)^k$ 得到。若某列组合消失，则多项式 $x^{J+1}P(x)$、$\deg P<M$，在所列各非零点至少有 $k_\nu+1$ 重零点，因为这些点处 Euler 导数与普通导数由对角元非零的三角矩阵相连。各点互异，所需重数之和为 $M$，故 $P=0$。每个仿射块都可逆，不同指标对使用互不重叠的变量。非零多项式不可能在该代换下变成零。相同的三角换基给出普通导数的结论，其对角元在 Laurent 域内仍可逆。}
+\end{proof}
+
+\begin{corollary}\label{cor:response-real}
+\bi{Fix distinct $c_\nu>0$. Consider the magnetization
+$M=\partial_z p(\atanh r,\atanh s,z)$ and
+all its ordinary mixed derivatives in $r,s,z$, evaluated
+at $z=c_\nu H$ after differentiation. The family is
+algebraically independent over $\C(r,s,H,e^H)$ on every
+nonempty open subset of $0<r,s<1$, $H>0$. One can include
+$F$ and its coupling derivatives wherever the subtracted
+zero-field pressure continues on the same analytic branch
+from high temperature.}
+{取互异正常数 $c_\nu$，对磁化 $M=\partial_z p(\atanh r,\atanh s,z)$ 及其关于 $r,s,z$ 的所有普通混合偏导数，均在求导后代入 $z=c_\nu H$。所得函数族在 $0<r,s<1$、$H>0$ 的任意非空开子集上关于 $\C(r,s,H,e^H)$ 代数独立。若所减去的零场压强可从高温区沿同一解析支延拓，还可在该支上纳入 $F$ 及其耦合导数。}
+\end{corollary}
+\begin{proof}
+\bi{We first justify using actual Taylor coefficients near
+the origin. On a finite induced subgraph on $U$ write
+$Z(U)$ for \eqref{eq:physical-source} with source variable
+$\tanh z$. Take $|\tanh z|\le1$ and
+$\eta=\max(|r|,|s|)<1/96$. A component with $k\ge1$
+occupied bonds touching a specified vertex $v$ has at
+most $k+1$ sites. There are at most $16^k$ such components,
+since doubling all its edges gives a closed walk of
+length $2k$ from $v$ that determines the component. Its
+weight has modulus at most $\eta^k$.}
+{先验证原点附近可使用真正的 Taylor 系数。在顶点集 $U$ 上的有限诱导子图上记 $Z(U)$ 为源变量取 $\tanh z$ 的式\eqref{eq:physical-source}。令 $|\tanh z|\le1$，$\eta=\max(|r|,|s|)<1/96$。经过指定点 $v$ 且含 $k\ge1$ 条占据键的连通分量至多有 $k+1$ 个点。这类分量至多有 $16^k$ 个，因为把每条边加倍可从 $v$ 走出长 $2k$ 且决定该分量的闭游走。分量权的模至多为 $\eta^k$。}
+
+\bi{By induction from $Z(\varnothing)=1$,}
+{从 $Z(\varnothing)=1$ 归纳可得}
+\[
+ \left|\frac{Z(U)}{Z(U\setminus\{v\})}-1\right|
+ \le\sum_{k\ge1}(32\eta)^k<1/2 .
+\]
+\bi{Indeed the numerator after subtraction splits by
+the component of $v$. For a given component the remaining
+partition sum omits its sites. Dividing by
+$Z(U\setminus\{v\})$ costs at most $2^k$ by deleting
+the other sites one by one using the induction hypothesis.
+This proves nonvanishing and bounds the logarithm per
+site by telescoping. Each fixed coefficient of that
+logarithm has a limit on growing squares. A monomial
+with disconnected edge support has zero coefficient
+by factorization on setting the other edges to zero,
+and a connected support of bounded degree in the bond
+variables has bounded diameter. Its translates per site
+have a limit. Local boundedness and these Taylor limits
+give normal convergence on smaller polydisks by Cauchy
+estimates. The elementary prefactors in
+\eqref{eq:physical-source} are analytic there as well.
+This identifies the germ with the expansion used above.}
+{事实上，作差后的分子可按 $v$ 所在分量分解。固定分量后剩余的配分和删去了它的各顶点，除以 $Z(U\setminus\{v\})$ 至多付出 $2^k$ 的因子，因为可按归纳假设逐点删去其余顶点。这样既得无零点性，逐点相乘后取对数又得每格对数的一致界。该对数的每个固定系数在递增方盒上都有极限。若边支撑不连通，把支撑外边变量置零后配分和分解，故对数中相应单项式系数为零。键变量总次数有界的连通支撑直径有界，每格所含平移数有极限。由局部有界性、这些 Taylor 极限和 Cauchy 估计，在较小多圆盘上正规收敛。式\eqref{eq:physical-source}中除去的初等因子在这里也解析。这就确认了上文展开所对应的函数芽。}
+
+\bi{At any point of the positive domain choose
+$R_x,R_y<1$ sufficiently close to one that
+$e^{-2c_\nu H}<R_xR_y$ for every $\nu$.
+For real $0<Y,Z<1$ both left sides of
+Lemma~\ref{lem:directional-disk} equal one, strictly below
+the bounds there. The lemma gives joint analyticity in
+a neighborhood. Clear the denominators of a putative
+relation and continue the identity through the connected
+domain to small positive $r,s,H$. For the assertion
+including $F$, continue along the stipulated branch.
+Taking Taylor series now contradicts
+Theorem~\ref{thm:response-curves} with $J=0$.
+Indeed $\C(r,s,H,e^H)$ embeds in $\mathcal K((H))$.
+After clearing denominators, an identically vanishing
+exponential polynomial in $H$ would force its polynomial
+coefficient of largest exponential rate to tend to zero
+along the positive real axis, for generic $r,s$. This
+is impossible for a nonzero polynomial.}
+{在正参数域的任一点，取足够接近一的 $R_x,R_y<1$，使每个 $\nu$ 都有 $e^{-2c_\nu H}<R_xR_y$。对实数 $0<Y,Z<1$，引理\ref{lem:directional-disk}两个不等式左端都等于一，严格小于右端，故在邻域内联合解析。将假设的关系清分母，利用连通域上的恒等定理把它延拓到小的正 $r,s,H$。若包含 $F$，则沿所指定的解析支延拓。取 Taylor 级数便与定理\ref{thm:response-curves}的 $J=0$ 情形矛盾。事实上 $\C(r,s,H,e^H)$ 嵌入 $\mathcal K((H))$。若清分母后关于 $H$ 的指数多项式恒为零，则对一般的 $r,s$，最高指数率所乘的多项式沿正实轴趋于零，非零多项式不可能如此。}
+\end{proof}
+
+\bi{For other approaches to analyticity and to the pole
+argument see \cite{Ott,LiLiQiSun}. Here both couplings
+vary independently and $H$ varies. Restricting to the
+isotropic line or fixing a field changes the question
+\cite{GJMP,LuoTian}. The result leaves open representations
+by integral equations and by infinite series.}
+{关于解析性和极点方法的其他工作见\cite{Ott,LiLiQiSun}。这里两个耦合独立变化，$H$ 也变化。限制在各向同性直线上或固定外场会改变所问的问题\cite{GJMP,LuoTian}。本结论仍允许积分方程或无限级数表示。}
