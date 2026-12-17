@@ -267,6 +267,30 @@ above 0.76827655. The [counterexample](paper/sections/cubic.tex)
 proves strict inequality analytically for all interior parameters.
 No finite test can establish the dense range condition in the limit.
 
+## Scalar recursion and kernels
+
+~~~sh
+python scripts/test_corner_scalar.py -v
+python scripts/corner_scalar.py --q 3/5 --order 7 --check
+python scripts/corner_scalar.py --q 3/5 --order 10 --prime 1000003 --check
+~~~
+
+All six tests passed. These include the sector step from sizes one and
+two at X = 7/15, direct enumeration and series division for all words
+of length at most three through degree three, and invariance under extra
+padding for selected words. A three-atom synthetic measure checks the
+double-integral identity in the error ratio argument. It supplies no
+information on the actual subleading spectral edge of the model.
+
+The two runs reproduced all seven rational and ten modular coefficients
+at q = 3/5. They generate the coefficients before reading the pressure
+table. The final modular residue of 10 times the tenth coefficient is
+981082. The calculation caches subset sums, so its memory cost grows
+rapidly with the order. The [appendix](paper/appendices/series.tex)
+derives the operations. The entrywise kernels are available through
+`Angular(Y).kernels(n, w, v)`, with Y = q² a rational number,
+n the order and w and v ordinary strings of zeros and ones.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -293,6 +317,10 @@ and thirteen references. The six matrix-product tests and full moment
 reconstruction passed, including ten primes at q = 1/2 and the comparison
 through order 47 at q = 3/5. The concordance passed and all pages of both
 PDFs rendered identically to the stored versions at the resolution above.
+
+The independent checkout of `23d4649` passed the concordance, both builds
+with 244 labels and fourteen references, and all six half-row tests. All
+pages rendered identically to their committed counterparts at 980 pixels.
 
 ## Concordance
 
@@ -335,5 +363,9 @@ mathematical correctness of a proof.
 独立检出 `665228a` 后，重建了两版论文，209 个标签及 13 条文献相符。对照表、六项矩阵乘积测试和完整矩重建通过，包含 q = 1/2 处的十个素数和 q = 3/5 处至 47 阶的比较。两版 PDF 逐页渲染一致。
 
 半行及紧算子相关的六项测试通过。固定 q = 3/5，有理数核验包括 X = 7/13 处高 1 至 3 的奇偶宽旋转式、X = 9/10 处高 1 和 2 的中心迹，以及 X = 5/8 处周长 2 至 4、增加 1 至 3 行时的开端缩并。级数测试包括有理数截断参数 2、6 和模 1000003 的 32 阶简并情形。方盒残差与一维驻点使用浮点数。X = 9/10 时一维驻点的压强约为 0.76440973，最大残差小于 2 × 10⁻¹⁶，而有理数试探给出压强大于 0.76827655。严格不等式由正文解析证明。有限维残差不能验证极限中的稠密值域。
+
+独立检出 `23d4649` 后，对照表、两版论文编译和六项半行测试均通过。244 个标签和 14 条文献相符。两版逐页渲染一致。
+
+角向标量递推的六项测试通过。核验涵盖 X = 7/15 时从一阶和二阶方角分别扩张一步，对长度不超过三的所有字直接枚举并作级数除法至三阶，以及选定字的额外补零检验。另一个三原子示例只验误差分子的恒等式。q = 3/5 处生成系数后再读取压强表，有理数七阶、模 1000003 十阶均吻合。第十阶系数乘十的余数为 981082。程序缓存子集和，高阶时内存需求增长很快。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

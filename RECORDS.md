@@ -6,9 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 32 |
+| Derivation in manuscript / 已收入推导 | 35 |
 | Subsumed by another argument / 已合并 | 1 |
-| Pending treatment / 待整理 | 266 |
+| Pending treatment / 待整理 | 263 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -256,9 +256,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 193 | 不取环境本征向量的纯乘积递推 | Derivation in manuscript / 已收入推导 | [thm:words](paper/sections/words.tex#L61) [eq:words](paper/sections/words.tex#L17) [eq:word-annihilation](paper/sections/words.tex#L83) [eq:word-read](paper/sections/words.tex#L64) [cor:word-lift](paper/sections/words.tex#L169) [app:words](paper/appendices/series.tex#L53) Product modules, valid prime-field computation, real rank count and unique integer reconstruction. / 乘积列模、素数域计算的有效性、实数维数界与整数唯一重建。 |
 | 194 | 用同一组矩同时约束压强与磁化 | Derivation in manuscript / 已收入推导 | [thm:schur](paper/sections/values.tex#L14) [eq:schur-M](paper/sections/values.tex#L37) [eq:schur-p](paper/sections/values.tex#L40) [prop:dyadic](paper/sections/values.tex#L64) [app:words](paper/appendices/series.tex#L53) Joint sharp endpoints for the positive-real-part class, integer integral bounds and a 47-moment evaluation. / 正实部函数类中的同时最优端点、整数积分误差界和 47 阶矩求值。 |
 | 195 | 紧算子三次方程的全部解只相差正权直和 | Derivation in manuscript / 已收入推导 | [thm:cubic-class](paper/sections/cubic.tex#L201) [lem:cubic-overlap](paper/sections/cubic.tex#L228) [eq:cubic-end](paper/sections/cubic.tex#L242) [eq:cubic-mass](paper/sections/cubic.tex#L276) [eq:cubic-mix](paper/sections/cubic.tex#L295) With dense range the extra solutions are positive weighted direct sums. Only the reference pair needs a gap. / 有稠密值域时，额外解为正权直和。只用基准算子对的谱隙。 |
-| 196 | 一个标量函数的角向递推与压强读数 | Pending treatment / 待整理 |   |
-| 197 | 从角向标量方程读出压强的孤立极点和下一谱端 | Pending treatment / 待整理 |   |
-| 198 | 由标量函数的两个取值方式构造基本三元组 | Pending treatment / 待整理 |   |
+| 196 | 一个标量函数的角向递推与压强读数 | Derivation in manuscript / 已收入推导 | [thm:angular](paper/sections/angular.tex#L26) [eq:angular-Z](paper/sections/angular.tex#L81) [eq:angular-tail](paper/sections/angular.tex#L39) [eq:angular-slope](paper/sections/angular.tex#L46) [app:angular](paper/appendices/series.tex#L86) Finite sector identity, analytic uniqueness, the slope and truncation bounds with arithmetic checks. / 有限扇区恒等式、解析唯一性、斜率和截断界及算术核验。 |
+| 197 | 从角向标量方程读出压强的孤立极点和下一谱端 | Derivation in manuscript / 已收入推导 | [lem:word-trace](paper/sections/kernels.tex#L13) [lem:letter-gap](paper/sections/kernels.tex#L73) [thm:ang-pole](paper/sections/kernels.tex#L115) [eq:ang-rate](paper/sections/kernels.tex#L122) [eq:ang-moment](paper/sections/kernels.tex#L148) The leading pole and exact error ratio for the half-row spectral edge. No bulk correlation identification is made. / 首极点与半行谱端给出的精确误差比，未与体内关联长度等同。 |
+| 198 | 由标量函数的两个取值方式构造基本三元组 | Derivation in manuscript / 已收入推导 | [lem:word-padding](paper/sections/kernels.tex#L187) [thm:kernel-reconstruct](paper/sections/kernels.tex#L225) [eq:kernel-gram](paper/sections/kernels.tex#L266) [eq:kernel-pressure](paper/sections/kernels.tex#L247) [eq:kernel-test](paper/sections/kernels.tex#L290) Two padding limits reconstruct the irreducible triple. Finite word sets bound pressure from above. / 两种补零极限重建不可约三元组。有限字集给出压强上界。 |
 | 199 | 连续正边界事件的孤立谱点与单个正根 | Pending treatment / 待整理 |   |
 | 200 | 端点绕行与正根截断的全部首项 | Pending treatment / 待整理 |   |
 | 201 | 连续边界概率的矩阵列算法与有理数求根 | Pending treatment / 待整理 |   |

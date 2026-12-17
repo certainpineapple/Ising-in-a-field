@@ -1,0 +1,300 @@
+\section{\bi{The first pole and two kernels on words}{首个极点与字上的两个核}}\label{sec:kernels}
+\bi{Fix real $0<q,X<1$. Use the irreducible solution constructed
+from strips, writing $(A,S,U,J)$ for its normalized half-row and
+$D=S^{1/2}$. We suppress the activity $X$ in $G$ and $\rho_t$.
+The corner $L_m$ still denotes the unnormalized square. Use
+the following separate notation for letters and products,}
+{固定实参数 $0<q,X<1$。取从条带构造的不可约解，记其归一化半行为 $(A,S,U,J)$，并令 $D=S^{1/2}$。在 $G$ 和 $\rho_t$ 中略去活度 $X$。$L_m$ 仍指未归一化方角。字母和乘积另记为}
+\[
+ L(0)=A_0,\qquad L(1)=A(v_1)/q,\qquad
+ L(w)=L(w_1)\cdots L(w_t),\qquad L(\varnothing)=I .
+\]
+
+\begin{lemma}\label{lem:word-trace}
+\bi{The operator $D$ is trace class. Put $\sigma=D/\operatorname{tr}D$
+and $F_t^{\rm ang}=\operatorname{tr}(\sigma A_0^t)$. For words of
+length $t$,}
+{算子 $D$ 属于迹类。令 $\sigma=D/\operatorname{tr}D$、$F_t^{\rm ang}=\operatorname{tr}(\sigma A_0^t)$。对长度为 $t$ 的字，有}
+\begin{equation}\label{eq:word-trace}
+ G(w)=\frac{\operatorname{tr}(\sigma L(w))}{F_t^{\rm ang}},\qquad
+ \rho_t=J^{t+1}\frac{F_t^{\rm ang}}{F_{t+2}^{\rm ang}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Use the common subsequence and bases in the proof of
+\eqref{eq:half-rotate}. Then
+$D_m=L_m/(\operatorname{tr}L_m^4)^{1/4}=(S_m^\square)^{1/2}$
+tends to $D$ in operator norm. The eigenvalues of $D_m$ are
+$s_{j,m}/(\sum_k s_{k,m}^4)^{1/4}$. The denominator tends
+to $T_4^{1/4}>0$, and \eqref{eq:corner-upper} gives a summable
+majorant. Hence $D$ is trace class and
+$\operatorname{tr}D_m\to\operatorname{tr}D$. For each projection
+$P$ onto finitely many leading eigenvectors of $D$, put $Q=I-P$.
+The $P$ block converges in trace norm and the trace of the $Q$
+block tends to $\operatorname{tr}(Q D Q)$. Also}
+{沿式\eqref{eq:half-rotate}证明中的共同子列使用同一组基。此时 $D_m=L_m/(\operatorname{tr}L_m^4)^{1/4}=(S_m^\square)^{1/2}$ 按算子范数趋于 $D$。$D_m$ 的本征值为 $s_{j,m}/(\sum_k s_{k,m}^4)^{1/4}$。分母趋于 $T_4^{1/4}>0$，而式\eqref{eq:corner-upper}给出可和控制。因此 $D$ 属于迹类且 $\operatorname{tr}D_m\to\operatorname{tr}D$。对到 $D$ 的有限个首本征方向的投影 $P$，取 $Q=I-P$。$P$ 块按迹范数收敛，$Q$ 块的迹趋于 $\operatorname{tr}(Q D Q)$。另外，}
+\[
+ \norm{P D_m Q}_1
+ \le\norm{P D_m^{1/2}}_F\norm{D_m^{1/2} Q}_F
+ =\sqrt{\operatorname{tr}(P D_m P)\operatorname{tr}(Q D_m Q)} .
+\]
+\bi{Taking $P$ sufficiently large proves trace norm convergence.
+The factors $\sqrt{\lambda_{2m}}$ cancel in the ratio
+\eqref{eq:angular-Z}. The normalized half-row products are
+uniformly bounded for fixed $w$ and converge strongly.
+Approximating $D$ by its finite spectral sums proves convergence
+of the traces and gives the first formula. Faithfulness of
+$\sigma$ and injectivity of $A_0$ give $F_t^{\rm ang}>0$.}
+{取足够大的 $P$ 就得到迹范数收敛。式\eqref{eq:angular-Z}的比值中 $\sqrt{\lambda_{2m}}$ 各因子相消。固定 $w$ 后，归一化半行的乘积一致有界且强收敛。用 $D$ 的有限谱和作逼近便得迹收敛，从而证明第一式。$\sigma$ 忠实且 $A_0$ 是单射，故 $F_t^{\rm ang}>0$。}
+
+\bi{For the second identity we expand directly on the limit
+space. Taking the $i$ component of
+$J U A_j D=\mathcal T(A)_j U D$ and using
+$D U_j^*=A_jD$ gives}
+{第二式直接在极限空间上展开。取 $J U A_j D=\mathcal T(A)_j U D$ 的第 $i$ 个分量，再用 $D U_j^*=A_jD$，得到}
+\[
+ J U_i D U_j^*=
+ \sum_s X^s(v_s)_i(v_s)_j A(v_s)D A(v_s).
+\]
+\bi{Conjugate $D A_0^t$ by $U$ and multiply its trace by
+$J^{t+1}$. The displayed identity expands the first factor,
+and $J U A_0 U^*=\mathcal T(A)_0$ expands the next $t$.
+The two-dimensional trace is $q^{2b}$, the two repeated
+letters and the other rescalings give $Y^k$, and the remaining
+trace is $\operatorname{tr}(D L(s'))$ exactly as in
+\eqref{eq:angular-Z} with $w=0^t$. Dividing by
+$\operatorname{tr}D$ gives
+$J^{t+1} F_t^{\rm ang}=F_{t+2}^{\rm ang}\mathcal L_{0^t}(G)$.
+This step makes no comparison between bases at successive widths.}
+{用 $U$ 共轭 $D A_0^t$，将其迹乘以 $J^{t+1}$。第一因子由上式展开，其余 $t$ 个因子由 $J U A_0 U^*=\mathcal T(A)_0$ 展开。二维指标取迹给出 $q^{2b}$，重复的两个字母和其余缩放给出 $Y^k$，余下的迹为 $\operatorname{tr}(D L(s'))$，正是式\eqref{eq:angular-Z}中 $w=0^t$ 的情形。除以 $\operatorname{tr}D$ 得到 $J^{t+1} F_t^{\rm ang}=F_{t+2}^{\rm ang}\mathcal L_{0^t}(G)$。这一步无须比较相邻宽度的基。}
+\end{proof}
+
+\subsection{\bi{An isolated direction and the error ratio}{孤立主方向与误差比}}
+\begin{lemma}\label{lem:letter-gap}
+\bi{The norm $a=\norm{A_0}$ is a simple isolated eigenvalue
+with $0<a<1$. For its unit vector $e$ write
+$\eta=\norm{A_0|_{e^\perp}}/a$. Then $0<\eta\le X$.}
+{范数 $a=\norm{A_0}$ 为孤立单本征值，$0<a<1$。取其单位本征向量 $e$，记 $\eta=\norm{A_0|_{e^\perp}}/a$，则 $0<\eta\le X$。}
+\end{lemma}
+\begin{proof}
+\bi{The first component $C^{(m)}_0$ is exactly $T_m$ by expansion.
+The largest eigenvalue of $A^{(m)}_0$ is
+$a_m=\lambda_m/\sqrt{\lambda_{2m}}$ and all others are at most
+$X a_m$ by \eqref{eq:period-power}. To see that $a_m\to a$,
+note that the increments of $\log(\lambda_m/J^m)$ are absolutely
+summable by \eqref{eq:strip-tail}. In fact the cylinder expansion
+also gives}
+{展开可见第一分量 $C^{(m)}_0$ 恰为 $T_m$。$A^{(m)}_0$ 的最大本征值是 $a_m=\lambda_m/\sqrt{\lambda_{2m}}$，由式\eqref{eq:period-power}其余本征值至多为 $X a_m$。为证 $a_m\to a$，注意由式\eqref{eq:strip-tail}，$\log(\lambda_m/J^m)$ 的增量绝对可和。事实上圆柱展开还给出}
+\[
+ \left|\log\lambda_{m+1}-\log\lambda_m-\log J\right|
+ \le 2(m+1)\sum_{k>m}X^k/k .
+\]
+\bi{Indeed in the infinite-height strip, a support through degree
+$m$ has horizontal span at most $m$, so the difference counts it
+once per vertical translate as in \eqref{eq:angular-slope}.
+For larger degrees, factor the finite cylinder polynomials over
+their roots before taking the height limit. The bounds per row
+are $(m+1)/k$ and $m/k$, and the plane contributes $1/k$.
+Thus $\lambda_m/J^m$ tends to a positive limit, equal to $a^2$
+by \eqref{eq:surface-half}, and $a_m\to a$.}
+{在无限高条带中，次数至多 $m$ 的支撑横向跨度至多为 $m$，故作差后按每个竖直平移计一次，和式\eqref{eq:angular-slope}相同。对更高次数，先将有限圆柱多项式按根分解再取高度极限。两个逐行界分别为 $(m+1)/k$、$m/k$，另有平面项 $1/k$。因而 $\lambda_m/J^m$ 趋于正极限，由式\eqref{eq:surface-half}此极限等于 $a^2$，故 $a_m\to a$。}
+
+\bi{The spectral subspace of $A_0$ for $(Xa,\infty)$ is nonzero.
+If its dimension were at least two, the Rayleigh quotient
+on some two-dimensional unit sphere would have minimum strictly
+above $Xa$ by compactness. Strong convergence on this fixed space
+would contradict the second eigenvalue bound. Hence the subspace
+is a line, with eigenvalue $a$. The complement is nonzero and
+$A_0$ is injective, so $\eta>0$. Since $\norm{E_A}=1$, testing
+on $e\otimes e$ gives $a^2+\langle e,A_1e\rangle^2\le1$.
+Equality $a=1$ would imply $A_1e=0$ by positivity, contradicting
+irreducibility.}
+{因 $A_0$ 的范数为 $a$，其在 $(Xa,\infty)$ 上的谱子空间非零。若维数至少为二，由紧性，在其中某个二维子空间的单位球面上 Rayleigh 商的最小值严格大于 $Xa$。在该固定空间上的强收敛将与次大本征值界矛盾。因此谱子空间为一条直线，本征值是 $a$。正交补非零且 $A_0$ 是单射，故 $\eta>0$。因 $\norm{E_A}=1$，在 $e\otimes e$ 上试探得 $a^2+\langle e,A_1e\rangle^2\le1$。若 $a=1$，由正性知 $A_1e=0$，与不可约性矛盾。}
+\end{proof}
+
+\begin{theorem}\label{thm:ang-pole}
+\bi{Put $R_t=\rho_{t+1}/\rho_t$ and
+$\mathcal R(z)=\sum_{t\ge0}\rho_t z^t$. Then}
+{记 $R_t=\rho_{t+1}/\rho_t$、$\mathcal R(z)=\sum_{t\ge0}\rho_t z^t$。则}
+\begin{align}
+ &R_t<J<\rho_t^{1/(t+1)},\qquad \lim_{t\to\infty}R_t=J,\label{eq:ang-two}\\
+ &\lim_{t\to\infty}\frac{J-R_{t+1}}{J-R_t}
+ =\lim_{t\to\infty}\frac{R_{t+2}-R_{t+1}}{R_{t+1}-R_t}=\eta,\label{eq:ang-rate}\\
+ &\mathcal R(z)=\frac{J/a^2}{1-Jz}+\mathcal H(z),\qquad
+ \operatorname{rad}(\mathcal H)=\frac1{J\eta} .\label{eq:ang-pole}
+\end{align}
+\bi{Here $\operatorname{rad}$ is the Taylor radius at zero.
+The first pole $z_0$ therefore gives $p=2K+h-\log z_0$.}
+{其中 $\operatorname{rad}$ 表示零点处的 Taylor 收敛半径。故首个极点 $z_0$ 给出 $p=2K+h-\log z_0$。}
+\end{theorem}
+\begin{proof}
+\bi{Let $\mu$ be the spectral probability measure of $A_0/a$
+in the state $\sigma$, that is,
+$\mu(B)=\operatorname{tr}(\sigma\ind_B(A_0/a))$.
+Its support is the whole spectrum since $\sigma$ is faithful.
+By Lemma~\ref{lem:letter-gap} the atom at one has mass
+$\kappa=\langle e,\sigma e\rangle>0$, and the remaining support
+has right endpoint $\eta\in(0,X]$. Thus
+$m_t=F_t^{\rm ang}/a^t=\int u^t\,d\mu(u)\to\kappa$.
+By \eqref{eq:word-trace},}
+{令 $\mu$ 为 $A_0/a$ 在态 $\sigma$ 下的谱概率测度，即 $\mu(B)=\operatorname{tr}(\sigma\ind_B(A_0/a))$。由 $\sigma$ 忠实，支撑为整个谱。根据引理\ref{lem:letter-gap}，在一处的原子质量为 $\kappa=\langle e,\sigma e\rangle>0$，其余支撑的右端点为 $\eta\in(0,X]$。因此 $m_t=F_t^{\rm ang}/a^t=\int u^t\,d\mu(u)\to\kappa$。由式\eqref{eq:word-trace}，}
+\begin{align*}
+ \rho_t&=\frac{J^{t+1}}{a^2}\frac{m_t}{m_{t+2}},&
+ 1-\frac{R_t}{J}
+ &=\frac{m_t m_{t+3}-m_{t+1}m_{t+2}}{m_t m_{t+3}} .
+\end{align*}
+\bi{In the second fraction the numerator equals}
+{第二个分式的分子为}
+\begin{equation}\label{eq:ang-moment}
+ \tfrac12\iint (uv)^t(u-v)^2(u+v)\,d\mu(u)\,d\mu(v).
+\end{equation}
+\bi{It is the $t$th moment of a positive measure under
+$(u,v)\mapsto uv$. The pair $(1,1)$ has zero weight. All other
+products are at most $\eta$, and taking $u=1$ and $v$ arbitrarily
+near $\eta$ gives positive mass in every left neighborhood of
+$\eta$ including the endpoint. Thus the right endpoint is exactly
+$\eta$. For moments $d_t$ of any finite positive measure with
+support in $[0,\eta]$ reaching $\eta>0$, the root limit
+$d_t^{1/t}\to\eta$ follows by bounding below with the mass of
+$[\eta-\varepsilon,\eta]$ and above with the total mass.
+Cauchy--Schwarz gives $d_{t+1}^2\le d_t d_{t+2}$, so the ratios
+are increasing in the weak sense. Their limit equals the root
+limit by taking the geometric mean of successive ratios.}
+{这是将带正权的测度按 $(u,v)\mapsto uv$ 推前后所得的第 $t$ 阶矩。点对 $(1,1)$ 权为零。其他乘积至多为 $\eta$，而取 $u=1$、$v$ 任意接近 $\eta$ 时，$\eta$ 的每个包含端点的左邻域都有正质量。故右端点恰为 $\eta$。若有限正测度支撑于 $[0,\eta]$ 且达到 $\eta>0$，记其矩为 $d_t$。用 $[\eta-\varepsilon,\eta]$ 的质量作下界，总质量作上界，得到 $d_t^{1/t}\to\eta$。由 Cauchy--Schwarz 不等式，$d_{t+1}^2\le d_t d_{t+2}$，故相邻项之比单调不减。取各比值的几何平均可知其极限等于开方极限。}
+
+\bi{The denominator tends to $\kappa^2$. Thus $E_t=J-R_t>0$
+has successive ratio tending to $\eta<1$. The identity
+$R_{t+1}-R_t=E_t(1-E_{t+1}/E_t)$ proves the second ratio
+in \eqref{eq:ang-rate}, whose denominator is eventually positive.
+Also $m_t-m_{t+2}=\int u^t(1-u^2)\,d\mu(u)$ is a positive moment
+sequence with the same right endpoint. As $a<1$, this proves
+the upper bound in \eqref{eq:ang-two}. The coefficient of $z^t$
+after subtracting the proposed pole is
+$J^{t+1}(m_t-m_{t+2})/(a^2m_{t+2})$ and has $t$th root limit
+$J\eta$. This proves \eqref{eq:ang-pole}. No discreteness at
+$\eta$ or identification with bulk spin decay is required.}
+{分母趋于 $\kappa^2$。因此 $E_t=J-R_t>0$ 的相邻项之比趋于 $\eta<1$。用 $R_{t+1}-R_t=E_t(1-E_{t+1}/E_t)$ 即得式\eqref{eq:ang-rate}中的第二个极限，其分母最终为正。又 $m_t-m_{t+2}=\int u^t(1-u^2)\,d\mu(u)$ 也是右端点相同的正矩序列。结合 $a<1$ 即得式\eqref{eq:ang-two}中的上界。减去给出的极点项后，$z^t$ 的系数为 $J^{t+1}(m_t-m_{t+2})/(a^2m_{t+2})$，开 $t$ 次方后趋于 $J\eta$。这就证明了式\eqref{eq:ang-pole}。无须假定 $\eta$ 为离散谱点，也未将它等同于体内自旋关联的衰减因子。}
+\end{proof}
+
+\subsection{\bi{Two ways to insert zeros}{两种补零方法}}
+\bi{Write $\bar w$ for reversal, $\ell(w)$ for length and $wv$
+for concatenation. Return temporarily to $|x|<1$. Define}
+{记 $\bar w$ 为字的反转、$\ell(w)$ 为长度、$wv$ 为拼接。暂时回到 $|x|<1$。定义}
+\begin{align}
+ \mathcal K(w,v;x)&=\lim_{n\to\infty}G(0^n\bar w v0^n;x),\nonumber\\
+ \mathcal Q(w,v;x)&=\lim_{n\to\infty}G(v0^n\bar w;x).\label{eq:word-kernels}
+\end{align}
+\begin{lemma}\label{lem:word-padding}
+\bi{These limits are analytic on the disk. To obtain the
+degree-$j$ coefficient use $n=j$ and $j$ iterations of
+\eqref{eq:angular}. For either kernel at $X$, the error in
+one entry after summing through $j$ is at most}
+{这两个极限在圆盘内解析。求第 $j$ 阶系数时，只需取 $n=j$ 并迭代式\eqref{eq:angular}共 $j$ 次。对两个核在 $X$ 处的任一单独矩阵元，求和至 $j$ 阶后的误差至多为}
+\begin{equation}\label{eq:word-tail}
+ q^{-|w|-|v|}\frac{X^{j+1}}{1-X}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{At finite depth use the formal logarithm of \eqref{eq:angular-Z}.
+Every monomial surviving the subtraction of logarithms has
+connected support containing a marked site. Here a mark is a
+letter one, acting at the near end of an inserted column.
+A zero letter retains the ordinary boundary factor and does not
+itself prohibit occupancy. At total degree at most $j$, a path
+in the support from the mark has at most $j-1$ steps. In the
+first expression, padding by at least $j$ columns at both ends
+prevents the support from seeing either seam. Changing this
+padding therefore preserves every coefficient through $j$.}
+{在有限深度对式\eqref{eq:angular-Z}取形式对数。两对数相减后留下的每个单项式都有连通支撑，且包含至少一个标记点。标记指字母一，它作用于插入列的近端。字母零保留通常的边界因子，本身并不禁止占据。在总次数至多为 $j$ 时，从标记点出发的支撑内简单路径至多走 $j-1$ 步。第一个式子中，两端各补至少 $j$ 列后，支撑碰不到任一条缝。因此改变补零长度保持到 $j$ 阶的所有系数。}
+
+\bi{In the second expression a path may pass through the corner.
+But the middle zero block of length at least $j$ has at least
+one unused column, since a marked site outside the block is
+required. Inside the block, occupied columns are a prefix and
+a suffix by connectedness. The same bijection as in the proof
+of \eqref{eq:angular-slope} applies. Exponentiation preserves
+the stabilization, including the trivial constant term, and
+\eqref{eq:angular-tail} passes it to $G$. Both padded families
+are bounded by $q^{-|w|-|v|}$ on the disk. Cauchy's coefficient
+estimate therefore gives local uniform convergence and the
+geometric tail \eqref{eq:word-tail}. Only a formal logarithm
+at the origin was needed.}
+{第二式中路径可能穿过角。但因至少有一个标记点在中间的补零区之外，长至少 $j$ 的补零区中必有一列未用。由连通性，该区内占据的列只形成前后缀。因此可用式\eqref{eq:angular-slope}证明中的双射。取指数后仍逐阶稳定，常数项显然相同。再由式\eqref{eq:angular-tail}可将结论传给 $G$。两个补零族在盘内都有界 $q^{-|w|-|v|}$。用 Cauchy 系数估计便得局部一致收敛和几何余项\eqref{eq:word-tail}。这里只在原点使用形式对数。}
+\end{proof}
+
+\begin{theorem}\label{thm:kernel-reconstruct}
+\bi{Evaluate the two kernels at $X$. Use $\mathcal K$ as the
+Gram form on the real span of words, quotient by its null space
+and complete. Denote the resulting word vectors by $[w]$.
+The operators}
+{在 $X$ 处取两个核的值。用 $\mathcal K$ 作字的实线性张成空间上的 Gram 型，商去零空间后完备化。记所得字向量为 $[w]$。以下算子}
+\[
+ T_b[w]=[bw]\quad(b=0,1),\qquad
+ \langle[w],D'[v]\rangle=\mathcal Q(w,v;X)
+\]
+\bi{are well defined, bounded, positive and self-adjoint.
+Here $D'$ is faithful and trace class. The irreducible solution
+of Definition~\ref{def:cubic} is reconstructed by}
+{定义良好，均为有界半正定自伴算子，且 $D'$ 忠实、属于迹类。定义\ref{def:cubic}的不可约解由下式重建，}
+\begin{align}
+ C_0&=T_0,\qquad C_1=(q/\omega)(T_1-T_0),\qquad
+ a=\norm{C_0\otimes C_0+C_1\otimes C_1}^{-1/2},\nonumber\\
+ D&=\frac{D'}{(\operatorname{tr}[(D')^4])^{1/4}},\qquad
+ B_i=a D^{1/2} C_i D^{1/2} .\label{eq:kernel-triple}
+\end{align}
+\bi{The first kernel alone determines the pressure through}
+{单独使用第一个核就能确定压强，}
+\begin{equation}\label{eq:kernel-pressure}
+ p=2K+h-\log\norm{\frac{T_0-YT_1}{1-Y}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{To verify the construction compare it with the irreducible
+strip solution. Put $W_b=L(b)/a$ and let $W(w)$ be the ordered
+product. By Lemma~\ref{lem:letter-gap}, for $P=|e\rangle\langle e|$
+one has $\norm{W_0^n-P}\le X^n$. Scaling cancels in
+\eqref{eq:word-trace}, so the denominator using $W_0$ in each
+padded limit tends to $\kappa=\langle e,\sigma e\rangle>0$.
+For the first numerator the middle expression between the two
+projections becomes $P W(\bar w v)P$.
+For the second the numerator becomes
+$\operatorname{tr}(\sigma W(v)P W(\bar w))$. Thus}
+{将构造与条带所得的不可约解比较。令 $W_b=L(b)/a$，以 $W(w)$ 表示有序乘积。由引理\ref{lem:letter-gap}，取 $P=|e\rangle\langle e|$ 时有 $\norm{W_0^n-P}\le X^n$。式\eqref{eq:word-trace}中缩放相消，因此使用 $W_0$ 后，两个补零极限的分母都趋于 $\kappa=\langle e,\sigma e\rangle>0$。第一个分子中两投影夹住的表达式成为 $P W(\bar w v)P$。第二个分子则成为 $\operatorname{tr}(\sigma W(v)P W(\bar w))$。因而}
+\begin{align}
+ \mathcal K(w,v;X)&=\langle W(w)e,W(v)e\rangle,\nonumber\\
+ \mathcal Q(w,v;X)&=\langle W(w)e,(\sigma/\kappa)W(v)e\rangle .
+ \label{eq:kernel-gram}
+\end{align}
+\bi{This proves positivity and makes $[w]\mapsto W(w)e$
+an isometry. Its closed image contains $e$ and is invariant
+under both self-adjoint letters, hence reduces them. The letters
+span $A_0,A_1$, whose irreducibility makes the image the whole
+space. The same identification carries $T_b$ to $W_b$ and
+$D'$ to $\sigma/\kappa$. In particular these prescriptions
+descend to the quotient. We obtain $C_i=A_i/a$, so $\norm{E_A}=1$
+recovers $a$ and the fourth-power normalization recovers $D$.
+This proves \eqref{eq:kernel-triple}.}
+{这就证明了正性，并使 $[w]\mapsto W(w)e$ 成为等距映射。其闭像包含 $e$，在两个自伴字母作用下不变，因此约化两者。两个字母张成 $A_0,A_1$，由不可约性知闭像是整个空间。同一同构将 $T_b$ 送到 $W_b$，将 $D'$ 送到 $\sigma/\kappa$。从而所给定义确实能下降到商空间。于是 $C_i=A_i/a$，由 $\norm{E_A}=1$ 恢复 $a$，再由四次方归一化恢复 $D$。式\eqref{eq:kernel-triple}得证。}
+
+\bi{Finally, by \eqref{eq:half-self},}
+{最后由式\eqref{eq:half-self}得}
+\[
+ J U(A_0-(q/\omega)A_1)U^*=\Pi_0\otimes A_0,\qquad
+ \frac{T_0-YT_1}{1-Y}=\frac{A_0-(q/\omega)A_1}{a}.
+\]
+\bi{The operator on the left of the second identity is positive
+with norm $1/J$, proving \eqref{eq:kernel-pressure}. Equivalently
+the norm is the least $c$ making the following kernel positive
+semidefinite on every finite word set,}
+{第二式左侧为半正定算子，范数为 $1/J$，即得式\eqref{eq:kernel-pressure}。等价地，范数是使下列核在每个有限字集上半正定的最小 $c$，}
+\begin{equation}\label{eq:kernel-test}
+ c\,\mathcal K(w,v;X)-
+ \frac{\mathcal K(w,0v;X)-Y\mathcal K(w,1v;X)}{1-Y}.
+\end{equation}
+\bi{Indeed this tests the quadratic form on a dense span. Any
+finite restriction gives a lower bound on the norm, hence an
+upper bound on the pressure when the lower bound is positive.
+The entrywise bound \eqref{eq:word-tail} alone does not control
+inversion of an ill-conditioned Gram matrix.}
+{这是因为该检验在稠密张成空间上测试二次型。任一有限限制给出范数下界，下界为正时便得到压强上界。逐项误差界\eqref{eq:word-tail}本身不能控制病态 Gram 矩阵的求逆误差。}
+\end{proof}

@@ -314,6 +314,39 @@
     ],
     "scope": "With dense range the extra solutions are positive weighted direct sums. Only the reference pair needs a gap. / 有稠密值域时，额外解为正权直和。只用基准算子对的谱隙。"
   },
+  "196": {
+    "state": "integrated",
+    "targets": [
+      "thm:angular",
+      "eq:angular-Z",
+      "eq:angular-tail",
+      "eq:angular-slope",
+      "app:angular"
+    ],
+    "scope": "Finite sector identity, analytic uniqueness, the slope and truncation bounds with arithmetic checks. / 有限扇区恒等式、解析唯一性、斜率和截断界及算术核验。"
+  },
+  "197": {
+    "state": "integrated",
+    "targets": [
+      "lem:word-trace",
+      "lem:letter-gap",
+      "thm:ang-pole",
+      "eq:ang-rate",
+      "eq:ang-moment"
+    ],
+    "scope": "The leading pole and exact error ratio for the half-row spectral edge. No bulk correlation identification is made. / 首极点与半行谱端给出的精确误差比，未与体内关联长度等同。"
+  },
+  "198": {
+    "state": "integrated",
+    "targets": [
+      "lem:word-padding",
+      "thm:kernel-reconstruct",
+      "eq:kernel-gram",
+      "eq:kernel-pressure",
+      "eq:kernel-test"
+    ],
+    "scope": "Two padding limits reconstruct the irreducible triple. Finite word sets bound pressure from above. / 两种补零极限重建不可约三元组。有限字集给出压强上界。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

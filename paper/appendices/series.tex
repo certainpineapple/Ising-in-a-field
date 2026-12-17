@@ -82,3 +82,42 @@ The pressure width drops from about $0.002651$ to less than
 $0.00008916$. The spin width drops from about $0.2545$ to less
 than $0.007545$. The spin intervals here are for positive field.}
 {在相同耦合和 $X=9/10$ 处，取 $R=540$、$b=128$。压强区间全宽从约 $0.002651$ 降至小于 $0.00008916$，磁化区间全宽从约 $0.2545$ 降至小于 $0.007545$。这里给出的是正场磁化区间。}
+
+\subsection{\bi{Subset sums for the angular recursion}{角向递推的子集和}}\label{app:angular}
+\bi{For each ring in \eqref{eq:angular-update} let
+$I=\{i\ge1:s_i=1,\ i\le t\}$ and $W=\{i:w_i=1\}$.
+The dependence on the input word factors as}
+{对式\eqref{eq:angular-update}的每个环，取 $I=\{i\ge1:s_i=1,\ i\le t\}$ 和 $W=\{i:w_i=1\}$。与输入字有关的因子为}
+\[
+ Y^{-|I\cap W|}=\sum_{B\subseteq I\cap W}(Y^{-1}-1)^{|B|}.
+\]
+\bi{For degree $n\ge1$ the term $k=0$ contributes nothing.
+For $1\le k\le n$ add $Y^{k+b}[x^{n-k}]G(s';x)$ to each
+slot $B\subseteq I$. Multiply each final slot by
+$(Y^{-1}-1)^{|B|}$ and sum the slots $B\subseteq W$. This
+gives $[x^n]\mathcal L_w(G)$ by the displayed identity.
+In particular changing $0^t$ to $w$ adds $|w|Y(1-Y)$ at
+degree one, since each single marked occupation changes
+$Y^2$ to $Y$. The repeated letter is never in $I$.}
+{求 $n\ge1$ 阶时 $k=0$ 不贡献。对 $1\le k\le n$，把 $Y^{k+b}[x^{n-k}]G(s';x)$ 累加到每个 $B\subseteq I$ 对应的位置。各位置最后乘以 $(Y^{-1}-1)^{|B|}$，再将 $B\subseteq W$ 的位置求和。由上式得到 $[x^n]\mathcal L_w(G)$。特别地，从 $0^t$ 改成 $w$ 后，一阶增加 $|w|Y(1-Y)$，因为每个单独占据的标记点把 $Y^2$ 改为 $Y$。重复的首位不计入 $I$。}
+
+\bi{For $R(0)=1$, $H=\log R$, the identity $R'=RH'$ gives
+$n R_n=\sum_{i=1}^n i H_i R_{n-i}$. This computes $H_n$ from
+the coefficients of $R$ or conversely computes $R_n$ from $H$.
+The script \texttt{corner\_scalar.py} uses it first on each
+$\mathcal L_w(G)$ and then on the difference of logarithms
+in \eqref{eq:angular}. All divisions are legal over the rationals
+or for orders below a prime where $Y$ is a unit. It computes
+$n c_n$ by differencing at lengths $n,n+1$ and tests the same
+slope at $n+2,n+3$. At $q=3/5$ it reproduces the table through
+degree seven over the rationals and degree ten modulo $1000003$.
+The last respective values are}
+{对 $R(0)=1$、$H=\log R$，由 $R'=RH'$ 得 $n R_n=\sum_{i=1}^n i H_i R_{n-i}$。给定 $R$ 的系数可以求 $H_n$，反过来给定 $H$ 也可以求 $R_n$。程序 \texttt{corner\_scalar.py} 先对各 $\mathcal L_w(G)$ 使用该式，再用于式\eqref{eq:angular}中的对数差。在有理数上或在 $Y$ 可逆且阶数小于特征的素数域上，全部除法都合法。程序在字长 $n,n+1$ 处差分以求 $n c_n$，另在 $n+2,n+3$ 处检验相同的斜率。取 $q=3/5$ 时，有理数计算至七阶、模 $1000003$ 计算至十阶均复现数据表。相应末项为}
+\[
+ 7c_7=\frac{285379476604967421}{7450580596923828125},\qquad
+ 10c_{10}\equiv981082\pmod{1000003}.
+\]
+\bi{The subset sums still require enumeration. Neither this
+calculation nor its checks impose a fixed bound on word length
+as the requested order grows.}
+{子集和仍需枚举。随着目标阶数增大，此计算及其核验都没有为字长给出固定上限。}
