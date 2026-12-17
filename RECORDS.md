@@ -6,10 +6,10 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 54 |
+| Derivation in manuscript / 已收入推导 | 55 |
 | Subsumed by another argument / 已合并 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 243 |
+| Pending treatment / 待整理 | 242 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -287,7 +287,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 218 | 反演多项式、零点谱矩与匹配树上的闭游走 | Derivation in manuscript / 已收入推导 | [prop:angular-moments](paper/sections/moments.tex#L19) [lem:temp-jet](paper/sections/moments.tex#L85) [thm:walk-star](paper/sections/moments.tex#L146) [cor:walk-numbers](paper/sections/memory.tex#L151) [app:walks](paper/appendices/walks.tex#L1) Zero moments, matching returns, dimer check and a signed minor for the lower edge bound. / 零点矩、匹配闭游走、二聚体核对与谱端下界的主子式。 |
 | 219 | 二聚体极限之外的首个温度修正 | Derivation in manuscript / 已收入推导 | [lem:temp-jet](paper/sections/moments.tex#L85) [thm:walk-star](paper/sections/moments.tex#L146) [eq:walk-columns](paper/sections/moments.tex#L246) [cor:walk-numbers](paper/sections/memory.tex#L151) [app:walks](paper/appendices/walks.tex#L1) Three-leaf deletions and the first derivative of every normalized moment. / 三叶星删除及各阶归一化矩的一阶导数。 |
 | 220 | 自避路径的有限记忆和可复验的 Lee–Yang 无零区 | Derivation in manuscript / 已收入推导 | [thm:memory-norm](paper/sections/memory.tex#L25) [thm:memory-arc](paper/sections/memory.tex#L91) [cor:walk-numbers](paper/sections/memory.tex#L151) [app:walks](paper/appendices/walks.tex#L1) Finite path memory, convergence at zero coupling and seven certified support bounds. / 有限路径记忆、零耦合收敛与七组谱支撑界。 |
-| 221 | 给定有限个反演多项式和一个无零区的全实场相对精度 | Pending treatment / 待整理 |   |
+| 221 | 给定有限个反演多项式和一个无零区的全实场相对精度 | Derivation in manuscript / 已收入推导 | [lem:interior](paper/sections/quadrature.tex#L36) [thm:quadrature](paper/sections/quadrature.tex#L76) [prop:quad-width](paper/sections/quadrature.tex#L150) [prop:quad-pressure](paper/sections/quadrature.tex#L212) [app:quad](paper/appendices/quadrature.tex#L1) [app:quad-table](paper/appendices/quadrature.tex#L73) Extremal rational rules for a moment class, field-uniform widths and rounded pressure integration. / 矩约束下的极值有理求积、全场相对宽度及压强积分舍入。 |
 
 ## 222–234　Positive chain representations · 正权链表示
 

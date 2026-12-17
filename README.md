@@ -45,6 +45,9 @@ obstructions. The project does not claim a closed-form solution of the general f
   [Finite path memory](paper/sections/memory.tex) gives a convergent norm bound at the
   matching limit and seven zero-free sectors. The [arithmetic appendix](paper/appendices/walks.tex)
   explains the [signed determinant and path bounds](output/checks/walks.json).
+- [Two rational bounds](paper/sections/quadrature.tex) use one list of moments for
+  all positive fields. The [integration appendix](paper/appendices/quadrature.tex)
+  derives the rounding errors and reports [seven uniform widths](output/checks/spectrum.json).
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -123,6 +126,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [匹配多项式与首个虚场零点](paper/sections/matching.tex)一节给出弱耦合时与图大小无关的余项和正方晶格极限。[小图附录](paper/appendices/matching.tex)说明如何复核[五组精确比较](output/checks/matching.json)。
 
 [零点分布的矩](paper/sections/moments.tex)一节从路径树上的闭游走与三叶星删除恢复反演多项式的前两列。[有限路径记忆](paper/sections/memory.tex)给出匹配极限下收敛的范数界及七组无零扇形。[算术附录](paper/appendices/walks.tex)说明如何核验[主子式符号和路径界](output/checks/walks.json)。
+
+[两套有理求积规则](paper/sections/quadrature.tex)把同一组零点矩用于全部正场。[积分附录](paper/appendices/quadrature.tex)推导舍入误差并列出[七组全场相对宽度](output/checks/spectrum.json)。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

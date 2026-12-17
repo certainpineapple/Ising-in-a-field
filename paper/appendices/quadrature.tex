@@ -1,0 +1,122 @@
+\section{\bi{Outward integration of the two rational rules}{两套有理求积规则的向外积分}}\label{app:quad}
+\bi{The program \texttt{positive\_spectrum.py} computes the moments
+from \eqref{eq:inverse-moments}. For each bound on $b$ it tests both
+matrices of Lemma~\ref{lem:interior} by positive leading minors after
+clearing denominators. It stops on singular data. The two systems for
+the coefficients of $p_d$ are solved by the elimination of
+Appendix~\ref{app:walks}, including the right hand side as a final
+column. Using $f$ instead of $|f|$ multiplies the entire system by at
+most a common sign. After reversal the program tests the coefficients
+of $Q\sum_{j=0}^N a_jx^j-P$ through order $N$ and verifies the
+one-term numerator of \eqref{eq:quad-width}. Neither roots nor
+weights need numerical approximation.}
+{程序 \texttt{positive\_spectrum.py} 用式\eqref{eq:inverse-moments}计算矩。对每种支撑界 $b$，清分母后检验引理\ref{lem:interior}中两个矩阵的顺序主子式均为正。程序遇到奇异数据即停止。计算 $p_d$ 系数的两组方程都用附录\ref{app:walks}的消元法，把右端加作末列。用 $f$ 代替 $|f|$ 至多给整个方程组同乘一个负号。反转系数后，程序核验 $Q\sum_{j=0}^N a_jx^j-P$ 直到 $N$ 阶的系数，并核验式\eqref{eq:quad-width}通分后的分子只有一项。全程不必近似根或权重。}
+
+\subsection{\bi{Integration error including rounding}{含舍入的积分误差}}
+\bi{For either rule $P/Q$, divide an integration interval with right
+endpoint $r$, $rb<1$, into segments starting at $s$ with length
+$u=\min\{r-s,(1-sb)/(2b)\}$. This terminates since every nonfinal
+length is at least $(1-rb)/(2b)$. On $z=s+uw$, $0\le w\le1$,
+write $Q_s(w)=Q(s+uw)$ and let $P_s$ be the corresponding
+polynomial $u(P(z)-Q(z))/z$. With nodes $c_i$ and weights $\omega_i$,}
+{对任一规则 $P/Q$，设积分区间的右端点为 $r$，$rb<1$。从 $s$ 起每段取长度 $u=\min\{r-s,(1-sb)/(2b)\}$。除末段外段长均至少为 $(1-rb)/(2b)$，故有限步即结束。在 $z=s+uw$、$0\le w\le1$ 上，令 $Q_s(w)=Q(s+uw)$，$P_s$ 为相应多项式 $u(P(z)-Q(z))/z$。记节点 $c_i$、权重 $\omega_i$，则}
+\[
+ \frac{P_s(w)}{Q_s(w)}=\sum_i \omega_i\frac{\tau_i}{1-\tau_i w},
+ \qquad \tau_i=\frac{u c_i}{1-s c_i}\le\tfrac12 .
+\]
+\bi{All coefficients are nonnegative. The integrated tail from
+degree $L$ onward is bounded by the sum of its coefficients,}
+{全部系数非负，故从 $L$ 次起的积分余项至多为相应的系数之和，}
+\[
+ \sum_i\omega_i\tau_i^{L+1}/(1-\tau_i)\le 2^{-L}.
+\]
+
+\bi{Write $p_j,q_j$ for the coefficients of $P_s,Q_s$, taking them
+zero beyond their degrees. Fix an integer $D>0$ and use}
+{用 $p_j,q_j$ 表示 $P_s,Q_s$ 的系数，超过次数后取零。固定正整数 $D$，采用}
+\[
+ k_i=\left\lfloor\frac{D p_i-\sum_{j=1}^iq_j k_{i-j}}{q_0}\right\rfloor,\qquad
+ I_0=\frac1D\sum_{i=0}^{L-1}\left\lfloor\frac{k_i}{i+1}\right\rfloor.
+\]
+\bi{Through degree $L-1$ the residual
+$P_s-Q_s\sum_{i<L}(k_i/D)w^i$ has coefficients in $[0,q_0/D)$.
+Since $q_0/Q_s=\prod_i(1-\tau_i w)^{-1}$ has nonnegative coefficients
+of sum $q_0/Q_s(1)$, division bounds the sum of the coefficient errors
+through this degree by $Lq_0/(D Q_s(1))$. Integration only reduces
+the errors. The final floors contribute at most $L/D$. Thus the
+segment integral belongs to}
+{直到 $L-1$ 次，余式 $P_s-Q_s\sum_{i<L}(k_i/D)w^i$ 的系数在 $[0,q_0/D)$ 内。因 $q_0/Q_s=\prod_i(1-\tau_i w)^{-1}$ 的系数均非负且和为 $q_0/Q_s(1)$，相除可知直到该次的系数误差之和至多为 $Lq_0/(D Q_s(1))$。积分只会减小这些误差。最后的下取整再贡献至多 $L/D$。因此每段积分落在}
+\[
+ \left[I_0,\ I_0+2^{-L}+\frac{L+1}{D}
+             \left(1+\frac{q_0}{Q_s(1)}\right)\right].
+\]
+\bi{For precision parameter $k$ use $L=k+4$ and
+$D=2^{k+\ell(L)+5+\ell(A)-\ell(B)}$, where $A/B=q_0/Q_s(1)$
+in lowest terms and $\ell$ is bit length. Round each segment
+outwards on the $2^{-(k+5)}$ grid. Sum intervals exactly. These
+choices control the cost. The error proof holds for any positive
+$L,D$.}
+{精度参数为 $k$ 时用 $L=k+4$ 及 $D=2^{k+\ell(L)+5+\ell(A)-\ell(B)}$，其中 $A/B=q_0/Q_s(1)$ 为既约分数，$\ell$ 为二进制位数。各段向外舍入到步长 $2^{-(k+5)}$ 的网格，再精确相加。这些选择用于控制计算量。误差证明对任意正整数 $L,D$ 均成立。}
+
+\bi{For \eqref{eq:quad-p} subtract the upper integral to get a
+lower bound and vice versa. In \eqref{eq:quad-delta} the signs
+are positive. Evaluate the zero-field pressure using
+\eqref{eq:onsager} with at most 8192 terms and the bounds of
+Appendix~\ref{app:bernstein}. Intersect the resulting intervals for
+$\delta$ with the difference between the strong-field pressure and
+the zero-field interval and with the chord bounds in
+Proposition~\ref{prop:quad-pressure}. Adding back the zero-field
+interval gives an enclosure of $p$ to intersect with the strong-field
+one. For $b=1$ omit \eqref{eq:quad-delta}.}
+{在式\eqref{eq:quad-p}中减去积分上界得到下界，反之亦然。式\eqref{eq:quad-delta}中符号为正。按式\eqref{eq:onsager}及附录\ref{app:bernstein}的界，用至多 8192 项求零场压强。将所得 $\delta$ 区间与强场压强区间减去零场区间的结果及命题\ref{prop:quad-pressure}的弦线界取交。加回零场区间，所得 $p$ 的包围再与强场区间取交。$b=1$ 时略去式\eqref{eq:quad-delta}。}
+
+\subsection{\bi{Forty-six moments}{使用 46 阶矩}}\label{app:quad-table}
+\bi{Each entry is a strict rational upper bound on $E(1)$, before
+rounding any pressure integral. Both columns use the same moments.
+The first uses $b=\cos^2g$ from \eqref{eq:sector} when $q>1/2$
+and $b=1$ otherwise. The second uses the dyadic bounds in
+Appendix~\ref{app:walks}. A dash means that the upper rule has
+a pole at one.}
+{各项是 $E(1)$ 的严格有理上界，尚未加入压强积分的舍入误差。两列矩完全相同。第一列在 $q>1/2$ 时由式\eqref{eq:sector}取 $b=\cos^2g$，否则取 $b=1$。第二列用附录\ref{app:walks}的二进有理界。横线表示上界规则在$x=1$ 处有极点。}
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$q$&\bi{Degree bound}{仅用度数}&\bi{Path bound}{路径界}\\
+\midrule
+0.90&$2.226\cdot10^{-38}$&$1.689\cdot10^{-38}$\\
+0.80&$1.530\cdot10^{-22}$&$1.075\cdot10^{-22}$\\
+0.70&$9.626\cdot10^{-13}$&$5.834\cdot10^{-13}$\\
+0.60&$1.199\cdot10^{-5}$&$4.855\cdot10^{-6}$\\
+0.50&---&$0.55723$\\
+0.49&---&$1.946$\\
+0.47&---&$181.29$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The last two widths exceed one. Uniform coverage can coexist
+with a poor estimate near zero field. At $q=y=1/2$, the
+zero-field integral alone gives a width of about $0.001849$ for
+$\delta$. With the strong-field integral the pressure interval has
+width less than $1.88\cdot10^{-30}$. Using $k=176$ for
+\eqref{eq:quad-p}, and for the integral in \eqref{eq:quad-delta}
+adding three bits plus the bit-length difference of the numerator
+and denominator of $1/(1-x)$, gives the following outward bounds,}
+{最后两行的宽度大于一，覆盖全部正场仍可能在零场附近很不精确。在 $q=y=1/2$ 时，单用零场积分得到的 $\delta$ 区间宽约 $0.001849$。加入强场积分后，压强区间的宽度小于 $1.88\cdot10^{-30}$。式\eqref{eq:quad-p}取 $k=176$，式\eqref{eq:quad-delta}的积分再增加三位及 $1/(1-x)$ 分子与分母的二进制位数差，得到向外舍入的区间}
+\begin{align*}
+ 0.9621232479347455544079253381824
+   &<M<0.9621232479347455544079253383586,\\
+ 1.4034575706811078362240673016247
+   &<p<1.4034575706811078362240673016267 .
+\end{align*}
+\bi{At $q=9/10$, substitution of $x=1$ in the two rules gives}
+{当 $q=9/10$，在两套规则中代入 $x=1$ 得到}
+\[
+ \begin{aligned}
+ 1.249912981604049636623854907354595181&<\chi\\
+ &<1.249912981604049636623854907354595182 .
+ \end{aligned}
+\]
+\bi{The tests and the full intervals are in
+\texttt{check\_spectrum.py} and \texttt{output/checks/spectrum.json}.
+The pointwise widths above use unrounded rational endpoints.}
+{核验程序和更长的区间见 \texttt{check\_spectrum.py} 与 \texttt{output/checks/spectrum.json}。上述单点区间宽度使用十进制舍入前的有理端点计算。}

@@ -45,6 +45,13 @@ path tree as [Abért, Csikvári and Hubai, Theorem 2.2](https://arxiv.org/pdf/14
 signed determinant uses the inverse polynomials in this repository. It does
 not use a series estimate of the dimer singularity.
 
+[Baker](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.20.990)
+is an earlier reference for ferromagnetic Ising inequalities in a field.
+[Golub and Meurant](https://web.stanford.edu/class/cme335/sccm93-07.pdf)
+describe Gauss, Radau and Lobatto bounds. The proof here derives both
+rules for the law of the squared cosine, with endpoint support supplied
+separately by a zero-free sector.
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -72,3 +79,5 @@ Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文�
 体内与边界的协方差比较使用 Fortuin、Kasteleyn 和 Ginibre 的正关联不等式，以及 Lebowitz 所述的双副本方法证明的 GHS 三点不等式。正文在有限体积中给出所需版本的推导。
 
 匹配矩与根点闭游走的关系见 Abért、Csikvári 和 Hubai 的定理 2.2。Butera 与 Pernici 表 I 用于核对正方格二聚体密度的前 24 项。行列式使用仓库的反演多项式，不依赖该文对负活度奇点的级数估计。
+
+Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 Lobatto 求积界见 Golub 与 Meurant。文中对余弦平方的分布给出两套求积界的直接证明，支撑上界由无零扇形另行证明。

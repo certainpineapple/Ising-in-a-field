@@ -517,6 +517,30 @@ An optional search with NumPy, `python scripts/walk_gap.py --save build/walk_gap
 reproduced the saved bytes here. Other floating-point builds may return
 different witnesses. Use the rational verifier on any replacement.
 
+## Spectral quadrature
+
+```sh
+python scripts/test_spectrum.py -v
+python scripts/check_spectrum.py
+python scripts/positive_spectrum.py --q 1/2 --y 1/2 --places 35
+```
+
+Six tests passed. For a 25-atom distribution, both parity rules bracketed
+the known transform at four arguments for orders 1 through 16. A separate
+four-atom calculation compared integrated bounds against direct logarithms.
+Other tests exercised singular data, endpoint restrictions, table-free order
+5, monotonicity of the width, and intersections with the inverse and Schur
+enclosures. The program checks interiority before using the physical data.
+A user-supplied support bound needs independent justification.
+
+The [order-46 report](output/checks/spectrum.json) was regenerated and
+checked. Its seven uniform widths refer to the exact rules before integration
+rounding. For q = y = 1/2 the computed pressure enclosure has width below
+1.88e-30 after intersection. At q = 9/10 the susceptibility is bracketed
+between consecutive decimal grid points of spacing 1e-36. For q at most 1/2
+the degree-only comparison uses the full support and has no finite uniform
+width by this test.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -591,6 +615,11 @@ references. The rendered pages matched in full.
 A clean clone of `ce05777` passed the concordance, four first-zero tests
 and five graph calculations. Both editions had 418 labels and 33 references.
 All pages of both rebuilt manuscripts matched the published renderings.
+
+The clone check on `1a0182a` flagged three source line links after a
+formatting edit. The corrected checkout `dc313a4` passed the concordance,
+four walk tests and the determinant and path calculations. Its two PDF
+editions matched at every rendered page, with 438 labels and 35 references.
 
 ## Concordance
 
@@ -677,5 +706,9 @@ mathematical correctness of a proof.
 独立检出 `ce05777` 后通过对照表、四项首零点测试和五组图计算。两版均为 418 个标签、33 条文献，逐页渲染一致。
 
 路径树的四项测试通过。两列局部计数直接核对到 9 阶，三组温度下的两种谱矩计算一致到 46 阶。从 Butera 和 Pernici 表 I 另行提取的 24 个二聚体系数逐项一致，仓库程序离线核对摘要。该外部表未核对后续阶数。[核验报告](output/checks/walks.json)含 976 位负行列式。上界单独使用 6314 个路径类型，七组正耦合各用 248 个类型。所有分母、符号和向外舍入均用有理算术检验。另用 NumPy 搜索得到与保存文件逐字节相同的向量，跨平台复算以有理不等式为准。
+
+独立检出 `1a0182a` 时发现排版后有三处源码行号偏移。修订版 `dc313a4` 通过对照表、四项游走测试与行列式和路径复算。两版均为 438 个标签、35 条文献，逐页渲染一致。
+
+谱求积六项测试通过，含 25 原子分布的 1 至 16 阶两套规则、四原子分布的分段积分与独立对数比较、奇异矩、端点、无表 5 阶、相对宽度单调性以及与反演和 Schur 区间取交。[46 阶报告](output/checks/spectrum.json)给出七组温度的全场界及两个单点例子。全场宽度针对精确求积，单点结果另含向外舍入。外部输入的支撑上界需独立证明。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

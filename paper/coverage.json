@@ -584,6 +584,18 @@
     ],
     "scope": "Finite path memory, convergence at zero coupling and seven certified support bounds. / 有限路径记忆、零耦合收敛与七组谱支撑界。"
   },
+  "221": {
+    "state": "integrated",
+    "targets": [
+      "lem:interior",
+      "thm:quadrature",
+      "prop:quad-width",
+      "prop:quad-pressure",
+      "app:quad",
+      "app:quad-table"
+    ],
+    "scope": "Extremal rational rules for a moment class, field-uniform widths and rounded pressure integration. / 矩约束下的极值有理求积、全场相对宽度及压强积分舍入。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
