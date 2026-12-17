@@ -1,0 +1,232 @@
+\section{\bi{A rational table for temperature and field}{温度与外场共用的有理数表}}\label{sec:bernstein}
+\bi{Return to $K,h>0$ and the tails $\ell_n$ of
+Theorem~\ref{thm:majority}. Put $s=1-q$, $u=s/q$ and
+$B_{N,r}(s)=\binom Nr s^r(1-s)^{N-r}$, with zero for out-of-range
+indices. The following table separates the choice of a row, which
+uses the field, from sampling its column, which uses the coupling.}
+{回到 $K,h>0$ 和定理\ref{thm:majority}中的尾概率 $\ell_n$。置 $s=1-q$、$u=s/q$ 及 $B_{N,r}(s)=\binom Nr s^r(1-s)^{N-r}$，越界指标的值为零。下表把用外场选择行号和用耦合强度抽取列号分开。}
+
+\begin{theorem}\label{thm:bernstein}
+\bi{There is a unique rational table with $\gamma_{0,0}=1$ and}
+{存在唯一的有理数表满足 $\gamma_{0,0}=1$ 和}
+\begin{equation}\label{eq:bernstein-table}
+ \ell_n=\sum_{r=0}^{4n} B_{4n,r}(s)\gamma_{n,r},\qquad
+ \lambda_{n,r}=\binom{2n}n\binom{4n}r\gamma_{n,r}\in\mathbb Z_{\ge0}.
+\end{equation}
+\bi{For $n\ge1$ the row is nondecreasing. Its entries equal zero
+exactly for $r<n$ and one exactly for $r>4n-4$. Moreover}
+{对 $n\ge1$，每行非降。取零恰在 $r<n$，取一恰在 $r>4n-4$。此外}
+\begin{equation}\label{eq:bernstein-elevate}
+ \gamma_{n,r}\le \widehat\gamma_{n-1,r}:=
+ \binom{4n}r^{-1}\sum_{j=0}^4\binom4j\binom{4n-4}{r-j}\gamma_{n-1,r-j}.
+\end{equation}
+\bi{Terms with invalid indices are omitted. The first two rows after the initial one are}
+{省略越界项。初始行之后的两行为}
+\[
+ (0,1,1,1,1),\qquad(0,0,2/3,19/21,103/105,1,1,1,1).
+\]
+\end{theorem}
+\begin{proof}
+\bi{Compute at the origin on a square torus large enough for order
+$n$ to stabilize as in Theorem~\ref{thm:majority}. Apply
+Theorem~\ref{thm:replica-polynomials} and
+Corollary~\ref{cor:replica-integers} to $F_0$. They give}
+{在足以使第 $n$ 阶稳定的正方环面原点计算，如定理\ref{thm:majority}。对 $F_0$ 使用定理\ref{thm:replica-polynomials}和推论\ref{cor:replica-integers}，得到}
+\[
+ \sum_r\lambda_{n,r}u^r=4^n(1+u)^{4n}a_n .
+\]
+\bi{The right side has nonnegative integral coefficients supported
+between degrees $n$ and $4n$. Dividing by
+$\binom{2n}n(1+u)^{4n}$ gives \eqref{eq:bernstein-table}, and uniqueness
+follows by reading off the powers of $u$. Differentiation and
+$\partial_K s=2q$ give}
+{右边只在 $n$ 至 $4n$ 次有可能非零，系数为非负整数。除以 $\binom{2n}n(1+u)^{4n}$ 得到式\eqref{eq:bernstein-table}，按 $u$ 取系数得唯一性。利用 $\partial_K s=2q$ 求导得}
+\[
+ q^{-4n}\partial_K\ell_n
+ =8n\sum_{r=0}^{4n-1}\binom{4n-1}r
+     (\gamma_{n,r+1}-\gamma_{n,r})u^r .
+\]
+\bi{The left side has nonnegative coefficients by summing the
+bond derivatives $B_{0;e}$ on the same torus and dividing by
+$\beta_n$. The stabilized coefficients are polynomial identities
+in $q$, so their derivatives also stabilize. This proves monotonicity.
+The singleton contribution to $\partial_K a_n$ in the proof of
+Theorem~\ref{thm:majority} is at least
+$q^4((1-q^4)/2)^{n-1}/(n-1)!$. Integrating from $K=0$ forces the
+first nonzero entry to occur at $r=n$.}
+{左边由同一环面上的键导数 $B_{0;e}$ 求和再除以 $\beta_n$ 得到，故系数非负。系数稳定是关于 $q$ 的多项式恒等式，其导数也稳定。这就证明了行单调性。定理\ref{thm:majority}证明中，单点分量对 $\partial_K a_n$ 的贡献至少为 $q^4((1-q^4)/2)^{n-1}/(n-1)!$。从 $K=0$ 积分，首个非零位置必为 $r=n$。}
+
+\bi{For the other endpoint put $X=e^{-2h}$. For every fixed
+activity order through $n$, a nonempty minus set in a sufficiently
+large torus lifts component by component to the plane. Its boundary
+has at least four edges, with equality only for a singleton, by
+counting two edges for each occupied row and column of each
+component. Thus the pressure correction $p-2K-h$ has $q^4$ term
+$Xq^4$ and no lower terms. Indeed the logarithm of the partition
+sum first changes at the same order and the number of singletons
+is the volume. Differentiating in $h$ gives, coefficientwise
+through $x^n$,}
+{对另一端点令 $X=e^{-2h}$。固定活度阶数至 $n$，在充分大的环面上非空负点集的每个连通分量都可提升到平面。每个分量占据的每行和每列各给出两条边界边，故边界至少四条边，等号仅见于单点。因此压强修正 $p-2K-h$ 的 $q^4$ 项为 $Xq^4$，没有更低次的项。配分和的对数在相同阶数首次变化，而单点的个数就是体积。对 $h$ 求导，在 $x^n$ 阶以内逐项有}
+\[
+ \frac Mt=(1-x)^{-1/2}-2q^4 X(1-x)^{-1/2}+O(q^6).
+\]
+\bi{Since $X=(x/4)(1+X)^2$ starts with $x/4$ and has nonnegative
+coefficients, $1-\ell_n$ starts with a strictly positive term
+of order $q^4$ for every $n\ge1$. The expansion in
+$B_{4n,4n-j}(1-q)$ is triangular at $q=0$. This proves both
+statements about the last entries. To compare rows use}
+{由于 $X=(x/4)(1+X)^2$ 从 $x/4$ 开始且系数非负，每个 $n\ge1$ 的 $1-\ell_n$ 都从严格为正的 $q^4$ 项开始。用 $B_{4n,4n-j}(1-q)$ 展开时，在 $q=0$ 处是三角关系。这就确定了行末取一的范围。比较相邻两行时用}
+\[
+ (2n-1)\beta_{n-1}(\ell_{n-1}-\ell_n)=[x^n]\chi
+ =\sum_j[x^n]U_{0j}.
+\]
+\bi{Multiply by $q^{-4n}$. The covariance polynomials on the
+torus have nonnegative coefficients in $u$, and only graph
+distances below $n$ occur by \eqref{eq:replica-U}. Multiplying
+the preceding row by $(s+q)^4$ to bring its degree to $4n$ gives
+precisely \eqref{eq:bernstein-elevate}. For a direct evaluation
+\eqref{eq:inverse-moments} also gives, with $v=u(2+u)$,}
+{乘以 $q^{-4n}$。环面上协方差多项式关于 $u$ 的系数非负，由式\eqref{eq:replica-U}只涉及图距离小于 $n$ 的点。把前一行乘以 $(s+q)^4$ 升到 $4n$ 次，恰得式\eqref{eq:bernstein-elevate}。直接计算时，取 $v=u(2+u)$，由式\eqref{eq:inverse-moments}还得}
+\begin{equation}\label{eq:bernstein-lambda}
+ \sum_r\lambda_{n,r}u^r=v^n[z^n]\mathcal B(z,v)^{2n}.
+\end{equation}
+\bi{In particular $B_1(v)=2+v$ and $B_2(v)=1$ give the two
+polynomials $2v(2+v)$ and $v^2(28+24v+6v^2)$. Substituting
+$v=2u+u^2$ and dividing by the binomial factors gives the two
+rows displayed above.}
+{特别地，用 $B_1(v)=2+v$、$B_2(v)=1$ 得到两个多项式 $2v(2+v)$ 和 $v^2(28+24v+6v^2)$。代入 $v=2u+u^2$ 并除以二项因子即得上列两行。}
+\end{proof}
+
+\begin{proposition}\label{prop:bernstein-sampling}
+\bi{Given $n$, sample $R_n$ from the binomial law with parameters
+$4n,s$ and then a bit $I_n$ with success probability $\gamma_{n,R_n}$.
+Independently choose $N$ and $L$ with distributions}
+{给定 $n$，抽取二项分布 $R_n\sim\mathrm{Bin}(4n,s)$，再以概率 $\gamma_{n,R_n}$ 令随机位 $I_n$ 为一。独立抽取行号 $N,L$，分布为}
+\[
+ \Pr(N=n)=t\beta_n x^n\quad(n\ge0),\qquad
+ \Pr(L=n)=\frac{\beta_n x^n}{2n b(h)}\quad(n\ge1),
+ \qquad b(h)=\log(1+e^{-2h}).
+\]
+\bi{Then the field observables and expected row numbers satisfy}
+{则场观测量与期望行号满足}
+\begin{align}
+ M&=\Pr(I_N=1),& p&=2K+h+b(h)\Pr(I_L=0),\label{eq:bernstein-bits}\\
+ \mathbb E N&=\frac{x}{2t^2},&\mathbb E L&=\frac{1/t-1}{2b(h)}.\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+\bi{The binomial sum is $\sum\beta_n x^n=1/t$. Integrating
+$(1/\sqrt{1-x}-1)/(2x)$ from zero to $x$ gives
+$\sum_{n\ge1}\beta_n x^n/(2n)=\log(2/(1+t))=b(h)$.
+These identities normalize the two distributions. Apply
+$x\partial_x$ to their unnormalized series for the means.
+By \eqref{eq:bernstein-table}, $\mathbb E I_n=\ell_n$. Substitution
+in \eqref{eq:moment-response} and in
+$p=2K+\log(2\cosh h)-\sum_{n\ge1}a_n x^n/(2n)$ proves the two
+expectation formulas. One may equivalently set $I_n=\mathbf1_{R_n\ge J_n}$
+for an independent threshold with $\Pr(J_n\le r)=\gamma_{n,r}$,
+which exists by row monotonicity.}
+{二项级数给出 $\sum\beta_n x^n=1/t$。将 $(1/\sqrt{1-x}-1)/(2x)$ 从零积到 $x$，得 $\sum_{n\ge1}\beta_n x^n/(2n)=\log(2/(1+t))=b(h)$。这就验证了两个分布的归一化。对未归一的级数作用 $x\partial_x$ 即得均值。由式\eqref{eq:bernstein-table}有 $\mathbb E I_n=\ell_n$。代入式\eqref{eq:moment-response}及 $p=2K+\log(2\cosh h)-\sum_{n\ge1}a_n x^n/(2n)$ 即证两个期望公式。也可独立抽取满足 $\Pr(J_n\le r)=\gamma_{n,r}$ 的阈值，取 $I_n=\mathbf1_{R_n\ge J_n}$。逐行单调性保证了阈值分布的存在。}
+
+\bi{At fixed positive field, the two row probabilities are bounded
+by a constant times $x^n$, with $x<1$. Thus the expected algebraic
+work for a row of cost $O((1+n)^d\exp(C\sqrt n))$ is finite by
+the root test. Theorems~\ref{thm:sweep} and \ref{thm:regenerate}
+supply this order of work, with only polynomial overhead for
+\eqref{eq:trig-moments} and the binomial transform. This counts
+the generation of the coefficients for one draw, allowing sampling
+with prescribed real probabilities. A single bit has sampling
+variance. The identities specify its expectation.}
+{固定正场时两种行号分布的概率均被常数乘 $x^n$ 控制，且 $x<1$。由根值判别，单行代数计算量为 $O((1+n)^d\exp(C\sqrt n))$ 时，期望计算量有限。定理\ref{thm:sweep}和\ref{thm:regenerate}给出这一计算量，式\eqref{eq:trig-moments}及二项变换只增加多项式开销。此处计算的是一次抽样所需的系数生成代价，允许按规定的实数概率抽样。单个随机位有抽样方差，恒等式确定的是其期望。}
+\end{proof}
+
+\paragraph{\bi{Certified truncation.}{截断区间。}}
+\bi{Suppose $D\le M_0$ and rows through $a$ are known. In the
+magnetization sum bound $\ell_n$ between $D$ and $\ell_a$ for
+$n>a$. By \eqref{eq:majority-kernels} the interval has width
+$(\ell_a-D)(1-G_{a+1}(t))$. In the sum for $p-2K-h$ let
+$w=\beta_{a+1}x^{a+1}/(2(a+1))$. The first omitted term gives
+the lower tail bound $(1-\ell_a)w$, while the upper bound is
+$(1-D)w/t^2$ because the successive weight ratio is at most $x$.}
+{设 $D\le M_0$ 且已知至第 $a$ 行。在磁化和式中，对 $n>a$ 用 $D$ 与 $\ell_a$ 夹住 $\ell_n$。由式\eqref{eq:majority-kernels}得区间宽度为 $(\ell_a-D)(1-G_{a+1}(t))$。在 $p-2K-h$ 的和式中记 $w=\beta_{a+1}x^{a+1}/(2(a+1))$。首个未计项给出尾部下界 $(1-\ell_a)w$，又因相邻权重比至多为 $x$，尾部上界为 $(1-D)w/t^2$。}
+
+\begin{proposition}\label{prop:bernstein-survival}
+\bi{A single sequence of independent trials, with four trials of
+success probability $s$ per step and auxiliary independent uniforms,
+produces a stopping time $T$ with law $\pi_K$ from
+\eqref{eq:majority-masses}. Moreover, writing
+$f(s)=M_0(-\tfrac12\log(1-s))$ with the continuous endpoint
+values $f(0)=0$, $f(1)=1$, one has}
+{每步作四次成功率为 $s$ 的独立试验，另用独立均匀随机数，可构造出停时 $T$，其分布为式\eqref{eq:majority-masses}中的 $\pi_K$。此外，记 $f(s)=M_0(-\tfrac12\log(1-s))$，端点取连续值 $f(0)=0$、$f(1)=1$，则}
+\[
+ \lim_{n\to\infty}\max_{0\le r\le4n}
+       |\gamma_{n,r}-f(r/(4n))|=0 .
+\]
+\end{proposition}
+\begin{proof}
+\bi{Use $R_n$ for the cumulative number of successes. Start alive.
+If alive on entry to step $n$, retain the sample with probability
+$\gamma_{n,R_n}/\widehat\gamma_{n-1,R_n}$, taking zero for a
+zero denominator. Stop at the first rejection, setting $T=\infty$
+if there is none. Formula \eqref{eq:bernstein-elevate} makes this
+a valid probability. Convolution of the surviving mass at step
+$n-1$ with $B_{4,j}$ gives
+$B_{4n,r}\widehat\gamma_{n-1,r}$ before selection. Thus induction
+from $n=0$ gives}
+{令 $R_n$ 为累计成功次数。初始时存活。若进入第 $n$ 步时仍存活，则以概率 $\gamma_{n,R_n}/\widehat\gamma_{n-1,R_n}$ 保留，分母为零时取零。首次被拒绝时停止，若从未停止则 $T=\infty$。由式\eqref{eq:bernstein-elevate}所用概率合法。把第 $n-1$ 步的存活质量与 $B_{4,j}$ 卷积，得筛选前质量 $B_{4n,r}\widehat\gamma_{n-1,r}$。因此从 $n=0$ 归纳得}
+\[
+ \Pr(T>n,R_n=r)=B_{4n,r}(s)\gamma_{n,r}.
+\]
+\bi{Summing gives $\Pr(T>n)=\ell_n$, including
+$\Pr(T=\infty)=\lim_n\ell_n=M_0$ by the majority law. The
+polynomials $\ell_n(s)$ decrease pointwise to $f$ on the closed
+interval, by the same law and the endpoint entries. The limit is
+continuous by the spontaneous magnetization formula. Dini's theorem
+therefore gives uniform convergence. For $p=r/(4n)$ sample instead
+at $p\pm\epsilon$ where these lie in the interval. The binomial
+fraction has variance at most $1/(16n)$, so by row monotonicity and
+Chebyshev's inequality}
+{求和得 $\Pr(T>n)=\ell_n$，由多数规则知 $\Pr(T=\infty)=\lim_n\ell_n=M_0$。结合端点取值，多项式 $\ell_n(s)$ 在闭区间上逐点递减到 $f$。由自发磁化公式，极限连续。故 Dini 定理给出一致收敛。令 $p=r/(4n)$，分别在落入区间的 $p\pm\epsilon$ 处抽样。二项成功比例的方差至多为 $1/(16n)$，故由行单调性及切比雪夫不等式，}
+\[
+ \ell_n(p-\epsilon)-\frac1{16n\epsilon^2}
+ \le\gamma_{n,r}\le
+ \ell_n(p+\epsilon)+\frac1{16n\epsilon^2}.
+\]
+\bi{Use zero or one for a missing bound. Take $n$ to infinity
+and then $\epsilon$ to zero, using uniform continuity of $f$.}
+{缺少的界直接用零或一代替。先令 $n$ 趋于无穷，再令 $\epsilon$ 趋零，利用 $f$ 的一致连续性即可。}
+\end{proof}
+
+\begin{corollary}\label{cor:bernstein-response}
+\bi{With the temperature derivative at fixed dimensionless field,}
+{固定无量纲场作温度方向求导，有}
+\begin{equation}\label{eq:bernstein-response}
+ \chi^2+\frac{s}{4q}(\partial_K M)^2\le
+ \frac{2x}{t^2}\left(M(1-M)-\mathbb E[\gamma_{N,R_N}(1-\gamma_{N,R_N})]\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{The logarithmic derivatives of the joint mass of $(N,R_N)$ are}
+{联合分布 $(N,R_N)$ 的对数导数为}
+\[
+ S_K=2(R_N-4Ns)/s,\qquad S_h=x/t-2tN.
+\]
+\bi{Both have mean zero. Since $\mathbb E(S_K\mid N)=0$ they
+are orthogonal. The generating function
+$\mathbb E z^N=t/\sqrt{1-xz}$ gives $\operatorname{Var}N=x/(2t^4)$
+by two derivatives at one. Conditional binomial variance gives}
+{两者均值为零，且因 $\mathbb E(S_K\mid N)=0$ 而正交。对生成函数 $\mathbb E z^N=t/\sqrt{1-xz}$ 在一处求两次导数得 $\operatorname{Var}N=x/(2t^4)$。再用条件二项方差得}
+\[
+ \mathbb E S_h^2=2x/t^2,\qquad
+ \mathbb E S_K^2=16q\,\mathbb E N/s=8qx/(st^2).
+\]
+\bi{Write $G=\gamma_{N,R_N}$. Differentiating $\mathbb E G=M$
+gives $\partial_K M=\mathbb E(GS_K)$ and $\chi=\mathbb E(GS_h)$,
+since the scores grow at most linearly in $N$ and the row law has
+locally uniform exponential tails. Apply Bessel's inequality to
+$G-M$ with the two normalized scores. Its squared norm is
+$\mathbb E G^2-M^2=M(1-M)-\mathbb E[G(1-G)]$. This proves the
+bound, which remains valid if the subtracted expectation is
+replaced by any lower bound such as a partial sum or zero.}
+{记 $G=\gamma_{N,R_N}$。对 $\mathbb E G=M$ 求导，得 $\partial_K M=\mathbb E(GS_K)$、$\chi=\mathbb E(GS_h)$，因为对数导数至多按 $N$ 线性增长，而行号分布局部一致具有指数尾。用两个归一化后的对数导数对 $G-M$ 应用 Bessel 不等式。其范数平方为 $\mathbb E G^2-M^2=M(1-M)-\mathbb E[G(1-G)]$。这就证明了所述不等式。被减的期望可换成任一下界，如部分和或零。}
+\end{proof}

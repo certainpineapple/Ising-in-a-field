@@ -77,6 +77,14 @@ obstructions. The project does not claim a closed-form solution of the general f
   also give a [critical construction](paper/sections/critical_field.tex) that converges
   in relative error over all positive fields. Its [order-46 sign tests](output/checks/field_series.json)
   certify the shape of the approximants. Their error at that order is unknown.
+- The [Bernstein coefficients](paper/sections/bernstein.tex) give a
+  temperature-independent [integer table](data/bernstein46.json) of sampling weights.
+  [Deletion ratios](paper/sections/pressure_correlation.tex) bound correlations in
+  each lattice direction. A [double-cover argument](paper/sections/covers.tex)
+  bounds the infinite-volume pressure and magnetization from
+  [one square torus](paper/sections/torus.tex). The
+  [two examples](output/checks/response_laws.json) compare these bounds with
+  the table at order 46.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -167,6 +175,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [零场协方差界](paper/sections/clustering.tex)控制非临界温度下的[独立格点复场扰动](paper/sections/pinning.tex)。对有序相的[全正边界方盒](paper/sections/surface.tex)，最近复场零点乘以盒长后趋向负实轴上的表面能常数。
 
 [非临界场的多项式滤波](paper/sections/field_filter.tex)给出按阶数平方根指数衰减的误差界。[大阶矩估计](paper/sections/moment_limits.tex)还给出[临界构造](paper/sections/critical_field.tex)，证明在整个正场范围相对误差一致趋于零。[46 阶证书](output/checks/field_series.json)核验了三条近似曲线的形状，这一阶与真值的误差仍未知。
+
+[伯恩斯坦系数](paper/sections/bernstein.tex)把温度与场的依赖分开，抽样权重可由[整数表](data/bernstein46.json)恢复。[删点比](paper/sections/pressure_correlation.tex)给出各方向的关联界。[二重覆盖](paper/sections/covers.tex)把[单个正方环面](paper/sections/torus.tex)的结果转为无限平面区间。[两组算例](output/checks/response_laws.json)可与 46 阶抽样表的区间直接对照。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

@@ -771,6 +771,45 @@
     ],
     "scope": "Unique majority law with strict weights, stochastic ordering, response signs and tails at every temperature. / 所有温度下的唯一多数规则分布、严格正权重、随机序、响应符号和余项。"
   },
+  "237": {
+    "state": "integrated",
+    "targets": [
+      "thm:bernstein",
+      "prop:bernstein-sampling",
+      "prop:bernstein-survival",
+      "cor:bernstein-response"
+    ],
+    "scope": "Rational coordinates, order elevation, two sampling laws, survival and a joint response inequality. / 有理坐标、升阶、两种抽样律、存活概率与联合响应不等式。"
+  },
+  "238": {
+    "state": "integrated",
+    "targets": [
+      "lem:pressure-delete",
+      "thm:pressure-correlation",
+      "cor:pressure-decay",
+      "cor:pressure-chi"
+    ],
+    "scope": "Pressure factor in every displacement, directional decay in the logarithmic field variable and a susceptibility bound. / 各位移关联中的压强因子、对数场变量中的方向衰减与磁化率界。"
+  },
+  "239": {
+    "state": "integrated",
+    "targets": [
+      "thm:cover-ratio",
+      "eq:cover-root",
+      "cor:cover-pressure"
+    ],
+    "scope": "Ratio comparison for towers of double covers. Rooted comparison below the two-cycle threshold only, leaving the general cases open. / 二重覆盖复合的比值比较。单点比较限于双圈阈值以下，一般情形未解决。"
+  },
+  "240": {
+    "state": "integrated",
+    "targets": [
+      "lem:torus-zero",
+      "thm:torus-error",
+      "eq:torus-p",
+      "eq:torus-M"
+    ],
+    "scope": "Single-square enclosures, zero-field twist selection and leading strong-field error. / 单个方形环面的区间、零场扭转符号选择与强场误差首项。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

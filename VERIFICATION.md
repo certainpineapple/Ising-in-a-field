@@ -661,6 +661,46 @@ The 46th-order sign proof checks 46, 44 and 42 prefix inequalities and a
 single strict lower bound per tail. The amplitude intervals apply to the
 three approximants.
 
+## Bernstein probabilities, covariances and covers
+
+```sh
+python scripts/test_response_laws.py
+python scripts/check_response_laws.py
+python scripts/bernstein_law.py --fresh --n 6
+python scripts/torus_error.py --L 5 --q 4/5 --X 9/10
+```
+
+The 15 tests passed. The polynomial checks include 144 two-copy identities.
+The nonzero counts for the site response, covariance, bond disagreement
+times two and the bond derivatives are 104, 111, 86 and 257 for the
+triangle at degree four, and 221, 158, 179 and 692 for the four-cycle
+at degree three. The calculation uses the variable x/4 and independent
+bond parameters. A fresh sweep also gave the first six nonconstant rows.
+
+The [integer table](data/bernstein46.json) stores one list per n starting
+at zero. Divide entry r by the product of the central binomial coefficient
+at 2n and the binomial coefficient at (4n,r) to get the probability.
+Both transforms from the related pressure and inverse tables matched all
+4,371 entries. The [report](output/checks/response_laws.json) checks
+onsite and nearest-neighbor factors and susceptibility through order 46
+at four q values. For each q, direct enumeration of supports of at most
+four minus spins on the eight by eight torus checked six displacements
+at order four, using translations to fix one of the minus spins.
+
+Twisted cycles of lengths 3, 4 and 5 passed through degree 30. For two
+triangles linked by a single edge the same finite check passed. The rooted
+theorem for this last example covers only degrees below six. Tests at
+higher degrees leave the general rooted comparison open.
+
+The zero-field product with the parity change was compared numerically
+with exact traces for four q values and four sizes at 80 decimal digits.
+Each relative discrepancy was below 1e-65. An additional direct spin sum
+checked the three by three torus at two nonzero fields. For the two size-five
+examples the program bounds the Onsager series with at most 8,192 terms,
+bisects roots to 84 binary places, and rounds the final intervals outwards.
+In both examples the two methods give intersecting plane enclosures.
+The finite-graph checks alone would not imply such enclosures.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -760,6 +800,10 @@ pages rendered identically, with 554 shared labels and 41 references.
 A clean clone of `ad19d30` passed both builds, all four plus-boundary
 tests and the concordance. All 166 English and 160 Chinese pages rendered
 identically, with 584 shared labels and 48 references.
+
+A clean clone of `b93ad3b` passed both builds, the concordance, four field
+tests and the field-series report. All 175 English and 169 Chinese pages
+rendered identically, with 609 shared labels and 48 references.
 
 ## Concordance
 
@@ -870,5 +914,11 @@ mathematical correctness of a proof.
 从远端独立检出 `ad19d30` 后通过两份编译、四项正边界测试和记录对照。英文 166 页与中文 160 页渲染一致，共有 584 个标签和 48 条参考文献。
 
 全场逼近通过四项测试，覆盖两个温度的六阶重建、二项权重、差分恒等式、47 个反演矩、压强和、六个积分，以及三条临界曲线各四个外场上的求导。[复算报告](output/checks/field_series.json)分别给出 32 位精度的充分阶数、三组 46 阶有理区间解、16 至 46 阶的数值比较。没有生成充分阶数处的多项式。符号证明依次核对了 46、44、42 个有限项和各自无穷尾部的统一下界。振幅区间只适用于近似式。
+
+从远端独立检出 `b93ad3b` 后通过两份编译、记录对照、四项全场测试和结果重建。英文 175 页与中文 169 页渲染一致，共有 609 个标签和 48 条参考文献。
+
+抽样、关联和覆盖共通过 15 项测试，含 144 个双副本多项式恒等式、三角形四阶与四边形三阶的逐键插值、从头生成六阶及低阶存活概率。两种变换复现了[有理权重表](data/bernstein46.json)的全部 4371 个整数，两张输入表有关联。四个温度的原点及最近邻关联与磁化率下界检至 46 阶，各取六个位移用八阶方形环面直接复核至四阶。[复算报告](output/checks/response_laws.json)还含零场频率界和两组五阶正方环面算例。两种方法给出的平面区间均有交集。
+
+带负接缝的三、四、五边形及由一条边连接的两个负三角形逐项检至 30 阶。最后一例的单点定理只覆盖第 6 阶以下。零场奇偶公式另在四个温度、四个尺寸上用 80 位十进制精度比较整数转移迹，相对差均小于 1e-65。非零场下另对两组参数枚举了三阶方形环面的所有自旋。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

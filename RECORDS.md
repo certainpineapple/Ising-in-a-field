@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 71 |
+| Derivation in manuscript / 已收入推导 | 75 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 225 |
+| Pending treatment / 待整理 | 221 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -314,10 +314,10 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | --- | --- | --- | --- |
 | 235 | 任意有限铁磁图在强场端的逐项关联不等式 | Derivation in manuscript / 已收入推导 | [thm:replicas](paper/sections/replicas.tex#L31) [eq:replica-U](paper/sections/replicas.tex#L106) [eq:replica-B](paper/sections/replicas.tex#L109) [cor:replica-powers](paper/sections/replicas.tex#L181) [thm:replica-polynomials](paper/sections/replicas.tex#L197) [cor:replica-integers](paper/sections/replicas.tex#L268) Finite-graph response, deletion and bond monotonicity order by order. Multivariate degree bounds and regular-graph integrality. / 有限图响应、删点比和耦合的逐阶单调性，多变量次数界与正则图整性。 |
 | 236 | 所有温度的磁化正权展开及其权重分布 | Derivation in manuscript / 已收入推导 | [lem:majority-kernels](paper/sections/majority.tex#L15) [thm:majority](paper/sections/majority.tex#L51) [eq:majority-lower](paper/sections/majority.tex#L74) [cor:majority-sign](paper/sections/majority.tex#L157) [prop:majority-tail](paper/sections/majority.tex#L175) Unique majority law with strict weights, stochastic ordering, response signs and tails at every temperature. / 所有温度下的唯一多数规则分布、严格正权重、随机序、响应符号和余项。 |
-| 237 | 用一张与温度、场均无关的有理数表计算实场磁化与压强 | Pending treatment / 待整理 |   |
-| 238 | 压强增量控制任意方向的两点关联衰减 | Pending treatment / 待整理 |   |
-| 239 | 二重覆盖的强场系数比较与压强修正 | Pending treatment / 待整理 |   |
-| 240 | 借助零场解控制一个正方环面的实场压强误差 | Pending treatment / 待整理 |   |
+| 237 | 用一张与温度、场均无关的有理数表计算实场磁化与压强 | Derivation in manuscript / 已收入推导 | [thm:bernstein](paper/sections/bernstein.tex#L9) [prop:bernstein-sampling](paper/sections/bernstein.tex#L100) [prop:bernstein-survival](paper/sections/bernstein.tex#L153) [cor:bernstein-response](paper/sections/bernstein.tex#L200) Rational coordinates, order elevation, two sampling laws, survival and a joint response inequality. / 有理坐标、升阶、两种抽样律、存活概率与联合响应不等式。 |
+| 238 | 压强增量控制任意方向的两点关联衰减 | Derivation in manuscript / 已收入推导 | [lem:pressure-delete](paper/sections/pressure_correlation.tex#L9) [thm:pressure-correlation](paper/sections/pressure_correlation.tex#L41) [cor:pressure-decay](paper/sections/pressure_correlation.tex#L116) [cor:pressure-chi](paper/sections/pressure_correlation.tex#L155) Pressure factor in every displacement, directional decay in the logarithmic field variable and a susceptibility bound. / 各位移关联中的压强因子、对数场变量中的方向衰减与磁化率界。 |
+| 239 | 二重覆盖的强场系数比较与压强修正 | Derivation in manuscript / 已收入推导 | [thm:cover-ratio](paper/sections/covers.tex#L21) [eq:cover-root](paper/sections/covers.tex#L33) [cor:cover-pressure](paper/sections/covers.tex#L137) Ratio comparison for towers of double covers. Rooted comparison below the two-cycle threshold only, leaving the general cases open. / 二重覆盖复合的比值比较。单点比较限于双圈阈值以下，一般情形未解决。 |
+| 240 | 借助零场解控制一个正方环面的实场压强误差 | Derivation in manuscript / 已收入推导 | [lem:torus-zero](paper/sections/torus.tex#L8) [thm:torus-error](paper/sections/torus.tex#L124) [eq:torus-p](paper/sections/torus.tex#L134) [eq:torus-M](paper/sections/torus.tex#L140) Single-square enclosures, zero-field twist selection and leading strong-field error. / 单个方形环面的区间、零场扭转符号选择与强场误差首项。 |
 | 241 | 不用预存系数的局部正项递推 | Pending treatment / 待整理 |   |
 | 242 | 从饱和磁化出发的删边方程及全实场可解性 | Pending treatment / 待整理 |   |
 | 243 | 逐键凸性、独立稀释及压强和磁化的误差 | Pending treatment / 待整理 |   |

@@ -98,6 +98,15 @@ The lattice prediction in [Caselle and Hasenbusch, Table 8](https://arxiv.org/pd
 is a comparison only. The disordered spectral support argument uses
 [Ott, Corollary 1.4](https://arxiv.org/pdf/1905.12928#page=5).
 
+[Ott, Theorem 1.2](https://arxiv.org/pdf/1810.06869#page=2) supplies existence
+and positivity of the directional inverse correlation length. The double-cover
+expansion, real-field comparison and the separate coefficient questions are
+in [Watanabe, Theorems 4.2 and 6.9 and Section 12](https://arxiv.org/pdf/2612.02542#page=135).
+The ratio argument covers compositions of two-sheeted lifts. Its rooted
+consequence has a cycle restriction. For torus bounds we use the
+[zero-field products of Ivashkevich, Izmailian and Hu, equations (3)–(5)](https://arxiv.org/pdf/cond-mat/0102470#page=3),
+tracking the sign of the zero mode across the transition in the proof.
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -139,3 +148,5 @@ Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 L
 缩放零点使用 [Kotecký 和 Medveď 命题 2.1、定理 3.2 和式 (3.9)](https://www.cts.cuni.cz/~kotecky/publ/KM.pdf#page=7)中的实场极限。该文采用负边界。本文先翻转自旋并将场乘以逆温，再研究复场。取极限时固定缩放后的场。
 
 临界磁化构造的实轴渐近输入见 [Camia、Jiang 与 Newman 定理 4](https://arxiv.org/pdf/1709.00582#page=4)。[Caselle 和 Hasenbusch 表 8](https://arxiv.org/pdf/hep-th/9911216#page=42)中的晶格预言只供数值比较。无序相的谱支撑论证用到 [Ott 推论 1.4](https://arxiv.org/pdf/1905.12928#page=5)。
+
+方向逆关联长度的存在性和正性见 [Ott 定理 1.2](https://arxiv.org/pdf/1810.06869#page=2)。二重覆盖展开、实场比较和两种不同的系数问题见 [Watanabe 定理 4.2、6.9 及第 12 节](https://arxiv.org/pdf/2612.02542#page=135)。比值证明适用于二重覆盖的复合，单点推论有负圈限制。环面估计采用 [Ivashkevich、Izmailian 与 Hu 式 (3)–(5)](https://arxiv.org/pdf/cond-mat/0102470#page=3)，文内给出跨越临界点时的零频符号选择。
