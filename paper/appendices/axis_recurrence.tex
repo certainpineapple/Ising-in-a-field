@@ -1,0 +1,82 @@
+\section{\bi{Reconstructing the integer tables and checking the diagonal}{重建整数表并核对各向同性系数}}\label{app:axis-recurrence}
+\bi{The table \path{data/axis8.json} stores $N_b,D_b$ as
+triples $[i,j,v]$ for $vX^i Z^j$, together with the primes
+used. The first six rows also appear in \path{data/axis6.json}.
+To reconstruct, divide $1-x^g$ by the normalized cyclotomic
+polynomials of its proper divisors to obtain $\mathcal C_g$.
+Form $D_b$ from \eqref{eq:axis-den} and take increasing primes
+starting at $1000003$. Use $X=2,\ldots,c_b+2$ and the first
+$d_b+1$ integers $Z\ge2$ regular for all these $X$. In this
+implementation using the strips it suffices to exclude
+$X^k Z^l=1$ for $l\le k$ and $k+l-1\le b$, since $l$ runs
+need at least $l-1$ separating sites. The interpolation and
+lifting steps are those of Corollary~\ref{cor:axis-crt}.
+For $b=8$, $(c_b,d_b)=(171,71)$. There are 4472 nonzero
+numerator entries and 4502 denominator entries. The eleven
+primes have a product of bit length 220 against 203 for $H_8$.
+The test uses the strict inequality, including the factor
+two, at every order.}
+{表 \path{data/axis8.json} 用三元组 $[i,j,v]$ 表示 $vX^i Z^j$，储存 $N_b,D_b$ 及所用素数。前六行还见 \path{data/axis6.json}。重建时用 $1-x^g$ 除以各真因子的归一化分圆多项式得 $\mathcal C_g$。用式\eqref{eq:axis-den}构造 $D_b$，从 $1000003$ 起按升序取素数。选 $X=2,\ldots,c_b+2$，并取从二开始、对所有这些 $X$ 均正则的前 $d_b+1$ 个整数 $Z$。这里使用条带求值，因 $l$ 段至少需要 $l-1$ 个分隔位，故只须排除满足 $l\le k$ 且 $k+l-1\le b$ 的 $X^k Z^l=1$。按推论\ref{cor:axis-crt}插值并提升。$b=8$ 时 $(c_b,d_b)=(171,71)$，分子有 4472 个非零项，分母有 4502 个。十一个素数的积为 220 位二进制整数，$H_8$ 为 203 位。每一阶都直接检验含因子二的严格不等式。}
+
+\begin{proposition}\label{prop:axis-diag}
+\bi{The first $B$ pairs $N_b,D_b$ determine
+$L_m(X)=[u^m]\Psi(X,u,u)$ for $m\le 2B+1$.
+The polynomial $X\partial_X L_m$ has integer coefficients,
+with positive area indices confined to
+$\lceil m/2\rceil\le n\le\lfloor m^2/4\rfloor$.}
+{前 $B$ 对 $N_b,D_b$ 决定 $m\le2B+1$ 时的 $L_m(X)=[u^m]\Psi(X,u,u)$。多项式 $X\partial_X L_m$ 有整系数，正面积下标限于 $\lceil m/2\rceil\le n\le\lfloor m^2/4\rfloor$。}
+\end{proposition}
+\begin{proof}
+\bi{In each pair $a+b=m$ of positive indices at least one
+is at most $B$. Divide $N_b$ by $D_b$ at $Z=0$ for the
+smaller index $b$ to obtain $b A_{a,b}$, divide by $b$
+and double when $a>b$. Rotation accounts for both terms.
+The area bounds follow from $\max(a,b)\le n\le ab$.
+In \eqref{eq:axis-boxes} apply $X\partial_X$ to each
+logarithm. Its coefficients are integers by division by
+a polynomial of constant term one.}
+{对正下标 $a+b=m$，至少一个不大于 $B$。让 $b$ 为较小下标，在 $Z=0$ 作 $N_b$ 除以 $D_b$ 的级数除法得 $b A_{a,b}$，除以 $b$ 后在 $a>b$ 时乘二。由旋转对称性这就计入两项。面积界由 $\max(a,b)\le n\le ab$ 得到。对式\eqref{eq:axis-boxes}中各对数作用 $X\partial_X$，所得系数由常数项为一的多项式除法可知是整数。}
+\end{proof}
+
+\bi{For an independent calculation let $G_{w,h}=[u^m]\log
+P_{h,w}(X,u,u)$, extended by zero for nonpositive sides.
+Two backward differences in each size leave exactly those
+translation classes of width $w$ and height $h$, by the
+translation count in \eqref{eq:axis-boxes}. They have
+$w+h\le m$. Summing over that triangle, the weight of
+$G_{w,h}$ is $[x^{m-w-h}](1-x)^4/(1-x)$, since the four
+differences give $(1-x)^4$ and the cumulative sum divides
+by $1-x$. Thus only four diagonals contribute, with weights
+$1,-3,3,-1$. To compute the rectangles append each new row
+one bit at a time, paying $u$ when a vertical run starts.
+Then pay $u$ for each new horizontal run and $X$ for each
+occupied bit. Summing the last row gives $P$. Integer series
+division in $P(u\partial_u\log P)=u\partial_u P$ gives
+$mG_{w,h}$. After summation multiply the area-$n$ entry
+by $n/m$ for $m\ge2$.}
+{为独立计算，记 $G_{w,h}=[u^m]\log P_{h,w}(X,u,u)$，非正边长处延拓为零。由式\eqref{eq:axis-boxes}证明中的平移计数，两个尺寸各作两次向后差分，恰留下宽 $w$、高 $h$ 的平移类。它们满足 $w+h\le m$。对该三角形求和时，四次差分给出 $(1-x)^4$，累加再除以 $1-x$，故 $G_{w,h}$ 的权为 $[x^{m-w-h}](1-x)^4/(1-x)$。于是只有四条对角线有贡献，权分别为 $1,-3,3,-1$。逐位接入新行，开始竖段时付 $u$，再对新行的每个横段付 $u$，每个负点付 $X$。求和末行得 $P$。在 $P(u\partial_u\log P)=u\partial_u P$ 中以整数作级数除法得到 $mG_{w,h}$。求和后，在 $m\ge2$ 时将面积 $n$ 项乘 $n/m$。}
+
+\bi{The resulting 380 entries for $2\le m\le17$ agree with
+\path{data/axis17.json}, whose rows store $X\partial_X L_m$
+in increasing powers. Divide each positive-area entry by its
+area to recover $L_m$, which has zero constant term.
+Of these entries 323 overlap the area-46 pressure data and
+57 exceed that area. A separate comparison with
+Theorem~\ref{thm:area} checks 133 entries, allowing overlap.
+At $b=8$ a direct modular rectangle calculation with $X=5$
+modulo $1000003$ also agrees for $1\le a\le80$, including
+nine values beyond $d_8$.}
+{所得 $2\le m\le17$ 的 380 项与 \path{data/axis17.json} 一致，表中每行按升幂储存 $X\partial_X L_m$。各正面积项除以面积即恢复常数项为零的 $L_m$。其中 323 项与面积到 46 的压强数据重叠，57 项超过该面积。另与定理\ref{thm:area}比较 133 项，两组允许交叠。对 $b=8$，取 $X=5$，模 $1000003$ 直接计算矩形，$1\le a\le80$ 各项均一致，含超过 $d_8$ 的九项。}
+
+\bi{For $X=5$, $Z=7$, the direct tensor sweep at $b=8$
+modulo $65521$ used length 121 and maximum retained size 16.
+The corrected sweep at $b=6$ modulo $1000003$ used length 57
+and maximum size 5. Both agreed with the strip coefficients.
+At $(X,Y,Z)=(1/16,1/64,1/64)$ through order three and
+$(1/16,1/16,1/9)$ through order four, the marked calculation
+and the strip calculation gave identical rational endpoints
+for pressure, magnetization and susceptibility. Both use
+the same final map and tail estimates. The stored eight
+directional rows suffice for truncations through order eight.
+Weak fields can require much higher order for a narrow interval.}
+{取 $X=5$、$Z=7$。直接张量扫描在 $b=8$、模 $65521$ 时用到长度 121，最大保留维数 16。双向修正在 $b=6$、模 $1000003$ 时用到长度 57，最大维数 5。两者均与条带系数一致。取 $(X,Y,Z)=(1/16,1/64,1/64)$ 算至三阶，取 $(1/16,1/16,1/9)$ 算至四阶，带计数计算与条带计算所得压强、磁化、磁化率区间的有理端点完全相同。二者共用最后的映射和尾界。所存八行分方向数据可用到八阶截断。弱场下获得窄区间可能需要高得多的阶数。}

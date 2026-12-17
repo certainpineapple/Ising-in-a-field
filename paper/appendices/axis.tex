@@ -2,14 +2,14 @@
 \bi{For $1\le b\le11$ compute the slope using
 \eqref{eq:rod-boolean} on two adjacent strips. In converting
 from $\eta=Y/(1-Y)$ use $[Y^j]\eta^i=\binom{j-1}{i-1}$ for
-$j\ge i>0$. At fixed $X$ interpolate $N_b=D_b f_b$ from
+$j\ge i>0$. At fixed $X$ interpolate $U_b=D_b f_b$ from
 $\deg_Z D_b+1$ regular $Z$ values. At least twelve additional
 values test the interpolation. At a root $z$ with predicted
 order $e$ and $X^kz^l=1$ the multiplier obtained by cancelling
 the local power of $Z-z$ is}
-{对 $1\le b\le11$，用相邻两条带和式\eqref{eq:rod-boolean}求斜率。从 $\eta=Y/(1-Y)$ 变换时，对 $j\ge i>0$ 用 $[Y^j]\eta^i=\binom{j-1}{i-1}$。固定 $X$，用 $\deg_Z D_b+1$ 个正则 $Z$ 值插值 $N_b=D_b f_b$，另用至少十二点核验。若根 $z$ 满足 $X^kz^l=1$ 且预期阶数为 $e$，约去 $Z-z$ 的局部幂后，乘子为}
+{对 $1\le b\le11$，用相邻两条带和式\eqref{eq:rod-boolean}求斜率。从 $\eta=Y/(1-Y)$ 变换时，对 $j\ge i>0$ 用 $[Y^j]\eta^i=\binom{j-1}{i-1}$。固定 $X$，用 $\deg_Z D_b+1$ 个正则 $Z$ 值插值 $U_b=D_b f_b$，另用至少十二点核验。若根 $z$ 满足 $X^kz^l=1$ 且预期阶数为 $e$，约去 $Z-z$ 的局部幂后，乘子为}
 \[
- \frac{N_b(X,z)(-l/z)^e}{[u^e]D_b(X,z+u)} .
+ \frac{U_b(X,z)(-l/z)^e}{[u^e]D_b(X,z+u)} .
 \]
 \bi{For $p=1000003$, $X=5$, the denominator degrees are
 $1,4,8,14,23,34,50,71,98,131,174$. All gcd degrees are zero.

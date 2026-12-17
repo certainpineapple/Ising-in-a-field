@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 92 |
+| Derivation in manuscript / 已收入推导 | 94 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 202 |
+| Pending treatment / 待整理 | 200 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -342,8 +342,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 257 | 分方向压强展开的最小分母 | Derivation in manuscript / 已收入推导 | [thm:axis-den](paper/sections/axis_poles.tex#L17) [lem:axis-invert](paper/sections/axis_poles.tex#L49) [lem:axis-gaps](paper/sections/axis_poles.tex#L102) [prop:axis-upper](paper/sections/axis_poles.tex#L153) [prop:axis-projection](paper/sections/axis_poles.tex#L227) [app:axis](paper/appendices/axis.tex#L1) Exact directional denominator, inversion, multiple-resonance bound and leading projection. / 分方向最简分母、反演、多重共振上界及首项投影。 |
 | 258 | 多段共振的一维粒子公式及其非零性 | Derivation in manuscript / 已收入推导 | [thm:axis-walk](paper/sections/axis_walk.tex#L15) [prop:axis-nonzero](paper/sections/axis_walk.tex#L240) [app:axis](paper/appendices/axis.tex#L1) Finite particle formula and noncancellation for every ordinary branch. / 有限粒子公式及全部普通分支的不抵消证明。 |
 | 259 | 两个与真空同阶混合的极点 | Derivation in manuscript / 已收入推导 | [prop:axis-one](paper/sections/axis_exception.tex#L8) [prop:axis-two](paper/sections/axis_exception.tex#L94) [app:axis](paper/appendices/axis.tex#L1) Two vacuum resonances, strict sign from interval conflicts and highest pole from the five-site block. / 两个真空共振、区间冲突给出的严格符号及五位置块给出的最高极点。 |
-| 260 | 任意长度系数的最短线性递推与整数重建 | Pending treatment / 待整理 |   |
-| 261 | 用有限长度相减与带权外幂切割生成有场压强 | Pending treatment / 待整理 |   |
+| 260 | 任意长度系数的最短线性递推与整数重建 | Derivation in manuscript / 已收入推导 | [thm:axis-recurrence](paper/sections/axis_recurrence.tex#L10) [prop:axis-height](paper/sections/axis_recurrence.tex#L78) [cor:axis-crt](paper/sections/axis_recurrence.tex#L142) [prop:axis-diag](paper/appendices/axis_recurrence.tex#L21) [app:axis-recurrence](paper/appendices/axis_recurrence.tex#L1) Least run-index recurrence and dimension, integer lifting with explicit height, and diagonal coefficients through order 17. / 段数最短递推及维数、整数提升显式界与到十七阶的各向同性系数。 |
+| 261 | 用有限长度相减与带权外幂切割生成有场压强 | Derivation in manuscript / 已收入推导 | [thm:axis-filter](paper/sections/axis_sweep.tex#L13) [thm:axis-cut](paper/sections/axis_sweep.tex#L102) [cor:axis-cost](paper/sections/axis_sweep.tex#L170) [app:axis-recurrence](paper/appendices/axis_recurrence.tex#L1) Finite length cancellation, flip-count minor bound, bit complexity for modular reconstruction and two marked derivatives. / 有限长度相消、翻转计数子式界、模重建位复杂度及两阶带计数导数。 |
 | 262 | 给定极点后，冷轴分子还剩多少个系数 | Pending treatment / 待整理 |   |
 | 263 | 把外场放入局部张量后的双方向展开 | Pending treatment / 待整理 |   |
 | 264 | 环展开的最简分母与一维粒子矩 | Pending treatment / 待整理 |   |

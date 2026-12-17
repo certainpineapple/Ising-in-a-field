@@ -96,6 +96,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   A separate [component expansion](paper/sections/components.tex) controls
   omitted large connected sets. See [conditional claims and corrections](DEPENDENCIES.md)
   for the precise dependencies of the stronger critical statements.
+- [The shortest recurrence in a run count](paper/sections/axis_recurrence.tex)
+  gives [integer data](data/axis8.json) and [isotropic polynomials](data/axis17.json).
+  [Finite-length cancellation](paper/sections/axis_sweep.tex) gives a second
+  algorithm with a bound on matrix sizes. See the
+  [independent box calculation](paper/appendices/axis_recurrence.tex).
 - [Exact directional denominators](paper/sections/axis_poles.tex) follow from
   [a finite particle calculation](paper/sections/axis_walk.tex) and
   [two vacuum resonances](paper/sections/axis_exception.tex). The
@@ -210,6 +215,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
 
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
+
+[沿段数指标的最短递推](paper/sections/axis_recurrence.tex)给出[整系数表](data/axis8.json)及[各向同性多项式](data/axis17.json)。[有限长度相消](paper/sections/axis_sweep.tex)提供另一种有矩阵尺寸界的算法。[独立矩形计算](paper/appendices/axis_recurrence.tex)核对了 380 个位置。
 
 [分方向压强系数的最简分母](paper/sections/axis_poles.tex)由[有限粒子运动](paper/sections/axis_walk.tex)与[两个真空共振](paper/sections/axis_exception.tex)确定。[计算附录](paper/appendices/axis.tex)用两种方法核对了 164 个极点首项。
 

@@ -828,6 +828,42 @@ arrays. Its stated input range is orders 1 to 14, prime modulus greater
 than twice the order and at most 2000003. The interpolation also needs
 enough distinct regular points.
 
+### Integer reconstruction and finite-length calculations
+
+~~~sh
+python scripts/axis_recurrence.py --n 8 --check
+python scripts/test_axis_recurrence.py
+python scripts/axis_table.py --check
+python scripts/axis_sweep.py --n 8 --prime 65521
+python scripts/axis_sweep.py --n 6 --correct
+python scripts/axis_field.py --n 3 --check
+python scripts/axis_field.py --n 4 --X 1/16 --Y 1/16 --Z 1/9 --check
+~~~
+
+The first command regenerates the [eight directional rows](data/axis8.json)
+and compares both that table and the [six-row prefix](data/axis6.json).
+Use `--save build/my-axis.json` after creating the build directory to keep
+a separate copy. Each term is an exponent pair followed by the signed integer
+coefficient. The numerator represents the directional pressure coefficient
+multiplied by its order and denominator. Row eight uses eleven primes and
+has bidegree (171,71). The exact height bound has 203 bits and the product
+of primes 220 bits.
+
+Twelve tests passed, including the inversion polynomial, rational values,
+a direct check through vertical count 80 at horizontal count eight, and
+the independent rectangular calculation of all 380 possible positive-area
+positions for half-perimeters 2 to 17. The [isotropic table](data/axis17.json)
+gives coefficients of the logarithmic field-activity derivative. Of those
+380 entries, 323 agree with the area-46 data and 57 are beyond that table.
+The 133 comparisons with the high-area formula overlap this count.
+
+The sweeps agreed with the strip method. The maximum observed sizes were
+16 at length 121 and 5 at length 57 at their respective orders. In the two
+field examples the marked and strip calculations gave identical rational
+endpoints for all three observables. Both share the final change of variable
+and error bounds. The stored order eight alone gives no guarantee of small
+relative error at a weak field.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -958,6 +994,11 @@ Revision `a3bedfd` rebuilt from a separate clone. The concordance, seven
 coefficient tests and the high-area report passed. All 227 English and 219
 Chinese pages matched the committed renderings. There were 817 common
 labels and 52 bibliography entries.
+
+A separate checkout of `e3df47e` passed both builds, the concordance, five
+pole tests and the reconstruction of all 164 leading coefficients. Rendered
+images agreed on all 238 English and 229 Chinese pages. The editions shared
+846 labels and 53 bibliography entries.
 
 ## Concordance
 
@@ -1091,6 +1132,8 @@ mathematical correctness of a proof.
 
 从远端独立检出 `dbb4680` 后通过两份编译、记录对照、局部求值和联合区域的 17 项测试及外场报告重建。英文 207 页与中文 201 页渲染一致，共有 735 个标签和 50 条参考文献。
 
+整数重建及有限长度算法的十二项测试通过。八阶整表由条带取样、插值与中国剩余重建，和六阶前缀及八阶原表一致。第八阶的 11 个素数之积为 220 位，整数界为 203 位。逐行转移核对了各向同性表中的 380 个位置，其中 323 个与面积 46 以内的数据一致，57 个超过其范围。另有 133 个大面积公式比较，允许重叠。两种张量扫描分别与相应阶数的条带结果一致。带计数计算在两个样本中复现了三个物理量的有理区间端点，共用了最后的变换及尾界。
+
 分方向极点的五项测试通过。[极点报告](output/checks/axis_poles.json)核对到十一阶，模 65521 的 143 个普通首项与模 1000003 的 21 个例外首项都与条带插值一致且非零。另在模 1000003、X = 5 下核对了各阶最大公因式。这些有限域取值只检验计算。条带程序使用 NumPy，阶数限于 1 至 14，素数模须大于阶数的两倍且不超过 2000003，插值还需要足够多的不同正则点。
 
 极点及大面积系数的七项测试通过。[核对报告](output/checks/high_area.json)记录了 36 个极点乘子、324 个反演形状计数、792 个压强形状计数、55 个对数矩形系数与 274 组合并方向的比较。已存两表分别覆盖 90 个压强位置与 76 个反演位置。第一万阶仅计算反演多项式的最高两项。
@@ -1098,5 +1141,7 @@ mathematical correctness of a proof.
 从远端独立检出 `91e4bc1` 后通过两份编译、记录对照、八项外场测试及分方向报告重建。英文 218 页与中文 210 页渲染一致，共有 778 个标签和 50 条参考文献。
 
 从远端独立检出 `a3bedfd` 后通过两份编译、记录对照、七项系数测试与大面积报告重建。英文 227 页与中文 219 页渲染一致，共有 817 个标签和 52 条参考文献。
+
+从远端独立检出 `e3df47e` 后通过两份编译、记录对照、五项极点测试和 164 个首项复算。英文 238 页与中文 229 页逐页渲染一致，共有 846 个标签和 53 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
