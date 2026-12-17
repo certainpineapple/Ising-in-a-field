@@ -27,6 +27,11 @@ obstructions. The project does not claim a closed-form solution of the general f
 - [Critical coefficients](paper/sections/critical.tex) have individual asymptotics
   and eventual difference signs. The proof uses a known magnetization theorem
   on the real axis. The threshold for each sign is unspecified.
+- [Critical algebraic approximations](paper/sections/completion.tex) converge
+  in relative error uniformly over positive fields for each fixed set
+  of exponents. The [finite sign calculation](paper/appendices/critical.tex)
+  proves uniqueness for [four degree-46 completions](output/checks/critical.json).
+  Their limiting amplitudes belong to the individual approximations.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -97,6 +102,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [高温反演级数](paper/sections/weak.tex)在零场端点以几何速度收敛，给出磁化率的温度展开。[区间算法](paper/appendices/weak.tex)附[四组复算数据](output/checks/inverse.json)，包括弱场磁化及零场磁化率。
 
 [临界系数](paper/sections/critical.tex)一节由已有的实轴磁化定理推导逐项渐近和各固定阶差分的最终符号。这里没有给出符号开始稳定的阶数。
+
+[临界代数近似](paper/sections/completion.tex)对每组固定的指数给出正实场上的一致相对收敛。[有限阶符号检验](paper/appendices/critical.tex)证明[四种 46 阶近似](output/checks/critical.json)各有唯一正根。振幅区间分别对应四个近似方程。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

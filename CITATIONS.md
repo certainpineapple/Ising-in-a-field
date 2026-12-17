@@ -30,7 +30,11 @@ later consequences drawn in the manuscript.
 
 The critical coupling uses the square-lattice result of [Beffara and Duminil-Copin](https://arxiv.org/abs/1006.5073). The limiting magnetization amplitude exists and is positive by [Camia, Jiang and Newman, Theorem 4](https://arxiv.org/pdf/1709.00582#page=4). The contour argument uses this real-axis result without assuming a correction exponent or a numerical amplitude.
 
+[Caselle and Hasenbusch, Table 5](https://arxiv.org/pdf/hep-th/9911216#page=19) give the field-theory prediction used for comparison of critical magnetization amplitudes in lattice units. The linear systems and the rational sign certificates use no such value.
+
 ## 中文说明
+
+临界振幅的场论对照值来自 Caselle 与 Hasenbusch 表 5 的晶格单位。线性方程组和有理数符号证书均未用这个数值作输入。
 
 临界耦合使用 Beffara 与 Duminil-Copin 的正方晶格结论。Camia、Jiang 与 Newman 的定理 4 给出临界磁化振幅极限的存在性和严格正性。由实轴转到复平面的积分论证未假定修正指数或振幅的数值。
 

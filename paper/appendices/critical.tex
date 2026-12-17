@@ -1,0 +1,193 @@
+\section{\bi{Certifying the finite critical equations}{临界有限方程的认证}}\label{app:critical}
+\bi{Fix $N=46$, $d=8$ and let the exponents be the first $k$ entries
+of $(15,22,23,29,30)/8$, for $k=2,3,4,5$. The finite claim is that
+each of these four approximants has a unique positive root for every
+positive real field. We give the arithmetic details that allow
+\texttt{inverse\_sign.py} and \texttt{check\_critical.py} to certify
+the sign on an infinite set of indices.}
+{固定 $N=46$，$d=8$，指数取 $(15,22,23,29,30)/8$ 的前 $k$ 个，$k=2,3,4,5$。这里的有限阶结论是这四个近似方程各自在任意正实外场下均有唯一正根。下面列出 \texttt{inverse\_sign.py} 与 \texttt{check\_critical.py} 用于认证无穷多个指标上符号的算术步骤。}
+
+\subsection{\bi{The critical constant and the finite coefficients}{临界常数与有限系数}}
+\bi{At $K_c$, $Y=3-2\sqrt2$ and $w=1$ in \eqref{eq:onsager}.
+To derive a rapidly convergent evaluation, write
+$\mathcal C=\int_0^1(-\log x)/(1+x^2)\dd x$.
+Integration by parts gives
+$\binom{2j}j/4^j=(2/\pi)\int_0^{\pi/2}\sin^{2j}u\dd u$.
+The series $\sum_{j\ge1}4^{-j}\binom{2j}j z^j/j$ equals
+$2\log(2/(1+\sqrt{1-z}))$ by differentiating and using the binomial
+series, then matching values at zero. Applying this to one binomial
+factor and integrating the other, by monotone convergence, gives}
+{在 $K_c$ 处，$Y=3-2\sqrt2$，式\eqref{eq:onsager}中 $w=1$。为快速求值，记 $\mathcal C=\int_0^1(-\log x)/(1+x^2)\dd x$。分部积分给出 $\binom{2j}j/4^j=(2/\pi)\int_0^{\pi/2}\sin^{2j}u\dd u$。级数 $\sum_{j\ge1}4^{-j}\binom{2j}j z^j/j$ 等于 $2\log(2/(1+\sqrt{1-z}))$，这是求导后使用二项级数并比较零点处的值得到的。对一个二项因子使用此式，对另一个积分，由单调收敛得}
+\[
+ \sum_{j\ge1}\frac{\binom{2j}j^2}{4j\,16^j}
+ =\frac1\pi\int_0^{\pi/2}\log\frac2{1+\cos u}\dd u
+ =-\frac4\pi\int_0^{\pi/4}\log\cos u\dd u
+ =\log 2-\frac{2\mathcal C}\pi .
+\]
+\bi{For the last equality, on $[0,\pi/4]$ the integral of
+$\log\cos u-\log\sin u$ is $\mathcal C$ by $x=\tan u$, while the
+integral of their sum is $-(\pi/2)\log2$ by the double-angle identity.
+Indeed $I=\int_0^{\pi/2}\log\sin u\dd u$ equals the integral of
+$\log\cos u$ there, so $2I=I-(\pi/2)\log2$. Hence}
+{最后一步中，在 $[0,\pi/4]$ 上以 $x=\tan u$ 代换，得 $\log\cos u-\log\sin u$ 的积分为 $\mathcal C$。两者之和的积分由倍角公式为 $-(\pi/2)\log2$。事实上 $I=\int_0^{\pi/2}\log\sin u\dd u$ 等于同区间上 $\log\cos u$ 的积分，故 $2I=I-(\pi/2)\log2$。因此}
+\begin{equation}\label{eq:critical-J}
+ J_0=(2-\sqrt2)\exp(2\mathcal C/\pi).
+\end{equation}
+
+\bi{To bound $\mathcal C$, expand $(1+x^2)^{-1}$ as a geometric
+series in $(1-x^2)/2$ with prefactor $1/2$. The integrated remainder
+after $n$ terms is at most $2^{-n}$ since $\int_0^1-\log x\dd x=1$.
+Starting with $c_j=1/(2j+1)^2=\int_0^1 x^{2j}(-\log x)\dd x$,
+replacing each row by $c_j-c_{j+1}$ inserts a factor $1-x^2$.
+Use the initial terms of these rows times $2^{-j-1}$ at step $j$.
+For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$, verified by applying
+the tangent addition formula to one quarter of this expression in
+$(0,\pi/2)$. Sum $2l$ alternating terms for the lower bound and one
+more for the upper. The program uses $n=160$, $l=27,14$ respectively
+and rounds outward to multiples of $2^{-150}$. The argument of the
+exponential is checked to lie in $(0,1)$. After degree $n$ its
+remainder is bounded by twice the next term by the ratio test. For
+$\sqrt2$ take the integer square root of $2^{301}$ divided by $2^{150}$
+and add one rounding unit for the upper endpoint.}
+{求 $\mathcal C$ 时，将 $(1+x^2)^{-1}$ 展成以 $(1-x^2)/2$ 为公比、首项为 $1/2$ 的等比级数。因 $\int_0^1-\log x\dd x=1$，取 $n$ 项后积分余项至多为 $2^{-n}$。从 $c_j=1/(2j+1)^2=\int_0^1 x^{2j}(-\log x)\dd x$ 开始，每次换成相邻差 $c_j-c_{j+1}$，即乘入一个 $1-x^2$ 因子。在第 $j$ 步取该行首项乘以 $2^{-j-1}$。对 $\pi$ 使用 $16\arctan(1/5)-4\arctan(1/239)$，对其四分之一在 $(0,\pi/2)$ 内用正切加法公式即可验证。取交错级数的 $2l$ 项为下界，多取一项为上界。程序取 $n=160$，两个反正切分别用 $l=27,14$，向外舍入到 $2^{-150}$ 的倍数。检查指数的自变量落在 $(0,1)$，到 $n$ 次后的余项由比值界不超过首个漏项的两倍。对 $\sqrt2$，取 $2^{301}$ 的整数平方根除以 $2^{150}$，上端再加一个舍入单位。}
+
+\bi{The $46$ rows of $B_n$ have nonnegative entries and a positive
+constant term. Use the enclosures of $Y$, $v=2+2\sqrt2$ and $J_0$
+in \eqref{eq:B} and divide by $J_0^{2n-1}$, reversing the denominator
+endpoints for the two bounds. The program checks $0<Y<1/2$ throughout
+the input interval, so $Y(1-Y)$ increases there. This gives strictly
+positive rational lower bounds for all retained $b_m$.}
+{已核对 $B_n$ 的 46 行系数非负，常数项为正。将 $Y$，$v=2+2\sqrt2$ 和 $J_0$ 的区间代入式\eqref{eq:B}，再除以 $J_0^{2n-1}$，上下界使用相反的分母端点。程序检查整个输入区间满足 $0<Y<1/2$，所以 $Y(1-Y)$ 在其上递增。由此对所有保留的 $b_m$ 得到严格为正的有理下界。}
+
+\subsection{\bi{A lower bound on the entire added tail}{全部补项的统一下界}}\label{app:critical-sign}
+\bi{For $A(w)=\sum_{j\ge0}w^j/(j+1)$ let $V=A^s$.
+From $AV'=sA'V$, $V_0=1$ and}
+{令 $A(w)=\sum_{j\ge0}w^j/(j+1)$，$V=A^s$。由 $AV'=sA'V$ 得 $V_0=1$，且}
+\[
+ jV_j=\sum_{i=1}^j\frac{(s+1)i-j}{i+1}V_{j-i}.
+\]
+\bi{Convolution with $4^{-j}\binom{2j}j$ gives the rational
+coefficients $q_{s,j}$ of $Q_s$ through $d$. For
+$B(s,l)=(-1)^l\binom{s}{l}$ use $B(s,0)=1$ and
+$B(s,l+1)=(l-s)B(s,l)/(l+1)$. Thus
+$p_{s,2l+1}=\sum_{i=0}^d q_{s,i}B(s+i,l)$.
+Invert the matrix $A_{ji}=\sum_{m\le m_*} m^j p_{s_i,m}$ by rational
+row operations. A nonzero pivot exists in each column after earlier
+columns have been cleared, as checked for the four stated cases.
+The right side is $(-1)^jJ_0-2\ind_{\{j=0\}}+\sum_{m\le m_*}m^j b_m$.
+Apply $A^{-1}$ to these intervals, taking the smaller and larger
+endpoint products in each entry of each sum. This gives
+$L_i\in[l_i,u_i]$. For $k=2$ an independent two by two determinant
+calculation gives the same bounds. In particular}
+{与 $4^{-j}\binom{2j}j$ 卷积，求得 $Q_s$ 到 $d$ 次的有理系数 $q_{s,j}$。对 $B(s,l)=(-1)^l\binom{s}{l}$，用 $B(s,0)=1$ 及 $B(s,l+1)=(l-s)B(s,l)/(l+1)$。于是 $p_{s,2l+1}=\sum_{i=0}^d q_{s,i}B(s+i,l)$。以有理数行变换求矩阵 $A_{ji}=\sum_{m\le m_*}m^j p_{s_i,m}$ 的逆。已对上述四种情形逐列检验，在消去前面各列后当前列都存在非零主元。右端为 $(-1)^jJ_0-2\ind_{\{j=0\}}+\sum_{m\le m_*}m^j b_m$。将 $A^{-1}$ 乘到这些区间上，在每项中分别取两个端点乘积的小值和大值再求和，得到 $L_i\in[l_i,u_i]$。当 $k=2$ 时，另用二阶行列式求解，所得界相同。特别地}
+\begin{align*}
+ 0.2763487128274658&< L_1 <0.2763487128274659,\\
+ 0.0153728512579618&< L_2 <0.0153728512579619 .
+\end{align*}
+
+\bi{For $l\ge N>s_k+d$, the ratio formulas are}
+{当 $l\ge N>s_k+d$ 时，有比值公式}
+\[
+ \left|\frac{B(s+i,l)}{B(s,l)}\right|
+ =\prod_{a=1}^i\frac{s+a}{l-s-a},\qquad
+ \left|\frac{B(s,l+1)/B(\beta,l+1)}{B(s,l)/B(\beta,l)}\right|
+ =\frac{l-s}{l-\beta}\le1 .
+\]
+\bi{The first follows by successive application of
+$\binom{s+1}l/\binom sl=(s+1)/(s+1-l)$, the second from the recurrence.
+Both imply that the relevant absolute ratios are largest at $N$.
+Also $B(\beta,l)>0$ for $l\ge2$. Keeping the term $(i,a)=(1,0)$
+and bounding all others in modulus yields}
+{第一式来自逐次使用 $\binom{s+1}l/\binom sl=(s+1)/(s+1-l)$，第二式来自递推。两式表明需要控制的各比值的绝对值均在 $N$ 处达到最大。又当 $l\ge2$ 时 $B(\beta,l)>0$。保留 $(i,a)=(1,0)$ 一项，其余各项取模估计，得到}
+\begin{equation}\label{eq:tail-floor}
+ \frac{\widetilde b_{2l+1}}{B(\beta,l)}\ge
+ l_1-\sum_{\substack{1\le i\le k,\ 0\le a\le d\\(i,a)\ne(1,0)}}
+ \max(|l_i|,|u_i|)\,|q_{s_i,a}|
+ \left|\frac{B(s_i+a,N)}{B(\beta,N)}\right|.
+\end{equation}
+\bi{The table rounds the right side down. The last two columns bound
+the limiting amplitude of the approximant in \eqref{eq:model-amplitude}.
+For each endpoint $x$ of $[l_1,u_1]$ the required value is the positive
+fifteenth root of $(8/15)^{15}/x^8$. Use the larger $x$ for the lower
+bound, and bracket each root by adjacent multiples of $10^{-17}$,
+comparing fifteenth powers as integers after clearing denominators.}
+{下表将右端向下舍入。最后两列给出式\eqref{eq:model-amplitude}中近似方程自身的极限振幅区间。对 $[l_1,u_1]$ 的端点 $x$，所求值为 $(8/15)^{15}/x^8$ 的正十五次根。较大的 $x$ 对应下界。将各根夹在相邻的 $10^{-17}$ 倍数之间，清分母后比较整数十五次幂。}
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$k$ & \bi{Lower bound in \eqref{eq:tail-floor}}{式\eqref{eq:tail-floor}下界}
+& \bi{Lower amplitude}{振幅下界}& \bi{Upper amplitude}{振幅上界}\\
+\midrule
+2&0.243471584072&1.05898080948287428&1.05898080948287429\\
+3&0.243468650931&1.05898696949940422&1.05898696949940423\\
+4&0.243084919850&1.05898812446073068&1.05898812446073069\\
+5&0.242344028381&1.05898746275863076&1.05898746275863077\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Each lower bound is positive. The completed coefficients therefore
+give $G_{N,k}'>0$ for every $\delta>0$ by the subtracted derivative
+in the proof of Theorem~\ref{thm:uniform-critical}. The endpoint
+identities and the pole $J_0/z$ give exactly one positive root. The
+amplitude intervals in this table do not enclose a common physical
+amplitude. In fact they are pairwise disjoint.}
+{各行下界均为正。将补全的系数用于定理\ref{thm:uniform-critical}证明中作差后的导数公式，得任意 $\delta>0$ 上 $G_{N,k}'>0$。由端点恒等式及极部 $J_0/z$，正根恰有一个。这张表中各个振幅区间两两不交，分别属于各自的近似方程，不能用来夹住同一个物理振幅。}
+
+\subsection{\bi{Small fields and comparison of extrapolations}{小场求值与外推比较}}\label{app:critical-numeric}
+\bi{For a comparison define $Z_N(a)=2^{-a}\zeta(a,N+1/2)$ for $a>1$.
+By the defining sum of the Hurwitz zeta function this is
+$\sum_{m>m_*}m^{-a}$. Use the trial tail $U m^{-1-\beta}+V m^{-2\beta}$.
+The two missing moments determine $U,V$ from}
+{为作对照，对 $a>1$ 令 $Z_N(a)=2^{-a}\zeta(a,N+1/2)$。由 Hurwitz zeta 函数定义，这就是 $\sum_{m>m_*}m^{-a}$。另试尾项 $U m^{-1-\beta}+V m^{-2\beta}$。两个缺失矩给出 $U,V$ 的方程}
+\[
+ \begin{pmatrix}Z_N(1+\beta)&Z_N(2\beta)\\ Z_N(\beta)&Z_N(2\beta-1)\end{pmatrix}
+ \binom UV=
+ \binom{2-J_0-\sum_{m\le m_*}b_m}{J_0-\sum_{m\le m_*}m b_m}.
+\]
+\bi{The determinant is negative. Indeed, under weights proportional to
+$m^{-1-\beta}$ on the tail, the determinant divided by $Z_N(1+\beta)^2$
+is the covariance of $m$ and $m^{1-\beta}$, which is negative by
+averaging the product of their differences on two independent draws
+and dividing by two. Replacing $C_c$ by $U$ in
+Corollary~\ref{cor:critical-moments} gives the last column.
+The entries below are floating estimates.}
+{行列式为负。事实上，在尾部取与 $m^{-1-\beta}$ 成正比的概率权重，行列式除以 $Z_N(1+\beta)^2$ 即为 $m$ 与 $m^{1-\beta}$ 的协方差。对两次独立抽样所得的两个函数差值相乘，取平均再除以二，便知此协方差为负。在推论\ref{cor:critical-moments}中以 $U$ 代替 $C_c$ 得最后一列。下表均为浮点估计。}
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$N$ & \bi{Two algebraic terms}{两个代数项}&\bi{Two pure powers}{两个纯幂}\\
+\midrule
+24&1.05899852306&1.05901073044\\
+32&1.05899008805&1.05899055035\\
+40&1.05898319841&1.05898324051\\
+46&1.05898080948&1.05898081932\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{For context the field-theory prediction in lattice units is
+$1.05898612\ldots$ \cite[Table 5]{CH}. Proximity to it does not
+select an optimal extrapolation.}
+{作为对照，文献\cite[表 5]{CH}以晶格单位给出的场论预测为 $1.05898612\ldots$。与此值接近的程度不能确定哪一种外推最优。}
+
+\bi{For stable evaluation, divide the polynomial part of $zG_{N,k}$
+by $(1-z)^k$ by repeated synthetic division. Evaluate the quotient
+and its derivative by Horner's rule and multiply back, computing
+$1-z$ and $1-z^2$ as $-\operatorname{expm1}(-\delta)$ and
+$-\operatorname{expm1}(-2\delta)$. This avoids subtracting numbers
+close to one. When $k=2$ the analytic remainder is $O(\delta^2)$,
+so the relative correction to the leading term is $O(\delta^{2-\beta})$.
+The derivative has the same relative order by the explicit powers.
+Solving the leading term gives $\delta_N\asymp h^\gamma$, hence a
+correction of order $O(h^{2/15})$ in $M_Nh^{-1/15}$. For $k=3$ the
+analytic remainder is $O(\delta^3)$ and the first possible fractional
+correction here is of relative order $\delta^{7/8}$.}
+{为稳定求值，对 $zG_{N,k}$ 的多项式部分反复作综合除法，先除去 $(1-z)^k$。用 Horner 法计算商及其导数，再乘回该因子。以 $-\operatorname{expm1}(-\delta)$ 和 $-\operatorname{expm1}(-2\delta)$ 求 $1-z$ 与 $1-z^2$，避免两个接近一的数相减。当 $k=2$ 时，解析余项为 $O(\delta^2)$，相对于主项的修正为 $O(\delta^{2-\beta})$。由各项的显式幂次，导数也有相同的相对阶数。解主项得 $\delta_N\asymp h^\gamma$，故 $M_N h^{-1/15}$ 的修正为 $O(h^{2/15})$。当 $k=3$ 时，解析余项为 $O(\delta^3)$，这里可能的首个分数幂修正的相对阶数为 $\delta^{7/8}$。}
+
+\bi{At $h=10^{-42},10^{-72}$ the two-term formula gave differences
+from its own limiting amplitude of about $4.33\cdot10^{-11}$ and
+$4.33\cdot10^{-15}$, consistent with a ratio of $10^4$.
+A $10^{-22}$ tolerance at the latter field fails for this formula.
+The three-term formula passes that test at the same field when compared
+to its own limit. These are numerical evaluations of the completed
+equations only.}
+{在 $h=10^{-42},10^{-72}$ 处，两项公式相对于自身极限振幅的差约为 $4.33\cdot10^{-11}$ 和 $4.33\cdot10^{-15}$，比值与 $10^4$ 相符。在后一场值对该公式要求 $10^{-22}$ 的偏差会失败。三项公式在同一场值与自身极限比较时通过了这个测试。这里检验的只是补项方程的数值求值。}

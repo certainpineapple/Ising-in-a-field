@@ -423,6 +423,31 @@ Replaying saved residues checks the lifting and polynomial arithmetic
 without repeating the local matrix updates. The SHA-256 of the shipped
 certificate is `f722780283f56f6f9f8604cffd06050661aca80892513e2d6a3959c56baaa213`.
 
+## Algebraic approximations at criticality
+
+```sh
+python scripts/check_critical.py --exact-only
+python scripts/test_critical.py -v
+python scripts/check_critical.py
+```
+
+The first command requires the standard library only. The remaining commands
+also use mpmath (tested with 1.3.0). The [report](output/checks/critical.json)
+keeps rational certificates separate from the 75-digit working precision
+of the numerical evaluations. With 46 terms and Taylor degree eight, the
+four lower bounds for the ratio of the entire added tail to the leading
+binomial are greater than 0.2423. Two exact solvers agree on the two-mode
+multipliers. Integer fifteenth-root comparisons enclose the limiting amplitude
+of each model. The four intervals are disjoint. The error relative to the
+physical magnetization at order 46 is unknown.
+
+All three tests passed, including the derivative comparison, coefficient
+matching, checks on the four moment matrices and a small-field comparison
+to each approximation's own limiting amplitude. The floating report includes
+24 evaluations and four comparisons to a two-power extrapolation.
+The two-mode deviation at field 1e-72 is about 4.33e-15. The three-mode
+formula passes a tolerance of 1e-22 against its own limit there.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -474,6 +499,11 @@ The 338 common labels, seventeen references and all rendered pages agreed.
 A clean clone of `b313010` passed the concordance, seven inverse-series
 tests and four interval calculations. Both builds had 354 common labels
 and 21 references. Every rendered page agreed.
+
+A clean clone of `87e5391` passed the concordance, four reconstruction
+tests, the complete sample replay and the degree-13 rectangle calculation.
+The two editions had 370 common labels and 23 references. All rendered
+pages matched the published versions.
 
 ## Concordance
 
@@ -542,5 +572,9 @@ mathematical correctness of a proof.
 独立检出 `b313010` 后，对照表、七项反演测试及四组区间复算通过。重建的两版稿件有 354 个共同标签和 21 条文献，逐页渲染一致。
 
 另一次完整复算从空缓存和局部矩阵出发，先生成 [462 组模素数样本](data/word46.json)，再插值并重建整数，最后才读取两张原表比较。十三个素数的乘积有 303 位二进制数字，第十四个素数另验全部系数。反演表 700 个位置和压强表 2208 个位置全部相符，两表来自同一条计算路径。矩形扫描另用不同网格复核至 13 阶。四项测试通过，包括五阶禁读原表的复算和检出额外素数下的篡改。重放样本只验证样本之后的步骤。重新生成时不用已有缓存即可从头计算。
+
+独立检出 `87e5391` 后，对照表、四项重建测试、全部样本的重放及矩形法的 13 阶计算通过。重建的两版稿件有 370 个共同标签、23 条文献，逐页渲染一致。
+
+[临界计算报告](output/checks/critical.json)分列有理证书与浮点结果。四个 46 阶补项方程的尾系数与主二项式系数之比下界均超过 0.2423，各自的极限振幅用整数十五次幂比较给出区间。两项情形另用二阶行列式复核。三项测试通过，含导数、系数匹配和小场极限。另附 24 组浮点求值及四组纯幂对照。符号部分仅需标准库，浮点检验使用 mpmath 1.3.0。这些检验没有给出 46 阶近似相对于物理真值的误差界。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

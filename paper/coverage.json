@@ -484,6 +484,18 @@
     ],
     "scope": "Odd-index asymptotics and fixed-order differences from a real-axis theorem. No effective sign threshold. / 由实轴定理推出奇数项和各固定阶差分的渐近，未给出有效符号阈值。"
   },
+  "212": {
+    "state": "integrated",
+    "targets": [
+      "lem:elasticity",
+      "eq:complete-system",
+      "thm:uniform-critical",
+      "eq:uniform-eps",
+      "app:critical",
+      "app:critical-numeric"
+    ],
+    "scope": "Two powers and a uniform real-field limit. The certified finite root has no proved field-uniform numerical accuracy at 46. / 双分数幂与全实场一致极限。46 阶证书给出正根唯一性，未给出该阶一致误差的数值。"
+  },
   "214": {
     "state": "integrated",
     "targets": [
@@ -494,6 +506,18 @@
       "sec:regenerate-check"
     ],
     "scope": "Rectangle reconstruction through 13. Modular column calculation through 46. The cost bound uses rectangles. / 矩形复算到 13 阶，乘积列法模素数重建到 46 阶。代价界适用于矩形法。"
+  },
+  "215": {
+    "state": "integrated",
+    "targets": [
+      "eq:mode-moments",
+      "eq:scaled-modes",
+      "eq:weighted-tail",
+      "thm:uniform-critical",
+      "app:critical-sign",
+      "app:critical-numeric"
+    ],
+    "scope": "Any fixed number of distinct rational nonintegral powers. Exact tail signs for two through five powers at N = 46. / 任意固定个互异的非整数有理幂。46 阶时对二至五项近似认证了尾项符号。"
   },
   "299": {
     "state": "integrated",

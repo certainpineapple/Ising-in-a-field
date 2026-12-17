@@ -6,10 +6,10 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 46 |
+| Derivation in manuscript / 已收入推导 | 48 |
 | Subsumed by another argument / 已合并 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 251 |
+| Pending treatment / 待整理 | 249 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -278,10 +278,10 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 209 | 外部复核与高温磁化率的整数递推 | Derivation in manuscript / 已收入推导 | [prop:chi](paper/sections/weak.tex#L139) [eq:chi](paper/sections/weak.tex#L150) [app:chi](paper/appendices/weak.tex#L111) Series through 46. Comparison with the OEIS main entry covers 0–26. / 磁化率算至 46 阶，OEIS 主条目对照覆盖 0 至 26 阶。 |
 | 210 | 已知前 N 个边界矩时的最优指数速度 | Derivation in manuscript / 已收入推导 | [thm:filter](paper/sections/filter.tex#L11) [thm:moment-obstruction](paper/sections/filter.tex#L79) [prop:run-filter](paper/sections/filter.tex#L149) [ex:filter](paper/sections/filter.tex#L206) Upper bound for exact Ising moments, worst-case lower bound for a larger class and sufficient polynomial degree. / 精确 Ising 矩的上界、较大测度类的最坏下界与多项式充分次数。 |
 | 211 | 临界点反演系数的逐项渐近、差分和符号 | Derivation in manuscript / 已收入推导 | [eq:critical-input](paper/sections/critical.tex#L10) [thm:critical-asymptotic](paper/sections/critical.tex#L21) [eq:critical-modulus](paper/sections/critical.tex#L91) [eq:critical-contour](paper/sections/critical.tex#L101) [cor:critical-moments](paper/sections/critical.tex#L153) Odd-index asymptotics and fixed-order differences from a real-axis theorem. No effective sign threshold. / 由实轴定理推出奇数项和各固定阶差分的渐近，未给出有效符号阈值。 |
-| 212 | 临界温度的一列代数方程与全场一致相对收敛 | Pending treatment / 待整理 |   |
+| 212 | 临界温度的一列代数方程与全场一致相对收敛 | Derivation in manuscript / 已收入推导 | [lem:elasticity](paper/sections/completion.tex#L19) [eq:complete-system](paper/sections/completion.tex#L68) [thm:uniform-critical](paper/sections/completion.tex#L90) [eq:uniform-eps](paper/sections/completion.tex#L201) [app:critical](paper/appendices/critical.tex#L1) [app:critical-numeric](paper/appendices/critical.tex#L136) Two powers and a uniform real-field limit. The certified finite root has no proved field-uniform numerical accuracy at 46. / 双分数幂与全实场一致极限。46 阶证书给出正根唯一性，未给出该阶一致误差的数值。 |
 | 213 | 两个反向单调的函数和高低温的全场相对误差 | Pending treatment / 待整理 |   |
 | 214 | 从局部张量独立生成反演方程的全部温度多项式 | Derivation in manuscript / 已收入推导 | [lem:coeffcap](paper/sections/weak.tex#L94) [thm:regenerate](paper/sections/regenerate.tex#L11) [eq:pressure-back](paper/sections/regenerate.tex#L60) [sec:regenerate-method](paper/sections/regenerate.tex#L89) [sec:regenerate-check](paper/sections/regenerate.tex#L140) Rectangle reconstruction through 13. Modular column calculation through 46. The cost bound uses rectangles. / 矩形复算到 13 阶，乘积列法模素数重建到 46 阶。代价界适用于矩形法。 |
-| 215 | 临界反演的有限阶消项与一般矩阵证明 | Pending treatment / 待整理 |   |
+| 215 | 临界反演的有限阶消项与一般矩阵证明 | Derivation in manuscript / 已收入推导 | [eq:mode-moments](paper/sections/completion.tex#L120) [eq:scaled-modes](paper/sections/completion.tex#L147) [eq:weighted-tail](paper/sections/completion.tex#L155) [thm:uniform-critical](paper/sections/completion.tex#L90) [app:critical-sign](paper/appendices/critical.tex#L62) [app:critical-numeric](paper/appendices/critical.tex#L136) Any fixed number of distinct rational nonintegral powers. Exact tail signs for two through five powers at N = 46. / 任意固定个互异的非整数有理幂。46 阶时对二至五项近似认证了尾项符号。 |
 | 216 | 由匹配多项式给出复场无零区的大小一致界 | Pending treatment / 待整理 |   |
 | 217 | 逐点改变局部张量的反向根界 | Pending treatment / 待整理 |   |
 | 218 | 反演多项式、零点谱矩与匹配树上的闭游走 | Pending treatment / 待整理 |   |
