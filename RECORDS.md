@@ -1,0 +1,395 @@
+# Source concordance / 研究记录对照表
+
+The 299 IDs identify research records of different kinds. A row can include several results, a computation, an unsuccessful approach, or a revision. Only the linked arguments are claimed in this edition. The status describes editorial coverage, with verification documented separately in [VERIFICATION.md](VERIFICATION.md).
+
+这张表保留各份记录的原题。标题只描述原稿讨论的问题，不能据此推断结论成立。正文中的命题、假设、证明及其修订决定具体范围。待整理的材料不作为证明前提。
+
+| Treatment / 处理状态 | Records / 份数 |
+| --- | ---: |
+| Pending treatment / 待整理 | 299 |
+
+The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
+
+## 001–015　Tensor geometry and local observables · 张量几何与局部观测量
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 001 | 二维有场 Ising 模型的带权码张量与条带压强界 | Pending treatment / 待整理 |   |
+| 002 | 有场正方晶格 Ising 压强的混合导数能否满足代数关系 | Pending treatment / 待整理 |   |
+| 003 | 带评分的外幂能否给出二维有场 Ising 压强 | Pending treatment / 待整理 |   |
+| 004 | 消去一半自旋后，外幂能否处理相邻格点共享的约束 | Pending treatment / 待整理 |   |
+| 005 | 把有场配分函数放入外幂的一个导数 | Pending treatment / 待整理 |   |
+| 006 | 从单份二元码张量的谱值之差提取有场 Ising 的局部概率 | Pending treatment / 待整理 |   |
+| 007 | 有场 Ising 的四点 Pfaffian 偏差与磁化方程 | Pending treatment / 待整理 |   |
+| 008 | 正外场下最近邻协方差与压强的微分限制 | Pending treatment / 待整理 |   |
+| 009 | 从 Bethe 值、偶度子图和两个局部分支得到压强下界 | Pending treatment / 待整理 |   |
+| 010 | 正外场增大时，横向关联怎样约束逆关联长度 | Pending treatment / 待整理 |   |
+| 011 | 用投影宽度控制磁化的有限区域误差 | Pending treatment / 待整理 |   |
+| 012 | 通过零场多点函数重建磁化与压强增量 | Pending treatment / 待整理 |   |
+| 013 | 临界磁化振幅的上下界 | Pending treatment / 待整理 |   |
+| 014 | 从同一个全平面零场核提取所有局部加场系数 | Pending treatment / 待整理 |   |
+| 015 | 配套子式的共享符号投影 | Pending treatment / 待整理 |   |
+
+## 016–030　Directional decay and shared projections · 方向衰减与共享投影
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 016 | 一般实外场下圆柱压强和磁化误差的衰减率 | Pending treatment / 待整理 |   |
+| 017 | 把均匀外场集中到随机格点的代价 | Pending treatment / 待整理 |   |
+| 018 | 临界弱场中独立保留位置的最优夹角 | Pending treatment / 待整理 |   |
+| 019 | 共享外场符号后的压强转折与方差界 | Pending treatment / 待整理 |   |
+| 020 | 双层临界压强与中性库仑气体给出的磁化振幅界 | Pending treatment / 待整理 |   |
+| 021 | 成对插入的局部约束使压强的夹角界严格收紧 | Pending treatment / 待整理 |   |
+| 022 | 用四层实旋转实现外场配分函数，逐条消去共享符号 | Pending treatment / 待整理 |   |
+| 023 | 均匀非零场压强的旋转积分与逐尺度修正 | Pending treatment / 待整理 |   |
+| 024 | 一般外场的独立链展开、局部最优性与首次绕行项 | Pending treatment / 待整理 |   |
+| 025 | 一般非零外场的二维旋转积分级数 | Pending treatment / 待整理 |   |
+| 026 | 错位长方形的跨块展开与三块共享投影 | Pending treatment / 待整理 |   |
+| 027 | 自适应切线、激活计数与三色张量的谱约束 | Pending treatment / 待整理 |   |
+| 028 | 三键路径的最优旋转与共享二元标签 | Pending treatment / 待整理 |   |
+| 029 | 整条链的共享标签与有场压强 | Pending treatment / 待整理 |   |
+| 030 | 任意方向的逆关联长度和有限圆柱误差 | Pending treatment / 待整理 |   |
+
+## 031–047　Interpolation and winding terms · 插值与绕行项
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 031 | 用同一组低温多项式同时展开冷端和热端 | Pending treatment / 待整理 |   |
+| 032 | 两个正实部函数、零场端点与有场压强区间 | Pending treatment / 待整理 |   |
+| 033 | 用零场和纯虚场的精确值限制真实外场压强 | Pending treatment / 待整理 |   |
+| 034 | 用同一 Lee–Yang 测度把多个外场的压强和磁化界传到弱场 | Pending treatment / 待整理 |   |
+| 035 | 从固定外场的收敛到全温度、全外场的一致收敛 | Pending treatment / 待整理 |   |
+| 036 | 双端谱曲线提供了哪些固定温度数据没有的约束 | Pending treatment / 待整理 |   |
+| 037 | 有明确低温范围的 Lee–Yang 角密度界 | Pending treatment / 待整理 |   |
+| 038 | 低温下固定温度矩的精确误差阶与双端法的指数改进 | Pending treatment / 待整理 |   |
+| 039 | 只改变一个方向的耦合，用两个正交圆柱求有场压强与磁化 | Pending treatment / 待整理 |   |
+| 040 | 双端圆柱系数的近似计算与热端传播模式展开 | Pending treatment / 待整理 |   |
+| 041 | 一条自旋链的零点如何强制双端谱几何 | Pending treatment / 待整理 |   |
+| 042 | 斜圆柱在冷热两端的首次差异 | Pending treatment / 待整理 |   |
+| 043 |  | Pending treatment / 待整理 |   |
+| 044 |  | Pending treatment / 待整理 |   |
+| 045 | 斜圆柱上所有含一次列的绕行图 | Pending treatment / 待整理 |   |
+| 046 | 从窄条带恢复有场平面的低温多项式 | Pending treatment / 待整理 |   |
+| 047 | 利用谱曲线上的 Lee–Yang 无零弧改进有场压强与磁化插值 | Pending treatment / 待整理 |   |
+
+## 048–062　Critical scaling and complex zeros · 临界标度与复零点
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 048 | 任意实外场背景下二维 Ising 模型的近临界无零区 | Pending treatment / 待整理 |   |
+| 049 | 磁场尺度上的整块边界比较 | Pending treatment / 待整理 |   |
+| 050 | 二维 Ising 模型在临界弱实场下的复温度无零区 | Pending treatment / 待整理 |   |
+| 051 | 混合正负边界对键能的影响及复温度尺度的改进 | Pending treatment / 待整理 |   |
+| 052 | 正方格 Ising 模型的磁场如何截断临界比热的对数发散 | Pending treatment / 待整理 |   |
+| 053 | 临界等温线上的键能振幅和热容常数项 | Pending treatment / 待整理 |   |
+| 054 | 临界温度下磁化的温度响应与混合导数 | Pending treatment / 待整理 |   |
+| 055 | 高阶热响应的有场临界极限 | Pending treatment / 待整理 |   |
+| 056 | 热场与磁场同时趋于临界时的正方格压强标度函数 | Pending treatment / 待整理 |   |
+| 057 | 任意阶的近邻计数与二次项相减 | Pending treatment / 待整理 |   |
+| 058 | 磁场尺度上的复温度无零圆盘与临界标度函数在原点的解析性 | Pending treatment / 待整理 |   |
+| 059 | 有场 Fisher 零点的距离和计数 | Pending treatment / 待整理 |   |
+| 060 | 用复磁场传播温度展开，控制临界窗口内的周期盒误差 | Pending treatment / 待整理 |   |
+| 061 | 二维 Ising 的 Lee–Yang 间隙振幅极限 | Pending treatment / 待整理 |   |
+| 062 | 高温侧 Lee–Yang 边缘的磁化发散与周期盒首零误差 | Pending treatment / 待整理 |   |
+
+## 063–088　Transfer spectra and finite tori · 转移谱与有限环面
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 063 | 正外场二维 Ising 模型的传播能量与局部观测量的因子分解 | Pending treatment / 待整理 |   |
+| 064 | 任意固定正场下的最低激发带、圆柱压强首项与正方环面相消 | Pending treatment / 待整理 |   |
+| 065 | 从共同的绕行标签得到一般有场压强、磁化和有限环面余项 | Pending treatment / 待整理 |   |
+| 066 | 两个单边界为何失败 | Pending treatment / 待整理 |   |
+| 067 | 四副本中的两个共同标签与一条配分函数不等式 | Pending treatment / 待整理 |   |
+| 068 | 非零外场下环面随机流分量的几何代价 | Pending treatment / 待整理 |   |
+| 069 | 正方形绕行的下一项及压强、磁化的双向逼近 | Pending treatment / 待整理 |   |
+| 070 | 非零场三点截断关联的指数率与四副本下界 | Pending treatment / 待整理 |   |
+| 071 | 三张环面组合的精确误差指数 | Pending treatment / 待整理 |   |
+| 072 | 用同一行宽的五张环面求一般实场压强与磁化 | Pending treatment / 待整理 |   |
+| 073 | 五张环面组合在固定实场的精确误差指数 | Pending treatment / 待整理 |   |
+| 074 | 从三张同宽环面控制无限平面的压强与磁化 | Pending treatment / 待整理 |   |
+| 075 | 两个方向的逆关联长度怎样由有限量双侧确定 | Pending treatment / 待整理 |   |
+| 076 | 两张同宽环面和一个标量递推 | Pending treatment / 待整理 |   |
+| 077 | 强场下的两条独立绕行与三点截断关联 | Pending treatment / 待整理 |   |
+| 078 | 有场压强误差、平面三点与贝塞尔过渡 | Pending treatment / 待整理 |   |
+| 079 | 正外场下，两份无源随机流的连通率与自旋截断关联严格分离 | Pending treatment / 待整理 |   |
+| 080 | 从两条独立绕行中分离可求导的正项 | Pending treatment / 待整理 |   |
+| 081 | 一般固定外场下，三张与五张环面的磁化误差主项 | Pending treatment / 待整理 |   |
+| 082 | 非零外场下转移谱的任意固定能窗与圆柱压强 | Pending treatment / 待整理 |   |
+| 083 | 带权主子式怎样用短条带选择长边界构型 | Pending treatment / 待整理 |   |
+| 084 | 从宽度受限的转移矩阵得到任意固定倍数的误差指数 | Pending treatment / 待整理 |   |
+| 085 | 整数倍误差指数所需的构型数与五张环面的偏差检验 | Pending treatment / 待整理 |   |
+| 086 | 有限环面上同时消去多种传播长度的误差 | Pending treatment / 待整理 |   |
+| 087 | 两个初始迹与可计算的切比雪夫外推 | Pending treatment / 待整理 |   |
+| 088 | 圆柱周长生成函数的解析延拓与平面压强、磁化级数 | Pending treatment / 待整理 |   |
+
+## 089–112　Tilted periods and coefficient recovery · 斜周期与系数恢复
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 089 | 斜周期的整数绕行标签和逐动量的谱对数 | Pending treatment / 待整理 |   |
+| 090 | 从斜周期压强恢复两倍质量以下的转移谱 | Pending treatment / 待整理 |   |
+| 091 | 从有限个斜圆柱压强构造平面压强与磁化 | Pending treatment / 待整理 |   |
+| 092 | 两份激发的权重与非线性压强修正的首次偏差 | Pending treatment / 待整理 |   |
+| 093 | 强场下分离整条相邻自旋对能带 | Pending treatment / 待整理 |   |
+| 094 | 第二条带的解析延拓与首个非零动量项 | Pending treatment / 待整理 |   |
+| 095 | 不同倾斜周期的共同复矩与压强、磁化的有限区间 | Pending treatment / 待整理 |   |
+| 096 | 斜向半步转移谱的边缘相位 | Pending treatment / 待整理 |   |
+| 097 | 复矩方法在每个非零实场严格超过单区间的切比雪夫指数 | Pending treatment / 待整理 |   |
+| 098 | 从共同复矩中扣除权重为一的主态 | Pending treatment / 待整理 |   |
+| 099 | 六阶等边数据留下多大的不确定性 | Pending treatment / 待整理 |   |
+| 100 | 每个有限宽度上的斜向谱不等式 | Pending treatment / 待整理 |   |
+| 101 | 带相位的压强与磁化公式及显式误差 | Pending treatment / 待整理 |   |
+| 102 | 交错动量下的两个半步根 | Pending treatment / 待整理 |   |
+| 103 | 用有限个圆柱压强读出交错动量的色散值 | Pending treatment / 待整理 |   |
+| 104 | 两个周期变量上的整片系数消去 | Pending treatment / 待整理 |   |
+| 105 | 交错动量附近两条带的共同解析方程 | Pending treatment / 待整理 |   |
+| 106 | 由圆柱压强差恢复任意方向的逆关联长度 | Pending treatment / 待整理 |   |
+| 107 | 强场下所有方向的逆关联长度及其一次修正 | Pending treatment / 待整理 |   |
+| 108 | 从一组宽度至多 m 的圆柱恢复平面压强至 floor(11m/3) − 1 阶 | Pending treatment / 待整理 |   |
+| 109 | 双变量压强系数的整数算法与复算 | Pending treatment / 待整理 |   |
+| 110 | 二维有场 Ising 磁多项式的三处首项差异和五行扩展 | Pending treatment / 待整理 |   |
+| 111 | 五张环面的独立整数复算 | Pending treatment / 待整理 |   |
+| 112 | 用有限循环群投影证明二维消失阶 | Pending treatment / 待整理 |   |
+
+## 113–133　Open strips and inverse problems · 开放条带与反问题
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 113 | 斜向转移中两颗负自旋的相对距离与束缚阈值 | Pending treatment / 待整理 |   |
+| 114 | 两方向圆柱行列式的首个允许系数有代数生成函数 | Pending treatment / 待整理 |   |
+| 115 | 方窗恢复的第一处偏差与第 36 阶压强多项式 | Pending treatment / 待整理 |   |
+| 116 | 强场下斜向圆柱压强和的第二个指数 | Pending treatment / 待整理 |   |
+| 117 | 从五个相邻长度的读数消去两条压强修正 | Pending treatment / 待整理 |   |
+| 118 | 任意非零场下固定总动量的离散衰减率与圆柱压强 | Pending treatment / 待整理 |   |
+| 119 | 只用全正边界的菱形条带求压强与磁化 | Pending treatment / 待整理 |   |
+| 120 | 四条全正边界斜条带的压强公式 | Pending treatment / 待整理 |   |
+| 121 | 四条带公式的首次偏差与变号点 | Pending treatment / 待整理 |   |
+| 122 | 固定强场时开条带压强的第二项及其非零振幅 | Pending treatment / 待整理 |   |
+| 123 | 一般非零外场下从全正边界恢复最慢衰减 | Pending treatment / 待整理 |   |
+| 124 | 全正条带序列的秩下界与有限线性递推的限制 | Pending treatment / 待整理 |   |
+| 125 | 从单个边界负点的响应消去全部单点传播 | Pending treatment / 待整理 |   |
+| 126 | 两个传播长度恢复任意层数的强场压强 | Pending treatment / 待整理 |   |
+| 127 | 任意非零场的谱乘积界、各方向压强界与有限条带误差 | Pending treatment / 待整理 |   |
+| 128 | 两个退化点具有不同重数时的最优解析曲线 | Pending treatment / 待整理 |   |
+| 129 | 任意斜周期的两组冷、热端约束与实场磁化 | Pending treatment / 待整理 |   |
+| 130 | 对所有实动量一致的斜向谱行列式 | Pending treatment / 待整理 |   |
+| 131 | 方窗有限卷积矩阵的逆与指数衰减 | Pending treatment / 待整理 |   |
+| 132 | 用方窗内的圆柱压强与三次线性求解计算平面压强 | Pending treatment / 待整理 |   |
+| 133 | 热端次数的加倍及角点求值的显式指数 | Pending treatment / 待整理 |   |
+
+## 134–165　Corner elimination and spectral thresholds · 角点消元与谱阈值
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 134 | 用有限试探向量包围平面压强及磁化 | Pending treatment / 待整理 |   |
+| 135 | 方窗两侧的极点约束与更高阶的平面压强 | Pending treatment / 待整理 |   |
+| 136 | 内移角点与方窗内全部消失条件 | Pending treatment / 待整理 |   |
+| 137 | 角点两条边的独立条件数 | Pending treatment / 待整理 |   |
+| 138 | 逐层消去方窗角外的数据 | Pending treatment / 待整理 |   |
+| 139 | 温度多项式与角点最后两列 | Pending treatment / 待整理 |   |
+| 140 | 用少量翻转自旋计算任意方向的前若干层 | Pending treatment / 待整理 |   |
+| 141 | 第二层的三点计算与宽度十的第 38 阶压强 | Pending treatment / 待整理 |   |
+| 142 | 任意固定层共用一个二次函数域 | Pending treatment / 待整理 |   |
+| 143 | 任意方向的第二层公式 | Pending treatment / 待整理 |   |
+| 144 | 第二个长度的两项组合与一般实场的求和 | Pending treatment / 待整理 |   |
+| 145 | 整数线上的连通迹与两个长度二的周期 | Pending treatment / 待整理 |   |
+| 146 | 用平稳行的矩消去远处整组标签的消失 | Pending treatment / 待整理 |   |
+| 147 | 所有层的极点只需两对固定位置 | Pending treatment / 待整理 |   |
+| 148 | 每层的全部长度和角度由有限个系数决定 | Pending treatment / 待整理 |   |
+| 149 | 用四个端点的距离改进每层分子的次数 | Pending treatment / 待整理 |   |
+| 150 | 第三层的十六次分子 | Pending treatment / 待整理 |   |
+| 151 | 达到距离上限的路径与二元步串 | Pending treatment / 待整理 |   |
+| 152 | 全部层的最高次项及其生成函数 | Pending treatment / 待整理 |   |
+| 153 | 用两个自由端点消去单点根 | Pending treatment / 待整理 |   |
+| 154 | 第四、第五层的完整温度多项式 | Pending treatment / 待整理 |   |
+| 155 | 固定强外场下的移动分支点与圆柱压强和 | Pending treatment / 待整理 |   |
+| 156 | 斜向压强和的阈值曲线至四阶 | Pending treatment / 待整理 |   |
+| 157 | 五个圆柱平均值对平面压强的渐近夹逼 | Pending treatment / 待整理 |   |
+| 158 | 不使用平面压强定位移动阈值 | Pending treatment / 待整理 |   |
+| 159 | 强场下随长度增加行列式阶数，严格改进压强收敛指数 | Pending treatment / 待整理 |   |
+| 160 | 由有限圆柱定位移动阈值的指数收敛公式 | Pending treatment / 待整理 |   |
+| 161 | 斜向读数和任意固定阶行列式的场展开首项 | Pending treatment / 待整理 |   |
+| 162 | 单条近对角圆柱压强差的第二尺度 | Pending treatment / 待整理 |   |
+| 163 | 一般非零实场的有限压强与磁化双侧估计 | Pending treatment / 待整理 |   |
+| 164 | 一般非零实场下正二次型区间的精确收敛指数 | Pending treatment / 待整理 |   |
+| 165 | 固定小斜率偏移下的单圆柱阈值和过渡系数 | Pending treatment / 待整理 |   |
+
+## 166–186　Variational matrices and corner spectra · 矩阵变分与角谱
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 166 | 有场正方晶格角转移矩阵的全部外幂首项 | Pending treatment / 待整理 |   |
+| 167 | 固定非零实场下的角谱上界和中心磁化误差 | Pending treatment / 待整理 |   |
+| 168 | 每个非零场的角谱下界 | Pending treatment / 待整理 |   |
+| 169 | 整个行转移幂的张量列分解 | Pending treatment / 待整理 |   |
+| 170 | 逐次平方的先验界与整数残差核验 | Pending treatment / 待整理 |   |
+| 171 | 单条边界向量的全部切割与主本征值核验 | Pending treatment / 待整理 |   |
+| 172 | 用一个固定线性映射的完全有界范数表示压强 | Pending treatment / 待整理 |   |
+| 173 | 从同一外场的两个矩阵直接求磁化 | Pending treatment / 待整理 |   |
+| 174 | 完全有界范数的每一级放大都严格增长 | Pending treatment / 待整理 |   |
+| 175 | 逐行扩张矩阵在两侧交替作用下的秩尾下界 | Pending treatment / 待整理 |   |
+| 176 | 两矩阵变分法逼近一般有场压强的最优误差量级 | Pending treatment / 待整理 |   |
+| 177 | 一个中心格点足以构造达到保证精度的局部矩阵 | Pending treatment / 待整理 |   |
+| 178 | 逐步改变外场，直接构造单个中心芯 | Pending treatment / 待整理 |   |
+| 179 | 有理数构造和位复杂度 | Pending treatment / 待整理 |   |
+| 180 | 二维正方格有场 Ising 的两矩阵公式与严格递增的压强级数 | Pending treatment / 待整理 |   |
+| 181 | 把铁磁 Ising 的单点比值分解为收缩映射 | Pending treatment / 待整理 |   |
+| 182 | 一次构造的回返算子与平面压强 | Pending treatment / 待整理 |   |
+| 183 | 由共享位的平方和分解控制远距离磁化响应 | Pending treatment / 待整理 |   |
+| 184 | 回返矩的无排列系数核验 | Pending treatment / 待整理 |   |
+| 185 | 真实角密度谱与条带中心谱的定量比较 | Pending treatment / 待整理 |   |
+| 186 | 最优压强误差与真实角密度谱尾只差至多一个对数因子 | Pending treatment / 待整理 |   |
+
+## 187–206　Boundary equations and transfer operators · 边界方程与转移算子
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 187 | 逐个矩阵维数确定真实压强和磁化的第一个误差项 | Pending treatment / 待整理 |   |
+| 188 | 一组局部矩阵递推直接产生有场压强的精确系数 | Pending treatment / 待整理 |   |
+| 189 | 用有理数更新达到首个误差项 | Pending treatment / 待整理 |   |
+| 190 | 非零实场下半行算子方程的存在性和热力学读数 | Pending treatment / 待整理 |   |
+| 191 | 半行算子解在同时换基下唯一 | Pending treatment / 待整理 |   |
+| 192 | 三个正紧算子的三次方程及唯一热力学读数 | Pending treatment / 待整理 |   |
+| 193 | 不取环境本征向量的纯乘积递推 | Pending treatment / 待整理 |   |
+| 194 | 用同一组矩同时约束压强与磁化 | Pending treatment / 待整理 |   |
+| 195 | 紧算子三次方程的全部解只相差正权直和 | Pending treatment / 待整理 |   |
+| 196 | 一个标量函数的角向递推与压强读数 | Pending treatment / 待整理 |   |
+| 197 | 从角向标量方程读出压强的孤立极点和下一谱端 | Pending treatment / 待整理 |   |
+| 198 | 由标量函数的两个取值方式构造基本三元组 | Pending treatment / 待整理 |   |
+| 199 | 连续正边界事件的孤立谱点与单个正根 | Pending treatment / 待整理 |   |
+| 200 | 端点绕行与正根截断的全部首项 | Pending treatment / 待整理 |   |
+| 201 | 连续边界概率的矩阵列算法与有理数求根 | Pending treatment / 待整理 |   |
+| 202 | 正根方程的短证明与有限条带复核 | Pending treatment / 待整理 |   |
+| 203 | 从连续正边界事件精确读出平面逆关联长度 | Pending treatment / 待整理 |   |
+| 204 | 贴边关联在体衰减率处仍可求和 | Pending treatment / 待整理 |   |
+| 205 | 正根方程的收敛半径与压力截断的精确衰减率 | Pending treatment / 待整理 |   |
+| 206 | 双向压缩求任意点权矩形及一步压强 | Pending treatment / 待整理 |   |
+
+## 207–221　Laurent inversion and zero-free regions · 反演与无零区
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 207 | 以压强为变量的单个 Laurent 方程 | Pending treatment / 待整理 |   |
+| 208 | 高温反演方程的几何收敛与弱场区间 | Pending treatment / 待整理 |   |
+| 209 | 外部复核与高温磁化率的整数递推 | Pending treatment / 待整理 |   |
+| 210 | 已知前 N 个边界矩时的最优指数速度 | Pending treatment / 待整理 |   |
+| 211 | 临界点反演系数的逐项渐近、差分和符号 | Pending treatment / 待整理 |   |
+| 212 | 临界温度的一列代数方程与全场一致相对收敛 | Pending treatment / 待整理 |   |
+| 213 | 两个反向单调的函数和高低温的全场相对误差 | Pending treatment / 待整理 |   |
+| 214 | 从局部张量独立生成反演方程的全部温度多项式 | Pending treatment / 待整理 |   |
+| 215 | 临界反演的有限阶消项与一般矩阵证明 | Pending treatment / 待整理 |   |
+| 216 | 由匹配多项式给出复场无零区的大小一致界 | Pending treatment / 待整理 |   |
+| 217 | 逐点改变局部张量的反向根界 | Pending treatment / 待整理 |   |
+| 218 | 反演多项式、零点谱矩与匹配树上的闭游走 | Pending treatment / 待整理 |   |
+| 219 | 二聚体极限之外的首个温度修正 | Pending treatment / 待整理 |   |
+| 220 | 自避路径的有限记忆和可复验的 Lee–Yang 无零区 | Pending treatment / 待整理 |   |
+| 221 | 给定有限个反演多项式和一个无零区的全实场相对精度 | Pending treatment / 待整理 |   |
+
+## 222–234　Positive chain representations · 正权链表示
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 222 | 低温磁化在整个场活度圆周上的系数界 | Pending treatment / 待整理 |   |
+| 223 | 显式余项和整个正实场的磁化、磁化率及曲率 | Pending treatment / 待整理 |   |
+| 224 | 低温有场正方格磁化的正权一维链表示 | Pending treatment / 待整理 |   |
+| 225 | 用反演多项式排除高温的正权链表示 | Pending treatment / 待整理 |   |
+| 226 | 用 36 阶重建同一低温定理，避免依赖第 37 至 46 阶 | Pending treatment / 待整理 |   |
+| 227 | 一条同时满足零场压强、自发磁化和 46 阶强场数据的正权链公式 | Pending treatment / 待整理 |   |
+| 228 | 从低温正权链到高温磁化率的全阶约束 | Pending treatment / 待整理 |   |
+| 229 | 正边界配分函数的复场无零区与磁化的全阶导数界 | Pending treatment / 待整理 |   |
+| 230 | 有序相正边界方盒的最近复场零点与零场展开 | Pending treatment / 待整理 |   |
+| 231 | 从强场系数同时求全部实场的磁化、磁化率与压强 | Pending treatment / 待整理 |   |
+| 232 | 临界温度的显式磁化、压强与磁化率近似及全实场相对收敛 | Pending treatment / 待整理 |   |
+| 233 | 一维链表示的文献对照与虚场对数矩给出的排除区 | Pending treatment / 待整理 |   |
+| 234 | 非临界磁化与强场谱矩的双向渐近 | Pending treatment / 待整理 |   |
+
+## 235–250　Magnetic response and finite moments · 磁响应与有限矩
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 235 | 任意有限铁磁图在强场端的逐项关联不等式 | Pending treatment / 待整理 |   |
+| 236 | 所有温度的磁化正权展开及其权重分布 | Pending treatment / 待整理 |   |
+| 237 | 用一张与温度、场均无关的有理数表计算实场磁化与压强 | Pending treatment / 待整理 |   |
+| 238 | 压强增量控制任意方向的两点关联衰减 | Pending treatment / 待整理 |   |
+| 239 | 二重覆盖的强场系数比较与压强修正 | Pending treatment / 待整理 |   |
+| 240 | 借助零场解控制一个正方环面的实场压强误差 | Pending treatment / 待整理 |   |
+| 241 | 不用预存系数的局部正项递推 | Pending treatment / 待整理 |   |
+| 242 | 从饱和磁化出发的删边方程及全实场可解性 | Pending treatment / 待整理 |   |
+| 243 | 逐键凸性、独立稀释及压强和磁化的误差 | Pending treatment / 待整理 |   |
+| 244 | 磁化对温度参数的全场一致连续性 | Pending treatment / 待整理 |   |
+| 245 | 局部权重表在临界窗口中的极限及截断误差 | Pending treatment / 待整理 |   |
+| 246 | 连通分量的正权积分、体积尾及临界障碍 | Pending treatment / 待整理 |   |
+| 247 | 零场压强给出的多数规则权重约束及其最优界 | Pending treatment / 待整理 |   |
+| 248 | 临界弱场下，多数规则的有限阶数据能决定多少 | Pending treatment / 待整理 |   |
+| 249 | 同一个有限多项式同时逼近压强、磁化和磁化率 | Pending treatment / 待整理 |   |
+| 250 | 有限个 Lee–Yang 谱矩决定的磁化与磁化率联合区域 | Pending treatment / 待整理 |   |
+
+## 251–268　Anisotropic expansions · 各向异性展开
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 251 | 将反演方程分解为三个非负整数指标 | Pending treatment / 待整理 |   |
+| 252 | 固定一个方向的阶数，把另一方向全部长度求和 | Pending treatment / 待整理 |   |
+| 253 | 反演函数的整圈最近极点及留数 | Pending treatment / 待整理 |   |
+| 254 | 反演系数靠近最大次数的一整段显式解 | Pending treatment / 待整理 |   |
+| 255 | 从单方向冻结出发的收敛展开与反演方程 | Pending treatment / 待整理 |   |
+| 256 | 有场压强低温多项式的第二项与首个多团修正 | Pending treatment / 待整理 |   |
+| 257 | 分方向压强展开的最小分母 | Pending treatment / 待整理 |   |
+| 258 | 多段共振的一维粒子公式及其非零性 | Pending treatment / 待整理 |   |
+| 259 | 两个与真空同阶混合的极点 | Pending treatment / 待整理 |   |
+| 260 | 任意长度系数的最短线性递推与整数重建 | Pending treatment / 待整理 |   |
+| 261 | 用有限长度相减与带权外幂切割生成有场压强 | Pending treatment / 待整理 |   |
+| 262 | 给定极点后，冷轴分子还剩多少个系数 | Pending treatment / 待整理 |   |
+| 263 | 把外场放入局部张量后的双方向展开 | Pending treatment / 待整理 |   |
+| 264 | 环展开的最简分母与一维粒子矩 | Pending treatment / 待整理 |   |
+| 265 | 极点最高次系数随阶数的增长率 | Pending treatment / 待整理 |   |
+| 266 | 正实场的求和与两个可计算的余项界 | Pending treatment / 待整理 |   |
+| 267 | 环展开的有限长度相减与带权张量切割 | Pending treatment / 待整理 |   |
+| 268 | 固定温度后，磁化曲线的微分方程限制 | Pending treatment / 待整理 |   |
+
+## 269–285　Resonances and differential relations · 共振与微分关系
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 269 | 连通自旋对易子的最短长度 | Pending treatment / 待整理 |   |
+| 270 | 每一个场次数的分母上界与最高次项 | Pending treatment / 待整理 |   |
+| 271 | 一次场插入与奇数粒子极点的精确权重 | Pending treatment / 待整理 |   |
+| 272 | 两次场插入与四阶磁响应的一族极点 | Pending treatment / 待整理 |   |
+| 273 | 二阶和四阶场响应之间有无有限阶代数微分关系 | Pending treatment / 待整理 |   |
+| 274 | 物理场响应的方向分母、奇偶消去与整数复算 | Pending treatment / 待整理 |   |
+| 275 | 用场次数分辨极点，对一般非零场增加约束 | Pending treatment / 待整理 |   |
+| 276 | 四阶场响应的另一族极点与全部偶数阶的首项 | Pending treatment / 待整理 |   |
+| 277 | 每个场次数的最短跃迁及逐边分配 | Pending treatment / 待整理 |   |
+| 278 | 用只出现一次的键拆分共振跃迁 | Pending treatment / 待整理 |   |
+| 279 | 不等端点上的自旋矩阵元与任意场次数的振幅 | Pending treatment / 待整理 |   |
+| 280 | 任意阶磁响应的首次极点和最高次权重 | Pending treatment / 待整理 |   |
+| 281 | 最高次项因奇偶消失后的下一项 | Pending treatment / 待整理 |   |
+| 282 | 联合全部场响应及有限多个非零场曲线 | Pending treatment / 待整理 |   |
+| 283 | 保留一般场变量的前两层极点 | Pending treatment / 待整理 |   |
+| 284 | 一般外场方向系数的反演和重建 | Pending treatment / 待整理 |   |
+| 285 | 用低温最高面积带补入重建所需的部分数据 | Pending treatment / 待整理 |   |
+
+## 286–298　One-sided data and temperature expansions · 单侧数据与温度展开
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 286 | 低温正权积分确定了什么 | Pending treatment / 待整理 |   |
+| 287 | 从低温零场右导数到整个正实场的 Borel 求和 | Pending treatment / 待整理 |   |
+| 288 | 用零场平面图计算任意单侧响应 | Pending treatment / 待整理 |   |
+| 289 | 一处温度的零场右导数能否确定一般实场方程 | Pending treatment / 待整理 |   |
+| 290 | 用前 N² 个零场响应恢复前 N 个强场整系数多项式 | Pending treatment / 待整理 |   |
+| 291 | 一个高阶零场响应携带的整系数信息 | Pending treatment / 待整理 |   |
+| 292 | 角矩阵在低温与强场联合展开中的全部首项 | Pending treatment / 待整理 |   |
+| 293 | 从高温端与强场端共用的角矩阵次数 | Pending treatment / 待整理 |   |
+| 294 | 复温度圆盘与包括零场端点的低温余项 | Pending treatment / 待整理 |   |
+| 295 | 任意片数的方格锥面在整个高温区的无零带 | Pending treatment / 待整理 |   |
+| 296 | 包括零场端点的高温角谱、行谱与压强 | Pending treatment / 待整理 |   |
+| 297 | 在两个温度端点直接压缩有场压强的系数 | Pending treatment / 待整理 |   |
+| 298 | 同一张量维数上限下的两端插值与真实角谱 | Pending treatment / 待整理 |   |
+
+## 299–299　The stepped boundary · 台阶边界
+
+| ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
+| --- | --- | --- | --- |
+| 299 | 一个固定的线性方程与逐阶封闭的磁化、压强 | Pending treatment / 待整理 |   |

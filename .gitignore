@@ -1,0 +1,13 @@
+/build/
+__pycache__/
+*.py[cod]
+*.synctex.gz
+*.log
+*.aux
+*.out
+*.bbl
+*.blg
+*.toc
+.venv/
+.DS_Store
+Thumbs.db
