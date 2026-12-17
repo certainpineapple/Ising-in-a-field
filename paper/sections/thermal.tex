@@ -1,0 +1,282 @@
+\section{\bi{A temperature modulus uniform in the field}{对外场一致的温度连续模}}\label{sec:thermal}
+\bi{Keep the dimensionless field fixed in each $K$ derivative.
+Set $p_0(K)=p(K,0)$, $M_0(K)=M(K,0+)$, and write}
+{每次对 $K$ 求导时固定无量纲场。置 $p_0(K)=p(K,0)$、$M_0(K)=M(K,0+)$，记}
+\[
+ D(K,h)=\partial_Kp(K,h)-p_0'(K),\quad
+ \mathcal L(v)=\log(e/v)\quad(0<v\le1),\quad
+ A_*=\frac{15}{14}1694^{1/15}<1.759 .
+\]
+
+\begin{lemma}\label{lem:thermal-zero}
+\bi{For $K>0$, $0<r\le1$ and $h>0$,}
+{对 $K>0$、$0<r\le1$、$h>0$，有}
+\begin{align}
+ 0\le M_0(K+r)-M_0(K)&\le(12r)^{1/8},\notag\\
+ 0\le M(K,h)-M_0(K)&\le A_* h^{1/15},\label{eq:thermal-envelope}\\
+ 0\le p(K,h)-p_0(K)-M_0(K)h&\le(15/16) A_* h^{16/15},\notag\\
+ |p_0'(K+r)-p_0'(K)|&\le50 r\mathcal L(r).\label{eq:thermal-log}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{By Yang's formula \cite{Yang}, $M_0^8=(1-\sinh^{-4}(2K))_+$.
+For $K>K_c$ this eighth power has derivative
+$8\cosh(2K)/\sinh^5(2K)$, which decreases from $8\sqrt2<12$. Use $|a^{1/8}-b^{1/8}|\le|a-b|^{1/8}$
+for nonnegative $a,b$. In \eqref{eq:pin-envelope} put
+$w=(1694h)^{1/15}$. For $M_0\le w\le1$ the upper bound at
+$b=w$ is $(15/14)w$. For $w<M_0$ take $b=M_0$, so the excess
+is at most $121h/w^{14}=w/14$. If $w>1$ use $M\le1$.
+Integrating the result proves the pressure estimate.}
+{由 Yang 公式\cite{Yang}，自发磁化的八次幂及其在有序侧的导数为
+\[
+ M_0^8=(1-\sinh^{-4}(2K))_+,\qquad
+ \partial_K(M_0^8)=8\cosh(2K)/\sinh^5(2K)\quad (K>K_c).
+\]
+此导数从 $8\sqrt2<12$ 递减。对非负数 $a,b$ 使用 $|a^{1/8}-b^{1/8}|\le|a-b|^{1/8}$。在式\eqref{eq:pin-envelope}中置 $w=(1694h)^{1/15}$。当 $M_0\le w\le1$ 时取 $b=w$，上界为 $(15/14)w$。当 $w<M_0$ 时取 $b=M_0$，增量至多为 $121h/w^{14}=w/14$。若 $w>1$ 则用 $M\le1$。将所得界积分即得压强估计。}
+
+\bi{For the last bound write $v=\tanh(2K)$, $w=1-2v^2$ locally,
+so the series parameter in \eqref{eq:onsager} is $1-w^2$.
+The zero-field pressure is}
+{为证最后一界，本段记 $v=\tanh(2K)$、$w=1-2v^2$，故式\eqref{eq:onsager}的级数参数为 $1-w^2$。零场压强为}
+\[
+ p_0=\log(2\cosh(2K))-\tfrac14\sum_{j\ge1}
+           \beta_j^2(1-w^2)^j/j .
+\]
+\bi{Each series term including its sign has derivative
+$g_j(w)w'$ with $g_j(w)=\beta_j^2 w(1-w^2)^{j-1}/2$.
+The elementary bounds $\beta_j^2\le1/j$,
+$|w|(1-w^2)^{j-1}\le j^{-1/2}$ and
+$(j-1)w^2(1-w^2)^{j-2}\le1$ give}
+{带符号的各级数项的导数为 $g_j(w)w'$，其中 $g_j(w)=\beta_j^2 w(1-w^2)^{j-1}/2$。利用 $\beta_j^2\le1/j$、$|w|(1-w^2)^{j-1}\le j^{-1/2}$、$(j-1)w^2(1-w^2)^{j-2}\le1$，得}
+\[
+ |g_j|\le\tfrac12 j^{-3/2},\qquad |g_j'|\le 3/(2j).
+\]
+\bi{The first elementary bound follows by induction from
+$\beta_{j+1}/\beta_j=(j+1/2)/(j+1)$, which even gives
+$\beta_j^2\le1/(j+1)$. The other two follow by maximizing in
+$w^2\in[0,1]$, taking the last expression as zero at $j=1$.
+Also $w'=-8v(1-v^2)$ and $w''=-16(1-v^2)(1-3v^2)$ give
+$|w'|^2\le256/27<10$ and $|w''|\le16$. Thus the series of first
+derivatives converges uniformly, including at $K_c$. Its $j$th
+term has absolute value at most $2j^{-3/2}$ and Lipschitz
+constant at most $15/j+8j^{-3/2}\le23/j$. Take
+$N=\lfloor r^{-2}\rfloor\ge r^{-2}/2$. The elementary term
+has second derivative at most four, and splitting the rest at
+$N$ gives}
+{第一条初等界由 $\beta_{j+1}/\beta_j=(j+1/2)/(j+1)$ 归纳可得，实际上有 $\beta_j^2\le1/(j+1)$。另两条在 $w^2\in[0,1]$ 上求极大值即可，末式在 $j=1$ 时取零。又由 $w'=-8v(1-v^2)$ 和 $w''=-16(1-v^2)(1-3v^2)$ 得 $|w'|^2\le256/27<10$、$|w''|\le16$。故一阶导数级数在包括 $K_c$ 的范围内一致收敛。第 $j$ 项绝对值至多为 $2j^{-3/2}$，Lipschitz 常数至多为 $15/j+8j^{-3/2}\le23/j$。取 $N=\lfloor r^{-2}\rfloor\ge r^{-2}/2$。初等项二阶导数至多为四，其余部分在 $N$ 处分割，得}
+\[
+ |p_0'(K+r)-p_0'(K)|\le4r+23r(1+\log N)+8/\sqrt N
+ \le 50 r\mathcal L(r).\qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:thermal}
+\bi{At all $K>0$ and $0<h\le1$ one has}
+{对所有 $K>0$ 和 $0<h\le1$，有}
+\begin{equation}\label{eq:thermal}
+ 0\le D(K,h)\le56h^{8/15}\sqrt{\mathcal L(h)},\qquad
+ 0\le\partial_K M(K,h)\le112 h^{-7/15}\sqrt{\mathcal L(h)} .
+\end{equation}
+\bi{For each fixed integer $j\ge0$ the quantity
+$|\partial_h^j D|$ is bounded by
+$C_j h^{8/15-j}\sqrt{\mathcal L(h)}$ with $C_j$ independent of
+$K$. If $0<d=|K'-K|\le1$, then}
+{对每个固定整数 $j\ge0$，有 $|\partial_h^j D|\le C_j h^{8/15-j}\sqrt{\mathcal L(h)}$，其中 $C_j$ 与 $K$ 无关。若 $0<d=|K'-K|\le1$，则}
+\begin{equation}\label{eq:thermal-modulus}
+ \sup_{h\ge0}|M(K',h)-M(K,h)|
+ \le5d^{1/8}\mathcal L(d)^{1/16}.
+\end{equation}
+\bi{No larger power of $d$ is possible uniformly, even with any
+fixed logarithmic power. Correspondingly in
+Corollary~\ref{cor:random-square} the error in the mean
+magnetization is at most $5 k^{-1/8}(1+\log k)^{1/16}$
+for $k\ge2$ uniformly in positive fields.}
+{即使允许任意固定次的对数因子，也无法一致地把 $d$ 的幂次提高。相应地，在推论\ref{cor:random-square}中，当 $k\ge2$ 时，平均磁化误差对所有正场均至多为 $5 k^{-1/8}(1+\log k)^{1/16}$。}
+\end{theorem}
+\begin{proof}
+\bi{Let $L(x)=1-\langle\sigma_0\sigma_e\rangle$ for a nearest
+neighbor $e$. By Theorem~\ref{thm:growth}, $L(x)=\sum_{n\ge1}c_n x^n$
+with $c_n\ge0$. At positive field,
+$\partial_Kp=2(1-L(x))$. As $h\downarrow0$, convexity in $K$
+bounds this derivative between the two difference quotients
+at every fixed increment small enough. Passing to $p_0$ and
+then shrinking the increment gives $p_0'$ by
+Lemma~\ref{lem:thermal-zero}. Thus $L(1)=\sum c_n=1-p_0'/2$ by
+monotone convergence. Analyticity at positive field permits
+commutation of the mixed derivatives \cite{Ott}. Consequently}
+{令 $L(x)=1-\langle\sigma_0\sigma_e\rangle$，其中 $e$ 是最近邻点。由定理\ref{thm:growth}，$L(x)=\sum_{n\ge1}c_n x^n$ 且 $c_n\ge0$。正场下有 $\partial_Kp=2(1-L(x))$。当 $h\downarrow0$ 时，关于 $K$ 的凸性将此导数夹在任意充分小固定步长的左右差商之间。先过渡到 $p_0$ 再将步长缩至零，由引理\ref{lem:thermal-zero}得到 $p_0'$。故由单调收敛 $L(1)=\sum c_n=1-p_0'/2$。正场解析性允许交换混合导数\cite{Ott}。于是}
+\begin{align}
+ D&=2\sum_{n\ge1}c_n(1-x^n),\notag\\
+ \partial_K M&=4t\sum_{n\ge1} n c_n x^n
+                \le (2x/t)D\le 2D/h .\label{eq:thermal-positive}
+\end{align}
+\bi{Use $nx^{n-1}(1-x)\le1-x^n$ and $2x/t=4/\sinh(2h)$.
+Write $\delta(K,h)=p(K,h)-p_0(K)$. The forward difference
+quotient of $p(K,h)$ bounds $\partial_Kp$ from above. Apply
+\eqref{eq:thermal-log} to the $p_0$ part and use the upper bound
+for $\delta(K+r,h)$ and the lower bound for $\delta(K,h)$ from
+Lemma~\ref{lem:thermal-zero}. Thus}
+{这里用到 $nx^{n-1}(1-x)\le1-x^n$ 和 $2x/t=4/\sinh(2h)$。记 $\delta(K,h)=p(K,h)-p_0(K)$。$p(K,h)$ 的前向差商给出 $\partial_Kp$ 的上界。对 $p_0$ 部分使用式\eqref{eq:thermal-log}，再由引理\ref{lem:thermal-zero}分别估计 $\delta(K+r,h)$ 的上界和 $\delta(K,h)$ 的下界，得}
+\begin{equation}\label{eq:thermal-secant}
+ D\le50r\mathcal L(r)+12^{1/8}h r^{-7/8}
+                       +\tfrac{15}{16}A_* h^{16/15}/r .
+\end{equation}
+\bi{Take $r=h^{8/15}/\sqrt{\mathcal L(h)}$. Since
+$\log v\le v-1$, $\mathcal L(r)\le(31/30)\mathcal L(h)$.
+After division by $h^{8/15}\sqrt{\mathcal L(h)}$ the bound is
+at most $50(31/30)+12^{1/8}+15A_*/16<56$.
+This proves \eqref{eq:thermal} by \eqref{eq:thermal-positive}.}
+{取 $r=h^{8/15}/\sqrt{\mathcal L(h)}$。由 $\log v\le v-1$ 有 $\mathcal L(r)\le(31/30)\mathcal L(h)$。除以 $h^{8/15}\sqrt{\mathcal L(h)}$ 后的界至多为 $50(31/30)+12^{1/8}+15A_*/16<56$。结合式\eqref{eq:thermal-positive}得式\eqref{eq:thermal}。}
+
+\bi{For the higher derivative estimates extend $D$ by its series.
+In $|z-h|\le h/4$, writing $z=a+\ii b$,}
+{对高阶导数估计，用级数延拓 $D$。在 $|z-h|\le h/4$ 内记 $z=a+\ii b$，则}
+\[
+ \Re\sinh^2 z=\sinh^2 a\cos(2b)-\sin^2 b
+ \ge h^2(9\cos(1/2)-1)/16>0.
+\]
+\bi{Hence $|x(z)|=|1+\sinh^2 z|^{-1}<1$ and
+$|1-x(z)|\le C h^2$, since $|\sinh z|\le\sinh(5h/4)\le C' h$
+on this range. Telescoping gives
+$|1-x(z)^n|\le C''\min(1,nh^2)$. On the real axis
+$\tanh h\ge h\tanh 1$ by concavity, so
+$1-x(h)^n\ge1-\exp(-nh^2\tanh^2 1)\ge c\min(1,nh^2)$.
+Termwise comparison gives $|D(K,z)|\le C'''D(K,h)$ on the disk.
+Cauchy's estimate now gives the asserted bounds.}
+{因而 $|x(z)|=|1+\sinh^2 z|^{-1}<1$，且由此范围内 $|\sinh z|\le\sinh(5h/4)\le C' h$ 得 $|1-x(z)|\le C h^2$。用等比求和即有 $|1-x(z)^n|\le C''\min(1,nh^2)$。实轴上由凹性有 $\tanh h\ge h\tanh 1$，故 $1-x(h)^n\ge1-\exp(-nh^2\tanh^2 1)\ge c\min(1,nh^2)$。逐项比较得圆盘上 $|D(K,z)|\le C'''D(K,h)$。再用 Cauchy 估计即得所需各界。}
+
+\bi{For the modulus assume $K'>K$ and take
+$h_*=(64d\sqrt{\mathcal L(d)})^{15/8}$. If $h_*\ge1$ then
+$5d^{1/8}\mathcal L(d)^{1/16}\ge5/64^{1/8}>1$. Otherwise
+for $0\le h\le h_*$ the difference is at most
+$(12d)^{1/8}+A_* h_*^{1/15}$ by \eqref{eq:thermal-envelope}
+and $M\ge M_0$. For $h_*\le h\le1$, integrate the second
+bound of \eqref{eq:thermal} in $K$. This gives at most
+$112 d h_*^{-7/15}\sqrt{\mathcal L(h_*)}$, with
+$\mathcal L(h_*)\le(15/8)\mathcal L(d)$. For $h\ge1$,
+\eqref{eq:thermal-positive} and $D\le2$ give $4d$.
+Dividing by $d^{1/8}\mathcal L(d)^{1/16}$ leaves the three
+constants bounded by}
+{对连续模设 $K'>K$，取 $h_*=(64d\sqrt{\mathcal L(d)})^{15/8}$。若 $h_*\ge1$，则 $5d^{1/8}\mathcal L(d)^{1/16}\ge5/64^{1/8}>1$。否则，在 $0\le h\le h_*$ 时，由式\eqref{eq:thermal-envelope}和 $M\ge M_0$ 知差至多为 $(12d)^{1/8}+A_* h_*^{1/15}$。在 $h_*\le h\le1$ 时，沿 $K$ 积分式\eqref{eq:thermal}第二个界，得差至多为 $112 d h_*^{-7/15}\sqrt{\mathcal L(h_*)}$，其中 $\mathcal L(h_*)\le(15/8)\mathcal L(d)$。在 $h\ge1$ 时，式\eqref{eq:thermal-positive}和 $D\le2$ 给出 $4d$。除以 $d^{1/8}\mathcal L(d)^{1/16}$ 后，三段常数的上界依次为}
+\[
+ 12^{1/8}+64^{1/8} A_*<5,\qquad
+ 112\cdot64^{-7/8}\sqrt{15/8}<5,\qquad 4 .
+\]
+\bi{At $K=K_c$ and $K'=K_c+d$ the right limit at zero field
+of the difference is asymptotic to $(8\sqrt2\,d)^{1/8}$
+by Yang's formula, proving the power restriction. Finally
+$s^*(x)-s\le s(1-s)/k$ in the random-bond model. Its effective
+coupling increment is bounded by
+$\tfrac12\log(k/(k-1))\le1/k$ for $k\ge2$.
+The function $d^{1/8}\mathcal L(d)^{1/16}$ increases on $(0,1]$
+by logarithmic differentiation. Apply \eqref{eq:random-real}
+and \eqref{eq:thermal-modulus}.}
+{当 $K=K_c$、$K'=K_c+d$ 时，由 Yang 公式，差的零场右极限渐近于 $(8\sqrt2\,d)^{1/8}$，故幂次不能提高。最后，随机键模型有 $s^*(x)-s\le s(1-s)/k$，因此 $k\ge2$ 时有效耦合增量至多为 $\tfrac12\log(k/(k-1))\le1/k$。取对数求导知 $d^{1/8}\mathcal L(d)^{1/16}$ 在 $(0,1]$ 上递增。应用式\eqref{eq:random-real}和式\eqref{eq:thermal-modulus}即可。}
+\end{proof}
+
+\subsection{\bi{What would suffice to remove the logarithm}{去掉对数因子所需的条件}}\label{sec:thermal-conditional}
+\bi{We state the extra inputs explicitly. None is needed in
+Theorem~\ref{thm:thermal}. For a bond $e=ij$ let $X_e=\sigma_i\sigma_j$
+and use the left or lower endpoint to measure distances in the
+maximum norm. Suppose there are uniform constants $a,C,\kappa>0$
+such that for all large integers $R$, $|v-K_c|R\le a$ and
+$0\le h R^{15/8}\le1$ the following hold at coupling $v$.}
+{下面明确列出额外输入。定理\ref{thm:thermal}不依赖这些条件。对键 $e=ij$ 记 $X_e=\sigma_i\sigma_j$，取左端点或下端点作基点，用最大范数测距。假设存在一致常数 $a,C,\kappa>0$，使充分大的整数 $R$、$|v-K_c|R\le a$ 和 $0\le h R^{15/8}\le1$ 时，在耦合 $v$ 下以下条件成立。}
+\begin{enumerate}
+\item \bi{In a square of radius $R$ the conditional mean of the
+central $X_e$ differs from $p_0'(v)/2$ by at most $C/R$ at
+field $h$, uniformly in exterior spins.}
+{在半径 $R$ 的方盒中，场为 $h$ 时中心 $X_e$ 的条件均值与 $p_0'(v)/2$ 相差至多 $C/R$，对外部自旋一致。}
+\item \bi{Compare a sufficiently large periodic square at $h>0$
+and a zero-field square torus of side $16R$. For bonds $e,f$ at
+distance $1\le l\le R$ in common local coordinates, the two
+covariances of $X_e,X_f$ differ by at most
+$C l^{-2}(l/R)^\kappa$ outside a fixed finite range of distances.
+The sizes can be chosen uniformly over the coupling interval.}
+{比较正场下充分大的周期方盒和零场下边长 $16R$ 的方形环面。在共同局部坐标下，对距离 $1\le l\le R$ 的两条键 $e,f$，除去固定有限距离范围后，两系统的 $X_e,X_f$ 协方差之差至多为 $C l^{-2}(l/R)^\kappa$。对所考察耦合区间可统一选取尺寸。}
+\item \bi{For this zero-field torus
+$\partial_v^2p_{16R}(v,0)\ge (8/\pi)\log R-C$.}
+{上述零场环面有 $\partial_v^2p_{16R}(v,0)\ge (8/\pi)\log R-C$。}
+\end{enumerate}
+
+\begin{proposition}\label{prop:thermal-conditional}
+\bi{Conditional on the three estimates above, all logarithmic
+factors in the bounds of Theorem~\ref{thm:thermal} can be removed
+with unspecified constants. In particular, as $h,d\downarrow0$,
+respectively,}
+{在以上三项估计成立的条件下，定理\ref{thm:thermal}各界中的对数因子均可去掉，常数不再显式。特别地，当 $h,d$ 分别趋于零时，}
+\[
+ \sup_{K>0}\partial_K M(K,h)\asymp h^{-7/15},\qquad
+ \sup_{K>0,\,h\ge0}(M(K+d,h)-M(K,h))\asymp d^{1/8}.
+\]
+\end{proposition}
+\begin{proof}
+\bi{Set $r=h^{8/15}$ and first take $h$ small. When
+$|K-K_c|\le 2r$ take $R=\lfloor c/r\rfloor$ with a sufficiently
+small fixed $c>0$. Averaging the first conditional estimate
+over the exterior spins yields $D(K,h)\le Cr$. Otherwise set
+$b=|K-K_c|>2r$. For small $b$ use $R=\lfloor c/b\rfloor$
+throughout $K\le v\le K+r$ since $b/2\le|v-K_c|\le3b/2$.
+At all these couplings the stated conditions on $R$ hold.}
+{置 $r=h^{8/15}$，先取小 $h$。若 $|K-K_c|\le 2r$，取充分小的固定 $c>0$，令 $R=\lfloor c/r\rfloor$。对第一项条件估计按外部自旋取平均，得到 $D(K,h)\le Cr$。否则令 $b=|K-K_c|>2r$。对小 $b$，在 $K\le v\le K+r$ 上统一取 $R=\lfloor c/b\rfloor$，因为 $b/2\le|v-K_c|\le3b/2$。全部这些耦合都满足所列的尺度条件。}
+
+\bi{On a square torus the second pressure derivative equals
+$2\sum_f\operatorname{Cov}(X_e,X_f)$ for any fixed bond $e$,
+by differentiating twice and using the two orientations.
+In the reference torus the sum for distances beyond $R$ is
+bounded in absolute value. Indeed condition on the exterior
+of two separated boxes of radii $\lfloor R/5\rfloor$ about the
+bonds. The interiors are conditionally independent. The two
+conditional means differ from a common constant by $O(1/R)$
+by the first assumption applied at this smaller scale, so their
+covariance is $O(R^{-2})$. There are $O(R^2)$ bonds. In the
+large positive-field torus all these far terms are nonnegative
+by the spin-product inequalities. The difference over nearer
+bonds is bounded by}
+{在正方环面上，两次求导再利用两种取向的对称性，压强二阶导数即为对任意固定键 $e$ 的 $2\sum_f\operatorname{Cov}(X_e,X_f)$。参考环面上距离超过 $R$ 的和的绝对值有界。事实上，在两键周围各取半径 $\lfloor R/5\rfloor$ 的分离方盒，给定两盒外部后内部条件独立。第一条假设用于该较小尺度，得两个条件均值与同一常数相差 $O(1/R)$，故协方差为 $O(R^{-2})$，而键数为 $O(R^2)$。正场大环面上由自旋乘积不等式，所有远项均非负。近处键对应差值之和的界为}
+\[
+ O(1)+O(R^{-\kappa})\sum_{l=1}^R l^{\kappa-1}=O(1)
+\]
+\bi{by the second assumption and $O(l)$ bonds per shell.
+The third assumption now gives $\partial_v^2p_{\rm large}(v,h)
+\ge(8/\pi)\log(1/b)-O(1)$.}
+{这里用了第二条假设和每层 $O(l)$ 条键。再由第三条假设得 $\partial_v^2p_{\rm large}(v,h)\ge(8/\pi)\log(1/b)-O(1)$。}
+
+\bi{On the other hand the zero-field series in
+Lemma~\ref{lem:thermal-zero} gives
+$p_0''(v)=(8/\pi)\log(1/b)+O(1)$ uniformly there.
+Indeed $w'(K_c)=-2\sqrt2$, $|w|\asymp b$.
+The terms in $w''g_j$ are absolutely summable uniformly, and
+those in $\beta_j^2(j-1)w^2(1-w^2)^{j-2}$ sum to at most
+$\sum_{j\ge2}w^2(1-w^2)^{j-2}=1$. The remaining singular sum
+by Stirling's formula is}
+{另一方面，由引理\ref{lem:thermal-zero}的零场级数，在该区间上一致有 $p_0''(v)=(8/\pi)\log(1/b)+O(1)$。事实上 $w'(K_c)=-2\sqrt2$，且 $|w|\asymp b$。含 $w''g_j$ 的项一致绝对可和，含 $\beta_j^2(j-1)w^2(1-w^2)^{j-2}$ 的项之和至多为 $\sum_{j\ge2}w^2(1-w^2)^{j-2}=1$。由 Stirling 公式，剩余奇异和为}
+\[
+ \frac{(w')^2}2\sum_{j\ge1}\beta_j^2(1-w^2)^{j-1}
+ =\frac{(w')^2}{2\pi}\frac{-\log w^2}{1-w^2}+O(1)
+ =\frac8\pi\log(1/b)+O(1).
+\]
+\bi{Here $(w')^2=8+O(b)$ and
+$\beta_j^2=1/(\pi j)+O(j^{-2})$.
+Away from a fixed critical neighborhood $p_0''$ is uniformly
+bounded by the same series and convexity alone gives a lower
+bound of zero for the positive-field second derivative. Hence
+$\partial_v^2(p_{\rm large}(v,h)-p_0(v))\ge-C$ throughout the
+required difference interval in both outer cases. Integrate
+this inequality twice before taking the volume limit. Convergence
+of first derivatives by convexity at positive field yields}
+{这里 $(w')^2=8+O(b)$ 且 $\beta_j^2=1/(\pi j)+O(j^{-2})$。离开固定临界邻域时，同一级数给出 $p_0''$ 的一致界，正场二阶导数只用凸性就有下界零。因此外侧两种情形在所需差商区间上均有 $\partial_v^2(p_{\rm large}(v,h)-p_0(v))\ge-C$。先将不等式积分两次再取体积极限。由正场下凸性保证的一阶导数收敛得}
+\[
+ D(K,h)\le\frac{\delta(K+r,h)-\delta(K,h)}r+Cr/2
+     \le 12^{1/8}h r^{-7/8}+\frac{15A_*}{16r}h^{16/15}+Cr/2=O(r).
+\]
+\bi{Now use \eqref{eq:thermal-positive}, the same Cauchy argument,
+and the modulus proof with $h_*=d^{15/8}$. The thermal derivative
+lower bound follows even without the three assumptions. At $K_c$
+the magnetization is at most $A_*h^{1/15}$. At $K_c+B_1r$ it is
+at least $M_0(K_c+B_1r)\sim(8\sqrt2 B_1)^{1/8}h^{1/15}$.
+Choose $B_1$ large and fixed, then use the mean value theorem.
+The modulus lower bound was proved above. No location of the
+maximizer follows from this argument.}
+{现在应用式\eqref{eq:thermal-positive}、同样的 Cauchy 估计，并在连续模证明中取 $h_*=d^{15/8}$。温度导数的下界不依赖三项假设。在 $K_c$ 处磁化至多为 $A_*h^{1/15}$，在 $K_c+B_1r$ 处至少为 $M_0(K_c+B_1r)\sim(8\sqrt2 B_1)^{1/8}h^{1/15}$。取充分大的固定 $B_1$，再用中值定理。连续模的下界已在上文证明。该论证不确定最大值的位置。}
+\end{proof}

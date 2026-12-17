@@ -839,6 +839,38 @@
     ],
     "scope": "Single-bond derivatives, independent dilution and effective coupling at a fixed real field. / 单键各阶导数、独立稀释和固定实场的有效耦合。"
   },
+  "244": {
+    "state": "partial",
+    "targets": [
+      "lem:thermal-zero",
+      "thm:thermal",
+      "sec:thermal-conditional",
+      "prop:thermal-conditional"
+    ],
+    "scope": "Uniform modulus and mixed derivatives with logarithms. Their conditional improvements require the local bond and specific heat estimates under review in 049, 051 and 052. / 含对数的连续模和混合导数界。去对数加强依赖待核对的 049、051、052 局部键能与比热估计。"
+  },
+  "245": {
+    "state": "partial",
+    "targets": [
+      "thm:table-rate",
+      "lem:table-inversion",
+      "cor:table-amplitude",
+      "prop:table-truncate",
+      "eq:table-assumption",
+      "prop:table-profile",
+      "cor:table-max"
+    ],
+    "scope": "Critical rational column and worst truncation orders proved. The full profile and scaled maxima use the explicit two-parameter hypothesis linked to 056. / 临界有理列和最坏截断阶已证明。完整过渡函数和缩放极值依赖 056 涉及的双参数假设。"
+  },
+  "246": {
+    "state": "integrated",
+    "targets": [
+      "thm:component-tail",
+      "eq:component-decay",
+      "prop:component-critical"
+    ],
+    "scope": "Positive integrals, tails by first-component size and critical obstruction. Deletion ratios inside the retained terms are exact. / 正权积分、按首个分量大小计算的尾界及临界障碍。假设保留项内部删点比精确。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

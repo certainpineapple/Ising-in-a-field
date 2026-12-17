@@ -1,0 +1,48 @@
+# Conditional claims and corrections / 条件命题与修订
+
+Use the [concordance](RECORDS.md) for editorial coverage. The table below
+lists specific dependencies whose resolution would change the scope of the
+published results. A pending source number identifies work to be checked.
+The mathematical inputs themselves are stated in the manuscript.
+
+| Source | What can be used now | What still needs a proof or a check |
+| --- | --- | --- |
+| 035 | [Ordered covariance sum and uniform magnetic envelope](paper/sections/clustering.tex) | The interpolation width argument needs the common temperature polynomials and positive-real-part construction in 031 and 032. No rate from that argument is used here. |
+| 244 | [Explicit estimates with logarithmic factors](paper/sections/thermal.tex), including mixed derivatives and a uniform bound for dilution | Removing logarithms requires uniform conditional bond means, summable short-range differences of bond covariances and the lower logarithmic term in the zero-field torus specific heat. The final subsection proves the implication from these three estimates. Their derivations in 049, 051 and 052 remain under review. |
+| 245 | [Uniform table error, one critical column and the orders of the two worst truncation errors](paper/sections/critical_table.tex) | The full transition profile and the constants in the two maxima require the locally uniform real two-parameter magnetization limit. The last subsection states the hypothesis and proves its consequences. The relevant part of 056 remains under review. |
+
+The [component estimates](paper/sections/components.tex) use the explicit magnetic
+envelope and the real critical asymptotic. They do not use either conditional
+strengthening. The estimates bound omission of large first components, assuming
+exact evaluation of the remaining ratios.
+
+## Corrections and scope
+
+- In 201 the check of a leading modular residue excluded valid cancellation.
+  The [counterexample and corrected calculation](paper/appendices/runs.tex)
+  use q = 1/10 modulo 29. Replaying all 24 ratios at q = 1/2 left them unchanged.
+- The [double-cover comparison](paper/sections/covers.tex) in 239 treats the
+  ratio for towers of double covers. In the rooted comparison the proof stops
+  at the total length of two disjoint negative cycles. The general claims are open
+  in this manuscript. No larger range is needed for the torus estimates.
+- The [five-vertex example](paper/sections/growth.tex) in 241 rules out
+  coefficientwise use of the triangle inequality for pair disagreements.
+  The local recurrence and the integral equation avoid this assumption.
+
+## 中文说明
+
+[记录对照表](RECORDS.md)给出逐份整理状态。以下列出影响正文结论范围的具体依赖。稿件中另有完整的数学条件，编号只用于跟踪审查。
+
+| 编号 | 已可使用的部分 | 尚需核对的输入及影响 |
+| --- | --- | --- |
+| 035 | [有序相协方差总和及磁化包络](paper/sections/clustering.tex) | 插值区间宽度还需核对 031、032 中两个温度端点共用的多项式及正实部构造。现稿未使用该路线的收敛率。 |
+| 244 | [含对数因子的显式估计](paper/sections/thermal.tex)，含混合导数及独立稀释的一致界 | 去掉对数需一致的条件键能均值界、近距离键能协方差差值的可求和估计和零场环面比热的对数下界。末节只证明从这三项条件到所述加强的推论。049、051、052 中的输入推导待核对。 |
+| 245 | [表格一致误差、单个临界列和两种最坏截断误差的量级](paper/sections/critical_table.tex) | 完整过渡函数和两个极值常数需实轴磁化的双参数局部一致极限。末节列明假设并证明相应推论。056 中的相关部分待核对。 |
+
+[连通分量估计](paper/sections/components.tex)只使用显式磁化包络及实轴临界渐近，不依赖两项条件性加强。该估计只控制舍去首次大分量的误差，保留项中的删点比仍按精确值计算。
+
+201 中的旧检验误拒了模素数下的首项抵消。[修订及反例](paper/appendices/runs.tex)采用 q = 1/10、模 29 的情形。q = 1/2 的 24 个比值重新计算后均未改变。
+
+239 的[覆盖比值比较](paper/sections/covers.tex)适用于二重覆盖的复合。单点比较的阶数严格小于两个不交负圈的最小总长度。一般范围仍待证明，环面估计不需要扩大此范围。
+
+241 的[五点反例](paper/sections/growth.tex)排除了将异号概率三角不等式逐系数使用的做法。局部递推和积分方程均不依赖此假设。

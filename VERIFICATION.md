@@ -728,6 +728,24 @@ normalized log error. A separate enumeration of 32 spin configurations on
 a forest verified the negative sixth coefficient in the failed triangle
 inequality for pair disagreements.
 
+## Temperature and component estimates
+
+```sh
+python scripts/test_thermal.py
+```
+
+All four tests passed. They check the rounded constants by integer powers,
+the critical index in every stored nonconstant row and the order-46
+scaled entry by taking thirtieth powers. The positive series estimate is
+checked at five rational values through order 46. At two couplings on a
+three by three torus, the field comparison for the component weight was
+checked at t = 1/4 and 3/4 on every rooted connected set of at most three
+sites. This gives 19 sets per coupling. The field-independent factor cancels
+and raising to the ninth power removes the pressure root.
+
+The finite checks do not establish any of the
+[additional scaling or specific heat assumptions](DEPENDENCIES.md).
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -836,6 +854,10 @@ A clean clone of `d4d10ed` passed both builds, the concordance, all 15
 response tests and the reconstruction of the probability table and report.
 All 184 English and 178 Chinese pages rendered identically, with 643 shared
 labels and 50 references.
+
+A clean clone of `6c44110` passed both builds, the concordance, all 13 local
+tests and the local reconstruction report. All 191 English and 184 Chinese
+pages rendered identically, with 668 shared labels and 50 references.
 
 ## Concordance
 
@@ -956,5 +978,9 @@ mathematical correctness of a proof.
 从远端独立检出 `d4d10ed` 后通过两份编译、记录对照、15 项响应测试及权重表和报告重建。英文 184 页与中文 178 页渲染一致，共有 643 个标签和 50 条参考文献。
 
 局部递推通过 13 项测试。[局部报告](output/checks/local_growth.json)先生成级数和插值表再读入张量路线的结果。q = 1/2 七阶计算访问 1573 个点状态、6070 个键状态和 133161 个分量项。独立生成六阶表共 91 个整数，全部相符。反转删边顺序后用新变量在 q = 2/5 核对至五阶，并以直接自旋和验证三个图在四个参数下共 104 个导数。t = 99/100 处的界假设积分精确，未进行嵌套数值积分。另对三角形枚举随机环境，检验十阶单点系数、实场替换和对数误差。五点森林的 32 个构型复现了三角不等式的六阶反例。
+
+从远端独立检出 `6c44110` 后通过两份编译、记录对照、13 项局部测试和报告重建。英文 191 页与中文 184 页渲染一致，共有 668 个标签和 50 条参考文献。
+
+温度和分量估计通过四项测试，含常数的有理界、46 个临界列号、46 阶单项的三十次幂比较和五个有理参数的级数估计。三阶方形环面上，在两组耦合下分别比较 t = 1/4 和 3/4 的分量权，共覆盖每组 19 个含根且不超过三个点的连通集。约去与场无关的权重后取九次幂即可作有理数比较。这些测试没有验证[额外的标度和比热假设](DEPENDENCIES.md)。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

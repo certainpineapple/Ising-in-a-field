@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 78 |
+| Derivation in manuscript / 已收入推导 | 79 |
 | Subsumed by another argument / 已合并 | 1 |
-| Part of the argument / 部分收入 | 1 |
+| Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 218 |
+| Pending treatment / 待整理 | 215 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -321,9 +321,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 241 | 不用预存系数的局部正项递推 | Derivation in manuscript / 已收入推导 | [thm:growth](paper/sections/growth.tex#L41) [eq:growth-U](paper/sections/growth.tex#L50) [prop:triangle-failure](paper/sections/growth.tex#L177) [thm:chain-positive](paper/sections/chains.tex#L31) [thm:majority](paper/sections/majority.tex#L51) Finite positive recursion, locality, truncation, chain moments and a failed coefficient triangle inequality with the exact counterexample. / 局部正项递推、截断、链矩及逐系数三角不等式的精确反例。 |
 | 242 | 从饱和磁化出发的删边方程及全实场可解性 | Derivation in manuscript / 已收入推导 | [thm:evolution](paper/sections/evolution.tex#L30) [eq:evolution-cap](paper/sections/evolution.tex#L35) [cor:evolution-error](paper/sections/evolution.tex#L133) Countable Volterra system, admissibility, clipped extension, uniqueness and errors for iteration with exact integrals. / 可数 Volterra 方程、允许解类、截断延拓、唯一性和精确积分下的迭代误差。 |
 | 243 | 逐键凸性、独立稀释及压强和磁化的误差 | Derivation in manuscript / 已收入推导 | [lem:random-edge](paper/sections/random_edges.tex#L10) [thm:random-edge](paper/sections/random_edges.tex#L42) [cor:random-square](paper/sections/random_edges.tex#L118) Single-bond derivatives, independent dilution and effective coupling at a fixed real field. / 单键各阶导数、独立稀释和固定实场的有效耦合。 |
-| 244 | 磁化对温度参数的全场一致连续性 | Pending treatment / 待整理 |   |
-| 245 | 局部权重表在临界窗口中的极限及截断误差 | Pending treatment / 待整理 |   |
-| 246 | 连通分量的正权积分、体积尾及临界障碍 | Pending treatment / 待整理 |   |
+| 244 | 磁化对温度参数的全场一致连续性 | Part of the argument / 部分收入 | [lem:thermal-zero](paper/sections/thermal.tex#L11) [thm:thermal](paper/sections/thermal.tex#L73) [sec:thermal-conditional](paper/sections/thermal.tex#L177) [prop:thermal-conditional](paper/sections/thermal.tex#L202) Uniform modulus and mixed derivatives with logarithms. Their conditional improvements require the local bond and specific heat estimates under review in 049, 051 and 052. / 含对数的连续模和混合导数界。去对数加强依赖待核对的 049、051、052 局部键能与比热估计。 |
+| 245 | 局部权重表在临界窗口中的极限及截断误差 | Part of the argument / 部分收入 | [thm:table-rate](paper/sections/critical_table.tex#L9) [lem:table-inversion](paper/sections/critical_table.tex#L59) [cor:table-amplitude](paper/sections/critical_table.tex#L120) [prop:table-truncate](paper/sections/critical_table.tex#L165) [eq:table-assumption](paper/sections/critical_table.tex#L203) [prop:table-profile](paper/sections/critical_table.tex#L212) [cor:table-max](paper/sections/critical_table.tex#L280) Critical rational column and worst truncation orders proved. The full profile and scaled maxima use the explicit two-parameter hypothesis linked to 056. / 临界有理列和最坏截断阶已证明。完整过渡函数和缩放极值依赖 056 涉及的双参数假设。 |
+| 246 | 连通分量的正权积分、体积尾及临界障碍 | Derivation in manuscript / 已收入推导 | [thm:component-tail](paper/sections/components.tex#L14) [eq:component-decay](paper/sections/components.tex#L57) [prop:component-critical](paper/sections/components.tex#L87) Positive integrals, tails by first-component size and critical obstruction. Deletion ratios inside the retained terms are exact. / 正权积分、按首个分量大小计算的尾界及临界障碍。假设保留项内部删点比精确。 |
 | 247 | 零场压强给出的多数规则权重约束及其最优界 | Pending treatment / 待整理 |   |
 | 248 | 临界弱场下，多数规则的有限阶数据能决定多少 | Pending treatment / 待整理 |   |
 | 249 | 同一个有限多项式同时逼近压强、磁化和磁化率 | Pending treatment / 待整理 |   |

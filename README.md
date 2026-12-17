@@ -91,6 +91,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   [random-bond comparison](paper/sections/random_edges.tex) treats
   independent dilution. The [local calculation](output/checks/local_growth.json)
   includes a reconstruction of the first 91 entries of the sampling table.
+- The [temperature estimates](paper/sections/thermal.tex) give a uniform
+  modulus and [sharp powers for two specific truncation errors](paper/sections/critical_table.tex).
+  A separate [component expansion](paper/sections/components.tex) controls
+  omitted large connected sets. See [conditional claims and corrections](DEPENDENCIES.md)
+  for the precise dependencies of the stronger critical statements.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -147,7 +152,8 @@ obstructions. The project does not claim a closed-form solution of the general f
   bounds. A matching worst-case lower bound is for a larger measure class.
   The [degree comparisons](output/checks/filters.json) distinguish conditional
   precision from verification on a synthetic measure.
-- [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
+- [Source concordance](RECORDS.md) tracks the arguments in the manuscript. The
+  [dependency list](DEPENDENCIES.md) identifies conditional inputs and corrections.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
 - [AI contributions](AI_CONTRIBUTIONS.md) describes human direction and AI assistance.
@@ -185,6 +191,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [伯恩斯坦系数](paper/sections/bernstein.tex)把温度与场的依赖分开，抽样权重可由[整数表](data/bernstein46.json)恢复。[删点比](paper/sections/pressure_correlation.tex)给出各方向的关联界。[二重覆盖](paper/sections/covers.tex)把[单个正方环面](paper/sections/torus.tex)的结果转为无限平面区间。[两组算例](output/checks/response_laws.json)可与 46 阶抽样表的区间直接对照。
 
 [局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
+
+[温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 
