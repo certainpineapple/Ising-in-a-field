@@ -908,6 +908,38 @@
     ],
     "scope": "Joint magnetization and susceptibility region over a moment class, singular inputs, parameter intervals and rational checks. / 矩约束类的磁化与磁化率联合区域、奇异输入、参数区间及有理数核对。"
   },
+  "251": {
+    "state": "integrated",
+    "targets": [
+      "thm:directional",
+      "eq:dir-support",
+      "prop:dir-rectangle",
+      "app:directional"
+    ],
+    "scope": "Integral three-index inverse, support, convergence in total order and two anisotropic rectangle algorithms. / 三指标反演的整数性与支撑、按总阶收敛及两种各向异性矩形算法。"
+  },
+  "252": {
+    "state": "integrated",
+    "targets": [
+      "lem:rod-strip",
+      "thm:rod-rational",
+      "cor:rod-columns",
+      "eq:rod-four",
+      "lem:directional-disk"
+    ],
+    "scope": "Fixed transverse order, rational generation and eventual quasi-polynomials. The strip identities extend at fixed order to the open activity disk. / 固定横截面阶数的有理生成、最终准多项式与条带恒等式在活度圆盘中的延拓。"
+  },
+  "255": {
+    "state": "integrated",
+    "targets": [
+      "lem:directional-disk",
+      "thm:rod-direct",
+      "thm:rod-resum",
+      "prop:rod-bracket",
+      "app:rod-trial"
+    ],
+    "scope": "Complex-coupling zero exclusion, error bounds for physical and inverse expansions and verified root brackets. / 复耦合无零域、物理与反演展开的误差界及根区间。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

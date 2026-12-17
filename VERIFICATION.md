@@ -767,6 +767,32 @@ class exceeded the widths of the corresponding polynomial enclosures with spectr
 positivity. The two comparisons use different admissible classes. See the
 [arithmetic details](paper/appendices/fields.tex).
 
+## Independent horizontal and vertical couplings
+
+~~~sh
+python scripts/check_directional.py
+python scripts/test_rod_field.py
+python scripts/rod_field.py --n 5
+python scripts/rod_resum.py --n 5
+python scripts/rod_root.py --n 5
+python scripts/rod_root.py --X 1/65536 --n 4 --general
+~~~
+
+The [directional report](output/checks/directional.json) uses NumPy 1.26.4 and
+SymPy 1.14.0 in the tested environment. Rectangles produced 88 nonzero entries
+`[a,b,d,coefficient]` at total orders 2 to 10. Grouping them by total order and
+third index reproduced the isotropic polynomials. Three two-way sweeps matched
+rectangle expansion, including order 23 at u = 3 and v = 7 modulo 1000003.
+The last coefficient was 30025 and the largest retained dimension was five.
+All four rational functions agreed symbolically. The fourth numerator was
+checked for coprimality with the displayed denominator.
+
+The three evaluators themselves require only the standard library. All eight
+field tests passed, including a decoupled chain identity, spectral and
+inverse-table comparisons, checks of both root search options, two printed
+boxes and a weak-field overlap test. In weak fields the guaranteed intervals
+can be wide. See the [bounds](paper/appendices/directional.tex).
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -883,6 +909,11 @@ pages rendered identically, with 668 shared labels and 50 references.
 A clean clone of `17edb69` passed both builds, the concordance and all four
 temperature tests. All 199 English and 192 Chinese pages matched when rendered.
 The builds shared 702 labels and 50 references.
+
+A clean clone of `dbb4680` passed both builds, the concordance, 17 tests of the
+local evaluator and joint region, and the field report comparison. All 207
+English and 201 Chinese pages matched when rendered, with 735 shared labels
+and 50 references.
 
 ## Concordance
 
@@ -1011,5 +1042,9 @@ mathematical correctness of a proof.
 局部求值的 14 项测试和联合区域的三项测试通过。五组五阶区间均包含四十六阶对照区间，27 组磁化投影的两端与求积值有理数精确相等。四组临界计算验证了多数规则放宽类与利用谱正性的压强宽度比较。详见[算术附录](paper/appendices/fields.tex)。
 
 从远端独立检出 `17edb69` 后通过两份编译、记录对照和四项温度测试。英文 199 页与中文 192 页渲染一致，共有 702 个标签和 50 条参考文献。
+
+横纵耦合独立时的矩形插值在二到十阶给出 88 个非零项，合并后与各向同性表一致。三次张量扫描均与矩形法相符，前四个有理函数通过符号核对。物理变量与反演变量的八项求值测试通过，详见[分方向计算附录](paper/appendices/directional.tex)。
+
+从远端独立检出 `dbb4680` 后通过两份编译、记录对照、局部求值和联合区域的 17 项测试及外场报告重建。英文 207 页与中文 201 页渲染一致，共有 735 个标签和 50 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

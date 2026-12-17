@@ -1,0 +1,228 @@
+\section{\bi{Summing one direction at fixed transverse order}{固定横截面阶数后对另一方向求和}}\label{sec:rods}
+\bi{In the directional problem write}
+{在分方向的问题中记}
+\begin{equation}\label{eq:rod-change}
+ r=s+g=(1-Y)\mathcal R,\quad s=Zr,\quad
+ \eta=Y/(1-Y),\quad \tau=(r-s)\eta .
+\end{equation}
+\bi{Thus $r$ here is distinct from the Laurent variable.
+Regroup \eqref{eq:dir-table} formally as}
+{这里的 $r$ 与前文的 Laurent 变量不同。将式\eqref{eq:dir-table}作形式重排，得到}
+\begin{align}
+ \mathcal B&=1+r+\sum_{b\ge1}\tau^b F_b(s,r),\notag\\
+ F_b(s,r)&=\mathbf1_{b=1}+
+ \sum_{a\ge1}\sum_{d=0}^{(a-1)(b-1)}C_{a,b,d}s^a(r-s)^d .
+ \label{eq:rod-series}
+\end{align}
+\bi{The coefficient of each total degree in $s,r$ is finite. We
+can obtain the whole function $F_b$ without an infinite length
+limit in the calculation.}
+{关于 $s,r$ 的每个总次数只含有限项。计算整个 $F_b$ 时可以避免实际处理无穷长极限。}
+
+\begin{lemma}\label{lem:rod-strip}
+\bi{Take $m$ rows with plus exterior above and below. For a
+column subset $A\subseteq\{1,\ldots,m\}$ of minus sites let
+$c(A)$ count its intervals. Define the column transfer and its
+eigenvalue with constant term one by}
+{取 $m$ 行，上下外部固定为正。以 $A\subseteq\{1,\ldots,m\}$ 表示一列负点的位置，$c(A)$ 为其连续段数。定义列转移矩阵及其常数项为一的特征值}
+\[
+ T_m(A,B)=Y^{|B\setminus A|} Z^{c(B)} X^{|B|},
+ \qquad \lambda_m(0,0,Z)=1,\quad\lambda_0=1 .
+\]
+\bi{Then coefficientwise in $X$, for $m\ge1$,}
+{则对 $m\ge1$，逐个 $X$ 系数有}
+\begin{equation}\label{eq:rod-strip}
+ \Psi=\log\lambda_m-\log\lambda_{m-1}\pmod{Y^{m+1}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{A horizontal run start is counted when its first occupied
+site enters the right column. Thus the partition polynomial on
+a horizontal cycle of length $l$ is $\operatorname{tr} T_m^l$.
+At $Y=0$ the matrix is triangular in inclusion order, with
+diagonal $Z^{c(B)}X^{|B|}$. Near $X=Y=0$ its simple eigenvalue
+near one is analytic and all other eigenvalues have modulus
+less than half its modulus, by continuity of the roots of the
+characteristic polynomial. The trace divided by $\lambda_m^l$
+is $1+O(2^m2^{-l})$ uniformly there. The logarithm per column
+therefore converges locally uniformly to $\log\lambda_m$,
+including coefficientwise convergence.}
+{水平段的起点在其首个负点进入右列时计入。因此横向周期长度为 $l$ 的配分多项式为 $\operatorname{tr} T_m^l$。在 $Y=0$ 时，按包含关系排列的矩阵为三角形，对角元为 $Z^{c(B)}X^{|B|}$。由特征多项式根的连续性，在 $X=Y=0$ 附近，靠近一的单特征值解析，其他特征值的模都小于其模的一半。迹除以 $\lambda_m^l$ 一致为 $1+O(2^m2^{-l})$。所以每列对数局部一致趋于 $\log\lambda_m$，逐系数也收敛。}
+
+\bi{Fix the $X$ degree before taking $l$ large. A connected
+support cannot wind around such a cycle and meets a contiguous
+set of rows, say $k$ rows. Each met row contains at least one
+run in some factor of the product contributing to the logarithm,
+so the degree in $Y$ is at least $k$. Each translated shape
+has $l$ horizontal placements, canceled by normalization, and
+$(m+1-k)_+$ vertical placements. Subtraction at widths $m,m-1$
+leaves precisely one copy for $k\le m$, none for larger $k$.
+The plus exterior gives the same vertical run weights as in
+the plane even at the top and bottom. This proves the identity.}
+{固定 $X$ 次数后再取充分大的 $l$。连通支撑无法绕周期一圈，所遇的行连续，设共 $k$ 行。对数展开的乘积中，每一行至少在某个因子内含一段，故 $Y$ 次数至少为 $k$。每个形状有 $l$ 种横向平移，被归一化消去，竖直方向有 $(m+1-k)_+$ 种。宽度 $m,m-1$ 相减，在 $k\le m$ 时恰留一份，较大时为零。因上下外部固定为正，即使在顶底两行也与平面中的竖直段权完全相同。恒等式得证。}
+\end{proof}
+
+\begin{theorem}\label{thm:rod-rational}
+\bi{Each $F_b$ is rational in $s,r$, regular at the origin.
+Its reduced denominator divides a product of powers of}
+{每个 $F_b$ 都是 $s,r$ 的有理函数，在原点正则。其既约分母整除下列因子的若干幂之积}
+\begin{equation}\label{eq:rod-factors}
+ 1-h_A,\qquad h_A=s^{c(A)}r^{|A|-c(A)},\qquad
+ \varnothing\ne A\subseteq\{1,\ldots,b\}.
+\end{equation}
+\bi{The two widths $b,b-1$ compute $F_1,\ldots,F_b$ in
+$O(3^b\operatorname{poly}(b))$ field operations at a point
+where the divisions below are valid.}
+{在下列除法有意义的点，用宽度 $b,b-1$ 计算 $F_1,\ldots,F_b$ 共需 $O(3^b\operatorname{poly}(b))$ 次底域运算。}
+\end{theorem}
+
+\begin{proof}
+\bi{Let $W=J(X,Y,Z)$ after $X=r(1+\eta)W^2$ and
+$Y=\eta/(1+\eta)$. At $\eta=0$, every nonempty finite support
+costs at least one horizontal run, so $W=1$. By
+\eqref{eq:rod-strip}, through degree $b$ in $\eta$ one has
+$W=\lambda_b/\lambda_{b-1}$ with the same substitution, and}
+{作 $X=r(1+\eta)W^2$、$Y=\eta/(1+\eta)$ 的代换，令 $W=J(X,Y,Z)$。在 $\eta=0$ 时，每个非空有限支撑至少需要一个水平段，故 $W=1$。由式\eqref{eq:rod-strip}，在 $\eta$ 的 $b$ 阶以内有 $W=\lambda_b/\lambda_{b-1}$，其中两个特征值均作相同代换，且}
+\[
+ T_m(A,B)=h_B W^{2|B|}
+ \prod_{i\in B}\left(\eta+\mathbf1_{i\in A}\right).
+\]
+\bi{The implicit substitution is legitimate first in series in
+$r$ with $s=Zr$, where $X$ has zero constant term. Normalize a
+right eigenvector to one at the empty set. Write it in the
+triangular basis $\psi(A)=\sum_{C\subseteq A} f_C$ with
+$f_\varnothing=1$. Put $g_B=h_B W^{2|B|}\psi(B)$ with
+$h_\varnothing=1$. Comparing coefficients in the indicator
+basis gives}
+{先取 $s=Zr$，在 $r$ 的级数中代换，此时 $X$ 常数项为零，所以隐式代换合法。将右特征向量在空集处归一为一，按三角基写成 $\psi(A)=\sum_{C\subseteq A} f_C$，其中 $f_\varnothing=1$。取 $g_B=h_B W^{2|B|}\psi(B)$，约定 $h_\varnothing=1$。按指示函数基比较系数得}
+\begin{equation}\label{eq:rod-boolean}
+ \lambda_m f_C=g_C+\sum_{B\supsetneq C}\eta^{|B|-|C|}g_B .
+\end{equation}
+\bi{For $C=\varnothing$, $g_C=1$, so at degree $j>0$
+the two new eigenvalue coefficients use only earlier degrees.
+Their quotient supplies $[\,\eta^j\,]W$. At each degree starting
+at zero solve the remaining equations in increasing order of
+$|C|$. The unknown $[\,\eta^j\,]f_C$ has multiplier $1-h_C$.
+All proper subsets have already been treated, and supersets
+occur at lower degrees. Only coefficients with $j+|C|\le b$
+are needed, since every upward step in set size costs its
+increment in powers of $\eta$. There are $3^m$ inclusion pairs,
+according as each position lies in the smaller set, in the
+difference or outside. Each coefficient operation on truncated
+series costs polynomially many field operations. This proves
+the computation bound, with no bound on symbolic expression
+size. Finally, $\mathcal B=W^{-1}+r(1+\eta)W$, so}
+{取 $C=\varnothing$ 时 $g_C=1$，故在 $j>0$ 阶两个新特征值系数只用较低阶。两者之比给出 $[\,\eta^j\,]W$。从零阶开始，每阶按 $|C|$ 递增求解余下方程。未知项 $[\,\eta^j\,]f_C$ 的乘子为 $1-h_C$。所有真子集均已处理，真超集只用较低阶。只需保留 $j+|C|\le b$ 的系数，因为每次增加集合大小都要消耗与增量相同的 $\eta$ 次数。每个位置可在小集合内、差集内或大集合外，故有 $3^m$ 个包含对。截断级数的每次运算只需多项式次底域运算，从而得到计算量界。这里未控制符号表达式的大小。最后，$\mathcal B=W^{-1}+r(1+\eta)W$，故}
+\begin{equation}\label{eq:rod-extract}
+ F_j(s,r)=\frac{[\eta^j](W^{-1}+r(1+\eta)W)}{(r-s)^j},
+ \qquad 1\le j\le b .
+\end{equation}
+\bi{Before division by $(r-s)^j$ the only denominator factors
+are those in \eqref{eq:rod-factors}. By \eqref{eq:rod-series},
+after $s=Zr$ the numerator of \eqref{eq:rod-extract} equals
+$(r-s)^jF_j$ as a formal series. Coefficient comparison in $r$
+is a comparison of polynomials in $Z$, hence of every homogeneous
+part in $s,r$. Multiply by the other denominators, all units at
+zero. Every homogeneous part of the resulting polynomial is
+divisible by $(r-s)^j$, so polynomial division cancels this
+factor. Applying the construction at width $j$ proves the
+stated denominator bound for each $j$.}
+{除以 $(r-s)^j$ 前，分母因子只有式\eqref{eq:rod-factors}中的各项。由式\eqref{eq:rod-series}，在 $s=Zr$ 后，式\eqref{eq:rod-extract}的分子按形式级数等于 $(r-s)^jF_j$。逐个 $r$ 次数比较的是 $Z$ 的多项式，因此也逐次比较了 $s,r$ 的齐次部分。乘上在原点均为单位的其余分母，所得多项式的每个齐次部分都被 $(r-s)^j$ 整除，故可将此因子按多项式约去。对每个 $j$ 取宽度 $j$ 即得所述分母限制。}
+\end{proof}
+
+\begin{corollary}\label{cor:rod-columns}
+\bi{With the extra entry $C_{0,1,0}=1$ and other entries at
+$a=0$ zero, let}
+{补上 $C_{0,1,0}=1$，其余 $a=0$ 项取零。记}
+\begin{align}
+ H_{N,b}(Z)&=[r^{N-b}]F_b(Zr,r)
+   =\sum_{a+d=N-b}C_{a,b,d}Z^a(1-Z)^d,\notag\\
+ D_N(Y,Z)&=\sum_{b=1}^{N-1}Y^b(1-Y)^{N-b}(1-Z)^b H_{N,b}(Z)
+ \quad (N\ge2).\label{eq:rod-H}
+\end{align}
+\bi{For fixed $b,d$, the sequence $a\mapsto C_{a,b,d}$ is
+eventually a quasi-polynomial of period dividing
+$\operatorname{lcm}(1,\ldots,b)$ and satisfies an eventual
+constant-coefficient recurrence.}
+{固定 $b,d$，序列 $a\mapsto C_{a,b,d}$ 最终为周期整除 $\operatorname{lcm}(1,\ldots,b)$ 的准多项式，并最终满足常系数递推。}
+\end{corollary}
+\begin{proof}
+\bi{Substitute \eqref{eq:rod-change} and take coefficients.
+For the second assertion take $[g^d]F_b(s,s+g)$.
+The remaining denominators are powers of $1-s^{|A|}$
+by expansion of \eqref{eq:rod-factors}. They divide a power
+of $1-s^l$ with $l=\operatorname{lcm}(1,\ldots,b)$.
+Multiplying by that power gives the recurrence off the
+numerator's finite support. Expanding the reciprocal gives
+binomial coefficients polynomial in the quotient on each
+residue class beyond that support.}
+{代入式\eqref{eq:rod-change}并取系数得到两个等式。对第二个结论，取 $[g^d]F_b(s,s+g)$。展开式\eqref{eq:rod-factors}，分母只余 $1-s^{|A|}$ 的幂，都整除 $1-s^l$ 的某个幂，其中 $l=\operatorname{lcm}(1,\ldots,b)$。乘以该幂，在分子的有限支撑以外得到递推。将倒数展开成二项式系数，在每个剩余类上越过该支撑后，系数关于商为多项式。}
+\end{proof}
+
+\subsection{\bi{The four smallest transverse orders}{最低四个横截面阶数}}\label{sec:rod-small}
+\bi{Here are explicit evaluations, including a finite arithmetic
+scheme for checking the numerators.}
+{下面给出显式结果及可逐项核对分子的有限算术步骤。}
+\begin{align}
+ F_1&=\frac1{1-s},\quad
+ F_2=\frac{s}{(1-s)^3(1-rs)},\notag\\
+ F_3&=\frac{s(1+2s+2rs+rs^2)}{(1-s)^5(1-rs)(1-r^2s)},\notag\\
+ F_4&=\frac{s\sum_{i=0}^7\sum_{j=0}^8 A_{ij} r^i s^j}
+ {(1-s)^7(1+s)(1-rs)^3(1-r^2s)^2(1-r^3s)} .
+ \label{eq:rod-four}
+\end{align}
+\[
+ (A_{ij})=\begin{pmatrix}
+ 1&7&12&5&0&0&0&0&0\\
+ 0&5&5&-4&-6&0&0&0&0\\
+ 0&1&-4&-23&-21&-3&0&0&0\\
+ 0&0&-7&-22&-7&8&3&0&0\\
+ 0&0&-3&-8&7&22&7&0&0\\
+ 0&0&0&3&21&23&4&-1&0\\
+ 0&0&0&0&6&4&-5&-5&0\\
+ 0&0&0&0&0&-5&-12&-7&-1
+ \end{pmatrix}.
+\]
+\bi{For explicit reduction take the two strips of sizes four and
+three. Use subscripts $j$ for coefficients of $\eta^j$ within
+each strip. Set $W_0=I_0=\lambda_{m,0}=1$, $I=W^{-1}$,
+$f_{\varnothing,j}=g_{\varnothing,j}=\mathbf1_{j=0}$.
+For $j=0,\ldots,4$ use the following first three updates only
+if $j>0$, in the order displayed,}
+{具体约化时取宽度四和三。各条带内用下标 $j$ 表示 $\eta^j$ 系数。置 $W_0=I_0=\lambda_{m,0}=1$、$I=W^{-1}$、$f_{\varnothing,j}=g_{\varnothing,j}=\mathbf1_{j=0}$。对 $j=0,\ldots,4$，仅当 $j>0$ 时按顺序执行下列前三个更新，}
+\begin{align*}
+ \lambda_{m,j}&=\sum_{0<|B|\le j}g_{B,j-|B|},\\
+ W_j&=\lambda_{4,j}-\sum_{i<j}W_i\lambda_{3,j-i},\qquad
+ I_j=-\sum_{i<j}I_i W_{j-i}.
+\end{align*}
+\bi{Next for $1\le|C|\le4-j$ in increasing size take
+$S_{C,i}=\sum_{A\subsetneq C}f_{A,i}$ and
+$U_{k,i}=[\eta^i](\sum_{l=0}^j W_l\eta^l)^{2k}$. In each
+strip carry out}
+{再按大小递增取 $1\le|C|\le4-j$，记 $S_{C,i}=\sum_{A\subsetneq C}f_{A,i}$ 及 $U_{k,i}=[\eta^i](\sum_{l=0}^j W_l\eta^l)^{2k}$。分别在两条带中计算}
+\begin{align*}
+ E_{C,j}&=\sum_{B\supsetneq C}g_{B,j+|C|-|B|}
+              -\sum_{0\le i<j}\lambda_{m,j-i}f_{C,i},\\
+ f_{C,j}&=\frac{E_{C,j}+h_C\left(S_{C,j}+
+ \sum_{0\le i<j}U_{|C|,j-i}(S_{C,i}+f_{C,i})\right)}{1-h_C},
+ \qquad g_{C,j}=f_{C,j}-E_{C,j}.
+\end{align*}
+\bi{Here negative subscripts give zero. These are precisely
+\eqref{eq:rod-boolean} with the diagonal term moved to the
+left. For example $g_{\{i\},0}=s/(1-s)$, whence
+$W_1=s/(1-s)$ and $I_1+r(W_1+1)=(r-s)/(1-s)$.
+For the other orders collect the numerator of
+$(I_j+r(W_j+W_{j-1}))/(r-s)^j$ over the respective denominators
+in \eqref{eq:rod-four}. In order two it is $s$, in order three
+its coefficients after removing $s$ are $(1+2s,2s+s^2)$
+in ascending powers of $r$, and in order four the same
+collection gives the eight rows above. To verify reduction of
+the fourth fraction, the polynomial in the matrix is nonzero at
+$s=1,-1$ already at $r=0$. For the other three factors set
+$s=r^{-k}$ for $k=1,2,3$. The terms of highest $r$ degree come
+from the listed rows with sums $1,-1,1$ respectively.
+Thus the mixed signs occur in the reduced numerator.
+For $j\le3$ every Taylor coefficient after $r=s+g$ is
+nonnegative by geometric expansion. Mixed numerator signs do
+not decide that question for $j=4$.}
+{负下标取零。这正是将式\eqref{eq:rod-boolean}的对角项移到左侧。例如 $g_{\{i\},0}=s/(1-s)$，故 $W_1=s/(1-s)$ 且 $I_1+r(W_1+1)=(r-s)/(1-s)$。其余各阶将 $(I_j+r(W_j+W_{j-1}))/(r-s)^j$ 按式\eqref{eq:rod-four}相应的分母通分。二阶的分子为 $s$，三阶除去 $s$ 后按 $r$ 升幂的系数为 $(1+2s,2s+s^2)$，四阶按同样方法收集得到上面八行。为核对四阶既约性，注意矩阵所给多项式在 $s=1,-1$ 时仅取 $r=0$ 已非零。对另外三个因子，令 $s=r^{-k}$，$k=1,2,3$。由所列各行，最高 $r$ 次数项的系数和依次为 $1,-1,1$。因此既约分子中确有两种符号。对 $j\le3$，令 $r=s+g$ 后由几何展开知所有 Taylor 系数非负。分子含两种符号不能判定 $j=4$ 时的系数符号。}

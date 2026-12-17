@@ -1,0 +1,119 @@
+\section{\bi{Directional arithmetic and error control}{分方向计算与误差控制}}\label{app:directional}
+
+\bi{The rectangle expansion \eqref{eq:dir-rectangle} and the
+sweep in Proposition~\ref{prop:dir-rectangle} at $u=3,v=7$
+give the same 23 coefficients of $P_j(u,v)$ modulo $1000003$,
+with $P_{23}\equiv30025$. The largest retained dimension was
+five. Interpolation over the integers through total order ten
+gives 88 nonzero entries with $a,b\ge1$. Summing at fixed
+$n,d$ reproduces \eqref{eq:dir-diag} through that order.
+The script \texttt{check\_directional.py} also evaluates
+\eqref{eq:rod-boolean} in $\mathbb Q(s,r)$ through order four,
+compares with \eqref{eq:rod-four} and checks that the fourth
+numerator and denominator are relatively prime.}
+{矩形展开式\eqref{eq:dir-rectangle}和命题\ref{prop:dir-rectangle}的扫描在 $u=3,v=7$ 时给出模 $1000003$ 相同的 23 个 $P_j(u,v)$ 值，且 $P_{23}\equiv30025$。保留的最大维数为五。整数插值到总阶十，得到 $a,b\ge1$ 的非零项 88 个。固定 $n,d$ 求和，到该阶与式\eqref{eq:dir-diag}一致。脚本 \texttt{check\_directional.py} 还在 $\mathbb Q(s,r)$ 中把式\eqref{eq:rod-boolean}算到四阶，与式\eqref{eq:rod-four}比较，并核对四阶分子分母互素。}
+
+\subsection{\bi{Direct evaluation}{直接求值}}
+\bi{At fixed physical $X$, the transfer reduction
+\eqref{eq:rod-boolean} uses $Z^{c(B)}X^{|B|}(1+\eta)^{-|B|}$
+in place of $h_BW^{2|B|}$. Indeed expansion of
+$\prod_{i\in B}(\eta+\mathbf1_{i\in A})$ contributes
+$\eta^{|B\setminus A|}(1+\eta)^{|A\cap B|}$, giving the
+original $Y^{|B\setminus A|}$ after division. Subtract the
+two log eigenvalues as in Lemma~\ref{lem:rod-strip}. The
+coefficients of $\log\lambda$ follow by multiplying
+$(\log\lambda)'$ by $\lambda$ and comparing to $\lambda'$.
+For the field derivatives carry triples $(f,D_Xf,D_X^2f)$
+using $D_X=X\partial_X$ and the product rule. Thus the input
+triple is $(X,X,X)$ and the responses are $1-2D_X\Psi$ and
+$4D_X^2\Psi$. Choose}
+{固定物理 $X$ 时，在转移约化式\eqref{eq:rod-boolean}中用 $Z^{c(B)}X^{|B|}(1+\eta)^{-|B|}$ 替代 $h_BW^{2|B|}$。因为 $\prod_{i\in B}(\eta+\mathbf1_{i\in A})$ 给出 $\eta^{|B\setminus A|}(1+\eta)^{|A\cap B|}$，相除即恢复原来的 $Y^{|B\setminus A|}$。按引理\ref{lem:rod-strip}将两个对数特征值相减。令 $(\log\lambda)'$ 乘以 $\lambda$ 后与 $\lambda'$ 比较，得到 $\log\lambda$ 的系数。为求场导数，用 $D_X=X\partial_X$ 和乘积法则传递三元组 $(f,D_Xf,D_X^2f)$。故输入为 $(X,X,X)$，响应为 $1-2D_X\Psi$ 及 $4D_X^2\Psi$。取}
+\[
+ d=\left\lfloor\frac{11(1+X)}{14(1-X)}\right\rfloor+1,\qquad
+ \beta=1/d,\qquad x_0=\frac{14d-11}{14d+11}.
+\]
+\bi{Then $X<x_0$ and $\sin(\pi/(4d))\le \pi/(4d)<11/(14d)$.
+For rational $Y$, the evaluation point is rational since}
+{则 $X<x_0$ 且 $\sin(\pi/(4d))\le \pi/(4d)<11/(14d)$。有理 $Y$ 对应的求值点为有理数，因为}
+\[
+ \zeta_*=Y\left(\frac{\sum_{2j+1\le d}\binom d{2j+1}Y^j}
+                        {\sum_{2j\le d}\binom d{2j}Y^j}\right)^2
+\]
+\bi{by taking the odd and even parts of $(1+\sqrt Y)^d$.
+To compose, let $f(z)=\exp(2\beta\operatorname{artanh}z)$.
+The equation $(1-z^2)f'=2\beta f$ with $f(0)=1$ gives
+$(k+1)f_{k+1}=2\beta f_k+(k-1)f_{k-1}$ for $k\ge1$.
+The coefficient $[\zeta^j]\eta=f_{2j}/2$ for $j\ge1$ follows
+by even projection. The known ground term is
+$-\log(X^2YZ)/4$. Clip with $0\le\Psi\le\log(1+X)\le X$,
+$\tanh h\le M\le1$, $0\le\chi\le1/\tanh h$. For the last
+bound use variance for the lower side and
+$|\partial_h\log P_X|\le2/\sinh(2h)$ from
+Theorem~\ref{thm:folding} in the integral for $M$. The kernel
+remains the same, since for real $Y,Z$ the edge lemma with
+$R_x=R_y=1$ and spin flip give unit-circle zeros. Thus
+$\chi\le2M/\sinh(2h)\le1/\tanh h$.}
+{这是把 $(1+\sqrt Y)^d$ 分成奇偶两部分得到的。为作复合，令 $f(z)=\exp(2\beta\operatorname{artanh}z)$。由 $(1-z^2)f'=2\beta f$ 和 $f(0)=1$ 得 $k\ge1$ 时 $(k+1)f_{k+1}=2\beta f_k+(k-1)f_{k-1}$。取偶部即有 $j\ge1$ 时 $[\zeta^j]\eta=f_{2j}/2$。已知基态项为 $-\log(X^2YZ)/4$。可用 $0\le\Psi\le\log(1+X)\le X$、$\tanh h\le M\le1$、$0\le\chi\le1/\tanh h$ 取交。最后一式的下界来自方差，上界在磁化积分中用定理\ref{thm:folding}的 $|\partial_h\log P_X|\le2/\sinh(2h)$。此处核不变，因为实 $Y,Z$ 时取 $R_x=R_y=1$，边因子的无零点结论与自旋翻转给出单位圆零点。因此 $\chi\le2M/\sinh(2h)\le1/\tanh h$。}
+
+\subsection{\bi{Evaluating the inverse series}{反演级数求值}}\label{app:rod-trial}
+\bi{Set $x_1=(X+x_0)/2$. Bisection below $C^{1/3}$ gives a
+rational $c>1$. The formula for $\zeta_*$ with $Y_E$ in place
+of $Y$ gives $\zeta_E$. For any $E>\eta_*$ a separate sufficient
+test at trial $r>0$ is}
+{置 $x_1=(X+x_0)/2$。在 $C^{1/3}$ 下方二分可得有理数 $c>1$。将 $\zeta_*$ 式中的 $Y$ 换成 $Y_E$ 即得 $\zeta_E$。对任意 $E>\eta_*$，在试点 $r>0$ 有另一充分判据}
+\[
+ T_0=(1+E)(1+x_1)^2 r/x_1<1 .
+\]
+\bi{Indeed $J(x_1,Y_E,Z)\le1+x_1$ gives $T\le T_0$ directly
+in \eqref{eq:rod-term}. When this holds at the upper endpoint
+of \eqref{eq:rod-initial}, the whole interval is valid since
+$(1+\eta_*)r<x_1/(1+x_1)^2\le x_1/J(x_1,Y,Z)^2$.
+For either test let $T'$ be the resulting bound, $T_0$ or $1/c$.
+The prefactor in \eqref{eq:rod-resum-error} can be taken to be
+$(1+x_1)(1+E/2)T'/(1-T')$ by \eqref{eq:rod-term} and
+$\sqrt{1+E}\le1+E/2$.}
+{因为 $J(x_1,Y_E,Z)\le1+x_1$，在式\eqref{eq:rod-term}中直接有 $T\le T_0$。若初始区间\eqref{eq:rod-initial}的上端满足此判据，则整个区间均可用，因为 $(1+\eta_*)r<x_1/(1+x_1)^2\le x_1/J(x_1,Y,Z)^2$。两种判据分别令 $T'$ 为 $T_0$ 或 $1/c$。由式\eqref{eq:rod-term}及 $\sqrt{1+E}\le1+E/2$，式\eqref{eq:rod-resum-error}的前因子可取为 $(1+x_1)(1+E/2)T'/(1-T')$。}
+
+\bi{To compare with the root use the squared ratio $z$ from
+Proposition~\ref{prop:rod-bracket}. The mean value theorem gives
+$\log(r_*/r)=\log z/\theta$ for some $t_1\le\theta\le1$.
+Given $z\in[l,u]$, use the following bounds on $r_*/r$
+when their conditions hold, retaining the initial bounds as well,}
+{比较根时使用命题\ref{prop:rod-bracket}中的平方比 $z$。由中值定理，存在 $t_1\le\theta\le1$ 使 $\log(r_*/r)=\log z/\theta$。给定 $z\in[l,u]$，在适用条件下对 $r_*/r$ 用下列界，并保留初始界，}
+\[
+ \begin{array}{c|c@{\qquad}c|c}
+ \bi{Condition}{条件}&\bi{Lower}{下界}&
+ \bi{Condition}{条件}&\bi{Upper}{上界}\\ \hline
+ l\ge1 & l &u\le1 &u\\
+ 0<l<1 &1-(1-l)/(lt_1)&1<u<1+t_1 &(1-(u-1)/t_1)^{-1}
+ \end{array}
+\]
+\bi{For the first row use $\theta\le1$. For the second use
+$\log l\ge1-1/l$, $\log u\le u-1$, $e^{-x}\ge1-x$ and its
+reciprocal bound for $0\le x<1$. Take outward grid roundings
+after intersecting with the old interval. At a trial point put
+$\mathcal R=(1+\eta_*)r$. Equation \eqref{eq:dir-state} gives}
+{第一行用 $\theta\le1$。第二行用 $\log l\ge1-1/l$、$\log u\le u-1$、$e^{-x}\ge1-x$ 及其在 $0\le x<1$ 的倒数界。与旧区间取交后向外舍入到网格。在试点置 $\mathcal R=(1+\eta_*)r$。由式\eqref{eq:dir-state}得}
+\[
+ M(h(r))=\frac{\sqrt{\mathcal B^2-4\mathcal R}}
+                  {\mathcal B-2r\partial_r\mathcal B},\qquad
+ |M(h(r))-M(h)|\le\frac{|\log(r/r_*)|}{2t_1^2}.
+\]
+\bi{Indeed $|\dd h/\dd\log r|=1/(2M)\le1/(2t_1)$ and
+$\chi\le1/t_1$ along this segment. The logarithmic distance
+is bounded by $\max(r/r_*,r_*/r)-1$. A lower interval endpoint
+for the denominator that fails to be positive cannot improve
+the upper magnetic bound. The finite precision routine returns
+its current bracket if refinement stalls. Higher accuracy
+requires increasing the order, grid precision and step limit
+as needed. For example the direct method at $X=Y=Z=1/16$,
+$N=5$, and the inverse method at $X=1/128$, $Y=Z=1/64$,
+$N=5$, respectively, give these outward bounds,}
+{因为在该段有 $|\dd h/\dd\log r|=1/(2M)\le1/(2t_1)$ 及 $\chi\le1/t_1$。对数距离不超过 $\max(r/r_*,r_*/r)-1$。如果分母的区间下端非正，就不能用它收紧磁化上界。有限精度程序在无法继续收紧时返回当前区间。更高精度需要按需增加阶数、网格精度及步数上限。例如直接法取 $X=Y=Z=1/16$、$N=5$，反演法取 $X=1/128$、$Y=Z=1/64$、$N=5$，分别得到以下向外舍入的界，}
+\begin{equation}\label{eq:rod-numerics}
+\begin{array}{c|cc}
+ &\bi{Direct}{直接法}&\bi{Inverse}{反演法}\\ \hline
+ p &[2.7728346072,2.7728346736]&[4.5054585811,4.5054585818]\\
+ M &[0.9995045030,0.9995046355]&[0.9999961817,0.9999961852]
+\end{array}
+\end{equation}

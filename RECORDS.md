@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 83 |
+| Derivation in manuscript / 已收入推导 | 86 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 211 |
+| Pending treatment / 待整理 | 208 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -333,11 +333,11 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 251 | 将反演方程分解为三个非负整数指标 | Pending treatment / 待整理 |   |
-| 252 | 固定一个方向的阶数，把另一方向全部长度求和 | Pending treatment / 待整理 |   |
+| 251 | 将反演方程分解为三个非负整数指标 | Derivation in manuscript / 已收入推导 | [thm:directional](paper/sections/directional.tex#L27) [eq:dir-support](paper/sections/directional.tex#L92) [prop:dir-rectangle](paper/sections/directional.tex#L159) [app:directional](paper/appendices/directional.tex#L1) Integral three-index inverse, support, convergence in total order and two anisotropic rectangle algorithms. / 三指标反演的整数性与支撑、按总阶收敛及两种各向异性矩形算法。 |
+| 252 | 固定一个方向的阶数，把另一方向全部长度求和 | Derivation in manuscript / 已收入推导 | [lem:rod-strip](paper/sections/rods.tex#L22) [thm:rod-rational](paper/sections/rods.tex#L65) [cor:rod-columns](paper/sections/rods.tex#L133) [eq:rod-four](paper/sections/rods.tex#L172) [lem:directional-disk](paper/sections/complex_bonds.tex#L8) Fixed transverse order, rational generation and eventual quasi-polynomials. The strip identities extend at fixed order to the open activity disk. / 固定横截面阶数的有理生成、最终准多项式与条带恒等式在活度圆盘中的延拓。 |
 | 253 | 反演函数的整圈最近极点及留数 | Pending treatment / 待整理 |   |
 | 254 | 反演系数靠近最大次数的一整段显式解 | Pending treatment / 待整理 |   |
-| 255 | 从单方向冻结出发的收敛展开与反演方程 | Pending treatment / 待整理 |   |
+| 255 | 从单方向冻结出发的收敛展开与反演方程 | Derivation in manuscript / 已收入推导 | [lem:directional-disk](paper/sections/complex_bonds.tex#L8) [thm:rod-direct](paper/sections/complex_bonds.tex#L100) [thm:rod-resum](paper/sections/rod_resum.tex#L18) [prop:rod-bracket](paper/sections/rod_resum.tex#L90) [app:rod-trial](paper/appendices/directional.tex#L58) Complex-coupling zero exclusion, error bounds for physical and inverse expansions and verified root brackets. / 复耦合无零域、物理与反演展开的误差界及根区间。 |
 | 256 | 有场压强低温多项式的第二项与首个多团修正 | Pending treatment / 待整理 |   |
 | 257 | 分方向压强展开的最小分母 | Pending treatment / 待整理 |   |
 | 258 | 多段共振的一维粒子公式及其非零性 | Pending treatment / 待整理 |   |
