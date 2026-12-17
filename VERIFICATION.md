@@ -793,6 +793,23 @@ inverse-table comparisons, checks of both root search options, two printed
 boxes and a weak-field overlap test. In weak fields the guaranteed intervals
 can be wide. See the [bounds](paper/appendices/directional.tex).
 
+## Pole multipliers and high-area coefficients
+
+~~~sh
+python scripts/test_rod_coefficients.py
+python scripts/check_high_area.py
+~~~
+
+All seven tests passed. The [high-area report](output/checks/high_area.json) checks
+36 pole multipliers by nested subset sums. Two coefficient formulas and interval
+shape counting agreed on 324 inverse coefficients. The pressure formula matched
+792 single-shape counts. Direct logarithmic rectangle interpolation through area
+11 gave 55 comparisons, including 15 at the first two-return boundary. Summation
+over directions and the formula with theta series agreed at 274 positions. The
+stored tables permitted 90 pressure and 76 inverse comparisons. Only the leading
+two inverse coefficients were evaluated at order 10000. See the
+[finite calculations](paper/appendices/high_area.tex) and [external inputs](CITATIONS.md).
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -914,6 +931,10 @@ A clean clone of `dbb4680` passed both builds, the concordance, 17 tests of the
 local evaluator and joint region, and the field report comparison. All 207
 English and 201 Chinese pages matched when rendered, with 735 shared labels
 and 50 references.
+
+A clean clone of `91e4bc1` passed both builds, the concordance, eight field
+tests and the directional report. All 218 English and 210 Chinese pages
+matched when rendered, with 778 shared labels and 50 references.
 
 ## Concordance
 
@@ -1046,5 +1067,9 @@ mathematical correctness of a proof.
 横纵耦合独立时的矩形插值在二到十阶给出 88 个非零项，合并后与各向同性表一致。三次张量扫描均与矩形法相符，前四个有理函数通过符号核对。物理变量与反演变量的八项求值测试通过，详见[分方向计算附录](paper/appendices/directional.tex)。
 
 从远端独立检出 `dbb4680` 后通过两份编译、记录对照、局部求值和联合区域的 17 项测试及外场报告重建。英文 207 页与中文 201 页渲染一致，共有 735 个标签和 50 条参考文献。
+
+极点及大面积系数的七项测试通过。[核对报告](output/checks/high_area.json)记录了 36 个极点乘子、324 个反演形状计数、792 个压强形状计数、55 个对数矩形系数与 274 组合并方向的比较。已存两表分别覆盖 90 个压强位置与 76 个反演位置。第一万阶仅计算反演多项式的最高两项。
+
+从远端独立检出 `91e4bc1` 后通过两份编译、记录对照、八项外场测试及分方向报告重建。英文 218 页与中文 210 页渲染一致，共有 778 个标签和 50 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

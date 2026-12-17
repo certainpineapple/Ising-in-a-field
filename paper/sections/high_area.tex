@@ -1,0 +1,152 @@
+\section{\bi{High-area coefficients and the first two-return correction}{大面积系数与首次双回返修正}}\label{sec:high-area}
+\bi{For positive integers $a,b$ and area deficit $L$ put}
+{对正整数 $a,b$ 和面积亏损 $L$ 记}
+\begin{equation}\label{eq:area-coefficient}
+ C^{\rm p}_{a,b}(L)=[Y^b Z^a X^{ab-L}]\Psi,\qquad
+ P_j=[x^j]P(x),\quad P_j=0\quad(j<0).
+\end{equation}
+\bi{Here $P$ is \eqref{eq:four-product}. Every configuration
+in a log expansion has area at most the product of its two
+run counts. The bound is preserved by products as in the proof
+of Theorem~\ref{thm:directional}. Thus the coefficient vanishes
+for $L<0$. When $\min(a,b)=1$, one run in a single row or column
+is forced. Its coefficient is one at $L=0$ and zero otherwise.}
+{这里 $P$ 由式\eqref{eq:four-product}定义。对数展开中每个构型的面积至多为两方向段数之积。由定理\ref{thm:directional}证明中的乘积界，此限制在乘积下保持。因此 $L<0$ 时系数为零。当 $\min(a,b)=1$ 时，只能有单行或单列的一段。其系数在 $L=0$ 为一，其他情况为零。}
+
+\begin{theorem}\label{thm:area}
+\bi{For $a,b\ge2$ and $0\le L\le a+b-2$, with $V_b$ as
+in \eqref{eq:rod-poles},}
+{对 $a,b\ge2$、$0\le L\le a+b-2$，取式\eqref{eq:rod-poles}中的 $V_b$，则}
+\begin{align}
+ C^{\rm p}_{a,b}(L)
+   &=[x^L](V_a(x)+V_b(x)-P(x))-\ind_{L=a+b-2}\,B(a,b),\notag\\
+ B(a,b)&=\begin{cases}
+ (a+1)(b+1),&\min(a,b)\ge3,\\
+ 3(\max(a,b)^2-1)/2,&\min(a,b)=2 .
+ \end{cases}\label{eq:area}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+\bi{\emph{Extending a coefficient sum.}
+Let $n=ab-L$, $A(X,Z)=(1-ZX^b)f_b(X,Z)$ and
+$Q(z,w)=wA(1/w,zw^{b-1})$. In \eqref{eq:rod-return}
+the column factors now have the form}
+{\emph{延长系数和。}令 $n=ab-L$、$A(X,Z)=(1-ZX^b)f_b(X,Z)$ 和 $Q(z,w)=wA(1/w,zw^{b-1})$。式\eqref{eq:rod-return}中的列因子现在形如}
+\[
+ h_T=z^{c(T)}w^{(b-1)c(T)-|T|}.
+\]
+\bi{Every nonempty proper subset of the $b$ rows has
+nonnegative $w$ exponent. A full column can occur only in a
+single return at order $b$. Its nonempty block sums to
+$z/(w-z)$, whose denominator is canceled by the factor $w-z$
+in $Q$. All other denominator factors are units at the origin
+after substitution. Thus $Q$ is regular at $(0,0)$, and}
+{在 $b$ 行的每个非空真子集上，$w$ 的指数非负。满列只会在 $b$ 阶的单次回返中出现。非空的满列段之和为 $z/(w-z)$，分母被 $Q$ 中的因子 $w-z$ 消掉。代换后其余分母因子在原点都是单位。因此 $Q$ 在 $(0,0)$ 正则，且}
+\begin{equation}\label{eq:area-shear}
+ [X^j Z^i]A=[z^i w^{(b-1)i+1-j}]Q .
+\end{equation}
+\bi{One may first hold the $Z$ degree fixed. Its coefficient
+in $A$ is a polynomial in $X$ by the area bound. To divide
+by $1-ZX^b$ in $[X^n]f_b$, sum
+$Z^{(n-j)/b}[X^j]A$ over $0\le j\le n$, $j\equiv n\bmod b$.
+Extend this sum to all nonnegative $j$ in that class.
+At $Z=w^b$, \eqref{eq:area-shear} implies $bi-j\ge i-1$,
+so each coefficient after the substitution uses only finitely
+many terms. Averaging $w^n A(1/w,w^b)$ over the $b$ roots
+of $Z$ gives this extended sum. By \eqref{eq:rod-poles} the
+coefficient of $Z^a$ is $[w^L]V_b(w)$. The excess terms have
+$j=n+\ell b$, $i=a+\ell$ with $\ell\ge1$, so}
+{可先固定 $Z$ 次数。由面积界，$A$ 中该次系数是 $X$ 的多项式。为在 $[X^n]f_b$ 中除回 $1-ZX^b$，对 $0\le j\le n$、$j\equiv n\bmod b$ 求和 $Z^{(n-j)/b}[X^j]A$。先扩展至该剩余类中的全部非负 $j$。取 $Z=w^b$，由式\eqref{eq:area-shear}有 $bi-j\ge i-1$，故代换后每个系数只用有限项。对 $Z$ 的 $b$ 个根平均 $w^n A(1/w,w^b)$ 即得延长后的和。由式\eqref{eq:rod-poles}，其 $Z^a$ 系数为 $[w^L]V_b(w)$。多算项有 $j=n+\ell b$、$i=a+\ell$，$\ell\ge1$，所以}
+\begin{equation}\label{eq:area-excess}
+ C^{\rm p}_{a,b}(L)-[w^L]V_b(w)=
+ -\sum_{\ell=1}^{L-a+1}[z^{a+\ell}w^{L-a+1-\ell}]Q .
+\end{equation}
+\bi{For $L<a$ this is zero and $[w^L]V_a=P_L$.
+This case holds without choosing which direction is larger.}
+{当 $L<a$ 时右侧为零，且 $[w^L]V_a=P_L$。这一情形不要求预先指定哪一方向更大。}
+
+\medskip
+\bi{\emph{The contribution of a single return.}
+By symmetry take $a\ge b$, $p=L-a\in[0,b-2]$.
+At either width expand \eqref{eq:rod-return} and
+$\log\lambda$ by the number of returns, for example by
+multiplying each $\omega$ by a marker. In degree one in this
+marker, $\lambda^{-l}$ contributes its constant term. Subtract
+the strip obtained by deleting the top row. The remaining
+sequences must meet the top row. We work through $w^p$ in $Q$.
+A disconnected column among proper subsets has degree at least
+$2(b-1)-(b-1)=b-1$. Thus only intervals remain. A proper
+interval missing $i$ rows at the top and $j$ at the bottom
+has weight $zw^{i+j-1}$, with $1\le i+j\le p+1$.}
+{\emph{单次回返的贡献。}由对称性取 $a\ge b$、$p=L-a\in[0,b-2]$。在两个宽度上均按回返次数展开式\eqref{eq:rod-return}及 $\log\lambda$，可给每个 $\omega$ 乘同一标记变量。在标记的一次项中，$\lambda^{-l}$ 只取常数项。减去删除顶行所得条带，留下的序列必须触及顶行。在 $Q$ 中只需算到 $w^p$。非连通的真子集列的次数至少为 $2(b-1)-(b-1)=b-1$，故只留区间。若真区间在顶端缺 $i$ 行、底端缺 $j$ 行，则其权为 $zw^{i+j-1}$，且 $1\le i+j\le p+1$。}
+
+\bi{For a sequence using the full column, write $E$ for the
+sum over the nested proper intervals on one side, including
+the empty sequence. Ordered towards the full column both
+missing counts are nonincreasing. Its contribution to $Q$
+with both ends is $zE^2$. Through $w^p$ this is independent of
+$b\ge p+2$. A sequence consisting of proper intervals has
+$\min i_\nu=0$. Adjacent columns have combined missing count
+at most $p+2\le b$, so they overlap or touch without a gap.
+Their start count satisfies}
+{若序列使用满列，令 $E$ 为一侧嵌套真区间之和，包含空序列。向着满列排列时两个缺行数均非增。计入两端后对 $Q$ 的贡献为 $zE^2$。到 $w^p$ 为止它与 $b\ge p+2$ 的选择无关。全由真区间构成的序列满足 $\min i_\nu=0$。相邻两列合计缺行数至多为 $p+2\le b$，故两区间重叠或刚好相接。段起点总数满足}
+\begin{equation}\label{eq:area-start}
+ e-b=-i_1-j_1+\sum_{\nu>1}\big((i_{\nu-1}-i_\nu)_+
+                             +(j_{\nu-1}-j_\nu)_+\big).
+\end{equation}
+\bi{For the physical series require $e=b$. Both this test and
+the weight are independent of $b$ for $b\ge p+2$. Denote by $D$
+the sum of these products of proper-column weights. Thus the
+single-return term in $Q$ is $zE^2+(w-z)D$ through $w^p$.
+In \eqref{eq:area-excess} any part $(w-z)D$ contributes exactly
+$[z^a w^p]D$, since the two sums telescope. In particular the
+whole single-return contribution to the excess is independent
+of $b$ for $b\ge p+2$.}
+{物理级数要求 $e=b$。对 $b\ge p+2$，此条件及权重都与 $b$ 无关。以 $D$ 表示这些真区间列的权重积之和。因此到 $w^p$ 为止，$Q$ 的单次回返部分为 $zE^2+(w-z)D$。在式\eqref{eq:area-excess}中，任一形如 $(w-z)D$ 的部分的贡献恰为 $[z^a w^p]D$，因为两组和逐项抵消。特别地，对 $b\ge p+2$，单次回返对差值的总贡献与 $b$ 无关。}
+
+\bi{With two or more returns every column is proper. In a
+return of start count $e$ every column has size at most $e$,
+so one of its columns already costs at least $b-1-e$ powers
+of $w$. For $k\ge2$ returns this gives at least $k(b-1)-b$
+before multiplying by $w-z$. Replace $b$ by $b'>L$ at fixed
+$a,L$. The bound now exceeds $p$. The single-return excess
+is therefore the whole difference for $b'$. Interchange the
+directions and use the case $L<b'$ of \eqref{eq:area-excess}.
+The physical coefficient is then $[w^L]V_a$, whereas
+$[w^L]V_{b'}=P_L$. The single-return excess for the original
+$b$ is consequently $[w^L](V_a-P)$.}
+{有两次或更多次回返时各列均为真子集。在段起点数为 $e$ 的回返中，每列大小至多为 $e$，故仅一列就至少消耗 $b-1-e$ 个 $w$ 次数。对 $k\ge2$ 次回返，乘 $w-z$ 前至少已有 $k(b-1)-b$ 次。固定 $a,L$，将 $b$ 换成 $b'>L$，此下界便超过 $p$。因此此时差值完全来自单次回返。交换方向，使用式\eqref{eq:area-excess}的 $L<b'$ 情形，实际系数是 $[w^L]V_a$，而 $[w^L]V_{b'}=P_L$。所以原 $b$ 的单次回返对差值的贡献为 $[w^L](V_a-P)$。}
+
+\medskip
+\bi{\emph{The first multiple return.}
+For $0\le p\le b-2$ the bound $k(b-1)-b$ allows only
+$k=2$ and $p=b-2$, with equality required. In the expansion
+with a marker the second coefficient of $\lambda$ is
+$-\sum_{\gamma,\gamma'}l\,\omega(\gamma)\omega(\gamma')$,
+by expanding $\lambda^{-l}$. Subtract half the square of the
+linear term in taking the logarithm, and symmetrize to get}
+{\emph{首次多回返。}对 $0\le p\le b-2$，下界 $k(b-1)-b$ 仅允许 $k=2$ 且 $p=b-2$，还必须取等号。在标记展开中，将 $\lambda^{-l}$ 展开可知 $\lambda$ 的二阶项为 $-\sum_{\gamma,\gamma'}l\,\omega(\gamma)\omega(\gamma')$。取对数时再减一次项平方的一半，对称化得到}
+\begin{equation}\label{eq:area-two}
+ -\frac12\sum_{\gamma,\gamma'}(l+l'+1)
+         \omega(\gamma)\omega(\gamma').
+\end{equation}
+\bi{After extracting the required $Y$ power and substituting
+$Z=zw^{b-1}$ this expression is multiplied by $w-z$ in $Q$.
+Telescoping selects $[z^a w^{b-2}]$, forcing $l+l'=a$ for
+interval columns. For $e<b-1$ equality in the cost bound
+requires exactly one column, an interval of size $e$. For
+$e=b-1$ all columns must have size $b-1$, and must be identical
+since a change would require another start.}
+{取所需的 $Y$ 次数并代入 $Z=zw^{b-1}$ 后，此式在 $Q$ 中乘 $w-z$。相消选出 $[z^a w^{b-2}]$，对区间列即要求 $l+l'=a$。若 $e<b-1$，要使次数下界取等号，只能有一列，且是大小为 $e$ 的区间。若 $e=b-1$，每列都必须为大小 $b-1$ 的同一区间，否则改变时需要增加起点。}
+
+\bi{When $b\ge3$ we have $a\ge3$, so one return repeats
+a length-$(b-1)$ interval $a-1$ times, and the other is one
+singleton column. There are $2b$ choices at width $b$ and
+$b-1$ at width $b-1$, for a difference of $b+1$. The two
+orders remove the factor $1/2$, giving $-(a+1)(b+1)$.
+For $b=2$ each return repeats its own singleton. There are
+$a-1$ ordered length splits and $2^2-1^2=3$ net choices.
+This gives $-3(a^2-1)/2$ and completes the proof.}
+{若 $b\ge3$，则 $a\ge3$，故一个回返把长为 $b-1$ 的同一区间重复 $a-1$ 次，另一个回返只有一个单点列。在宽度 $b$ 中有 $2b$ 种选择，宽度 $b-1$ 中有 $b-1$ 种，相差 $b+1$。两种先后次序消去 $1/2$，得 $-(a+1)(b+1)$。若 $b=2$，每个回返各自重复一个单点。有 $a-1$ 个有序长度分配，两条带的选择数相差 $2^2-1^2=3$，故得 $-3(a^2-1)/2$，证毕。}
+\end{proof}

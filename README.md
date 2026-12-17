@@ -96,6 +96,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   A separate [component expansion](paper/sections/components.tex) controls
   omitted large connected sets. See [conditional claims and corrections](DEPENDENCIES.md)
   for the precise dependencies of the stronger critical statements.
+- [The closest poles](paper/sections/rod_poles.tex) constrain [mixed differential relations](paper/sections/rod_independence.tex)
+  when the couplings vary independently. They also give [high-area pressure coefficients](paper/sections/high_area.tex),
+  a [diagonal correction](paper/sections/area_diagonal.tex) and a [positive band of inverse coefficients](paper/sections/inverse_band.tex).
+  The [second derivation](paper/appendices/high_area.tex) includes a direct shape count.
 - [Independent couplings](paper/sections/directional.tex) resolve the inverse series by direction.
   [Two finite strips](paper/sections/rods.tex) suffice at each transverse order. See the
   [zero-free region](paper/sections/complex_bonds.tex), [inverse equation](paper/sections/rod_resum.tex)
@@ -202,6 +206,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
 
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
+
+利用[最近极点](paper/sections/rod_poles.tex)，可以限制独立参数下的[混合微分关系](paper/sections/rod_independence.tex)，并计算[大面积压强系数](paper/sections/high_area.tex)、[合并方向后的修正](paper/sections/area_diagonal.tex)和[一段正反演系数](paper/sections/inverse_band.tex)。[另一种推导](paper/appendices/high_area.tex)附独立的形状计数。
 
 [横纵耦合独立时的反演方程](paper/sections/directional.tex)可按方向分组。每个横截面阶数只需[两条有限宽条带](paper/sections/rods.tex)。参见[复耦合无零域](paper/sections/complex_bonds.tex)、[反演求和](paper/sections/rod_resum.tex)和[计算细节](paper/appendices/directional.tex)。
 

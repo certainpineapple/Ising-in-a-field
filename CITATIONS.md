@@ -107,6 +107,8 @@ consequence has a cycle restriction. For torus bounds we use the
 [zero-field products of Ivashkevich, Izmailian and Hu, equations (3)–(5)](https://arxiv.org/pdf/cond-mat/0102470#page=3),
 tracking the sign of the zero mode across the transition in the proof.
 
+[Luo and Tian, equations (29)–(34)](https://arxiv.org/pdf/2611.08033#page=5) give the leading even half-perimeter coefficients. Their [absolute cluster bound (47)](https://arxiv.org/pdf/2611.08033#page=7) is an external input to the analytic remainder estimate for the reversed polynomials. The two-direction coefficient identities have finite proofs in the manuscript. For the perimeter-constrained polygon problem see [Prellberg and Owczarek, Corollary 2.3](https://arxiv.org/pdf/cond-mat/9809156#page=6). The differential result at fixed field in the isotropic model in [Luo and Tian](https://arxiv.org/abs/2611.08033) should be distinguished from the independent-coupling argument here.
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -150,3 +152,5 @@ Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 L
 临界磁化构造的实轴渐近输入见 [Camia、Jiang 与 Newman 定理 4](https://arxiv.org/pdf/1709.00582#page=4)。[Caselle 和 Hasenbusch 表 8](https://arxiv.org/pdf/hep-th/9911216#page=42)中的晶格预言只供数值比较。无序相的谱支撑论证用到 [Ott 推论 1.4](https://arxiv.org/pdf/1905.12928#page=5)。
 
 方向逆关联长度的存在性和正性见 [Ott 定理 1.2](https://arxiv.org/pdf/1810.06869#page=2)。二重覆盖展开、实场比较和两种不同的系数问题见 [Watanabe 定理 4.2、6.9 及第 12 节](https://arxiv.org/pdf/2612.02542#page=135)。比值证明适用于二重覆盖的复合，单点推论有负圈限制。环面估计采用 [Ivashkevich、Izmailian 与 Hu 式 (3)–(5)](https://arxiv.org/pdf/cond-mat/0102470#page=3)，文内给出跨越临界点时的零频符号选择。
+
+[Luo 与 Tian 式 (29)–(34)](https://arxiv.org/pdf/2611.08033#page=5) 给出偶数半周长的首段系数。倒序多项式的解析余项估计采用该文的[绝对团权上界 (47)](https://arxiv.org/pdf/2611.08033#page=7)。分方向系数恒等式在文内有有限证明。固定周长的多边形问题见 [Prellberg 与 Owczarek 推论 2.3](https://arxiv.org/pdf/cond-mat/9809156#page=6)。[Luo 与 Tian](https://arxiv.org/abs/2611.08033) 对固定外场各向同性模型的微分结论与本稿的独立耦合论证适用范围不同。

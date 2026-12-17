@@ -929,6 +929,26 @@
     ],
     "scope": "Fixed transverse order, rational generation and eventual quasi-polynomials. The strip identities extend at fixed order to the open activity disk. / 固定横截面阶数的有理生成、最终准多项式与条带恒等式在活度圆盘中的延拓。"
   },
+  "253": {
+    "state": "integrated",
+    "targets": [
+      "thm:rod-poles",
+      "cor:rod-asymptotic",
+      "lem:rod-linearize",
+      "thm:rod-independence"
+    ],
+    "scope": "Closest poles for both series, eventual positivity at fixed transverse order and differential exclusions for stated independent parameters. / 两种级数的最近极点、固定横截面阶数下的最终正性以及指定独立变量下的微分关系限制。"
+  },
+  "254": {
+    "state": "integrated",
+    "targets": [
+      "thm:inverse-band",
+      "cor:inverse-degree",
+      "app:high-area",
+      "eq:band-correct"
+    ],
+    "scope": "Explicit positive band and exact degrees. Direct proof from the pressure coefficients, a pole calculation, a counterexample outside the range and shape counts. / 系数正性区间与精确次数，压强系数直接证明、极点计算、越界反例及形状计数。"
+  },
   "255": {
     "state": "integrated",
     "targets": [
@@ -939,6 +959,17 @@
       "app:rod-trial"
     ],
     "scope": "Complex-coupling zero exclusion, error bounds for physical and inverse expansions and verified root brackets. / 复耦合无零域、物理与反演展开的误差界及根区间。"
+  },
+  "256": {
+    "state": "integrated",
+    "targets": [
+      "thm:area",
+      "eq:area-two",
+      "thm:area-diag",
+      "cor:area-asymptotic",
+      "app:high-area"
+    ],
+    "scope": "Two-direction high-area coefficients, the first multiple return and the diagonal correction. The reversed-polynomial asymptotic uses the cited absolute cluster bound. / 大面积双方向系数、首次多回返与合并方向后的修正，倒序多项式渐近使用所引绝对团权界。"
   },
   "299": {
     "state": "integrated",
