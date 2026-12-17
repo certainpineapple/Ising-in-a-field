@@ -1,0 +1,183 @@
+\section{\bi{Truncating the memory of a path}{截断路径记忆}}\label{sec:memory}
+\bi{The walk moments give lower bounds on the norm at the matching
+limit. To construct upper bounds, relax the self-avoidance constraint.
+For an integer $m\ge1$ retain the last $m$ directed edges of a path,
+or the whole path if shorter. An extension is allowed if the retained
+segment with the new step has distinct vertices. Only then drop the
+oldest edge if necessary. The resulting tree $\mathcal T^{(m)}$
+contains $\mathcal T$ and has four children at the root and at most
+three elsewhere. Its adjacency norm is $\lambda^{(m)}$.}
+{闭游走矩给出匹配极限下的范数下界。为构造上界，放宽自避条件。取整数 $m\ge1$，记住路径的末 $m$ 条有向边，长度不足时保留整条路径。仅当所记片段连同新添的一步没有重复顶点时才允许延伸，之后若超长再丢弃最早的一条边。所得树 $\mathcal T^{(m)}$ 包含 $\mathcal T$，根有四个子点，其他点至多三个。记其邻接范数为 $\lambda^{(m)}$。}
+
+\bi{Group the nonempty retained segments up to translation, rotation
+and reflection. Initially give all groups one color. Replace each
+group's color by the multiset of its children's previous colors.
+Equality after one update means equal child counts. Inductively,
+equality after the next update implies equality after the previous
+one by mapping each child color back to its parent partition.
+These partitions refine and stabilize on a finite set. Two groups
+of the same stable type have isomorphic descendant trees, by pairing
+children of the same color recursively. Denote the child multiset of
+type $i$ by $J_i$, and that of the root by $J_*$. All sums below count
+multiplicity.}
+{对非空片段按平移、旋转和反射分类。起初所有类同色，随后将各类的颜色替换成它的子点旧颜色的多重集。第一次更新后同色等价于子点数相等。归纳地，把子点颜色映回前一次划分中的类别，就知道新同色必然意味着旧同色。划分逐步细化，在有限集上必定稳定。对同一稳定类型，逐层配对相同颜色的子点，就得到后代树的同构。记类型 $i$ 的子点类型多重集为 $J_i$，根的为 $J_*$。下文各和均计重数。}
+
+\begin{theorem}\label{thm:memory-norm}
+\bi{Let $\lambda_d$ denote the norm of $\mathcal T$ cut at depth $d$.
+For positive rational $s_i$ put}
+{记 $\lambda_d$ 为 $\mathcal T$ 在深度 $d$ 处截断后的邻接范数。对正有理数 $s_i$，令}
+\[
+ L_0(s)=\max\left\{\sum_{j\in J_*}s_j,\ \max_i\left(\frac1{s_i}+\sum_{j\in J_i}s_j\right)\right\}.
+\]
+\bi{Then}{则}
+\begin{equation}\label{eq:memory-norm}
+ \lambda_{m+1}\le\lambda_\square\le\lambda^{(m)}
+    =\inf_{s_i\in\mathbb Q_{>0}} L_0(s)
+    \le\frac{\lambda_{m+1}}{\cos(\pi/(m+3))}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{The first inequalities follow by inclusion. Give the root weight
+one and each child of type $i$ its parent's weight times $s_i$.
+On a finite truncation conjugate the adjacency by the diagonal weight
+matrix, dividing rows and multiplying columns. The maximum row sum
+is at most $L_0(s)$, so exhaustion proves $\lambda^{(m)}\le L_0(s)$.
+Conversely let $L>\lambda^{(m)}$. On the descendant tree of type $i$
+take the root diagonal entry $s_i$ of $(LI-A_i)^{-1}$, where $A_i$
+is its adjacency. The inverse exists and is positive definite by
+tree inclusion. The block inverse at the root, also valid on the
+orthogonal direct sum of the child spaces, gives}
+{前两个不等式由树的包含关系得到。给根权重一，类型 $i$ 的子点的权重为父点权重乘以 $s_i$。在有限截断上用对角权矩阵作相似变换，按行除、按列乘。最大行和至多为 $L_0(s)$，故由穷尽得到 $\lambda^{(m)}\le L_0(s)$。反之，取 $L>\lambda^{(m)}$。在类型 $i$ 的后代树上，令 $s_i$ 为 $(LI-A_i)^{-1}$ 的根点对角元，$A_i$ 为该树的邻接算子。由树的包含关系，逆存在且正定。在根点作分块求逆，子树空间取正交直和时同样适用，有}
+\[
+ 1/s_i=L-\sum_{j\in J_i}s_j,\qquad L-\sum_{j\in J_*}s_j>0 .
+\]
+\bi{The second relation is the reciprocal of the positive root
+resolvent of $\mathcal T^{(m)}$. Continuity of finitely many expressions
+allows positive rational approximations with $L_0(s)<L+\epsilon$ for
+any $\epsilon>0$. This proves the infimum formula.}
+{第二式的左端是 $\mathcal T^{(m)}$ 根点预解式正对角元的倒数。有限个表达式均连续，故对每个 $\epsilon>0$ 都可以取正有理近似使 $L_0(s)<L+\epsilon$。这就证明下确界公式。}
+
+\bi{For the final inequality look ahead $m+1$ edges from any vertex
+of the relaxed tree. A repeated site within those steps, including
+the starting site, would have been rejected at the later visit.
+Thus this descendant truncation embeds in a translate of the true
+depth-$m+1$ tree. Use the window}
+{为证最后一个不等式，从放宽树的任一点向下看 $m+1$ 步。这段内含起点若有格点重复，较后一次到达时就会被规则拒绝。因此这棵后代截断树可嵌入平移后的真实深度 $m+1$ 截断树。取窗口}
+\[
+ w_j=\sqrt{\frac{2}{m+3}}\sin\frac{\pi(j+1)}{m+3}
+ \quad(0\le j\le m+1),\qquad w_j=0\quad\text{\bi{otherwise}{其余情形}}.
+\]
+\bi{Summing the squared sines gives $\sum_jw_j^2=1$, and the
+three-term sine identity gives
+$\sum_jw_jw_{j+1}=\cos(\pi/(m+3))$. For each integer $a$ multiply
+a finitely supported vector $f$ by $w_{\mathrm{depth}-a}$ to get
+$f_a$. Each support lies in a disjoint union of the descendant
+truncations just described, or shorter ones if $a<0$. Writing
+$A_m$ for the relaxed adjacency, sum their Rayleigh bounds. Since
+each edge joins consecutive depths,}
+{平方正弦求和给出 $\sum_jw_j^2=1$，正弦三项恒等式给出 $\sum_jw_jw_{j+1}=\cos(\pi/(m+3))$。对每个整数 $a$，将有限支撑向量 $f$ 乘上 $w_{\mathrm{depth}-a}$ 得到 $f_a$。其支撑落在上述互不相交的后代截断树中，若 $a<0$，截断还更短。记放宽树的邻接为 $A_m$，对各窗口的 Rayleigh 界求和。因每条边连接相邻两层，}
+\[
+ \cos\frac{\pi}{m+3}\langle f,A_m f\rangle
+   =\sum_a\langle f_a,A_m f_a\rangle
+   \le\lambda_{m+1}\sum_a\|f_a\|^2=\lambda_{m+1}\|f\|^2 .
+\]
+\bi{Taking the supremum over nonnegative unit vectors of finite support
+proves the result, since replacing a vector by its absolute value
+bounds the absolute quadratic form. In particular
+$\lambda^{(m)}\to\lambda_\square$.}
+{用向量各项的绝对值替代原向量所得二次型控制原二次型的绝对值，故在非负有限支撑单位向量上取上确界即得结论。特别地 $\lambda^{(m)}\to\lambda_\square$。}
+\end{proof}
+
+\begin{theorem}\label{thm:memory-arc}
+\bi{Let $0<t<1$. For each child multiset $J$ start at $d=0$ and
+perform one update per entry. Call the result $d_J$. Require all
+denominators to be positive and $s_i>t d_{J_i}$ for each type, where
+all $s_i>0$. Define}
+{取 $0<t<1$。对每个子点多重集 $J$，从 $d=0$ 开始，每个元素更新一次，记结果为 $d_J$。给定各 $s_i>0$，要求所有分母为正且每个类型满足 $s_i>t d_{J_i}$。定义}
+\begin{equation}\label{eq:memory-angles}
+ d\ \gets\ \frac{d+s_j}{1-tds_j},\qquad
+ L=\max\left\{d_{J_*},\ \max_i\frac{1+s_i d_{J_i}}{s_i-t d_{J_i}}\right\},
+ \qquad g=\arctan\frac1{\sqrt t L}.
+\end{equation}
+\bi{For every finite subgraph of the square lattice with common
+coupling $K=\operatorname{arctanh}t$ and arbitrary fields satisfying
+$|\Im H_i|<g$, the partition function is nonzero. The variable $C$ for
+the uniform-field roots and its limiting law satisfy}
+{对正方晶格任意有限子图，若耦合均为 $K=\operatorname{arctanh}t$，各点外场任意且满足 $|\Im H_i|<g$，则配分函数非零。均匀场根的变量 $C$ 及其极限分布满足}
+\begin{equation}\label{eq:memory-support}
+ 0\le C\le b=\cos^2g=\frac{tL^2}{1+tL^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Put $\beta_i=\arctan(s_i/\sqrt t)$ and
+$\gamma_J=\sum_{j\in J}\arctan(t\tan\beta_j)$.
+The tangent addition formula and positivity of successive denominators
+give $\gamma_J<\pi/2$ and $\tan\gamma_J=\sqrt t\,d_J$.
+Indeed each partial sum is below $\pi/2$ before adding the next
+angle, and the sign test keeps it below $\pi/2$ afterward. Then
+$\beta_i>\gamma_{J_i}$, with}
+{置 $\beta_i=\arctan(s_i/\sqrt t)$，$\gamma_J=\sum_{j\in J}\arctan(t\tan\beta_j)$。由正切加法和逐步分母为正知 $\gamma_J<\pi/2$ 且 $\tan\gamma_J=\sqrt t\,d_J$。具体地，每次加入下一个角前部分和小于 $\pi/2$，分母符号检验保证相加后仍小于 $\pi/2$。于是 $\beta_i>\gamma_{J_i}$ 且}
+\[
+ \tan(\beta_i-\gamma_{J_i})
+   =\frac{s_i-t d_{J_i}}{\sqrt t(1+s_i d_{J_i})}
+   \ge\tan g,\qquad g+\gamma_{J_*}\le\pi/2.
+\]
+
+\bi{Induct on graph size for nonvanishing, starting with the empty
+graph. All conditional sums after fixing one spin are nonzero by
+induction since the added fields are real. Apply \eqref{eq:delete-gap}
+recursively from any chosen root. On each branch every earlier site
+has been deleted, so the visited sites form a simple path. Its
+available next steps are a submultiset of those of the retained
+type. By the half-angle estimate in Theorem~\ref{thm:arc}, a child
+of type $j$ with $|\arg W|/2<\beta_j$ contributes at most
+$\arctan(t\tan\beta_j)$ to the absolute half-argument of the product.
+Working from the leaves upwards therefore bounds the half-argument
+strictly by $g+\gamma_{J_i}\le\beta_i$ at every nonroot vertex.
+The strict inequality uses $|\Im H_i|<g$, also for a leaf. At the
+root it is strictly below $\pi/2$. Hence $W\ne-1$, which completes
+the induction.}
+{从空图开始按顶点数归纳证明非零性。固定一个自旋后，所加外场均为实数，故由归纳假设，全部条件配分和非零。从任意根点出发递归使用式\eqref{eq:delete-gap}。每条分支上，先前访问的点都已删去，故所访格点形成简单路径。实际可走的下一步是当前记忆类型允许的子点多重集的一部分。根据定理\ref{thm:arc}中的半角估计，若类型 $j$ 的子点满足 $|\arg W|/2<\beta_j$，则其对乘积的半辐角绝对值贡献至多为 $\arctan(t\tan\beta_j)$。从叶向上递推，各非根点半辐角绝对值严格小于 $g+\gamma_{J_i}\le\beta_i$。严格性来自 $|\Im H_i|<g$，对叶子同样适用。根处严格小于 $\pi/2$，故 $W\ne-1$，归纳完成。}
+
+\bi{For a uniform imaginary field, take the representative of its
+angle in $[-\pi/2,\pi/2]$. A zero must have absolute angle at least
+$g$, giving \eqref{eq:memory-support}. The interval is closed, hence
+the bound passes to weak limits. The argument discards information
+about moduli of ratios. It gives no assertion of convergence to the
+actual first zero as $m$ grows at positive coupling.}
+{均匀虚场取 $[-\pi/2,\pi/2]$ 内的角度代表元。零点的角度绝对值必不小于 $g$，即得式\eqref{eq:memory-support}。区间闭，故弱极限仍满足此界。论证舍去了比值模长的信息，尚不能推出正耦合下随 $m$ 增大所得界收敛到真实首零点。}
+\end{proof}
+
+\begin{corollary}\label{cor:walk-numbers}
+\bi{The finite arithmetic of Appendix~\ref{app:walks} gives}
+{附录\ref{app:walks}的有限算术核验给出}
+\begin{equation}\label{eq:walk-bracket}
+ 3.3492264066863159<\lambda_\square\le3.35573514523225,
+ \qquad m_n'(0)>0.148\,n m_n\quad(n\ge1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{The root spectral measure of $A$ has absolute support supremum
+$\lambda_\square$. Indeed its $2n$th moment dominates that of every
+finite depth truncation by counting walks. The latter measure has
+positive mass at its largest eigenvalue by the strictly positive
+Perron vector, so the limit inferior of $m_n^{1/(2n)}$ dominates
+every $\lambda_d$. The reverse bound follows from the operator norm,
+and $\lambda_d\uparrow\lambda_\square$ by exhaustion. Push this
+measure forward by squaring to a probability $\omega$. If
+$a\ge\lambda_\square$, then for every real polynomial
+$P(x)=\sum_{i=0}^{22}p_i x^i$,}
+{算子 $A$ 的根点谱测度的支撑绝对值上确界为 $\lambda_\square$。事实上，由闭游走计数，其 $2n$ 阶矩控制每个有限深度截断的对应矩。有限树的 Perron 向量严格为正，故截断树根点的谱测度在最大特征值处有正质量。因此 $m_n^{1/(2n)}$ 的下极限不小于每个 $\lambda_d$。反向界由算子范数给出，且由穷尽有 $\lambda_d\uparrow\lambda_\square$。将谱测度经平方映射推前，得到概率测度 $\omega$。若 $a\ge\lambda_\square$，则对任意实多项式 $P(x)=\sum_{i=0}^{22}p_i x^i$，}
+\[
+ \sum_{i,j=0}^{22}p_i p_j(a^2 m_{i+j+1}-m_{i+j+2})
+    =\int x(a^2-x)P(x)^2\dd\omega(x)\ge0 .
+\]
+\bi{At the displayed lower endpoint the determinant is negative,
+contradicting positive semidefiniteness. For the upper endpoint
+apply \eqref{eq:memory-norm} with the positive rational vector of
+memory 13 checked in the appendix. Finally
+$(1-3.35573514523225^2/16)/2>0.148$. Use
+\eqref{eq:star-derivative} and \eqref{eq:star-bound}, noting that
+$m_n>0$ by repeated traversal of a single edge.}
+{所示下端点处行列式为负，与半正定性矛盾。上端点则由附录核验的记忆长度 13 的正有理向量及式\eqref{eq:memory-norm}得到。最后 $(1-3.35573514523225^2/16)/2>0.148$，代入式\eqref{eq:star-derivative}和式\eqref{eq:star-bound}。沿单边反复往返保证 $m_n>0$。}
+\end{proof}

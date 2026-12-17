@@ -490,6 +490,33 @@ six identical polynomials. A rational upper bound on the arctangent
 verifies the angular comparison in each case. The finite checks require
 only the standard library.
 
+## Matching moments and path memory
+
+```sh
+python scripts/test_walks.py -v
+python scripts/check_walks.py
+python scripts/walk_gap.py --verify data/walk_gap.json
+```
+
+All four tests passed. Local path enumeration agreed through order 9 for
+both columns. Rational moments from the pressure and inverse tables agreed
+through order 46 at q = 1/20, 1/2 and 9/10. A separate extraction from
+[Table I of arXiv:1206.0872v1](https://arxiv.org/pdf/1206.0872#page=4) with
+`pdftotext -layout -f 4 -l 4` gave 24/24 matches for the signed half-moments
+of the matching limit. The script repeats the digest check offline, using
+comma-separated signed decimal integers without spaces or a trailing newline.
+The external comparison ends at order 24.
+
+The [report](output/checks/walks.json) includes the negative 976-digit
+determinant. Increasing the comparison value by one unit in its last place
+makes the finite test positive definite. The true upper bound instead uses
+[6314 state weights](data/walk_gap.json). The verifier recomputed these
+types and 248 types at each of seven positive couplings. All denominators,
+signs and outward comparisons passed using rational arithmetic.
+An optional search with NumPy, `python scripts/walk_gap.py --save build/walk_gap.json`,
+reproduced the saved bytes here. Other floating-point builds may return
+different witnesses. Use the rational verifier on any replacement.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -560,6 +587,10 @@ SHA-256 recorded above.
 A clean clone of `32c204f` passed the concordance, five noncritical
 tests and the ten uniform bounds. Both editions had 401 labels and 27
 references. The rendered pages matched in full.
+
+A clean clone of `ce05777` passed the concordance, four first-zero tests
+and five graph calculations. Both editions had 418 labels and 33 references.
+All pages of both rebuilt manuscripts matched the published renderings.
 
 ## Concordance
 
@@ -642,5 +673,9 @@ mathematical correctness of a proof.
 独立检出 `32c204f` 后通过了对照表、五项非临界测试与十组一致界复算。两版均为 401 个标签、27 条文献，逐页渲染一致。
 
 首个虚场零点的四项测试通过，含四个带标号顶点的全部 64 张简单图、四圈上从零调节的全部 32 种单步变化、反向次序和重根。[五组有理核验](output/checks/matching.json)共 26 步，其中 20 步前后最大根的区间严格分离，另六步前后多项式完全相同。角度上界用反正切的交错级数复核。
+
+独立检出 `ce05777` 后通过对照表、四项首零点测试和五组图计算。两版均为 418 个标签、33 条文献，逐页渲染一致。
+
+路径树的四项测试通过。两列局部计数直接核对到 9 阶，三组温度下的两种谱矩计算一致到 46 阶。从 Butera 和 Pernici 表 I 另行提取的 24 个二聚体系数逐项一致，仓库程序离线核对摘要。该外部表未核对后续阶数。[核验报告](output/checks/walks.json)含 976 位负行列式。上界单独使用 6314 个路径类型，七组正耦合各用 248 个类型。所有分母、符号和向外舍入均用有理算术检验。另用 NumPy 搜索得到与保存文件逐字节相同的向量，跨平台复算以有理不等式为准。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

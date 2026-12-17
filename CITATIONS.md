@@ -38,6 +38,13 @@ The critical coupling uses the square-lattice result of [Beffara and Duminil-Cop
 
 The thermodynamic interpretation of the edge uses [Jiang and Newman, Theorem 1](https://arxiv.org/pdf/2210.03602#page=2). The Ursell monotonicity input is [Camia, Jiang and Newman](https://doi.org/10.1007/s00220-023-04693-x), with the [erratum to its proof](https://arxiv.org/abs/2611.09151).
 
+The identification of matching moments with rooted returns uses the same
+path tree as [Abért, Csikvári and Hubai, Theorem 2.2](https://arxiv.org/pdf/1405.6740#page=5).
+[Butera and Pernici, Table I](https://arxiv.org/pdf/1206.0872#page=4) supplies
+24 independent square-lattice dimer density coefficients for comparison. The
+signed determinant uses the inverse polynomials in this repository. It does
+not use a series estimate of the dimer singularity.
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -63,3 +70,5 @@ Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文�
 连续边界事件的概率与压强之间的联系可对照 Gamarnik 和 Katz 的局部边缘概率方法。Duchamps、Pitman 和 Tang 第四节回顾 Kaluza 的对数凸判据。本文用压缩算子的谱界直接证明更新系数非负并给出收敛半径下界。
 
 体内与边界的协方差比较使用 Fortuin、Kasteleyn 和 Ginibre 的正关联不等式，以及 Lebowitz 所述的双副本方法证明的 GHS 三点不等式。正文在有限体积中给出所需版本的推导。
+
+匹配矩与根点闭游走的关系见 Abért、Csikvári 和 Hubai 的定理 2.2。Butera 与 Pernici 表 I 用于核对正方格二聚体密度的前 24 项。行列式使用仓库的反演多项式，不依赖该文对负活度奇点的级数估计。

@@ -552,6 +552,38 @@
     ],
     "scope": "Opening one zero parameter at a time for maximum degree four and t at most 1/60. Free-square limit uses Jiang and Newman. / 最大度四、t 不超过 1/60 时逐点从零改变参数，自由方盒极限引用 Jiang 与 Newman。"
   },
+  "218": {
+    "state": "integrated",
+    "targets": [
+      "prop:angular-moments",
+      "lem:temp-jet",
+      "thm:walk-star",
+      "cor:walk-numbers",
+      "app:walks"
+    ],
+    "scope": "Zero moments, matching returns, dimer check and a signed minor for the lower edge bound. / 零点矩、匹配闭游走、二聚体核对与谱端下界的主子式。"
+  },
+  "219": {
+    "state": "integrated",
+    "targets": [
+      "lem:temp-jet",
+      "thm:walk-star",
+      "eq:walk-columns",
+      "cor:walk-numbers",
+      "app:walks"
+    ],
+    "scope": "Three-leaf deletions and the first derivative of every normalized moment. / 三叶星删除及各阶归一化矩的一阶导数。"
+  },
+  "220": {
+    "state": "integrated",
+    "targets": [
+      "thm:memory-norm",
+      "thm:memory-arc",
+      "cor:walk-numbers",
+      "app:walks"
+    ],
+    "scope": "Finite path memory, convergence at zero coupling and seven certified support bounds. / 有限路径记忆、零耦合收敛与七组谱支撑界。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

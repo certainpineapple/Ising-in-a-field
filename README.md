@@ -40,6 +40,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   give a graph-size independent remainder at weak coupling and a square-lattice
   limit. The [small-graph appendix](paper/appendices/matching.tex) explains the
   [five exact comparisons](output/checks/matching.json).
+- [Moments of the zero distribution](paper/sections/moments.tex) recover two columns of
+  the inverse polynomials from returns on a path tree and deletion of a three-leaf star.
+  [Finite path memory](paper/sections/memory.tex) gives a convergent norm bound at the
+  matching limit and seven zero-free sectors. The [arithmetic appendix](paper/appendices/walks.tex)
+  explains the [signed determinant and path bounds](output/checks/walks.json).
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -116,6 +121,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [非临界一致界](paper/sections/phases.tex)在高温用自由方盒夹住磁化率，在低温用自发磁化确定端点。[十组误差上界](output/checks/phases.json)分别对指定温度下的全部非零实场成立。
 
 [匹配多项式与首个虚场零点](paper/sections/matching.tex)一节给出弱耦合时与图大小无关的余项和正方晶格极限。[小图附录](paper/appendices/matching.tex)说明如何复核[五组精确比较](output/checks/matching.json)。
+
+[零点分布的矩](paper/sections/moments.tex)一节从路径树上的闭游走与三叶星删除恢复反演多项式的前两列。[有限路径记忆](paper/sections/memory.tex)给出匹配极限下收敛的范数界及七组无零扇形。[算术附录](paper/appendices/walks.tex)说明如何核验[主子式符号和路径界](output/checks/walks.json)。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 
