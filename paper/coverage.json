@@ -1132,6 +1132,37 @@
     ],
     "scope": "The first pole and leading multiplier of each odd root order for the directionally expanded susceptibility. / 磁化率方向展开对应各奇数阶单位根的首次极点和最高阶乘子。"
   },
+  "272": {
+    "state": "integrated",
+    "targets": [
+      "thm:spin-even",
+      "lem:spin-effective",
+      "lem:spin-pair",
+      "eq:spin-pair-weight",
+      "app:spin-even"
+    ],
+    "scope": "Fourth derivative for roots of order divisible by four. Includes analytic basis matching, complementary minors and signed checks. / 阶数为四的倍数时的四阶场导数，含解析基匹配、互补子式及带符号核验。"
+  },
+  "273": {
+    "state": "integrated",
+    "targets": [
+      "thm:spin-independence",
+      "eq:spin-linear"
+    ],
+    "scope": "Joint independence of mixed derivatives of the second and fourth field responses, with separate axes and transcendental specializations. / 独立耦合及超越参数特化下二阶与四阶场响应的混合导数联合独立。"
+  },
+  "276": {
+    "state": "integrated",
+    "targets": [
+      "thm:spin-even",
+      "eq:spin-split",
+      "eq:spin-short",
+      "eq:spin-long",
+      "eq:spin-even",
+      "app:spin-even"
+    ],
+    "scope": "Unequal prefix lengths for orders congruent to two modulo four and the first pole for all even orders at least four. / 模四余二时的不等前缀及全部不小于四的偶数阶单位根的首次极点。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

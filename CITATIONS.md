@@ -138,7 +138,15 @@ For finite periodic lattices compare the spin matrix elements of
 the open-strip minor and root multipliers directly. These coefficient
 identities alone do not establish a natural boundary at fixed coupling.
 
+For the question concerning differential algebraicity of the isotropic
+susceptibility see [Guttmann, Jensen, Maillard and Pantone](https://arxiv.org/abs/1607.04168).
+Our joint argument for the second and fourth field derivatives considers
+the two coupling directions independently. It uses the first poles and
+the polynomial linearization discussed above.
+
 ## 中文说明
+
+各向同性磁化率的微分代数性问题见 Guttmann、Jensen、Maillard 与 Pantone。本文关于二阶、四阶场导数的联合论证用到了两个独立的耦合变量。
 
 各向异性磁化率方向展开与极点的研究见 Guttmann 与 Enting、Guttmann 的报告及 Orrick 等第三节。周期格点上自旋矩阵元的先例见 Bugrij 与 Lisovyy、Iorgov 与 Lisovyy。本文从开边条带的子式推导单位根处的系数。仅凭这类系数恒等式无法断定固定耦合时的自然边界。
 

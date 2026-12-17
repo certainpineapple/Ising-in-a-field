@@ -931,6 +931,18 @@ of orders 3, 5, 7 and 9 in total.
 These are finite checks. See the [derivations](paper/appendices/spin.tex)
 for the field conventions and precisions.
 
+## Signed fourth derivative checks
+
+~~~sh
+python scripts/spin_even_check.py
+~~~
+
+The 15 computed amplitudes agree with the signed formulas before
+squaring at both primes. The largest strip, of height 14, uses 16384
+states through order 31. The [table of exponents and outputs](paper/appendices/spin.tex)
+lists every root used. This checks the indicated endpoint coefficients
+only. No full pressure polynomial of order 62 was reconstructed.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1086,6 +1098,11 @@ A separate clone of `23f59f4` passed the concordance, both builds,
 seven regression tests and the coefficient and tail comparisons.
 All 263 English and 255 Chinese pages agreed when rendered. The
 editions had 935 common labels and 59 references.
+
+Revision `943aa83` passed the independent clone build, concordance,
+three spin tests, 205 pole checks and ten leading coefficient comparisons.
+All 273 English and 263 Chinese pages matched after rendering. The two
+editions had 958 common labels and 62 references.
 
 ## Concordance
 
@@ -1244,5 +1261,9 @@ mathematical correctness of a proof.
 独立检出 `23f59f4` 后通过对照表、两份编译、七项测试及系数与余项比较。英文 263 页与中文 255 页逐页渲染一致，两版共有 935 个标签及 59 条文献。
 
 自旋对易子与极点的三项测试通过。精确场数最短路核对了 50 个最小值。模 1000003 的十二阶表从完整分母逐字节重建，前九阶另与整数表核对。205 组三元组的整分圆因子检验均达到上界，其中十组另核对最高阶系数。独立的 Taylor 递推在两个素域共检验 16 组本原根。有限核验不代替任意阶证明。
+
+独立检出 `943aa83` 后通过两版编译、对照表、三项自旋测试、205 组极点及十组最高阶系数核验。英文 273 页与中文 263 页逐页渲染一致，两版共有 958 个标签及 62 条文献。
+
+四阶场导数另有 15 个带符号的端点振幅逐项匹配。最大条带高 14，用 16384 个状态算至 31 阶，核对范围仅为所列端点。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
