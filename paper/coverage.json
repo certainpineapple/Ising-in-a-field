@@ -87,14 +87,67 @@
     ],
     "scope": "Strict improvement for every dimension via irreducible blocks and an extra row or column. / 逐维严格提高，包含不可约分块和增添行列。"
   },
+  "175": {
+    "state": "integrated",
+    "targets": [
+      "thm:spread",
+      "eq:spread",
+      "eq:peel",
+      "eq:Wstack",
+      "eq:stack-factor"
+    ],
+    "scope": "Relative rank tail for a stack over any nonzero positive semidefinite bottom. / 任意非零半正定底边上多行叠加的相对秩尾下界。"
+  },
+  "176": {
+    "state": "integrated",
+    "targets": [
+      "thm:optimal-gap",
+      "eq:optimal-gap",
+      "eq:mixed-ratio",
+      "eq:gap-rate"
+    ],
+    "scope": "Mixed contraction and two-sided pressure error in this hierarchy. / 混合收缩和本变分层级压强误差的上下界。"
+  },
+  "177": {
+    "state": "integrated",
+    "targets": [
+      "lem:fold",
+      "prop:project-center",
+      "prop:column"
+    ],
+    "scope": "Two cuts at the center, perturbation estimates and conditional choice of a column. / 中心两切口、扰动估计和条件选列。"
+  },
+  "178": {
+    "state": "integrated",
+    "targets": [
+      "thm:follow",
+      "eq:field-step",
+      "cor:direct-read",
+      "eq:direct-p",
+      "eq:direct-m"
+    ],
+    "scope": "Continuation in activity, loss budget, direct readings and real operation count. / 活度步进、截断损失、直接读数和实数运算计数。"
+  },
+  "179": {
+    "state": "integrated",
+    "targets": [
+      "lem:rational-rotation",
+      "thm:bit",
+      "eq:rational-tail",
+      "eq:input-error"
+    ],
+    "scope": "Rational truncation, bit growth, accuracy and cost of real input. / 有理数截断、位长增长和实参数输入误差与代价。"
+  },
   "180": {
-    "state": "partial",
+    "state": "merged",
     "targets": [
       "cor:positive-series",
       "cor:m-limit",
+      "cor:both-series",
+      "thm:bit",
       "app:trials"
     ],
-    "scope": "Both series and the worked example. The uniform lower bound and constructive estimates are pending. / 已收入两个级数及算例，定量下界与构造代价另行整理。"
+    "scope": "The two series, their finite errors and evaluation methods combine the preceding results. The saved trial has a separate certificate. / 汇合两个级数、有限维误差和求值方法，保存的试探另有证书。"
   },
   "206": {
     "state": "integrated",

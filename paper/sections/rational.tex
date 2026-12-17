@@ -1,0 +1,243 @@
+\section{\bi{Bit cost of direct evaluation}{直接求值的位复杂度}}\label{sec:rational}
+\bi{The real operation count for following the field allows exact
+singular subspaces. Here an additive error in the retained weight
+removes that assumption. Throughout this section
+$\omega=\sqrt{1-q^2}=1/L_q$.}
+{随外场迭代的实数运算计数允许使用精确的奇异子空间。这里利用保留权重中的加性误差去掉这一假设。本节记 $\omega=\sqrt{1-q^2}=1/L_q$。}
+
+\subsection{\bi{Choosing a rational subspace}{选取有理子空间}}
+\begin{lemma}\label{lem:rational-rotation}
+\bi{Let $G$ be a rational real positive semidefinite matrix of size
+$m$ with $\operatorname{tr}G\le1$, and let $0<\theta<1$ be rational.
+For $1\le D<m$ one can compute a rational $m\times D$ matrix $U$
+such that}
+{设 $G$ 为 $m$ 阶有理实半正定矩阵，$\operatorname{tr}G\le1$，有理数 $0<\theta<1$。对 $1\le D<m$，可以计算有理 $m\times D$ 矩阵 $U$ 使}
+\begin{equation}\label{eq:jacobi}
+ U^\top U=I,\qquad
+ \operatorname{tr}(U^\top GU)\ge\sum_{i=1}^D\lambda_i(G)-\theta
+ \qquad(\lambda_1\ge\cdots\ge\lambda_m).
+\end{equation}
+\bi{The common denominator of $U$ has $O(m^2\log^2(m/\theta))$
+bits. The bit cost is polynomial in $m$, the input length and
+$\log(1/\theta)$. For $D\ge m$ use $I_m$ and retain the full trace.}
+{$U$ 的公分母位长为 $O(m^2\log^2(m/\theta))$。位运算代价为 $m$、输入位长和 $\log(1/\theta)$ 的多项式。当 $D\ge m$ 时用 $I_m$，保留整个迹。}
+\end{lemma}
+\begin{proof}
+\bi{Start with $Q=I$, $G'=Q^\top GQ$. Let $W$ be the sum of squares
+of all off-diagonal entries of $G'$, counting both triangles. Initially
+$W\le\operatorname{tr}(G^2)\le1$. While $W>(\theta/(2m))^2$,
+choose an entry $y=g'_{ij}$ of largest off-diagonal modulus.
+Then $|y|\ge\sqrt W/m>\theta/(2m^2)$. Multiply $Q$ on the right by
+the following rotation on coordinates $i,j$ and update $G'$ accordingly,}
+{从 $Q=I$、$G'=Q^\top GQ$ 出发。令 $W$ 为 $G'$ 的全部非对角元的平方和，上下三角都计入。初值 $W\le\operatorname{tr}(G^2)\le1$。只要 $W>(\theta/(2m))^2$，就选模最大的非对角元 $y=g'_{ij}$。此时 $|y|\ge\sqrt W/m>\theta/(2m^2)$。在坐标 $i,j$ 上将 $Q$ 右乘以下旋转，并相应更新 $G'$，}
+\[
+ R(t)=\frac1{1+t^2}
+ \begin{pmatrix}1-t^2&-2t\\2t&1-t^2\end{pmatrix}
+ =\begin{pmatrix}c&-s\\s&c\end{pmatrix},\qquad |t|\le1/2 .
+\]
+\bi{The updated entry is $f(t)=(c^2-s^2)y+cs(g'_{jj}-g'_{ii})$.
+Since $f(0)=y$ and $f(-1/2)+f(1/2)=-14y/25$, one half interval
+brackets a zero. The rotation angle is $2\arctan t$, so
+$\norm{R'}\le2$. Differentiating the two factors in the conjugation
+and using $\norm{G'}\le1$ gives $|f'|\le4$. Bisect using exact sign
+comparisons until $|f(t)|\le|y|/2$. An interval of width $|y|/8$
+suffices, so a dyadic $t$ of $O(\log(m/\theta))$ bits works.}
+{改动后的元素为 $f(t)=(c^2-s^2)y+cs(g'_{jj}-g'_{ii})$。由 $f(0)=y$ 和 $f(-1/2)+f(1/2)=-14y/25$，至少有一个半区间夹住零点。旋转角为 $2\arctan t$，故 $\norm{R'}\le2$。对相似变换的两个因子求导，用 $\norm{G'}\le1$ 即得 $|f'|\le4$。用精确的符号比较二分，直到 $|f(t)|\le|y|/2$。区间宽度 $|y|/8$ 即已足够，所以 $O(\log(m/\theta))$ 位的二进制分数 $t$ 就可行。}
+
+\bi{The sum of squares involving any third coordinate is unchanged.
+Thus $W$ drops by at least $3|y|^2/2$, and its new value is at most
+$(1-1/m^2)W$. After $O(m^2\log(m/\theta))$ rotations take the $D$
+columns of $Q$ with the largest corresponding diagonal entries of $G'$.
+They maximize the pairing with its diagonal part, since the diagonal
+entries of a rank-$D$ orthogonal projection belong to $[0,1]$ and
+sum to $D$. In an eigenbasis the same argument shows that the optimal
+pairing for the whole matrix is $\sum_{i\le D}\lambda_i(G)$.
+Pairing any such projection with the off-diagonal part costs at most
+$\sqrt{DW}$ by Cauchy--Schwarz. Comparing both projections loses at
+most $2\sqrt{DW}\le\theta$.}
+{涉及任意第三个坐标的平方和保持不变。因此 $W$ 至少减少 $3|y|^2/2$，新值至多为 $(1-1/m^2)W$。经过 $O(m^2\log(m/\theta))$ 次旋转后，取 $G'$ 的最大 $D$ 个对角元所对应的 $Q$ 的列。它们使与对角部分的迹配对最大，因为秩 $D$ 的正交投影的对角元在 $[0,1]$ 内且和为 $D$。在本征基中同理，整个矩阵的最优配对为 $\sum_{i\le D}\lambda_i(G)$。由 Cauchy--Schwarz 不等式，任意这样的投影与非对角部分配对的代价至多为 $\sqrt{DW}$。比较两个投影的损失至多为 $2\sqrt{DW}\le\theta$。}
+
+\bi{Each rotation has a common denominator of $O(\log(m/\theta))$
+bits by the displayed parametrization. Multiply these denominators
+to represent $Q$. For $G'$ use the square of that product times the
+original common denominator. Both matrices have entries of modulus
+at most one, so their numerators satisfy the same bit bounds as their
+respective denominators. Bisection and exact comparisons use only a
+polynomial number of operations on integers of these sizes. In
+particular, no spectral gap for $G$ enters the output denominator.}
+{由上述参数式，每次旋转的公分母有 $O(\log(m/\theta))$ 位。将这些分母相乘即可表示 $Q$。对 $G'$，用该乘积的平方乘以原公分母。两矩阵的元素模都至多为一，故分子与各自分母具有相同的位长上界。二分及精确比较仅需对这种规模的整数做多项式次运算。特别地，输出分母的估计不依赖 $G$ 的谱隙。}
+\end{proof}
+
+\subsection{\bi{A schedule using rational comparisons}{只用有理数比较的参数选择}}
+\begin{theorem}\label{thm:bit}
+\bi{Fix positive rational $q,\omega,X$ satisfying $q^2+\omega^2=1$
+and $X<1$, and the sign of $H$. For every integer $p_0\ge1$, rational
+intervals of width at most $2\epsilon$, $\epsilon=2^{-p_0}$, containing
+$p$ and $M$ can be computed in}
+{固定正有理数 $q,\omega,X$ 使 $q^2+\omega^2=1$、$X<1$，并给定 $H$ 的符号。对任意整数 $p_0\ge1$，令 $\epsilon=2^{-p_0}$。计算分别包含 $p$ 和 $M$、宽度至多为 $2\epsilon$ 的有理区间，所需位运算次数至多为}
+\begin{equation}\label{eq:bit-cost}
+ \exp\big[O_{K,h}(\sqrt{p_0})\big]\bi{}{.}
+\end{equation}
+\bi{bit operations. The constants concern fixed parameters and need
+not remain bounded as $h$ goes to zero.}
+{常数针对固定参数，$h$ 趋零时未必有界。}
+\end{theorem}
+\begin{proof}
+\bi{It suffices to take $H>0$. Choose $r=(1+X)/2$, $\rho=X/r$,
+$D=2^d$, and use the following rational upper bound on every squared
+tail in Theorem~\ref{thm:follow}, whenever its denominator is positive,}
+{只须考虑 $H>0$。取 $r=(1+X)/2$、$\rho=X/r$、$D=2^d$。当下式分母为正时，定理\ref{thm:follow}中每个平方尾都可采用以下有理上界，}
+\begin{equation}\label{eq:rational-tail}
+ t=3^{\lceil B(r)\rceil}\frac{2^d\rho^{d^2}}{1-2\rho^{2d+1}} .
+\end{equation}
+\bi{Indeed $4E_j/j\ge (24/\pi^2)\log^2 j\ge(\log_2 j)^2$ by
+$\log 2>2/3$ and $\pi^2<10$. For $2^i\le j<2^{i+1}$ the sum of
+\eqref{eq:one-port} is at most $3^{\lceil B(r)\rceil}2^i\rho^{i^2}$.
+Starting with $i=d$ overcounts at most the term $j=D$. The ratios
+are at most $2\rho^{2d+1}$. This proves \eqref{eq:rational-tail}
+directly, so $t$ may replace $t_D$ at every occurrence in the proof
+of Theorem~\ref{thm:follow}.}
+{事实上由 $\log 2>2/3$ 及 $\pi^2<10$ 有 $4E_j/j\ge (24/\pi^2)\log^2 j\ge(\log_2 j)^2$。在 $2^i\le j<2^{i+1}$ 上对式\eqref{eq:one-port}求和，至多得到 $3^{\lceil B(r)\rceil}2^i\rho^{i^2}$。从 $i=d$ 开始只多计了 $j=D$ 一项。相邻上界之比至多为 $2\rho^{2d+1}$。这直接证明了式\eqref{eq:rational-tail}，因此定理\ref{thm:follow}的证明中每一处 $t_D$ 都可以换成 $t$。}
+
+\bi{Choose successively the least odd $L\ge3$, positive $d$ with
+positive denominator, $N\ge0$ and $b\ge1$ satisfying, with $i=(L+1)/2$,}
+{记 $i=(L+1)/2$，依次选择满足下式的最小奇数 $L\ge3$、使分母为正的最小正整数 $d$，以及最小的 $N\ge0$ 和 $b\ge1$，}
+\begin{align*}
+ \max\left(b_L,\frac{4X^i}{(1+X^i)^2}\right)&\le\epsilon/4,&
+ Lt&\le(\epsilon\omega/256)^2,\\
+ 4^{-N}/2&\le\epsilon\omega/64,&
+ 8(1+2L)X^b&\le1/4 .
+\end{align*}
+\bi{These searches terminate with $L,N=O_{K,h}(p_0+1)$,
+$b=O_X(\log L)$ and $d=O_{K,h}(\sqrt{p_0+1})$, since
+$\log t=d^2\log\rho+O_X(d+1)$. Use the two grids of
+Corollary~\ref{cor:direct-read}. The final distance satisfies
+$E\le\epsilon\omega(1/64+1/48)<\epsilon\omega/16$.
+Thus $-\log(1-E^2)\le2E^2$ and $2L_qE\le\epsilon/8$.
+Each direct reading has error below $\epsilon/2$.}
+{这些搜索必停。由 $\log t=d^2\log\rho+O_X(d+1)$ 可得 $L,N=O_{K,h}(p_0+1)$、$b=O_X(\log L)$ 且 $d=O_{K,h}(\sqrt{p_0+1})$。使用推论\ref{cor:direct-read}中的两套网格。最终距离满足 $E\le\epsilon\omega(1/64+1/48)<\epsilon\omega/16$。故 $-\log(1-E^2)\le2E^2$ 且 $2L_qE\le\epsilon/8$。两个直接读数的误差各自小于 $\epsilon/2$。}
+
+\bi{Keep unnormalized vectors throughout. At the start of each
+compression let $y$ be the result of applying $T(z)^b$. During
+the sweep let $C$ denote the remaining unfolding, with the previously
+retained index and the current physical index on the left.
+Use Lemma~\ref{lem:rational-rotation} with}
+{全程保留未归一化的向量。每轮压缩开始时令 $y$ 为作用 $T(z)^b$ 后的结果。扫描中令 $C$ 为剩余张量的展平，左边指标由先前保留的指标和当前物理指标组成。应用引理\ref{lem:rational-rotation}，取}
+\[
+ m\le2D,\qquad G=CC^\top/\langle y,y\rangle,\qquad \theta=t .
+\]
+\bi{The product $CC^\top$ is obtained by contracting the remaining sites
+from the right with a second copy, equating physical indices. Only pairs
+of bond indices remain after each site. Store $U$ as the new site and
+pass $U^\top C$ to the next. As $U$ is an isometry, the trace of $G$
+never exceeds one. All losses are orthogonal in the original space,
+since each later discarded component lies in the previously retained
+subspace. The denominator is the same at every cut. Thus \eqref{eq:jacobi}
+allows precisely the additional loss in Theorem~\ref{thm:follow}
+after rescaling the initial $y$ to length one. This also proves
+inductively that the vector never vanishes.}
+{从右端开始对剩余各站与其副本收缩，令物理指标相等，便得到 $CC^\top$。每处理一个站，只剩成对的键指标。将 $U$ 作为本站新张量保存，并把 $U^\top C$ 传递到下一站。由于 $U$ 等距，$G$ 的迹始终至多为一。所有损失在原空间中正交，因为随后舍弃的分量都位于先前保留的子空间。每个切口都采用同一个分母。因此若把初始 $y$ 缩放至单位长度，式\eqref{eq:jacobi}允许的额外损失正是定理\ref{thm:follow}中的容许量。由此归纳可知向量始终非零。}
+
+\bi{For the bit bound, all grid points have polynomial bit length
+in $L$ and the input size, by the explicit geometric progression.
+Each site has one common denominator. Let $S$ be the sum of their
+bit lengths, $A$ the corresponding sum for the $b$ fresh transfer
+rows, and $U_*$ the sum for the new isometries. The last site after
+compression is a contraction of all old sites, transfer factors and
+transposed isometries. Its denominator divides the product of their
+denominators. All earlier sites have just been replaced, hence}
+{为估计位长，先由显式等比数列知，所有网格点的位长均为 $L$ 和输入规模的多项式。每站取一个公分母，令 $S$ 为其位长总和，$A$ 为新添 $b$ 行转移因子的相应总和，$U_*$ 为新等距矩阵的相应总和。压缩后的末站是所有旧站、转移因子和转置等距矩阵的收缩，其分母整除这些分母之积。此前各站都已替换，故}
+\[
+ S_{\rm next}\le S+A+2U_* .
+\]
+\bi{By the lemma $U_*$ is polynomial in $D,L,\log(1/t)$ independently
+of $S$. There are $O_X(L\log L+N+1)$ rounds. The final site of
+a sweep has norm equal to the vector norm by isometry, at most
+$2^{Lb}$ times the pre-round norm since $\norm{T(z)}\le2^L$.
+All other new entries have modulus at most one. Thus logarithms of
+entry magnitudes are bounded above by a polynomial as well.
+In a partial contraction the number of summands has logarithm at
+most the sum of the logarithms of the contracted dimensions, and
+each term has a common product denominator. This controls numerators
+also during a sweep. Division by the squared norm in $G$ interchanges
+two integers of polynomial length and does not feed this denominator
+into the retained sites. With intermediate bonds at most $D2^b$,
+all contractions and rotations take polynomially many bit operations
+in $D,L,\log(1/t)$ and the fixed input length.}
+{由引理，$U_*$ 是 $D,L,\log(1/t)$ 的多项式上界所控制的量，且该界与 $S$ 无关。共做 $O_X(L\log L+N+1)$ 轮。等距性保证每轮末站的范数等于向量范数，由 $\norm{T(z)}\le2^L$ 可知它至多为本轮开始前范数的 $2^{Lb}$ 倍。其余新元素模至多为一。因此元素大小的对数也有多项式上界。在部分收缩中，求和项数的对数至多为所收缩指标维数的对数之和，每项都可取同一乘积分母。这样也控制了扫描中的分子。构造 $G$ 时除以范数平方只需交换两个多项式位长的整数，保留的各站无需带入该分母。中间键维数至多为 $D2^b$，所有收缩和旋转的位运算次数都是 $D,L,\log(1/t)$ 及固定输入位长的多项式。}
+
+\bi{Finally divide each quadratic form by the squared norm. The spin
+reading is rational. The pressure reading is}
+{最后将各二次型除以范数平方。自旋读数为有理数，压强读数为}
+\[
+ \frac12\log\left(\frac{(R_L/R_{L-1})^2}{q^2 X}\right).
+\]
+\bi{Enclose the logarithm by Appendix~\ref{app:transfer} to width at
+most $\epsilon/256$. Scaling uses at most as many binary places as
+the input bit length. The series argument is at most $1/3$, so the
+number of terms is linear in the requested bits plus the bit length
+of the scaling exponent. The rational products and sums therefore
+have polynomial cost as well. Enlarge each resulting interval by
+$\epsilon/2$ on each side. Their widths are below $2\epsilon$, and
+substitution of the parameter sizes proves \eqref{eq:bit-cost}.}
+{按附录\ref{app:transfer}把对数包围到宽度至多 $\epsilon/256$。缩放位数不超过输入位长。级数变量至多为 $1/3$，故项数随所求位数加上缩放指数的位长线性增长。有理数乘加的代价也为多项式。所得两个区间各向两侧放宽 $\epsilon/2$，宽度仍小于 $2\epsilon$。代入各参数规模就得到式\eqref{eq:bit-cost}。}
+\end{proof}
+
+\subsection{\bi{Accuracy of the input}{输入精度}}
+\bi{For a fixed real input one must also pay for reading it.
+Finite-volume differentiation and passage to the limit give
+$|p(K',h')-p(K,h)|\le2|K'-K|+|h'-h|$, by counting bonds and sites.
+On $h\ge h_0>0$, Corollary~\ref{cor:activity} and $|d_n|\le1$ give}
+{对固定的实数输入，还需计入读取输入的代价。由有限体积求导、计数键和格点再取极限可知，$|p(K',h')-p(K,h)|\le2|K'-K|+|h'-h|$。在 $h\ge h_0>0$ 时，由推论\ref{cor:activity}和 $|d_n|\le1$ 得}
+\[
+ |\partial_h M|\le4\sum_{n\ge1} nX_0^n
+ =C_0:=4X_0/(1-X_0)^2,\qquad X_0=e^{-2h_0}.
+\]
+\bi{At each coupling the central pressure difference quotient with
+step $u>0$ averages $M$ over $[h-u,h+u]$, with error at most
+$C_0u/2$ when $h-u\ge h_0$. Comparing the endpoint pressures and
+then changing the field gives, for $h'\ge h_0$,}
+{若 $h-u\ge h_0$，则对每个耦合，步长 $u>0$ 的压强中心差商等于 $M$ 在 $[h-u,h+u]$ 上的平均，误差至多为 $C_0u/2$。比较两端的压强，再改变外场，对 $h'\ge h_0$ 得}
+\begin{equation}\label{eq:input-error}
+ |M(K',h')-M(K,h)|
+ \le C_0(|h'-h|+u)+2|K'-K|/u .
+\end{equation}
+\bi{Choose $u$ and the field tolerance proportional to $\epsilon$
+and the coupling tolerance proportional to $\epsilon^2$, with
+constants small enough to reserve half the error for evaluation.
+One can round $\omega/(1+q)$ to a dyadic $s\in(0,1)$ and use
+$q'=(1-s^2)/(1+s^2)$, $\omega'=2s/(1+s^2)$, and round $X$ directly.
+The parametrization and the logarithms recovering $K',h'$ have
+bounded derivatives near the fixed interior point. Thus $O_{K,h}(p_0+1)$
+input bits suffice. The preceding polynomial bounds hold uniformly
+on a sufficiently small closed neighborhood within the positive
+parameter range. The cost of obtaining those bits of the input is
+additional.}
+{取 $u$ 和外场容差与 $\epsilon$ 成正比，耦合容差与 $\epsilon^2$ 成正比，常数取得足够小以便留出一半误差用于求值。可将 $\omega/(1+q)$ 舍入到二进制分数 $s\in(0,1)$，取 $q'=(1-s^2)/(1+s^2)$、$\omega'=2s/(1+s^2)$，并直接舍入 $X$。参数化与恢复 $K',h'$ 的对数在固定内点附近导数有界，因此只需 $O_{K,h}(p_0+1)$ 位输入。前面的多项式界在正参数范围内充分小的闭邻域上一致成立。获得这些输入位的代价另计。}
+
+\subsection{\bi{What a finite dimension guarantees}{有限维数能保证什么}}
+\begin{corollary}\label{cor:both-series}
+\bi{At fixed $K,h>0$, end the pressure and spin series of
+Corollaries~\ref{cor:positive-series} and \ref{cor:m-limit} at the
+same dimension $D$. Put $k=\lceil\log_2(2D)\rceil$ and let $U_D$
+be $\Delta_D$ in \eqref{eq:cb-upper}, decreased to
+$\min(\Delta_D,-\log(1-2t_D))$ if $2t_D<1$. For every maximizing pair
+and choice of leading right singular vector,}
+{固定 $K,h>0$，将推论\ref{cor:positive-series}和\ref{cor:m-limit}中的压强与自旋级数截到同一维数 $D$。取 $k=\lceil\log_2(2D)\rceil$，令 $U_D$ 为式\eqref{eq:cb-upper}中的 $\Delta_D$，在 $2t_D<1$ 时改取 $\min(\Delta_D,-\log(1-2t_D))$。对每一组达到最大值的矩阵和任一最大右奇异向量，}
+\begin{align*}
+ \Gamma^{-2k^2}/(16k^2)&\le p-\mathcal P_D^{\rm loc}\le U_D,\\
+ |M-\sgn(H)m_D|&\le
+ \frac{1+X}{\sqrt{1-X^2}}e^{2U_D}\sqrt{1-e^{-2U_D}}+e^{2U_D}-1 .
+\end{align*}
+\end{corollary}
+\begin{proof}
+\bi{The telescoping sums give exactly the two readings on the left.
+Apply Theorem~\ref{thm:optimal-gap}, Theorem~\ref{thm:cb} and
+Proposition~\ref{prop:project-center} to the pressure. For positive
+field insert $\epsilon=U_D$ in \eqref{eq:mag-quotient} and use spin
+flip for negative field. The pressure lower error bound applies to
+the optimum of \eqref{eq:FD}. The direct rational computation in
+Theorem~\ref{thm:bit} need not find that optimum, and the separate
+trial test in Appendix~\ref{app:trials} uses its own pressure gap.}
+{相消求和恰好给出左边两个读数。对压强使用定理\ref{thm:optimal-gap}、定理\ref{thm:cb}和命题\ref{prop:project-center}。正场时在式\eqref{eq:mag-quotient}中代入 $\epsilon=U_D$，负场时再作自旋翻转。压强误差下界针对式\eqref{eq:FD}中的极值。定理\ref{thm:bit}的有理数直接计算无须求到这一极值，附录\ref{app:trials}中的试探检验另用该试探自身的压强差距。}
+\end{proof}

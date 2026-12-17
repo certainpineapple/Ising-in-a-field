@@ -30,6 +30,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   of finite variational problems. [Strict growth](paper/sections/strict.tex) rules out finite
   termination of this particular hierarchy. The [single-field estimate](paper/sections/response.tex)
   produces [magnetization enclosures](output/checks/local.json) from quadratic trials.
+- The [optimal pressure error](paper/sections/gap.tex) has upper and lower bounds
+  exponential in the negative square of the logarithm of the dimension.
+  [Constructive trials](paper/sections/construct.tex) and a
+  [rational algorithm](paper/sections/rational.tex) give direct approximations with
+  separate real operation and bit cost estimates.
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
@@ -44,5 +49,7 @@ obstructions. The project does not claim a closed-form solution of the general f
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 
 [两矩阵变分公式](paper/sections/local.tex)将压强写成一列有限维极值的极限。[逐级严格增长](paper/sections/strict.tex)说明该公式不能在有限级终止。[单场磁化证明](paper/sections/response.tex)及[十二份试探核验](output/checks/local.json)给出相应的误差控制。
+
+固定耦合和非零外场时，[最优压强误差](paper/sections/gap.tex)的负对数与维数的对数平方同阶。[构造局部试探](paper/sections/construct.tex)和[有理数求值](paper/sections/rational.tex)分别估计实数运算次数与位复杂度。
 
 [研究记录对照表](RECORDS.md)覆盖全部 299 份原始记录。论文和附录按数学问题组织。每项结论以正文写明的量词、假设和证明为准。尚待整理的记录不作为已证明的结果。项目没有宣称已经得到一般有场问题的闭式解。

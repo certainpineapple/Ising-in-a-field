@@ -6,9 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 12 |
-| Part of the argument / 部分收入 | 1 |
-| Pending treatment / 待整理 | 286 |
+| Derivation in manuscript / 已收入推导 | 17 |
+| Subsumed by another argument / 已合并 | 1 |
+| Pending treatment / 待整理 | 281 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -230,12 +230,12 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 172 | 用一个固定线性映射的完全有界范数表示压强 | Derivation in manuscript / 已收入推导 | [thm:cb](paper/sections/local.tex#L45) [eq:balance](paper/sections/local.tex#L111) [cor:oh](paper/sections/local.tex#L167) [prop:local-net](paper/sections/local.tex#L186) [prop:deriv-local](paper/sections/local.tex#L225) [app:trials](paper/appendices/transfer.tex#L114) Alternating trial, balanced row bound, operator Hilbert space, convergence and interpolation. / 交替伴随、配平行界、算子 Hilbert 空间、收敛及插值。 |
 | 173 | 从同一外场的两个矩阵直接求磁化 | Derivation in manuscript / 已收入推导 | [thm:quad](paper/sections/response.tex#L27) [cor:m-limit](paper/sections/response.tex#L97) [app:trials](paper/appendices/transfer.tex#L114) Concavity, single-field spin enclosures and the additional strip witness. / 凹性、单场磁化区间和独立条带证书。 |
 | 174 | 完全有界范数的每一级放大都严格增长 | Derivation in manuscript / 已收入推导 | [lem:irreducible](paper/sections/strict.tex#L7) [thm:strict](paper/sections/strict.tex#L39) Strict improvement for every dimension via irreducible blocks and an extra row or column. / 逐维严格提高，包含不可约分块和增添行列。 |
-| 175 | 逐行扩张矩阵在两侧交替作用下的秩尾下界 | Pending treatment / 待整理 |   |
-| 176 | 两矩阵变分法逼近一般有场压强的最优误差量级 | Pending treatment / 待整理 |   |
-| 177 | 一个中心格点足以构造达到保证精度的局部矩阵 | Pending treatment / 待整理 |   |
-| 178 | 逐步改变外场，直接构造单个中心芯 | Pending treatment / 待整理 |   |
-| 179 | 有理数构造和位复杂度 | Pending treatment / 待整理 |   |
-| 180 | 二维正方格有场 Ising 的两矩阵公式与严格递增的压强级数 | Part of the argument / 部分收入 | [cor:positive-series](paper/sections/strict.tex#L141) [cor:m-limit](paper/sections/response.tex#L97) [app:trials](paper/appendices/transfer.tex#L114) Both series and the worked example. The uniform lower bound and constructive estimates are pending. / 已收入两个级数及算例，定量下界与构造代价另行整理。 |
+| 175 | 逐行扩张矩阵在两侧交替作用下的秩尾下界 | Derivation in manuscript / 已收入推导 | [thm:spread](paper/sections/gap.tex#L23) [eq:spread](paper/sections/gap.tex#L28) [eq:peel](paper/sections/gap.tex#L72) [eq:Wstack](paper/sections/gap.tex#L97) [eq:stack-factor](paper/sections/gap.tex#L107) Relative rank tail for a stack over any nonzero positive semidefinite bottom. / 任意非零半正定底边上多行叠加的相对秩尾下界。 |
+| 176 | 两矩阵变分法逼近一般有场压强的最优误差量级 | Derivation in manuscript / 已收入推导 | [thm:optimal-gap](paper/sections/gap.tex#L161) [eq:optimal-gap](paper/sections/gap.tex#L164) [eq:mixed-ratio](paper/sections/gap.tex#L207) [eq:gap-rate](paper/sections/gap.tex#L171) Mixed contraction and two-sided pressure error in this hierarchy. / 混合收缩和本变分层级压强误差的上下界。 |
+| 177 | 一个中心格点足以构造达到保证精度的局部矩阵 | Derivation in manuscript / 已收入推导 | [lem:fold](paper/sections/construct.tex#L14) [prop:project-center](paper/sections/construct.tex#L56) [prop:column](paper/sections/construct.tex#L98) Two cuts at the center, perturbation estimates and conditional choice of a column. / 中心两切口、扰动估计和条件选列。 |
+| 178 | 逐步改变外场，直接构造单个中心芯 | Derivation in manuscript / 已收入推导 | [thm:follow](paper/sections/construct.tex#L165) [eq:field-step](paper/sections/construct.tex#L205) [cor:direct-read](paper/sections/construct.tex#L228) [eq:direct-p](paper/sections/construct.tex#L237) [eq:direct-m](paper/sections/construct.tex#L238) Continuation in activity, loss budget, direct readings and real operation count. / 活度步进、截断损失、直接读数和实数运算计数。 |
+| 179 | 有理数构造和位复杂度 | Derivation in manuscript / 已收入推导 | [lem:rational-rotation](paper/sections/rational.tex#L9) [thm:bit](paper/sections/rational.tex#L72) [eq:rational-tail](paper/sections/rational.tex#L90) [eq:input-error](paper/sections/rational.tex#L201) Rational truncation, bit growth, accuracy and cost of real input. / 有理数截断、位长增长和实参数输入误差与代价。 |
+| 180 | 二维正方格有场 Ising 的两矩阵公式与严格递增的压强级数 | Subsumed by another argument / 已合并 | [cor:positive-series](paper/sections/strict.tex#L141) [cor:m-limit](paper/sections/response.tex#L97) [cor:both-series](paper/sections/rational.tex#L219) [thm:bit](paper/sections/rational.tex#L72) [app:trials](paper/appendices/transfer.tex#L114) The two series, their finite errors and evaluation methods combine the preceding results. The saved trial has a separate certificate. / 汇合两个级数、有限维误差和求值方法，保存的试探另有证书。 |
 | 181 | 把铁磁 Ising 的单点比值分解为收缩映射 | Pending treatment / 待整理 |   |
 | 182 | 一次构造的回返算子与平面压强 | Pending treatment / 待整理 |   |
 | 183 | 由共享位的平方和分解控制远距离磁化响应 | Pending treatment / 待整理 |   |

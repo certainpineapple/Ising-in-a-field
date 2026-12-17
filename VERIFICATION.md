@@ -111,10 +111,38 @@ All twelve newly generated lower bounds were also checked by the rational verifi
 Some final digits differed from the stored trials. The printed enclosures in the manuscript
 refer to the published arrays. Neither the proposal nor its verifier proves global optimality.
 
+## Rank bounds, constructions and rational arithmetic
+
+```sh
+python scripts/test_corner_gap.py -v
+python scripts/test_corner_rational.py -v
+python scripts/corner_construct.py
+python scripts/corner_rational.py
+```
+
+All eight small tests in the first file passed. They cover the spin interval,
+an independent-spin curve, strict extension, mixed products, factorization with
+a singular bottom, the positive matrix comparison, folding and conditional
+column selection. Some tests use floating point. In the width 47 example
+the weighted mean was 13423.31708364682 and the selected column attained
+13423.317083686998. This is a floating-point demonstration.
+
+All four tests in the second file passed. They check exact orthogonality,
+compare lost weight with floating-point diagonalization on three examples,
+compare a sweep with a dense row, and check the parameter inequalities at
+3, 15 and 64 bits. For q = 3/5 the direct rational solver ran at X = 10⁻⁵
+and 10⁻⁹ for 8 and 20 bits respectively. Each interval contained its
+independently calculated width-five strip enclosure and met the width target.
+The small illustrative run at X = 1/4 used 96, 102 and 106 rational rotations
+on its three sweeps. The final printing in this example rounds to floats.
+These small tests do not establish a complexity bound or demonstrate the
+practicality of the conservative schedule at weak field.
+
 ## Rebuilding from a clone
 
-An independent clone of revision `f77ab5d` rebuilt both editions and passed the concordance,
-numbering, activity and higher-order tests. The PDF byte streams differed. All pages rendered
+An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
+numbering, activity, stepped boundary, corner, seven strip and twelve local trial checks.
+The PDF byte streams differed. All pages rendered
 identically with Poppler at 980 pixels on the longer side. That check covers the material
 in that revision.
 
@@ -136,10 +164,12 @@ mathematical correctness of a proof.
 
 先用 XeLaTeX 和 BibTeX 编译，再比较两版的全部标签与文献编号。算术核验使用 Python 标准库，可在不编译的情况下运行。矩形直接枚举覆盖四阶，启用与关闭间隙分解时的三组有理数比较覆盖九阶。另在 Y = 9/25 处精确复算到十三阶，并在模 1000003 下复算到十七阶。两张表之间的多项式恒等式已检验至四十六阶。该项测试把压强表作为输入，不能由此推出已经从晶格独立复算了四十六阶。
 
-角矩阵程序另需 NumPy。对边长一至八的角，核对了切割的边缘分布和 510 个主元余数。两组参数下分别对 12 张拼合图作构型枚举，核对带根分子与配分函数。非均匀矩形使用全部 65,536 个构型复算。另在模 1000003 下用双向扫描检验到 23 阶。独立检出版本 `f77ab5d` 后，两版 PDF 重新编译所得文件与仓库文件字节不同，以长边 980 像素逐页渲染比较一致。
+角矩阵程序另需 NumPy。对边长一至八的角，核对了切割的边缘分布和 510 个主元余数。两组参数下分别对 12 张拼合图作构型枚举，核对带根分子与配分函数。非均匀矩形使用全部 65,536 个构型复算。另在模 1000003 下用双向扫描检验到 23 阶。独立检出版本 `406d8c6` 后，重跑对照表、编号、活度、台阶边界、角矩阵、七份条带和十二份局部证书核验，均已通过。两版 PDF 重新编译所得文件与仓库文件字节不同，以长边 980 像素逐页渲染比较一致。
 
 行转移的小尺寸测试共十项，均通过。七份证书在生成后又从压缩的整数数组独立读取并核验。默认命令不调用浮点分解。可用 `python scripts/check_transfer.py --case 7` 单独核验压强区间最窄的一组。参数 `--generate` 会用新候选替换七份数组和报告，复核已有结果无需使用。
 
 两矩阵的十二组试探分别使用第五和第七组条带的压强上端点。先检验这两个条带，再运行 `python scripts/check_local.py`。局部检验程序只需标准库，按有理数验正定性和二次不等式。另用宽度 39 和 77 的条带生成十二组新试探，均通过有理数检验，部分末位有差异。正文所列区间对应已保存数组。未据此认定试探达到全局最优。
+
+角矩阵与中心构造的八项小尺寸测试、有理数计算的四项测试均通过。宽度 47 的选列演示用浮点数。对 q = 3/5，直接有理数程序分别在 X = 10⁻⁵、10⁻⁹ 运行至 8 位、20 位精度，所得区间包含独立计算的五列条带区间，并达到目标宽度。X = 1/4 时的三次示例扫描各用 96、102、106 次有理数旋转。弱场下保守的先验参数可能代价很高。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
