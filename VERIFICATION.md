@@ -617,6 +617,24 @@ above 0.010935 at q = 29/50 by rational arithmetic. Only regeneration
 with `python scripts/response_positive.py --search` needs NumPy.
 The finite tests are independent checks on formulas in the all-order proof.
 
+## Plus boundary and the scaled field
+
+Run `python scripts/test_pinning.py -v`. All four tests passed.
+For each of q = 1/4 and 3/5, exact sums on all nested pairs of subsets of
+a two-by-three rectangle gave nonnegative marked numerator coefficients
+in 1,458 cases with a specified site. A separate two-by-two calculation
+checked the one-site conditioning identity with heterogeneous applied fields.
+The spin reversal test counted crossing bonds for every configuration on
+squares of sides one through three. For q = 1/4 and 1/2 on the same sizes,
+the cumulant exponential and every marked-site product agreed through
+degree ten with independently formed spin sums. An initial implementation
+converted an integer zero to floating point during factorial division.
+The test now divides in the rationals and checks the coefficient types.
+
+The estimates for growing volumes and the location of the limiting zeros
+are analytic arguments. The finite tests check identities in those arguments.
+The [real-field surface limit](CITATIONS.md) is an external theorem.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -708,6 +726,10 @@ matched the published renderings, with 476 shared labels and 39 references.
 A clean clone of `dc0483e` passed the six chain tests, both builds, the
 concordance and the chain certificate replay. All 149 English and 143 Chinese
 pages rendered identically, with 514 shared labels and 41 references.
+
+A clean clone of `05a56cf` passed both builds, all seven majority tests,
+the concordance and the majority report. All 159 English and 152 Chinese
+pages rendered identically, with 554 shared labels and 41 references.
 
 ## Concordance
 
@@ -810,5 +832,9 @@ mathematical correctness of a proof.
 端点拟合和多数规则部分的七项测试通过。在五个图、两个场值下直接求和核对标记分量与删边公式，另从键展开检验至六阶。两种算法核对 1081 个正整数，两份系数表在六个温度上给出的 276 个有限权重完全相同。[报告](output/checks/majority.json)另列出三组端点拟合界。九步记忆的 [248 项证书](data/response_gap.json)用有理运算复核。
 
 从远端独立检出 `dc0483e` 后通过六项链表示测试、两份编译、记录对照和链证书重建。英文 149 页与中文 143 页逐页渲染一致，两版共有 514 个标签和 41 条参考文献。
+
+正边界部分的四项测试通过。对两行三列矩形中的全部嵌套区域和标记点，在两个温度各检验 1458 例分子非负性。另核对非均匀场钉点、翻转边界代价，以及边长一到三的方盒内至十阶的累积量指数和标记点乘积。测试中曾因整数零参与除法而引入浮点数，已改为全程分数并检查系数类型。极限零点位置使用外部实场表面定理与正文中的解析证明。
+
+从远端独立检出 `05a56cf` 后通过两份编译、七项多数规则测试、记录对照和报告重建。英文 159 页与中文 152 页渲染一致，共有 554 个标签和 41 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

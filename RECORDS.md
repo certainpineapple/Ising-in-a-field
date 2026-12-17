@@ -6,10 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 66 |
+| Derivation in manuscript / 已收入推导 | 68 |
 | Subsumed by another argument / 已合并 | 1 |
+| Part of the argument / 部分收入 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 231 |
+| Pending treatment / 待整理 | 228 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -61,7 +62,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 032 | 两个正实部函数、零场端点与有场压强区间 | Pending treatment / 待整理 |   |
 | 033 | 用零场和纯虚场的精确值限制真实外场压强 | Pending treatment / 待整理 |   |
 | 034 | 用同一 Lee–Yang 测度把多个外场的压强和磁化界传到弱场 | Pending treatment / 待整理 |   |
-| 035 | 从固定外场的收敛到全温度、全外场的一致收敛 | Pending treatment / 待整理 |   |
+| 035 | 从固定外场的收敛到全温度、全外场的一致收敛 | Part of the argument / 部分收入 | [eq:pin-fredholm](paper/sections/clustering.tex#L95) [eq:pin-diagonal](paper/sections/clustering.tex#L130) [eq:pin-sum](paper/sections/clustering.tex#L57) [cor:pin-envelope](paper/sections/clustering.tex#L189) The diagonal estimate, covariance sum and field envelope are included. Uniform interpolation widths still need the two-temperature construction. / 已收入对角估计、协方差和及磁化界。全域插值宽度待双温构造。 |
 | 036 | 双端谱曲线提供了哪些固定温度数据没有的约束 | Pending treatment / 待整理 |   |
 | 037 | 有明确低温范围的 Lee–Yang 角密度界 | Pending treatment / 待整理 |   |
 | 038 | 低温下固定温度矩的精确误差阶与双端法的指数改进 | Pending treatment / 待整理 |   |
@@ -300,8 +301,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 226 | 用 36 阶重建同一低温定理，避免依赖第 37 至 46 阶 | Derivation in manuscript / 已收入推导 | [thm:four-strips](paper/sections/strips.tex#L22) [lem:chain-slope](paper/sections/chains.tex#L82) [app:chain-slope](paper/appendices/chains.tex#L1) [eq:shell-parseval](paper/appendices/chains.tex#L80) Degree 36 from four strips, with a Parseval tail and a uniform density lower bound. / 四条带重建 36 阶，以 Parseval 尾界得到密度一致下界。 |
 | 227 | 一条同时满足零场压强、自发磁化和 46 阶强场数据的正权链公式 | Derivation in manuscript / 已收入推导 | [thm:anchor](paper/sections/anchor.tex#L24) [eq:anchor-errors](paper/sections/anchor.tex#L124) One degree-48 pressure approximation with a positive chain law, both endpoint constraints and uniform relative error bounds. / 同时满足零场两项约束的 48 次压强近似、正权链测度与一致相对误差界。 |
 | 228 | 从低温正权链到高温磁化率的全阶约束 | Derivation in manuscript / 已收入推导 | [prop:majority-Jensen](paper/sections/majority.tex#L214) [prop:majority-finite](paper/sections/majority.tex#L247) [eq:majority-step](paper/sections/majority.tex#L24) [prop:majority-tail](paper/sections/majority.tex#L175) [cor:majority-sign](paper/sections/majority.tex#L157) Direct derivative signs on two ranges, 1081 integer coefficients and a path certificate. The finite graph argument extends the signs to all temperatures. / 两段温区的直接导数证明、1081 个整数系数及路径证书。有限图论证把符号结论推至所有温度。 |
-| 229 | 正边界配分函数的复场无零区与磁化的全阶导数界 | Pending treatment / 待整理 |   |
-| 230 | 有序相正边界方盒的最近复场零点与零场展开 | Pending treatment / 待整理 |   |
+| 229 | 正边界配分函数的复场无零区与磁化的全阶导数界 | Derivation in manuscript / 已收入推导 | [thm:pin-clustering](paper/sections/clustering.tex#L45) [thm:pin-disk](paper/sections/pinning.tex#L16) [thm:pin-Gevrey](paper/sections/pinning.tex#L113) [eq:pin-local](paper/sections/pinning.tex#L128) [prop:pin-scale](paper/sections/surface.tex#L9) Complex polydisk for a finite plus domain, uniform Gevrey bounds, local coefficient error and the inverse-size scale of zeros. / 全正外边界有限区域的复多圆盘、一致 Gevrey 界、局部系数误差与最近零点尺度。 |
+| 230 | 有序相正边界方盒的最近复场零点与零场展开 | Derivation in manuscript / 已收入推导 | [eq:surface-constant](paper/sections/surface.tex#L55) [thm:surface](paper/sections/surface.tex#L66) [eq:surface-real](paper/sections/surface.tex#L110) [eq:surface-moments](paper/sections/surface.tex#L137) [eq:surface-expansion](paper/sections/surface.tex#L82) Ordered plus squares at field w/L. Surface limit from Kotecký and Medveď, Gaussian convergence on compact sets and scaled zeros. / 有序相正边界方盒在 w/L 场下的紧集高斯极限及缩放零点，使用 Kotecký 与 Medveď 的实场表面极限。 |
 | 231 | 从强场系数同时求全部实场的磁化、磁化率与压强 | Pending treatment / 待整理 |   |
 | 232 | 临界温度的显式磁化、压强与磁化率近似及全实场相对收敛 | Pending treatment / 待整理 |   |
 | 233 | 一维链表示的文献对照与虚场对数矩给出的排除区 | Derivation in manuscript / 已收入推导 | [sec:chains](paper/sections/chains.tex#L1) [lem:chain-log](paper/sections/chain_exclusion.tex#L65) [thm:chain-exclusion](paper/sections/chain_exclusion.tex#L136) [app:chain-obstruction](paper/appendices/chains.tex#L113) Chain precedent and a log-moment exclusion from q = 0.56054 up to 1 (excluded). / 链表示的文献先例及 0.56054 ≤ q < 1 时的对数矩排除。 |

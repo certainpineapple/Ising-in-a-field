@@ -1,4 +1,14 @@
 {
+  "35": {
+    "state": "partial",
+    "targets": [
+      "eq:pin-fredholm",
+      "eq:pin-diagonal",
+      "eq:pin-sum",
+      "cor:pin-envelope"
+    ],
+    "scope": "The diagonal estimate, covariance sum and field envelope are included. Uniform interpolation widths still need the two-temperature construction. / 已收入对角估计、协方差和及磁化界。全域插值宽度待双温构造。"
+  },
   "120": {
     "state": "integrated",
     "targets": [
@@ -675,6 +685,28 @@
       "cor:majority-sign"
     ],
     "scope": "Direct derivative signs on two ranges, 1081 integer coefficients and a path certificate. The finite graph argument extends the signs to all temperatures. / 两段温区的直接导数证明、1081 个整数系数及路径证书。有限图论证把符号结论推至所有温度。"
+  },
+  "229": {
+    "state": "integrated",
+    "targets": [
+      "thm:pin-clustering",
+      "thm:pin-disk",
+      "thm:pin-Gevrey",
+      "eq:pin-local",
+      "prop:pin-scale"
+    ],
+    "scope": "Complex polydisk for a finite plus domain, uniform Gevrey bounds, local coefficient error and the inverse-size scale of zeros. / 全正外边界有限区域的复多圆盘、一致 Gevrey 界、局部系数误差与最近零点尺度。"
+  },
+  "230": {
+    "state": "integrated",
+    "targets": [
+      "eq:surface-constant",
+      "thm:surface",
+      "eq:surface-real",
+      "eq:surface-moments",
+      "eq:surface-expansion"
+    ],
+    "scope": "Ordered plus squares at field w/L. Surface limit from Kotecký and Medveď, Gaussian convergence on compact sets and scaled zeros. / 有序相正边界方盒在 w/L 场下的紧集高斯极限及缩放零点，使用 Kotecký 与 Medveď 的实场表面极限。"
   },
   "233": {
     "state": "integrated",

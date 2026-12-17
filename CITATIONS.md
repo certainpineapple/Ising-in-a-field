@@ -74,6 +74,24 @@ The saturation series here uses a common field and $x=1/\cosh^2 h$.
 relates single-site coefficients to zero moments and asks for a comparison
 between covers. The bond derivative proof concerns fixed graphs.
 
+For planar zero-field covariances the inputs are the
+[diagonal Toeplitz formula](https://arxiv.org/pdf/1307.5913#page=3),
+[Basor and Widom, equation (1)](https://arxiv.org/pdf/math/9909010#page=1),
+and equality of even correlations in zero-field Gibbs states by the
+[Aizenman–Higuchi theorem](https://arxiv.org/abs/1003.6034).
+The proof includes the reflection comparison used in
+[Messager–Miracle-Solé monotonicity](https://arxiv.org/pdf/1912.07973#page=23).
+[Duminil-Copin, Goswami and Raoufi](https://arxiv.org/abs/1808.00439)
+discuss exponential clustering in the different dimensions.
+For low-temperature nonanalyticity see
+[Friedli and Velenik, Section 3.10.9](https://www.unige.ch/~velenik/smbook/Statistical_Mechanics_of_Lattice_Systems.pdf#page=174).
+
+The real-axis input for the scaled zeros is
+[Kotecký and Medveď, Proposition 2.1, Theorem 3.2 and (3.9)](https://www.cts.cuni.cz/~kotecky/publ/KM.pdf#page=7).
+Their boundary spins are negative. The manuscript reverses spins and
+multiplies their field by the inverse temperature before analyzing
+complex fields. The thermodynamic limit is taken at fixed scaled field.
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -109,3 +127,7 @@ Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 L
 [Jha 第 V 节式 (16)–(18)](https://arxiv.org/pdf/2504.18744v2#page=6) 已给出链积分核、反演和原子，允许带符号权重。该文的平方间隙为本文的 $1-u$。本文对共用概率测度给出正性成立及不成立的显式温区。对数矩下界使用 Lee–Yang 虚场解，公式见 [Matveev 和 Shrock 式 (2.23)](https://arxiv.org/pdf/hep-lat/9412105#page=6)。
 
 有限图部分的双副本分解和删点比归纳可见 [Camia、Jiang 和 Newman 的勘误](https://arxiv.org/pdf/2611.09151#page=2)。该文在零场处对独立虚场展开。这里用同一场的 $x=1/\cosh^2 h$ 在饱和极限展开。[Watanabe 引理 12.9 和猜想 12.11](https://arxiv.org/pdf/2612.02542#page=135) 将单点系数与零点矩相联系，并研究覆盖之间的比较。本文的键导数证明处理固定图。
+
+平面零场协方差的输入包括[对角 Toeplitz 公式](https://arxiv.org/pdf/1307.5913#page=3)、[Basor 与 Widom 式 (1)](https://arxiv.org/pdf/math/9909010#page=1) 及 [Aizenman–Higuchi 定理](https://arxiv.org/abs/1003.6034)给出的零场各相偶关联相同。文中直接证明了所需的[反射单调性](https://arxiv.org/pdf/1912.07973#page=23)。各维数指数衰减的背景可查 [Duminil-Copin、Goswami 和 Raoufi](https://arxiv.org/abs/1808.00439)。低温非解析性见 [Friedli 与 Velenik 第 3.10.9 节](https://www.unige.ch/~velenik/smbook/Statistical_Mechanics_of_Lattice_Systems.pdf#page=174)。
+
+缩放零点使用 [Kotecký 和 Medveď 命题 2.1、定理 3.2 和式 (3.9)](https://www.cts.cuni.cz/~kotecky/publ/KM.pdf#page=7)中的实场极限。该文采用负边界。本文先翻转自旋并将场乘以逆温，再研究复场。取极限时固定缩放后的场。
