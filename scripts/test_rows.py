@@ -1,13 +1,16 @@
-"""Dense reference checks for small corner and row tensors."""
+"""Small independent checks of row tensors, local trials and norm identities."""
 
 from fractions import Fraction as F
 from itertools import product
+from copy import deepcopy
 import unittest
 import numpy as np
 import corner_exterior as ce
 import corner_cones as co
 import corner_doubling as cd
 import corner_perron as cp
+import corner_cb as cb
+import corner_verify as cv
 
 
 def dense(L, q, r, X, periodic=False):
@@ -100,6 +103,74 @@ class RowTests(unittest.TestCase):
         U = np.array([0, 1], dtype=object).reshape(1, 2, 1, 1)
         with self.assertRaises(ArithmeticError):
             cp.check(T, [(U, 1)] * 4, self.q, self.r, self.X, 4, 200)
+
+    def test_alternating_complex(self):
+        rng = np.random.default_rng(102)
+        A = (rng.normal(size=(2, 3, 3)) + 1j * rng.normal(size=(2, 3, 3))) / 3
+        q, r, X = map(float, (self.q, self.r, self.X))
+        E, B = cb.matrices(A, q, r, X)
+        for m in (1, 2, 3):
+            L = 2 * m
+            Y = np.asarray(dense(L, q, r, X, True), dtype=float)
+            psi = []
+            for t in range(1 << L):
+                C = np.eye(3)
+                for k in range(L):
+                    M = A[(t >> k) & 1]
+                    C = C @ (M.conj().T if k % 2 else M)
+                psi.append(np.trace(C))
+            for S, y in ((E, np.vdot(psi, psi)), (B, np.vdot(psi, Y @ psi))):
+                expected = np.trace(np.linalg.matrix_power(S @ S.conj().T, m))
+                np.testing.assert_allclose(expected, y, rtol=1e-12, atol=1e-10)
+
+    def test_cb_identity(self):
+        rng = np.random.default_rng(45)
+        q, r, X = map(float, (self.q, self.r, self.X))
+        for n in (1, 2, 4):
+            A = rng.normal(size=(2, n, n)) + 1j * rng.normal(size=(2, n, n))
+            E, B = cb.matrices(A, q, r, X)
+            W = [np.array([1.0, 0.0]), np.sqrt([q, 1 - q])]
+            R = [
+                np.kron(a, np.outer(w, w))
+                for a, w in zip([A[0], np.sqrt(X) * (q * A[0] + r * A[1])], W)
+            ]
+            K = sum(np.kron(a, a.conj()) for a in R)
+            v = np.linalg.svd(K, compute_uv=False)
+            np.testing.assert_allclose(
+                v[: len(B)], np.linalg.svd(B, compute_uv=False), atol=1e-11
+            )
+            self.assertLess(v[len(B)], 1e-11)
+
+    def test_balanced(self):
+        T = cd.row(17, self.q, self.r, F(9, 10))
+        for D in (1, 2, 3, 4):
+            A = cb.balanced(T, cp.trial(T, D, 20))
+            E, _ = cb.matrices(A, 0.6, 0.8, 0.9)
+            self.assertLess(abs(np.linalg.norm(E, 2) - 1), 1e-10)
+
+    def test_witness(self):
+        data = cv.witnesses()
+        result = list(map(cv.verify, data))
+        self.assertEqual(sorted(result), result)
+        self.assertGreater(result[-1], F("0.76827655781439943872"))
+        self.assertLess(result[-1], F("0.76827655781439981"))
+        other = deepcopy(data[-1])
+        other["z_E"][0] //= 2
+        with self.assertRaises(ArithmeticError):
+            cv.verify(other)
+
+    def test_local_norm_upper(self):
+        q, r, X = self.q, self.r, F(9, 10)
+        for D in (1, 2, 4):
+            A = cb.seed(19, D, 16, q, r, X)
+            cert = {}
+            y, _ = cb.lower(A, q, r, X, witness=cert)
+            self.assertEqual(cv.verify(cert), y)
+            E, B = cb.matrices(A, 0.6, 0.8, 0.9)
+            val = np.log(
+                np.linalg.norm(B, 2) / np.linalg.norm(E, 2) / (0.6 * np.sqrt(0.9))
+            )
+            self.assertLess(abs(float(y) - val), 1e-12)
 
 
 if __name__ == "__main__":

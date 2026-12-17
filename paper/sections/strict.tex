@@ -1,0 +1,161 @@
+\section{\bi{Strict growth at every matrix size}{每个矩阵维数上的严格增长}}\label{sec:strict}
+\bi{In this section $0<q<1$ and $X>0$. Use the same norm quotient
+even when $X>1$. Write $\omega=\sqrt{1-q^2}$. We work with rectangular
+pairs of size $l$ by $n$, allowing zero padding as in \eqref{eq:FD}.}
+{本节设 $0<q<1$、$X>0$，在 $X>1$ 时仍使用同一范数商。记 $\omega=\sqrt{1-q^2}$。考虑 $l$ 行 $n$ 列的矩形矩阵对，允许像式\eqref{eq:FD}那样补零。}
+
+\begin{lemma}\label{lem:irreducible}
+\bi{There is a maximizing pair with $l,n\le D$ for which the only
+pairs of orthogonal projections satisfying $P_L A_j=A_j P_R$ for
+$j=0,1$ are the two zeros and the two identities. Call such a pair
+irreducible.}
+{存在 $l,n\le D$ 的极大化矩阵对，使得同时满足 $P_L A_j=A_j P_R$，$j=0,1$ 的正交投影对只有同时为零和同时为恒等两种。称这样的矩阵对为不可约。}
+\end{lemma}
+\begin{proof}
+\bi{The maps $E_A,B_A$ and their adjoints preserve positive
+semidefiniteness, componentwise for pairs. For either nonzero map $C$,
+there is a pair of unit positive semidefinite singular matrices for its
+largest singular value. Indeed $(C^*C/\norm C^2)^j$ converges to the
+top orthogonal spectral projection, which therefore preserves the
+positive cone. The cone spans the complex space, so some positive
+input has nonzero projection. Normalize the projection and apply
+$C/\norm C$ to obtain the left singular matrix.}
+{映射 $E_A,B_A$ 及其伴随保持半正定性，矩阵对按分量理解。对其中任一非零映射 $C$，其最大奇异值有一对单位半正定奇异矩阵。事实上，$(C^*C/\norm C^2)^j$ 趋于最高本征空间的正交投影，该投影因而保持半正定锥。锥的复线性张成是整个空间，故某个半正定输入的投影非零。将投影归一化，再作用 $C/\norm C$ 就得到左奇异矩阵。}
+
+\bi{A nontrivial projection pair splits both $A_j$ into the same
+orthogonal blocks, possibly with empty rows or columns. Decompose
+recursively until each nonzero block is irreducible. For either map
+the full norm is the largest norm of its diagonal block maps.
+Testing within a block gives one inequality. For the other, restrict
+the positive singular equations to a diagonal principal block of
+the right singular input which is nonzero. Such a block exists by
+positivity. Block diagonality ensures these restricted equations
+still hold. In particular the block of $C^*C$ has the full top
+eigenvalue on that input. Selecting a block attaining the numerator
+norm cannot decrease the quotient. Start with a maximizer to finish.}
+{一个非平凡投影对使两个 $A_j$ 同时按左右空间正交分块，其中允许有空行或空列。递归分解直到每个非零块都不可约。对两种映射，整体范数各自等于对角块映射范数的最大值。只在一个块内试探给出一侧。另一侧取半正定右奇异输入的非零对角主块，由半正定性这样的块必然存在。因矩阵分块对角，正奇异方程限制到该块仍成立。特别地，该块上 $C^*C$ 的作用在此输入上达到整体最高本征值。选取达到分子范数的块就不会降低比值。从极大化矩阵对开始即得结论。}
+\end{proof}
+
+\begin{theorem}\label{thm:strict}
+\bi{For every integer $D\ge1$, $F_{D+1}(q,X)>F_D(q,X)$.
+In particular, for $0<X\le1$ every finite level lies strictly below
+the limiting pressure.}
+{对每个整数 $D\ge1$，有 $F_{D+1}(q,X)>F_D(q,X)$。特别地，在 $0<X\le1$ 时，每个有限层级的压强都严格低于极限。}
+\end{theorem}
+\begin{proof}
+\bi{\emph{Support and simplicity.} Take the irreducible maximizer of
+Lemma~\ref{lem:irreducible}. The ranges of $A_j$ together span the
+left space and the ranges of $A_j^*$ span the right space, since a
+missing subspace gives a reducing pair. Set $M_s=A(v_s)$,
+$\alpha=\norm{E_A}$ and $\beta=\norm{B_A}$. Both norms are positive
+because $A\ne0$ and $V$ is invertible. Take positive semidefinite
+unit singular matrices satisfying}
+{\emph{支撑与单重性。}取引理\ref{lem:irreducible}中的不可约极大化矩阵对。$A_j$ 的像合起来张成整个左空间，$A_j^*$ 的像合起来张成整个右空间，否则缺少的子空间给出约化投影对。令 $M_s=A(v_s)$，$\alpha=\norm{E_A}$，$\beta=\norm{B_A}$。因 $A\ne0$ 且 $V$ 可逆，两个范数都为正。取半正定单位奇异矩阵满足}
+\[
+ E_A(T)=\alpha S,\quad E_A^*(S)=\alpha T,\qquad
+ B_A(Z)=\beta Y_*,\quad B_A^*(Y_*)=\beta Z .
+\]
+\bi{The first pair of equations implies
+$A_j\operatorname{ran}T\subseteq\operatorname{ran}S$ and
+$A_j^*\operatorname{ran}S\subseteq\operatorname{ran}T$.
+Indeed the range of a sum of positive matrices is the sum of their
+ranges. The projections onto these ranges therefore reduce the pair.
+Hence $S,T$ are positive definite. Further, the top eigenvalue of
+$E_A E_A^*$ is simple. Otherwise its eigenspace, closed under taking
+adjoints, contains a Hermitian $H_*$ real-linearly independent of $S$.
+Choose a sign so that $S^{-1/2}H_* S^{-1/2}$ has a negative eigenvalue.
+As $t$ increases from zero, $S+tH_*$ reaches a nonzero singular
+positive semidefinite top eigenmatrix. This contradicts the range
+argument applied to this eigenmatrix and its right singular partner.}
+{前两个方程给出 $A_j\operatorname{ran}T\subseteq\operatorname{ran}S$ 及 $A_j^*\operatorname{ran}S\subseteq\operatorname{ran}T$。理由是半正定矩阵之和的像等于各像之和。投影到这些像的投影对便约化矩阵对，故 $S,T$ 均正定。进而 $E_A E_A^*$ 的最高本征值单重。否则其本征空间对取伴随封闭，含有与 $S$ 实线性无关的 Hermitian 矩阵 $H_*$。选取符号使 $S^{-1/2}H_* S^{-1/2}$ 有负本征值。随着 $t$ 从零增加，$S+tH_*$ 将达到一个非零且奇异的半正定最高本征矩阵。将上述像空间论证应用于它和对应的右奇异矩阵便得到矛盾。}
+
+\bi{In the second pair of equations the component at zero dominates
+$q/\omega$ times the component at one, both for $Y_*$ and for $Z$,
+by the nonnegative coefficients in \eqref{eq:pair}. Thus both
+$Y_*(v_s)$ have range $\operatorname{ran}(Y_*)_0$, and both $Z(v_s)$
+have range $\operatorname{ran}Z_0$. The equations at component zero
+contain both $s$ terms with strictly positive coefficients. Therefore
+$M_s$ maps the second range into the first, and $M_s^*$ maps the first
+into the second. These ranges reduce both $M_s$ and hence both $A_j$.
+It follows that $Y_*(v_s)$ and $Z(v_s)$ are positive definite. This
+does not require simplicity for $B_A$.}
+{在后两个方程中，由式\eqref{eq:pair}的非负系数，$Y_*$ 与 $Z$ 的零分量都支配其一分量的 $q/\omega$ 倍。于是两个 $Y_*(v_s)$ 的像均为 $\operatorname{ran}(Y_*)_0$，两个 $Z(v_s)$ 的像均为 $\operatorname{ran}Z_0$。零分量的方程以严格正系数含有两个 $s$ 项。因此 $M_s$ 将第二个像送入第一个像，$M_s^*$ 将第一个像送入第二个像。这些像约化两个 $M_s$，从而约化两个 $A_j$。故 $Y_*(v_s)$ 和 $Z(v_s)$ 均正定。这里无须 $B_A$ 的最大奇异值单重。}
+
+\bi{\emph{Perturbation.} Add one column by setting
+$A'_j=[A_j,\epsilon b_j]$ for real $\epsilon$ and $b_j\in\C^l$.
+The new upper right blocks of the adjoints at $S,Y_*$ are $\epsilon Lb$
+and $\epsilon Nb$ where}
+{\emph{扰动。}给定实数 $\epsilon$ 和 $b_j\in\C^l$，增加一列，取 $A'_j=[A_j,\epsilon b_j]$。两伴随在 $S,Y_*$ 上新增的右上块分别为 $\epsilon Lb$ 及 $\epsilon Nb$，其中}
+\[
+ Lb=\sum_j A_j^*S b_j,\qquad
+ (Nb)_i=\sum_s X^s(v_s)_i M_s^*Y_*(v_s)b(v_s),\qquad
+ b(z)=z_0b_0+z_1b_1.
+\]
+\bi{If $Lb=0$ and $Nb\ne0$ then}
+{若 $Lb=0$ 且 $Nb\ne0$，则}
+\[
+ \norm{B_{A'}}^2\ge\beta^2+2\epsilon^2\norm{Nb}^2,\qquad
+ \norm{E_{A'}}^2=\alpha^2+O(\epsilon^4).
+\]
+\bi{The first inequality tests the left singular matrix. For the
+second, $E_{A'}E_{A'}^*$ on the unchanged left space has the form
+$C_0+\epsilon^2 C_1+\epsilon^4 C_2$. Its quadratic form is the sum
+of the squared norms of the old block, the two off-diagonal blocks
+and the new lower right block of the adjoint. Thus $C_1\succeq0$
+and $\langle S,C_1 S\rangle=2\norm{Lb}^2=0$, whence $C_1 S=0$.
+By simplicity the eigenvalue $\alpha^2$ on $S$ remains the largest
+for $C_0+\epsilon^2 C_1$ at small $\epsilon$, since the norm on its
+orthogonal complement changes by at most $\epsilon^2\norm{C_1}$.
+The remaining perturbation costs at most $\epsilon^4\norm{C_2}$.
+This proves strict improvement for sufficiently small nonzero $\epsilon$.}
+{第一式在左奇异矩阵上检验。第二式中，$E_{A'}E_{A'}^*$ 仍作用于原左空间，形式为 $C_0+\epsilon^2 C_1+\epsilon^4 C_2$。其二次型是伴随的旧块、两个非对角块及新右下块的范数平方之和。因此 $C_1\succeq0$ 且 $\langle S,C_1 S\rangle=2\norm{Lb}^2=0$，从而 $C_1 S=0$。由单重性，在充分小的 $\epsilon$ 下，$S$ 对应的 $\alpha^2$ 仍为 $C_0+\epsilon^2 C_1$ 的最大本征值，因为正交补上的范数变化至多为 $\epsilon^2\norm{C_1}$。剩下的扰动至多为 $\epsilon^4\norm{C_2}$。这就证明充分小的非零 $\epsilon$ 可严格改进。}
+
+\bi{\emph{A direction always exists on one side.} Write
+$d=\operatorname{rank} M_0+\operatorname{rank} M_1\ge\max(l,n)$
+by the two spanning properties. Since $S$ is invertible, $\operatorname{rank}L=n$.
+Changing the input coordinates to $b(v_s)$ and undoing the invertible
+output mixing shows $\operatorname{rank}N=d$, by positive definiteness
+of $Y_*(v_s)$. For $d>n$, $\ker L$ cannot lie in $\ker N$.
+For $d>l$ apply the same argument to $A_j^*$, which exchanges each
+map with its adjoint, obtaining a row extension.}
+{\emph{至少一侧存在改进方向。}由两个张成条件，$d=\operatorname{rank} M_0+\operatorname{rank} M_1\ge\max(l,n)$。由于 $S$ 可逆，$\operatorname{rank}L=n$。把输入坐标换为 $b(v_s)$，并在输出端消去可逆混合，由 $Y_*(v_s)$ 正定可知 $\operatorname{rank}N=d$。若 $d>n$，则 $\ker L$ 不可能包含于 $\ker N$。若 $d>l$，对 $A_j^*$ 应用同样论证即可加一行，因为此时两个映射分别换成各自的伴随。}
+
+\bi{It remains that $d=l=n$. The ranges of $M_0,M_1$ are complementary
+and their common kernel is zero. Every combination with both coefficients
+nonzero is invertible, since vanishing of the sum forces both terms
+to vanish. In the new input coordinates}
+{剩下 $d=l=n$。$M_0,M_1$ 的像互补，公共核为零。两系数均非零的任意线性组合都可逆，因为和为零迫使两项分别为零。在新的输入坐标下，}
+\[
+ (1-q^2)Lb=(M_0-qM_1)^*S b(v_0)+(M_1-qM_0)^*S b(v_1).
+\]
+\bi{Both coefficients are invertible. Some $M_s$ has rank below $l$.
+Choose $b(v_s)$ nonzero in $\ker(M_s^*Y_*(v_s))$ and set the other
+input to zero. Then $Nb=0$ but $Lb\ne0$, even if $M_s=0$.
+The two kernels have equal dimension, hence are different and
+$\ker L$ also contains a vector outside $\ker N$. The perturbation
+increases one dimension by one, so both new dimensions are at most
+$D+1$. Theorem~\ref{thm:cb} now gives the pressure assertion.}
+{两个系数矩阵都可逆。必有某个 $M_s$ 的秩小于 $l$。取非零 $b(v_s)\in\ker(M_s^*Y_*(v_s))$ 并将另一个输入置零。这时 $Nb=0$ 但 $Lb\ne0$，即使 $M_s=0$ 也成立。两核等维且不同，故 $\ker L$ 也含有不在 $\ker N$ 中的向量。上述扰动只将一侧维数增加一，因而新维数均至多为 $D+1$。再由定理\ref{thm:cb}得到压强结论。}
+\end{proof}
+
+\begin{corollary}\label{cor:positive-series}
+\bi{For $K>0$ and every finite real field,}
+{对 $K>0$ 及任意有限实外场，}
+\[
+ p=2K+h+\log F_1+\sum_{D=1}^{\infty}\log\frac{F_{D+1}}{F_D}.
+\]
+\bi{Every summand is strictly positive. Keeping only dimensions
+$1,2,4,\ldots$ and taking successive differences on that subsequence
+gives the same limit. For $h>0$ the same regrouping is valid in
+Corollary~\ref{cor:m-limit}. The physical free energy per site is
+$-k_{\rm B}T p$ at absolute temperature $T$.}
+{级数的每项严格为正。仅取维数 $1,2,4,\ldots$ 并在该子列上作相邻差，极限不变。若 $h>0$，推论\ref{cor:m-limit}中也可作同样的重组。在绝对温度 $T$ 下，每点物理自由能为 $-k_{\rm B}T p$。}
+\end{corollary}
+\begin{proof}
+\bi{The partial sum ending at dimension $D$ equals
+$\mathcal P_D^{\rm loc}$. Theorems~\ref{thm:strict} and \ref{thm:cb}
+give the strict signs and the limit. The spin series is absolutely
+convergent. The free energy follows by its definition in terms of
+the log partition function.}
+{截至维数 $D$ 的部分和为 $\mathcal P_D^{\rm loc}$。定理\ref{thm:strict}和定理\ref{thm:cb}分别给出严格符号与极限。磁化级数绝对收敛。自由能由其对数配分函数定义得到。}
+\end{proof}

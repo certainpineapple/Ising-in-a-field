@@ -70,9 +70,9 @@ python scripts/test_rows.py -v
 python scripts/check_transfer.py
 ~~~
 
-All five small tests passed, including dense row powers, direct trace comparisons, interval
+All ten small tests passed, including dense row powers, direct trace comparisons, interval
 containment and rejection of a poor trial vector. The small Perron reference uses floating
-point diagonalization and is a consistency check. The [six certificates](output/checks/transfer.json)
+point diagonalization and is a consistency check. The [seven certificates](output/checks/transfer.json)
 were generated and then verified in a separate invocation from the saved [integer arrays](data/transfer).
 The checker requires NumPy, loads the compressed JSON without pickle and rejects invalid
 shapes or nonintegral tensors. Each array is accompanied by its own positive denominator.
@@ -80,13 +80,36 @@ The checker recalculates residuals, the error of arithmetic, the finite-size cor
 and outward decimal bounds. It compares all entries and the SHA-256 of the witness with
 the stored report. The underlying hypotheses are in the [row section](paper/sections/rows.tex).
 
-Use `python scripts/check_transfer.py --case 5` to check the narrowest pressure interval.
-The optional `--generate` replaces all six files and the report with new numerical proposals.
+Use `python scripts/check_transfer.py --case 7` to check the narrowest pressure interval.
+The optional `--generate` replaces all seven files and the report with new numerical proposals.
 It is unnecessary for checking the published witnesses. Their layout is an ordered list
 of candidate chains for width L and then L+1. Within a chain the arrays have indices
 (left bond, upper bit, lower bit, right bond), with lower dimension one for a vector.
 Every displayed bound refers to the stored data. A different SVD library may return
 different witnesses.
+
+## Two-matrix certificates
+
+~~~sh
+python scripts/check_transfer.py --case 5
+python scripts/check_transfer.py --case 7
+python scripts/check_local.py
+~~~
+
+Run the first two checks to verify the strip upper endpoints used by the third.
+The [local report](output/checks/local.json) uses all seven [small trials](data/corner_trials.json)
+and five [larger trials](data/corner_magnetic_trials.json). The local checker itself uses the
+Python standard library. It checks positive definiteness by rational elimination and evaluates
+an explicit trial vector. It then applies the quadratic bounds using the upper endpoints in
+the strip report. All twelve comparisons passed, including compatibility with the direct
+magnetization intervals. The inequalities and rounding rules are in the
+[certificate appendix](paper/appendices/transfer.tex).
+
+For an independent proposal run, `python scripts/propose_local.py` uses NumPy to construct
+new pairs from strips of width 39 and 77. It writes only in the ignored build directory.
+All twelve newly generated lower bounds were also checked by the rational verifier.
+Some final digits differed from the stored trials. The printed enclosures in the manuscript
+refer to the published arrays. Neither the proposal nor its verifier proves global optimality.
 
 ## Rebuilding from a clone
 
@@ -115,6 +138,8 @@ mathematical correctness of a proof.
 
 角矩阵程序另需 NumPy。对边长一至八的角，核对了切割的边缘分布和 510 个主元余数。两组参数下分别对 12 张拼合图作构型枚举，核对带根分子与配分函数。非均匀矩形使用全部 65,536 个构型复算。另在模 1000003 下用双向扫描检验到 23 阶。独立检出版本 `f77ab5d` 后，两版 PDF 重新编译所得文件与仓库文件字节不同，以长边 980 像素逐页渲染比较一致。
 
-行转移的小尺寸测试共五项，均通过。六份证书在生成后又从压缩的整数数组独立读取并核验。默认命令不调用浮点分解。可用 `python scripts/check_transfer.py --case 5` 单独核验压强区间最窄的一组。参数 `--generate` 会用新候选替换六份数组和报告，复核已有结果无需使用。
+行转移的小尺寸测试共十项，均通过。七份证书在生成后又从压缩的整数数组独立读取并核验。默认命令不调用浮点分解。可用 `python scripts/check_transfer.py --case 7` 单独核验压强区间最窄的一组。参数 `--generate` 会用新候选替换七份数组和报告，复核已有结果无需使用。
+
+两矩阵的十二组试探分别使用第五和第七组条带的压强上端点。先检验这两个条带，再运行 `python scripts/check_local.py`。局部检验程序只需标准库，按有理数验正定性和二次不等式。另用宽度 39 和 77 的条带生成十二组新试探，均通过有理数检验，部分末位有差异。正文所列区间对应已保存数组。未据此认定试探达到全局最优。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

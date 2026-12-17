@@ -76,7 +76,7 @@ remaining denominators by the first omitted one. All printed endpoints
 are rounded outwards.}
 {将 $2/(1-t^2)$ 的几何级数积分，并将余项中的分母统一以第一个遗漏的分母作下界。所有打印的区间端点均向外舍入。}
 
-\subsection{\bi{Six enclosures}{六组包围区间}}
+\subsection{\bi{Seven enclosures}{七组包围区间}}
 \bi{In the table, the squaring method uses $j$ squarings with
 $n=2^{j+1}$, and the vector method uses $j$ proposal iterations with
 short period $n$. Each uses widths $L,L+1$. The last two columns
@@ -94,6 +94,7 @@ are upper bounds on interval lengths.}
 \bi{Vector}{向量}&3/5&9/10&255&6&42&8&1792&$8.68\,10^{-12}$&$1.25\,10^{-5}$\\
 \bi{Vector}{向量}&3/5&9/10&355&8&46&8&2560&$6.96\,10^{-16}$&$1.89\,10^{-7}$\\
 \bi{Vector}{向量}&5/13&9/10&255&8&46&8&2048&$8.63\,10^{-12}$&$1.14\,10^{-5}$\\
+\bi{Vector}{向量}&3/5&9/10&487&12&60&8&4050&$1.48\,10^{-20}$&$8.21\,10^{-10}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -109,3 +110,74 @@ are upper bounds on interval lengths.}
 \bi{These are statements about specific stored witnesses. Different
 floating point proposals may give different interval lengths.}
 {这些区间对应已保存的特定候选。不同的浮点候选可能得到不同的区间宽度。}
+
+\subsection{\bi{Two local matrices and a strip bound}{两个局部矩阵与条带上界}}\label{app:trials}
+\bi{For $q=3/5$, $X=9/10$ the two files \texttt{corner\_trials.json}
+and \texttt{corner\_\allowbreak magnetic\_\allowbreak trials.json} in \texttt{data} supply
+twelve trials. Each contains a pair of integer matrices $W_0,W_1$,
+a scale $S>0$, a symmetric integer matrix $P$, positive integers
+$m,n$ and a nonzero integer vector $u$ of length $2D^2$. Put
+$A_j=W_j/S$ and $z=m/n$. The checker tests the two strict inequalities}
+{在 $q=3/5$、$X=9/10$ 处，\texttt{data} 中的 \texttt{corner\_trials.json} 和 \texttt{corner\_\allowbreak magnetic\_\allowbreak trials.json} 提供十二组试探。每组包括一对整数矩阵 $W_0,W_1$、尺度 $S>0$、整数对称矩阵 $P$、正整数 $m,n$ 及长度为 $2D^2$ 的非零整数向量 $u$。取 $A_j=W_j/S$、$z=m/n$。核验器检查两个严格不等式}
+\[
+ P\succ0,\qquad m S^4 P-n E_W^* E_W(P)\succ0 .
+\]
+\bi{The test uses successive Schur complements. A Hermitian block
+matrix with scalar upper left entry $a$ is positive definite exactly
+when $a>0$ and the Schur complement is positive definite, by completing
+the square. The second test implies $E_A^*E_A(P)\preceq zP$.
+Apply the order argument of \eqref{eq:balance} to $E_A^*E_A/z$,
+which maps the interval $[-P,P]$ into itself. Thus $\norm{E_A}^2\le z$.
+The checker evaluates the two outputs $B_{A,s}u$ by matrix products
+using \eqref{eq:pair} and forms \eqref{eq:quad}. The pressure lower
+bound is $\tfrac12\log(R(X)/(q^2X))$.}
+{检验逐次取 Schur 补。通过配方可知，左上角为标量 $a$ 的 Hermitian 分块矩阵正定，当且仅当 $a>0$ 且 Schur 补正定。第二个检验意味着 $E_A^*E_A(P)\preceq zP$。对 $E_A^*E_A/z$ 应用式\eqref{eq:balance}的序论证，该算子将 $[-P,P]$ 映入自身。因此 $\norm{E_A}^2\le z$。核验器用式\eqref{eq:pair}中的矩阵乘法计算两个输出 $B_{A,s}u$ 并形成式\eqref{eq:quad}。压强下界为 $\tfrac12\log(R(X)/(q^2X))$。}
+
+\bi{Use the pressure upper endpoint $p_+$ from case five or seven of
+the preceding table. To bound $q^2 X\exp(2p_+)$ from above, round the
+positive exponent up to a dyadic $y$. After summing the exponential
+through degree $j-1$ with $2y\le j+1$, the tail is at most
+$2y^j/j!$ because all successive ratios are at most $1/2$.
+Use this upper bound with outward rounding as $U$ in
+\eqref{eq:m-local}. For the lower bound use a lower square-root endpoint
+on the positive term and an upper endpoint on the subtracted one
+before taking the positive part. For the upper bound take both upper
+endpoints. The resulting magnetization intervals are intersected with
+$[0,1]$.}
+{采用前表第五组或第七组的压强上端点 $p_+$。为从上方包围 $q^2 X\exp(2p_+)$，先将正指数向上舍入到二进有理数 $y$。若 $2y\le j+1$，将指数级数加到 $j-1$ 阶后，尾项至多为 $2y^j/j!$，因为各后继项与前项的比至多为 $1/2$。向外舍入所得上界即为式\eqref{eq:m-local}所用的 $U$。在求下界的正部之前，正项使用平方根的下端点，减项使用上端点。求上界时两项均用上端点。磁化区间再与 $[0,1]$ 取交。}
+
+\begin{center}\small
+\begin{tabular}{@{}rrlc@{}}
+\toprule
+\bi{Case}{组别}&$D$&\bi{Pressure lower bound}{压强下界}&\bi{Bound on interval length for $M$}{磁化区间全宽上界}\\
+\midrule
+5&1&0.76440955326703110212&$0.355$\\
+5&2&0.76827647133485693115&$0.00145$\\
+5&3&0.76827655728946380909&$1.13\times10^{-4}$\\
+5&4&0.76827655781256157774&$6.67\times10^{-6}$\\
+5&5&0.76827655781438840818&$5.25\times10^{-7}$\\
+5&6&0.76827655781439939844&$9.94\times10^{-8}$\\
+5&8&0.76827655781439943872&$9.44\times10^{-8}$\\
+\midrule
+7&8&0.768276557814399458364179170149&$2.41\times10^{-9}$\\
+7&10&0.768276557814399458594219803530&$4.48\times10^{-10}$\\
+7&12&0.768276557814399458595093874053&$4.23\times10^{-10}$\\
+7&14&0.768276557814399458595098669998&$4.23\times10^{-10}$\\
+7&16&0.768276557814399458595098688816&$4.23\times10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The two $D=8$ pairs differ. Using the last trial and the separately
+checked strip with widths 487 and 488 gives}
+{两组 $D=8$ 使用的矩阵对不同。最后一组试探与独立核验的宽度 487、488 条带合并，给出}
+\[
+ \begin{aligned}
+ 0.768276557814399458595098688816 &\le p\le 0.768276557814399458602490,\\
+ 0.22755577869287256068 &\le M\le 0.22755577911560553396.
+ \end{aligned}
+\]
+\bi{The group-five $D=8$ lower bound differs from its strip upper
+endpoint by less than $3.69\times10^{-16}$. These bounds concern
+the tested pairs. They do not certify global maximizers of
+\eqref{eq:FD}.}
+{第五组 $D=8$ 的下界与对应条带上端点相差小于 $3.69\times10^{-16}$。这些界针对具体试探，没有证明它们是式\eqref{eq:FD}的全局极大化矩阵。}

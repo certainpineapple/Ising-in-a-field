@@ -58,6 +58,44 @@
     ],
     "scope": "Perron vector tails, spectral exclusion, Schwarz bound and four enclosures. / 主向量尾界、次本征值排除、Schwarz 界及四组区间。"
   },
+  "172": {
+    "state": "integrated",
+    "targets": [
+      "thm:cb",
+      "eq:balance",
+      "cor:oh",
+      "prop:local-net",
+      "prop:deriv-local",
+      "app:trials"
+    ],
+    "scope": "Alternating trial, balanced row bound, operator Hilbert space, convergence and interpolation. / 交替伴随、配平行界、算子 Hilbert 空间、收敛及插值。"
+  },
+  "173": {
+    "state": "integrated",
+    "targets": [
+      "thm:quad",
+      "cor:m-limit",
+      "app:trials"
+    ],
+    "scope": "Concavity, single-field spin enclosures and the additional strip witness. / 凹性、单场磁化区间和独立条带证书。"
+  },
+  "174": {
+    "state": "integrated",
+    "targets": [
+      "lem:irreducible",
+      "thm:strict"
+    ],
+    "scope": "Strict improvement for every dimension via irreducible blocks and an extra row or column. / 逐维严格提高，包含不可约分块和增添行列。"
+  },
+  "180": {
+    "state": "partial",
+    "targets": [
+      "cor:positive-series",
+      "cor:m-limit",
+      "app:trials"
+    ],
+    "scope": "Both series and the worked example. The uniform lower bound and constructive estimates are pending. / 已收入两个级数及算例，定量下界与构造代价另行整理。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

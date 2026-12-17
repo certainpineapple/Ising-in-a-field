@@ -6,8 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 9 |
-| Pending treatment / 待整理 | 290 |
+| Derivation in manuscript / 已收入推导 | 12 |
+| Part of the argument / 部分收入 | 1 |
+| Pending treatment / 待整理 | 286 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -226,15 +227,15 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 169 | 整个行转移幂的张量列分解 | Derivation in manuscript / 已收入推导 | [thm:row-cuts](paper/sections/rows.tex#L29) [eq:two-ports](paper/sections/rows.tex#L33) [eq:log-tail](paper/sections/cones.tex#L226) Two-edge cut and relative Frobenius tails for whole powers. / 整个转移幂的双开口切割与相对 Frobenius 余项。 |
 | 170 | 逐次平方的先验界与整数残差核验 | Derivation in manuscript / 已收入推导 | [prop:cylinder](paper/sections/rows.tex#L136) [lem:tt](paper/sections/rows.tex#L231) [thm:doubling](paper/sections/rows.tex#L262) [eq:residual](paper/appendices/transfer.tex#L17) [app:transfer](paper/appendices/transfer.tex#L1) Cylinder corrections, constructive rank bound, residual arithmetic and two enclosures. / 圆柱误差、可构造的秩界、残差算术及两组区间。 |
 | 171 | 单条边界向量的全部切割与主本征值核验 | Derivation in manuscript / 已收入推导 | [eq:one-port](paper/sections/rows.tex#L35) [eq:gap-row](paper/sections/rows.tex#L147) [eq:strip-tail](paper/sections/rows.tex#L143) [prop:temple](paper/sections/rows.tex#L321) [app:transfer](paper/appendices/transfer.tex#L1) Perron vector tails, spectral exclusion, Schwarz bound and four enclosures. / 主向量尾界、次本征值排除、Schwarz 界及四组区间。 |
-| 172 | 用一个固定线性映射的完全有界范数表示压强 | Pending treatment / 待整理 |   |
-| 173 | 从同一外场的两个矩阵直接求磁化 | Pending treatment / 待整理 |   |
-| 174 | 完全有界范数的每一级放大都严格增长 | Pending treatment / 待整理 |   |
+| 172 | 用一个固定线性映射的完全有界范数表示压强 | Derivation in manuscript / 已收入推导 | [thm:cb](paper/sections/local.tex#L45) [eq:balance](paper/sections/local.tex#L111) [cor:oh](paper/sections/local.tex#L167) [prop:local-net](paper/sections/local.tex#L186) [prop:deriv-local](paper/sections/local.tex#L225) [app:trials](paper/appendices/transfer.tex#L114) Alternating trial, balanced row bound, operator Hilbert space, convergence and interpolation. / 交替伴随、配平行界、算子 Hilbert 空间、收敛及插值。 |
+| 173 | 从同一外场的两个矩阵直接求磁化 | Derivation in manuscript / 已收入推导 | [thm:quad](paper/sections/response.tex#L27) [cor:m-limit](paper/sections/response.tex#L97) [app:trials](paper/appendices/transfer.tex#L114) Concavity, single-field spin enclosures and the additional strip witness. / 凹性、单场磁化区间和独立条带证书。 |
+| 174 | 完全有界范数的每一级放大都严格增长 | Derivation in manuscript / 已收入推导 | [lem:irreducible](paper/sections/strict.tex#L7) [thm:strict](paper/sections/strict.tex#L39) Strict improvement for every dimension via irreducible blocks and an extra row or column. / 逐维严格提高，包含不可约分块和增添行列。 |
 | 175 | 逐行扩张矩阵在两侧交替作用下的秩尾下界 | Pending treatment / 待整理 |   |
 | 176 | 两矩阵变分法逼近一般有场压强的最优误差量级 | Pending treatment / 待整理 |   |
 | 177 | 一个中心格点足以构造达到保证精度的局部矩阵 | Pending treatment / 待整理 |   |
 | 178 | 逐步改变外场，直接构造单个中心芯 | Pending treatment / 待整理 |   |
 | 179 | 有理数构造和位复杂度 | Pending treatment / 待整理 |   |
-| 180 | 二维正方格有场 Ising 的两矩阵公式与严格递增的压强级数 | Pending treatment / 待整理 |   |
+| 180 | 二维正方格有场 Ising 的两矩阵公式与严格递增的压强级数 | Part of the argument / 部分收入 | [cor:positive-series](paper/sections/strict.tex#L141) [cor:m-limit](paper/sections/response.tex#L97) [app:trials](paper/appendices/transfer.tex#L114) Both series and the worked example. The uniform lower bound and constructive estimates are pending. / 已收入两个级数及算例，定量下界与构造代价另行整理。 |
 | 181 | 把铁磁 Ising 的单点比值分解为收缩映射 | Pending treatment / 待整理 |   |
 | 182 | 一次构造的回返算子与平面压强 | Pending treatment / 待整理 |   |
 | 183 | 由共享位的平方和分解控制远距离磁化响应 | Pending treatment / 待整理 |   |
