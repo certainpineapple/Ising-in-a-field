@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 109 |
+| Derivation in manuscript / 已收入推导 | 112 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 2 |
-| Pending treatment / 待整理 | 184 |
+| Pending treatment / 待整理 | 181 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -364,9 +364,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 274 | 物理场响应的方向分母、奇偶消去与整数复算 | Derivation in manuscript / 已收入推导 | [thm:physical-orders](paper/sections/spin_physical.tex#L7) [prop:physical-odd](paper/sections/spin_physical.tex#L103) [cor:physical-four](paper/sections/spin_physical.tex#L155) [prop:physical-complexity](paper/sections/spin_physical.tex#L188) [app:spin-physical](paper/appendices/spin.tex#L111) Physical pole bounds and exact linear response orders away from the two real roots. Integer rectangle reconstruction and a separate fixed-order complexity proof. / 物理极点界、实根外线性响应的精确极点阶、整系数矩形重建与固定阶复杂度证明。 |
 | 275 | 用场次数分辨极点，对一般非零场增加约束 | Derivation in manuscript / 已收入推导 | [eq:spin-layer](paper/sections/spin_filter.tex#L19) [prop:spin-layers](paper/sections/spin_filter.tex#L31) [eq:spin-dimension](paper/sections/spin_filter.tex#L100) Layerwise upper bounds with matched loop amplitudes and optional prescribed physical derivatives. A positive upper bound gives no existence result. / 匹配环振幅并可附加物理导数数据时的逐层维数上界，正上界不蕴含存在性。 |
 | 276 | 四阶场响应的另一族极点与全部偶数阶的首项 | Derivation in manuscript / 已收入推导 | [thm:spin-even](paper/sections/spin_even.tex#L10) [eq:spin-split](paper/sections/spin_even.tex#L188) [eq:spin-short](paper/sections/spin_even.tex#L276) [eq:spin-long](paper/sections/spin_even.tex#L307) [eq:spin-even](paper/sections/spin_even.tex#L33) [app:spin-even](paper/appendices/spin.tex#L78) Unequal prefix lengths for orders congruent to two modulo four and the first pole for all even orders at least four. / 模四余二时的不等前缀及全部不小于四的偶数阶单位根的首次极点。 |
-| 277 | 每个场次数的最短跃迁及逐边分配 | Pending treatment / 待整理 |   |
-| 278 | 用只出现一次的键拆分共振跃迁 | Pending treatment / 待整理 |   |
-| 279 | 不等端点上的自旋矩阵元与任意场次数的振幅 | Pending treatment / 待整理 |   |
+| 277 | 每个场次数的最短跃迁及逐边分配 | Derivation in manuscript / 已收入推导 | [thm:resonance-profile](paper/sections/resonance_profile.tex#L46) [eq:resonance-groups](paper/sections/resonance_profile.tex#L124) [eq:resonance-convert](paper/sections/resonance_profile.tex#L60) [app:resonance](paper/appendices/resonance.tex#L1) Separate field sites, bond multiplicities and conversion of the first vector pole. / 各场位置、逐键重数与向量首次极点的换算。 |
+| 278 | 用只出现一次的键拆分共振跃迁 | Derivation in manuscript / 已收入推导 | [thm:resonance-factor](paper/sections/resonance_factor.tex#L3) [lem:resonance-ratio](paper/sections/resonance_factor.tex#L43) [lem:resonance-attach](paper/sections/resonance_factor.tex#L142) [eq:resonance-chain](paper/sections/resonance_factor.tex#L125) Factorization at singly used cuts with cumulative eigenvalue ratios and tuned two-state projections. / 单次切口分解、累计特征值比及调节后的两态投影。 |
+| 279 | 不等端点上的自旋矩阵元与任意场次数的振幅 | Derivation in manuscript / 已收入推导 | [thm:resonance-segment](paper/sections/resonance_segment.tex#L21) [eq:resonance-integral](paper/sections/resonance_segment.tex#L93) [cor:resonance-positive](paper/sections/resonance_factor.tex#L258) [app:resonance](paper/appendices/resonance.tex#L1) Unequal endpoint spin element, signed nonvanishing for all allowed counts, recurrence and finite-field tests. / 不等端点的自旋矩阵元、全部容许次数的非零性、递推及有限域核验。 |
 | 280 | 任意阶磁响应的首次极点和最高次权重 | Pending treatment / 待整理 |   |
 | 281 | 最高次项因奇偶消失后的下一项 | Pending treatment / 待整理 |   |
 | 282 | 联合全部场响应及有限多个非零场曲线 | Pending treatment / 待整理 |   |

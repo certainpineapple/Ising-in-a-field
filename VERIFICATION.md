@@ -984,6 +984,22 @@ There is no trailing newline.
 | 2 | 25 | `0f51881760c4412279a932c1e5bb0ae157d16d888954803f8bf631c72a1b4da7` |
 | 4 | 23 | `8a50e832a186ea02b01590494e614aee6e50308d588480210e211940586ad310` |
 
+## Products of spin matrix elements
+
+~~~sh
+python scripts/resonance_check.py
+python scripts/resonance_chain.py
+~~~
+
+All 30 segment comparisons and 40 full-strip checks with nonuniform
+site and edge weights passed. The latter include 12 cases with no
+admissible ordering and 28 cases involving 92 orderings altogether.
+The dynamic program also reproduced 63 signed coefficients independently
+computed by the loop transfer for heights 3 through 14. The last two
+heights only use bond orders through 22. The [appendix](paper/appendices/resonance.tex)
+lists the roots, parameters and normalization. The formulas are proved
+for the lowest bond degree at a fixed admissible number of field insertions.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1150,6 +1166,11 @@ three spin tests and all 15 signed two-field comparisons. Its 280 English
 and 269 Chinese pages matched when rendered. Both editions had 976 labels
 and 63 bibliography entries.
 
+An independent checkout of `2526b75` passed the two builds, concordance,
+four physical-response tests, exact reduction and the dimension counts.
+All 285 English and 274 Chinese pages agreed when rendered. The editions
+had 991 common labels and 65 references.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1315,5 +1336,9 @@ mathematical correctness of a proof.
 独立检出 `410e9fa` 后通过两份编译、对照表、三项自旋测试和 15 项带符号振幅核验。英文 280 页与中文 269 页逐页渲染一致，976 个标签和 63 条文献相符。
 
 物理响应的四项测试通过。四个矩形的整数运算重新生成 26 个有理函数，文件逐字节一致。另用原论文 PDF 逐项比较了 26 个二阶响应系数与 24 个四阶响应系数，包含常数项。分层维数表给出加入指定数据后的条件上界。
+
+独立检出 `2526b75` 后通过双语编译、对照表、四项物理响应测试、精确约分及维数计数。英文 285 页、中文 274 页逐页渲染一致，两版共有 991 个标签及 65 条文献。
+
+分段公式的 30 组局部比较、40 组不均匀场与键权比较、63 个带符号的环振幅核验均通过。高度 13、14 的后一项只取键次数不超过 22 的情形。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

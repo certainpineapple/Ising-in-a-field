@@ -1183,6 +1183,36 @@
     ],
     "scope": "Unequal prefix lengths for orders congruent to two modulo four and the first pole for all even orders at least four. / 模四余二时的不等前缀及全部不小于四的偶数阶单位根的首次极点。"
   },
+  "277": {
+    "state": "integrated",
+    "targets": [
+      "thm:resonance-profile",
+      "eq:resonance-groups",
+      "eq:resonance-convert",
+      "app:resonance"
+    ],
+    "scope": "Separate field sites, bond multiplicities and conversion of the first vector pole. / 各场位置、逐键重数与向量首次极点的换算。"
+  },
+  "278": {
+    "state": "integrated",
+    "targets": [
+      "thm:resonance-factor",
+      "lem:resonance-ratio",
+      "lem:resonance-attach",
+      "eq:resonance-chain"
+    ],
+    "scope": "Factorization at singly used cuts with cumulative eigenvalue ratios and tuned two-state projections. / 单次切口分解、累计特征值比及调节后的两态投影。"
+  },
+  "279": {
+    "state": "integrated",
+    "targets": [
+      "thm:resonance-segment",
+      "eq:resonance-integral",
+      "cor:resonance-positive",
+      "app:resonance"
+    ],
+    "scope": "Unequal endpoint spin element, signed nonvanishing for all allowed counts, recurrence and finite-field tests. / 不等端点的自旋矩阵元、全部容许次数的非零性、递推及有限域核验。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
