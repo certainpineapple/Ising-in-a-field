@@ -864,6 +864,33 @@ endpoints for all three observables. Both share the final change of variable
 and error bounds. The stored order eight alone gives no guarantee of small
 relative error at a weak field.
 
+### Loop expansion, returns and two interval calculations
+
+~~~sh
+python scripts/loop_core.py --check
+python scripts/test_loop_core.py
+python scripts/check_loop.py
+python scripts/loop_field.py
+python scripts/loop_disk.py
+~~~
+
+Run these commands with assertions enabled. The first regenerated all eight
+nontrivial rows of [the table](data/loop9.json) from the two strip transfers,
+including the denominators and seven lifting primes. The 140-bit prime product exceeds
+twice the conservative 120-bit coefficient bound. The order-nine numerator has 258 terms. A separate particle calculation
+checked 60 leading multipliers at primitive roots modulo 65521.
+
+Seven tests passed, including a direct sum over the 512 spin states of a
+three-by-three torus, exchange of the two directions through degree nine,
+and field intervals. The [machine-readable report](output/checks/loop.json)
+checks inclusion of the order-16 spectral intervals in both order-nine loop
+intervals at three isotropic points. It records pressure and magnetization
+widths at a high-temperature weak field and an example whose pressure
+error bound exceeds 175306. The latter is an upper estimate on error and
+does not establish a large actual error. The disk exclusion uses a lower
+bound on the square roots in the radius denominator. Endpoints are printed
+with outward rounding. See the [arithmetic appendix](paper/appendices/loop.tex).
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1000,6 +1027,11 @@ pole tests and the reconstruction of all 164 leading coefficients. Rendered
 images agreed on all 238 English and 229 Chinese pages. The editions shared
 846 labels and 53 bibliography entries.
 
+The independent clone of `c7e70e6` passed the concordance, both builds,
+twelve tests and full regeneration through directional order eight. The
+243 English and 234 Chinese pages agreed with the committed renderings.
+The editions shared 864 labels and 53 bibliography entries.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1132,6 +1164,8 @@ mathematical correctness of a proof.
 
 从远端独立检出 `dbb4680` 后通过两份编译、记录对照、局部求值和联合区域的 17 项测试及外场报告重建。英文 207 页与中文 201 页渲染一致，共有 735 个标签和 50 条参考文献。
 
+环展开通过七项测试，含三乘三环面 512 个自旋构型的直接求和。七个素数重建了[九阶表](data/loop9.json)，另用辅助粒子移动核对 60 个极点首项。[场区间报告](output/checks/loop.json)列出三个样本的谱区间包含关系、高温弱场的区间宽度，以及一个九阶压强误差上界超过 175306 的样本。该点的实际截断误差未知。
+
 整数重建及有限长度算法的十二项测试通过。八阶整表由条带取样、插值与中国剩余重建，和六阶前缀及八阶原表一致。第八阶的 11 个素数之积为 220 位，整数界为 203 位。逐行转移核对了各向同性表中的 380 个位置，其中 323 个与面积 46 以内的数据一致，57 个超过其范围。另有 133 个大面积公式比较，允许重叠。两种张量扫描分别与相应阶数的条带结果一致。带计数计算在两个样本中复现了三个物理量的有理区间端点，共用了最后的变换及尾界。
 
 分方向极点的五项测试通过。[极点报告](output/checks/axis_poles.json)核对到十一阶，模 65521 的 143 个普通首项与模 1000003 的 21 个例外首项都与条带插值一致且非零。另在模 1000003、X = 5 下核对了各阶最大公因式。这些有限域取值只检验计算。条带程序使用 NumPy，阶数限于 1 至 14，素数模须大于阶数的两倍且不超过 2000003，插值还需要足够多的不同正则点。
@@ -1143,5 +1177,7 @@ mathematical correctness of a proof.
 从远端独立检出 `a3bedfd` 后通过两份编译、记录对照、七项系数测试与大面积报告重建。英文 227 页与中文 219 页渲染一致，共有 817 个标签和 52 条参考文献。
 
 从远端独立检出 `e3df47e` 后通过两份编译、记录对照、五项极点测试和 164 个首项复算。英文 238 页与中文 229 页逐页渲染一致，共有 846 个标签和 53 条参考文献。
+
+独立检出 `c7e70e6` 后通过两份编译、记录对照、十二项测试及八阶分方向整表重建。英文 243 页与中文 234 页逐页渲染一致，共有 864 个标签和 53 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

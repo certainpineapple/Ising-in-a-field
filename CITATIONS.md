@@ -109,6 +109,13 @@ tracking the sign of the zero mode across the transition in the proof.
 
 [Luo and Tian, equations (29)–(34)](https://arxiv.org/pdf/2611.08033#page=5) give the leading even half-perimeter coefficients. Their [absolute cluster bound (47)](https://arxiv.org/pdf/2611.08033#page=7) is an external input to the analytic remainder estimate for the reversed polynomials. The two-direction coefficient identities have finite proofs in the manuscript. For the perimeter-constrained polygon problem see [Prellberg and Owczarek, Corollary 2.3](https://arxiv.org/pdf/cond-mat/9809156#page=6). The differential result at fixed field in the isotropic model in [Luo and Tian](https://arxiv.org/abs/2611.08033) should be distinguished from the independent-coupling argument here.
 
+The removal of degree-one vertices is the generalized-loop expansion of
+[Chertkov and Chernyak](https://arxiv.org/pdf/cond-mat/0601487#page=2).
+The polynomial vertex weights specialize [Watanabe and Fukumizu, Theorem 3](https://arxiv.org/pdf/0808.1155#page=11).
+For the zero-momentum product eigenvector in gap coordinates see
+[Fischbacher and Stolz, Section 5 and Eq. (5.48)](https://arxiv.org/pdf/1309.1858#page=19).
+The manuscript derives the return weights in its own normalization.
+
 [Jaekel and Maillard, Section 2.2](https://www.lptmc.jussieu.fr/files/maillard/Inverse_jav16i9p1975.pdf#page=4) discuss transfer-matrix inversion for the anisotropic square-lattice model in a field. Here the eigenvalue branches are identified as formal series at one frozen direction.
 
 ## 中文说明
@@ -156,5 +163,7 @@ Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 L
 方向逆关联长度的存在性和正性见 [Ott 定理 1.2](https://arxiv.org/pdf/1810.06869#page=2)。二重覆盖展开、实场比较和两种不同的系数问题见 [Watanabe 定理 4.2、6.9 及第 12 节](https://arxiv.org/pdf/2612.02542#page=135)。比值证明适用于二重覆盖的复合，单点推论有负圈限制。环面估计采用 [Ivashkevich、Izmailian 与 Hu 式 (3)–(5)](https://arxiv.org/pdf/cond-mat/0102470#page=3)，文内给出跨越临界点时的零频符号选择。
 
 [Luo 与 Tian 式 (29)–(34)](https://arxiv.org/pdf/2611.08033#page=5) 给出偶数半周长的首段系数。倒序多项式的解析余项估计采用该文的[绝对团权上界 (47)](https://arxiv.org/pdf/2611.08033#page=7)。分方向系数恒等式在文内有有限证明。固定周长的多边形问题见 [Prellberg 与 Owczarek 推论 2.3](https://arxiv.org/pdf/cond-mat/9809156#page=6)。[Luo 与 Tian](https://arxiv.org/abs/2611.08033) 对固定外场各向同性模型的微分结论与本稿的独立耦合论证适用范围不同。
+
+去掉度一顶点的广义环展开见 [Chertkov 与 Chernyak](https://arxiv.org/pdf/cond-mat/0601487#page=2)。多项式顶点权是 [Watanabe 与 Fukumizu 定理 3](https://arxiv.org/pdf/0808.1155#page=11) 的特例。间隙坐标中的零动量乘积特征向量见 [Fischbacher 与 Stolz 第 5 节及式 (5.48)](https://arxiv.org/pdf/1309.1858#page=19)。文中按所用归一化直接推导回返权。
 
 [Jaekel 与 Maillard 第 2.2 节](https://www.lptmc.jussieu.fr/files/maillard/Inverse_jav16i9p1975.pdf#page=4) 已讨论各向异性有场正方格模型的转移矩阵反演。本文在一个方向冻结处按形式级数配对特征值分支。
