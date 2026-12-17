@@ -96,6 +96,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   A separate [component expansion](paper/sections/components.tex) controls
   omitted large connected sets. See [conditional claims and corrections](DEPENDENCIES.md)
   for the precise dependencies of the stronger critical statements.
+- [Numerator constraints](paper/sections/numerator_freedom.tex) quantify
+  what remains undetermined by specified leading terms. The
+  [loop sweep](paper/sections/loop_sweep.tex) uses finite rectangles
+  with a quadratic length bound in the expansion order.
 - [Moving the field into the vertex weights](paper/sections/loop_variables.tex)
   leads to [cyclotomic denominators](paper/sections/loop_poles.tex) and an
   [auxiliary particle return](paper/sections/loop_xxz.tex).
@@ -222,6 +226,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
 
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
+
+[分子约束](paper/sections/numerator_freedom.tex)计算给定极点首项等数据后还剩多少自由系数。[环展开的有限长度相消](paper/sections/loop_sweep.tex)给出关于阶数的二次长度上界。
 
 [将外场移入顶点权](paper/sections/loop_variables.tex)后，可求出[分圆分母](paper/sections/loop_poles.tex)和[辅助粒子回返权](paper/sections/loop_xxz.tex)。[正场延拓](paper/sections/loop_lens.tex)与[直接圆盘](paper/sections/loop_disk.tex)给出压强、磁化的截断界。[九阶算例](output/checks/loop.json)也包括不能给出有效精度的样本。
 

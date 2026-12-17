@@ -28,7 +28,7 @@ def directional(n, r, c, p=P):
     """All coefficients at once, C diagonals c and squared skewness w=c*c."""
     r = np.asarray(r, dtype=np.int64) % p
     c = np.asarray(c, dtype=np.int64) % p
-    if p <= 2 * n or n < 2 or r.ndim != 1 or c.ndim > 1 or c.size not in (1, r.size):
+    if p <= n or n < 2 or r.ndim != 1 or c.ndim > 1 or c.size not in (1, r.size):
         raise ValueError("sample shape or degree")
     if n * p * p >= 2**61 or np.any(r == 0):
         raise ValueError("arithmetic capacity or zero point")

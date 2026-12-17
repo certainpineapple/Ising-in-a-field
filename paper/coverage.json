@@ -1022,6 +1022,17 @@
     ],
     "scope": "Finite length cancellation, flip-count minor bound, bit complexity for modular reconstruction and two marked derivatives. / 有限长度相消、翻转计数子式界、模重建位复杂度及两阶带计数导数。"
   },
+  "262": {
+    "state": "corrected",
+    "targets": [
+      "prop:freedom-dim",
+      "eq:freedom-correction",
+      "lem:freedom-bridge",
+      "prop:freedom-angular",
+      "tab:freedom"
+    ],
+    "scope": "The reflected area bound needs the reduced vertical degree. Polygon support implies the corrected bound, leaving the counts unchanged. The last column is only an upper bound. / 反射面积界须用缩小后的竖向次数，多边形限制已蕴含修正界，计数不变。末列只给上界。"
+  },
   "263": {
     "state": "integrated",
     "targets": [
@@ -1064,6 +1075,15 @@
       "app:loop"
     ],
     "scope": "Positive-field continuation and derivative bounds, direct disk, integer heights and explicit cases of good and poor precision. / 正场延拓与导数界、直接圆盘、整数高度以及精度良好和失效的样本。"
+  },
+  "267": {
+    "state": "integrated",
+    "targets": [
+      "thm:loop-sweep",
+      "eq:loop-filter",
+      "eq:loop-correct"
+    ],
+    "scope": "Exact finite-length cancellation and weighted minors for the loop transfer, with reduced scalar precision and a seventh-order comparison. / 环转移的有限长度相消及带权子式，含双向截断与七阶比较。"
   },
   "299": {
     "state": "integrated",

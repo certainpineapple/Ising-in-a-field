@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 98 |
+| Derivation in manuscript / 已收入推导 | 99 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
-| Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 196 |
+| Superseded with explanation / 已修订 | 2 |
+| Pending treatment / 待整理 | 194 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -344,12 +344,12 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 259 | 两个与真空同阶混合的极点 | Derivation in manuscript / 已收入推导 | [prop:axis-one](paper/sections/axis_exception.tex#L8) [prop:axis-two](paper/sections/axis_exception.tex#L94) [app:axis](paper/appendices/axis.tex#L1) Two vacuum resonances, strict sign from interval conflicts and highest pole from the five-site block. / 两个真空共振、区间冲突给出的严格符号及五位置块给出的最高极点。 |
 | 260 | 任意长度系数的最短线性递推与整数重建 | Derivation in manuscript / 已收入推导 | [thm:axis-recurrence](paper/sections/axis_recurrence.tex#L10) [prop:axis-height](paper/sections/axis_recurrence.tex#L78) [cor:axis-crt](paper/sections/axis_recurrence.tex#L142) [prop:axis-diag](paper/appendices/axis_recurrence.tex#L21) [app:axis-recurrence](paper/appendices/axis_recurrence.tex#L1) Least run-index recurrence and dimension, integer lifting with explicit height, and diagonal coefficients through order 17. / 段数最短递推及维数、整数提升显式界与到十七阶的各向同性系数。 |
 | 261 | 用有限长度相减与带权外幂切割生成有场压强 | Derivation in manuscript / 已收入推导 | [thm:axis-filter](paper/sections/axis_sweep.tex#L13) [thm:axis-cut](paper/sections/axis_sweep.tex#L102) [cor:axis-cost](paper/sections/axis_sweep.tex#L170) [app:axis-recurrence](paper/appendices/axis_recurrence.tex#L1) Finite length cancellation, flip-count minor bound, bit complexity for modular reconstruction and two marked derivatives. / 有限长度相消、翻转计数子式界、模重建位复杂度及两阶带计数导数。 |
-| 262 | 给定极点后，冷轴分子还剩多少个系数 | Pending treatment / 待整理 |   |
+| 262 | 给定极点后，冷轴分子还剩多少个系数 | Superseded with explanation / 已修订 | [prop:freedom-dim](paper/sections/numerator_freedom.tex#L84) [eq:freedom-correction](paper/sections/numerator_freedom.tex#L134) [lem:freedom-bridge](paper/sections/numerator_freedom.tex#L175) [prop:freedom-angular](paper/sections/numerator_freedom.tex#L233) [tab:freedom](paper/sections/numerator_freedom.tex#L308) The reflected area bound needs the reduced vertical degree. Polygon support implies the corrected bound, leaving the counts unchanged. The last column is only an upper bound. / 反射面积界须用缩小后的竖向次数，多边形限制已蕴含修正界，计数不变。末列只给上界。 |
 | 263 | 把外场放入局部张量后的双方向展开 | Derivation in manuscript / 已收入推导 | [prop:loop-physical](paper/sections/loop_variables.tex#L12) [thm:loop-height](paper/sections/loop_variables.tex#L145) [cor:loop-fixed-height](paper/sections/loop_variables.tex#L201) [app:loop](paper/appendices/loop.tex#L1) Exact vertex change and loop support, finite strip extraction and fixed-height rational series. / 顶点变量精确变换、环支撑、有限条带提取和固定高度有理级数。 |
 | 264 | 环展开的最简分母与一维粒子矩 | Derivation in manuscript / 已收入推导 | [thm:loop-den](paper/sections/loop_poles.tex#L18) [lem:loop-divisor](paper/sections/loop_poles.tex#L40) [lem:loop-schur](paper/sections/loop_poles.tex#L88) [lem:loop-amplitude](paper/sections/loop_poles.tex#L165) [app:loop](paper/appendices/loop.tex#L1) Reduced cyclotomic denominator, independent-row cost, merger and consecutive-block amplitude. / 最简分圆分母、独立行代价、合并及连续块振幅。 |
 | 265 | 极点最高次系数随阶数的增长率 | Derivation in manuscript / 已收入推导 | [thm:loop-xxz](paper/sections/loop_xxz.tex#L11) [eq:loop-growth](paper/sections/loop_xxz.tex#L24) [eq:loop-atom](paper/sections/loop_xxz.tex#L28) Growth rate, endpoint mass and Abel limit of auxiliary particle returns. / 辅助粒子回返的增长率、端点质量与 Abel 极限。 |
 | 266 | 正实场的求和与两个可计算的余项界 | Derivation in manuscript / 已收入推导 | [lem:loop-lens](paper/sections/loop_lens.tex#L16) [thm:loop-pressure](paper/sections/loop_lens.tex#L80) [thm:loop-M](paper/sections/loop_lens.tex#L175) [thm:loop-disk](paper/sections/loop_disk.tex#L2) [cor:loop-tail-M](paper/sections/loop_disk.tex#L82) [prop:loop-height](paper/sections/loop_disk.tex#L123) [app:loop](paper/appendices/loop.tex#L1) Positive-field continuation and derivative bounds, direct disk, integer heights and explicit cases of good and poor precision. / 正场延拓与导数界、直接圆盘、整数高度以及精度良好和失效的样本。 |
-| 267 | 环展开的有限长度相减与带权张量切割 | Pending treatment / 待整理 |   |
+| 267 | 环展开的有限长度相减与带权张量切割 | Derivation in manuscript / 已收入推导 | [thm:loop-sweep](paper/sections/loop_sweep.tex#L12) [eq:loop-filter](paper/sections/loop_sweep.tex#L8) [eq:loop-correct](paper/sections/loop_sweep.tex#L107) Exact finite-length cancellation and weighted minors for the loop transfer, with reduced scalar precision and a seventh-order comparison. / 环转移的有限长度相消及带权子式，含双向截断与七阶比较。 |
 | 268 | 固定温度后，磁化曲线的微分方程限制 | Pending treatment / 待整理 |   |
 
 ## 269–285　Resonances and differential relations · 共振与微分关系

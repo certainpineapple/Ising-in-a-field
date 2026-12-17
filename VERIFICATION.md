@@ -891,6 +891,26 @@ does not establish a large actual error. The disk exclusion uses a lower
 bound on the square roots in the radius denominator. Endpoints are printed
 with outward rounding. See the [arithmetic appendix](paper/appendices/loop.tex).
 
+### Comparing coordinates, numerator counts and the loop sweep
+
+~~~sh
+python scripts/test_loop_sweep.py
+python scripts/loop_bridge.py
+python scripts/numerator_freedom.py
+python scripts/loop_sweep.py --n 7
+~~~
+
+Four tests passed. At five regular parameters modulo 1000003, the two
+substitutions agreed on all 450 positions through degrees eight and nine
+in the physical vertex variable and the rescaled vertical variable.
+An explicit orbit enumeration reproduced the three dimension columns
+through order nine and tested the corrected area inequality on each
+representative and its reflection. The final column is an upper bound.
+The corrected sweep for r = 5 and c = 7 modulo 1000003 reached length
+25 with maximum retained size four through order seven. Its six nontrivial
+coefficients agreed with a direct eigenvector recurrence. The rational
+comparison option uses the stored table through order nine.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1032,6 +1052,11 @@ twelve tests and full regeneration through directional order eight. The
 243 English and 234 Chinese pages agreed with the committed renderings.
 The editions shared 864 labels and 53 bibliography entries.
 
+Revision `86afaa4` passed the separate clone build, the concordance, seven
+loop tests, full regeneration of the nine-order table and the field report.
+All 256 English and 247 Chinese pages matched when rendered, with 912 shared
+labels and 56 references.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1164,6 +1189,8 @@ mathematical correctness of a proof.
 
 从远端独立检出 `dbb4680` 后通过两份编译、记录对照、局部求值和联合区域的 17 项测试及外场报告重建。英文 207 页与中文 201 页渲染一致，共有 735 个标签和 50 条参考文献。
 
+两套变量的比较、分子计数与环扫描共四项测试通过。五个模素数样本的 450 个位置全部相符。反演轨道逐点枚举复现维数表的三个精确列并核对修订后的面积界。末列只给上界。七阶双向扫描最长用到 25 列，最大保留维数四，六个非平凡系数都与直接递推相符。
+
 环展开通过七项测试，含三乘三环面 512 个自旋构型的直接求和。七个素数重建了[九阶表](data/loop9.json)，另用辅助粒子移动核对 60 个极点首项。[场区间报告](output/checks/loop.json)列出三个样本的谱区间包含关系、高温弱场的区间宽度，以及一个九阶压强误差上界超过 175306 的样本。该点的实际截断误差未知。
 
 整数重建及有限长度算法的十二项测试通过。八阶整表由条带取样、插值与中国剩余重建，和六阶前缀及八阶原表一致。第八阶的 11 个素数之积为 220 位，整数界为 203 位。逐行转移核对了各向同性表中的 380 个位置，其中 323 个与面积 46 以内的数据一致，57 个超过其范围。另有 133 个大面积公式比较，允许重叠。两种张量扫描分别与相应阶数的条带结果一致。带计数计算在两个样本中复现了三个物理量的有理区间端点，共用了最后的变换及尾界。
@@ -1179,5 +1206,7 @@ mathematical correctness of a proof.
 从远端独立检出 `e3df47e` 后通过两份编译、记录对照、五项极点测试和 164 个首项复算。英文 238 页与中文 229 页逐页渲染一致，共有 846 个标签和 53 条参考文献。
 
 独立检出 `c7e70e6` 后通过两份编译、记录对照、十二项测试及八阶分方向整表重建。英文 243 页与中文 234 页逐页渲染一致，共有 864 个标签和 53 条参考文献。
+
+独立检出 `86afaa4` 后通过两份编译、记录对照、七项测试、九阶环表重建与场区间复算。英文 256 页和中文 247 页逐页渲染一致，两版共有 912 个标签和 56 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
