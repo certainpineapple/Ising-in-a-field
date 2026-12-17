@@ -1,0 +1,364 @@
+\section{\bi{Uniform bounds at every row cut}{所有行切口的一致界}}\label{sec:rows}
+\bi{The preceding corner argument concerns one fixed partition of a
+square. For repeated multiplication we need simultaneous control of
+all cuts of a rectangle. We use the real symmetric row matrix of width
+$L$ with fixed plus spins at both ends,}
+{前面的角矩阵论证针对方盒的一种固定分割。为反复作乘法，需要同时控制矩形的所有切口。取宽 $L$、左右两端固定为正的实对称行矩阵}
+\begin{equation}\label{eq:row-T}
+ T_L=W\operatorname{diag}_{t\in\{0,1\}^L}
+ \left(x^{\sum_i t_i}q^{t_1+t_L+\sum_{i<L}|t_i-t_{i+1}|}\right)W^\top,
+ \qquad W=V^{\otimes L}.
+\end{equation}
+\bi{At $x=X>0$ this matrix is positive definite, since $W$ is
+invertible. Every entry is positive by the contribution of the
+all-one string. Let $\lambda_L$ and $v$ be its largest eigenvalue and
+positive unit eigenvector. For $u\ge1$ compare the two normalized tensors}
+{在 $x=X>0$ 时，因 $W$ 可逆，矩阵正定。全一位串的贡献保证各元素严格为正。记其最大本征值及正的单位主本征向量为 $\lambda_L$ 和 $v$。对 $u\ge1$ 比较以下两个归一化张量}
+\[
+ A^{(2)}_u=T_L^u/\norm{T_L^u}_F,\qquad
+ A^{(1)}_u=T_L^u e_+^{\otimes L}/\norm{T_L^u e_+^{\otimes L}},
+ \qquad e_+=(1,0)^\top .
+\]
+\bi{In the first tensor pair the two external indices at each column
+into one index of size four. The second has a single index of size
+two per column. A cut after column $a$, $1\le a<L$, reshapes each
+tensor as a matrix with the first $a$ indices as rows. Denote its
+ordered squared singular values by $\eta_j$ and $\theta_j$, respectively.}
+{第一种张量在每列将上下两个外部指标合成一个四维指标。第二种张量每列只有一个二维指标。在第 $a$ 列后切开，$1\le a<L$，将前 $a$ 个指标作为行指标，分别展平为矩阵。将两者的奇异值平方各自按降序记为 $\eta_j$ 和 $\theta_j$。}
+
+\begin{theorem}\label{thm:row-cuts}
+\bi{Uniformly in $L,u,a$, with $0<X<r<1$, we have}
+{对 $0<X<r<1$，一致于 $L,u,a$ 有}
+\begin{align}
+ \eta_j&\le \exp\left(2B(r)-\frac6{\pi^2}\log(r/X)\log^2 j\right),\label{eq:two-ports}\\
+ \theta_j&\le e^{B(r)}(X/r)^{4E_j/j}
+ \le\exp\left(B(r)-\frac{24}{\pi^2}\log(r/X)\log^2 j\right).\label{eq:one-port}
+\end{align}
+\bi{The second assertion holds also for the Perron vector $v$.}
+{第二式同样适用于主本征向量 $v$。}
+\end{theorem}
+\begin{proof}
+\bi{Let $P$ be the reshaped matrix before normalization in either case.
+In complex activity set $R=PP^\top/\operatorname{tr}(PP^\top)$ with
+ordinary transpose. Fix the spins in the two columns alongside the
+cut. Summing the two sides separately factors $P$ into the two half
+rectangles joined by $(V^\top V)^{\otimes u}$. The half matrices run
+from seam-column spins to the open row or rows. Convert row spins into
+bond indices by $V$ only at the end. For $u=1$ both open rows of the
+first tensor read the same spin, with the site weight charged once.}
+{记任一种张量归一化之前的展平矩阵为 $P$。在复活度下取 $R=PP^\top/\operatorname{tr}(PP^\top)$，使用普通转置。固定切口两侧相邻两列的自旋，分别对左右求和，得到 $P$ 的半矩形分解，中间由 $(V^\top V)^{\otimes u}$ 相接。每个半矩形的矩阵以缝旁一列的自旋为输入，一行或两行开口为输出。最后再用 $V$ 将行自旋转换成键指标。若 $u=1$，第一种张量的上下开口读取同一自旋，点权只计一次。}
+
+\bi{With one open row, the bottom contraction with $e_+$ supplies a
+fixed plus neighbor since $V^\top e_+=(1,q)^\top$. Each half is a
+rectangular corner as in Theorem~\ref{thm:sweep}. Its minors of order
+$k$ vanish to degree at least $E_k$. With two open rows, measure the
+horizontal coordinate $i$ from the seam starting at one, and put
+$w_j=\min(j,u+1-j)$ on row $j$. For one common uniform $U\in[0,1)$
+choose $i_j=1+\lfloor w_j U\rfloor$. Pad narrow rectangles with
+fixed plus columns. The first and last choices are one, and adjacent
+choices differ by at most one. The selected sites therefore separate
+the seam from both open rows.}
+{一个开口时，底部与 $e_+$ 收缩相当于接一个固定正邻点，因为 $V^\top e_+=(1,q)^\top$。每一半都是定理\ref{thm:sweep}中的矩形角，$k$ 阶子式至少消失 $E_k$ 阶。两个开口时，从缝旁开始沿水平方向取坐标 $i=1,2,\ldots$，第 $j$ 行取 $w_j=\min(j,u+1-j)$。用同一个均匀随机数 $U\in[0,1)$ 选出 $i_j=1+\lfloor w_j U\rfloor$。矩形过窄则补固定正列。首尾选择均为一，相邻两次选择相差至多一，因而所选点将缝旁一列与两行开口分隔。}
+
+\bi{Let $F_k$ be the sum of the $k$ least subset weights for the
+sequence $1,1,2,2,\ldots$ with distinct labeled positions. The finite
+sequence $(w_j)$ is a subsequence up to reordering. As in
+\eqref{eq:cut-cost}, a surviving monomial with exponents $m_{i,j}$
+satisfies $\sum_j w_j m_{i_j,j}\ge F_k$. Averaging gives the sum
+of exponents in the first $w_j$ columns of each row, at most the total
+degree. Each half thus contributes at least $F_k$. The calculation
+of Lemma~\ref{lem:odd-count}, now using a right-endpoint sum of a
+decreasing function, yields}
+{对序列 $1,1,2,2,\ldots$ 的不同带标号位置取有限子集，最小的 $k$ 个子集权重之和记为 $F_k$。有限列 $(w_j)$ 重排后是其子列。仿照式\eqref{eq:cut-cost}，非零单项式的指数满足 $\sum_j w_j m_{i_j,j}\ge F_k$。取期望得到每行前 $w_j$ 列的指数之和，不超过总次数。故每一半至少贡献 $F_k$。沿用引理\ref{lem:odd-count}的计算，这次对递减函数用右端点和，得到}
+\[
+ \log k-t F_k/k\le2\sum_{i\ge1}\log(1+e^{-it})
+ \le\frac{\pi^2}{6t},\qquad F_k/k\ge\frac{3\log^2 k}{2\pi^2}.
+\]
+\bi{Here $i$ is an integer index. Applying Cauchy--Binet to the two
+halves and once more to $PP^\top$, whose trace has constant term one,
+gives order at least $4F_k$ or $4E_k$ for
+$\operatorname{tr}\bigwedge^k R$ in the two cases.}
+{此处 $i$ 为整数指标。先对两半应用 Cauchy--Binet 公式，再对 $PP^\top$ 应用一次。其迹的常数项为一，故两种情形下 $\operatorname{tr}\bigwedge^k R$ 的消失阶分别至少为 $4F_k$ 和 $4E_k$。}
+
+\bi{The denominator of $\operatorname{tr}R^\ell$ is the $\ell$-th power
+of the partition function obtained by joining a copy to its reflection.
+For two openings the result is a cylinder with vertical period $2u$.
+For one opening it is a rectangle with plus exterior. In the numerator
+join $\ell$ such pairs, matching the right openings within each pair,
+but matching the left openings to the reflected piece one pair ahead,
+cyclically. Each join is an ordinary bond because it contracts to
+$V^\top V$. The disk lemma applies to both graphs.}
+{在 $\operatorname{tr}R^\ell$ 中，分母是原图与其反射图拼合所得配分函数的 $\ell$ 次幂。两个开口给出竖直周期为 $2u$ 的圆柱，一个开口给出全正外边界矩形。分子用 $\ell$ 对图拼合。右侧开口在各对内部相接，左侧开口则接到循环次序中下一对的反射片。每次拼合都收缩为普通键 $V^\top V$。圆盘无零引理适用于两张图。}
+
+\bi{At degree $m$ compare rooted terms with $\ell$ disjoint pairs.
+If the support stays on one side, relabel the reflected sheets on that
+side to undo the permutation. If it misses the ends of all joining bonds,
+sheet labels have no effect. These identifications preserve induced
+edges and the multiplicity of each rooted term. Thus possible differences
+are confined to roots within $m$ columns on either side of the cut and
+within $m$ rows on either side of a join, at most $8m^2$ roots per
+pair with two openings and $4m^2$ with one. Overlaps only enlarge this
+count. Lemma~\ref{lem:root} bounds a difference by two. Divide by $m$
+as before to obtain}
+{在第 $m$ 阶与 $\ell$ 对互不相接的图比较带根项。若支撑只在一侧，将该侧反射片重新编号即可消去置换。若支撑不接触任何拼合键端点，片号同样无影响。这些对应保持诱导边与带根项重数。因此，可能出现差异的根既须在切口两侧各 $m$ 列以内，又须在某拼合处两边各 $m$ 行以内。两个开口时每对至多 $8m^2$ 个根，一个开口时至多 $4m^2$ 个，重叠处多计无妨。由引理\ref{lem:root}，每个差至多为二。照前面一样除以 $m$，得}
+\[
+ |[x^m]\log\operatorname{tr}R^\ell|\le
+ \begin{cases}16\ell m&\bi{\text{two openings}}{\text{两个开口}},\\
+                 8\ell m&\bi{\text{one opening}}{\text{一个开口}}.
+ \end{cases}
+\]
+\bi{Apply the cycle expansion in Theorem~\ref{thm:corner-upper} and
+the maximum modulus principle with these bounds and the two orders
+of vanishing. On the real axis the eigenvalues of $R$ are the desired
+squared singular values. This proves both estimates. For fixed $L$,
+positive definiteness, strict positivity of the entries and the
+nonzero overlap with $e_+^{\otimes L}$ imply $A_u^{(1)}\to v$.
+Singular values are continuous.}
+{利用这两个估计及相应消失阶，应用定理\ref{thm:corner-upper}中的循环展开与最大模原理。在实轴上，$R$ 的本征值就是所求的奇异值平方，得到两式。固定 $L$ 后，由正定性、各元素严格为正以及主本征向量与 $e_+^{\otimes L}$ 的内积非零，得 $A_u^{(1)}\to v$。再利用奇异值的连续性即可。}
+\end{proof}
+
+\subsection{\bi{A finite cylinder and its infinite strip}{有限圆柱及其无限条带}}
+\bi{For $H>0$ put $Z_{L,n}=\operatorname{tr}T_L^n$,
+$i=\lceil L/2\rceil$. Write $O_i$ for the spin insertion of
+Proposition~\ref{prop:central} on bit $i$. Define}
+{对 $H>0$ 取 $Z_{L,n}=\operatorname{tr}T_L^n$，$i=\lceil L/2\rceil$。记 $O_i$ 为命题\ref{prop:central}中作用在第 $i$ 位的自旋插入。定义}
+\begin{align*}
+ p_{L,n}&=2K+h+\frac1n\log\frac{Z_{L+1,n}}{Z_{L,n}},&
+ M_{L,n}&=\frac{\operatorname{tr}(O_i T_L^n)}{Z_{L,n}},\\
+ P_L&=2K+h+\log\frac{\lambda_{L+1}}{\lambda_L},&
+ M_L&=v^\top O_i v.
+\end{align*}
+\bi{The spin insertion reads a bit of the row, since
+$O_i W=W\operatorname{diag}((-1)^{t_i})$. For $n=2u$ the numerator
+of $M_{L,n}$ equals $\langle T_L^u,O_i T_L^u\rangle_F$.}
+{由于 $O_i W=W\operatorname{diag}((-1)^{t_i})$，插入给出该行第 $i$ 位的自旋。$n=2u$ 时 $M_{L,n}$ 的分子等于 $\langle T_L^u,O_i T_L^u\rangle_F$。}
+
+\begin{proposition}\label{prop:cylinder}
+\bi{For $b=\min(L,n)$ and $d=\min(i,n)$,}
+{对 $b=\min(L,n)$、$d=\min(i,n)$，有}
+\begin{align}
+ |p-p_{L,n}|&\le\frac{(2L+2)X^b}{b(1-X)},&
+ |M-M_{L,n}|&\le\frac{4X^d}{1-X},\label{eq:cyl-tail}\\
+ |p-P_L|&\le\frac{2(L+1)X^L}{L(1+X^L)},&
+ |M-M_L|&\le\frac{4X^i}{(1+X^i)^2}.\label{eq:strip-tail}
+\end{align}
+\bi{For the second eigenvalue $\lambda_2(T_L)$,}
+{对第二本征值 $\lambda_2(T_L)$ 有}
+\begin{equation}\label{eq:gap-row}
+ \log(1+(\lambda_2(T_L)/\lambda_L)^n)
+ \le\log Z_{L,n}-n\log\lambda_L\le\frac{2L X^n}{1-X},
+ \qquad \lambda_2(T_L)\le X\lambda_L .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{A connected support of degree $j<n$ lifts to the vertically
+infinite strip after specifying the lift of one site. Every cycle made
+from a spanning tree and an induced edge has length at most $j$, too
+short to wind. Conversely, a lifted support of that size acquires no
+identifications or extra edges on projection by the same length test.
+This applies to parallel bonds at period two and is vacuous for $n=1$.
+For $j<L$ a planar translation class of horizontal width $w\le j$ has
+$L-w+1$ placements horizontally. There are $n$ vertical translations
+on the cylinder. They are distinct because a finite lifted support has
+no nonzero translation symmetry, and the lift is unique up to an
+integer number of periods. The difference at widths $L+1$ and $L$
+therefore counts exactly one copy per vertical translation. At the
+central column the rooted coefficients agree for $j<d$.}
+{次数 $j<n$ 的连通支撑在指定一点的提升后可唯一提升到竖直无限条带。由生成树和一条诱导边组成的每个回路长至多 $j$，不足以绕行。反过来，同样的长度判据排除了投影后的点重合和额外诱导边。这一论证包括周期为二的平行键，$n=1$ 时没有需要匹配的正阶项。若 $j<L$，横向宽度为 $w\le j$ 的平面平移类有 $L-w+1$ 个水平放法。竖向有 $n$ 种平移，它们各不相同，因为有限提升支撑没有非零平移对称性，且提升只相差整数个周期。因此在宽 $L+1$ 和 $L$ 之间作差后，每个竖向平移恰留一份。在中心列，带根系数在 $j<d$ 时一致。}
+
+\bi{Each log coefficient per site has modulus at most $1/j$ by the
+disk lemma, and the nonconstant spin coefficients are bounded by two.
+Summing the unmatched coefficients proves \eqref{eq:cyl-tail}. At
+fixed $L$, $n^{-1}\log Z_{L,n}\to\log\lambda_L$ for real activity
+by positive definiteness. The per-site coefficient bound and the lift
+give locally uniform analytic convergence of the normalized logarithms
+in the disk, matching through degree $n-1$. Thus}
+{由圆盘无零引理，每点对数系数的模至多为 $1/j$，自旋的非常数项系数模至多为二。对未匹配系数求和即得式\eqref{eq:cyl-tail}。固定 $L$ 时，实活度下由正定性得 $n^{-1}\log Z_{L,n}\to\log\lambda_L$。每点系数界及提升论证给出归一化对数在圆盘内的局部一致解析收敛，前 $n-1$ 阶系数一致。于是}
+\[
+ |\log Z_{L,n}-n\log\lambda_L|
+ \le 2n L\sum_{j\ge n}X^j/j\le 2L X^n/(1-X).
+\]
+\bi{Keeping the first two eigenvalues gives the other inequality
+in \eqref{eq:gap-row}. Use $\log(1+a)\ge a/2$ for $0\le a\le1$ and take
+$n$-th roots to obtain the gap bound.}
+{只保留前两个本征值给出式\eqref{eq:gap-row}的另一侧。利用 $0\le a\le1$ 时 $\log(1+a)\ge a/2$，再开 $n$ 次根便得谱隙界。}
+
+\bi{For the sharper infinite-strip bounds, take any two spin averages
+$U,V$ with Taylor coefficients agreeing through degree $d-1$.
+The rooted argument of Lemma~\ref{lem:root} gives positive real part
+throughout the disk, also in the limit by the minimum principle and
+value one at zero. Values at $X$ belong to $(0,1]$. With
+$a=\sqrt{U(X)V(X)}$ fixed,}
+{为改进无限条带界，任取两种 Taylor 系数到 $d-1$ 阶都一致的自旋平均 $U,V$。引理\ref{lem:root}的带根论证给出整个圆盘内实部为正。极限因零点处取值为一，由极小值原理也有此性质。在 $X$ 处的值属于 $(0,1]$。固定 $a=\sqrt{U(X)V(X)}$，函数}
+\[
+ \frac12\left(\frac{U-a}{U+a}-\frac{V-a}{V+a}\right)
+\]
+\bi{is disk bounded by one and vanishes to order at least $d$. Divide
+by $x^d$ and use the maximum modulus principle on circles approaching
+one. At $X$ this implies
+$|\sqrt{U(X)}-\sqrt{V(X)}|\le X^d(\sqrt{U(X)}+\sqrt{V(X)})$.
+The smaller value is at least the larger times
+$((1-X^d)/(1+X^d))^2$, giving a difference at most
+$4X^d/(1+X^d)^2$. Apply this first to the central column and the plane.
+Here the infinite-strip spin limit is $v^\top O_i v$ by spectral
+decomposition, and $d=i$.}
+{在圆盘内模至多为一，且至少消失 $d$ 阶。除以 $x^d$ 后在半径趋于一的圆周上应用最大模原理。在 $X$ 处得到 $|\sqrt{U(X)}-\sqrt{V(X)}|\le X^d(\sqrt{U(X)}+\sqrt{V(X)})$。较小的值至少为较大者乘以 $((1-X^d)/(1+X^d))^2$，两值之差故至多为 $4X^d/(1+X^d)^2$。先用于中心列与平面的比较。由谱分解，条带中心自旋极限为 $v^\top O_i v$，此处 $d=i$。}
+
+\bi{Next let $\bar M_L$ denote the average magnetization across a
+strip. Then $L\bar M_L=L+\partial_h\log\lambda_L$ by the analytic
+limit of the cylinder. Use $U=\bar M_{L+1}$ and
+$V=(L\bar M_L+M)/(L+1)$. The difference multiplied by $L+1$
+equals $\partial_h(P_L-p)$, with coefficients matching for $j<L$.
+Since $P_L-p$ vanishes at $x=0$, integrate the difference bound
+against $(L+1)\dd x/(2x)$ up to $X$. Substitution $y=x^L$ gives
+\eqref{eq:strip-tail}.}
+{再记横跨条带的平均磁化为 $\bar M_L$。由圆柱的解析极限有 $L\bar M_L=L+\partial_h\log\lambda_L$。取 $U=\bar M_{L+1}$ 和 $V=(L\bar M_L+M)/(L+1)$，两者之差乘 $L+1$ 等于 $\partial_h(P_L-p)$，在 $j<L$ 时系数匹配。由于 $P_L-p$ 在 $x=0$ 处消失，按 $(L+1)\dd x/(2x)$ 将差值的界积分至 $X$，换元 $y=x^L$ 即得式\eqref{eq:strip-tail}。}
+\end{proof}
+
+\subsection{\bi{A priori control of repeated squaring}{逐次平方的先验控制}}
+\bi{For $c>0$ define $Q_D(A,c)=1$ if $c\log D\le1$, otherwise}
+{对 $c>0$，若 $c\log D\le1$ 则取 $Q_D(A,c)=1$，其余情形令}
+\[
+ Q_D(A,c)=\min\left(1,\frac{e^A D^{1-c\log D}}{c\log D-1}\right).
+\]
+\bi{Set $c=6\log(r/X)/\pi^2$, $\tau_D^2=Q_D(2B(r),c)$ and
+$t_D=Q_D(B(r),4c)$. By \eqref{eq:log-tail} and
+Theorem~\ref{thm:row-cuts}, these last two quantities bound the
+discarded squared singular mass across each cut of $A_u^{(2)}$
+and $A_u^{(1)}$, respectively.}
+{取 $c=6\log(r/X)/\pi^2$，$\tau_D^2=Q_D(2B(r),c)$，$t_D=Q_D(B(r),4c)$。由式\eqref{eq:log-tail}和定理\ref{thm:row-cuts}，后两者分别控制 $A_u^{(2)}$ 和 $A_u^{(1)}$ 在每个切口舍去的奇异值平方和。}
+
+\begin{lemma}\label{lem:tt}
+\bi{Let $\mathcal P_D$ denote left-to-right truncation by successive
+singular value decompositions to bond dimension $D$. If a reference
+tensor $U$ has best rank-$D$ Frobenius error at most $\delta$ across
+each cut, then for any $Y_*$ of the same shape,}
+{记 $\mathcal P_D$ 为由左向右逐次奇异值分解并截断到键维数 $D$ 的操作。若参考张量 $U$ 在每个切口的最佳秩 $D$ 逼近的 Frobenius 误差至多为 $\delta$，则任意同形状的 $Y_*$ 满足}
+\[
+ \norm{\mathcal P_D(Y_*)-U}_F\le
+ (1+\sqrt{L-1})\norm{Y_*-U}_F+\sqrt{L-1}\,\delta .
+\]
+\bi{In particular a bond-$D$ vector $w$ exists with
+$\norm{v-w}^2\le (L-1)t_D$.}
+{特别地，存在键维数至多为 $D$ 的向量 $w$ 使 $\norm{v-w}^2\le(L-1)t_D$。}
+\end{lemma}
+\begin{proof}
+\bi{At each step retain the leading $D$ left singular vectors and
+pass the remaining matrix of coefficients to the next step. All later
+terms lie in this retained prefix space, so discarded terms at distinct
+steps are orthogonal. At the next cut the current matrix is obtained by
+multiplying the corresponding unfolding of $Y_*$ by the adjoint of an
+isometry on its left indices. This preserves the rank upper bound
+of a competitor and cannot increase its error. A best rank-$D$
+approximation of the unfolding of $U$ thus gives error at most
+$\delta+\norm{Y_*-U}_F$. The truncated singular value decomposition
+minimizes the error, since any rank-$D$ column space captures at most
+the sum of the largest $D$ eigenvalues of the left Gram matrix.
+Sum the squared errors, take a square root and use the triangle
+inequality. For $Y_*=U=v$ use $\delta^2=t_D$.}
+{每步保留前 $D$ 个左奇异向量，将系数矩阵传给下一步。此后各项的前缀均在保留空间内，不同步骤舍去的项相互正交。下一个切口的当前矩阵，来自 $Y_*$ 的对应展平矩阵在左指标上乘以等距映射的伴随。这会保持竞争矩阵的秩上界且不增加误差。用 $U$ 对应展平矩阵的最佳秩 $D$ 近似作竞争者，得到误差至多为 $\delta+\norm{Y_*-U}_F$。截断奇异值分解达到最小误差，因为任意 $D$ 维列空间能捕获的平方范数不超过左 Gram 矩阵最大的 $D$ 个本征值之和。将各步误差平方相加，开平方再用三角不等式即得结论。对 $Y_*=U=v$ 取 $\delta^2=t_D$ 即可。}
+\end{proof}
+
+\begin{theorem}\label{thm:doubling}
+\bi{Fix $K,h>0$. For $s=\log(1/\epsilon)$ and any fixed
+$\gamma>\pi/\sqrt{3\log(1/X)}$, repeated squaring after a polynomial
+initial stage with truncation rank $D=\lceil e^{\gamma\sqrt{s}}\rceil$
+suffices to approximate both $p,M$ to absolute error $\epsilon$ for
+all sufficiently small $\epsilon$. The cost is $\exp(O_{K,h,\gamma}
+(\sqrt{s}))$ in a real linear algebra model with cubic cost for
+a dense singular value decomposition.}
+{固定 $K,h>0$。令 $s=\log(1/\epsilon)$，任取常数 $\gamma>\pi/\sqrt{3\log(1/X)}$。当 $\epsilon$ 充分小时，在多项式代价的初始阶段后逐次平方并截断到秩 $D=\lceil e^{\gamma\sqrt{s}}\rceil$，即可使 $p,M$ 的绝对误差均小于 $\epsilon$。在稠密奇异值分解取三次代价的实数线性代数模型下，运算量为 $\exp(O_{K,h,\gamma}(\sqrt{s}))$。}
+\end{theorem}
+\begin{proof}
+\bi{Take $L,n$ proportional to $s$ with sufficiently large constants
+and $u=n/2$ a power of two. Both tails in \eqref{eq:cyl-tail} are
+$o(\epsilon)$. Write $\lambda=\lambda_L$. By \eqref{eq:gap-row},}
+{取 $L,n$ 与 $s$ 同阶且比例常数充分大，$u=n/2$ 为二的幂。式\eqref{eq:cyl-tail}的两项均为 $o(\epsilon)$。记 $\lambda=\lambda_L$。由式\eqref{eq:gap-row}，}
+\[
+ 1\le\norm{T_L^j}_F/\lambda^j
+ \le\exp\left(\frac{L X^{2j}}{1-X}\right).
+\]
+\bi{Choose a power of two $j_0=O_X(\log(L+1))$ making this upper
+bound at most two. Form the power exactly. A row has a bond-two
+representation carrying the previous bit and summing the present one
+against both entries of $V$. Multiplication contracts the shared
+physical index and pairs the bond indices. Thus the exact power
+has dimension at most $2^{j_0}$, polynomial in $L$.}
+{选二的幂 $j_0=O_X(\log(L+1))$ 使上界至多为二。精确形成该次幂。单行可用键维数二表示，传递前一位，并对当前位与两个 $V$ 元素求和。相乘时收缩共同物理指标并将键指标配对，故精确幂的键维数至多为 $2^{j_0}$，是 $L$ 的多项式。}
+
+\bi{Starting with $A_{j_0}=T_L^{j_0}$, set
+$A_{2j}=\mathcal P_D(A_j^2)$ and
+$e_j=\norm{A_j-T_L^j}_F/\lambda^j$.
+Expand the square around the exact power and use its operator norm
+$\lambda^j$. The perturbation before truncation in these units is at
+most $(2+e_j)e_j$. By Lemma~\ref{lem:tt} with reference $T_L^{2j}$,}
+{从 $A_{j_0}=T_L^{j_0}$ 开始，令 $A_{2j}=\mathcal P_D(A_j^2)$，$e_j=\norm{A_j-T_L^j}_F/\lambda^j$。在精确幂附近展开平方并用其算子范数 $\lambda^j$，则截断前的相对标度误差至多为 $(2+e_j)e_j$。以 $T_L^{2j}$ 为参考应用引理\ref{lem:tt}，得}
+\[
+ e_{2j}\le (1+\sqrt{L-1})(2+e_j)e_j+2\sqrt{L-1}\,\tau_D.
+\]
+\bi{While $e_j\le1$, induction bounds the error after $k$ squarings
+by $(8\sqrt L)^{k+1}\tau_D$. There are $O(\log L)$ squarings.
+Choose $r<1$ close enough to one that $c\gamma^2/2>1$.
+Then $\log\tau_D\le-(c\gamma^2/2)s+O(\sqrt{s})$.
+The extra $O(\log^2 L)$ in the log bound is $o(s)$, proving the
+induction condition and giving $e_u=o(\epsilon)$. Repeat for width
+$L+1$. Since $\norm{T_L^u}_F\ge\lambda^u$, the relative norm error is
+at most $e_u$. The error of its logarithm is at most $2e_u$ for
+$e_u\le1/2$, and the normalized vectors differ by at most $2e_u$.
+The two spin averages therefore differ by at most $4L_q e_u$.}
+{只要 $e_j\le1$，归纳可知经过 $k$ 次平方后的误差至多为 $(8\sqrt L)^{k+1}\tau_D$。共需 $O(\log L)$ 次平方。选 $r<1$ 充分接近一，使 $c\gamma^2/2>1$。则 $\log\tau_D\le-(c\gamma^2/2)s+O(\sqrt{s})$。对数界中额外的 $O(\log^2 L)$ 为 $o(s)$，这就保证归纳条件并得到 $e_u=o(\epsilon)$。对宽度 $L+1$ 重复此过程。由于 $\norm{T_L^u}_F\ge\lambda^u$，范数的相对误差至多为 $e_u$。当 $e_u\le1/2$ 时，对数误差至多为 $2e_u$，归一化向量之差的范数至多为 $2e_u$。故自旋平均之差至多为 $4L_q e_u$。}
+
+\bi{For large $s$ the initial polynomial dimension is below $D$.
+After squaring, the bond dimension is at most $D^2$.
+A right-to-left QR sweep makes each suffix an isometry. Hence the
+singular value truncations can be done on local matrices with
+both dimensions $O(D^2)$, by passing each residual to the next
+site. This costs $O(LD^6)$ per squaring and gives the claimed bound.}
+{当 $s$ 足够大时，初始多项式维数小于 $D$。平方后键维数至多为 $D^2$。先从右到左作 QR 分解使各后缀成为等距映射，即可在两维均为 $O(D^2)$ 的局部矩阵上作奇异值截断，把余下的部分传到下一点。每次平方代价为 $O(LD^6)$，得到所述总界。}
+\end{proof}
+
+\subsection{\bi{A test for an arbitrary strip vector}{任意条带向量的检验}}
+\begin{proposition}\label{prop:temple}
+\bi{Let $w$ be any nonzero real vector and $n\ge2$.
+In the notation of Proposition~\ref{prop:cylinder} put}
+{取任意非零实向量 $w$ 及 $n\ge2$。沿用命题\ref{prop:cylinder}的记号，令}
+\[
+ R_0=\frac{w^\top T_L w}{w^\top w},\quad
+ s_*^2=\frac{\norm{T_L w}^2}{\norm w^2}-R_0^2,\qquad
+ b_*=\min\left(X Z_{L,n}^{1/n},(Z_{L,n}-R_0^n)^{1/n}\right).
+\]
+\bi{If $R_0>b_*$ then}
+{若 $R_0>b_*$，则}
+\begin{align}
+ R_0\le\lambda_L&\le R_0+\frac{s_*^2}{R_0-b_*},&
+ \sin\angle(w,v)&\le\frac{s_*}{R_0-b_*},\label{eq:temple}\\
+ \left|M_L-\frac{w^\top O_i w}{w^\top w}\right|
+ &\le \frac{2L_q s_*}{R_0-b_*} .\nonumber
+\end{align}
+\end{proposition}
+\begin{proof}
+\bi{By \eqref{eq:gap-row}, $\lambda_2(T_L)\le X\lambda_L\le X Z_{L,n}^{1/n}$.
+Nonnegative eigenvalues and $\lambda_L\ge R_0$ give the other bound on
+$\lambda_2(T_L)$. At every eigenvalue $t$,
+$(\lambda_L-t)(t-b_*)\le0$. Average with the squared coordinates of
+$w/\norm w$ in an eigenbasis. The result is
+$(\lambda_L-R_0)(R_0-b_*)\le s_*^2$.
+On the orthogonal complement of $v$, $T_L-R_0 I$ has minimum
+stretch at least $R_0-b_*$. Its residual on $w/\norm w$ has norm
+$s_*$, proving the angle bound. The difference of the two unit-vector
+projectors has trace norm $2\sin\angle(w,v)$, since on their span
+the two eigenvalues are $\pm\sin\angle(w,v)$ and elsewhere it is zero.
+Pair with the symmetric part of $O_i$ to finish.}
+{由式\eqref{eq:gap-row}，$\lambda_2(T_L)\le X\lambda_L\le X Z_{L,n}^{1/n}$。由本征值非负及 $\lambda_L\ge R_0$ 得到 $\lambda_2(T_L)$ 的另一上界。在每个本征值 $t$ 上，$(\lambda_L-t)(t-b_*)\le0$。按 $w/\norm w$ 在本征基中的坐标平方取平均，得到 $(\lambda_L-R_0)(R_0-b_*)\le s_*^2$。在 $v$ 的正交补上，$T_L-R_0 I$ 的最小伸长率至少为 $R_0-b_*$。对 $w/\norm w$ 的残差范数为 $s_*$，故得角度界。两个单位向量投影之差的迹范数为 $2\sin\angle(w,v)$，因为在张成空间上非平行情形的两个本征值为 $\pm\sin\angle(w,v)$，在其余空间为零。与 $O_i$ 的对称部分配对即得最后一式。}
+\end{proof}
+
+\bi{Compute $Z_{L,n}$ in the transverse direction using columns of $n$
+bits, with plus columns at both ends. Inserting a column applies $n$
+single-bit bond matrices and a diagonal operator counting the vertical
+disagreements, including the periodic bond, and its field term.
+This costs $O(Ln2^n)$ operations. By \eqref{eq:gap-row},
+$X Z_{L,n}^{1/n}/\lambda_L\le X\exp(2L X^n/(n(1-X)))$.
+For fixed $X<1$ a sufficiently large multiple of $\log(L+1)$ for $n$
+makes this less than $(1+X)/2$. A poor candidate may still fail
+$R_0>b_*$.}
+{沿横向计算 $Z_{L,n}$，每列含 $n$ 个位，两端接全正列。插入一列时，先作用 $n$ 个单点键矩阵，再用对角矩阵计竖直异号键及场项，其中包含周期键。运算量为 $O(Ln2^n)$。由式\eqref{eq:gap-row}，$X Z_{L,n}^{1/n}/\lambda_L\le X\exp(2L X^n/(n(1-X)))$。固定 $X<1$，取 $n$ 为 $\log(L+1)$ 的充分大倍数即可使上界小于 $(1+X)/2$。若候选质量差，仍可能无法通过 $R_0>b_*$ 的检验。}

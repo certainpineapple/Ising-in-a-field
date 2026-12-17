@@ -6,8 +6,8 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 6 |
-| Pending treatment / 待整理 | 293 |
+| Derivation in manuscript / 已收入推导 | 9 |
+| Pending treatment / 待整理 | 290 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -223,9 +223,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 166 | 有场正方晶格角转移矩阵的全部外幂首项 | Derivation in manuscript / 已收入推导 | [lem:cut](paper/sections/cuts.tex#L30) [thm:grades](paper/sections/cuts.tex#L129) [app:corners](paper/appendices/reproducibility.tex#L53) All exterior powers, ties and leading coefficients at fixed size. / 有限尺寸的全部外幂、同阶并列与首项。 |
 | 167 | 固定非零实场下的角谱上界和中心磁化误差 | Derivation in manuscript / 已收入推导 | [lem:odd-count](paper/sections/cuts.tex#L90) [lem:root](paper/sections/cones.tex#L19) [thm:corner-upper](paper/sections/cones.tex#L76) [prop:central](paper/sections/cones.tex#L265) Analytic traces, determinant limit, ordered spectra and truncation errors for exact eigenpairs. / 解析迹、行列式极限、有序谱与精确本征对的截断误差。 |
 | 168 | 每个非零场的角谱下界 | Derivation in manuscript / 已收入推导 | [thm:corner-lower](paper/sections/cones.tex#L129) [eq:two-sided](paper/sections/cones.tex#L138) [cor:schmidt](paper/sections/cones.tex#L210) Half-corner conjugation and required Schmidt rank at fixed nonzero field. / 半角共轭和固定非零场的 Schmidt 秩界。 |
-| 169 | 整个行转移幂的张量列分解 | Pending treatment / 待整理 |   |
-| 170 | 逐次平方的先验界与整数残差核验 | Pending treatment / 待整理 |   |
-| 171 | 单条边界向量的全部切割与主本征值核验 | Pending treatment / 待整理 |   |
+| 169 | 整个行转移幂的张量列分解 | Derivation in manuscript / 已收入推导 | [thm:row-cuts](paper/sections/rows.tex#L29) [eq:two-ports](paper/sections/rows.tex#L33) [eq:log-tail](paper/sections/cones.tex#L226) Two-edge cut and relative Frobenius tails for whole powers. / 整个转移幂的双开口切割与相对 Frobenius 余项。 |
+| 170 | 逐次平方的先验界与整数残差核验 | Derivation in manuscript / 已收入推导 | [prop:cylinder](paper/sections/rows.tex#L136) [lem:tt](paper/sections/rows.tex#L231) [thm:doubling](paper/sections/rows.tex#L262) [eq:residual](paper/appendices/transfer.tex#L17) [app:transfer](paper/appendices/transfer.tex#L1) Cylinder corrections, constructive rank bound, residual arithmetic and two enclosures. / 圆柱误差、可构造的秩界、残差算术及两组区间。 |
+| 171 | 单条边界向量的全部切割与主本征值核验 | Derivation in manuscript / 已收入推导 | [eq:one-port](paper/sections/rows.tex#L35) [eq:gap-row](paper/sections/rows.tex#L147) [eq:strip-tail](paper/sections/rows.tex#L143) [prop:temple](paper/sections/rows.tex#L321) [app:transfer](paper/appendices/transfer.tex#L1) Perron vector tails, spectral exclusion, Schwarz bound and four enclosures. / 主向量尾界、次本征值排除、Schwarz 界及四组区间。 |
 | 172 | 用一个固定线性映射的完全有界范数表示压强 | Pending treatment / 待整理 |   |
 | 173 | 从同一外场的两个矩阵直接求磁化 | Pending treatment / 待整理 |   |
 | 174 | 完全有界范数的每一级放大都严格增长 | Pending treatment / 待整理 |   |

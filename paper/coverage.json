@@ -27,6 +27,37 @@
     ],
     "scope": "Half-corner conjugation and required Schmidt rank at fixed nonzero field. / 半角共轭和固定非零场的 Schmidt 秩界。"
   },
+  "169": {
+    "state": "integrated",
+    "targets": [
+      "thm:row-cuts",
+      "eq:two-ports",
+      "eq:log-tail"
+    ],
+    "scope": "Two-edge cut and relative Frobenius tails for whole powers. / 整个转移幂的双开口切割与相对 Frobenius 余项。"
+  },
+  "170": {
+    "state": "integrated",
+    "targets": [
+      "prop:cylinder",
+      "lem:tt",
+      "thm:doubling",
+      "eq:residual",
+      "app:transfer"
+    ],
+    "scope": "Cylinder corrections, constructive rank bound, residual arithmetic and two enclosures. / 圆柱误差、可构造的秩界、残差算术及两组区间。"
+  },
+  "171": {
+    "state": "integrated",
+    "targets": [
+      "eq:one-port",
+      "eq:gap-row",
+      "eq:strip-tail",
+      "prop:temple",
+      "app:transfer"
+    ],
+    "scope": "Perron vector tails, spectral exclusion, Schwarz bound and four enclosures. / 主向量尾界、次本征值排除、Schwarz 界及四组区间。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

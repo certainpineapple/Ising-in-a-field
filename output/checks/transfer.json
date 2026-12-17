@@ -1,0 +1,286 @@
+[
+  {
+    "method": "square",
+    "width": 31,
+    "q": "3/5",
+    "X": "1/10",
+    "rank": 6,
+    "steps": 4,
+    "period": 0,
+    "bits": 480,
+    "p": {
+      "lower": "1.675619873544498245409509",
+      "upper": "1.675619873571509477070459",
+      "width_upper": "0.000000000027011231660949"
+    },
+    "M": {
+      "lower": "0.971852008902764980676281",
+      "upper": "0.971852009438232315947505",
+      "width_upper": "0.000000000535467335271224"
+    },
+    "file": "data/transfer/square-1.json.gz",
+    "sha256": "bf86ccdcd362e166e207101aac5d989c06e99d12b01ea823e34b8ff9c5eb49a1",
+    "checks": {
+      "31": [
+        {
+          "power": 2,
+          "residual_relative_upper": "0.000000000000002856010036",
+          "error_relative_upper": "0.000000000000002856010036"
+        },
+        {
+          "power": 4,
+          "residual_relative_upper": "0.000000000026185785800262",
+          "error_relative_upper": "0.000000000026191497874960"
+        },
+        {
+          "power": 8,
+          "residual_relative_upper": "0.000000000000775800677331",
+          "error_relative_upper": "0.000000000053158796428093"
+        },
+        {
+          "power": 16,
+          "residual_relative_upper": "0.000000000000775696417457",
+          "error_relative_upper": "0.000000000107093289276467"
+        }
+      ],
+      "32": [
+        {
+          "power": 2,
+          "residual_relative_upper": "0.000000000000002222048627",
+          "error_relative_upper": "0.000000000000002222048627"
+        },
+        {
+          "power": 4,
+          "residual_relative_upper": "0.000000000026652503578622",
+          "error_relative_upper": "0.000000000026656947719754"
+        },
+        {
+          "power": 8,
+          "residual_relative_upper": "0.000000000000789624963029",
+          "error_relative_upper": "0.000000000054103520403413"
+        },
+        {
+          "power": 16,
+          "residual_relative_upper": "0.000000000000789523201367",
+          "error_relative_upper": "0.000000000108996564011120"
+        }
+      ]
+    }
+  },
+  {
+    "method": "square",
+    "width": 127,
+    "q": "3/5",
+    "X": "9/10",
+    "rank": 4,
+    "steps": 6,
+    "period": 0,
+    "bits": 1100,
+    "p": {
+      "lower": "0.765283494891541528983523",
+      "upper": "0.771268332397353384929916",
+      "width_upper": "0.005984837505811855946393"
+    },
+    "M": {
+      "lower": "-0.055286323323546917657885",
+      "upper": "0.510395207356178286098131",
+      "width_upper": "0.565681530679725203756015"
+    },
+    "file": "data/transfer/square-2.json.gz",
+    "sha256": "fb0ae03b2a8df41cbe8acb28c03abaf2f68f6f601cf0fd96ae9edbd429a7d553",
+    "checks": {
+      "127": [
+        {
+          "power": 2,
+          "residual_relative_upper": "0.000000000000003837077198",
+          "error_relative_upper": "0.000000000000003837077198"
+        },
+        {
+          "power": 4,
+          "residual_relative_upper": "0.005201719292972412755036",
+          "error_relative_upper": "0.005201719292989281840382"
+        },
+        {
+          "power": 8,
+          "residual_relative_upper": "0.000759346000140117717067",
+          "error_relative_upper": "0.011324274323726564300888"
+        },
+        {
+          "power": 16,
+          "residual_relative_upper": "0.000000960433054069395135",
+          "error_relative_upper": "0.022777870458265070728939"
+        },
+        {
+          "power": 32,
+          "residual_relative_upper": "0.000000000000293332071936",
+          "error_relative_upper": "0.046074572299489241346758"
+        },
+        {
+          "power": 64,
+          "residual_relative_upper": "0.000000000000004211937598",
+          "error_relative_upper": "0.094272010811563307676770"
+        }
+      ],
+      "128": [
+        {
+          "power": 2,
+          "residual_relative_upper": "0.000000000000003939640723",
+          "error_relative_upper": "0.000000000000003939640723"
+        },
+        {
+          "power": 4,
+          "residual_relative_upper": "0.005223060032290388263675",
+          "error_relative_upper": "0.005223060032307817652051"
+        },
+        {
+          "power": 8,
+          "residual_relative_upper": "0.000762484107221737207900",
+          "error_relative_upper": "0.011371968831117470634045"
+        },
+        {
+          "power": 16,
+          "residual_relative_upper": "0.000000964449808482502936",
+          "error_relative_upper": "0.022874347500934364959455"
+        },
+        {
+          "power": 32,
+          "residual_relative_upper": "0.000000000000297262866922",
+          "error_relative_upper": "0.046271930775811251843011"
+        },
+        {
+          "power": 64,
+          "residual_relative_upper": "0.000000000000003480556320",
+          "error_relative_upper": "0.094684953129347476946793"
+        }
+      ]
+    }
+  },
+  {
+    "method": "strip",
+    "width": 127,
+    "q": "3/5",
+    "X": "9/10",
+    "rank": 4,
+    "steps": 30,
+    "period": 6,
+    "bits": 1024,
+    "p": {
+      "lower": "0.768273443789753655788772",
+      "upper": "0.768279671842582954730478",
+      "width_upper": "0.000006228052829298941705"
+    },
+    "M": {
+      "lower": "0.222739692833326010523760",
+      "upper": "0.232371865058394499193133",
+      "width_upper": "0.009632172225068488669372"
+    },
+    "file": "data/transfer/strip-3.json.gz",
+    "sha256": "454cb9bab30eb93f4cdd6e6a7918f016a6faf18852b511f8deb4ff55f0a4bfd0",
+    "checks": {
+      "127": {
+        "residual_over_R_upper": "0.000014117534801578106826",
+        "second_bound_over_R_upper": "0.682361785263117376510888"
+      },
+      "128": {
+        "residual_over_R_upper": "0.000014177042684789543954",
+        "second_bound_over_R_upper": "0.683318982418249309453395"
+      }
+    }
+  },
+  {
+    "method": "strip",
+    "width": 255,
+    "q": "3/5",
+    "X": "9/10",
+    "rank": 6,
+    "steps": 42,
+    "period": 8,
+    "bits": 1792,
+    "p": {
+      "lower": "0.768276557810063768115435",
+      "upper": "0.768276557818735191521661",
+      "width_upper": "0.000000000008671423406226"
+    },
+    "M": {
+      "lower": "0.227549567857209430090414",
+      "upper": "0.227561989951262821077053",
+      "width_upper": "0.000012422094053390986638"
+    },
+    "file": "data/transfer/strip-4.json.gz",
+    "sha256": "df6935eb552a3873d1cee87f24031677807421fd4b66acd54aae4e9f3c1e95c3",
+    "checks": {
+      "255": {
+        "residual_over_R_upper": "0.000000095019897927919627",
+        "second_bound_over_R_upper": "0.634945687642263978906646"
+      },
+      "256": {
+        "residual_over_R_upper": "0.000000095215144730765229",
+        "second_bound_over_R_upper": "0.635264771546631697401130"
+      }
+    }
+  },
+  {
+    "method": "strip",
+    "width": 355,
+    "q": "3/5",
+    "X": "9/10",
+    "rank": 8,
+    "steps": 46,
+    "period": 8,
+    "bits": 2560,
+    "p": {
+      "lower": "0.768276557814399111043040",
+      "upper": "0.768276557814399806530619",
+      "width_upper": "0.000000000000000695487579"
+    },
+    "M": {
+      "lower": "0.227555684567832558439848",
+      "upper": "0.227555873240638237434912",
+      "width_upper": "0.000000188672805678995063"
+    },
+    "file": "data/transfer/strip-5.json.gz",
+    "sha256": "88fcba14d2f38e2901ebba76d375d614b588659b585743837ab9ae37a618d5dd",
+    "checks": {
+      "355": {
+        "residual_over_R_upper": "0.000000008866637809645576",
+        "second_bound_over_R_upper": "0.662504481051099159282111"
+      },
+      "356": {
+        "residual_over_R_upper": "0.000000008879557405221750",
+        "second_bound_over_R_upper": "0.662744063435102177358123"
+      }
+    }
+  },
+  {
+    "method": "strip",
+    "width": 255,
+    "q": "5/13",
+    "X": "9/10",
+    "rank": 8,
+    "steps": 46,
+    "period": 8,
+    "bits": 2048,
+    "p": {
+      "lower": "1.035136332078208891641953",
+      "upper": "1.035136332086832308684078",
+      "width_upper": "0.000000000008623417042124"
+    },
+    "M": {
+      "lower": "0.916398222857062257867782",
+      "upper": "0.916409529636756752653802",
+      "width_upper": "0.000011306779694494786019"
+    },
+    "file": "data/transfer/strip-6.json.gz",
+    "sha256": "72592f72e41a45aa860d88598758eed3caf7e0e499b9fa0e9f7e586b64e34ae4",
+    "checks": {
+      "255": {
+        "residual_over_R_upper": "0.000000018376850126111123",
+        "second_bound_over_R_upper": "0.572174686870248576161173"
+      },
+      "256": {
+        "residual_over_R_upper": "0.000000018414811672191344",
+        "second_bound_over_R_upper": "0.572462415645562468422116"
+      }
+    }
+  }
+]

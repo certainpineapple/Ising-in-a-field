@@ -1,0 +1,111 @@
+\section{\bi{Verifying rational row tensors}{有理数行张量的核验}}\label{app:transfer}
+\bi{A proposed tensor is stored as integer arrays, one per column,
+each with its own positive denominator. The script
+\texttt{scripts/check\_transfer.py} can construct proposals by floating
+point QR and singular value decompositions. Its default operation
+reads the stored arrays and uses only integer and rational operations
+to recompute the enclosures.}
+{一份候选张量由每列的整数数组及各自的正分母存储。脚本 \texttt{scripts/check\_transfer.py} 可用浮点 QR 与奇异值分解构造候选。默认操作读取已保存的数组，只使用整数与有理数运算重算区间。}
+
+\subsection{\bi{The residual of a square}{平方残差}}
+\bi{Suppose $A$ approximates $2^{-a}T_L^u$ within absolute Frobenius
+error $e$. For any proposed $C$ let $f=2^k>0$ and
+$\Delta=\norm{C-A^2/f}_F$. Then}
+{若 $A$ 以 Frobenius 范数绝对误差 $e$ 近似 $2^{-a}T_L^u$，对任意候选 $C$，令 $f=2^k>0$、$\Delta=\norm{C-A^2/f}_F$。则}
+\begin{align}
+ \norm{C-2^{-(2a+k)}T_L^{2u}}_F
+ &\le\Delta+(2\norm A_F+e)e/f,\label{eq:residual}\\
+ \Delta^2&=\norm C_F^2+f^{-2}\norm{A^2}_F^2-2f^{-1}\langle A^2,C\rangle_F .
+ \nonumber
+\end{align}
+\bi{Expand the exact square as $(A+E)^2$ with $\norm E_F\le e$ and
+use submultiplicativity on the three error terms. The second line is
+the inner product expansion, so no assumption on the way $C$ was
+chosen is needed. Start with the exact row, error zero and $a=0$.
+At each step use the new right side as error and $2a+k$ as exponent.
+If $\zeta=e/\norm A_F<1$ at the last step, then}
+{将精确平方写成 $(A+E)^2$，其中 $\norm E_F\le e$，对三个误差项使用次乘性。第二式直接展开内积得到，因而无需假设 $C$ 的具体选法。从精确行、误差零和 $a=0$ 开始。每步将新的右端作为误差，以 $2a+k$ 作为尺度指数。若最后一步有 $\zeta=e/\norm A_F<1$，则}
+\[
+ 2^{2a}(\norm A_F-e)^2\le Z_{L,2u}\le 2^{2a}(\norm A_F+e)^2.
+\]
+\bi{The distance from $A$ to the line through the true power is at most
+$e$. Thus the sine of their angle is at most $\zeta$. The projector
+argument of Proposition~\ref{prop:temple} adds at most $2L_q\zeta$ to
+the spin error. Combine two widths by \eqref{eq:cyl-tail}. For the
+one-vector method apply \eqref{eq:temple} and \eqref{eq:strip-tail}
+instead, rejecting any case in which the certified gap is not positive.}
+{从 $A$ 到真实幂张成直线的距离至多为 $e$，故夹角正弦至多为 $\zeta$。命题\ref{prop:temple}的投影论证表明自旋误差至多再加 $2L_q\zeta$。用式\eqref{eq:cyl-tail}合并两个宽度。单向量方法则用式\eqref{eq:temple}和式\eqref{eq:strip-tail}，若谱隙下界不为正就拒绝该次核验。}
+
+\subsection{\bi{Rounding and scalar functions}{舍入与标量函数}}
+\bi{At one column, with local integer arrays $U_p,V_p$ and denominators
+$d_U,d_V$, the inner-product environment is updated by}
+{在一列上，记局部整数数组为 $U_p,V_p$，分母为 $d_U,d_V$，则内积的中间矩阵按下式更新}
+\[
+ M\longmapsto (d_Ud_V)^{-1}\sum_p U_p^\top M V_p .
+\]
+\bi{Start with the scalar one and finish with a scalar. The physical
+index $p$ has two or four values. On a grid of spacing $2^{-b}$,
+round each entry to a nearest grid point. If the previous entrywise
+error was at most $E$ grid units, take}
+{以标量一开始，最后得到标量。物理指标 $p$ 有两个或四个取值。在间距 $2^{-b}$ 的网格上，将每个元素舍入到最近网格点。若此前逐元素误差至多为 $E$ 个网格单位，则新误差单位数可取}
+\[
+ 1+\left\lceil\frac{E\sum_p\norm{U_p}_1\norm{V_p}_1}{d_Ud_V}\right\rceil .
+\]
+\bi{This follows by taking absolute column sums on both sides of
+each perturbed entry. The added unit bounds the new rounding.
+Using intervals on all three inner products in \eqref{eq:residual}
+retains the error even under cancellation. For $\sqrt y$, $y\ge0$,
+let $j$ be the integer square root of $\lfloor 2^{2b}y\rfloor$.
+Then $j2^{-b}\le\sqrt y<(j+1)2^{-b}$. For a higher positive root the
+checker bisects integers on a dyadic grid, comparing the powered
+candidate to the input by clearing denominators.}
+{这个式子来自对中间误差两侧分别取最大绝对列和。新增加的一个单位控制本步舍入。在式\eqref{eq:residual}的三个内积上都用区间，即使出现相消仍保留误差。对 $y\ge0$，若 $j$ 为 $\lfloor 2^{2b}y\rfloor$ 的整数平方根，则 $j2^{-b}\le\sqrt y<(j+1)2^{-b}$。对更高次正根，核验器在二进网格上作整数二分，清除分母比较候选的幂和输入。}
+
+\bi{For logarithms use reciprocation to reduce to $y\ge1$, then write
+$y=2^k z$, $1\le z<2$. Rounding $z$ down to $z_0\ge1$ within one
+grid step changes its logarithm by at most that step, by the derivative
+bound. For $t=(z_0-1)/(z_0+1)$ and separately $t=1/3$ for $\log 2$,}
+{计算对数时先用倒数化为 $y\ge1$，再写 $y=2^k z$，$1\le z<2$。向下舍入到距离在一个网格单位内的 $z_0\ge1$，由导数界，对数至多改变该距离。取 $t=(z_0-1)/(z_0+1)$，计算 $\log2$ 时另取 $t=1/3$，有}
+\[
+ 0\le\log\frac{1+t}{1-t}
+ -2\sum_{j=0}^{m-1}\frac{t^{2j+1}}{2j+1}
+ \le\frac{2t^{2m+1}}{(2m+1)(1-t^2)} .
+\]
+\bi{Integrate the geometric series for $2/(1-t^2)$ and bound all
+remaining denominators by the first omitted one. All printed endpoints
+are rounded outwards.}
+{将 $2/(1-t^2)$ 的几何级数积分，并将余项中的分母统一以第一个遗漏的分母作下界。所有打印的区间端点均向外舍入。}
+
+\subsection{\bi{Six enclosures}{六组包围区间}}
+\bi{In the table, the squaring method uses $j$ squarings with
+$n=2^{j+1}$, and the vector method uses $j$ proposal iterations with
+short period $n$. Each uses widths $L,L+1$. The last two columns
+are upper bounds on interval lengths.}
+{表中平方方法作 $j$ 次平方，$n=2^{j+1}$。向量方法作 $j$ 次候选迭代，检验周期为 $n$。各组都用宽度 $L,L+1$。末两列为区间全宽上界。}
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccrr@{}}
+\toprule
+\bi{Method}{方法}&$q$&$X$&$L$&$D$&$j$&$n$&$b$&$\Delta p$&$\Delta M$\\
+\midrule
+\bi{Square}{平方}&3/5&1/10&31&6&4&32&480&$2.71\,10^{-11}$&$5.36\,10^{-10}$\\
+\bi{Square}{平方}&3/5&9/10&127&4&6&128&1100&$0.00599$&$0.566$\\
+\bi{Vector}{向量}&3/5&9/10&127&4&30&6&1024&$6.23\,10^{-6}$&$0.00964$\\
+\bi{Vector}{向量}&3/5&9/10&255&6&42&8&1792&$8.68\,10^{-12}$&$1.25\,10^{-5}$\\
+\bi{Vector}{向量}&3/5&9/10&355&8&46&8&2560&$6.96\,10^{-16}$&$1.89\,10^{-7}$\\
+\bi{Vector}{向量}&5/13&9/10&255&8&46&8&2048&$8.63\,10^{-12}$&$1.14\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{For the fifth witness, in the dimensionless normalization of
+\eqref{eq:variables}, this gives}
+{对第五组候选，按式\eqref{eq:variables}的无量纲归一化，得到}
+\[
+ \begin{aligned}
+ 0.76827655781439911&<p<0.76827655781439981,\\
+ 0.22755568456783&<M<0.22755587324064 .
+ \end{aligned}
+\]
+\bi{These are statements about specific stored witnesses. Different
+floating point proposals may give different interval lengths.}
+{这些区间对应已保存的特定候选。不同的浮点候选可能得到不同的区间宽度。}

@@ -23,6 +23,9 @@ obstructions. The project does not claim a closed-form solution of the general f
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
+- [Row transfer](paper/sections/rows.tex) bounds every cut of a matrix power or a strip
+  eigenvector. The [certificate appendix](paper/appendices/transfer.tex) explains how to
+  verify the [six pressure and magnetization intervals](output/checks/transfer.json).
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
@@ -33,5 +36,7 @@ obstructions. The project does not claim a closed-form solution of the general f
 [中文论文](output/pdf/paper-zh.pdf)与[英文论文](output/pdf/paper-en.pdf)共用一套 TeX 源文件。当前正文给出台阶边界的解析选解、逐阶停止规则，以及以压强反演求实场状态方程的证明。计算附录区分直接枚举、有限阶递推和两份数据表之间的恒等式核验。
 
 本项目研究正方晶格最近邻铁磁模型的压强、磁化与响应函数。中心问题是怎样从局部数据出发，在一般非零均匀外场下求得具有误差控制的热力学量。[角子式的消失阶](paper/sections/cuts.tex)给出[矩形双向压缩算法](paper/sections/sweep.tex)的维数界。[实场下的角谱](paper/sections/cones.tex)一节给出上下界及中心磁化的误差。
+
+[行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[六组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 
 [研究记录对照表](RECORDS.md)覆盖全部 299 份原始记录。论文和附录按数学问题组织。每项结论以正文写明的量词、假设和证明为准。尚待整理的记录不作为已证明的结果。项目没有宣称已经得到一般有场问题的闭式解。

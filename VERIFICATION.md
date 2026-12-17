@@ -63,6 +63,31 @@ The [corner report](output/checks/corners.json) records these comparisons.
   degrees 3, 5, 7 and 9. With modulus 1000003, t = 8 and 12 gave pressure coefficients through
   orders 15 and 23 with largest retained dimensions 3 and 5. These ranks refer to these runs.
 
+## Rational witnesses for real fields
+
+~~~sh
+python scripts/test_rows.py -v
+python scripts/check_transfer.py
+~~~
+
+All five small tests passed, including dense row powers, direct trace comparisons, interval
+containment and rejection of a poor trial vector. The small Perron reference uses floating
+point diagonalization and is a consistency check. The [six certificates](output/checks/transfer.json)
+were generated and then verified in a separate invocation from the saved [integer arrays](data/transfer).
+The checker requires NumPy, loads the compressed JSON without pickle and rejects invalid
+shapes or nonintegral tensors. Each array is accompanied by its own positive denominator.
+The checker recalculates residuals, the error of arithmetic, the finite-size correction
+and outward decimal bounds. It compares all entries and the SHA-256 of the witness with
+the stored report. The underlying hypotheses are in the [row section](paper/sections/rows.tex).
+
+Use `python scripts/check_transfer.py --case 5` to check the narrowest pressure interval.
+The optional `--generate` replaces all six files and the report with new numerical proposals.
+It is unnecessary for checking the published witnesses. Their layout is an ordered list
+of candidate chains for width L and then L+1. Within a chain the arrays have indices
+(left bond, upper bit, lower bit, right bond), with lower dimension one for a vector.
+Every displayed bound refers to the stored data. A different SVD library may return
+different witnesses.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `f77ab5d` rebuilt both editions and passed the concordance,
@@ -89,5 +114,7 @@ mathematical correctness of a proof.
 先用 XeLaTeX 和 BibTeX 编译，再比较两版的全部标签与文献编号。算术核验使用 Python 标准库，可在不编译的情况下运行。矩形直接枚举覆盖四阶，启用与关闭间隙分解时的三组有理数比较覆盖九阶。另在 Y = 9/25 处精确复算到十三阶，并在模 1000003 下复算到十七阶。两张表之间的多项式恒等式已检验至四十六阶。该项测试把压强表作为输入，不能由此推出已经从晶格独立复算了四十六阶。
 
 角矩阵程序另需 NumPy。对边长一至八的角，核对了切割的边缘分布和 510 个主元余数。两组参数下分别对 12 张拼合图作构型枚举，核对带根分子与配分函数。非均匀矩形使用全部 65,536 个构型复算。另在模 1000003 下用双向扫描检验到 23 阶。独立检出版本 `f77ab5d` 后，两版 PDF 重新编译所得文件与仓库文件字节不同，以长边 980 像素逐页渲染比较一致。
+
+行转移的小尺寸测试共五项，均通过。六份证书在生成后又从压缩的整数数组独立读取并核验。默认命令不调用浮点分解。可用 `python scripts/check_transfer.py --case 5` 单独核验压强区间最窄的一组。参数 `--generate` 会用新候选替换六份数组和报告，复核已有结果无需使用。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
