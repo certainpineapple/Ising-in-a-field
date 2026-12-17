@@ -1,4 +1,14 @@
 {
+  "2": {
+    "state": "integrated",
+    "targets": [
+      "thm:mixed",
+      "lem:mixed-linear",
+      "eq:mixed-stable",
+      "eq:mixed-truncate"
+    ],
+    "scope": "Algebraic independence of isotropic mixed pressure derivatives from the growing area band and logarithmic monodromy. / 用增长的面积带与对数绕行证明各向同性压强混合导数的代数独立性。"
+  },
   "35": {
     "state": "partial",
     "targets": [
@@ -1084,6 +1094,14 @@
       "eq:loop-correct"
     ],
     "scope": "Exact finite-length cancellation and weighted minors for the loop transfer, with reduced scalar precision and a seventh-order comparison. / 环转移的有限长度相消及带权子式，含双向截断与七阶比较。"
+  },
+  "268": {
+    "state": "integrated",
+    "targets": [
+      "thm:mixed-specialize",
+      "prop:loop-independence"
+    ],
+    "scope": "Mixed derivatives restricted at transcendental exponential parameters and loop germs at fixed positive w. No conclusion at the critical specialization. / 指数参数超越时的混合导数特化及固定正 w 的环展开函数芽，临界特化未判定。"
   },
   "299": {
     "state": "integrated",

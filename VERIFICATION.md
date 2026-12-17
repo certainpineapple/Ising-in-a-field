@@ -1057,6 +1057,11 @@ loop tests, full regeneration of the nine-order table and the field report.
 All 256 English and 247 Chinese pages matched when rendered, with 912 shared
 labels and 56 references.
 
+A separate checkout of `1b76f69` passed both builds, the concordance,
+eleven loop tests, the 450-entry coordinate comparison and the seventh-order
+sweep. All 261 English and 252 Chinese pages matched when rendered. The two
+editions had 928 common labels and 56 bibliography entries.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1208,5 +1213,7 @@ mathematical correctness of a proof.
 独立检出 `c7e70e6` 后通过两份编译、记录对照、十二项测试及八阶分方向整表重建。英文 243 页与中文 234 页逐页渲染一致，共有 864 个标签和 53 条参考文献。
 
 独立检出 `86afaa4` 后通过两份编译、记录对照、七项测试、九阶环表重建与场区间复算。英文 256 页和中文 247 页逐页渲染一致，两版共有 912 个标签和 56 条参考文献。
+
+独立检出 `1b76f69` 后通过两份编译、记录对照、十一项测试、450 个位置的代换比较和七阶扫描。英文 261 页与中文 252 页逐页渲染一致，共有 928 个标签和 56 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

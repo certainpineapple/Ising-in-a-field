@@ -109,6 +109,16 @@ tracking the sign of the zero mode across the transition in the proof.
 
 [Luo and Tian, equations (29)–(34)](https://arxiv.org/pdf/2611.08033#page=5) give the leading even half-perimeter coefficients. Their [absolute cluster bound (47)](https://arxiv.org/pdf/2611.08033#page=7) is an external input to the analytic remainder estimate for the reversed polynomials. The two-direction coefficient identities have finite proofs in the manuscript. For the perimeter-constrained polygon problem see [Prellberg and Owczarek, Corollary 2.3](https://arxiv.org/pdf/cond-mat/9809156#page=6). The differential result at fixed field in the isotropic model in [Luo and Tian](https://arxiv.org/abs/2611.08033) should be distinguished from the independent-coupling argument here.
 
+On the isotropic square lattice, [Luo and Tian on droplets](https://arxiv.org/abs/2610.20569)
+and [their fixed-field theorem](https://arxiv.org/pdf/2611.08033#page=4)
+address differential transcendence in the coupling. The manuscript also
+examines joint relations after taking mixed derivatives. Compare the
+linearization and degree arguments in [Li, Li, Qi and Sun, Section 2.4](https://arxiv.org/pdf/2612.02396#page=8)
+and [Lemma 3.7](https://arxiv.org/pdf/2612.02396#page=17) for a three-dimensional
+model. For real analyticity use [Ott, Corollary 1.4](https://arxiv.org/pdf/1905.12928#page=5).
+The example with algebraic positive coupling uses Lindemann's theorem,
+as stated in [Popescu, Corollary 3.2](https://arxiv.org/pdf/2306.14352#page=16).
+
 The removal of degree-one vertices is the generalized-loop expansion of
 [Chertkov and Chernyak](https://arxiv.org/pdf/cond-mat/0601487#page=2).
 The polynomial vertex weights specialize [Watanabe and Fukumizu, Theorem 3](https://arxiv.org/pdf/0808.1155#page=11).
@@ -163,6 +173,8 @@ Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 L
 方向逆关联长度的存在性和正性见 [Ott 定理 1.2](https://arxiv.org/pdf/1810.06869#page=2)。二重覆盖展开、实场比较和两种不同的系数问题见 [Watanabe 定理 4.2、6.9 及第 12 节](https://arxiv.org/pdf/2612.02542#page=135)。比值证明适用于二重覆盖的复合，单点推论有负圈限制。环面估计采用 [Ivashkevich、Izmailian 与 Hu 式 (3)–(5)](https://arxiv.org/pdf/cond-mat/0102470#page=3)，文内给出跨越临界点时的零频符号选择。
 
 [Luo 与 Tian 式 (29)–(34)](https://arxiv.org/pdf/2611.08033#page=5) 给出偶数半周长的首段系数。倒序多项式的解析余项估计采用该文的[绝对团权上界 (47)](https://arxiv.org/pdf/2611.08033#page=7)。分方向系数恒等式在文内有有限证明。固定周长的多边形问题见 [Prellberg 与 Owczarek 推论 2.3](https://arxiv.org/pdf/cond-mat/9809156#page=6)。[Luo 与 Tian](https://arxiv.org/abs/2611.08033) 对固定外场各向同性模型的微分结论与本稿的独立耦合论证适用范围不同。
+
+各向同性方格上的[液滴论证](https://arxiv.org/abs/2610.20569)及[固定非零场定理](https://arxiv.org/pdf/2611.08033#page=4)见 Luo 与 Tian。本文还考察混合求导后的联合关系。三维模型的线性化及次数比较可参照 Li、Li、Qi 与 Sun 的[第 2.4 节](https://arxiv.org/pdf/2612.02396#page=8)及[引理 3.7](https://arxiv.org/pdf/2612.02396#page=17)。实解析性用 [Ott 推论 1.4](https://arxiv.org/pdf/1905.12928#page=5)。正代数耦合的例子用 Lindemann 定理，参见 [Popescu 推论 3.2](https://arxiv.org/pdf/2306.14352#page=16)。
 
 去掉度一顶点的广义环展开见 [Chertkov 与 Chernyak](https://arxiv.org/pdf/cond-mat/0601487#page=2)。多项式顶点权是 [Watanabe 与 Fukumizu 定理 3](https://arxiv.org/pdf/0808.1155#page=11) 的特例。间隙坐标中的零动量乘积特征向量见 [Fischbacher 与 Stolz 第 5 节及式 (5.48)](https://arxiv.org/pdf/1309.1858#page=19)。文中按所用归一化直接推导回返权。
 

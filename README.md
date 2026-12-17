@@ -96,6 +96,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   A separate [component expansion](paper/sections/components.tex) controls
   omitted large connected sets. See [conditional claims and corrections](DEPENDENCIES.md)
   for the precise dependencies of the stronger critical statements.
+- [Mixed derivatives at equal couplings](paper/sections/mixed_derivatives.tex)
+  use a growing band of low-temperature coefficients. The line restrictions
+  apply when the fixed exponential parameter is transcendental. They leave
+  the critical-temperature specialization undecided.
 - [Numerator constraints](paper/sections/numerator_freedom.tex) quantify
   what remains undetermined by specified leading terms. The
   [loop sweep](paper/sections/loop_sweep.tex) uses finite rectangles
@@ -226,6 +230,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
 
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
+
+[各向同性压强混合导数](paper/sections/mixed_derivatives.tex)的证明使用一整段低温系数。固定一个参数的推论要求相应指数参数超越，临界温度的特化未由此判定。
 
 [分子约束](paper/sections/numerator_freedom.tex)计算给定极点首项等数据后还剩多少自由系数。[环展开的有限长度相消](paper/sections/loop_sweep.tex)给出关于阶数的二次长度上界。
 
