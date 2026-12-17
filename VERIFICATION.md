@@ -41,6 +41,35 @@ The two tables originate in finite-strip calculations and a subsequent inversion
 The tests above only derive the indicated lower orders independently from the lattice.
 The [inverse data](data/inverse46.json) are checked by substitution into the equation of state.
 
+## Corners and row compression
+
+The following check requires NumPy, tested with version 1.26.4. Use ordinary Python without
+optimization because some of the finite checks use assertions.
+
+~~~sh
+python scripts/check_corners.py
+~~~
+
+The [corner report](output/checks/corners.json) records these comparisons.
+
+- All supported paths and their layer marginals passed at side lengths 1 through 8. The same
+  sizes gave 510 modular pivot comparisons at q = 3/5. Direct enumeration at X = 2/7
+  agreed with the diagonal recursion at sides 1 through 4.
+- At (q, X) = (3/5, 4/9) and (5/13, 49/64), the row factorization and the diagonal
+  recursion agreed through side 5. For each pair, 12 glued graphs with up to 16 sites
+  were enumerated, comparing the partition sum and the marked spin numerator.
+- At Y = 9/25, the weighted four-by-four rectangle in the appendix was compared with
+  enumeration of all 65,536 configurations. The corrected contractions matched through
+  degrees 3, 5, 7 and 9. With modulus 1000003, t = 8 and 12 gave pressure coefficients through
+  orders 15 and 23 with largest retained dimensions 3 and 5. These ranks refer to these runs.
+
+## Rebuilding from a clone
+
+An independent clone of revision `f77ab5d` rebuilt both editions and passed the concordance,
+numbering, activity and higher-order tests. The PDF byte streams differed. All pages rendered
+identically with Poppler at 980 pixels on the longer side. That check covers the material
+in that revision.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -59,4 +88,6 @@ mathematical correctness of a proof.
 
 先用 XeLaTeX 和 BibTeX 编译，再比较两版的全部标签与文献编号。算术核验使用 Python 标准库，可在不编译的情况下运行。矩形直接枚举覆盖四阶，启用与关闭间隙分解时的三组有理数比较覆盖九阶。另在 Y = 9/25 处精确复算到十三阶，并在模 1000003 下复算到十七阶。两张表之间的多项式恒等式已检验至四十六阶。该项测试把压强表作为输入，不能由此推出已经从晶格独立复算了四十六阶。
 
-上述命令检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
+角矩阵程序另需 NumPy。对边长一至八的角，核对了切割的边缘分布和 510 个主元余数。两组参数下分别对 12 张拼合图作构型枚举，核对带根分子与配分函数。非均匀矩形使用全部 65,536 个构型复算。另在模 1000003 下用双向扫描检验到 23 阶。独立检出版本 `f77ab5d` 后，两版 PDF 重新编译所得文件与仓库文件字节不同，以长边 980 像素逐页渲染比较一致。
+
+对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

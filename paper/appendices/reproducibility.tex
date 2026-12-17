@@ -49,3 +49,57 @@ degree 46. This test alone does not derive the pressure table from the
 lattice. Nor does positivity of finitely many entries imply positivity
 at every order.}
 {由第二式算 $z$，再用卷积检查第一式。在 $Y=a/b$ 处，把活度 $n$ 阶的每项都乘以 $b^{2n}$，此时 $1+x$ 中一次项的系数变为 $b^2$。每次除以 $n$ 都检查余数为零。对整数 $Y$，把式\eqref{eq:B}写成 $\sum_k B_{n,k}Y^{n-k}(1-Y)^{n+k}$，从而也能代入 $Y=0$。由次数界和卷积，两边的第 $n$ 阶都是次数至多为 $2n$ 的多项式。在 93 个不同整数处相等，就证明两张输入表之间的恒等式成立到第 46 阶。这一核验本身没有从晶格推导出压强表。有限多项的正性也不蕴涵全阶正性。}
+
+\section{\bi{Independent contractions of the corner}{角矩阵的独立收缩}}\label{app:corners}
+\bi{For a diagonal string $s$ and bottom row $r$ let $H_n(s,r)$
+be the lower triangular half of a spin corner, excluding site factors
+on its diagonal. Write $|s|$ for the number of ones. With
+$u=q^{-2}$ and $H_1$ the identity,}
+{对对角位串 $s$ 与底行 $r$，记 $H_n(s,r)$ 为自旋角的下三角部分，去掉对角线上的点因子。以 $|s|$ 表示一的个数。取 $u=q^{-2}$，$H_1$ 为单位阵，则}
+\begin{align*}
+ H_n(s,r)&=\ind_{s_1=r_1}
+ \sum_{y\in\{0,1\}^{n-1}}u^{\sum_{j=1}^{n-1}y_j(s_j+s_{j+1})}
+ (xq^4)^{|y|}q^{-y_1} H_{n-1}(y,r_{2:n}),\\
+ C_n&=H_n^\top\operatorname{diag}_s\big((xq^4)^{|s|}q^{-2s_1}\big)H_n .
+\end{align*}
+\bi{To see this, split the bonds into endpoint factors as in the proof
+of Theorem~\ref{thm:grades}. The next parallel diagonal $y$ has no
+internal bonds. Its $j$-th site meets $s_j,s_{j+1}$. Only $y_1$ has
+a missing bond, so its endpoint correction is $q^{-y_1}$. Removing
+the old diagonal leaves the same problem with size reduced by one.
+The original diagonal has two missing bond ends at the first site.
+Reflection and summation over $s$ give the second identity.}
+{沿用定理\ref{thm:grades}证明中的键端因子分解。下一条平行对角线 $y$ 内部没有键，第 $j$ 个点与 $s_j,s_{j+1}$ 相邻。只有 $y_1$ 缺一条键，因此端点修正是 $q^{-y_1}$。去掉原对角线后正好得到小一阶的同类问题。原对角线在首点缺两个键端，反射并对 $s$ 求和即得第二式。}
+
+\bi{The script \texttt{scripts/check\_corners.py} compares this
+recursion with spin enumeration and \eqref{eq:half-corner}. It also
+checks cut marginals and the positive probabilities of the single-site
+sequence in Lemma~\ref{lem:cut}. To test leading residues put $x=101$
+and reduce modulo $101^{N^2+2}$, taking $q=3/5$. Order strings by
+increasing $e(I)$ and then by their binary value with bit one least
+significant. After earlier pivots, the diagonal Schur entry is a ratio
+of consecutive principal minors. The numerator and denominator have
+leading coefficients from nested minimizing families in
+\eqref{eq:grades}. An off-diagonal entry uses the same denominator
+but two distinct families in the numerator, so its order exceeds
+$e(I)$ in the current pivot column. Each predicted leading coefficient
+is a unit modulo 101. Dividing the pivot and column by $101^{e(I)}$
+before modular inversion loses that many digits in the multiplier.
+Multiplication by the pivot row, divisible by the same power by symmetry,
+restores the full working precision. A single modular substitution
+only tests the indicated residues.}
+{脚本 \texttt{scripts/check\_corners.py} 将这个递推与构型枚举及式\eqref{eq:half-corner}比较，并核对切割的边缘分布以及引理\ref{lem:cut}的逐点序列均有正概率。核验首项余数时取 $x=101$、$q=3/5$，模数为 $101^{N^2+2}$。按 $e(I)$ 递增排序，并列时按二进制值排序，第一位为最低位。在消去先前主元后，对角 Schur 补元素是相邻两个顺序主子式之商。分子分母的首项由式\eqref{eq:grades}中嵌套的极小族给出。非对角元素分母相同，但分子使用两个不同的族，因此在当前主列的阶数严格大于 $e(I)$。预言的每个首项系数模 101 均可逆。模逆之前将主元和主列同除以 $101^{e(I)}$，使乘子的精度损失相应位数。由对称性，主行可被同一幂整除，乘回后就恢复全部工作精度。一次模代入只检验对应的余数。}
+
+\bi{The same script tests \eqref{eq:correct} against spin enumeration
+at $Y=9/25$ with $w_v=Y^2 a_v$, $c_e=Y^{-1}$ and}
+{同一脚本用构型枚举检查式\eqref{eq:correct}。参数取 $Y=9/25$、$w_v=Y^2a_v$、$c_e=Y^{-1}$，其中}
+\[
+ (a_v)=\begin{pmatrix}
+ 1&0&1&2\\3&1&0&1\\2&1&1&1\\1&1&2&2
+ \end{pmatrix}.
+\]
+\bi{With zero lifts, the uncorrected contraction at the central seam
+first differs at order $t$ for $t=2,3,4,5$. The corrected scalar
+agrees through degree $2t-1$ in each case. The finite-field tests
+of Corollary~\ref{cor:sweep} use the reflected choice of pinned side.}
+{零提升时，$t=2,3,4,5$ 各例中未经修正的中心缝收缩在第 $t$ 阶首次偏离，修正后均吻合到第 $2t-1$ 阶。推论\ref{cor:sweep}的有限域测试采用左右反射后的固定侧。}

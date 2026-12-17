@@ -6,9 +6,8 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 2 |
-| Part of the argument / 部分收入 | 1 |
-| Pending treatment / 待整理 | 296 |
+| Derivation in manuscript / 已收入推导 | 6 |
+| Pending treatment / 待整理 | 293 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -221,9 +220,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 166 | 有场正方晶格角转移矩阵的全部外幂首项 | Pending treatment / 待整理 |   |
-| 167 | 固定非零实场下的角谱上界和中心磁化误差 | Pending treatment / 待整理 |   |
-| 168 | 每个非零场的角谱下界 | Pending treatment / 待整理 |   |
+| 166 | 有场正方晶格角转移矩阵的全部外幂首项 | Derivation in manuscript / 已收入推导 | [lem:cut](paper/sections/cuts.tex#L30) [thm:grades](paper/sections/cuts.tex#L129) [app:corners](paper/appendices/reproducibility.tex#L53) All exterior powers, ties and leading coefficients at fixed size. / 有限尺寸的全部外幂、同阶并列与首项。 |
+| 167 | 固定非零实场下的角谱上界和中心磁化误差 | Derivation in manuscript / 已收入推导 | [lem:odd-count](paper/sections/cuts.tex#L90) [lem:root](paper/sections/cones.tex#L19) [thm:corner-upper](paper/sections/cones.tex#L76) [prop:central](paper/sections/cones.tex#L265) Analytic traces, determinant limit, ordered spectra and truncation errors for exact eigenpairs. / 解析迹、行列式极限、有序谱与精确本征对的截断误差。 |
+| 168 | 每个非零场的角谱下界 | Derivation in manuscript / 已收入推导 | [thm:corner-lower](paper/sections/cones.tex#L129) [eq:two-sided](paper/sections/cones.tex#L138) [cor:schmidt](paper/sections/cones.tex#L210) Half-corner conjugation and required Schmidt rank at fixed nonzero field. / 半角共轭和固定非零场的 Schmidt 秩界。 |
 | 169 | 整个行转移幂的张量列分解 | Pending treatment / 待整理 |   |
 | 170 | 逐次平方的先验界与整数残差核验 | Pending treatment / 待整理 |   |
 | 171 | 单条边界向量的全部切割与主本征值核验 | Pending treatment / 待整理 |   |
@@ -266,7 +265,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 203 | 从连续正边界事件精确读出平面逆关联长度 | Pending treatment / 待整理 |   |
 | 204 | 贴边关联在体衰减率处仍可求和 | Pending treatment / 待整理 |   |
 | 205 | 正根方程的收敛半径与压力截断的精确衰减率 | Pending treatment / 待整理 |   |
-| 206 | 双向压缩求任意点权矩形及一步压强 | Part of the argument / 部分收入 | [eq:rectangle](paper/sections/model.tex#L150) Local ratio only. Bidirectional compression remains to be treated. / 已证明矩形局部比值，双向压缩另行整理。 |
+| 206 | 双向压缩求任意点权矩形及一步压强 | Derivation in manuscript / 已收入推导 | [eq:rectangle](paper/sections/model.tex#L150) [thm:sweep](paper/sections/sweep.tex#L15) [eq:correct](paper/sections/sweep.tex#L110) [cor:sweep](paper/sections/sweep.tex#L128) [app:corners](paper/appendices/reproducibility.tex#L53) Arbitrary weights, two-sided compression, scalar precision and the local pressure ratio. / 任意权重、双向压缩、标量精度与局部压强比值。 |
 
 ## 207–221　Laurent inversion and zero-free regions · 反演与无零区
 

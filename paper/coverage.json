@@ -1,10 +1,42 @@
 {
-  "206": {
-    "state": "partial",
+  "166": {
+    "state": "integrated",
     "targets": [
-      "eq:rectangle"
+      "lem:cut",
+      "thm:grades",
+      "app:corners"
     ],
-    "scope": "Local ratio only. Bidirectional compression remains to be treated. / 已证明矩形局部比值，双向压缩另行整理。"
+    "scope": "All exterior powers, ties and leading coefficients at fixed size. / 有限尺寸的全部外幂、同阶并列与首项。"
+  },
+  "167": {
+    "state": "integrated",
+    "targets": [
+      "lem:odd-count",
+      "lem:root",
+      "thm:corner-upper",
+      "prop:central"
+    ],
+    "scope": "Analytic traces, determinant limit, ordered spectra and truncation errors for exact eigenpairs. / 解析迹、行列式极限、有序谱与精确本征对的截断误差。"
+  },
+  "168": {
+    "state": "integrated",
+    "targets": [
+      "thm:corner-lower",
+      "eq:two-sided",
+      "cor:schmidt"
+    ],
+    "scope": "Half-corner conjugation and required Schmidt rank at fixed nonzero field. / 半角共轭和固定非零场的 Schmidt 秩界。"
+  },
+  "206": {
+    "state": "integrated",
+    "targets": [
+      "eq:rectangle",
+      "thm:sweep",
+      "eq:correct",
+      "cor:sweep",
+      "app:corners"
+    ],
+    "scope": "Arbitrary weights, two-sided compression, scalar precision and the local pressure ratio. / 任意权重、双向压缩、标量精度与局部压强比值。"
   },
   "207": {
     "state": "integrated",
