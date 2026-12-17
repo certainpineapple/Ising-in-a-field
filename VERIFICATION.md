@@ -245,6 +245,28 @@ comparison script. At q = 3/5 and X = 1/2 the two intervals from 19 moments
 contain the corresponding strip enclosures at widths 85 and 86, rank 6,
 25 iterations, short cycle 6 and 1460 bits of contraction precision.
 
+## Half rows and compact equations
+
+~~~sh
+python scripts/test_corner_fixed.py -v
+~~~
+
+Six tests passed. At q = 3/5 the rational tests cover the even and odd
+rotation identities at X = 7/13 and heights 1 to 3, the center traces at
+X = 9/10 and heights 1 and 2, and the open ends on a periodic row at
+X = 5/8 for lengths 2 to 4 and 1 to 3 added rows. The last test compares
+the two finite contractions before introducing the infinite isomorphism.
+The two series tests check the first missing term at cutoffs 2 and 6
+over the rationals, and at a tied order 32 modulo 1000003.
+
+The square residuals and scalar stationary point are floating-point
+illustrations. At q = 3/5 and X = 9/10 the scalar gives pressure
+0.7644097263746064 with maximum residual below 2e-16 in this run.
+The [rational trials](paper/appendices/transfer.tex) give a lower bound
+above 0.76827655. The [counterexample](paper/sections/cubic.tex)
+proves strict inequality analytically for all interior parameters.
+No finite test can establish the dense range condition in the limit.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -265,6 +287,12 @@ the full return report reproduced. Both PDF renderings agreed page by page.
 An independent clone of `2e359ce` rebuilt both manuscripts with 194 labels and
 twelve references. The four shifted-cut tests and the full series report
 passed. Renderings of the English and Chinese pages agreed with the stored PDFs.
+
+Revision `665228a` was independently cloned and rebuilt with 209 labels
+and thirteen references. The six matrix-product tests and full moment
+reconstruction passed, including ten primes at q = 1/2 and the comparison
+through order 47 at q = 3/5. The concordance passed and all pages of both
+PDFs rendered identically to the stored versions at the resolution above.
 
 ## Concordance
 
@@ -303,5 +331,9 @@ mathematical correctness of a proof.
 独立检出 `2e359ce` 后，两版稿件编译、194 个标签、十二条参考文献、四项偏移切口测试和完整的级数报告复现均通过，逐页渲染一致。
 
 乘积列法在 q = 1/2 处重跑十个素数域，用九个素数重建 47 个有理数系数，第十个素数额外核对。前 46 阶与压强多项式在该点的求值一致。在 q = 3/5 处另按模 1000003 验证到第 47 阶，与环境法相符，包括第 47 阶余数 769352。两种方法共用局部扩张及级数算术。六项辅助测试均通过，其中三张环面只作计算区间的包含关系比较。q = 3/5、X = 1/2 处，十九阶矩给出的两个区间均包含宽度 85、86 的条带结果。
+
+独立检出 `665228a` 后，重建了两版论文，209 个标签及 13 条文献相符。对照表、六项矩阵乘积测试和完整矩重建通过，包含 q = 1/2 处的十个素数和 q = 3/5 处至 47 阶的比较。两版 PDF 逐页渲染一致。
+
+半行及紧算子相关的六项测试通过。固定 q = 3/5，有理数核验包括 X = 7/13 处高 1 至 3 的奇偶宽旋转式、X = 9/10 处高 1 和 2 的中心迹，以及 X = 5/8 处周长 2 至 4、增加 1 至 3 行时的开端缩并。级数测试包括有理数截断参数 2、6 和模 1000003 的 32 阶简并情形。方盒残差与一维驻点使用浮点数。X = 9/10 时一维驻点的压强约为 0.76440973，最大残差小于 2 × 10⁻¹⁶，而有理数试探给出压强大于 0.76827655。严格不等式由正文解析证明。有限维残差不能验证极限中的稠密值域。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

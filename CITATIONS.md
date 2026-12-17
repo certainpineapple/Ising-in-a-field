@@ -15,6 +15,7 @@ later consequences drawn in the manuscript.
 | Y.-b. Chan and A. Rechnitzer, [Accurate lower bounds on two-dimensional constraint capacities from corner transfer matrices](https://personal.math.ubc.ca/~andrewr/pubs/ctm_lb.pdf) | An example of using matrix-product trial vectors and a Rayleigh quotient for a growth rate. |
 | J. L. Lebowitz and O. Penrose, [Decay of Correlations](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.31.749) | Exponential decay via a zero-free fugacity region for systems with a symmetric transfer matrix. |
 | J. Fröhlich and P.-F. Rodriguez, [On cluster properties of classical ferromagnets in an external magnetic field](https://arxiv.org/abs/1512.05707) | Clustering in a nonvanishing uniform field. The manuscript derives its finite graph sum estimate separately. |
+| R. J. Baxter, [Corner transfer matrices](https://doi.org/10.1016/0378-4371(81)90203-X), Physica A 106 (1981), 18–27 | Background on corner equations and series. The proofs of the range condition and the classification in this manuscript are given separately. |
 | R. J. Baxter, [Exactly Solved Models in Statistical Mechanics, pp. 395–396](https://physics.anu.edu.au/research/ftp/_files/Exactly.pdf#page=406) | Section 13.8, especially equations (13.8.19)–(13.8.21), discusses the largest discarded eigenvalue as a truncation error estimate and the numerical evidence. |
 | Y.-b. Chan, [Series expansions from the corner transfer matrix renormalization group method, Section 4](https://arxiv.org/pdf/1107.1677#page=15) | Leading omitted eigenvalue orders and series accuracy in the hard squares model. The manuscript treats the global Ising variational quotient and sums over ties. |
 | S. Basu, R. Pollack and M.-F. Roy, [Algorithms in Real Algebraic Geometry, Theorems 2.76, 2.77 and 2.80](https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted2.pdf#page=77) | Projection and quantifier elimination over real closed fields for the finite variational maximum and its algebraic selection. |
@@ -29,3 +30,5 @@ later consequences drawn in the manuscript.
 Baxter 用最大遗漏本征值估计截断误差，Chan 讨论硬方块模型中角谱阶数与正确级数项数的关系。正文对有场 Ising 的全局两矩阵极值证明首项，并按同阶遗漏方向求和。实闭域上的投影与量词消去使用 Basu、Pollack 和 Roy 的定理。
 
 Schur 递推是有界解析函数的经典方法。本文将其用于实系数正实部函数，给出同一组矩对磁化和压强的联合限制。
+
+Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文所用的列映射值域条件和直和分类在正文中单独证明。

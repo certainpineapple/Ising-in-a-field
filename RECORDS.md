@@ -6,9 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 28 |
+| Derivation in manuscript / 已收入推导 | 32 |
 | Subsumed by another argument / 已合并 | 1 |
-| Pending treatment / 待整理 | 270 |
+| Pending treatment / 待整理 | 266 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -250,12 +250,12 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 187 | 逐个矩阵维数确定真实压强和磁化的第一个误差项 | Derivation in manuscript / 已收入推导 | [prop:block-fold](paper/sections/first.tex#L11) [eq:missing](paper/sections/first.tex#L55) [thm:first](paper/sections/first.tex#L59) [eq:first-pressure](paper/sections/first.tex#L65) [eq:first-spin](paper/sections/first.tex#L67) [app:series](paper/appendices/series.tex#L1) Leading pressure and derivative errors at fixed dimension. The ratio to the tail also permits slow dimension growth. / 固定维数的压强误差和导数误差首项，与谱尾的比值结论还允许维数缓慢增长。 |
 | 188 | 一组局部矩阵递推直接产生有场压强的精确系数 | Derivation in manuscript / 已收入推导 | [thm:series](paper/sections/series.tex#L48) [lem:series-space](paper/sections/series.tex#L72) [lem:insert](paper/sections/series.tex#L165) [eq:product-spectrum](paper/sections/series.tex#L249) [eq:series-leads](paper/sections/series.tex#L293) [app:series](paper/appendices/series.tex#L1) Local series algorithm, all lower orders, retained ranks and field operation count. / 局部级数算法、全部低阶系数、保留维数及域运算次数。 |
 | 189 | 用有理数更新达到首个误差项 | Derivation in manuscript / 已收入推导 | [thm:squared-environment](paper/sections/series.tex#L322) [eq:lost-mass](paper/sections/series.tex#L365) [eq:first-trial](paper/sections/series.tex#L325) [app:series](paper/appendices/series.tex#L1) Squared environment construction at complete order cutoffs and separate coefficient checks. / 整阶截断处的环境平方构造及独立系数核验。 |
-| 190 | 非零实场下半行算子方程的存在性和热力学读数 | Pending treatment / 待整理 |   |
-| 191 | 半行算子解在同时换基下唯一 | Pending treatment / 待整理 |   |
-| 192 | 三个正紧算子的三次方程及唯一热力学读数 | Pending treatment / 待整理 |   |
+| 190 | 非零实场下半行算子方程的存在性和热力学读数 | Derivation in manuscript / 已收入推导 | [def:half](paper/sections/half.tex#L31) [prop:half-read](paper/sections/half.tex#L46) [thm:half-exists](paper/sections/half.tex#L140) [eq:column-tight](paper/sections/half.tex#L179) [lem:mixed-hs](paper/sections/half.tex#L96) Normalization, the scalar and spin, compactness of columns and surjectivity at equality. / 归一化、增长率与磁化、列的紧性和取等时的满射性。 |
+| 191 | 半行算子解在同时换基下唯一 | Derivation in manuscript / 已收入推导 | [thm:half-unique](paper/sections/half.tex#L249) [eq:half-trial](paper/sections/half.tex#L272) [eq:half-compare](paper/sections/half.tex#L280) [eq:surface-half](paper/sections/half.tex#L254) Trace class and the gap give orthogonal equivalence, a sign freedom and common weighted moments. / 由迹类与谱隙得到正交等价、整体符号自由度和加权矩的共同极限。 |
+| 192 | 三个正紧算子的三次方程及唯一热力学读数 | Derivation in manuscript / 已收入推导 | [def:cubic](paper/sections/cubic.tex#L8) [thm:cubic](paper/sections/cubic.tex#L27) [eq:half-rotate](paper/sections/cubic.tex#L43) [eq:cubic-isom](paper/sections/cubic.tex#L130) [ex:cubic-false](paper/sections/cubic.tex#L180) Rotation, reconstruction and fourth-power traces. A spurious branch survives separate injectivity. / 方盒旋转、重建与四次方迹。各算子单射仍有伪解。 |
 | 193 | 不取环境本征向量的纯乘积递推 | Derivation in manuscript / 已收入推导 | [thm:words](paper/sections/words.tex#L61) [eq:words](paper/sections/words.tex#L17) [eq:word-annihilation](paper/sections/words.tex#L83) [eq:word-read](paper/sections/words.tex#L64) [cor:word-lift](paper/sections/words.tex#L169) [app:words](paper/appendices/series.tex#L53) Product modules, valid prime-field computation, real rank count and unique integer reconstruction. / 乘积列模、素数域计算的有效性、实数维数界与整数唯一重建。 |
 | 194 | 用同一组矩同时约束压强与磁化 | Derivation in manuscript / 已收入推导 | [thm:schur](paper/sections/values.tex#L14) [eq:schur-M](paper/sections/values.tex#L37) [eq:schur-p](paper/sections/values.tex#L40) [prop:dyadic](paper/sections/values.tex#L64) [app:words](paper/appendices/series.tex#L53) Joint sharp endpoints for the positive-real-part class, integer integral bounds and a 47-moment evaluation. / 正实部函数类中的同时最优端点、整数积分误差界和 47 阶矩求值。 |
-| 195 | 紧算子三次方程的全部解只相差正权直和 | Pending treatment / 待整理 |   |
+| 195 | 紧算子三次方程的全部解只相差正权直和 | Derivation in manuscript / 已收入推导 | [thm:cubic-class](paper/sections/cubic.tex#L201) [lem:cubic-overlap](paper/sections/cubic.tex#L228) [eq:cubic-end](paper/sections/cubic.tex#L242) [eq:cubic-mass](paper/sections/cubic.tex#L276) [eq:cubic-mix](paper/sections/cubic.tex#L295) With dense range the extra solutions are positive weighted direct sums. Only the reference pair needs a gap. / 有稠密值域时，额外解为正权直和。只用基准算子对的谱隙。 |
 | 196 | 一个标量函数的角向递推与压强读数 | Pending treatment / 待整理 |   |
 | 197 | 从角向标量方程读出压强的孤立极点和下一谱端 | Pending treatment / 待整理 |   |
 | 198 | 由标量函数的两个取值方式构造基本三元组 | Pending treatment / 待整理 |   |

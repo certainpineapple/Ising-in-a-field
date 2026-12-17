@@ -1,0 +1,348 @@
+\section{\bi{A normalized half-row equation}{归一化半行方程}}\label{sec:half}
+\bi{Corner transfer matrices and infinite systems of equations for
+them have a long history \cite{BaxterCTM,Baxter}. Here we specify
+a normalization, a spectral condition and an orthogonal identification
+of the spaces on two sides of a one-site expansion. We prove existence
+for all $0<q,X<1$, then compare any solution with the same sequence
+of physical strips. The unknowns act on an infinite-dimensional
+space. The preceding finite coefficient algorithms do not assume
+a solution of these equations.}
+{角转移矩阵以及相应的无穷方程组已有长期研究\cite{BaxterCTM,Baxter}。本节指定归一化、谱条件以及一次单点扩张前后空间的正交同构。先对所有 $0<q,X<1$ 证明存在性，再将任一解与同一列物理条带比较。未知量作用在无穷维空间上。前面的有限系数算法无须预先求出这些方程的解。}
+
+\bi{Use real separable Hilbert spaces. Identify $u\otimes v$ with
+the rank-one map $uv^*$, so vectors of the Hilbert tensor product
+are Hilbert--Schmidt operators with norm $\norm{\cdot}_F$.
+We use the same letter for an operator and its vectorization.
+For a bounded self-adjoint pair $A$ on $\mathcal H$ set}
+{使用实可分 Hilbert 空间。将 $u\otimes v$ 与秩一映射 $uv^*$ 等同，则 Hilbert 张量积中的向量对应 Hilbert--Schmidt 算子，范数记为 $\norm{\cdot}_F$。算子及其向量化沿用同一个字母。对 $\mathcal H$ 上的有界自伴算子对 $A$，令}
+\begin{align}
+ \mathcal T(A)_i&=\sum_s X^s(v_s)_i\,\Pi_s\otimes A(v_s),\qquad
+ A(v)=\sum_i v_i' A_i\quad(v=(v_0',v_1')^\top),\label{eq:half-update}\\
+ E_A&=\sum_i A_i\otimes A_i,\qquad
+ B_A=\sum_i\mathcal T(A)_i\otimes A_i
+ =\sum_s X^s\Pi_s\otimes A(v_s)\otimes A(v_s).\nonumber
+\end{align}
+\bi{Here $s,i\in\{0,1\}$, $v_0=(1,0)^\top$, $v_1=(q,\omega)^\top$
+and $\Pi_s=v_s v_s^\top$. Thus $E_A(Y)=\sum_i A_i Y A_i$.
+An operator is called faithful below if it is positive and has zero
+kernel. Its inverse need not be bounded.}
+{这里 $s,i\in\{0,1\}$，$v_0=(1,0)^\top$、$v_1=(q,\omega)^\top$ 且 $\Pi_s=v_sv_s^\top$。因而 $E_A(Y)=\sum_i A_i Y A_i$。下文称半正定且核为零的算子为忠实算子，并不要求其逆有界。}
+
+\begin{definition}\label{def:half}
+\bi{A normalized solution on $\mathcal H=\ell^2(\mathbb N)$ consists
+of $A$ as above, an orthogonal isomorphism
+$U:\mathcal H\to\R^2\otimes\mathcal H$, a scalar $z>0$ and a
+faithful trace-class $S$ satisfying}
+{在 $\mathcal H=\ell^2(\mathbb N)$ 上，归一化解由上述 $A$、正交同构 $U:\mathcal H\to\R^2\otimes\mathcal H$、标量 $z>0$ 及忠实迹类算子 $S$ 构成，要求}
+\begin{align}
+ & A_1\succeq0,\qquad A_0-(q/\omega)A_1\succeq0,\label{eq:half-cone}\\
+ & \operatorname{tr}S^2=1,\quad E_A S=S,\quad
+ 0\preceq E_A-|S\rangle\langle S|
+       \preceq X(I-|S\rangle\langle S|),\label{eq:half-gap}\\
+ & \mathcal T(A)_i=z\,U A_i U^*,\qquad i=0,1 .\label{eq:half-self}
+\end{align}
+\end{definition}
+
+\begin{proposition}\label{prop:half-read}
+\bi{The cone \eqref{eq:half-cone}, $A\ne0$ and \eqref{eq:half-self}
+alone force $z=J(X)$. If a unit Hilbert--Schmidt vector $S$ satisfies
+$E_A S=S$ and $\norm{E_A}=1$, put $R=US$. Then}
+{仅由锥条件\eqref{eq:half-cone}、$A\ne0$ 及式\eqref{eq:half-self}就有 $z=J(X)$。若单位 Hilbert--Schmidt 向量 $S$ 满足 $E_A S=S$ 且 $\norm{E_A}=1$，令 $R=US$，则}
+\begin{equation}\label{eq:half-read}
+ p=2K+h+\log z,\qquad
+ M=\sgn(H)\left[1-\frac{2X}{z}
+ \langle R,(\Pi_1\otimes A(v_1)\otimes A(v_1))R\rangle\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{The cone implies $A_0\ne0$ and
+$q A_0\preceq A(v_1)\preceq q^{-1}A_0$ by $q^2+\omega^2=1$.
+Expanding $\mathcal T^m(A)_0$ over $s_1,\ldots,s_m$ gives the
+positive factors}
+{由锥条件和 $q^2+\omega^2=1$ 知 $A_0\ne0$ 且 $qA_0\preceq A(v_1)\preceq q^{-1}A_0$。按 $s_1,\ldots,s_m$ 展开 $\mathcal T^m(A)_0$，各项为以下正因子之积，}
+\[
+ X^{\sum_j s_j}q^{s_1+\sum_{j<m}|s_j-s_{j+1}|}
+ \Pi_{s_1}\otimes\cdots\otimes\Pi_{s_m}\otimes A(v_{s_m}).
+\]
+\bi{Replacing the last factor by $q^{s_m}A_0$ gives the open row
+tensored with $A_0$. Therefore}
+{把最后一个因子换为 $q^{s_m}A_0$ 就得到开行与 $A_0$ 的张量积。因此}
+\begin{equation}\label{eq:half-sandwich}
+ T_m\otimes A_0\preceq\mathcal T^m(A)_0
+ \preceq q^{-2}T_m\otimes A_0 .
+\end{equation}
+\bi{Iteration of \eqref{eq:half-self} makes the middle operator
+orthogonally equivalent to $z^m A_0$, since expansion commutes
+with simultaneous orthogonal conjugation on the last factor.
+Take norms, cancel $\norm{A_0}$ and use \eqref{eq:seam} to get
+$z=J(X)$.}
+{迭代式\eqref{eq:half-self}使中间算子与 $z^m A_0$ 正交等价，因为对末因子同时作正交共轭与扩张相容。取范数，消去 $\norm{A_0}$ 并用式\eqref{eq:seam}即得 $z=J(X)$。}
+
+\bi{Now $B_A(US)=zU E_A(S)=zUS$. In $B_A$ vary only the explicit
+activity to $y\in(0,1)$. Compress both components of $A$ by a
+common finite-rank projection. The resulting $E$ and $B(y)$ are
+compressions of the original operators. By Theorem~\ref{thm:cb}
+the latter compression has norm at most $J(y)$ times the former
+norm, hence at most $J(y)$, also for a zero pair. Letting projections
+increase strongly to the identity gives $\norm{B_A(y)}\le J(y)$.
+The affine function $\langle R,B_A(y)R\rangle$ therefore touches
+the differentiable function $J(y)$ from below at $X$. Their
+derivatives agree. Using $\partial_h X=-2X$ proves
+\eqref{eq:half-read} without differentiating $A$ or $U$.}
+{现在 $B_A(US)=zU E_A(S)=zUS$。在 $B_A$ 中仅将显含的活度改为 $y\in(0,1)$。对 $A$ 的两个分量用同一有限秩投影压缩，所得 $E$ 和 $B(y)$ 也是原算子的压缩。由定理\ref{thm:cb}，后一个压缩的范数至多为前者范数乘以 $J(y)$，因而至多为 $J(y)$，零矩阵对也成立。令投影强增至恒等算子可得 $\norm{B_A(y)}\le J(y)$。所以仿射函数 $\langle R,B_A(y)R\rangle$ 在 $X$ 处从下方接触可微函数 $J(y)$，二者导数相同。使用 $\partial_h X=-2X$ 即得式\eqref{eq:half-read}，无须对 $A$ 或 $U$ 求导。}
+\end{proof}
+
+\subsection{\bi{An equality criterion on two spaces}{两个空间上的取等条件}}
+\begin{lemma}\label{lem:mixed-hs}
+\bi{For bounded positive pairs $A,C$ on possibly different real
+Hilbert spaces put $F_{C,A}=\sum_i C_i\otimes A_i$.
+For a unit Hilbert--Schmidt map $Y$ from the second space to the
+first write $P=(YY^*)^{1/2}$ and $Q=(Y^*Y)^{1/2}$. Then}
+{对可作用在不同实 Hilbert 空间上的有界半正定算子对 $A,C$，记 $F_{C,A}=\sum_i C_i\otimes A_i$。设 $Y$ 为从第二个空间到第一个空间的单位 Hilbert--Schmidt 映射，取 $P=(YY^*)^{1/2}$、$Q=(Y^*Y)^{1/2}$。则}
+\begin{equation}\label{eq:mixed-hs}
+ 0\le\langle Y,F_{C,A}Y\rangle_F^2
+ \le\langle P,E_C P\rangle_F\langle Q,E_A Q\rangle_F
+ \le\norm{E_C}\norm{E_A}.
+\end{equation}
+\bi{If $Q$ is faithful and both upper bounds are attained with
+$\norm{E_A}=1$, $\norm{E_C}=z^2>0$, then $Y=WQ$ for an isometric
+embedding $W$ whose range reduces each $C_i$, and $C_iW=zWA_i$.}
+{若 $Q$ 忠实，上式两处上界均取等，且 $\norm{E_A}=1$、$\norm{E_C}=z^2>0$，则 $Y=WQ$，其中 $W$ 是等距嵌入，其像约化每个 $C_i$，且 $C_iW=zWA_i$。}
+\end{lemma}
+\begin{proof}
+\bi{Write $Y=\sum_a d_a f_a e_a^*$ with $d_a>0$ in a singular
+decomposition. The two square-summable arrays}
+{作奇异分解 $Y=\sum_a d_a f_a e_a^*$，其中 $d_a>0$。以下两组平方可和数组}
+\[
+ \sqrt{d_ad_b}\langle f_b,C_i f_a\rangle,\qquad
+ \sqrt{d_ad_b}\langle e_b,A_i e_a\rangle
+\]
+\bi{have squared norms equal to the two factors of the middle
+product. This follows by expanding $P,Q$ in their eigenbases,
+first with finite sums and then by Hilbert--Schmidt convergence.
+Their inner product is $\langle Y,F_{C,A}Y\rangle_F$.
+Cauchy--Schwarz proves the inequalities. As $F_{C,A}\succeq0$,
+it also proves $\norm{F_{C,A}}^2\le\norm{E_C}\norm{E_A}$.}
+{的范数平方分别等于中间乘积的两个因子。将 $P,Q$ 按本征基展开，先取有限和再用 Hilbert--Schmidt 范数收敛即可。两数组的内积为 $\langle Y,F_{C,A}Y\rangle_F$。由 Cauchy--Schwarz 不等式得所列各界。因为 $F_{C,A}\succeq0$，还得到 $\norm{F_{C,A}}^2\le\norm{E_C}\norm{E_A}$。}
+
+\bi{At equality $E_C P=z^2P$ and $E_A Q=Q$ by the spectral
+theorem. Evaluating the first identity on $u\in\ker P$ gives
+$\sum_i\norm{P^{1/2}C_i u}^2=0$. Hence $\ker P$ and its orthogonal
+complement reduce the pair. Faithfulness of $Q$ makes $W e_a=f_a$
+an isometry of the entire source onto that complement. Equality
+of the arrays up to the positive factor $z$, after canceling the
+positive weights, gives $W^*C_i W=z A_i$. The reducing property
+gives the asserted intertwining.}
+{取等时由谱定理有 $E_C P=z^2P$ 和 $E_A Q=Q$。在 $u\in\ker P$ 上对第一式取二次型得 $\sum_i\norm{P^{1/2}C_i u}^2=0$。因此 $\ker P$ 及其正交补都约化这对算子。$Q$ 忠实保证 $W e_a=f_a$ 给出从整个源空间到该正交补的等距同构。两个数组按正比例 $z$ 相等，消去正权就得到 $W^*C_i W=z A_i$。再用约化性质即得所述交织关系。}
+\end{proof}
+
+\subsection{\bi{Construction from even and odd widths}{从奇偶宽度条带构造解}}
+\begin{theorem}\label{thm:half-exists}
+\bi{A solution of Definition~\ref{def:half} exists. The one constructed
+below has ordered environment eigenvalues $s_j^2/\sqrt{T_4}$,
+where $(s_j)$ is the limiting corner spectrum.}
+{定义\ref{def:half}的解存在。以下构造所得的环境本征值依次为 $s_j^2/\sqrt{T_4}$，其中 $(s_j)$ 是极限角谱。}
+\end{theorem}
+\begin{proof}
+\bi{Start from the scalar pair $C^{(0)}=(1,0)$ and let
+$C^{(m)}=\mathcal T^m(C^{(0)})$. Put}
+{从标量对 $C^{(0)}=(1,0)$ 出发，令 $C^{(m)}=\mathcal T^m(C^{(0)})$。取}
+\[
+ A^{(m)}=C^{(m)}/\sqrt{\lambda_{2m}},\quad
+ E_m=E_{A^{(m)}},\qquad B_m=B_{A^{(m)}} .
+\]
+\bi{The expansion of Proposition~\ref{prop:one-strip} gives
+$E_{C^{(m)}}\simeq T_{2m}$. In $B_{C^{(m)}}$ the first copy is
+one site longer, so the same index reversal gives $T_{2m+1}$,
+with the extra bit placed in the middle. Both components are
+positive semidefinite, and subtracting $q/\omega$ times the second
+from the first leaves the positive $s=0$ term of \eqref{eq:half-update}.
+By \eqref{eq:period-power}, $E_m$ has top eigenvalue one with
+a simple unit eigenvector $S_m$, and all remaining eigenvalues
+belong to $[0,X]$. In matrix form $S_m$ is positive semidefinite.
+Indeed $E_m$ preserves that cone and its powers applied to the
+identity converge to a positive multiple of the principal vector,
+whose diagonal is positive in the original coordinates.}
+{由命题\ref{prop:one-strip}的展开，$E_{C^{(m)}}\simeq T_{2m}$。在 $B_{C^{(m)}}$ 中，第一份多一个格点，因此同样的指标反转给出 $T_{2m+1}$，新增的位在中心。两个分量均半正定，第一项减去第二项的 $q/\omega$ 倍后只剩式\eqref{eq:half-update}中的 $s=0$ 半正定项。由式\eqref{eq:period-power}，$E_m$ 的最大本征值一为单根，其单位本征向量记为 $S_m$，其余谱均在 $[0,X]$ 内。将 $S_m$ 写成矩阵时它半正定。事实上 $E_m$ 保持该锥，其幂作用于恒等矩阵后收敛至主本征向量的一个正倍数，因为该向量的对角元在初始坐标中为正。}
+
+\bi{Diagonalize $S_m$ in descending order by an orthogonal change
+of basis, conjugate both $A_i^{(m)}$ in the same basis and pad
+by zero on $\mathcal H$. Consecutive differences of the tail limits
+in \eqref{eq:shift} give $(S_m)_{jj}\to s_j^2/\sqrt{T_4}>0$.
+The square root of the bound in \eqref{eq:one-port} is summable
+in $j$ uniformly in width. Thus $S_m$ tends in trace norm to the
+faithful diagonal $S$ with those eigenvalues and $\norm S_F=1$.
+Since the summands in $E_m$ are positive operators of total norm
+one, $\norm{A_i^{(m)}}\le1$. For the projection $P_b$ onto the
+first $b$ coordinates, positivity in $E_m S_m=S_m$ gives}
+{按降序用正交变换将 $S_m$ 对角化，在同一基下共轭两个 $A_i^{(m)}$，再补零到 $\mathcal H$。由式\eqref{eq:shift}中相邻谱尾极限相减得 $(S_m)_{jj}\to s_j^2/\sqrt{T_4}>0$。式\eqref{eq:one-port}右端的平方根对 $j$ 可和，且与宽度无关。所以 $S_m$ 按迹范数趋于具有上述本征值的忠实对角算子 $S$，$\norm S_F=1$。由于 $E_m$ 中各加项半正定且和的范数为一，故 $\norm{A_i^{(m)}}\le1$。记 $P_b$ 为到前 $b$ 个坐标的投影，由 $E_m S_m=S_m$ 中的正性得到}
+\begin{equation}\label{eq:column-tight}
+ (S_m)_{jj}\norm{(I-P_b)A_i^{(m)}e_j}^2
+ \le\operatorname{tr}((I-P_b)S_m).
+\end{equation}
+\bi{For each fixed $j$ the factor on the left is eventually bounded
+away from zero. The right side tends uniformly to zero as $b$ grows.
+Each sequence of columns is therefore precompact, by approximation
+in finite-dimensional balls. Diagonal extraction and the uniform
+bound yield simultaneous strong convergence to self-adjoint $A_i$.
+Uniform boundedness and density of simple tensors give strong
+convergence of finite products and tensor products. Passing to
+limits in quadratic forms proves \eqref{eq:half-cone} and
+\eqref{eq:half-gap}.}
+{对固定的 $j$，左边系数最终有严格正的下界。随 $b$ 增大右边一致趋零。因此每列都可用有限维球中的点一致逼近，列序列预紧。逐列抽取对角子列并用一致范数界，得同时强收敛到自伴算子 $A_i$。由一致有界性和简单张量的稠密性，有限乘积和张量积也强收敛。二次型取极限即证式\eqref{eq:half-cone}和\eqref{eq:half-gap}。}
+
+\bi{Take the unit Perron vector $R_m$ of $B_m$ with positive sign
+before conjugation, viewed as a map to $\R^2\otimes\mathcal H$.
+Its two component matrices are symmetric since reflection interchanges
+the two halves and leaves the center fixed. This remains true
+under the common change of basis. Let $Q_m=(R_m^*R_m)^{1/2}$.
+Lemma~\ref{lem:mixed-hs} applied with $C=\mathcal T(A^{(m)})$
+yields}
+{取 $B_m$ 的单位主本征向量 $R_m$，换基前选择正号，视为到 $\R^2\otimes\mathcal H$ 的映射。反射交换左右两半并固定中心，因此两个分量矩阵都对称。同时换基后这一性质保持。令 $Q_m=(R_m^*R_m)^{1/2}$，在引理\ref{lem:mixed-hs}中用 $C=\mathcal T(A^{(m)})$ 可得}
+\[
+ \left(\frac{\lambda_{2m+1}}{\lambda_{2m}}\right)^2
+ \le\frac{\lambda_{2m+2}}{\lambda_{2m}}
+ \langle Q_m,E_m Q_m\rangle_F .
+\]
+\bi{By \eqref{eq:strip-tail} the two consecutive eigenvalue ratios
+tend to $J$. The pairing tends to one. The spectral bound yields
+$1-\langle Q_m,E_m Q_m\rangle_F\ge
+(1-X)(1-\langle S_m,Q_m\rangle_F^2)$.
+Since both matrices are positive, the overlap is nonnegative,
+so $\norm{Q_m-S_m}_F\to0$. Moreover}
+{由式\eqref{eq:strip-tail}，两个相邻本征值之比都趋于 $J$，所以配对趋于一。谱界给出 $1-\langle Q_m,E_m Q_m\rangle_F\ge(1-X)(1-\langle S_m,Q_m\rangle_F^2)$。两矩阵都半正定，故重叠非负，$\norm{Q_m-S_m}_F\to0$。并且}
+\[
+ \norm{(I_2\otimes(I-P_b))R_m}_F
+ =\norm{R_m(I-P_b)}_F=\norm{Q_m(I-P_b)}_F .
+\]
+\bi{The first equality uses component symmetry, the second the
+definition of $Q_m$. Both tails are small uniformly for large $b$.
+Extract a further subsequence with $R_m\to R$ in Hilbert--Schmidt
+norm. We get $R^*R=S^2$, $B_A R=JR$ and
+$\norm{E_{\mathcal T(A)}}\le J^2$ by the strong limits and the
+finite norm ratios.}
+{第一处等号使用分量对称性，第二处使用 $Q_m$ 的定义。取大 $b$ 即能一致控制两端的尾。再取子列使 $R_m$ 按 Hilbert--Schmidt 范数趋于 $R$。由强极限和有限维范数之比，得到 $R^*R=S^2$、$B_A R=JR$ 和 $\norm{E_{\mathcal T(A)}}\le J^2$。}
+
+\bi{Equality therefore holds in Lemma~\ref{lem:mixed-hs}, so $R=US$
+for an isometric embedding intertwining $\mathcal T(A)_i$ and
+$J A_i$. It remains to prove surjectivity. First the pair $A$ has
+no proper nonzero common reducing projection $P$. Otherwise $PSP$
+is a nonzero fixed vector of $E_A$, hence a multiple of $S$ by
+\eqref{eq:half-gap}, contradicting faithfulness. Also $A_0$ and
+$A(v_1)$ have the same kernel by their order comparison. A vector
+there is killed by both $A_i$ and hence by $S=E_A S$, so it is zero.}
+{因此引理\ref{lem:mixed-hs}中取等，故 $R=US$，其中 $U$ 是交织 $\mathcal T(A)_i$ 和 $J A_i$ 的等距嵌入。还需证明满射。首先 $A$ 没有非平凡共同约化投影 $P$。否则 $PSP$ 是 $E_A$ 的非零不动向量，由式\eqref{eq:half-gap}必为 $S$ 的倍数，与忠实性矛盾。再由序比较，$A_0$ 和 $A(v_1)$ 的核相同。核中的向量被两个 $A_i$ 消去，因而也被 $S=E_A S$ 消去，所以只能是零。}
+
+\bi{A common reducing projection for the enlarged pair commutes
+with each $\Pi_s\otimes A(v_s)$ by taking linear combinations, and
+therefore with their support projections $\Pi_s\otimes I$. Commuting
+with $\Pi_0\otimes I$ forces block diagonality and commuting with
+$\Pi_1\otimes I$ equates the two blocks since $q\omega\ne0$.
+The common block then reduces $A_0,A(v_1)$ and hence $A$.
+Thus the enlarged pair is irreducible. The range of $U$ is nonzero,
+closed and reducing by the lemma, so is the whole target.
+This proves \eqref{eq:half-self} with $z=J$.}
+{扩张矩阵对的共同约化投影与线性组合 $\Pi_s\otimes A(v_s)$ 都交换，故也与其支撑投影 $\Pi_s\otimes I$ 交换。与 $\Pi_0\otimes I$ 交换迫使它分块对角，与 $\Pi_1\otimes I$ 交换则因 $q\omega\ne0$ 使两块相等。共同分块于是约化 $A_0,A(v_1)$，因而约化 $A$。所以扩张矩阵对不可约。由引理，$U$ 的像非零、闭且约化，必为整个目标空间。这样便得到 $z=J$ 的式\eqref{eq:half-self}。}
+\end{proof}
+
+\subsection{\bi{Comparison with a common sequence of strips}{与同一列条带的比较}}
+\begin{theorem}\label{thm:half-unique}
+\bi{Two normalized solutions are equivalent under a simultaneous
+orthogonal change of basis, allowing one global sign on $U$.
+In particular, for each such solution}
+{任意两个归一化解相差同时正交换基，另允许 $U$ 有一个整体符号差。特别地，对任意归一化解均有}
+\begin{equation}\label{eq:surface-half}
+ \norm{A_0}=\lim_{m\to\infty}\sqrt{\lambda_{2m}}/J^m .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Take any normalized solution $(A,S,U,J)$. By \eqref{eq:half-self},
+$B_A$ is orthogonally equivalent to $J E_A$, with unit top vector
+$R=US$. Let $e_k$ diagonalize $S$ with eigenvalues $\sigma_k$ in
+descending order. Project by $P$ onto the span of $e_k$ and the
+two components of $Ue_k$ for $k\le D$. This gives dimension
+$D\le d\le3D$. Put $A^{[D]}_i=P A_i P$ on this space. The
+projection $I_2\otimes P\otimes P$ keeps the first $D$ terms
+in $R=\sum_k\sigma_k Ue_k\otimes e_k$. Its squared loss is at
+most $\eta_D=\sum_{k>D}\sigma_k^2\le(\operatorname{tr}S)^2/D$
+since $\sigma_{D+1}\le\operatorname{tr}S/D$. Testing with the
+normalized projection and using $B_A\succeq J|R\rangle\langle R|$
+and Theorem~\ref{thm:cb} gives}
+{取任意归一化解 $(A,S,U,J)$。由式\eqref{eq:half-self}，$B_A$ 与 $J E_A$ 正交等价，单位主向量为 $R=US$。取 $S$ 的本征基 $e_k$，本征值 $\sigma_k$ 按降序排列。令 $P$ 投影到 $k\le D$ 的 $e_k$ 与 $Ue_k$ 的两个分量共同张成的空间。其维数满足 $D\le d\le3D$。在此空间取 $A^{[D]}_i=P A_i P$。投影 $I_2\otimes P\otimes P$ 保留 $R=\sum_k\sigma_k Ue_k\otimes e_k$ 的前 $D$ 项。因 $\sigma_{D+1}\le\operatorname{tr}S/D$，损失的范数平方至多为 $\eta_D=\sum_{k>D}\sigma_k^2\le(\operatorname{tr}S)^2/D$。用投影后的单位化向量试探，结合 $B_A\succeq J|R\rangle\langle R|$ 及定理\ref{thm:cb}，得到}
+\begin{equation}\label{eq:half-trial}
+ J(1-\eta_D)\le\norm{B_{A^{[D]}}}
+ \le J\norm{E_{A^{[D]}}}\le J .
+\end{equation}
+
+\bi{Write $f(C,A)=\norm{F_{C,A}}$. With $A^{(m)}$ the actual
+strip pairs of Theorem~\ref{thm:half-exists}, we claim that}
+{记 $f(C,A)=\norm{F_{C,A}}$。以定理\ref{thm:half-exists}的实际条带矩阵对为 $A^{(m)}$，先证}
+\begin{equation}\label{eq:half-compare}
+ f(A^{(m)},A)\longrightarrow1 .
+\end{equation}
+\bi{Set $D=m^3$, $B=A^{[D]}/\sqrt{\norm{E_{A^{[D]}}}}$. Then
+$\delta=\log J-\log\norm{B_B}=O_S(m^{-3})$ by \eqref{eq:half-trial}.
+Take even $L,l$ nearest $m,\sqrt m$, respectively, and
+$j=\lceil3\log(2d)/|\log X|\rceil$. For large $m$, $2\le l<L$.
+Apply \eqref{eq:period-overlap} to $B$. The squared overlap with
+the periodic principal vector $w$ is at least
+$e^{-j(L\delta+a_L)}-d^2X^j=1-o(1)$ by \eqref{eq:horizontal}.
+Its square root is bounded above by \eqref{eq:short-trace}
+and \eqref{eq:plus-power}, keeping the mixed norm in that estimate.
+Indeed the short trace compares the overlap with the normalized
+vector of $C^{(m)}$, and replacing this vector by $w$ costs at
+most $\norm{\psi_B(L)}\epsilon_{L,m}\le d\epsilon_{L,m}$. Thus}
+{令 $D=m^3$、$B=A^{[D]}/\sqrt{\norm{E_{A^{[D]}}}}$。由式\eqref{eq:half-trial}，$\delta=\log J-\log\norm{B_B}=O_S(m^{-3})$。分别取最接近 $m,\sqrt m$ 的偶数 $L,l$，并令 $j=\lceil3\log(2d)/|\log X|\rceil$。充分大时 $2\le l<L$。将式\eqref{eq:period-overlap}用于 $B$，由式\eqref{eq:horizontal}知与周期主向量 $w$ 的重叠平方至少为 $e^{-j(L\delta+a_L)}-d^2X^j=1-o(1)$。对其平方根用式\eqref{eq:short-trace}和\eqref{eq:plus-power}作上界，保留其中的混合范数。具体地，短周长的迹估计控制与 $C^{(m)}$ 的归一化向量的重叠，将这个向量换成 $w$ 所致误差至多是 $\norm{\psi_B(L)}\epsilon_{L,m}\le d\epsilon_{L,m}$。因此}
+\[
+ 1-o(1)\le d\epsilon_{L,m}
+ +d\exp(2mX^l/(1-X))\, f(A^{(m)},B)^{L-l}.
+\]
+\bi{The first term tends to zero, $mX^l\to0$, and
+$\log d=o(L-l)$. Taking roots and using Lemma~\ref{lem:mixed-hs}
+gives $f(A^{(m)},B)\to1$. Undoing the scaling costs a factor
+tending to one by \eqref{eq:half-trial}. Undoing the compression
+can only increase the norm, which remains at most one.
+This proves \eqref{eq:half-compare}. Interchanging tensor factors
+in \eqref{eq:half-update} gives
+$f(\mathcal T(C),A)=f(C,\mathcal T(A))=J f(C,A)$.
+Starting with $(1,0)$ therefore gives
+$f(A^{(m)},A)=J^m\norm{A_0}/\sqrt{\lambda_{2m}}$ and proves
+\eqref{eq:surface-half}.}
+{首项趋于零，$mX^l\to0$ 且 $\log d=o(L-l)$。开方并用引理\ref{lem:mixed-hs}得 $f(A^{(m)},B)\to1$。由式\eqref{eq:half-trial}撤销缩放只乘以一个趋于一的因子。撤销压缩不会减小范数，而范数仍至多为一。式\eqref{eq:half-compare}得证。交换式\eqref{eq:half-update}中的张量因子有 $f(\mathcal T(C),A)=f(C,\mathcal T(A))=J f(C,A)$。从 $(1,0)$ 出发便得 $f(A^{(m)},A)=J^m\norm{A_0}/\sqrt{\lambda_{2m}}$，从而证明式\eqref{eq:surface-half}。}
+
+\bi{Fix a subsequence giving a constructed solution $(a,S_*,U_*,J)$.
+Take unit Hilbert--Schmidt maps $Y_m$ with
+$\langle Y_m,F_{A^{(m)},A}Y_m\rangle_F\to1$, possible by
+positivity and \eqref{eq:half-compare}. For their two moduli
+$P_m,Q_m$ in Lemma~\ref{lem:mixed-hs}, both factors on the
+right of the first upper bound tend to one. The two spectral
+gaps and positivity give $\norm{P_m-S_m}_F+\norm{Q_m-S}_F\to0$
+as in the existence proof. For finite-rank orthogonal
+projections $P,Q$ on the two spaces one has}
+{固定一条给出所构造解 $(a,S_*,U_*,J)$ 的子列。由正性和式\eqref{eq:half-compare}，可取单位 Hilbert--Schmidt 映射 $Y_m$ 使 $\langle Y_m,F_{A^{(m)},A}Y_m\rangle_F\to1$。对引理\ref{lem:mixed-hs}中的两个模长 $P_m,Q_m$，第一个上界中的两因子都趋于一。与存在性证明一样，由两侧谱隙及正性得 $\norm{P_m-S_m}_F+\norm{Q_m-S}_F\to0$。对两个空间中的有限秩正交投影 $P,Q$，有}
+\[
+ \norm{Y_m-PY_mQ}_F\le
+ \norm{(I-P)P_m}_F+\norm{Q_m(I-Q)}_F .
+\]
+\bi{Choose the projections on sufficiently many leading directions
+of $S_*,S$. The right side then has arbitrarily small upper limit,
+so a further subsequence converges in Hilbert--Schmidt norm to $Y$.
+Its moduli are $S_*,S$ by taking limits of the products. Both are
+faithful, so $Y=WS$ with $W$ orthogonal onto the target. Strong
+convergence and uniform boundedness give $\langle Y,F_{a,A}Y\rangle_F=1$.
+Lemma~\ref{lem:mixed-hs} implies $a_i=W A_i W^*$ and we also have
+$S_*=WSW^*$. Two identifications of the same pair differ on the
+source by an orthogonal $Z$ commuting with both components. Then
+$E_A(ZS)=ZS$ gives $ZS=\pm S$ by simplicity. The range of $S$ is
+dense, so $Z=\pm I$. Thus $U_*=\pm(I_2\otimes W)UW^*$.}
+{令投影包含 $S_*,S$ 足够多的首方向，右侧上极限便可任意小。故有进一步子列按 Hilbert--Schmidt 范数收敛至 $Y$。对乘积取极限可知两个模长为 $S_*,S$。两者都忠实，因此 $Y=WS$，其中 $W$ 是满射正交同构。强收敛和一致有界性给出 $\langle Y,F_{a,A}Y\rangle_F=1$。由引理\ref{lem:mixed-hs}知 $a_i=W A_i W^*$，并且 $S_*=WSW^*$。同一矩阵对的两种同构在源空间上相差与两个分量都交换的正交算子 $Z$。于是 $E_A(ZS)=ZS$，由单性得 $ZS=\pm S$。因 $S$ 的像稠密，有 $Z=\pm I$。所以 $U_*=\pm(I_2\otimes W)UW^*$。}
+\end{proof}
+
+\bi{In particular $\operatorname{tr}(S_m A^{(m)}_{i_1}\cdots
+A^{(m)}_{i_k} S_m)$ converges to the corresponding expression
+in any normalized solution for every fixed word. Every subsequence
+has a further subsequence as above. Along it, convergence follows
+by approximating $S$ in Hilbert--Schmidt norm by a finite-rank
+matrix and using strong convergence of the uniformly bounded
+products. Uniqueness makes all these limits identical.}
+{特别地，对每个固定的字，$\operatorname{tr}(S_m A^{(m)}_{i_1}\cdots A^{(m)}_{i_k} S_m)$ 都趋于任一归一化解的相应表达式。每条子列都有如上进一步子列。沿该子列，用有限秩矩阵按 Hilbert--Schmidt 范数逼近 $S$，再用一致有界乘积的强收敛即得收敛性。唯一性保证各极限相同。}

@@ -248,6 +248,38 @@
     ],
     "scope": "Squared environment construction at complete order cutoffs and separate coefficient checks. / 整阶截断处的环境平方构造及独立系数核验。"
   },
+  "190": {
+    "state": "integrated",
+    "targets": [
+      "def:half",
+      "prop:half-read",
+      "thm:half-exists",
+      "eq:column-tight",
+      "lem:mixed-hs"
+    ],
+    "scope": "Normalization, the scalar and spin, compactness of columns and surjectivity at equality. / 归一化、增长率与磁化、列的紧性和取等时的满射性。"
+  },
+  "191": {
+    "state": "integrated",
+    "targets": [
+      "thm:half-unique",
+      "eq:half-trial",
+      "eq:half-compare",
+      "eq:surface-half"
+    ],
+    "scope": "Trace class and the gap give orthogonal equivalence, a sign freedom and common weighted moments. / 由迹类与谱隙得到正交等价、整体符号自由度和加权矩的共同极限。"
+  },
+  "192": {
+    "state": "integrated",
+    "targets": [
+      "def:cubic",
+      "thm:cubic",
+      "eq:half-rotate",
+      "eq:cubic-isom",
+      "ex:cubic-false"
+    ],
+    "scope": "Rotation, reconstruction and fourth-power traces. A spurious branch survives separate injectivity. / 方盒旋转、重建与四次方迹。各算子单射仍有伪解。"
+  },
   "193": {
     "state": "integrated",
     "targets": [
@@ -270,6 +302,17 @@
       "app:words"
     ],
     "scope": "Joint sharp endpoints for the positive-real-part class, integer integral bounds and a 47-moment evaluation. / 正实部函数类中的同时最优端点、整数积分误差界和 47 阶矩求值。"
+  },
+  "195": {
+    "state": "integrated",
+    "targets": [
+      "thm:cubic-class",
+      "lem:cubic-overlap",
+      "eq:cubic-end",
+      "eq:cubic-mass",
+      "eq:cubic-mix"
+    ],
+    "scope": "With dense range the extra solutions are positive weighted direct sums. Only the reference pair needs a gap. / 有稠密值域时，额外解为正权直和。只用基准算子对的谱隙。"
   },
   "206": {
     "state": "integrated",

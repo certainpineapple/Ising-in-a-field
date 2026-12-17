@@ -49,6 +49,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   algorithm that is valid in finite fields. The [47 rational moments at q = 1/2](data/corner_words47.json)
   determine [joint bounds](paper/sections/values.tex) for pressure and spin at
   [two real activities](output/checks/moments.json).
+- The [normalized half-row equations](paper/sections/half.tex) have a solution
+  unique up to basis and sign. A [cubic system](paper/sections/cubic.tex) gives
+  pressure and magnetization by fourth-power traces. The classification uses a
+  dense range condition. Dropping it admits a branch with strictly lower pressure.
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
@@ -71,5 +75,7 @@ obstructions. The project does not claim a closed-form solution of the general f
 [偏移切口的估计](paper/sections/shift.tex)用于比较[压强最优误差与真实角谱尾](paper/sections/equivalence.tex)。在强场端，[首个遗漏项](paper/sections/first.tex)要计入该阶全部遗漏方向。[局部矩阵递推](paper/sections/series.tex)可直接产生压强系数，附有[有理数和模素数核验](output/checks/series.json)。
 
 [矩阵乘积列算法](paper/sections/words.tex)允许在素数域中计算系数。由此重建了 [q = 1/2 处的 47 阶有理数矩](data/corner_words47.json)，并用[同一对极值函数](paper/sections/values.tex)求得[两组压强和磁化区间](output/checks/moments.json)。
+
+[归一化半行方程](paper/sections/half.tex)的解在换基和整体符号意义下唯一。[三个紧算子的三次方程](paper/sections/cubic.tex)用四次方迹表示压强与磁化。分类需要列映射的值域稠密，删去这一条件会出现压强严格偏低的解。
 
 [研究记录对照表](RECORDS.md)覆盖全部 299 份原始记录。论文和附录按数学问题组织。每项结论以正文写明的量词、假设和证明为准。尚待整理的记录不作为已证明的结果。项目没有宣称已经得到一般有场问题的闭式解。
