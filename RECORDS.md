@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 68 |
+| Derivation in manuscript / 已收入推导 | 71 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 228 |
+| Pending treatment / 待整理 | 225 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -303,10 +303,10 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 228 | 从低温正权链到高温磁化率的全阶约束 | Derivation in manuscript / 已收入推导 | [prop:majority-Jensen](paper/sections/majority.tex#L214) [prop:majority-finite](paper/sections/majority.tex#L247) [eq:majority-step](paper/sections/majority.tex#L24) [prop:majority-tail](paper/sections/majority.tex#L175) [cor:majority-sign](paper/sections/majority.tex#L157) Direct derivative signs on two ranges, 1081 integer coefficients and a path certificate. The finite graph argument extends the signs to all temperatures. / 两段温区的直接导数证明、1081 个整数系数及路径证书。有限图论证把符号结论推至所有温度。 |
 | 229 | 正边界配分函数的复场无零区与磁化的全阶导数界 | Derivation in manuscript / 已收入推导 | [thm:pin-clustering](paper/sections/clustering.tex#L45) [thm:pin-disk](paper/sections/pinning.tex#L16) [thm:pin-Gevrey](paper/sections/pinning.tex#L113) [eq:pin-local](paper/sections/pinning.tex#L128) [prop:pin-scale](paper/sections/surface.tex#L9) Complex polydisk for a finite plus domain, uniform Gevrey bounds, local coefficient error and the inverse-size scale of zeros. / 全正外边界有限区域的复多圆盘、一致 Gevrey 界、局部系数误差与最近零点尺度。 |
 | 230 | 有序相正边界方盒的最近复场零点与零场展开 | Derivation in manuscript / 已收入推导 | [eq:surface-constant](paper/sections/surface.tex#L55) [thm:surface](paper/sections/surface.tex#L66) [eq:surface-real](paper/sections/surface.tex#L110) [eq:surface-moments](paper/sections/surface.tex#L137) [eq:surface-expansion](paper/sections/surface.tex#L82) Ordered plus squares at field w/L. Surface limit from Kotecký and Medveď, Gaussian convergence on compact sets and scaled zeros. / 有序相正边界方盒在 w/L 场下的紧集高斯极限及缩放零点，使用 Kotecký 与 Medveď 的实场表面极限。 |
-| 231 | 从强场系数同时求全部实场的磁化、磁化率与压强 | Pending treatment / 待整理 |   |
-| 232 | 临界温度的显式磁化、压强与磁化率近似及全实场相对收敛 | Pending treatment / 待整理 |   |
+| 231 | 从强场系数同时求全部实场的磁化、磁化率与压强 | Derivation in manuscript / 已收入推导 | [thm:field-filter](paper/sections/field_filter.tex#L28) [cor:field-rate](paper/sections/field_filter.tex#L114) Binomial filter with endpoint correction, derivatives, eight relative bounds and the cost of the sufficient order. / 端点校正的二项滤波、导数、八个相对界和充分阶数的计算规模。 |
+| 232 | 临界温度的显式磁化、压强与磁化率近似及全实场相对收敛 | Derivation in manuscript / 已收入推导 | [thm:moment-critical](paper/sections/moment_limits.tex#L193) [thm:critical-field](paper/sections/critical_field.tex#L55) [prop:critical-field-signs](paper/sections/critical_field.tex#L152) [app:critical-field](paper/appendices/critical_field.tex#L1) [thm:majority](paper/sections/majority.tex#L51) Critical moments, six uniform relative limits and sign certificates for three approximants. The true coefficient signs follow separately from the majority law. / 临界矩、六项一致相对极限和三条近似曲线的符号证书。真实系数符号另由多数规则证明。 |
 | 233 | 一维链表示的文献对照与虚场对数矩给出的排除区 | Derivation in manuscript / 已收入推导 | [sec:chains](paper/sections/chains.tex#L1) [lem:chain-log](paper/sections/chain_exclusion.tex#L65) [thm:chain-exclusion](paper/sections/chain_exclusion.tex#L136) [app:chain-obstruction](paper/appendices/chains.tex#L113) Chain precedent and a log-moment exclusion from q = 0.56054 up to 1 (excluded). / 链表示的文献先例及 0.56054 ≤ q < 1 时的对数矩排除。 |
-| 234 | 非临界磁化与强场谱矩的双向渐近 | Pending treatment / 待整理 |   |
+| 234 | 非临界磁化与强场谱矩的双向渐近 | Derivation in manuscript / 已收入推导 | [thm:moment-expansion](paper/sections/moment_limits.tex#L21) [cor:moment-ordered](paper/sections/moment_limits.tex#L139) [prop:moment-disordered](paper/sections/moment_limits.tex#L165) [thm:moment-critical](paper/sections/moment_limits.tex#L193) [thm:majority](paper/sections/majority.tex#L51) One-sided field data determine the large moments with explicit error. Fixed-order differences and omitted probability mass in all three regimes. / 单侧场数据给出带显式误差的大阶矩。三个温区的固定阶差分与未计概率质量。 |
 
 ## 235–250　Magnetic response and finite moments · 磁响应与有限矩
 

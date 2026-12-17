@@ -635,6 +635,32 @@ The estimates for growing volumes and the location of the limiting zeros
 are analytic arguments. The finite tests check identities in those arguments.
 The [real-field surface limit](CITATIONS.md) is an external theorem.
 
+## Field filters and critical curves
+
+```sh
+python scripts/test_field_series.py
+python scripts/check_field_series.py
+python scripts/field_filter.py --fresh --q 3/5 --n 6 --m 3 --radius 3
+python scripts/critical_series.py --n 46 --modes 6 --field 0.01
+```
+
+All four tests passed. The direct binomial sums and the recurrence agree,
+including a fresh order-six reconstruction at two couplings. Exact checks
+cover the coefficient and difference formulas. At 100 decimal digits the
+47 inverse moments, the pressure sum and six digamma differences fall in
+their independently computed rational intervals. Differentiating each
+critical pressure and magnetization at four fields gave the stated
+derivatives within the test tolerance of 1e-65 times the larger of one
+and the absolute target.
+
+The [report](output/checks/field_series.json) records the two sufficient
+orders for 32 bits, the exact rational intervals from three eliminations,
+and separate numerical comparisons at orders 16, 32 and 46. The sufficient
+orders were calculated without constructing polynomials at those orders.
+The 46th-order sign proof checks 46, 44 and 42 prefix inequalities and a
+single strict lower bound per tail. The amplitude intervals apply to the
+three approximants.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -730,6 +756,10 @@ pages rendered identically, with 514 shared labels and 41 references.
 A clean clone of `05a56cf` passed both builds, all seven majority tests,
 the concordance and the majority report. All 159 English and 152 Chinese
 pages rendered identically, with 554 shared labels and 41 references.
+
+A clean clone of `ad19d30` passed both builds, all four plus-boundary
+tests and the concordance. All 166 English and 160 Chinese pages rendered
+identically, with 584 shared labels and 48 references.
 
 ## Concordance
 
@@ -836,5 +866,9 @@ mathematical correctness of a proof.
 正边界部分的四项测试通过。对两行三列矩形中的全部嵌套区域和标记点，在两个温度各检验 1458 例分子非负性。另核对非均匀场钉点、翻转边界代价，以及边长一到三的方盒内至十阶的累积量指数和标记点乘积。测试中曾因整数零参与除法而引入浮点数，已改为全程分数并检查系数类型。极限零点位置使用外部实场表面定理与正文中的解析证明。
 
 从远端独立检出 `05a56cf` 后通过两份编译、七项多数规则测试、记录对照和报告重建。英文 159 页与中文 152 页渲染一致，共有 554 个标签和 41 条参考文献。
+
+从远端独立检出 `ad19d30` 后通过两份编译、四项正边界测试和记录对照。英文 166 页与中文 160 页渲染一致，共有 584 个标签和 48 条参考文献。
+
+全场逼近通过四项测试，覆盖两个温度的六阶重建、二项权重、差分恒等式、47 个反演矩、压强和、六个积分，以及三条临界曲线各四个外场上的求导。[复算报告](output/checks/field_series.json)分别给出 32 位精度的充分阶数、三组 46 阶有理区间解、16 至 46 阶的数值比较。没有生成充分阶数处的多项式。符号证明依次核对了 46、44、42 个有限项和各自无穷尾部的统一下界。振幅区间只适用于近似式。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

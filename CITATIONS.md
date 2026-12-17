@@ -92,6 +92,12 @@ Their boundary spins are negative. The manuscript reverses spins and
 multiplies their field by the inverse temperature before analyzing
 complex fields. The thermodynamic limit is taken at fixed scaled field.
 
+The direct critical construction takes its real-axis asymptotic from
+[Camia, Jiang and Newman, Theorem 4](https://arxiv.org/pdf/1709.00582#page=4).
+The lattice prediction in [Caselle and Hasenbusch, Table 8](https://arxiv.org/pdf/hep-th/9911216#page=42)
+is a comparison only. The disordered spectral support argument uses
+[Ott, Corollary 1.4](https://arxiv.org/pdf/1905.12928#page=5).
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -131,3 +137,5 @@ Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 L
 平面零场协方差的输入包括[对角 Toeplitz 公式](https://arxiv.org/pdf/1307.5913#page=3)、[Basor 与 Widom 式 (1)](https://arxiv.org/pdf/math/9909010#page=1) 及 [Aizenman–Higuchi 定理](https://arxiv.org/abs/1003.6034)给出的零场各相偶关联相同。文中直接证明了所需的[反射单调性](https://arxiv.org/pdf/1912.07973#page=23)。各维数指数衰减的背景可查 [Duminil-Copin、Goswami 和 Raoufi](https://arxiv.org/abs/1808.00439)。低温非解析性见 [Friedli 与 Velenik 第 3.10.9 节](https://www.unige.ch/~velenik/smbook/Statistical_Mechanics_of_Lattice_Systems.pdf#page=174)。
 
 缩放零点使用 [Kotecký 和 Medveď 命题 2.1、定理 3.2 和式 (3.9)](https://www.cts.cuni.cz/~kotecky/publ/KM.pdf#page=7)中的实场极限。该文采用负边界。本文先翻转自旋并将场乘以逆温，再研究复场。取极限时固定缩放后的场。
+
+临界磁化构造的实轴渐近输入见 [Camia、Jiang 与 Newman 定理 4](https://arxiv.org/pdf/1709.00582#page=4)。[Caselle 和 Hasenbusch 表 8](https://arxiv.org/pdf/hep-th/9911216#page=42)中的晶格预言只供数值比较。无序相的谱支撑论证用到 [Ott 推论 1.4](https://arxiv.org/pdf/1905.12928#page=5)。

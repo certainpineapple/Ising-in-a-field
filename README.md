@@ -72,6 +72,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   away from criticality. For a [square with plus boundary](paper/sections/surface.tex)
   in the ordered phase, the closest zeros on the inverse-side-length scale
   approach a surface-energy constant on the negative real axis.
+- [Noncritical fields](paper/sections/field_filter.tex) admit a polynomial
+  filter with root-exponential error. The [large-moment estimates](paper/sections/moment_limits.tex)
+  also give a [critical construction](paper/sections/critical_field.tex) that converges
+  in relative error over all positive fields. Its [order-46 sign tests](output/checks/field_series.json)
+  certify the shape of the approximants. Their error at that order is unknown.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -160,6 +165,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [48 次近似](paper/sections/anchor.tex)同时匹配两个零场量和前 46 个强场系数，并控制全场相对误差。[有限图逐项不等式](paper/sections/replicas.tex)给出所有温度下的[多数规则表示](paper/sections/majority.tex)。它与链积分使用不同的核。[区间程序](scripts/majority.py)使用已知的前若干项概率并控制剩余质量。
 
 [零场协方差界](paper/sections/clustering.tex)控制非临界温度下的[独立格点复场扰动](paper/sections/pinning.tex)。对有序相的[全正边界方盒](paper/sections/surface.tex)，最近复场零点乘以盒长后趋向负实轴上的表面能常数。
+
+[非临界场的多项式滤波](paper/sections/field_filter.tex)给出按阶数平方根指数衰减的误差界。[大阶矩估计](paper/sections/moment_limits.tex)还给出[临界构造](paper/sections/critical_field.tex)，证明在整个正场范围相对误差一致趋于零。[46 阶证书](output/checks/field_series.json)核验了三条近似曲线的形状，这一阶与真值的误差仍未知。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

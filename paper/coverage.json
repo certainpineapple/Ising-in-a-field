@@ -708,6 +708,25 @@
     ],
     "scope": "Ordered plus squares at field w/L. Surface limit from Kotecký and Medveď, Gaussian convergence on compact sets and scaled zeros. / 有序相正边界方盒在 w/L 场下的紧集高斯极限及缩放零点，使用 Kotecký 与 Medveď 的实场表面极限。"
   },
+  "231": {
+    "state": "integrated",
+    "targets": [
+      "thm:field-filter",
+      "cor:field-rate"
+    ],
+    "scope": "Binomial filter with endpoint correction, derivatives, eight relative bounds and the cost of the sufficient order. / 端点校正的二项滤波、导数、八个相对界和充分阶数的计算规模。"
+  },
+  "232": {
+    "state": "integrated",
+    "targets": [
+      "thm:moment-critical",
+      "thm:critical-field",
+      "prop:critical-field-signs",
+      "app:critical-field",
+      "thm:majority"
+    ],
+    "scope": "Critical moments, six uniform relative limits and sign certificates for three approximants. The true coefficient signs follow separately from the majority law. / 临界矩、六项一致相对极限和三条近似曲线的符号证书。真实系数符号另由多数规则证明。"
+  },
   "233": {
     "state": "integrated",
     "targets": [
@@ -717,6 +736,17 @@
       "app:chain-obstruction"
     ],
     "scope": "Chain precedent and a log-moment exclusion from q = 0.56054 up to 1 (excluded). / 链表示的文献先例及 0.56054 ≤ q < 1 时的对数矩排除。"
+  },
+  "234": {
+    "state": "integrated",
+    "targets": [
+      "thm:moment-expansion",
+      "cor:moment-ordered",
+      "prop:moment-disordered",
+      "thm:moment-critical",
+      "thm:majority"
+    ],
+    "scope": "One-sided field data determine the large moments with explicit error. Fixed-order differences and omitted probability mass in all three regimes. / 单侧场数据给出带显式误差的大阶矩。三个温区的固定阶差分与未计概率质量。"
   },
   "235": {
     "state": "integrated",

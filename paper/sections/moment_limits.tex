@@ -1,0 +1,289 @@
+\section{\bi{Large spectral moments and one-sided field data}{大阶谱矩与单侧场数据}}\label{sec:moment-limits}
+\bi{Put $t=\tanh h$, $x=1-t^2$ and $m(t)=M(K,\operatorname{arctanh}t)$.
+Use the spectral moments $a_n$, the tails $\ell_n=a_n/\beta_n$
+of Theorem~\ref{thm:majority}, and the difference
+$\Delta f_n=f_n-f_{n+1}$. In particular}
+{置 $t=\tanh h$，$x=1-t^2$，$m(t)=M(K,\operatorname{arctanh}t)$。使用谱矩 $a_n$、定理\ref{thm:majority}的尾概率 $\ell_n=a_n/\beta_n$ 及差分 $\Delta f_n=f_n-f_{n+1}$。特别地，}
+\begin{align}
+ F(x)&=\frac{m(t)}{t}=\int_0^1\frac{\dd\mu(C)}{1-xC}
+                        =\sum_{n\ge0}a_n x^n,\notag\\
+ \frac{\chi}{x}&=\sum_{n\ge0}r_n x^n,\qquad
+ r_n=(2n+1)a_n-2(n+1)a_{n+1}=(2n+1)\beta_n\Delta\ell_n .
+ \label{eq:moment-response}
+\end{align}
+\bi{Coefficient identities here use $|x|<1$. The integral
+continues $F$ analytically to $\mathbb C\setminus[1,\infty)$
+because the denominators stay uniformly away from zero on compact
+subsets.}
+{这些系数恒等式先在 $|x|<1$ 上使用。积分将 $F$ 解析延拓到 $\mathbb C\setminus[1,\infty)$，因为在紧子集上分母一致远离零。}
+
+\subsection{\bi{An effective expansion off criticality}{非临界点带显式余项的展开}}
+\begin{theorem}\label{thm:moment-expansion}
+\bi{Suppose $K\ne K_c$. Let $\gamma_j=m^{(j)}(0+)/j!$ and take
+$A,D$ from Theorem~\ref{thm:pin-Gevrey}. For integers $n>d\ge0$ set}
+{假设 $K\ne K_c$。置 $\gamma_j=m^{(j)}(0+)/j!$，取定理\ref{thm:pin-Gevrey}的 $A,D$。对整数 $n>d\ge0$，定义}
+\[
+ J=10d+8,\qquad R=[16A(J+1)]^{-1},\qquad
+ R_k(n)=\frac{(-1)^k(1/2)_k}{\prod_{l=1}^k(n+1/2-l)}.
+\]
+\bi{With the empty product equal to one,}
+{约定空乘积为一，则}
+\begin{equation}\label{eq:moment-expansion}
+ \left|a_n-\beta_n\sum_{k=0}^d\gamma_{2k} R_k(n)\right|
+ \le 16D R^{-2d-2}2^{d+1}\frac{d!(n-d-1)!}{n!}.
+\end{equation}
+\bi{For sufficiently small fixed $\epsilon>0$ and
+$d=\lfloor\epsilon n^{1/3}\rfloor$, this is
+$O_K(\exp(-c_K n^{1/3}))$ for some $c_K>0$. Conversely, the
+sequence of moments determines each even $\gamma_{2k}$ by
+successive limits.}
+{取充分小的固定 $\epsilon>0$ 和 $d=\lfloor\epsilon n^{1/3}\rfloor$，该界为 $O_K(\exp(-c_K n^{1/3}))$，其中 $c_K>0$。反过来，逐次取极限可由谱矩序列确定每个 $\gamma_{2k}$。}
+\end{theorem}
+\begin{proof}
+\textbf{\bi{A real remainder.}{实轴上的余项。}}
+\bi{Let $P_j(t)=\sum_{i=0}^j\gamma_i t^i$. Insert the series for
+$\operatorname{arctanh}t$ into the Taylor polynomial through
+order $J$ of the magnetization in $h$ at zero. Its terms through
+order $J$ are $P_J$ by composition of finite Taylor expansions.
+All coefficients of $\operatorname{arctanh}t$ are nonnegative
+and its value at $R$ is at most $2R$. Thus the sum of the absolute
+coefficients of the composition weighted at $R$ is at most
+$D\sum_{j=0}^J(2AR)^j j!\le2D$, since $2AR(J+1)=1/8$.
+The discarded terms at $0\le t\le R$ contribute at most
+$2D(t/R)^{J+1}$. The real Taylor remainder in $h$ is bounded
+by $D A^{J+1}(J+1)!(2t)^{J+1}$ by \eqref{eq:pin-Gevrey}.
+Consequently}
+{令 $P_j(t)=\sum_{i=0}^j\gamma_i t^i$。把 $\operatorname{arctanh}t$ 的级数代入磁化关于 $h$ 在零点取至 $J$ 阶的 Taylor 多项式。由有限 Taylor 展开的复合，到 $J$ 阶的项就是 $P_J$。$\operatorname{arctanh}t$ 的系数非负，在 $R$ 处的值至多为 $2R$。故复合级数在 $R$ 处的系数绝对和至多为 $D\sum_{j=0}^J(2AR)^j j!\le2D$，这里用了 $2AR(J+1)=1/8$。在 $0\le t\le R$ 处被舍去项的贡献至多为 $2D(t/R)^{J+1}$。由式\eqref{eq:pin-Gevrey}，关于 $h$ 的实 Taylor 余项至多为 $D A^{J+1}(J+1)!(2t)^{J+1}$。因此}
+\begin{equation}\label{eq:moment-real}
+ |m(t)-P_J(t)|\le4D(t/R)^{J+1},\qquad
+ \sum_{j=0}^J|\gamma_j|R^j\le2D .
+\end{equation}
+
+\paragraph{\bi{Propagating smallness to a sector.}{从实轴到扇形。}}
+\bi{Let $\phi=5\pi/12$. For $0<|t|\le R$ and $|\arg t|\le\phi$,
+project the terms in $1-C+Ct^2$ onto the direction of $t$.
+This bounds its modulus below by
+$\cos\phi\,(1-C+C|t|^2)$. Therefore}
+{令 $\phi=5\pi/12$。当 $0<|t|\le R$ 且 $|\arg t|\le\phi$，将 $1-C+Ct^2$ 中的两项投影到 $t$ 的方向，其模至少为 $\cos\phi\,(1-C+C|t|^2)$。因此}
+\[
+ |t^2F(1-t^2)|\le
+ \frac{|t|^2}{\cos\phi}F(1-|t|^2)=\frac{|t|m(|t|)}{\cos\phi}\le4.
+\]
+\bi{The analytic difference $g(t)=t^2F(1-t^2)-t P_J(t)$
+is bounded by $8D$ on this sector. On the positive radius it is
+bounded by $8D(t/R)^{J+2}$ by \eqref{eq:moment-real}.
+In the coordinates $\log(t/R)=-u+\ii v$ with
+$u\ge0$, $0\le v\le\phi$ apply the maximum principle to the
+subharmonic function $\log(|g|/(8D))$. A harmonic upper bound on
+the three finite sides is}
+{解析差 $g(t)=t^2F(1-t^2)-t P_J(t)$ 在该扇形上由 $8D$ 控制。在正半径上，由式\eqref{eq:moment-real}其界为 $8D(t/R)^{J+2}$。用坐标 $\log(t/R)=-u+\ii v$，其中 $u\ge0$，$0\le v\le\phi$。对次调和函数 $\log(|g|/(8D))$ 使用最大值原理。三条有限位置的边上可用调和上界}
+\[
+ -(J+2)u(1-v/\phi)+\lambda e^u\cos(v-\phi/2),\qquad\lambda>0.
+\]
+\bi{At large enough $u$ this bound is positive uniformly in $v$.
+Apply the principle on finite rectangles, let the distant side
+go to infinity and then let $\lambda\downarrow0$. Use conjugation
+on the lower sector. For $|\arg t|\le\pi/3$ the exponent retained
+is at least $(J+2)/5=2d+2$, so}
+{当 $u$ 充分大时，该上界对 $v$ 一致为正。在有限矩形上应用最大值原理，令远端趋于无穷，再令 $\lambda\downarrow0$。下半扇形由共轭得到。当 $|\arg t|\le\pi/3$，保留的幂指数至少为 $(J+2)/5=2d+2$，故}
+\[
+ |g(t)|\le8D(|t|/R)^{2d+2}.
+\]
+
+\bi{Write $s=|1-x|$ and use the principal square root
+$t=\sqrt{1-x}$. In $0<s\le R^2$, $|\arg(1-x)|\le2\pi/3$,
+divide by $|t|^2$ and discard the part of $P_J/t$ above $P_{2d+1}/t$.
+It costs at most $2D(|t|/R)^{2d+2}/|t|$ by \eqref{eq:moment-real}.
+For $s\ge R^2$ in the same sector the projection estimate gives
+$|F(x)|\le2\max(1,1/s)$ and
+$|P_{2d+1}(t)/t|\le2D(|t|/R)^{2d+1}/|t|$. Since $R<1$ these give
+the common bound}
+{记 $s=|1-x|$，取主平方根 $t=\sqrt{1-x}$。当 $0<s\le R^2$ 且 $|\arg(1-x)|\le2\pi/3$，把上界除以 $|t|^2$，再略去 $P_J/t$ 中超出 $P_{2d+1}/t$ 的部分。由式\eqref{eq:moment-real}，这一步损失至多为 $2D(|t|/R)^{2d+2}/|t|$。同一扇形内若 $s\ge R^2$，投影估计给出 $|F(x)|\le2\max(1,1/s)$，并且 $|P_{2d+1}(t)/t|\le2D(|t|/R)^{2d+1}/|t|$。由于 $R<1$，两段合并得到}
+\begin{equation}\label{eq:moment-sector}
+ \left|F(x)-\frac{P_{2d+1}(\sqrt{1-x})}{\sqrt{1-x}}\right|
+ \le16D R^{-2d-2}|1-x|^d .
+\end{equation}
+
+\paragraph{\bi{Taking coefficients.}{取系数。}}
+\bi{Use Cauchy's formula for the difference in
+\eqref{eq:moment-sector}, with kernel $x^{-n-1}$. Enlarge a
+small circle around zero to the boundary of the sector truncated
+at small and large radii about one. The inner arc contributes
+$O(s^{d+1})$ at zero radius and the outer arc $O(s^{d-n})$ at
+infinity. Both vanish. The rays $x=1+s e^{\pm\ii\pi/3}$ satisfy
+$|x|\ge1+s/2$. The coefficient error is at most}
+{对式\eqref{eq:moment-sector}中的差用 Cauchy 公式，核为 $x^{-n-1}$。将围绕零点的小圆变形至以点一为中心、在大小两种半径处截断的扇形边界。半径趋零时内圆弧贡献为 $O(s^{d+1})$，半径趋于无穷时外圆弧贡献为 $O(s^{d-n})$，均消失。两条射线 $x=1+s e^{\pm\ii\pi/3}$ 满足 $|x|\ge1+s/2$。故系数误差至多为}
+\[
+ \frac{16D}{\pi R^{2d+2}}\int_0^\infty
+ \frac{s^d}{(1+s/2)^{n+1}}\dd s
+ =\frac{16D}{\pi R^{2d+2}}2^{d+1}\frac{d!(n-d-1)!}{n!}.
+\]
+\bi{The integral is the beta integral after $s=2u/(1-u)$.
+Odd powers in $P_{2d+1}$ divided by $t$ form a polynomial in
+$x$ of degree at most $d$. Even powers give}
+{取 $s=2u/(1-u)$ 后积分为 beta 积分。$P_{2d+1}$ 中奇次幂除以 $t$ 后是关于 $x$ 的至多 $d$ 次多项式。偶次幂给出}
+\[
+ [x^n](1-x)^{k-1/2}=\frac{(1/2-k)_n}{n!}=\beta_n R_k(n)
+\]
+\bi{by cancellation of factors, proving \eqref{eq:moment-expansion}.
+When $n\ge2d+2$ its right side is at most
+$16D(4(d+1)/(nR^2))^{d+1}$. Since $1/R$ grows linearly in $d+1$,
+the base stays below a fixed number less than one for the asserted
+choice of $d$ and small $\epsilon$. Finally set $d=k$, divide by
+$\beta_n\sim(\pi n)^{-1/2}$, subtract the terms with index below
+$k$ and multiply by $n^k$. The error is $O_k(n^{-1/2})$ for fixed
+temperature, leaving $(-1)^k(1/2)_k\gamma_{2k}$.}
+{最后一步来自约去公共因子，式\eqref{eq:moment-expansion}得证。若 $n\ge2d+2$，其右端至多为 $16D(4(d+1)/(nR^2))^{d+1}$。由于 $1/R$ 随 $d+1$ 线性增长，取定理中的 $d$ 和足够小的 $\epsilon$ 后，底数一致小于某个小于一的正常数。最后取 $d=k$，除以 $\beta_n\sim(\pi n)^{-1/2}$，减去下标小于 $k$ 的项后乘 $n^k$。固定温度下误差为 $O_k(n^{-1/2})$，极限即 $(-1)^k(1/2)_k\gamma_{2k}$。}
+\end{proof}
+
+\begin{corollary}\label{cor:moment-ordered}
+\bi{At $K>K_c$ put $L_K=-\partial_h^2 M(K,0+)/4>0$.
+Then $\ell_n\to M_0$, $n(\ell_n-M_0)\to L_K$ and for fixed $j\ge1$,}
+{在 $K>K_c$ 时置 $L_K=-\partial_h^2 M(K,0+)/4>0$。则 $\ell_n\to M_0$，$n(\ell_n-M_0)\to L_K$，且对固定 $j\ge1$，}
+\begin{equation}\label{eq:moment-ordered}
+ \Delta^j\ell_n\sim L_K j!\,n^{-1-j},\qquad
+ r_n\sim\frac{2 L_K}{\sqrt\pi}n^{-3/2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{The inequality $-\partial_h^2M\ge2M(1-M^2)$ at positive
+field passes to zero by Theorem~\ref{thm:pin-Gevrey}. Here
+$0<M_0<1$, proving strictness. We have $\gamma_0=M_0$,
+$\gamma_2=\partial_h^2 M(K,0+)/2$ and $R_1(n)=-1/(2n-1)$.
+Use $d=1$ for the two limits. For the differences take $d=j+2$.
+After division by $\beta_n$ the error is $O(n^{-d-1/2})$ even
+after a fixed number of differences. For $k\ge1$, $R_k$ is a
+constant times $\prod_{l=1}^k(n+1/2-l)^{-1}$, so its $j$th
+derivative is $O(n^{-k-j})$ by the product rule. Integrating the
+derivative over $j$ successive unit increments gives the same order
+for the difference, with sign factor $(-1)^j$. For $k=1$ this
+also gives $\Delta^j R_1\sim-j!/(2n^{j+1})$. Substitution in
+\eqref{eq:moment-response} proves the claims.}
+{正场下 $-\partial_h^2M\ge2M(1-M^2)$，由定理\ref{thm:pin-Gevrey}可取零场极限。此处 $0<M_0<1$，故严格为正。有 $\gamma_0=M_0$，$\gamma_2=\partial_h^2 M(K,0+)/2$，$R_1(n)=-1/(2n-1)$。两个极限取 $d=1$ 即可。对差分取 $d=j+2$，除以 $\beta_n$ 后即使再取固定次差分，误差也为 $O(n^{-d-1/2})$。对 $k\ge1$，$R_k$ 是常数乘以 $\prod_{l=1}^k(n+1/2-l)^{-1}$。按乘法法则，其 $j$ 阶导数为 $O(n^{-k-j})$。对该导数在连续 $j$ 个单位增量上积分，带上符号 $(-1)^j$ 便是差分，阶数相同。当 $k=1$ 时还得到 $\Delta^j R_1\sim-j!/(2n^{j+1})$。代入式\eqref{eq:moment-response}即证。}
+\end{proof}
+
+\begin{proposition}\label{prop:moment-disordered}
+\bi{At $0<K<K_c$, $\ell_n$ decays exponentially and each fixed
+difference order is eventually strictly positive.}
+{在 $0<K<K_c$ 时，$\ell_n$ 指数衰减，每个固定阶差分最终均严格为正。}
+\end{proposition}
+\begin{proof}
+\bi{The pressure is even analytic near zero by
+\cite[Corollary 1.4]{Ott}. Hence $m(t)$ is odd analytic and $F(x)$
+is analytic at one. Monotone convergence gives}
+{由文献\cite[推论 1.4]{Ott}，压强在零场附近偶解析。于是 $m(t)$ 奇解析，$F(x)$ 在一处解析。用单调收敛得到}
+\[
+ \frac{F^{(k)}(1)}{k!}=\int\frac{C^k}{(1-C)^{k+1}}\dd\mu(C).
+\]
+\bi{Cauchy's estimate gives an upper bound $D_1 A_1^k$.
+If $C/(1-C)>A_1+\epsilon$ had positive mass, that bound would
+fail at large $k$. Thus $C\le b<1$ almost surely, giving the
+exponential estimate for $a_n/\beta_n$. Since $a_1>0$, all
+$a_n>0$. Using $\beta_n/\beta_{n+l}=1+O_j(1/n)$ for $0\le l\le j$
+in the finite difference formula gives}
+{由 Cauchy 估计，左端至多为 $D_1 A_1^k$。若 $C/(1-C)>A_1+\epsilon$ 有正质量，则该上界在大 $k$ 时失效。故几乎处处 $C\le b<1$，得到 $a_n/\beta_n$ 的指数界。由 $a_1>0$ 知所有 $a_n>0$。在有限差分公式中对 $0\le l\le j$ 用 $\beta_n/\beta_{n+l}=1+O_j(1/n)$，得到}
+\[
+ \frac{\Delta^j\ell_n}{\ell_n}
+ =\frac{\int C^n(1-C)^j\dd\mu}{a_n}+O_j(1/n)
+ \ge(1-b)^j-O_j(1/n).\qedhere
+\]
+\end{proof}
+
+\subsection{\bi{At criticality}{临界点}}
+\begin{theorem}\label{thm:moment-critical}
+\bi{At $K=K_c$ write $B=\gamma A_c$ using
+\eqref{eq:critical-input}, $\alpha=7/15$ and
+$c_n(s)=(s)_n/n!$. Here $c_n(s)$ denotes a binomial coefficient
+function. For each fixed integer $j\ge0$,}
+{取 $K=K_c$，使用式\eqref{eq:critical-input}记 $B=\gamma A_c$，$\alpha=7/15$，$c_n(s)=(s)_n/n!$。这里带参数的 $c_n(s)$ 表示二项展开的系数。对每个固定整数 $j\ge0$，有}
+\begin{align}
+ \Delta^j a_n&\sim B c_n(\alpha)(1-\alpha)_j n^{-j},
+       &r_n&\sim B c_n(\alpha)/15,\label{eq:moment-critical}\\
+ \Delta^j\ell_n&\sim
+ \frac{B\sqrt\pi}{\Gamma(7/15)}(1/30)_j n^{-1/30-j}.\notag
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{Since $t\sim h$, the real critical asymptotic of
+\cite[Theorem 4]{CJN} gives $F(x)\sim B(1-x)^{-\alpha}$ as
+$x\uparrow1$. For each positive integer $N$ consider the measure}
+{由于 $t\sim h$，实轴上的临界渐近式\cite[定理 4]{CJN}给出 $x\uparrow1$ 时 $F(x)\sim B(1-x)^{-\alpha}$。对每个正整数 $N$ 考虑测度}
+\[
+ \nu_N=N^{-\alpha}\sum_{n\ge0}a_n e^{-n/N}\delta_{e^{-n/N}}
+                  \quad\bi{\text{on}}{\text{定义于}}\ [0,1].
+\]
+\bi{Its $k$th moment tends to $B(1+k)^{-\alpha}$ by evaluating
+$F(e^{-(k+1)/N})$. These moments, including the mass, are those
+of the image of $B e^{-y}y^{\alpha-1}\dd y/\Gamma(\alpha)$
+under $y\mapsto e^{-y}$. The masses are bounded and polynomials
+are dense in the continuous functions on $[0,1]$, hence there is
+weak convergence. On $0<u<v<\infty$ the limiting measure has no
+atoms at the two corresponding endpoints. Multiply by the reciprocal
+of the coordinate on the image interval to obtain}
+{把 $e^{-(k+1)/N}$ 代入 $F$，得到该测度的 $k$ 阶矩趋于 $B(1+k)^{-\alpha}$。这些矩包括总质量，正是 $B e^{-y}y^{\alpha-1}\dd y/\Gamma(\alpha)$ 在映射 $y\mapsto e^{-y}$ 下的像测度的矩。总质量有界且多项式在 $[0,1]$ 上连续函数中稠密，故得到弱收敛。对 $0<u<v<\infty$，极限测度在相应的两个端点上没有原子。在像区间上乘以坐标的倒数，得到}
+\[
+ N^{-\alpha}\!\!\sum_{uN\le n\le vN}a_n
+ \longrightarrow\frac B{\Gamma(\alpha)}\int_u^v y^{\alpha-1}\dd y .
+\]
+\bi{As $a_n$ decreases, the averages on $[1,1+\delta]$ and
+$[1-\delta,1]$ in these rescaled coordinates bound $a_N$ from
+below and above. Let $N$ tend to infinity, then $\delta$ to zero.
+This gives $N^{1-\alpha}a_N\to B/\Gamma(\alpha)$. Stirling's
+formula gives $c_n(\alpha)\sim n^{\alpha-1}/\Gamma(\alpha)$.}
+{因 $a_n$ 不增，缩放坐标中 $[1,1+\delta]$ 和 $[1-\delta,1]$ 上的平均值分别从下、上两侧控制 $a_N$。先令 $N$ 趋于无穷再令 $\delta$ 趋零，得 $N^{1-\alpha}a_N\to B/\Gamma(\alpha)$。Stirling 公式给出 $c_n(\alpha)\sim n^{\alpha-1}/\Gamma(\alpha)$。}
+
+\bi{Every $\Delta^j a_n=\int C^n(1-C)^j\dd\mu$ is nonnegative
+and decreasing. If $u_n\sim D_0 n^{-b}$, $b,D_0>0$, and
+$\Delta u_n$ decreases, with $l=\lfloor\delta n\rfloor$ we have}
+{每个 $\Delta^j a_n=\int C^n(1-C)^j\dd\mu$ 都非负且不增。若 $u_n\sim D_0 n^{-b}$，$b,D_0>0$，且 $\Delta u_n$ 不增，令 $l=\lfloor\delta n\rfloor$，则}
+\[
+ (u_n-u_{n+l})/l\le\Delta u_n\le(u_{n-l}-u_n)/l .
+\]
+\bi{Multiplication by $n^{b+1}$ and the same successive limits
+give $bD_0$. Induction proves the formula for $\Delta^j a_n$.
+Use $r_n=2(n+1)\Delta a_n-a_n$ and $1-2\alpha=1/15$.
+For $\ell_n$ apply the difference product rule
+$\Delta(fg)_n=(\Delta f_n)g_{n+1}+f_n\Delta g_n$ and the identity}
+{乘以 $n^{b+1}$ 再依次取同样的两个极限，得到 $bD_0$。归纳得到 $\Delta^j a_n$ 的公式。再用 $r_n=2(n+1)\Delta a_n-a_n$ 和 $1-2\alpha=1/15$。对 $\ell_n$，应用差分乘法公式 $\Delta(fg)_n=(\Delta f_n)g_{n+1}+f_n\Delta g_n$ 及恒等式}
+\[
+ \Delta^j(\beta_n^{-1})
+   =\beta_n^{-1}\frac{(-1/2)_j}{(n+1/2)_j}.
+\]
+\bi{The identity follows by induction from the ratio
+$\beta_n/\beta_{n+1}=(n+1)/(n+1/2)$. In the iterated product
+rule the shifts are bounded by $j$, so they do not affect the
+asymptotic terms. Their constant factors sum to}
+{恒等式由 $\beta_n/\beta_{n+1}=(n+1)/(n+1/2)$ 归纳得到。反复应用差分乘法公式后，指标平移至多为 $j$，故不改变渐近首项。各项常数因子相加为}
+\[
+ \sum_{k=0}^j\binom jk(8/15)_k(-1/2)_{j-k}=(1/30)_j
+\]
+\bi{by multiplying binomial series. Finally
+$\beta_n^{-1}\sim\sqrt{\pi n}$.}
+{此式由二项级数相乘得到。最后用 $\beta_n^{-1}\sim\sqrt{\pi n}$ 即可。}
+\end{proof}
+
+\bi{For each temperature and each fixed order the differences
+$\Delta^j\ell_n$ are eventually positive. The threshold here may
+depend on the order. For example, positivity at every pair of indices
+would imply the existence of the chain probability by the following
+elementary moment argument. Put mass
+$\binom nk\Delta^{n-k}\ell_k$ at $k/n$ for $0\le k\le n$.
+These weights sum to one by expanding $(x+(1-x))^n$ and applying
+the linear functional $x^j\mapsto\ell_j$. Applying the same
+functional to the binomial factorial moment gives expectation
+$\ell_j$ for $\binom kj/\binom nj$ when $n\ge j$. This quotient
+differs uniformly from $(k/n)^j$ by $O_j(1/n)$ by expanding the
+fixed-degree products. Compactness supplies a weakly convergent subsequence,
+whose limit would give the required law, contrary
+to Theorem~\ref{thm:chain-exclusion} in its range.}
+{在每个温度，对每个固定阶数，差分 $\Delta^j\ell_n$ 最终为正。这一起始位置可依赖于阶数。例如，若所有指标对均非负，则以下初等矩论证给出链概率测度。在 $k/n$ 处赋予质量 $\binom nk\Delta^{n-k}\ell_k$，其中 $0\le k\le n$。展开 $(x+(1-x))^n$ 并作用线性泛函 $x^j\mapsto\ell_j$，可知这些权重之和为一。对二项分布的阶乘矩用同一泛函，可知当 $n\ge j$ 时 $\binom kj/\binom nj$ 的期望为 $\ell_j$。展开固定次乘积知，该比值与 $(k/n)^j$ 一致相差 $O_j(1/n)$。因此由紧区间上概率测度的弱紧性，取收敛子列就能得到所需分布，这在定理\ref{thm:chain-exclusion}的范围内产生矛盾。}
+
+\bi{For first differences Theorem~\ref{thm:majority}
+already covers all indices. Retaining the atom and the first $N$
+finite masses, with the remaining finite terms omitted, gives
+a uniform magnetization error of exactly $\ell_N-M_0$ as a supremum.
+Each omitted kernel increases to one as $t\uparrow1$, so this follows
+by monotone convergence. The error is asymptotic to $L_K/N$ on the
+ordered side, to $B\sqrt\pi\,N^{-1/30}/\Gamma(7/15)$ at criticality,
+and exponentially small on the disordered side.}
+{对一阶差分，定理\ref{thm:majority}已覆盖全部指标。若保留无穷原子和前 $N$ 个有限点的质量，直接舍去其余有限项，则全场磁化误差的上确界恰为 $\ell_N-M_0$。当 $t\uparrow1$ 时各个舍去的核都递增至一，应用单调收敛即可。有序相的误差渐近为 $L_K/N$，临界点为 $B\sqrt\pi\,N^{-1/30}/\Gamma(7/15)$，无序相则指数小。}
