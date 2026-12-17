@@ -911,6 +911,26 @@ The corrected sweep for r = 5 and c = 7 modulo 1000003 reached length
 coefficients agreed with a direct eigenvector recurrence. The rational
 comparison option uses the stored table through order nine.
 
+## Pauli words, fixed field degrees and susceptibility
+
+~~~sh
+python scripts/test_spin.py
+python scripts/spin_cost.py --build 12 --check
+~~~
+
+All three tests passed. Exact field counts in a shortest-path calculation
+on 177147 strings reproduce 50 minima. The second command regenerated
+[data/loop12mod.json](data/loop12mod.json) byte for byte at the prime
+1000003 from the full loop denominator, using 87 horizontal samples
+and 11 squared field values. The first nine orders also agree with the
+integer table. For 205 triples the maximum pole order among roots of
+the corresponding cyclotomic factor equals the stated bound, including
+zero orders. Ten leading coefficient identities hold modulo the whole
+factor. A separate Taylor recursion over 65521 and 1009 checks 16 primitive roots
+of orders 3, 5, 7 and 9 in total.
+These are finite checks. See the [derivations](paper/appendices/spin.tex)
+for the field conventions and precisions.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1061,6 +1081,11 @@ A separate checkout of `1b76f69` passed both builds, the concordance,
 eleven loop tests, the 450-entry coordinate comparison and the seventh-order
 sweep. All 261 English and 252 Chinese pages matched when rendered. The two
 editions had 928 common labels and 56 bibliography entries.
+
+A separate clone of `23f59f4` passed the concordance, both builds,
+seven regression tests and the coefficient and tail comparisons.
+All 263 English and 255 Chinese pages agreed when rendered. The
+editions had 935 common labels and 59 references.
 
 ## Concordance
 
@@ -1215,5 +1240,9 @@ mathematical correctness of a proof.
 独立检出 `86afaa4` 后通过两份编译、记录对照、七项测试、九阶环表重建与场区间复算。英文 256 页和中文 247 页逐页渲染一致，两版共有 912 个标签和 56 条参考文献。
 
 独立检出 `1b76f69` 后通过两份编译、记录对照、十一项测试、450 个位置的代换比较和七阶扫描。英文 261 页与中文 252 页逐页渲染一致，共有 928 个标签和 56 条参考文献。
+
+独立检出 `23f59f4` 后通过对照表、两份编译、七项测试及系数与余项比较。英文 263 页与中文 255 页逐页渲染一致，两版共有 935 个标签及 59 条文献。
+
+自旋对易子与极点的三项测试通过。精确场数最短路核对了 50 个最小值。模 1000003 的十二阶表从完整分母逐字节重建，前九阶另与整数表核对。205 组三元组的整分圆因子检验均达到上界，其中十组另核对最高阶系数。独立的 Taylor 递推在两个素域共检验 16 组本原根。有限核验不代替任意阶证明。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

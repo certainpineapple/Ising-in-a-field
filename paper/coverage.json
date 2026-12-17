@@ -1103,6 +1103,35 @@
     ],
     "scope": "Mixed derivatives restricted at transcendental exponential parameters and loop germs at fixed positive w. No conclusion at the critical specialization. / 指数参数超越时的混合导数特化及固定正 w 的环展开函数芽，临界特化未判定。"
   },
+  "269": {
+    "state": "integrated",
+    "targets": [
+      "thm:spin-cost",
+      "eq:spin-parity",
+      "app:spin"
+    ],
+    "scope": "Exact field and bond counts for nested Pauli brackets, equality support and a separate shortest-path calculation. / 嵌套 Pauli 对易子的精确场键计数、取等支撑与独立最短路计算。"
+  },
+  "270": {
+    "state": "integrated",
+    "targets": [
+      "lem:spin-diagonal",
+      "thm:spin-selection",
+      "cor:spin-jet",
+      "app:spin"
+    ],
+    "scope": "Pole bounds by loop field degree, the leading endpoint sum and a finite-field reconstruction through order twelve. / 环场次数的极点界、端点首项和与十二阶有限域重建。"
+  },
+  "271": {
+    "state": "integrated",
+    "targets": [
+      "thm:spin-odd",
+      "lem:spin-minor",
+      "eq:spin-resolvent",
+      "app:spin"
+    ],
+    "scope": "The first pole and leading multiplier of each odd root order for the directionally expanded susceptibility. / 磁化率方向展开对应各奇数阶单位根的首次极点和最高阶乘子。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

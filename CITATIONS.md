@@ -128,7 +128,19 @@ The manuscript derives the return weights in its own normalization.
 
 [Jaekel and Maillard, Section 2.2](https://www.lptmc.jussieu.fr/files/maillard/Inverse_jav16i9p1975.pdf#page=4) discuss transfer-matrix inversion for the anisotropic square-lattice model in a field. Here the eigenvalue branches are identified as formal series at one frozen direction.
 
+The study of directional susceptibility coefficients and poles draws on
+[Guttmann and Enting](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.76.344),
+[Guttmann's seminar](https://algo.inria.fr/seminars/sem96-97/guttmann.html)
+and [Orrick et al., Section 3](https://arxiv.org/pdf/cond-mat/0103074#page=17).
+For finite periodic lattices compare the spin matrix elements of
+[Bugrij and Lisovyy](https://arxiv.org/abs/0708.3625) and the form factors of
+[Iorgov and Lisovyy](https://arxiv.org/abs/1012.2856). The manuscript derives
+the open-strip minor and root multipliers directly. These coefficient
+identities alone do not establish a natural boundary at fixed coupling.
+
 ## 中文说明
+
+各向异性磁化率方向展开与极点的研究见 Guttmann 与 Enting、Guttmann 的报告及 Orrick 等第三节。周期格点上自旋矩阵元的先例见 Bugrij 与 Lisovyy、Iorgov 与 Lisovyy。本文从开边条带的子式推导单位根处的系数。仅凭这类系数恒等式无法断定固定耦合时的自然边界。
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
 
