@@ -472,6 +472,24 @@ sweep with no table reads, and the two extreme cuts at both
 y = 2^(-130) and y = 1 − 2^(-90). The uniform calculation and the
 square transfer use the standard library. The separate sweep test needs NumPy.
 
+## First imaginary-field zero
+
+```sh
+python scripts/test_matching.py -v
+python scripts/check_matching.py
+```
+
+All four tests passed. The tests compare tensor and spin formulas at
+t = 2/7 and tensor and matching formulas at zero on all 64 labeled simple
+graphs on four vertices. They also compare two more positive parameters
+on three graphs, reverse the vertex order, test all 32 changes from zero
+on the four-cycle with parameters in {0, 1/60}, and exercise a double root.
+The [rational report](output/checks/matching.json) covers five graphs.
+Its 26 changes give 20 strictly separated pairs of largest roots and
+six identical polynomials. A rational upper bound on the arctangent
+verifies the angular comparison in each case. The finite checks require
+only the standard library.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -533,6 +551,15 @@ A clean clone of `5f86cd3` passed the concordance, all three critical
 tests and the exact and floating parts of the critical report. The two
 builds had 389 common labels and 24 references. Their rendered pages
 matched the published versions.
+
+From the clean clone at `87e5391`, a separate invocation without
+`--cache` or `--replay` regenerated all 462 samples and both degree-46
+tables. The entire certificate matched byte for byte, including the
+SHA-256 recorded above.
+
+A clean clone of `32c204f` passed the concordance, five noncritical
+tests and the ten uniform bounds. Both editions had 401 labels and 27
+references. The rendered pages matched in full.
 
 ## Concordance
 
@@ -609,5 +636,11 @@ mathematical correctness of a proof.
 独立检出 `5f86cd3` 后，对照表、三项临界测试、有理与浮点报告均通过。重建的两版稿件有 389 个共同标签和 24 条文献，逐页渲染一致。
 
 [非临界区间报告](output/checks/phases.json)包含十组固定温度的全场误差界和两个自由方盒的端点数据。五项测试通过。三组耦合下分别枚举三乘三方盒的全部 512 个构型，在 q = 21/50 时识别出半径一的方盒无法给出上界。另比较十二组参数下的直接反演与分段区间，从五阶扫描禁读原表求值，并检验两个极端切分点与极强、极弱两种外场。表内相对误差以真值作分母，q = 1/2 的磁化误差上界超过二。
+
+独立检出 `87e5391` 后，另一次完全不读缓存和样本的复算生成了 462 组数据与两张 46 阶表。全部证书字节和上列 SHA-256 摘要均一致。
+
+独立检出 `32c204f` 后通过了对照表、五项非临界测试与十组一致界复算。两版均为 401 个标签、27 条文献，逐页渲染一致。
+
+首个虚场零点的四项测试通过，含四个带标号顶点的全部 64 张简单图、四圈上从零调节的全部 32 种单步变化、反向次序和重根。[五组有理核验](output/checks/matching.json)共 26 步，其中 20 步前后最大根的区间严格分离，另六步前后多项式完全相同。角度上界用反正切的交错级数复核。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

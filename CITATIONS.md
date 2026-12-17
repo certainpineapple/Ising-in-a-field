@@ -34,7 +34,13 @@ The critical coupling uses the square-lattice result of [Beffara and Duminil-Cop
 
 [Yang's spontaneous magnetization](https://doi.org/10.1103/PhysRev.85.808) fixes the ordered endpoint. The free-square argument is a cut inequality in the tradition of [Simon](https://doi.org/10.1103/PhysRevLett.44.547) and [Lieb](https://doi.org/10.1007/BF01982712). The manuscript gives a coloring argument that includes targets inside the cut, and obtains the susceptibility limit using finite-volume concavity.
 
+[Kurtze and Fisher](https://doi.org/10.1103/PhysRevB.20.2785) connect the high-temperature edge and negative dimer activity. See [Godsil](https://doi.org/10.1002/jgt.3190050310) for matchings and walks, and [Watanabe, Lemma 9.12 and Proposition 9.16](https://arxiv.org/pdf/2612.02542#page=100) for the path-tree argument and the leading weak-coupling term on a fixed weighted graph. The manuscript proves two inequalities with constants independent of graph size.
+
+The thermodynamic interpretation of the edge uses [Jiang and Newman, Theorem 1](https://arxiv.org/pdf/2210.03602#page=2). The Ursell monotonicity input is [Camia, Jiang and Newman](https://doi.org/10.1007/s00220-023-04693-x), with the [erratum to its proof](https://arxiv.org/abs/2611.09151).
+
 ## 中文说明
+
+高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
 
 低温端点取自 Yang 的自发磁化公式。高温自由方盒所用的切割不等式与 Simon 和 Lieb 的工作相关。本文给出包含切割内部点的图着色证明，并用有限体积凹性确定磁化率极限。
 

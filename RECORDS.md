@@ -6,10 +6,10 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 49 |
+| Derivation in manuscript / 已收入推导 | 51 |
 | Subsumed by another argument / 已合并 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 248 |
+| Pending treatment / 待整理 | 246 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -282,8 +282,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 213 | 两个反向单调的函数和高低温的全场相对误差 | Derivation in manuscript / 已收入推导 | [thm:opposite](paper/sections/phases.tex#L8) [prop:free-chi](paper/sections/phases.tex#L79) [eq:uniform-E](paper/sections/phases.tex#L165) [thm:phase-uniform](paper/sections/phases.tex#L196) [app:phases](paper/appendices/phases.tex#L1) Noncritical, fixed-temperature bounds uniform over nonzero real fields. Includes the free-square endpoint and ten rational cases. / 非临界固定温度下对所有非零实场一致的界，包括自由方盒的端点和十组有理参数。 |
 | 214 | 从局部张量独立生成反演方程的全部温度多项式 | Derivation in manuscript / 已收入推导 | [lem:coeffcap](paper/sections/weak.tex#L94) [thm:regenerate](paper/sections/regenerate.tex#L11) [eq:pressure-back](paper/sections/regenerate.tex#L60) [sec:regenerate-method](paper/sections/regenerate.tex#L89) [sec:regenerate-check](paper/sections/regenerate.tex#L140) Rectangle reconstruction through 13. Modular column calculation through 46. The cost bound uses rectangles. / 矩形复算到 13 阶，乘积列法模素数重建到 46 阶。代价界适用于矩形法。 |
 | 215 | 临界反演的有限阶消项与一般矩阵证明 | Derivation in manuscript / 已收入推导 | [eq:mode-moments](paper/sections/completion.tex#L120) [eq:scaled-modes](paper/sections/completion.tex#L147) [eq:weighted-tail](paper/sections/completion.tex#L155) [thm:uniform-critical](paper/sections/completion.tex#L90) [app:critical-sign](paper/appendices/critical.tex#L62) [app:critical-numeric](paper/appendices/critical.tex#L136) Any fixed number of distinct rational nonintegral powers. Exact tail signs for two through five powers at N = 46. / 任意固定个互异的非整数有理幂。46 阶时对二至五项近似认证了尾项符号。 |
-| 216 | 由匹配多项式给出复场无零区的大小一致界 | Pending treatment / 待整理 |   |
-| 217 | 逐点改变局部张量的反向根界 | Pending treatment / 待整理 |   |
+| 216 | 由匹配多项式给出复场无零区的大小一致界 | Derivation in manuscript / 已收入推导 | [thm:matching](paper/sections/matching.tex#L21) [lem:matching-stable](paper/sections/matching.tex#L50) [lem:godsil](paper/sections/matching.tex#L159) [prop:matching-sector](paper/sections/matching.tex#L191) [eq:mixed-upper](paper/sections/matching.tex#L197) All finite simple graphs, including a mixed-parameter bound and the multivariate field region. / 任意有限简单图，含混合参数上界及多变量场无零区。 |
+| 217 | 逐点改变局部张量的反向根界 | Derivation in manuscript / 已收入推导 | [lem:diagonal-bound](paper/sections/matching.tex#L94) [eq:turn](paper/sections/matching.tex#L257) [eq:turn-sign](paper/sections/matching.tex#L312) [cor:plane-edge](paper/sections/matching.tex#L330) [app:matching](paper/appendices/matching.tex#L1) Opening one zero parameter at a time for maximum degree four and t at most 1/60. Free-square limit uses Jiang and Newman. / 最大度四、t 不超过 1/60 时逐点从零改变参数，自由方盒极限引用 Jiang 与 Newman。 |
 | 218 | 反演多项式、零点谱矩与匹配树上的闭游走 | Pending treatment / 待整理 |   |
 | 219 | 二聚体极限之外的首个温度修正 | Pending treatment / 待整理 |   |
 | 220 | 自避路径的有限记忆和可复验的 Lee–Yang 无零区 | Pending treatment / 待整理 |   |

@@ -530,6 +530,28 @@
     ],
     "scope": "Any fixed number of distinct rational nonintegral powers. Exact tail signs for two through five powers at N = 46. / 任意固定个互异的非整数有理幂。46 阶时对二至五项近似认证了尾项符号。"
   },
+  "216": {
+    "state": "integrated",
+    "targets": [
+      "thm:matching",
+      "lem:matching-stable",
+      "lem:godsil",
+      "prop:matching-sector",
+      "eq:mixed-upper"
+    ],
+    "scope": "All finite simple graphs, including a mixed-parameter bound and the multivariate field region. / 任意有限简单图，含混合参数上界及多变量场无零区。"
+  },
+  "217": {
+    "state": "integrated",
+    "targets": [
+      "lem:diagonal-bound",
+      "eq:turn",
+      "eq:turn-sign",
+      "cor:plane-edge",
+      "app:matching"
+    ],
+    "scope": "Opening one zero parameter at a time for maximum degree four and t at most 1/60. Free-square limit uses Jiang and Newman. / 最大度四、t 不超过 1/60 时逐点从零改变参数，自由方盒极限引用 Jiang 与 Newman。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
