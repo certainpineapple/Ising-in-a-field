@@ -12,7 +12,9 @@ from fractions import Fraction as F
 
 class Sweep:
     def __init__(self, Y, t, p=0):
-        if t < 1 or (p and not 2 < p <= 1000003):
+        # Elementwise paths reduce between products. The matrix inner
+        # dimension is checked separately by mul before each operation.
+        if t < 1 or (p and not 2 < p <= 10000019):
             raise ValueError()
         self.p = p
         self.t = t

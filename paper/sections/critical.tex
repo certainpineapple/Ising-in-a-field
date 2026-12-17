@@ -1,0 +1,181 @@
+\section{\bi{Individual inverse coefficients at criticality}{临界点处的逐项反演系数}}\label{sec:critical}
+\bi{We use the square-lattice critical coupling $K_c=\tfrac12\log(1+\sqrt2)$.
+In the random-cluster normalization the edge parameter is $1-e^{-2K}$
+and the cluster weight is two. The critical edge parameter
+$\sqrt2/(1+\sqrt2)$ gives the stated $K_c$ \cite[Theorem 1]{BD}.
+At $K=K_c$, the real-axis input we use is
+the magnetization theorem of Camia, Jiang and Newman
+\cite[Theorem 4]{CJN}. Put}
+{正方晶格临界耦合为 $K_c=\tfrac12\log(1+\sqrt2)$。在随机团簇模型中边参数为 $1-e^{-2K}$，团簇权重为二。临界边参数 $\sqrt2/(1+\sqrt2)$ 给出上述 $K_c$\cite[定理 1]{BD}。在 $K=K_c$ 处，实轴上采用 Camia、Jiang 和 Newman 的磁化定理\cite[定理 4]{CJN}。记}
+\begin{equation}\label{eq:critical-input}
+ \gamma=\frac{16}{15},\qquad \beta=\frac2\gamma=\frac{15}{8},\qquad
+ A_c=\frac1\gamma\lim_{h\downarrow0}h^{-1/15}M(K_c,h)\in(0,\infty).
+\end{equation}
+\bi{The field in this limit multiplies each spin in the exponent of
+the Gibbs weight. The theorem supplies the existence, finiteness and
+positivity of the limit. We do not insert a predicted numerical value.
+For odd $m=2n-1>0$ write $b_m=D_n R^m$ and
+$\Delta f_m=f_m-f_{m+2}$.}
+{这里的场是 Gibbs 权重指数中乘在各自旋前面的系数。所引定理给出极限的存在性、有限性与严格正性。推导中不代入振幅的预测数值。对正奇数 $m=2n-1$ 记 $b_m=D_n R^m$，令 $\Delta f_m=f_m-f_{m+2}$。}
+
+\begin{theorem}\label{thm:critical-asymptotic}
+\bi{For every fixed integer $k\ge0$, as $m$ tends to infinity through
+the odd integers,}
+{对每个固定整数 $k\ge0$，沿奇数令 $m$ 趋于无穷，有}
+\begin{equation}\label{eq:critical-asymptotic}
+ \Delta^k(m b_m)\sim
+ 2^k\frac{\Gamma(\beta+k)}{\Gamma(\beta)} C_c\,m^{-\beta-k},
+ \qquad C_c=\frac{2A_c^{-\beta}}{\Gamma(-\beta)}>0 .
+\end{equation}
+\bi{In particular $b_m\sim C_c m^{-23/8}$. Each stated sign holds
+eventually, with a threshold that can depend on $k$.}
+{特别地，$b_m\sim C_c m^{-23/8}$。各阶的符号在充分大的指标处成立，其起始位置可依赖于 $k$。}
+\end{theorem}
+
+\begin{proof}
+\bi{\emph{Rescaling in a half-plane.} Put $p_0=p(K_c,0)$ and define
+on $\Re H>0$}
+{\emph{半平面内的重标度。}令 $p_0=p(K_c,0)$，在 $\Re H>0$ 上定义}
+\[
+ F(H)=2K_c+H+\log J(e^{-2H})-p_0 .
+\]
+\bi{The Poisson kernels of the torus zeros as in Theorem~\ref{thm:inverse}
+give $\Re F'(H)\ge\tanh(\Re H)>0$. Taking absolute values of the finite
+sums gives $\Re F(H)\le F(\Re H)$. By integrating
+\eqref{eq:critical-input} and using continuity, $F(s)\sim A_c s^\gamma$
+on the positive axis. We claim}
+{由定理\ref{thm:inverse}中环面零点的 Poisson 核知 $\Re F'(H)\ge\tanh(\Re H)>0$。对有限配分和取模得 $\Re F(H)\le F(\Re H)$。积分式\eqref{eq:critical-input}并利用连续性，在正实轴上得到 $F(s)\sim A_c s^\gamma$。下面证明}
+\begin{equation}\label{eq:critical-sector}
+ s^{-\gamma}F(sz)\longrightarrow A_c z^\gamma \qquad
+ (s\downarrow0,\ \Re z>0)
+\end{equation}
+\bi{locally uniformly, with the power positive on the positive axis.
+For a holomorphic $g$ with positive real part on a unit disk centered
+at $z_0$, Schwarz's lemma applied to
+$(g-g(z_0))/(g+\overline{g(z_0)})$ gives}
+{在紧集上一致成立，幂函数在正实轴取正值。对以 $z_0$ 为心的单位圆盘内实部为正的全纯函数 $g$，对 $(g-g(z_0))/(g+\overline{g(z_0)})$ 用 Schwarz 引理得}
+\[
+ |g(z)|\le |g(z_0)|\frac{1+|z-z_0|}{1-|z-z_0|}.
+\]
+\bi{On any bounded connected subdomain containing one and compactly
+contained in the half-plane, the real parts on the left of
+\eqref{eq:critical-sector} are uniformly bounded above by the real-axis
+estimate. Subtract the functions from a larger real constant. Their
+values at one are bounded. The disk estimate, rescaled and iterated
+on finite chains of overlapping disks, gives local boundedness.
+Montel's theorem yields subsequential limits, and the real interval
+fixes every limit by the identity theorem. This proves
+\eqref{eq:critical-sector}.}
+{在包含 $z=1$ 且闭包紧含于右半平面的任意有界连通子域上，实轴估计给出式\eqref{eq:critical-sector}左边实部的一致上界。取更大的实常数减去这些函数，所得函数在 $z=1$ 处的值有界。缩放上述圆盘估计，沿有限个相交圆盘反复使用，得到局部有界性。由 Montel 定理得到子列极限，由实区间上的取值和恒等定理唯一确定所有子列极限。于是式\eqref{eq:critical-sector}成立。}
+
+\bi{\emph{Control close to the imaginary axis.} Choose $\epsilon>0$
+so small that $\Re(\epsilon+\ii)^\gamma<0$, possible since
+$1<\gamma<2$. By \eqref{eq:critical-sector}, conjugation and the
+horizontal monotonicity of $\Re F$, for some $r_0,c>0$ we have}
+{\emph{虚轴附近的控制。}因 $1<\gamma<2$，可取足够小的 $\epsilon>0$ 使 $\Re(\epsilon+\ii)^\gamma<0$。由式\eqref{eq:critical-sector}、共轭对称及 $\Re F$ 沿实方向的单调性，存在 $r_0,c>0$ 使}
+\begin{equation}\label{eq:near-sector}
+ \Re F(s+\ii u)\le\Re F(\epsilon|u|+\ii u)\le-c|u|^\gamma
+ \quad(0<|u|\le r_0,\ 0<s\le\epsilon|u|).
+\end{equation}
+\bi{On $r_0\le|u|\le\pi/2$, equation \eqref{eq:angle} bounds the
+same real part by
+$F(s)+\frac14\log(1-\rho_{e^{-2s}}\sin^2u)\le-c_0$ for a constant
+$c_0>0$ and all sufficiently small $s$. For the differences we need
+a modulus bound as well. If $0<s\le r_0$, $|u|\le r_0$, put $r=s+|u|$.
+The real part of $f(z)=F(rz)/r^\gamma$ has a uniform upper bound $C$
+on $0<\Re z<4$ by $F(4r)/r^\gamma$. The values at $z_0=1+\ii u/r$
+are uniformly bounded by \eqref{eq:critical-sector}, reducing $r_0$
+if needed. Apply the disk estimate to $C+1-f$ at $s/r+\ii u/r$,
+a distance $1-s/r$ from $z_0$. It follows that}
+{当 $r_0\le|u|\le\pi/2$ 时，由式\eqref{eq:angle}，同一实部至多为 $F(s)+\frac14\log(1-\rho_{e^{-2s}}\sin^2u)\le-c_0$，其中 $c_0>0$，$s$ 充分小。为处理差分还需要模长界。若 $0<s\le r_0$，$|u|\le r_0$，令 $r=s+|u|$。在 $0<\Re z<4$ 上，$f(z)=F(rz)/r^\gamma$ 的实部由 $F(4r)/r^\gamma$ 控制，有统一上界 $C$。必要时减小 $r_0$，由式\eqref{eq:critical-sector}可知在 $z_0=1+\ii u/r$ 上的值一致有界。将圆盘估计用于 $C+1-f$，待估点 $s/r+\ii u/r$ 离圆心 $z_0$ 的距离为 $1-s/r$，因此}
+\begin{equation}\label{eq:critical-modulus}
+ |F(s+\ii u)|\le C_1(s+|u|)^\gamma(1+|u|/s).
+\end{equation}
+
+\bi{\emph{Coefficient extraction.} In \eqref{eq:lagrange} use the circle
+$x=e^{-2H}$ with $H=s+\ii u$. Then
+$(x-1)x^{-n}J(x)^m R^m=-2\sinh H\, e^{mF(H)}$.
+The angular average is $\pi^{-1}\int_{-\pi/2}^{\pi/2}\dd u$.
+Using the same $s$ for each term of the difference gives}
+{\emph{取系数。}在式\eqref{eq:lagrange}中取圆周 $x=e^{-2H}$，其中 $H=s+\ii u$。此时 $(x-1)x^{-n}J(x)^m R^m=-2\sinh H\, e^{mF(H)}$。角向平均即 $\pi^{-1}\int_{-\pi/2}^{\pi/2}\dd u$。差分的各项取同一 $s$，得到}
+\begin{equation}\label{eq:critical-contour}
+ \Delta^k(m b_m)=-\frac2\pi\int_{-\pi/2}^{\pi/2}
+      \sinh H\, e^{mF(H)}(1-e^{2F(H)})^k\dd u .
+\end{equation}
+\bi{Set $s=m^{-1/\gamma}$, $u=sy$, $z=1+\ii y$. On bounded $y$ intervals,
+$s^{-1}\sinh(sz)\to z$, $mF(sz)\to A_cz^\gamma$ and
+$m(1-e^{2F(sz)})\to-2A_c z^\gamma$ uniformly. On
+$1/\epsilon\le|y|\le r_0/s$, \eqref{eq:near-sector} gives the
+majorant $\exp(-c|y|^\gamma)$ for the main exponential. Since
+$\Re F\le0$ there, integration along the line from zero to $2F$
+gives $|1-e^{2F}|\le2|F|$. By \eqref{eq:critical-modulus},
+$m|F|\le C_1(1+|y|)^{\gamma+1}$. Moreover
+$|\sinh(sz)|/s\le C_2(1+|y|)$ by boundedness of $\sinh H/H$ on
+the relevant compact set. Hence the rescaled integrand is bounded by
+an integrable function independent of $m$ for each fixed $k$.
+The outer arc contributes $O(m^{\beta+k}e^{-c_0m})$ after rescaling,
+since there $|1-e^{2F}|\le2$. Using $m^\beta s^2=1$ and dominated
+convergence proves}
+{取 $s=m^{-1/\gamma}$，$u=sy$，$z=1+\ii y$。在有界 $y$ 区间上一致有 $s^{-1}\sinh(sz)\to z$，$mF(sz)\to A_cz^\gamma$ 及 $m(1-e^{2F(sz)})\to-2A_c z^\gamma$。在 $1/\epsilon\le|y|\le r_0/s$ 上，式\eqref{eq:near-sector}给出主指数的界 $\exp(-c|y|^\gamma)$。这里 $\Re F\le0$，沿零到 $2F$ 的线段积分得 $|1-e^{2F}|\le2|F|$。式\eqref{eq:critical-modulus}给出 $m|F|\le C_1(1+|y|)^{\gamma+1}$。又因 $\sinh H/H$ 在所用紧集上有界，$|\sinh(sz)|/s\le C_2(1+|y|)$。所以对每个固定的 $k$，重标度后的被积函数有与 $m$ 无关的可积控制。外弧上 $|1-e^{2F}|\le2$，重标度后贡献为 $O(m^{\beta+k}e^{-c_0m})$。用 $m^\beta s^2=1$ 和支配收敛定理得到}
+\[
+ \lim_m m^{\beta+k}\Delta^k(m b_m)
+ =-\frac2\pi\int_{\R} z(-2A_c z^\gamma)^k e^{A_c z^\gamma}\dd y .
+\]
+
+\bi{\emph{Evaluation.} Substitute $w=A_c z^\gamma$, with
+$\dd y=\dd z/\ii$. The last expression becomes}
+{\emph{求常数。}代入 $w=A_c z^\gamma$，用 $\dd y=\dd z/\ii$。上式成为}
+\[
+ -\frac{2(-2)^k A_c^{-\beta}}{\pi\ii\gamma}
+ \int_{\mathcal C} e^w w^{\beta+k-1}\dd w .
+\]
+\bi{The contour runs from the lower half-plane through $A_c$ to the
+upper half-plane. Its limiting directions are $\pm\gamma\pi/2$.
+Use the branch cut along the negative real axis. On the large circular
+arcs joining the ends to the cut, $\Re w\le-c'|w|$ for some $c'>0$,
+because $\pi/2<\gamma\pi/2<\pi$. The integral on a small circle about
+zero tends to zero as its radius to the power $\alpha=\beta+k>0$.
+Cauchy's theorem thus deforms the contour to the lower bank traversed
+towards zero and the upper bank traversed away from zero. Their sum is
+$(e^{\ii\pi\alpha}-e^{-\ii\pi\alpha})\Gamma(\alpha)
+=2\pi\ii/\Gamma(1-\alpha)$ by reflection. The result is}
+{路径从下半平面出发，经过 $A_c$ 进入上半平面，两端的极限方向为 $\pm\gamma\pi/2$。取负实轴为割线。因 $\pi/2<\gamma\pi/2<\pi$，在无穷远处将两端接到割线的大圆弧上存在 $c'>0$ 使 $\Re w\le-c'|w|$。原点小圆上的积分随半径的 $\alpha=\beta+k>0$ 次幂趋于零。由 Cauchy 定理将路径变形为在割线下侧朝原点走，再沿上侧离开原点。两段积分之和由反射公式为 $(e^{\ii\pi\alpha}-e^{-\ii\pi\alpha})\Gamma(\alpha)=2\pi\ii/\Gamma(1-\alpha)$。结果为}
+\[
+ -\frac{4(-2)^k A_c^{-\beta}}{\gamma\Gamma(1-\beta-k)}
+ =2^k\frac{\Gamma(\beta+k)}{\Gamma(\beta)}
+    \frac{2A_c^{-\beta}}{\Gamma(-\beta)}.
+\]
+\bi{The equality uses $\beta\gamma=2$ and the Gamma recurrence.
+Since $1<\beta<2$, $\Gamma(-\beta)>0$.}
+{等号使用了 $\beta\gamma=2$ 和 Gamma 递推式。因 $1<\beta<2$，有 $\Gamma(-\beta)>0$。}
+\end{proof}
+
+\begin{corollary}\label{cor:critical-moments}
+\bi{At $K_c$ the outer radius of \eqref{eq:phi} is exactly $R$. Over
+positive odd integers we have}
+{在 $K_c$ 处，式\eqref{eq:phi}的外半径恰为 $R$。对正奇数求和，有}
+\begin{equation}\label{eq:critical-moments}
+ \sum_m b_m=2-J_0,\qquad \sum_m m b_m=J_0,\qquad
+ \sum_m m^2 b_m=+\infty .
+\end{equation}
+\bi{The first two sums converge absolutely. The critical amplitude equals}
+{前两和绝对收敛。临界振幅等于}
+\[
+ \lim_{h\downarrow0}h^{-1/15}M(K_c,h)=
+ \gamma\left(\frac{2}{\Gamma(-\beta)\lim_{m\to\infty,\ m\ {\rm odd}}m^{1+\beta}b_m}
+       \right)^{1/\beta}.
+\]
+\end{corollary}
+\begin{proof}
+\bi{The root test and comparison of powers in
+\eqref{eq:critical-asymptotic} give the radius, absolute convergence
+and divergence assertions. The first identity is $\Phi(R)=2$.
+Write $\delta=F(h)\sim A_c h^\gamma$. Then
+$(\Phi(Re^{-\delta})-2)/\delta=2(\cosh h-1)/\delta\to0$.
+The absolute first moment permits one right derivative at zero, giving
+$J_0-\sum_m m b_m=0$. Solving the formula for $C_c$ gives the
+amplitude identity. The limit on the right involves finite rectangle
+coefficients and the zero-field constant. Its derivation uses the
+existence theorem in \eqref{eq:critical-input}.}
+{由式\eqref{eq:critical-asymptotic}，用根值判别法和幂级数项的比较得到半径、绝对收敛及发散结论。第一式是 $\Phi(R)=2$。写 $\delta=F(h)\sim A_c h^\gamma$，则 $(\Phi(Re^{-\delta})-2)/\delta=2(\cosh h-1)/\delta\to0$。一阶绝对矩有限，故可在零点逐项取一次右导数，得到 $J_0-\sum_m m b_m=0$。从 $C_c$ 的公式解出振幅即得最后的恒等式。右侧极限只涉及有限矩形的系数和零场常数，推导使用了式\eqref{eq:critical-input}中的存在性定理。}
+\end{proof}

@@ -40,6 +40,7 @@ The two tables originate in finite-strip calculations and a subsequent inversion
 [Pressure data](data/pressure46.json) are inputs to the full degree-46 identity check.
 The tests above only derive the indicated lower orders independently from the lattice.
 The [inverse data](data/inverse46.json) are checked by substitution into the equation of state.
+The [reconstruction below](#polynomial-reconstruction) obtains both tables from local matrices.
 
 ## Corners and row compression
 
@@ -384,6 +385,44 @@ and 47 calculated coefficients. The external reference is limited to orders
 the decimal integers joined by commas with no spaces or terminal newline.
 The degree-46 partial sum at t = 1/19 and the enclosure use shared input.
 
+## Polynomial reconstruction
+
+All the commands in this section require NumPy. No optimized Python mode is used.
+
+```sh
+python scripts/test_polynomials.py -v
+python scripts/inverse_generate.py --n 13 --check --q 3/5 --y 1/3
+python scripts/rebuild_polynomials.py --replay data/word46.json --check
+```
+
+The rectangle sweep at degree 13 used four primes, each with seven nodes,
+and reached dimension three. At degree seven, three primes, three nodes and
+dimension two sufficed. All four tests passed, including the order-five
+comparison with reference reads disabled, direct enumeration at a large
+prime and rejection of a modified check residue. For a complete fresh
+calculation run the following command without a cache. The worker count
+can be reduced.
+
+```sh
+python scripts/rebuild_polynomials.py --order 46 --workers 4 --save build/word46.json --check
+```
+
+For resumption one can add `--cache build/jobs`. Use an empty directory for
+a fresh run. The two target files are read only at the final comparison.
+
+The complete run started with **zero cached samples**. The
+[certificate](data/word46.json) contains 462 modular evaluations,
+33 nodes in each of 14 fields. The 303-bit product of 13 primes exceeded
+twice the proved coefficient bound. Prime 9999823 was held out and checked
+all coefficients. All 24 dimensions per evaluation were 2, 4, 8, 13, 14
+and then 15 at every remaining update. The 700 entries of the inverse
+table agree. Integer reversion followed by interpolation recovered all
+2208 entries of the pressure table, including the zero coefficients.
+These are two outputs of one reconstruction from the lattice.
+Replaying saved residues checks the lifting and polynomial arithmetic
+without repeating the local matrix updates. The SHA-256 of the shipped
+certificate is `f722780283f56f6f9f8604cffd06050661aca80892513e2d6a3959c56baaa213`.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -431,6 +470,10 @@ editions rendered identically to the stored pages at 980 pixels.
 A clean clone of `b34af8d` passed the concordance, four filter tests,
 the degree and synthetic-measure checks, and both manuscript builds.
 The 338 common labels, seventeen references and all rendered pages agreed.
+
+A clean clone of `b313010` passed the concordance, seven inverse-series
+tests and four interval calculations. Both builds had 354 common labels
+and 21 references. Every rendered page agreed.
 
 ## Concordance
 
@@ -495,5 +538,9 @@ mathematical correctness of a proof.
 独立检出 `b34af8d` 后，核对了对照表、四项多项式加权测试、次数及示例测度，双语稿件的 338 个标签、17 条文献和全部页面渲染均吻合。
 
 压强到反演多项式的变换核对了全部 700 个存储位置，三个有理温度上的正反变换一致至 46 阶。七项测试全部通过。四组区间及磁化率的 47 个计算系数见[弱场报告](output/checks/inverse.json)。与 OEIS 主条目的外部比对限于 0 至 26 阶。t = 1/19 处部分和与严格区间共用反演表。
+
+独立检出 `b313010` 后，对照表、七项反演测试及四组区间复算通过。重建的两版稿件有 354 个共同标签和 21 条文献，逐页渲染一致。
+
+另一次完整复算从空缓存和局部矩阵出发，先生成 [462 组模素数样本](data/word46.json)，再插值并重建整数，最后才读取两张原表比较。十三个素数的乘积有 303 位二进制数字，第十四个素数另验全部系数。反演表 700 个位置和压强表 2208 个位置全部相符，两表来自同一条计算路径。矩形扫描另用不同网格复核至 13 阶。四项测试通过，包括五阶禁读原表的复算和检出额外素数下的篡改。重放样本只验证样本之后的步骤。重新生成时不用已有缓存即可从头计算。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

@@ -28,7 +28,11 @@ later consequences drawn in the manuscript.
 
 [Orrick, Nickel, Guttmann and Perk](https://arxiv.org/abs/cond-mat/0103074) give context for the length of known susceptibility series. The finite external comparison uses the [OEIS A002906 main entry](https://github.com/oeis/oeisdata/blob/main/seq/A002/A002906.seq), fields S, T and U, Git blob `93b0538d1a6db57a6309ca2144f5d2ed102d25fa`. The susceptibility in the manuscript differentiates with respect to the dimensionless field. The coefficients in this repository are obtained by inversion.
 
+The critical coupling uses the square-lattice result of [Beffara and Duminil-Copin](https://arxiv.org/abs/1006.5073). The limiting magnetization amplitude exists and is positive by [Camia, Jiang and Newman, Theorem 4](https://arxiv.org/pdf/1709.00582#page=4). The contour argument uses this real-axis result without assuming a correction exponent or a numerical amplitude.
+
 ## 中文说明
+
+临界耦合使用 Beffara 与 Duminil-Copin 的正方晶格结论。Camia、Jiang 与 Newman 的定理 4 给出临界磁化振幅极限的存在性和严格正性。由实轴转到复平面的积分论证未假定修正指数或振幅的数值。
 
 高温压强的解析性取自 Ott 的推论 1.4，显式扇形界由正文的删点论证给出。零场级数采用 Viswanathan 文中式 (15) 所列的 Onsager 公式。Orrick 等人的论文说明已有磁化率级数的长度。外部对照使用 OEIS A002906 主条目中 S、T、U 三行的摘要，仓库中的系数从反演方程计算。
 

@@ -24,6 +24,9 @@ obstructions. The project does not claim a closed-form solution of the general f
   a zero-field susceptibility series. The [interval algorithm](paper/appendices/weak.tex)
   yields [four field calculations](output/checks/inverse.json) including a weak-field
   magnetization and a zero-field susceptibility.
+- [Critical coefficients](paper/sections/critical.tex) have individual asymptotics
+  and eventual difference signs. The proof uses a known magnetization theorem
+  on the real axis. The threshold for each sign is unspecified.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -53,6 +56,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   algorithm that is valid in finite fields. The [47 rational moments at q = 1/2](data/corner_words47.json)
   determine [joint bounds](paper/sections/values.tex) for pressure and spin at
   [two real activities](output/checks/moments.json).
+- [Temperature polynomial reconstruction](paper/sections/regenerate.tex)
+  starts from local operators. The [modular samples](data/word46.json)
+  recover all 46 rows of the [inverse](data/inverse46.json) and
+  [pressure](data/pressure46.json) tables. The rectangle method
+  recomputes the first 13 rows on a separate grid.
 - The [normalized half-row equations](paper/sections/half.tex) have a solution
   unique up to basis and sign. A [cubic system](paper/sections/cubic.tex) gives
   pressure and magnetization by fourth-power traces. The classification uses a
@@ -88,6 +96,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 
 [高温反演级数](paper/sections/weak.tex)在零场端点以几何速度收敛，给出磁化率的温度展开。[区间算法](paper/appendices/weak.tex)附[四组复算数据](output/checks/inverse.json)，包括弱场磁化及零场磁化率。
 
+[临界系数](paper/sections/critical.tex)一节由已有的实轴磁化定理推导逐项渐近和各固定阶差分的最终符号。这里没有给出符号开始稳定的阶数。
+
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 
 [两矩阵变分公式](paper/sections/local.tex)将压强写成一列有限维极值的极限。[逐级严格增长](paper/sections/strict.tex)说明该公式不能在有限级终止。[单场磁化证明](paper/sections/response.tex)及[十二份试探核验](output/checks/local.json)给出相应的误差控制。
@@ -99,6 +109,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [偏移切口的估计](paper/sections/shift.tex)用于比较[压强最优误差与真实角谱尾](paper/sections/equivalence.tex)。在强场端，[首个遗漏项](paper/sections/first.tex)要计入该阶全部遗漏方向。[局部矩阵递推](paper/sections/series.tex)可直接产生压强系数，附有[有理数和模素数核验](output/checks/series.json)。
 
 [矩阵乘积列算法](paper/sections/words.tex)允许在素数域中计算系数。由此重建了 [q = 1/2 处的 47 阶有理数矩](data/corner_words47.json)，并用[同一对极值函数](paper/sections/values.tex)求得[两组压强和磁化区间](output/checks/moments.json)。
+
+[温度多项式重建](paper/sections/regenerate.tex)从局部矩阵出发，用 [462 组模运算数据](data/word46.json)恢复了[反演表](data/inverse46.json)及[压强表](data/pressure46.json)的全部 46 行。矩形算法另用不同节点复核了前 13 阶。
 
 [归一化半行方程](paper/sections/half.tex)的解在换基和整体符号意义下唯一。[三个紧算子的三次方程](paper/sections/cubic.tex)用四次方迹表示压强与磁化。分类需要列映射的值域稠密，删去这一条件会出现压强严格偏低的解。
 

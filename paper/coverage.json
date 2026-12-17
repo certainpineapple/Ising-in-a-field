@@ -473,6 +473,28 @@
     ],
     "scope": "Upper bound for exact Ising moments, worst-case lower bound for a larger class and sufficient polynomial degree. / 精确 Ising 矩的上界、较大测度类的最坏下界与多项式充分次数。"
   },
+  "211": {
+    "state": "integrated",
+    "targets": [
+      "eq:critical-input",
+      "thm:critical-asymptotic",
+      "eq:critical-modulus",
+      "eq:critical-contour",
+      "cor:critical-moments"
+    ],
+    "scope": "Odd-index asymptotics and fixed-order differences from a real-axis theorem. No effective sign threshold. / 由实轴定理推出奇数项和各固定阶差分的渐近，未给出有效符号阈值。"
+  },
+  "214": {
+    "state": "integrated",
+    "targets": [
+      "lem:coeffcap",
+      "thm:regenerate",
+      "eq:pressure-back",
+      "sec:regenerate-method",
+      "sec:regenerate-check"
+    ],
+    "scope": "Rectangle reconstruction through 13. Modular column calculation through 46. The cost bound uses rectangles. / 矩形复算到 13 阶，乘积列法模素数重建到 46 阶。代价界适用于矩形法。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
