@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 75 |
+| Derivation in manuscript / 已收入推导 | 78 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 221 |
+| Pending treatment / 待整理 | 218 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -318,9 +318,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 238 | 压强增量控制任意方向的两点关联衰减 | Derivation in manuscript / 已收入推导 | [lem:pressure-delete](paper/sections/pressure_correlation.tex#L9) [thm:pressure-correlation](paper/sections/pressure_correlation.tex#L41) [cor:pressure-decay](paper/sections/pressure_correlation.tex#L116) [cor:pressure-chi](paper/sections/pressure_correlation.tex#L155) Pressure factor in every displacement, directional decay in the logarithmic field variable and a susceptibility bound. / 各位移关联中的压强因子、对数场变量中的方向衰减与磁化率界。 |
 | 239 | 二重覆盖的强场系数比较与压强修正 | Derivation in manuscript / 已收入推导 | [thm:cover-ratio](paper/sections/covers.tex#L21) [eq:cover-root](paper/sections/covers.tex#L33) [cor:cover-pressure](paper/sections/covers.tex#L137) Ratio comparison for towers of double covers. Rooted comparison below the two-cycle threshold only, leaving the general cases open. / 二重覆盖复合的比值比较。单点比较限于双圈阈值以下，一般情形未解决。 |
 | 240 | 借助零场解控制一个正方环面的实场压强误差 | Derivation in manuscript / 已收入推导 | [lem:torus-zero](paper/sections/torus.tex#L8) [thm:torus-error](paper/sections/torus.tex#L124) [eq:torus-p](paper/sections/torus.tex#L134) [eq:torus-M](paper/sections/torus.tex#L140) Single-square enclosures, zero-field twist selection and leading strong-field error. / 单个方形环面的区间、零场扭转符号选择与强场误差首项。 |
-| 241 | 不用预存系数的局部正项递推 | Pending treatment / 待整理 |   |
-| 242 | 从饱和磁化出发的删边方程及全实场可解性 | Pending treatment / 待整理 |   |
-| 243 | 逐键凸性、独立稀释及压强和磁化的误差 | Pending treatment / 待整理 |   |
+| 241 | 不用预存系数的局部正项递推 | Derivation in manuscript / 已收入推导 | [thm:growth](paper/sections/growth.tex#L41) [eq:growth-U](paper/sections/growth.tex#L50) [prop:triangle-failure](paper/sections/growth.tex#L177) [thm:chain-positive](paper/sections/chains.tex#L31) [thm:majority](paper/sections/majority.tex#L51) Finite positive recursion, locality, truncation, chain moments and a failed coefficient triangle inequality with the exact counterexample. / 局部正项递推、截断、链矩及逐系数三角不等式的精确反例。 |
+| 242 | 从饱和磁化出发的删边方程及全实场可解性 | Derivation in manuscript / 已收入推导 | [thm:evolution](paper/sections/evolution.tex#L30) [eq:evolution-cap](paper/sections/evolution.tex#L35) [cor:evolution-error](paper/sections/evolution.tex#L133) Countable Volterra system, admissibility, clipped extension, uniqueness and errors for iteration with exact integrals. / 可数 Volterra 方程、允许解类、截断延拓、唯一性和精确积分下的迭代误差。 |
+| 243 | 逐键凸性、独立稀释及压强和磁化的误差 | Derivation in manuscript / 已收入推导 | [lem:random-edge](paper/sections/random_edges.tex#L10) [thm:random-edge](paper/sections/random_edges.tex#L42) [cor:random-square](paper/sections/random_edges.tex#L118) Single-bond derivatives, independent dilution and effective coupling at a fixed real field. / 单键各阶导数、独立稀释和固定实场的有效耦合。 |
 | 244 | 磁化对温度参数的全场一致连续性 | Pending treatment / 待整理 |   |
 | 245 | 局部权重表在临界窗口中的极限及截断误差 | Pending treatment / 待整理 |   |
 | 246 | 连通分量的正权积分、体积尾及临界障碍 | Pending treatment / 待整理 |   |

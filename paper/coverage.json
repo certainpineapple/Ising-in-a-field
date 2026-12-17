@@ -810,6 +810,35 @@
     ],
     "scope": "Single-square enclosures, zero-field twist selection and leading strong-field error. / 单个方形环面的区间、零场扭转符号选择与强场误差首项。"
   },
+  "241": {
+    "state": "integrated",
+    "targets": [
+      "thm:growth",
+      "eq:growth-U",
+      "prop:triangle-failure",
+      "thm:chain-positive",
+      "thm:majority"
+    ],
+    "scope": "Finite positive recursion, locality, truncation, chain moments and a failed coefficient triangle inequality with the exact counterexample. / 局部正项递推、截断、链矩及逐系数三角不等式的精确反例。"
+  },
+  "242": {
+    "state": "integrated",
+    "targets": [
+      "thm:evolution",
+      "eq:evolution-cap",
+      "cor:evolution-error"
+    ],
+    "scope": "Countable Volterra system, admissibility, clipped extension, uniqueness and errors for iteration with exact integrals. / 可数 Volterra 方程、允许解类、截断延拓、唯一性和精确积分下的迭代误差。"
+  },
+  "243": {
+    "state": "integrated",
+    "targets": [
+      "lem:random-edge",
+      "thm:random-edge",
+      "cor:random-square"
+    ],
+    "scope": "Single-bond derivatives, independent dilution and effective coupling at a fixed real field. / 单键各阶导数、独立稀释和固定实场的有效耦合。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

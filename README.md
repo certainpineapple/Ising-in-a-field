@@ -85,6 +85,12 @@ obstructions. The project does not claim a closed-form solution of the general f
   [one square torus](paper/sections/torus.tex). The
   [two examples](output/checks/response_laws.json) compare these bounds with
   the table at order 46.
+- [Local recursion](paper/sections/growth.tex) generates the site and bond
+  series from lattice adjacency. The related [integral equation](paper/sections/evolution.tex)
+  starts at saturation and has countably many marked graphs. A
+  [random-bond comparison](paper/sections/random_edges.tex) treats
+  independent dilution. The [local calculation](output/checks/local_growth.json)
+  includes a reconstruction of the first 91 entries of the sampling table.
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -177,6 +183,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [非临界场的多项式滤波](paper/sections/field_filter.tex)给出按阶数平方根指数衰减的误差界。[大阶矩估计](paper/sections/moment_limits.tex)还给出[临界构造](paper/sections/critical_field.tex)，证明在整个正场范围相对误差一致趋于零。[46 阶证书](output/checks/field_series.json)核验了三条近似曲线的形状，这一阶与真值的误差仍未知。
 
 [伯恩斯坦系数](paper/sections/bernstein.tex)把温度与场的依赖分开，抽样权重可由[整数表](data/bernstein46.json)恢复。[删点比](paper/sections/pressure_correlation.tex)给出各方向的关联界。[二重覆盖](paper/sections/covers.tex)把[单个正方环面](paper/sections/torus.tex)的结果转为无限平面区间。[两组算例](output/checks/response_laws.json)可与 46 阶抽样表的区间直接对照。
+
+[局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

@@ -1,0 +1,172 @@
+\section{\bi{Replacing and randomizing individual bonds}{逐键替换与随机稀释}}\label{sec:random-edges}
+\bi{Use $s_e=1-e^{-2J_e}$ on a finite free graph, with
+$0\le s_e\le1$. At $s_e=1$ take the limit in normalized weights,
+which forces agreement at the endpoints. We compare $A_G=-\log
+P_G/|V|$ and $F_i$. This normalization removes the energy of
+the all-plus configuration before taking the logarithm, keeping
+it finite even for forced bonds.}
+{在有限自由图上取 $s_e=1-e^{-2J_e}$，$0\le s_e\le1$。当 $s_e=1$ 时取归一化权重的极限，强制端点同号。比较的量为 $A_G=-\log P_G/|V|$ 和 $F_i$。这种归一化在取对数前扣除全正构型的键能，即便有强制同号边也保持有限。}
+
+\begin{lemma}\label{lem:random-edge}
+\bi{For each $n$ both $[x^n]F_i$ and $[x^n]A_G$ are polynomials
+of degree at most $n$ in each $s_e$ separately. Their derivatives
+of every order in any one $s_e$ are nonnegative.}
+{对每个 $n$，$[x^n]F_i$ 和 $[x^n]A_G$ 分别对每个 $s_e$ 都是次数至多 $n$ 的多项式。对任一单独的 $s_e$，各阶导数均非负。}
+\end{lemma}
+\begin{proof}
+\bi{Write a superscript $-$ for removal of $e=ab$ and
+$B^-_{i;e}$ for the derivative in $J_e$ there. Reweight by
+$1-s_e(1-\sigma_a\sigma_b)/2$. Since
+$tB^-_{i;e}=\operatorname{Cov}^-(\sigma_i,\sigma_a\sigma_b)$,}
+{上标 $-$ 表示删去 $e=ab$ 后的图，$B^-_{i;e}$ 表示此时对 $J_e$ 的导数。用 $1-s_e(1-\sigma_a\sigma_b)/2$ 重新加权。由于 $tB^-_{i;e}=\operatorname{Cov}^-(\sigma_i,\sigma_a\sigma_b)$，故}
+\begin{equation}\label{eq:random-edge}
+ \frac{P_G}{P^-}=1-\frac{s_e}2 L^-_{ab},\qquad
+ F_i^G=F_i^-+\frac{s_e B^-_{i;e}}{2-s_e L^-_{ab}}.
+\end{equation}
+\bi{Both $L^-_{ab}$ and $B^-_{i;e}$ have vanishing constant
+and nonnegative coefficients by Theorem~\ref{thm:replicas}.
+Expand the negative logarithm and the geometric series. Order
+$n$ uses only powers through $s_e^n$, all with nonnegative
+coefficients at fixed other bonds. Explicitly, for $j\ge1$,}
+{$L^-_{ab}$ 和 $B^-_{i;e}$ 的常数项均为零，且由定理\ref{thm:replicas}知系数非负。展开负对数和几何级数。第 $n$ 阶至多出现 $s_e^n$，固定其余键时各次系数均非负。具体地，对 $j\ge1$ 有}
+\[
+ \partial_{s_e}^j F_i^G=\frac{j!}{2^j}
+   \frac{B^-_{i;e}(L^-_{ab})^{j-1}}{(1-s_eL^-_{ab}/2)^{j+1}} .
+\]
+\bi{Endpoint values follow by continuity of the coefficients,
+since $P_G(0)=1$ even with forced bonds. No assertion on mixed
+partial derivatives is needed.}
+{即使存在强制同号边，仍有 $P_G(0)=1$，故系数可连续延至端点。这里无须假设混合偏导数的符号。}
+\end{proof}
+
+\begin{theorem}\label{thm:random-edge}
+\bi{Let the $S_e$ be independent in $[0,1]$ with means $\bar s_e$.
+Use $\mathbb E_{\bar s}$ for independent percolation with
+these probabilities, and $C_i$ for the open component of $i$.
+Then}
+{令 $S_e$ 相互独立，取值在 $[0,1]$，均值为 $\bar s_e$。用 $\mathbb E_{\bar s}$ 表示按这些概率作独立键渗流的期望，$C_i$ 表示 $i$ 所在开边分量。则}
+\begin{align}
+ F_i(\bar{\mathbf s})&\preceq\mathbb E F_i(\mathbf S)
+   \preceq\mathbb E_{\bar s}\frac{\tanh(h|C_i|)}t,\notag\\
+ A_G(\bar{\mathbf s})&\preceq\mathbb E A_G(\mathbf S)
+   \preceq\mathbb E_{\bar s}\frac1{|V|}\sum_C
+       \log\frac{(2\cosh h)^{|C|}}{2\cosh(h|C|)} .\label{eq:random-Jensen}
+\end{align}
+\bi{For real fields $h>0$ a deterministic upper bound is available.
+Define}
+{对实场 $h>0$，还有确定性的上界。定义}
+\[
+ s_e^*(z)=\frac{\mathbb E[S_e/(2-z S_e)]}{\mathbb E[1/(2-z S_e)]}
+                   \quad(0\le z\le1).
+\]
+\bi{Then for $m_i=tF_i$ one has}
+{则对 $m_i=tF_i$ 有}
+\begin{align}
+ m_i(\bar{\mathbf s})&\le\mathbb E m_i(\mathbf S)
+                     \le m_i(\mathbf s^*(x)),\label{eq:random-real}\\
+ 0&\le s_e^*(x)-\bar s_e\le\frac{x}{2-x}\operatorname{Var}S_e .\notag
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{Condition on all but one bond. Jensen's inequality bounds
+the expectation of each coefficient from below by its value at
+the mean. The chord between zero and one bounds it from above
+by the endpoint average with the same mean. Iterate over all
+bonds using independence. At the endpoints the open clusters
+have a common spin on each component, hence partition factor
+$2\cosh(h|C|)$ and mean spin $\tanh(h|C|)$. This proves
+\eqref{eq:random-Jensen}.}
+{给定除一条边外的其余边。由 Jensen 不等式，每个系数的期望至少为在均值处的取值。连接零和一的弦又给出上界，即均值相同的端点分布下的平均值。利用独立性逐键迭代。在端点情形，每个开分量上只有一个共同自旋，故配分因子为 $2\cosh(h|C|)$，自旋均值为 $\tanh(h|C|)$。这就证明了式\eqref{eq:random-Jensen}。}
+
+\bi{For a single bond set $z=L^-_{ab}$. If
+$D=\mathbb E(2-zS_e)^{-1}$ and $N=\mathbb E[S_e/(2-zS_e)]$,
+then $2D-zN=1$. Hence $N=s_e^*(z)/(2-zs_e^*(z))$.
+By \eqref{eq:random-edge} the conditional average of $F_i$
+is obtained by this single substitution. For $z_2>z_1$ the
+weight ratio $(2-z_1S_e)/(2-z_2S_e)$ increases with $S_e$.
+Its covariance with $S_e$ in the first weighted law is nonnegative,
+as follows by averaging the product of the two differences
+between independent samples and dividing by two. Thus $s_e^*(z)$
+is nondecreasing. We have $0\le L^-_{ab}\le x$ by the argument
+in Theorem~\ref{thm:growth}, also for nonuniform bonds, by
+Theorem~\ref{thm:replicas} and continuity.}
+{对单键置 $z=L^-_{ab}$。若 $D=\mathbb E(2-zS_e)^{-1}$、$N=\mathbb E[S_e/(2-zS_e)]$，则 $2D-zN=1$，故 $N=s_e^*(z)/(2-zs_e^*(z))$。于是由式\eqref{eq:random-edge}，对 $F_i$ 取条件平均等价于一次这样的代入。若 $z_2>z_1$，权重比 $(2-z_1S_e)/(2-z_2S_e)$ 随 $S_e$ 递增。在第一种加权分布下，它与 $S_e$ 的协方差非负，因为该量等于两个独立样本对应的两项差值乘积的期望的一半。因此 $s_e^*(z)$ 非降。由定理\ref{thm:growth}中的论证有 $0\le L^-_{ab}\le x$，结合定理\ref{thm:replicas}和连续性可知对不均匀键也成立。}
+
+\bi{The substitution is consequently bounded between
+$s_e^*(0)=\bar s_e$ and $s_e^*(x)$. Use single-bond monotonicity
+and replace successive bonds by the deterministic endpoints,
+so that the still random bonds remain independent.
+For the variance bound drop the index and use}
+{因此代入值介于 $s_e^*(0)=\bar s_e$ 与 $s_e^*(x)$ 之间。由单键单调性，逐条换成确定的端点，剩余随机键保持独立。对方差界略去下标，使用}
+\[
+ \mathbb E\frac{S-\bar s}{2-xS}
+ =\frac{x}{2-x\bar s}\mathbb E\frac{(S-\bar s)^2}{2-xS},
+ \qquad
+ \mathbb E\frac1{2-xS}\ge\frac1{2-x\bar s}.
+\]
+\bi{The first identity subtracts a constant reciprocal from
+the weight and the second is Jensen's inequality. Use
+$2-xS\ge2-x$. At $x=1$ the identity
+$s_e^*(1)/(2-s_e^*(1))=\mathbb E[S_e/(2-S_e)]$ amounts to
+averaging $\tanh J_e$. On a graph of one bond
+$L^-_{ab}=x$ and $F_i=(1-s_ex/2)^{-1}$, so the upper bound in
+\eqref{eq:random-real} is attained for every bond law.
+This comparison is a real-field statement.}
+{第一式在权重中减去一个常数倒数，第二式为 Jensen 不等式。再用 $2-xS\ge2-x$。在 $x=1$ 处，$s_e^*(1)/(2-s_e^*(1))=\mathbb E[S_e/(2-S_e)]$ 相当于对 $\tanh J_e$ 取平均。在只有一条边的图上，$L^-_{ab}=x$ 且 $F_i=(1-s_ex/2)^{-1}$，故任意键分布下式\eqref{eq:random-real}右侧都取等。这一比较对实场值成立。}
+\end{proof}
+
+\begin{corollary}\label{cor:random-square}
+\bi{On the square lattice take $S_e$ to be the average of $k$
+independent Bernoulli trials of parameter $s=1-q$ at each edge,
+independently across edges. Write $\overline A_k,\overline M_k$
+for the environment averages of the normalized log correction
+and magnetization. The coefficients of $\overline A_k$ and
+$\overline M_k/t$ decrease weakly in $k$ and dominate those
+of $A=2K+\log(2\cosh h)-p$ and $M/t$, respectively. Moreover}
+{正方格上令每条边的 $S_e$ 为 $k$ 次成功率 $s=1-q$ 的独立二值试验的平均，各边相互独立。用 $\overline A_k,\overline M_k$ 表示归一化对数修正和磁化的环境平均。$\overline A_k$、$\overline M_k/t$ 的系数关于 $k$ 非增，分别不小于 $A=2K+\log(2\cosh h)-p$、$M/t$ 的系数。且有}
+\begin{align}
+ 0\le\overline A_k-A&\le
+        \left(\frac{x}{2-x}\right)^2\frac{s(1-s)}k\le\frac1{4k},\label{eq:random-A}\\
+ 0\le\overline M_k-M&\le\frac{\sqrt{x}}{2kt}\frac{x}{2-x}
+                                  \qquad(k\ge2).\label{eq:random-M}
+\end{align}
+\end{corollary}
+\begin{proof}
+\bi{For each bond, discard one of $k+1$ trials uniformly and
+independently. The conditional mean of the remaining average
+given all the original outcomes equals the original average.
+Jensen's inequality applied one bond at a time proves the
+ordering on finite graphs. For the infinite-volume interpretation
+take free squares and a fixed site in the bulk. At any order $j$,
+the connected-support argument in Lemma~\ref{lem:clusters}
+uses only finitely many nearby edges, even for normalized weights
+at the endpoints by polynomial continuity. The site coefficients
+are bounded by $\beta_j$ uniformly by the finite majority proof.
+The coefficients of $A_G$ at $j\ge1$ are the site averages of
+those of $F_i$ divided by $2j$, by differentiation.
+In the translation-invariant environment law the boundary
+fraction for fixed $j$ vanishes. Thus the averaged coefficients
+have limits, and summation at positive field commutes with these
+limits. The endpoint percolation formula uses magnetization one
+on an infinite component by convergence of its finite cluster sizes.}
+{对每条边，从 $k+1$ 次中均匀独立地丢掉一次。给定全部原试验结果后，剩余平均值的条件均值恰为原平均值。逐条边应用 Jensen 不等式即证有限图上的次序。在无限体积下取自由边界方盒与内部固定格点。对固定的 $j$ 阶，由引理\ref{lem:clusters}的连通支撑论证只需附近有限条边，由多项式连续性这对端点归一化权重也成立。有限图多数规则证明给出点系数的一致上界 $\beta_j$。由求导，$A_G$ 在 $j\ge1$ 阶的系数等于各点 $F_i$ 同阶系数的平均除以 $2j$。对平移不变的环境分布，固定 $j$ 时边界部分的比例趋于零。故平均系数存在极限，正场求和可与此极限交换。在端点渗流公式中，由有限簇大小的收敛，无穷分量上的磁化取一。}
+
+\bi{For $-\log P_G$ the second derivative in one bond is
+$(L^-_{ab}/(2-s_e L^-_{ab}))^2\le(x/(2-x))^2$.
+Taylor's formula about the mean therefore bounds the increment
+of the expectation per bond by half this bound times $s(1-s)/k$.
+There are at most two edges per site in the boxes, giving
+\eqref{eq:random-A}. For the magnetic estimate, in the pure
+model let $r=1-e^{-2K}$. By \eqref{eq:bernstein-response} and
+$M(1-M)\le1/4$,}
+{对 $-\log P_G$，单键二阶导数为 $(L^-_{ab}/(2-s_e L^-_{ab}))^2\le(x/(2-x))^2$。在均值处作 Taylor 展开，故每条边带来的期望增量至多为该界的一半乘 $s(1-s)/k$。方盒中每点至多分摊两条边，得式\eqref{eq:random-A}。对磁化估计，在均匀模型中令 $r=1-e^{-2K}$。由式\eqref{eq:bernstein-response}及 $M(1-M)\le1/4$ 得}
+\[
+ 0\le\partial_r M\le\sqrt{\frac{x}{2r(1-r)t^2}}.
+\]
+\bi{Between $s$ and $s^*(x)$ one has $1-r\ge(1-s)/2$ by
+the variance estimate for $k\ge2$. Integrating and using
+\eqref{eq:random-real} bounds the difference by
+$\sqrt{x}\sqrt{s(1-s)}\,x/(kt(2-x))$.
+Finally $\sqrt{s(1-s)}\le1/2$.}
+{在 $s$ 和 $s^*(x)$ 之间，由 $k\ge2$ 时的方差界有 $1-r\ge(1-s)/2$。积分并用式\eqref{eq:random-real}得差值至多为 $\sqrt{x}\sqrt{s(1-s)}\,x/(kt(2-x))$。最后使用 $\sqrt{s(1-s)}\le1/2$。}
+\end{proof}
