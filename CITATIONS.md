@@ -58,6 +58,14 @@ For the graph determinant see [Bass](https://doi.org/10.1142/S0129167X92000357).
 The contour section proves the weighted closed-walk identity with reciprocal
 edge weights and bounds the coefficient tails perimeter by perimeter.
 
+[Jha, Section V, equations (16)–(18)](https://arxiv.org/pdf/2504.18744v2#page=6)
+gives the chain kernels, inversion and atom, allowing signed weights.
+The squared gap there is $1-u$ here. The manuscript gives explicit
+temperature intervals for positivity and for its failure under a common
+probability assumption. The lower bound on the logarithmic moment uses
+the Lee–Yang imaginary-field solution in
+[Matveev and Shrock, equation (2.23)](https://arxiv.org/pdf/hep-lat/9412105#page=6).
+
 ## 中文说明
 
 高温边缘和负二聚体活度的联系见 Kurtze 与 Fisher。路径树及固定加权图的弱耦合首项分别见 Godsil 与 Watanabe 的相关工作。正方晶格的首零点极限引用 Jiang 与 Newman 定理 1，并列出其所用的 Ursell 函数单调性论证和相应勘误。
@@ -89,3 +97,5 @@ Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文�
 Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 Lobatto 求积界见 Golub 与 Meurant。文中对余弦平方的分布给出两套求积界的直接证明，支撑上界由无零扇形另行证明。
 
 低温下零点角度的展开见 Biskup、Borgs、Chayes 与 Kotecký 的式 (2.23) 和 (2.24)。图的行列式公式见 Bass。文中给出反向边权互为倒数时的带权闭游走恒等式证明，再按轮廓周长控制系数余项。
+
+[Jha 第 V 节式 (16)–(18)](https://arxiv.org/pdf/2504.18744v2#page=6) 已给出链积分核、反演和原子，允许带符号权重。该文的平方间隙为本文的 $1-u$。本文对共用概率测度给出正性成立及不成立的显式温区。对数矩下界使用 Lee–Yang 虚场解，公式见 [Matveev 和 Shrock 式 (2.23)](https://arxiv.org/pdf/hep-lat/9412105#page=6)。

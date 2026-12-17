@@ -6,10 +6,10 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 57 |
+| Derivation in manuscript / 已收入推导 | 62 |
 | Subsumed by another argument / 已合并 | 1 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 240 |
+| Pending treatment / 待整理 | 235 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -166,7 +166,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 117 | 从五个相邻长度的读数消去两条压强修正 | Pending treatment / 待整理 |   |
 | 118 | 任意非零场下固定总动量的离散衰减率与圆柱压强 | Pending treatment / 待整理 |   |
 | 119 | 只用全正边界的菱形条带求压强与磁化 | Pending treatment / 待整理 |   |
-| 120 | 四条全正边界斜条带的压强公式 | Pending treatment / 待整理 |   |
+| 120 | 四条全正边界斜条带的压强公式 | Derivation in manuscript / 已收入推导 | [thm:four-strips](paper/sections/strips.tex#L22) [lem:strip-cylinder](paper/sections/strips.tex#L44) [app:strips](paper/appendices/strips.tex#L1) Four finite diagonal strips recover the pressure through degree 2s+3. / 四条有限斜条带恢复压强至 2s+3 阶。 |
 | 121 | 四条带公式的首次偏差与变号点 | Pending treatment / 待整理 |   |
 | 122 | 固定强场时开条带压强的第二项及其非零振幅 | Pending treatment / 待整理 |   |
 | 123 | 一般非零外场下从全正边界恢复最慢衰减 | Pending treatment / 待整理 |   |
@@ -295,16 +295,16 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | --- | --- | --- | --- |
 | 222 | 低温磁化在整个场活度圆周上的系数界 | Derivation in manuscript / 已收入推导 | [lem:perimeter](paper/sections/contours.tex#L90) [lem:area-count](paper/sections/contours.tex#L201) [thm:contour-rate](paper/sections/contours.tex#L270) [eq:circle-density](paper/sections/contours.tex#L285) [app:contour-count](paper/appendices/contours.tex#L1) Nested contours, area-resolved walks and stretched exponential decay for q below 2/7. / 嵌套轮廓、分面积游走与 q 小于 2/7 时的伸展指数衰减。 |
 | 223 | 显式余项和整个正实场的磁化、磁化率及曲率 | Derivation in manuscript / 已收入推导 | [app:contour-tail](paper/appendices/contours.tex#L52) [eq:contour-long](paper/appendices/contours.tex#L103) [thm:cold-response](paper/sections/cold_response.tex#L13) [eq:cold-integrals](paper/sections/cold_response.tex#L26) [eq:cold-absolute](paper/sections/cold_response.tex#L89) Four tails, field derivatives through curvature and two integrated low-temperature responses. / 四组余项、直到曲率的场导数与两种积分响应。 |
-| 224 | 低温有场正方格磁化的正权一维链表示 | Pending treatment / 待整理 |   |
-| 225 | 用反演多项式排除高温的正权链表示 | Pending treatment / 待整理 |   |
-| 226 | 用 36 阶重建同一低温定理，避免依赖第 37 至 46 阶 | Pending treatment / 待整理 |   |
+| 224 | 低温有场正方格磁化的正权一维链表示 | Derivation in manuscript / 已收入推导 | [thm:chain-positive](paper/sections/chains.tex#L31) [lem:chain-moments](paper/sections/chains.tex#L46) [prop:chain-series](paper/sections/chains.tex#L173) [cor:chain-differences](paper/sections/chains.tex#L208) [cor:chain-bernstein](paper/sections/chains.tex#L233) [app:chain-slope](paper/appendices/chains.tex#L1) Positive density and atom, Abel inversion, chain series and all orders of response for q at most 1/4. / q 不超过 1/4 时的正密度、原子、Abel 反演、链级数和全阶响应。 |
+| 225 | 用反演多项式排除高温的正权链表示 | Derivation in manuscript / 已收入推导 | [prop:chain-minors](paper/sections/chain_exclusion.tex#L8) [app:chain-obstruction](paper/appendices/chains.tex#L113) Integer signs for three moment determinants preclude a common probability for q at least 0.570813. / 三个矩行列式的整数符号排除 q 至少为 0.570813 时的共用概率测度。 |
+| 226 | 用 36 阶重建同一低温定理，避免依赖第 37 至 46 阶 | Derivation in manuscript / 已收入推导 | [thm:four-strips](paper/sections/strips.tex#L22) [lem:chain-slope](paper/sections/chains.tex#L82) [app:chain-slope](paper/appendices/chains.tex#L1) [eq:shell-parseval](paper/appendices/chains.tex#L80) Degree 36 from four strips, with a Parseval tail and a uniform density lower bound. / 四条带重建 36 阶，以 Parseval 尾界得到密度一致下界。 |
 | 227 | 一条同时满足零场压强、自发磁化和 46 阶强场数据的正权链公式 | Pending treatment / 待整理 |   |
 | 228 | 从低温正权链到高温磁化率的全阶约束 | Pending treatment / 待整理 |   |
 | 229 | 正边界配分函数的复场无零区与磁化的全阶导数界 | Pending treatment / 待整理 |   |
 | 230 | 有序相正边界方盒的最近复场零点与零场展开 | Pending treatment / 待整理 |   |
 | 231 | 从强场系数同时求全部实场的磁化、磁化率与压强 | Pending treatment / 待整理 |   |
 | 232 | 临界温度的显式磁化、压强与磁化率近似及全实场相对收敛 | Pending treatment / 待整理 |   |
-| 233 | 一维链表示的文献对照与虚场对数矩给出的排除区 | Pending treatment / 待整理 |   |
+| 233 | 一维链表示的文献对照与虚场对数矩给出的排除区 | Derivation in manuscript / 已收入推导 | [sec:chains](paper/sections/chains.tex#L1) [lem:chain-log](paper/sections/chain_exclusion.tex#L65) [thm:chain-exclusion](paper/sections/chain_exclusion.tex#L136) [app:chain-obstruction](paper/appendices/chains.tex#L113) Chain precedent and a log-moment exclusion from q = 0.56054 up to 1 (excluded). / 链表示的文献先例及 0.56054 ≤ q < 1 时的对数矩排除。 |
 | 234 | 非临界磁化与强场谱矩的双向渐近 | Pending treatment / 待整理 |   |
 
 ## 235–250　Magnetic response and finite moments · 磁响应与有限矩

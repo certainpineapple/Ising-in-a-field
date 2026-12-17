@@ -1,0 +1,207 @@
+\section{\bi{Four open diagonal strips}{四条开放斜条带}}\label{sec:four-strips}
+\bi{A second way to generate the polynomials $d_j(Y)$ uses a
+one-mode cancellation. It will give a separate degree-36 check of
+the low-temperature estimates. In lattice coordinates $(i,j)$ put
+$r=i+j$ and $t=i-j$. For integers $l\ge2$, $k\ge1$, sum the
+weights $X^{|A|}Y^{2|A|-e(A)}$ over sets of minus sites in}
+{另一种生成 $d_j(Y)$ 多项式的方法是消去一个传播模式。下文用它独立核对低温估计所需的前 36 阶。在格点坐标 $(i,j)$ 下置 $r=i+j$，$t=i-j$。对整数 $l\ge2$、$k\ge1$，所用区域为}
+\[
+ 1\le r\le l-1,\quad 1\le t\le 2k-1,\quad r\equiv t\pmod2.
+\]
+\bi{Call the sum $Z_{l,k}$. The exterior is plus, including both
+ends of the strip. Define the following germs at $X=0$,}
+{在此区域内对负点集 $A$ 的权 $X^{|A|}Y^{2|A|-e(A)}$ 求和，记作 $Z_{l,k}$。条带两端在内的整个外部均固定为正。定义原点处的解析芽}
+\[
+ P=\log J(X),\qquad f_l=\lim_{k\to\infty}\log(Z_{l,k+1}/Z_{l,k}),
+ \qquad h_l=f_{l+1}-f_l .
+\]
+\bi{Increasing $k$ adds $l-1$ sites. Thus $f_l$ is a log growth
+per pair of columns. The increment in $l$ gives the site normalization.}
+{将 $k$ 加一会增加 $l-1$ 个点，故 $f_l$ 为每两列的对数增长。再取 $l$ 方向的增量才对应每点归一化。}
+
+\begin{theorem}\label{thm:four-strips}
+\bi{For $0<Y<1$ the limits $f_l$ exist locally uniformly in $|X|<1$,
+and $h_l\to P$ there. For $s\ge2$ set
+$u=h_{s+1}-h_s$ and $v=h_{s+2}-h_{s+1}$. Then}
+{当 $0<Y<1$ 时，极限 $f_l$ 在 $|X|<1$ 内局部一致存在，且 $h_l$ 在此局部一致收敛到 $P$。对 $s\ge2$，令 $u=h_{s+1}-h_s$，$v=h_{s+2}-h_{s+1}$。则}
+\begin{align}
+ \widehat P_s&=h_{s+2}+\frac{v^2}{u-v},&
+ P-\widehat P_s&=O(X^{2s+4}),\label{eq:four-strips}\\
+ u-v&=Y^2(2\eta)^s X^{s+1}+O(X^{s+2}),&
+ \eta&=Y(1-Y).\label{eq:strip-den}
+\end{align}
+\bi{For $s+3\le D\le2s+3$ only the lengths $l=s,\ldots,s+3$
+are required, each with $k=\lfloor D/2\rfloor+1$ and $k+1$, and
+only through order $D$. At $s=2m-2$ this gives degree $4m-1$
+with at most $m$ spins per column.}
+{对 $s+3\le D\le2s+3$，仅需 $l=s,\ldots,s+3$ 四种长度，各取 $k=\lfloor D/2\rfloor+1$ 和 $k+1$，且只需算至 $D$ 阶。取 $s=2m-2$ 即可由每列至多 $m$ 个自旋算至 $4m-1$ 阶。}
+\end{theorem}
+\bi{The quotient is the Aitken $\Delta^2$ transform applied to
+three successive increments. The claim concerns the order through
+which one common mode accounts for the error.}
+{这个商给出对连续三个增量作 Aitken $\Delta^2$ 变换的结果。定理说明同一个模式能将误差解释到哪一阶。}
+
+\begin{lemma}\label{lem:strip-cylinder}
+\bi{Take odd $n\ge3$ with $2n>D$ and impose period $(n,-n)$.
+Write $z^2=X$ and let $a,b$ run over binary rows of length $n$,
+with $(Sa)_j=a_{j+1}$ cyclically. Define}
+{取奇数 $n\ge3$ 满足 $2n>D$，沿 $(n,-n)$ 取周期。令 $z^2=X$，$a,b$ 遍历长度 $n$ 的二进制行，$(Sa)_j=a_{j+1}$ 按周期取值。定义}
+\begin{equation}\label{eq:strip-L}
+ L_{ab}=(zY)^{|a|+|b|}Y^{-a\cdot b-(Sa)\cdot b}.
+\end{equation}
+\bi{Let $\lambda$ be the eigenvalue equal to one at zero and $0$
+the empty row. Then through degree $D$ in $X$,}
+{记 $\lambda$ 为在原点取值一的特征值，用 $0$ 表示空行。则关于 $X$ 直到 $D$ 阶，}
+\begin{equation}\label{eq:strip-lift}
+ \frac1n\log\lambda=P,\qquad
+ \frac1n\log (L^l)_{00}=f_l=\log(Z_{l,k+1}/Z_{l,k})\quad(2k>D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Use the rows of constant $r$ and number their sites by $-i$
+modulo $n$. A site in the next row has old neighbors of indices
+$j$ and $j+1$. Each internal site receives two half weights $zY$,
+and each occupied bond a factor $Y^{-1}$. Thus $(L^l)_{00}$ has
+rows $0,l$ fixed plus, with the $l-1$ intervening rows free.}
+{按 $r$ 相同分行，每行按 $-i$ 模 $n$ 编号。新行中编号 $j$ 的点的旧邻点编号为 $j$ 与 $j+1$。每个内部点收到两份半权 $zY$，每条内部占据边带因子 $Y^{-1}$。因此 $(L^l)_{00}$ 对应第 $0,l$ 行固定为正，中间 $l-1$ 行自由。}
+
+\bi{By Lemma~\ref{lem:clusters} each term of order $d\le D$ in the
+logarithm uses a connected support of size at most $d$. Along $t$
+its span is at most $d-1$. The same supports lift from the cylinder
+uniquely once a basepoint is fixed. Indeed lift a spanning tree, then
+each remaining edge closes a cycle of length at most $d<2n$, too
+short for winding. Conversely a lifted support cannot acquire an
+identification or an extra edge under projection, for the same
+distance bound. The coefficients agree because the exterior is plus.
+Modulo even translations in $t$ each pattern in the fixed row range
+has $n$ placements on the cylinder. On the open strip a translate
+fits when its minimum $t$ has the required parity and lies between
+$1$ and $2k-1$ minus its span. The upper endpoint is at least one
+for $2k>D$ and increases by two, producing exactly one additional
+placement. This proves the second comparison coefficientwise.}
+{由引理\ref{lem:clusters}，对数中 $d\le D$ 阶每项的支撑连通，大小至多为 $d$，沿 $t$ 的跨度至多为 $d-1$。圆柱上同样的支撑在固定基点后唯一提升。先提升一棵生成树，每条剩余边闭合的圈长度至多为 $d<2n$，不足以绕行。反向投影也不会引起顶点重合或额外邻接，理由是同一个距离界。全正外部使系数一致。在给定行范围内，按 $t$ 的偶数平移分类，每个形状在圆柱上有 $n$ 次放置。在开条带中，最小 $t$ 要有指定的奇偶性，且位于一到 $2k-1$ 减去跨度的区间。$2k>D$ 时上端至少为一，增加两格就恰好多一种放置。这就逐阶证明第二个比较。}
+
+\bi{The logarithms of the finite ratios are locally bounded for fixed
+$l$ by adding $l-1$ sites one at a time. Each log increment has
+modulus at most $-\log(1-|X|)$ by Lemma~\ref{lem:disk} and the log
+series. Coefficient stabilization therefore gives locally uniform
+convergence by Cauchy's estimates on a larger disk. The cylinder
+log divided by $n$ has the same limit as $n\to\infty$, using
+the same bound per site. For consecutive cylinder widths, add one
+row of $n$ sites. The resulting log difference divided by $n$ is
+locally bounded independently of $l$. For fixed order each connected
+pattern up to full lattice translations acquires precisely one extra
+placement modulo transverse translations when $l$ is large, by
+increasing the allowed range of its minimum $r$ by one. Hence
+$h_l\to P$ locally uniformly.}
+{固定 $l$ 后逐点添加 $l-1$ 个点，可知有限比值的对数局部有界。由引理\ref{lem:disk}及对数级数，每步对数增量的模至多为 $-\log(1-|X|)$。于是由稍大圆盘上的 Cauchy 估计，系数稳定给出局部一致收敛。圆柱对数除以 $n$ 后，当 $n\to\infty$ 时也有相同极限，使用同一逐点界即可。比较相邻圆柱宽度时加入一行 $n$ 个点，所得对数差除以 $n$ 后局部有界且界与 $l$ 无关。每阶按全部晶格平移分类，当 $l$ 足够大时，每个连通形状的最小 $r$ 可取范围增加一，因而除去横向平移后恰好多一次放置。故 $h_l$ 局部一致趋于 $P$。}
+
+\bi{Finally close $m$ rows by a trace, taking $m>2D+2$.
+The two periods in the coordinates $(r,-i)$ have lengths $m,n$,
+respectively, and a nonzero period in the original lattice has
+length at least $\min(m,2n)$ in the lattice metric. The same lifting
+argument gives $\log\operatorname{tr}(L^m)/(mn)=P$ through $D$.
+At zero $L$ is the rank-one projection onto the empty row. Its simple
+eigenvalue and spectral projection $\Pi$ extend analytically near
+zero, by a small resolvent circle around one. Then
+$L-\lambda\Pi=O(z)$ annihilates $\Pi$ on both sides and
+$\operatorname{tr}(L^m)=\lambda^m+O(z^m)$. Changing $z$ to $-z$
+conjugates $L$ by the diagonal signs $(-1)^{|a|}$, so $\lambda$ is
+even. This proves the first comparison.}
+{最后取 $m>2D+2$，以迹将 $m$ 行闭合。在坐标 $(r,-i)$ 中两周期长度分别为 $m,n$，而原晶格中非零周期的格距至少为 $\min(m,2n)$。由相同的提升论证，$\log\operatorname{tr}(L^m)/(mn)=P$ 直到 $D$ 阶。在原点 $L$ 是空行上的秩一投影。取环绕一的小圆对预解式积分，其简单特征值和谱投影 $\Pi$ 在零附近解析。于是 $L-\lambda\Pi=O(z)$ 在两侧都消灭 $\Pi$，且 $\operatorname{tr}(L^m)=\lambda^m+O(z^m)$。将 $z$ 换为 $-z$ 等价于用对角符号 $(-1)^{|a|}$ 共轭 $L$，故 $\lambda$ 为偶函数。这就证明第一个比较。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:four-strips}}{定理\ref{thm:four-strips}的证明}]
+\bi{Choose one $n$ with $2n>2s+3$ and keep it for all four strips.
+Let $Ue_a=e_{Sa}$ permute the row basis. By \eqref{eq:strip-L},
+$L^\top=LU=UL$. The empty row is fixed, so for its matrix elements
+we may restrict exactly to $U=1$, where $L$ is symmetric. Use the
+normalized sums over translation orbits as an orthonormal basis and
+call the number of minus sites the grade. Grades zero and one have
+one vector each, denoted $e_0,e_1$. The entries between grades $i,j$
+are divisible by $z^{i+j}$.}
+{选同一个满足 $2n>2s+3$ 的 $n$ 用于全部四条带。令 $Ue_a=e_{Sa}$ 置换行基。由式\eqref{eq:strip-L}得 $L^\top=LU=UL$。空行不随平移改变，故计算相应矩阵元可严格限制在 $U=1$ 的子空间，$L$ 在其中对称。以各平移轨道的归一化和为标准正交基，按负点数分级。零级和一级各有一个向量，记为 $e_0,e_1$。级别 $i,j$ 间的矩阵元含因子 $z^{i+j}$。}
+
+\bi{Choose the analytic unit eigenvector $V$ of $\lambda$ with
+$V(0)=e_0$ by projecting $e_0$ and normalizing. Work at real $z$
+and use Taylor expansions. The grade factors in $LV=\lambda V$
+give $V_i=O(z^i)$. The sign symmetry gives parity $i$ in grade $i$,
+and normalization gives}
+{将 $e_0$ 投影后归一化，取 $\lambda$ 的解析单位特征向量 $V$ 使 $V(0)=e_0$。在实数 $z$ 上计算 Taylor 展开。由 $LV=\lambda V$ 的分级因子得 $V_i=O(z^i)$，符号对称性给出第 $i$ 级的奇偶性为 $i$，再由归一化得到}
+\[
+ V_0=1+O(z^2),\qquad V_1=\sqrt n\,Yz+O(z^3).
+\]
+\bi{In the one-site orbit each row has two favored neighbors.
+Thus $L_{11}=(n+2(Y^{-1}-1))Y^2z^2$. In the positive-grade block
+of $L/\lambda-VV^\top$ only the entry $(1,1)$ contributes at order
+two, with coefficient $2\eta$. The matrix annihilates $V$, so
+the remaining column at grade zero is determined by dividing the
+negative product of the positive-grade block and $V_{\ge1}$ by
+$V_0$. Its positive-grade part is $O(z^3)$ and the zero-zero
+entry is $O(z^4)$. Hence}
+{在单点轨道中每个行态有两个相邻位置带来额外因子，故 $L_{11}=(n+2(Y^{-1}-1))Y^2z^2$。$L/\lambda-VV^\top$ 的正级块中只有 $(1,1)$ 元在二阶有贡献，系数为 $2\eta$。该矩阵消灭 $V$，故零级列的正级部分等于正级块作用于 $V_{\ge1}$ 的负值除以 $V_0$，为 $O(z^3)$，而零零元为 $O(z^4)$。因此}
+\[
+ z^{-2}(L/\lambda-VV^\top)=2\eta e_1e_1^\top+O(z).
+\]
+\bi{The eigenvalue $2\eta>0$ is simple at zero. Applying the same
+analytic projection argument and restoring the factor $z^2$ yields
+a second eigenvalue ratio $\rho$ of $L/\lambda$ and its unit
+eigenvector $W$. The sign symmetry now gives parity $i+1$ for $W_i$
+since $W(0)=e_1$. Orthogonality to $V$ fixes $W_0$, giving}
+{原点处 $2\eta>0$ 是简单特征值。同样使用解析投影并恢复 $z^2$ 因子，得到 $L/\lambda$ 的第二个特征值比 $\rho$ 及其单位特征向量 $W$。因 $W(0)=e_1$，符号对称性给出 $W_i$ 的奇偶性为 $i+1$。与 $V$ 正交确定 $W_0$，从而}
+\[
+ \rho=2\eta X+O(X^2),\quad W_1=1+O(z^2),\quad
+ W_0=-\sqrt n\,Yz+O(z^3),\quad W_{\ge2}=O(z).
+\]
+
+\bi{Set $Q=I-VV^\top-WW^\top$ and
+$B=L/\lambda-VV^\top-\rho WW^\top$. In the block with both grades
+at least two, every term in $B$ is $O(z^4)$. The two columns $V,W$
+restricted to the two low coordinates give a matrix tending to the
+identity. Since $BV=BW=0$, multiplication by this bounded inverse
+first bounds the high-low block, then by symmetry the low-high block
+and finally the low-low block by the same order. Also
+$V_0V_1+W_0W_1=O(z^3)$, so $\|Qe_0\|=O(z^2)$. Thus}
+{置 $Q=I-VV^\top-WW^\top$，$B=L/\lambda-VV^\top-\rho WW^\top$。在行列级别均至少为二的块中，$B$ 的各项均为 $O(z^4)$。两列 $V,W$ 限制到低两级坐标组成的矩阵趋于单位阵。由 $BV=BW=0$，乘以该矩阵的有界逆，依次可知高低块、由对称性得到的低高块以及低低块也都是同阶。又 $V_0V_1+W_0W_1=O(z^3)$，故 $\|Qe_0\|=O(z^2)$。从而}
+\begin{equation}\label{eq:strip-B}
+ |(B^l)_{00}|=|\langle Qe_0,B^l Qe_0\rangle|
+     \le\|Qe_0\|^2\|B\|^l=O(X^{2l+2}).
+\end{equation}
+
+\bi{The three spectral summands annihilate each other. With
+$b=W_0^2/V_0^2=nY^2X+O(X^2)$ expand the logarithm of the
+empty-row entry, using $(b\rho^l)^2=O(X^{2l+2})$. This gives}
+{三个谱分量两两相乘为零。置 $b=W_0^2/V_0^2=nY^2X+O(X^2)$，展开空行元的对数，使用 $(b\rho^l)^2=O(X^{2l+2})$，得到}
+\[
+ \frac1n\log (L^l)_{00}
+   =\frac ln\log\lambda+\frac1n\log V_0^2+\frac bn \rho^l+O(X^{2l+2}).
+\]
+\bi{By \eqref{eq:strip-lift}, through the required order}
+{于是由式\eqref{eq:strip-lift}，直到所需阶数有}
+\begin{equation}\label{eq:strip-mode}
+ h_l=P+A\rho^l+\epsilon_l,\qquad
+ A=(\rho-1)b/n=-Y^2X+O(X^2),\qquad \epsilon_l=O(X^{2l+2}).
+\end{equation}
+\bi{Without the remainders, $u_0=A(\rho-1)\rho^s$, $v_0=\rho u_0$,
+and $v_0^2/(u_0-v_0)=-A\rho^{s+2}$. The actual differences satisfy
+$u-u_0=O(X^{2s+2})$ and $v-v_0=O(X^{2s+4})$, proving
+\eqref{eq:strip-den}. Subtracting the two quotients gives}
+{忽略余项时有 $u_0=A(\rho-1)\rho^s$、$v_0=\rho u_0$ 且 $v_0^2/(u_0-v_0)=-A\rho^{s+2}$。实际的差满足 $u-u_0=O(X^{2s+2})$、$v-v_0=O(X^{2s+4})$，这就给出式\eqref{eq:strip-den}。两商之差为}
+\[
+ \frac{(v-v_0)(v+v_0)}{u-v}-
+ \frac{v_0^2((u-u_0)-(v-v_0))}{(u-v)(u_0-v_0)}
+     =O(X^{2s+5})+O(X^{2s+4}).
+\]
+\bi{Together with $\epsilon_{s+2}=O(X^{2s+6})$ this proves
+\eqref{eq:four-strips}. The same subtraction with input changes
+$O(X^{D+1})$ shows that no higher coefficients are needed.
+The order statements hold for each $0<Y<1$, hence as rational
+identities in $Y$ by clearing the nonzero leading denominators.}
+{合并 $\epsilon_{s+2}=O(X^{2s+6})$ 即证式\eqref{eq:four-strips}。在同样的减法中将输入变化取为 $O(X^{D+1})$，可知无须更高阶的系数。各阶恒等式对每个 $0<Y<1$ 成立，清除非零首项分母后即得关于 $Y$ 的有理恒等式。}
+\end{proof}
+
+\bi{Consequently $d_j=j[X^j]\widehat P_s$ for $j\le2s+3$.
+Corollary~\ref{cor:activity} gives the two real-field remainder bounds
+after formal division and truncation. Substitution of four untruncated
+numerical values into the quotient has no such guarantee.}
+{因此当 $j\le2s+3$，有 $d_j=j[X^j]\widehat P_s$。先作形式除法并截断后，推论\ref{cor:activity}给出两个实场余项界。对四条带未经截断的数值直接作商没有这项保证。}

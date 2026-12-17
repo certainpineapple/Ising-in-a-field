@@ -566,6 +566,29 @@ An optional NumPy run of `python scripts/contour_tail.py --save build/contour_ta
 recovered the saved bytes here. Only the pointwise evaluation uses the
 pressure table. Zero field in this section means the right limit.
 
+## Four strips and the chain measure
+
+```sh
+python scripts/test_chains.py -v
+python scripts/check_chains.py
+python scripts/strip_shanks.py 17 build/fresh36.json --through 36 --compare data/pressure46.json
+python scripts/chain_exclusion.py --full
+python scripts/chain_log.py
+```
+
+All six tests passed. These include spin sums for short strips of both parities,
+small instances of the four-strip formula, and separate checks of the angular
+and logarithmic polynomials. The strip calculation reproduced 1,368 coefficient
+positions through degree 36. The [report](output/checks/chains.json)
+compares the contour estimates for degrees 13, 36 and 46, records the order-six
+negative determinant and the signs and root brackets for orders 7, 16 and 24,
+and gives the rational polynomial used in the logarithmic test. The degree-13
+computation starts from rectangles. The higher orders use the two
+[coefficient tables](data). Run the strip command for the separate degree-36
+reconstruction. The logarithmic bounds passed on 64 intervals. To repeat
+the optional search for the 47 short-contour radii at q = 1/5, run
+`python scripts/check_chains.py --write` with NumPy and compare the report.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -649,6 +672,10 @@ editions matched at every rendered page, with 438 labels and 35 references.
 A clean clone of `0c9f3f9` passed the concordance, the six quadrature
 tests and the seven uniform-width calculations. Both rebuilt editions had
 454 labels and 37 references. Every rendered page matched.
+
+A clean clone of `5ee73c2` passed the concordance, six contour tests,
+the contour report and both builds. All 137 English and 132 Chinese pages
+matched the published renderings, with 476 shared labels and 39 references.
 
 ## Concordance
 
@@ -743,5 +770,9 @@ mathematical correctness of a proof.
 独立检出 `0c9f3f9` 后通过对照表、六项求积测试与七组全场宽度复算。两版均为 454 个标签、37 条文献，逐页渲染一致。
 
 低温轮廓六项测试通过。闭游走按面积枚举到长度 12，另在三乘三方盒逐一核对 512 个自旋构型，用三组参数比较配分和。三组温度的 141 个半径均通过有理核验，NumPy 搜索在本机重新生成相同文件。[复算报告](output/checks/contours.json)列出面积摘要、四组余项、相对误差及弱场算例。余项计算独立于压强系数表，单点求值另用前 46 阶压强系数。零场指正场右极限。
+
+四条带及正权链部分通过六项测试。条带的独立计算重现 36 阶以内全部 1368 个系数位置。13 阶由矩形重新生成。[证书](output/checks/chains.json)列出三套密度估计、六阶负行列式、三个行列式的变号检验和对数上界多项式。对数矩的导数检验覆盖 64 个子区间。
+
+从远端独立检出 `5ee73c2` 后，对照表、六项轮廓测试、轮廓报告和两份编译均通过。英文 137 页和中文 132 页逐页渲染一致，两版共有 476 个标签和 39 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

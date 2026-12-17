@@ -1,4 +1,13 @@
 {
+  "120": {
+    "state": "integrated",
+    "targets": [
+      "thm:four-strips",
+      "lem:strip-cylinder",
+      "app:strips"
+    ],
+    "scope": "Four finite diagonal strips recover the pressure through degree 2s+3. / 四条有限斜条带恢复压强至 2s+3 阶。"
+  },
   "166": {
     "state": "integrated",
     "targets": [
@@ -617,6 +626,46 @@
       "eq:cold-absolute"
     ],
     "scope": "Four tails, field derivatives through curvature and two integrated low-temperature responses. / 四组余项、直到曲率的场导数与两种积分响应。"
+  },
+  "224": {
+    "state": "integrated",
+    "targets": [
+      "thm:chain-positive",
+      "lem:chain-moments",
+      "prop:chain-series",
+      "cor:chain-differences",
+      "cor:chain-bernstein",
+      "app:chain-slope"
+    ],
+    "scope": "Positive density and atom, Abel inversion, chain series and all orders of response for q at most 1/4. / q 不超过 1/4 时的正密度、原子、Abel 反演、链级数和全阶响应。"
+  },
+  "225": {
+    "state": "integrated",
+    "targets": [
+      "prop:chain-minors",
+      "app:chain-obstruction"
+    ],
+    "scope": "Integer signs for three moment determinants preclude a common probability for q at least 0.570813. / 三个矩行列式的整数符号排除 q 至少为 0.570813 时的共用概率测度。"
+  },
+  "226": {
+    "state": "integrated",
+    "targets": [
+      "thm:four-strips",
+      "lem:chain-slope",
+      "app:chain-slope",
+      "eq:shell-parseval"
+    ],
+    "scope": "Degree 36 from four strips, with a Parseval tail and a uniform density lower bound. / 四条带重建 36 阶，以 Parseval 尾界得到密度一致下界。"
+  },
+  "233": {
+    "state": "integrated",
+    "targets": [
+      "sec:chains",
+      "lem:chain-log",
+      "thm:chain-exclusion",
+      "app:chain-obstruction"
+    ],
+    "scope": "Chain precedent and a log-moment exclusion from q = 0.56054 up to 1 (excluded). / 链表示的文献先例及 0.56054 ≤ q < 1 时的对数矩排除。"
   },
   "299": {
     "state": "integrated",

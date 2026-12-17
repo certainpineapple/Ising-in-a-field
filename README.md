@@ -53,6 +53,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   [Response estimates](paper/sections/cold_response.tex) cover the positive field
   axis and its right endpoint at zero. The [counting appendix](paper/appendices/contours.tex)
   derives [four weighted tails](output/checks/contours.json) independently of the initial coefficients.
+- [Four diagonal strips](paper/sections/strips.tex) recover pressure coefficients.
+  [Positive mixtures of chains](paper/sections/chains.tex) represent the pressure
+  and magnetization for $0<q=e^{-2K}\le 1/4$, with a continuous density bounded
+  below and a known atom. [Two tests](paper/sections/chain_exclusion.tex)
+  exclude a common probability in this kernel for $0.56054\le q<1$.
+  See the [integer and interval checks](output/checks/chains.json) and the
+  [precedent in Jha, Section V](https://arxiv.org/pdf/2504.18744v2#page=6).
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -135,6 +142,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [两套有理求积规则](paper/sections/quadrature.tex)把同一组零点矩用于全部正场。[积分附录](paper/appendices/quadrature.tex)推导舍入误差并列出[七组全场相对宽度](output/checks/spectrum.json)。
 
 [低温轮廓](paper/sections/contours.tex)给出 q 小于 2/7 时直到活度圆周的系数界。[响应估计](paper/sections/cold_response.tex)覆盖正场与零场右极限。[整数计数附录](paper/appendices/contours.tex)由轮廓推出[四组加权余项](output/checks/contours.json)，这一步无需前 46 阶压强表。
+
+[四条斜条带](paper/sections/strips.tex)可重建压强系数。在 $0<q=e^{-2K}\le 1/4$ 时，[正权链积分](paper/sections/chains.tex)同时表示压强与磁化，并给出连续密度的下界及原子质量。在 $0.56054\le q<1$ 时，[两项检验](paper/sections/chain_exclusion.tex)排除了这个核上对全部正场共用的概率测度。可查阅[计算证书](output/checks/chains.json)及 [Jha 第 V 节](https://arxiv.org/pdf/2504.18744v2#page=6)中的先例。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 
