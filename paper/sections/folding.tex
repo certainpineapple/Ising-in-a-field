@@ -1,0 +1,94 @@
+\section{\bi{A pressure polynomial and its two field derivatives}{压强多项式及其前两阶场导数}}\label{sec:folding}
+\bi{The same finite data allow a different estimate because the
+zero distribution is a positive measure. As in \eqref{eq:field-filter},
+let $d_j=j[X^j]\log J(X)$. Given $\ell_0,\ldots,\ell_N$, one
+can recover $d_1,\ldots,d_N$ by taking coefficients in}
+{利用零点测度的正性，同一组有限数据可给出另一种估计。沿用式\eqref{eq:field-filter}中的 $d_j=j[X^j]\log J(X)$。给定 $\ell_0,\ldots,\ell_N$，可由下式取系数恢复 $d_1,\ldots,d_N$}
+\begin{equation}\label{eq:folding-conversion}
+ 1-2\sum_{j\ge1}d_j X^j=M=
+ \sum_{n\ge0}\binom{2n}n \ell_n X^n\frac{1-X}{(1+X)^{2n+1}}.
+\end{equation}
+\bi{This is the substitution $t=(1-X)/(1+X)$ in $M=t\sum_n
+\beta_n\ell_n x^n$. The term with index $n$ starts at $X^n$
+with nonzero multiplier, so the finite transformation is invertible.
+Put $m=N+1$, $r=X^m$ locally and define}
+{这是在 $M=t\sum_n\beta_n\ell_n x^n$ 中代入 $t=(1-X)/(1+X)$ 得到的。第 $n$ 项从 $X^n$ 起且首项系数的乘子非零，故有限变换可逆。本节令 $m=N+1$、$r=X^m$，定义}
+\begin{align}
+ p_m&=2K+h+\frac{X^{2m}}{4m}
+  +\sum_{j=1}^{m-1}d_j\left(\frac{X^j}{j}
+                   -\frac{X^{2m-j}}{2m-j}\right),\notag\\
+ M_m&=\partial_h p_m,\qquad \chi_m=\partial_h M_m .
+ \label{eq:folding-p}
+\end{align}
+\begin{theorem}\label{thm:folding}
+\bi{For every $K,h>0$, with $E(a)=1+1/(ah)$,}
+{任意 $K,h>0$ 均满足下式，其中 $E(a)=1+1/(ah)$，}
+\begin{align}
+ (1-r)^2M&\le M_m\le (1+r)^2M,\notag\\
+ |p_m-p|&\le\min\left\{\frac r m+\frac{r^2}{4m},
+ M\left[\frac r m E(2m)+\frac{r^2}{4m}E(4m)\right]\right\},\notag\\
+ |\chi_m-\chi|&\le M\left[\frac{2(2r+r^2)}{\sinh(2h)}
+                         +4mr(1+r)\right].\label{eq:folding-errors}
+\end{align}
+\bi{The relative error of $M_m/(1+r^2)$ is at most
+$2r/(1+r^2)=\operatorname{sech}(2mh)$.}
+{$M_m/(1+r^2)$ 的相对误差至多为 $2r/(1+r^2)=\operatorname{sech}(2mh)$。}
+\end{theorem}
+\begin{proof}
+\bi{Write $\mu_\phi$ for the probability of zero angles. By
+\eqref{eq:trig-moments}, $d_j=-\int\cos(j\phi)\dd\mu_\phi$.
+Expanding a geometric series gives $M=\int P_X\dd\mu_\phi$
+for the kernel $P_X=(1-X^2)/(1-2X\cos\phi+X^2)$. With
+$U=|1-X^m e^{im\phi}|^2$ a finite geometric sum gives}
+{以 $\mu_\phi$ 表示零点角概率。由式\eqref{eq:trig-moments}有 $d_j=-\int\cos(j\phi)\dd\mu_\phi$。展开几何级数得 $M=\int P_X\dd\mu_\phi$，其中 $P_X=(1-X^2)/(1-2X\cos\phi+X^2)$。置 $U=|1-X^m e^{im\phi}|^2$，由有限几何和得}
+\begin{align*}
+ P_X U
+ &=(1-X^2)\left|\sum_{j=0}^{m-1}X^je^{ij\phi}\right|^2\\
+ &=1-X^{2m}+2\sum_{j=1}^{m-1}(X^j-X^{2m-j})\cos(j\phi).
+\end{align*}
+\bi{Integration gives $M_m$ by differentiating \eqref{eq:folding-p}
+with $\partial_h=-2X\partial_X$ on powers of $X$.
+Use $P_X\ge0$ and $(1-r)^2\le U\le(1+r)^2$ for both magnetic
+estimates. Since $p_m-p$ vanishes at infinite field, bound its
+absolute value by the integral from $h$ to infinity of
+$M(s)(2e^{-2ms}+e^{-4ms})$. Use either $M(s)\le1$ or
+$M(s)\le sM(h)/h$, the latter by concavity and $M_0\ge0$.
+The two integrals of $e^{-as}$ with factors $1$ and $s/h$ are
+$e^{-ah}/a$ and $e^{-ah}E(a)/a$.}
+{对 $X$ 的幂用 $\partial_h=-2X\partial_X$ 求式\eqref{eq:folding-p}的导数，可见上式积分正好是 $M_m$。由 $P_X\ge0$、$(1-r)^2\le U\le(1+r)^2$ 得两个磁化估计。因 $p_m-p$ 在无穷强场为零，其绝对值至多为 $M(s)(2e^{-2ms}+e^{-4ms})$ 从 $h$ 到无穷的积分。分别用 $M(s)\le1$ 及由凹性和 $M_0\ge0$ 得到的 $M(s)\le sM(h)/h$。以 $1$ 和 $s/h$ 为因子时，$e^{-as}$ 的两个积分分别为 $e^{-ah}/a$ 和 $e^{-ah}E(a)/a$。}
+\[
+ \left|\partial_h\log P_X\right|=
+ 2\left|\coth(2h)-\frac{\sinh(2h)}{\cosh(2h)-\cos\phi}\right|
+ \le\frac{2}{\sinh(2h)} .
+\]
+\bi{The expression inside the absolute value is monotone in
+$\cos\phi$, with opposite endpoint values. Also
+$|\partial_h U|=4mr|\cos(m\phi)-r|\le4mr(1+r)$.
+On any compact positive field interval all integrands and their
+first derivatives are bounded. Differentiate $\int P_X(U-1)\dd\mu_\phi$
+and use $|U-1|\le2r+r^2$ to finish.}
+{绝对值内的表达式随 $\cos\phi$ 单调，两端值相反。另有 $|\partial_h U|=4mr|\cos(m\phi)-r|\le4mr(1+r)$。在正场的任一紧区间上，各被积函数及其一阶导数有界。对 $\int P_X(U-1)\dd\mu_\phi$ 求导，用 $|U-1|\le2r+r^2$ 即得结论。}
+\end{proof}
+
+\begin{corollary}\label{cor:folding-order}
+\bi{With exact $p(K,0)$, the relative errors of $p_m-p(K,0)$
+for $\Delta p$ and of $M_m$ for $M$ vanish uniformly in $K>0$
+when $mh\to\infty$. At criticality as $h\downarrow0$ this also
+holds for $\chi_m$ relative to $\chi$. For fixed positive relative
+tolerance in that limit $N=O(1/h)$ suffices for all three quantities.}
+{给定精确的 $p(K,0)$，当 $mh\to\infty$ 时，以 $p_m-p(K,0)$ 估计 $\Delta p$、以 $M_m$ 估计 $M$ 的相对误差关于 $K>0$ 一致趋零。临界点 $h\downarrow0$ 时，$\chi_m$ 对 $\chi$ 也成立。在此极限下给定固定正相对容差，三个量都只需 $N=O(1/h)$ 阶。}
+\end{corollary}
+\begin{proof}
+\bi{Concavity gives $\Delta p\ge h(M_0+M)/2$. Divide the
+second pressure bound by $hM/2$. The resulting expression depends
+only on $mh$ and decays exponentially as $mh\to\infty$. For
+susceptibility use $\sinh(2h)\ge2h$ and
+$h\chi/M\to1/15$ by \eqref{eq:critical-width-input}. Its relative
+error is then bounded by a constant times $2r+r^2+4mhr(1+r)$.
+The magnetization bound is immediate. One sufficiently large
+fixed value of $mh$ gives the tolerance. Positivity of the angular
+measure is the extra input compared with
+Theorem~\ref{thm:critical-width}. No lower bound on the required
+order or on the cost of computing the input follows.}
+{凹性给出 $\Delta p\ge h(M_0+M)/2$。将压强第二个界除以 $hM/2$，所得表达式只依赖 $mh$，随 $mh\to\infty$ 指数衰减。对磁化率，用 $\sinh(2h)\ge2h$ 及式\eqref{eq:critical-width-input}所给的 $h\chi/M\to1/15$，其相对误差由常数倍的 $2r+r^2+4mhr(1+r)$ 控制。磁化界直接可得。取足够大的固定 $mh$ 即可满足容差。与定理\ref{thm:critical-width}相比，新增的输入是角测度的正性。由此推不出所需阶数或计算输入成本的下界。}
+\end{proof}

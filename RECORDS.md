@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 79 |
+| Derivation in manuscript / 已收入推导 | 83 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 1 |
-| Pending treatment / 待整理 | 215 |
+| Pending treatment / 待整理 | 211 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -324,10 +324,10 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 244 | 磁化对温度参数的全场一致连续性 | Part of the argument / 部分收入 | [lem:thermal-zero](paper/sections/thermal.tex#L11) [thm:thermal](paper/sections/thermal.tex#L73) [sec:thermal-conditional](paper/sections/thermal.tex#L177) [prop:thermal-conditional](paper/sections/thermal.tex#L202) Uniform modulus and mixed derivatives with logarithms. Their conditional improvements require the local bond and specific heat estimates under review in 049, 051 and 052. / 含对数的连续模和混合导数界。去对数加强依赖待核对的 049、051、052 局部键能与比热估计。 |
 | 245 | 局部权重表在临界窗口中的极限及截断误差 | Part of the argument / 部分收入 | [thm:table-rate](paper/sections/critical_table.tex#L9) [lem:table-inversion](paper/sections/critical_table.tex#L59) [cor:table-amplitude](paper/sections/critical_table.tex#L120) [prop:table-truncate](paper/sections/critical_table.tex#L165) [eq:table-assumption](paper/sections/critical_table.tex#L203) [prop:table-profile](paper/sections/critical_table.tex#L212) [cor:table-max](paper/sections/critical_table.tex#L280) Critical rational column and worst truncation orders proved. The full profile and scaled maxima use the explicit two-parameter hypothesis linked to 056. / 临界有理列和最坏截断阶已证明。完整过渡函数和缩放极值依赖 056 涉及的双参数假设。 |
 | 246 | 连通分量的正权积分、体积尾及临界障碍 | Derivation in manuscript / 已收入推导 | [thm:component-tail](paper/sections/components.tex#L14) [eq:component-decay](paper/sections/components.tex#L57) [prop:component-critical](paper/sections/components.tex#L87) Positive integrals, tails by first-component size and critical obstruction. Deletion ratios inside the retained terms are exact. / 正权积分、按首个分量大小计算的尾界及临界障碍。假设保留项内部删点比精确。 |
-| 247 | 零场压强给出的多数规则权重约束及其最优界 | Pending treatment / 待整理 |   |
-| 248 | 临界弱场下，多数规则的有限阶数据能决定多少 | Pending treatment / 待整理 |   |
-| 249 | 同一个有限多项式同时逼近压强、磁化和磁化率 | Pending treatment / 待整理 |   |
-| 250 | 有限个 Lee–Yang 谱矩决定的磁化与磁化率联合区域 | Pending treatment / 待整理 |   |
+| 247 | 零场压强给出的多数规则权重约束及其最优界 | Derivation in manuscript / 已收入推导 | [thm:envelope](paper/sections/envelopes.tex#L41) [prop:envelope-weak](paper/sections/envelopes.tex#L84) [app:fields](paper/appendices/fields.tex#L1) Extrema with the zero-field pressure fixed, weak-field inequalities and outward-rounded evaluation. / 固定零场压强的极值、弱场不等式与向外舍入求值。 |
+| 248 | 临界弱场下，多数规则的有限阶数据能决定多少 | Derivation in manuscript / 已收入推导 | [thm:critical-width](paper/sections/critical_width.tex#L9) [eq:critical-width-location](paper/sections/critical_width.tex#L41) [eq:critical-width-pressure](paper/sections/critical_width.tex#L71) Relative widths at criticality in the relaxed class of majority laws. The lower bounds apply only to this class. / 临界多数规则放宽类的相对宽度，下界仅针对该类。 |
+| 249 | 同一个有限多项式同时逼近压强、磁化和磁化率 | Derivation in manuscript / 已收入推导 | [thm:folding](paper/sections/folding.tex#L23) [cor:folding-order](paper/sections/folding.tex#L73) [eq:fields-compare](paper/appendices/fields.tex#L80) A pressure polynomial with two derivative bounds, a sufficient order using spectral positivity and four critical width comparisons. / 压强多项式及两阶导数界、谱正性给出的充分阶数与四组临界宽度比较。 |
+| 250 | 有限个 Lee–Yang 谱矩决定的磁化与磁化率联合区域 | Derivation in manuscript / 已收入推导 | [thm:joint](paper/sections/joint.tex#L15) [cor:joint-schur](paper/sections/joint.tex#L80) [prop:joint-box](paper/sections/joint.tex#L131) [eq:fields-joint](paper/appendices/fields.tex#L117) Joint magnetization and susceptibility region over a moment class, singular inputs, parameter intervals and rational checks. / 矩约束类的磁化与磁化率联合区域、奇异输入、参数区间及有理数核对。 |
 
 ## 251–268　Anisotropic expansions · 各向异性展开
 

@@ -96,6 +96,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   A separate [component expansion](paper/sections/components.tex) controls
   omitted large connected sets. See [conditional claims and corrections](DEPENDENCIES.md)
   for the precise dependencies of the stronger critical statements.
+- [Zero-field constraints](paper/sections/envelopes.tex) give sharp pressure bounds in a
+  larger class of majority laws. The [critical width](paper/sections/critical_width.tex)
+  is compared to a [pressure polynomial](paper/sections/folding.tex) using zero angles.
+  The [joint region](paper/sections/joint.tex) treats two responses with a shared spectrum.
+  See the [interval evaluator](scripts/eval_local.py) and [comparisons](output/checks/field_bounds.json).
 - [Corner minors](paper/sections/cuts.tex) lead to a [rectangle algorithm](paper/sections/sweep.tex)
   over truncated series. [Spectral bounds](paper/sections/cones.tex) cover fixed nonzero real
   fields and distinguish the cost of representing a boundary from a scalar error estimate.
@@ -193,6 +198,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [局部递推](paper/sections/growth.tex)只用格点邻接规则生成点与键的级数。[积分方程](paper/sections/evolution.tex)从饱和端出发，保留可数多个标记图。[随机键比较](paper/sections/random_edges.tex)处理独立稀释。[局部复算](output/checks/local_growth.json)包含抽样表前 91 项的独立重建。
 
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
+
+[零场约束](paper/sections/envelopes.tex)给出多数规则放宽类的压强极值。[临界宽度](paper/sections/critical_width.tex)一节说明其信息限制，[压强多项式](paper/sections/folding.tex)利用零点谱正性改进充分阶数。[联合区域](paper/sections/joint.tex)处理同一谱下的两个响应量。仓库附[局部区间求值程序](scripts/eval_local.py)和[核对表](output/checks/field_bounds.json)。
 
 [行转移](paper/sections/rows.tex)一节证明整张转移矩阵的幂和条带主本征向量在所有切口上的误差界。[七组压强与磁化区间](output/checks/transfer.json)附有整数张量，可直接复核。
 

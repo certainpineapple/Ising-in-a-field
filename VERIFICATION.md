@@ -746,6 +746,27 @@ and raising to the ninth power removes the pressure root.
 The finite checks do not establish any of the
 [additional scaling or specific heat assumptions](DEPENDENCIES.md).
 
+## Majority bounds, polynomial approximation and joint response region
+
+~~~sh
+python scripts/test_eval_local.py
+python scripts/test_spectral_region.py
+python scripts/check_field_bounds.py
+python scripts/eval_local.py --K 0.44 --H -0.001 --n 4
+python scripts/eval_local.py --q 1/2 --X 1/64 --n 5
+~~~
+
+The 14 evaluator tests and three region tests passed. The evaluator generates its own
+moments by local recursion. Its array `d` is the sequence of majority tail probabilities.
+The [comparison report](output/checks/field_bounds.json) uses the stored order-46 pressure
+table. The five order-five intervals contained the corresponding order-46 estimates for
+all three observables. Both endpoints of the joint region's magnetization projection
+agreed exactly with the quadrature values for three parameter pairs and nine orders.
+At the critical point four certified lower bounds on pressure widths in the majority
+class exceeded the widths of the corresponding polynomial enclosures with spectral
+positivity. The two comparisons use different admissible classes. See the
+[arithmetic details](paper/appendices/fields.tex).
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -858,6 +879,10 @@ labels and 50 references.
 A clean clone of `6c44110` passed both builds, the concordance, all 13 local
 tests and the local reconstruction report. All 191 English and 184 Chinese
 pages rendered identically, with 668 shared labels and 50 references.
+
+A clean clone of `17edb69` passed both builds, the concordance and all four
+temperature tests. All 199 English and 192 Chinese pages matched when rendered.
+The builds shared 702 labels and 50 references.
 
 ## Concordance
 
@@ -982,5 +1007,9 @@ mathematical correctness of a proof.
 从远端独立检出 `6c44110` 后通过两份编译、记录对照、13 项局部测试和报告重建。英文 191 页与中文 184 页渲染一致，共有 668 个标签和 50 条参考文献。
 
 温度和分量估计通过四项测试，含常数的有理界、46 个临界列号、46 阶单项的三十次幂比较和五个有理参数的级数估计。三阶方形环面上，在两组耦合下分别比较 t = 1/4 和 3/4 的分量权，共覆盖每组 19 个含根且不超过三个点的连通集。约去与场无关的权重后取九次幂即可作有理数比较。这些测试没有验证[额外的标度和比热假设](DEPENDENCIES.md)。
+
+局部求值的 14 项测试和联合区域的三项测试通过。五组五阶区间均包含四十六阶对照区间，27 组磁化投影的两端与求积值有理数精确相等。四组临界计算验证了多数规则放宽类与利用谱正性的压强宽度比较。详见[算术附录](paper/appendices/fields.tex)。
+
+从远端独立检出 `17edb69` 后通过两份编译、记录对照和四项温度测试。英文 199 页与中文 192 页渲染一致，共有 702 个标签和 50 条参考文献。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

@@ -871,6 +871,43 @@
     ],
     "scope": "Positive integrals, tails by first-component size and critical obstruction. Deletion ratios inside the retained terms are exact. / 正权积分、按首个分量大小计算的尾界及临界障碍。假设保留项内部删点比精确。"
   },
+  "247": {
+    "state": "integrated",
+    "targets": [
+      "thm:envelope",
+      "prop:envelope-weak",
+      "app:fields"
+    ],
+    "scope": "Extrema with the zero-field pressure fixed, weak-field inequalities and outward-rounded evaluation. / 固定零场压强的极值、弱场不等式与向外舍入求值。"
+  },
+  "248": {
+    "state": "integrated",
+    "targets": [
+      "thm:critical-width",
+      "eq:critical-width-location",
+      "eq:critical-width-pressure"
+    ],
+    "scope": "Relative widths at criticality in the relaxed class of majority laws. The lower bounds apply only to this class. / 临界多数规则放宽类的相对宽度，下界仅针对该类。"
+  },
+  "249": {
+    "state": "integrated",
+    "targets": [
+      "thm:folding",
+      "cor:folding-order",
+      "eq:fields-compare"
+    ],
+    "scope": "A pressure polynomial with two derivative bounds, a sufficient order using spectral positivity and four critical width comparisons. / 压强多项式及两阶导数界、谱正性给出的充分阶数与四组临界宽度比较。"
+  },
+  "250": {
+    "state": "integrated",
+    "targets": [
+      "thm:joint",
+      "cor:joint-schur",
+      "prop:joint-box",
+      "eq:fields-joint"
+    ],
+    "scope": "Joint magnetization and susceptibility region over a moment class, singular inputs, parameter intervals and rational checks. / 矩约束类的磁化与磁化率联合区域、奇异输入、参数区间及有理数核对。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
