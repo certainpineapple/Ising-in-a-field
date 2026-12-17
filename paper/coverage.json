@@ -248,6 +248,29 @@
     ],
     "scope": "Squared environment construction at complete order cutoffs and separate coefficient checks. / 整阶截断处的环境平方构造及独立系数核验。"
   },
+  "193": {
+    "state": "integrated",
+    "targets": [
+      "thm:words",
+      "eq:words",
+      "eq:word-annihilation",
+      "eq:word-read",
+      "cor:word-lift",
+      "app:words"
+    ],
+    "scope": "Product modules, valid prime-field computation, real rank count and unique integer reconstruction. / 乘积列模、素数域计算的有效性、实数维数界与整数唯一重建。"
+  },
+  "194": {
+    "state": "integrated",
+    "targets": [
+      "thm:schur",
+      "eq:schur-M",
+      "eq:schur-p",
+      "prop:dyadic",
+      "app:words"
+    ],
+    "scope": "Joint sharp endpoints for the positive-real-part class, integer integral bounds and a 47-moment evaluation. / 正实部函数类中的同时最优端点、整数积分误差界和 47 阶矩求值。"
+  },
   "206": {
     "state": "integrated",
     "targets": [

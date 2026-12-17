@@ -1,0 +1,201 @@
+\section{\bi{Column spaces of products and exact reconstruction}{矩阵乘积的列空间与精确重建}}\label{sec:words}
+\bi{We replace the environment calculation in Section~\ref{sec:series}
+by elimination on columns of matrix products. This permits a proof
+over finite fields even when a nonzero vector has zero squared length.
+No square root is needed in the coordinates of \eqref{eq:series-metric}.}
+{将第\ref{sec:series}节的环境求解换为矩阵乘积的列消元。这样即使非零向量的自配对为零，证明仍可在有限域上进行。采用式\eqref{eq:series-metric}的坐标无须开平方。}
+
+\subsection{\bi{Computing the subspace}{子空间的计算}}
+\bi{Fix $k\ge1$. Work over $\mathbb F=\R$, over $\mathbb Q$ for
+rational $q$, or over a prime field of characteristic $p_*>4k$
+where $q$ is defined and $q(1-q^2)\ne0$.
+The main arithmetic is modulo $X^{4k}$. Start with $(1,0)$ and
+perform $2k$ enlargements by \eqref{eq:stack}, compressing after
+each one. Given an enlarged pair $C$ of size $d$, compute in
+$\mathcal R=\mathbb F[X]/(X^k)$ the modules}
+{固定 $k\ge1$。系数域 $\mathbb F$ 可取 $\R$，有理 $q$ 时可取 $\mathbb Q$，还可取特征 $p_*>4k$ 的素数域，要求 $q$ 有定义且 $q(1-q^2)\ne0$。主要计算按模 $X^{4k}$ 进行。从 $(1,0)$ 出发，按式\eqref{eq:stack}扩张 $2k$ 次，每次扩张后压缩。给定扩张后的 $d$ 阶矩阵对 $C$，在 $\mathcal R=\mathbb F[X]/(X^k)$ 中计算以下模，}
+\begin{equation}\label{eq:words}
+ \mathcal V_0=\mathcal R^d,\qquad
+ \mathcal V_{j+1}=C_0\mathcal V_j+C_1\mathcal V_j
+ \quad(0\le j<2k).
+\end{equation}
+\bi{For any column generator matrix choose an entry of globally
+least order, say $X^a c$ with $c(0)\ne0$. Scale that column by the
+unit $c^{-1}$, giving $X^a u$ with the pivot component of $u$
+equal to one. Subtract multiples of the scaled column from the
+others to clear its row, possible since their entries there are
+divisible by $X^a$. Set the pivot column aside and continue on
+the others. Each operation on the generating list is invertible.
+Use the representative of $u$ of degree below $k-a$.}
+{对任一列生成矩阵选择全矩阵消失阶最小的元素，写为 $X^a c$，其中 $c(0)\ne0$。将该列乘以单位 $c^{-1}$，得到 $X^a u$，使 $u$ 的主元分量为一。其他列在此行都能被 $X^a$ 整除，故可减去已缩放列的倍数，清空此行。保留主元列，对其他列继续。对生成列组的每次操作均可逆。取次数低于 $k-a$ 的多项式作为 $u$ 的代表。}
+
+\bi{For the successive generators $X^{a_i}u_i$ the vectors $u_i(0)$
+are independent by the pivot rows. Comparing the first pivot row
+of any relation, then the second and so on, shows that a relation
+$\sum_i f_i X^{a_i}u_i=0$ requires $X^{a_i}f_i=0$ for all $i$.
+The dimension over $\mathbb F$ is thus $\sum_i(k-a_i)$.
+The modules decrease by induction from $\mathcal V_1\subseteq
+\mathcal V_0$. Equality of dimensions therefore implies equality
+and stabilization. In \eqref{eq:words} propagate the columns with
+their factors $X^{a_i}$. Only for the last module strip those
+factors to form $U=(u_i)_i$.}
+{对依次得到的生成元 $X^{a_i}u_i$，由各主元行可知 $u_i(0)$ 线性无关。对任意关系 $\sum_i f_i X^{a_i}u_i=0$，从第一个主元行开始依次比较可知每个 $X^{a_i}f_i=0$。因此模作为 $\mathbb F$ 上向量空间的维数为 $\sum_i(k-a_i)$。从 $\mathcal V_1\subseteq\mathcal V_0$ 归纳知各模逐次缩小，故维数相同就意味着相等并稳定。在式\eqref{eq:words}中传递的列要保留因子 $X^{a_i}$，仅在最终选取 $U=(u_i)_i$ 时去掉这些因子。}
+
+\bi{Lift the polynomial columns to the main precision. With enlarged
+Gram matrix $H_*$ compute}
+{将多项式列提升至主要计算精度。记扩张后的 Gram 矩阵为 $H_*$，计算}
+\[
+ J_U=(U^\top H_*U)^{-1}U^\top H_*,\qquad
+ P=UJ_U,\qquad Q=I-P .
+\]
+\bi{Use \eqref{eq:series-metric} for the compressed pair.
+Check invertibility of the constant Gram matrix at each step.
+If it fails over a finite field one may keep the entire space for
+that step or reject the prime. At zero the range of all words of
+any fixed positive length together is precisely $\mathbb F e_0$.
+The first pivot therefore gives $e_0$ at zero and all later columns
+have zero first component. This preserves the normalization assumed
+in Section~\ref{sec:series}.}
+{按式\eqref{eq:series-metric}计算压缩矩阵对。每步检验 Gram 矩阵常数项是否可逆。在有限域中若不可逆，可在该步保留全空间，或弃用该素数。零点处所有给定正长度的字的像合起来恰张成 $\mathbb F e_0$。所以首个主元在零点给出 $e_0$，此后各列的首分量为零。这就保持了第\ref{sec:series}节所用的归一化。}
+
+\begin{theorem}\label{thm:words}
+\bi{For every successful run, let $A$ be the final pair. Then}
+{每次成功运算后，以 $A$ 表示最终矩阵对，则}
+\begin{equation}\label{eq:word-read}
+ [X^n]\,X\frac{\mathrm d}{\mathrm dX}
+ \log\frac{\lambda_0(B_A)}{\lambda_0(E_A)}=d_n,\qquad 1\le n<4k,
+\end{equation}
+\bi{with reduction to the coefficient field understood. In finite
+characteristic the logarithmic derivative of a unit $f$ means
+$X f'/f$. Over $\R$ and $\mathbb Q$ the retained dimensions are
+at most $\exp(\pi\sqrt{k/6})$, and the last one is
+$\#\{I:e(I)<k\}$.}
+{右边按需约化到系数域。有限特征时单位 $f$ 的对数导数指 $X f'/f$。在 $\R$ 和 $\mathbb Q$ 上，每步保留维数至多为 $\exp(\pi\sqrt{k/6})$，最后一步恰为 $\#\{I:e(I)<k\}$。}
+\end{theorem}
+\begin{proof}
+\bi{For a word $w$ of length at least $2k$, the columns of its
+product $C_w$ lie in $\mathcal V_{2k}$ modulo $X^k$ by
+\eqref{eq:words}. As $QU=0$ we have the first congruence below.
+The second follows by taking the adjoint of the first for the
+reversed word, since $Q$ and each $C_i$ are self-adjoint for
+a nonsingular symmetric bilinear form. Thus}
+{对长度至少为 $2k$ 的字 $w$，由式\eqref{eq:words}知其乘积 $C_w$ 的列在模 $X^k$ 下属于 $\mathcal V_{2k}$。由 $QU=0$ 即得下式第一条同余。对逆序字的第一条同余取伴随即得第二条，因为 $Q$ 和每个 $C_i$ 都相对于非退化对称双线性型自伴。因此}
+\begin{equation}\label{eq:word-annihilation}
+ QC_w\equiv C_wQ\equiv0\pmod{X^k}.
+\end{equation}
+
+\bi{Use a fixed even $L>8k^2$, prime to the characteristic when
+it is positive. A coordinate of the periodic vector is the trace
+of a word of length $L$. After compression it contains $P=I-Q$
+at each bond by cyclicity of trace. In a term with $s\ge2k$
+insertions of $Q$, each $Q$ followed by the next matrix contributes
+at least one power of $X$ since $Q(0)e_0=0$. With $1\le s<2k$
+there is a cyclic gap of at least $4k$ matrices. Split it in two
+parts of length at least $2k$ and apply \eqref{eq:word-annihilation}
+at the two ends. For $s=1$ write $Q=Q^2$ at the trace cut. Thus
+every coordinate changes by a multiple of $X^{2k}$. This reasoning
+does not infer that individual squares vanish from the vanishing
+of their sum.}
+{固定偶数 $L>8k^2$，特征为正时要求它与特征互素。周期向量的一个坐标为长 $L$ 的字的迹。由迹的循环性，压缩后每条键都插入 $P=I-Q$。若某一项有 $s\ge2k$ 个 $Q$，由 $Q(0)e_0=0$，每个 $Q$ 与其后紧邻的矩阵相乘都至少贡献一阶 $X$。若 $1\le s<2k$，则沿圈至少有一段包含 $4k$ 个或更多矩阵。把它分成两段，各长至少 $2k$，在两端用式\eqref{eq:word-annihilation}。若 $s=1$，则在迹的切口处写成 $Q=Q^2$。所以每个坐标的变化都被 $X^{2k}$ 整除。此论证无须从平方和为零推断每个平方为零。}
+
+\bi{Normalize by the all-plus coordinate, a unit. For $T=T_L^{\rm per}$
+one application followed by this normalization increases the order
+of any difference by at least one. Indeed $T=e_Le_L^\top+X T_1$
+in the chosen coordinates and the normalization denominator is
+$1+O(X)$ on inputs with first coordinate one. Subtracting the
+normalized outputs exhibits the extra factor $X$. The principal
+eigenvector $v$ with first coordinate one exists formally by the
+rank-one recursion of \eqref{eq:environment}. Starting from $e_L$
+and allowing a change divisible by $X^{2k}$ after each step,
+the final normalized vector $w$ after $2k$ steps satisfies
+$w=v+e$, $e=O(X^{2k})$. Self-adjointness now gives}
+{按全正坐标归一化，它是一个单位。对 $T=T_L^{\rm per}$，作用一次再作这种归一化会使任何差的阶数至少增加一阶。事实上在所选坐标中 $T=e_Le_L^\top+X T_1$，对首坐标为一的输入，归一化分母为 $1+O(X)$。将归一化的输出相减就多出因子 $X$。利用式\eqref{eq:environment}的秩一递推可形式求出首坐标为一的主本征向量 $v$。从 $e_L$ 开始，每步允许发生可被 $X^{2k}$ 整除的改变。经过 $2k$ 步，最终归一化向量 $w$ 满足 $w=v+e$、$e=O(X^{2k})$。自伴性给出}
+\[
+ \langle w,(T-\lambda_0(T) I)w\rangle
+ =\langle e,(T-\lambda_0(T) I)e\rangle=O(X^{4k}).
+\]
+\bi{The denominator $\langle w,w\rangle$ has constant term one.
+Its Rayleigh quotient equals $\operatorname{tr}B_A^L/
+\operatorname{tr}E_A^L$ by contraction in the physical metric.
+For either matrix the simple eigenvector has unit self-pairing
+at zero, so its span splits off orthogonally over the truncated
+ring. The complementary block has zero constant term and its $L$th
+power vanishes modulo $X^{4k}$. Hence
+$\lambda_0(T)\equiv(\lambda_0(B_A)/\lambda_0(E_A))^L\bmod X^{4k}$
+without diagonalization of that block.}
+{分母 $\langle w,w\rangle$ 的常数项为一。在物理度量下收缩，Rayleigh 商等于 $\operatorname{tr}B_A^L/\operatorname{tr}E_A^L$。两个矩阵各自的单本征向量在零点的自配对为一，故在截断环上可正交分离出其张成的直线。补块常数项为零，故其 $L$ 次幂按模 $X^{4k}$ 消失。于是 $\lambda_0(T)\equiv(\lambda_0(B_A)/\lambda_0(E_A))^L\bmod X^{4k}$，无须对补块作对角化。}
+
+\bi{Apply the logarithmic derivative and divide by $L$. Over the
+reals the coefficients below degree $L$ equal $d_n$ by
+\eqref{eq:horizontal}. For rational $q$, the entries of the physical
+row in the rational metric, its formal simple eigenpair and the
+logarithmic derivative are obtained by addition, multiplication
+and inversion of units with constant term one. This follows also
+by the coefficient recursion above. They reduce at every permitted
+prime, with $L$ invertible. Thus the same identification holds in
+each field irrespective of its chosen pivot orders.}
+{取对数导数并除以 $L$。在实数上由式\eqref{eq:horizontal}，低于 $L$ 阶的系数等于 $d_n$。当 $q$ 有理时，有理度量下的物理行元素、形式单本征对和对数导数均只需加法、乘法以及对常数项为一的单位求逆，这也可从前面的逐阶递推直接看出。因此可在任一允许的素数下约化，且 $L$ 可逆。于是无论各域所选主元的阶数如何，都得到相同的系数识别。}
+
+\bi{For the real rank bound, concatenate all matrices of words of
+length $2k$ horizontally into $Z_*$ in orthonormal coordinates.
+This auxiliary matrix generates exactly $\mathcal V_{2k}$.
+The analytic changes to orthonormal coordinates are invertible
+at zero on both the virtual and word indices. They preserve the
+minimum number of generators, which equals the number of retained
+columns since the module is a direct sum of the nonzero cyclic
+modules $X^{a_i}\mathcal R$, and reduction modulo $X\mathcal V_{2k}$
+has one dimension per summand. The pivot procedure applied to the
+analytic matrix amounts to bounded invertible column operations,
+giving columns $X^{a_i}u_i$ and residual columns of order at least
+$k$. Independence at zero and singular value perturbation therefore
+count exactly the singular values of order less than $k$.}
+{对实数维数界，在正交归一坐标中把所有长 $2k$ 的字矩阵横向拼成 $Z_*$。这一辅助矩阵恰生成 $\mathcal V_{2k}$。在虚指标及字指标上，改为正交归一坐标的解析变换在零点都可逆，故保持最少生成元数。它等于保留列数，因为该模是非零循环模 $X^{a_i}\mathcal R$ 的直和，模去 $X\mathcal V_{2k}$ 后每项贡献一维。对解析矩阵作主元消元相当于有界可逆的列操作，得到各列 $X^{a_i}u_i$ 以及阶数至少为 $k$ 的余列。由零点处的线性无关性及奇异值扰动界，所计恰为阶数低于 $k$ 的奇异值个数。}
+
+\bi{Scale to $\lambda_0(E_C)=1$ as before. Summation over the
+words gives $Z_* Z_*^\top=\mathcal E_C^{2k}(I)
+=(\operatorname{tr}S)S+O(X^{2k})$ with $\norm S_F=1$ and
+$\operatorname{tr}S(0)=1$. Thus the count equals the number of
+eigenvalues of $S$ of order below $2k$. The precompression row
+differs from its full counterpart by $O(X^{2k+1})$ by the normalized
+step argument. Apply the product comparison
+\eqref{eq:product-spectrum} with $t=2k$, which only requires
+this precompression estimate. The rank bound and the final count
+follow as in \eqref{eq:final-rank}. The same count holds over
+$\mathbb Q$ by extension to $\R$.}
+{仍缩放至 $\lambda_0(E_C)=1$。对所有字求和得到 $Z_* Z_*^\top=\mathcal E_C^{2k}(I)=(\operatorname{tr}S)S+O(X^{2k})$，其中 $\norm S_F=1$ 且 $\operatorname{tr}S(0)=1$。故该数等于 $S$ 中阶数低于 $2k$ 的本征值个数。按归一化更新的论证，压缩前的行与未压缩的对应行相差 $O(X^{2k+1})$。取 $t=2k$ 用式\eqref{eq:product-spectrum}的乘积谱比较，它只需要这一压缩前的估计。于是如式\eqref{eq:final-rank}得到维数界及最终计数。将 $\mathbb Q$ 扩张至 $\R$ 后计数不变。}
+\end{proof}
+
+\subsection{\bi{Recovering the integers}{恢复整数系数}}
+\begin{corollary}\label{cor:word-lift}
+\bi{Write $Y=q^2=a/b$ in lowest terms with $0<q<1$ rational.
+Then for $1\le n<4k$,}
+{设 $0<q<1$ 为有理数，$Y=q^2=a/b$ 为既约分数。对 $1\le n<4k$ 有}
+\begin{equation}\label{eq:word-crt}
+ b^{2n}d_n\in\mathbb Z,\qquad |b^{2n}d_n|\le b^{2n}.
+\end{equation}
+\bi{Distinct successful primes with product greater than
+$2b^{2(4k-1)}$ determine all these coefficients uniquely.}
+{只要计算成功的不同素数之积大于 $2b^{2(4k-1)}$，就能唯一确定这些系数。}
+\end{corollary}
+\begin{proof}
+\bi{On a sufficiently large four-regular square torus the coefficient
+of order $n$ in the minus probability at one vertex is $d_n$,
+by translation invariance and local stabilization of the log derivative.
+Numerator and denominator are integral polynomials in $X,Y$.
+The term for $j$ minus sites with $e$ internal bonds contains
+$X^jY^{2j-e}$. Thus the degree in $Y$ at order $j$ is at most $2j$,
+preserved by power series division since the denominator has constant
+term one. The bound $|d_n|\le1$ completes \eqref{eq:word-crt}.
+Multiply the computed residues by $b^{2n}$ in each field and
+take the centered representative modulo the product. Any two possible
+integers differ in absolute value by less than this modulus, so must
+agree. An extra prime may check the reconstruction independently.
+No uniform bound on the search for usable primes is assumed.}
+{在充分大的四度正方环面上，由平移不变性和对数导数的局部稳定性，单点负自旋概率的 $n$ 阶系数为 $d_n$。分子、分母都是 $X,Y$ 的整系数多项式。若有 $j$ 个负点和 $e$ 条内部键，相应项含 $X^jY^{2j-e}$。所以 $j$ 阶的 $Y$ 次数至多为 $2j$。分母常数项为一，级数除法保持此性质。再用 $|d_n|\le1$ 得到式\eqref{eq:word-crt}。各域中将余数乘以 $b^{2n}$，按素数乘积取居中代表元。两个可能整数的差的绝对值小于此模数，故必须相等。可用额外的素数单独核对重建。这里未假设寻找可用素数的代价有一致界。}
+\end{proof}
+
+\bi{Taking $t=2k$ in \eqref{eq:local-series} gives absolute
+pressure and spin errors at most $X^{4k}/[4k(1-X)]$ and
+$2X^{4k}/(1-X)$. The next section improves these bounds for a
+given list of coefficients without another lattice calculation.}
+{在式\eqref{eq:local-series}中取 $t=2k$，压强和磁化的绝对误差至多分别为 $X^{4k}/[4k(1-X)]$ 和 $2X^{4k}/(1-X)$。下一节只用给定的系数表改进这些界，无须再次计算晶格。}

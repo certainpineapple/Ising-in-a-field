@@ -6,9 +6,9 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 26 |
+| Derivation in manuscript / 已收入推导 | 28 |
 | Subsumed by another argument / 已合并 | 1 |
-| Pending treatment / 待整理 | 272 |
+| Pending treatment / 待整理 | 270 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -253,8 +253,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 190 | 非零实场下半行算子方程的存在性和热力学读数 | Pending treatment / 待整理 |   |
 | 191 | 半行算子解在同时换基下唯一 | Pending treatment / 待整理 |   |
 | 192 | 三个正紧算子的三次方程及唯一热力学读数 | Pending treatment / 待整理 |   |
-| 193 | 不取环境本征向量的纯乘积递推 | Pending treatment / 待整理 |   |
-| 194 | 用同一组矩同时约束压强与磁化 | Pending treatment / 待整理 |   |
+| 193 | 不取环境本征向量的纯乘积递推 | Derivation in manuscript / 已收入推导 | [thm:words](paper/sections/words.tex#L61) [eq:words](paper/sections/words.tex#L17) [eq:word-annihilation](paper/sections/words.tex#L83) [eq:word-read](paper/sections/words.tex#L64) [cor:word-lift](paper/sections/words.tex#L169) [app:words](paper/appendices/series.tex#L53) Product modules, valid prime-field computation, real rank count and unique integer reconstruction. / 乘积列模、素数域计算的有效性、实数维数界与整数唯一重建。 |
+| 194 | 用同一组矩同时约束压强与磁化 | Derivation in manuscript / 已收入推导 | [thm:schur](paper/sections/values.tex#L14) [eq:schur-M](paper/sections/values.tex#L37) [eq:schur-p](paper/sections/values.tex#L40) [prop:dyadic](paper/sections/values.tex#L64) [app:words](paper/appendices/series.tex#L53) Joint sharp endpoints for the positive-real-part class, integer integral bounds and a 47-moment evaluation. / 正实部函数类中的同时最优端点、整数积分误差界和 47 阶矩求值。 |
 | 195 | 紧算子三次方程的全部解只相差正权直和 | Pending treatment / 待整理 |   |
 | 196 | 一个标量函数的角向递推与压强读数 | Pending treatment / 待整理 |   |
 | 197 | 从角向标量方程读出压强的孤立极点和下一谱端 | Pending treatment / 待整理 |   |

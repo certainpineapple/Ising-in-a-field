@@ -49,3 +49,36 @@ $\mathcal C_D X^{\nu_D}$ lies between $0.998$ and $1.002$.
 It uses the reference pressure through degree 46. Neither its
 roundoff nor its distance from the global optimum is certified.}
 {模素数计算只检验此特化下的余数和主元阶数。若素数不合适，约化可能改变首项阶数或使除法失效。不能由一个素数推出有理数上的恒等式。另在 $X=10^{-4}$ 处做高精度试探，保留环境矩阵数值上最大的 $D$ 个本征向量。在 $D=1,\ldots,8$ 时，试探误差估计与 $\mathcal C_D X^{\nu_D}$ 的比值都介于 $0.998$ 和 $1.002$ 之间。此处使用了截至 46 阶的参考压强，未对舍入误差或到全局极值的距离作认证。}
+
+\subsection{\bi{Reconstruction and endpoints}{重建与端点}}\label{app:words}
+\bi{For the product-column algorithm at $q=1/2$, $k=12$, the
+denominator in \eqref{eq:word-crt} uses $b=4$.
+Nine distinct primes give a product of bit length 210, larger than
+$2\cdot4^{94}$. The tenth prime, $9999889$, agrees independently
+at all 47 orders. The maximum retained dimension in each run was
+15. The first 46 rational coefficients agree with the evaluations
+of the pressure polynomials. The last one is}
+{对矩阵乘积列算法，在 $q=1/2$、$k=12$ 时，式\eqref{eq:word-crt}取 $b=4$。九个不同素数之积的位长为 210，大于 $2\cdot4^{94}$。第十个素数 $9999889$ 单独核对，全部 47 阶一致。每次运行的最大保留维数均为 15。前 46 个有理系数与压强多项式求值相符，最后一个为}
+\[
+ d_{47}=-\frac{822324532924042717390043076728290060020609857431833089}
+ {392318858461667547739736838950479151006397215279002157056}.
+\]
+\bi{Separately, at $q=3/5$ in characteristic $1000003$ the
+product-column and environment methods agree through order 47,
+including the residue 769352 beyond the pressure table.
+The two methods share matrix and coefficient arithmetic but select
+their subspaces differently.}
+{另在 $q=3/5$、特征 $1000003$ 时，乘积列法与环境法直到第 47 阶均相符，包括压强表以外的余数 769352。两种方法共用矩阵及系数运算，选择子空间的步骤不同。}
+
+\bi{At $q=1/2$ and $X=1/2$ use $R=192$, $b=128$ in
+Proposition~\ref{prop:dyadic}. Rounding outwards gives}
+{取 $q=1/2$、$X=1/2$，在命题\ref{prop:dyadic}中取 $R=192$、$b=128$。向外舍入得到}
+\begin{align*}
+ 1.0783391221862271856785 &\le p\le 1.0783391221862273006999,\\
+ 0.9017492810651372123198 &\le M\le 0.9017492810651481749301 .
+\end{align*}
+\bi{At the same coupling and $X=9/10$ use $R=540$, $b=128$.
+The pressure width drops from about $0.002651$ to less than
+$0.00008916$. The spin width drops from about $0.2545$ to less
+than $0.007545$. The spin intervals here are for positive field.}
+{在相同耦合和 $X=9/10$ 处，取 $R=540$、$b=128$。压强区间全宽从约 $0.002651$ 降至小于 $0.00008916$，磁化区间全宽从约 $0.2545$ 降至小于 $0.007545$。这里给出的是正场磁化区间。}

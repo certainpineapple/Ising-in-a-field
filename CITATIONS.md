@@ -18,6 +18,7 @@ later consequences drawn in the manuscript.
 | R. J. Baxter, [Exactly Solved Models in Statistical Mechanics, pp. 395–396](https://physics.anu.edu.au/research/ftp/_files/Exactly.pdf#page=406) | Section 13.8, especially equations (13.8.19)–(13.8.21), discusses the largest discarded eigenvalue as a truncation error estimate and the numerical evidence. |
 | Y.-b. Chan, [Series expansions from the corner transfer matrix renormalization group method, Section 4](https://arxiv.org/pdf/1107.1677#page=15) | Leading omitted eigenvalue orders and series accuracy in the hard squares model. The manuscript treats the global Ising variational quotient and sums over ties. |
 | S. Basu, R. Pollack and M.-F. Roy, [Algorithms in Real Algebraic Geometry, Theorems 2.76, 2.77 and 2.80](https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted2.pdf#page=77) | Projection and quantifier elimination over real closed fields for the finite variational maximum and its algebraic selection. |
+| I. Schur, [Über Potenzreihen, die im Innern des Einheitskreises beschränkt sind](https://doi.org/10.1515/crll.1917.147.205) | Classical Schur parameters for analytic disk maps. The manuscript proves the real endpoint and integration bounds used here. |
 
 ## 中文说明
 
@@ -26,3 +27,5 @@ later consequences drawn in the manuscript.
 关于非零场连通关联的指数衰减，见 Lebowitz 与 Penrose、Fröhlich 与 Rodriguez 的结果。本文给出的球外协方差总和估计从有限图上的配分函数恒等式另行推导。
 
 Baxter 用最大遗漏本征值估计截断误差，Chan 讨论硬方块模型中角谱阶数与正确级数项数的关系。正文对有场 Ising 的全局两矩阵极值证明首项，并按同阶遗漏方向求和。实闭域上的投影与量词消去使用 Basu、Pollack 和 Roy 的定理。
+
+Schur 递推是有界解析函数的经典方法。本文将其用于实系数正实部函数，给出同一组矩对磁化和压强的联合限制。

@@ -45,6 +45,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   The [first missed coefficient](paper/sections/first.tex) includes every tied
   direction left out of the truncation. [Local matrix updates](paper/sections/series.tex)
   recover pressure coefficients with [rational and modular checks](output/checks/series.json).
+- [Columns of matrix products](paper/sections/words.tex) give a second coefficient
+  algorithm that is valid in finite fields. The [47 rational moments at q = 1/2](data/corner_words47.json)
+  determine [joint bounds](paper/sections/values.tex) for pressure and spin at
+  [two real activities](output/checks/moments.json).
 - [Source concordance](RECORDS.md) tracks which arguments have entered the manuscript.
 - [Verification scope](VERIFICATION.md) identifies exactly what the computational checks establish.
 - [Sources and methods](CITATIONS.md) records references and their role.
@@ -65,5 +69,7 @@ obstructions. The project does not claim a closed-form solution of the general f
 [单点收缩映射](paper/sections/scattering.tex)可构造不依赖外场的[回返算子](paper/sections/returns.tex)，并由[协方差展开](paper/sections/covariance.tex)估计球外响应总和。[回返矩复算](paper/appendices/returns.tex)附有[精确系数与小图检验](output/checks/returns.json)。
 
 [偏移切口的估计](paper/sections/shift.tex)用于比较[压强最优误差与真实角谱尾](paper/sections/equivalence.tex)。在强场端，[首个遗漏项](paper/sections/first.tex)要计入该阶全部遗漏方向。[局部矩阵递推](paper/sections/series.tex)可直接产生压强系数，附有[有理数和模素数核验](output/checks/series.json)。
+
+[矩阵乘积列算法](paper/sections/words.tex)允许在素数域中计算系数。由此重建了 [q = 1/2 处的 47 阶有理数矩](data/corner_words47.json)，并用[同一对极值函数](paper/sections/values.tex)求得[两组压强和磁化区间](output/checks/moments.json)。
 
 [研究记录对照表](RECORDS.md)覆盖全部 299 份原始记录。论文和附录按数学问题组织。每项结论以正文写明的量词、假设和证明为准。尚待整理的记录不作为已证明的结果。项目没有宣称已经得到一般有场问题的闭式解。
