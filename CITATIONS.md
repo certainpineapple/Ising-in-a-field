@@ -16,6 +16,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [Matching roots and spectral moments](output/pdf/spectral-en.pdf) compares the [weak-coupling matching limit](https://arxiv.org/pdf/2612.02542#page=100), [thermodynamic zero limit](https://arxiv.org/abs/2210.03602), and [matching measure](https://arxiv.org/abs/1405.6740). [Butera and Pernici, Table I](https://arxiv.org/pdf/1206.0872#page=4) provides a check of the first 24 dimer coefficients.
 - [Plus boundaries and uniform approximation](output/pdf/uniform-en.pdf) The [real-field surface transition](https://www.cts.cuni.cz/~kotecky/publ/KM.pdf) fixes the sign and units in the complex limit. [Critical magnetization](https://arxiv.org/abs/1709.00582) and [analyticity](https://arxiv.org/abs/1905.12928) enter different temperature regimes.
 - [Zero-field reconstruction](output/pdf/reconstruction-en.pdf) We use the [planar determinant identity](https://arxiv.org/abs/1709.06052) for zero-field sources and [contour methods](https://arxiv.org/abs/math-ph/0312041) for the complex temperature disk. The contour proof for real edge weight is shared with the chain paper.
+- [Corner spectra and temperature expansions](output/pdf/endpoints-en.pdf) [Sharpness on the plane](https://arxiv.org/abs/1502.03050), [FK comparison](https://arxiv.org/abs/1111.0144) and [correlation bounds with fields](https://arxiv.org/abs/2107.09243) supply the real estimates. The extension to covers uses a single branch face.
 
 ## 引用说明
 

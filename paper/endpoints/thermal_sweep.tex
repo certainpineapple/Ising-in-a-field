@@ -1,0 +1,210 @@
+\section{\bi{A coefficient algorithm at both temperature endpoints}{两个温度端点的系数算法}}\label{sec:thermal-sweep}
+\bi{The same row elimination works for two different expansions of
+$\Psi=p-2K-h$. Write $s_i=\ind_{\sigma_i=-1}$ and let $P_D^+$ be
+the reduced polynomial with exterior plus. In the low-temperature
+expansion keep $X$ fixed and use $Y=q^2$. At the high-temperature end set}
+{对 $\Psi=p-2K-h$ 的两种不同展开，可以使用同一行消元方法。写 $s_i=\ind_{\sigma_i=-1}$，$P_D^+$ 为外部固定正的约化多项式。低温展开中固定 $X$ 并使用 $Y=q^2$。在高温端令}
+\begin{equation}\label{eq:hot-vars}
+ B=Y^{-1}-1=z^2,\qquad w=XY^2,\qquad y=w/(1+w).
+\end{equation}
+\bi{For a rectangular region $D$, factoring $q^{s_i+s_j}$ out of
+each edge, including the exterior with $s_j=0$, gives}
+{对矩形 $D$，从每条边提出 $q^{s_i+s_j}$，外部边也计入且外端 $s_j=0$，得到}
+\[
+ P_D^+=(1+w)^{|D|}\,\mathcal P_D,\qquad
+ \mathcal P_D=\E_y\prod_{ij\in E(D)}(1+B s_i s_j),
+\]
+\bi{where the bits are independent with mean $y$. Use $y$ as an
+independent variable during the expansion. Define $H_j(y)$ as the
+limiting per-site coefficient of $B^j$ in $\log\mathcal P_D$ as
+both sides tend to infinity. The formulas to be computed are}
+{其中各位独立且均值为 $y$。展开时先将 $y$ 视为独立变量。定义 $H_j(y)$ 为两边皆趋于无穷时 $\log\mathcal P_D$ 中 $B^j$ 系数的每点极限。待计算的两式为}
+\begin{equation}\label{eq:temperature-pair}
+ \Psi=\sum_{j\ge2}L_j(X)Y^j,\qquad
+ \Psi=\log(1+w)+\sum_{j\ge1}H_j(y)B^j .
+\end{equation}
+\bi{We treat the second expression coefficientwise. At fixed $X$
+substitute $w=X/(1+B)^2$ and expand again, assuming $1+X\ne0$.}
+{第二式按系数理解。固定 $X$ 时，在 $1+X\ne0$ 的条件下代入 $w=X/(1+B)^2$ 再展开。}
+
+\begin{theorem}\label{thm:thermal-sweep}
+\bi{For $m\ge1$ and $t=m+1$, the coefficients through $j=m$ in
+either sum at a specified field parameter can be computed over a
+field of characteristic zero or greater than $m$. The respective
+bounds on stored bond dimension are}
+{设 $m\ge1$，$t=m+1$。给定相应的场参数，可在特征零或特征大于 $m$ 的域上算出任一和式至 $j=m$ 的系数。存储键维数分别至多为}
+\begin{equation}\label{eq:thermal-ranks}
+ R_{\rm wall}(t)=\exp(\pi\sqrt{t/12}),\qquad
+ R_{\rm bond}(t)=\exp(\pi\sqrt{t/24}).
+\end{equation}
+\bi{Intermediate dimensions are at most twice the corresponding $R$.
+The work is $\mathrm{poly}(m)R^3$ field operations. With sufficiently
+many evaluation points, the full polynomials can be recovered within
+the same form of bound. Their degrees satisfy}
+{中间维数至多为相应 $R$ 的两倍。工作量为 $\mathrm{poly}(m)R^3$ 次底域运算。若有足够多的求值点，还可在同型的工作量界内恢复整行多项式。其次数满足}
+\[
+ \deg_X L_j\le\lfloor j^2/4\rfloor,\qquad \deg_y H_j\le2j .
+\]
+\end{theorem}
+
+\begin{proof}
+\bi{\textbf{Local tensors.} For the low-temperature sum let
+$u_0=(1,0)^\top$, $u_1=(q,1)^\top$, and contract each pair
+with $G=\operatorname{diag}(1,1-q^2)$. The tensor at a site is
+$u_0^{\otimes4}+Xu_1^{\otimes4}$, with $u_0$ at the exterior.
+This works since $u_i^\top G u_j=q^{|i-j|}$.
+For the second sum use $G=I$ and the four-leg tensor}
+{\textbf{局部张量。}低温和式取 $u_0=(1,0)^\top$、$u_1=(q,1)^\top$，每对指标用 $G=\operatorname{diag}(1,1-q^2)$ 收缩。每点张量为 $u_0^{\otimes4}+Xu_1^{\otimes4}$，外部接 $u_0$。这是因为 $u_i^\top G u_j=q^{|i-j|}$。对第二个和式取 $G=I$ 及四腿张量}
+\[
+ \mathcal T_{abcd}=(1-y)\ind_{a+b+c+d=0}+y z^{a+b+c+d},
+ \qquad a,b,c,d\in\{0,1\}.
+\]
+\bi{Again leave only bit zero at the exterior. In the two terms the
+one-leg vectors are $(1,0)^\top,(1,z)^\top$, producing the desired
+$1+B s_i s_j$ on each edge. Both computations are polynomial and
+need no square-root evaluation in the ground field.}
+{外侧仍仅保留零位。两项对应的单腿向量分别为 $(1,0)^\top,(1,z)^\top$，使每条边贡献所需的 $1+B s_i s_j$。两种运算均为多项式形式，底域中无需求平方根。}
+
+\bi{\textbf{Orders on a row cut.} Let $D_k^{\rm ev}$ be the sum of
+the first $k$ numbers formed by summing finite subsets of
+$2,4,6,\ldots$, counting each subset once including the empty set.
+The odd analogue is $E_k$. For a low-temperature corner the
+raw spin matrix has every $k$-minor of order at least $D_k^{\rm ev}$
+in $q$. Indeed the bits $|s_i-s_{i+1}|$ in \eqref{eq:wall-cost}
+are arbitrary by backward reconstruction from $s_{N+1}=0$.
+The proof of Theorem~\ref{thm:wall-corner} with $u=1,v=0$ gives
+this lower bound before specialization of individual site weights.
+Multiplying by the port matrices with columns $u_0,u_1$ preserves
+it by Cauchy--Binet.}
+{\textbf{行切口次数。}取 $2,4,6,\ldots$ 的所有有限子集和，每个子集计一次，含空集。将最小的 $k$ 项相加记为 $D_k^{\rm ev}$，奇数情形相应为 $E_k$。低温角的原始自旋矩阵每个 $k$ 阶子式在 $q$ 中至少消失 $D_k^{\rm ev}$ 阶。事实上，式\eqref{eq:wall-cost}中各位 $|s_i-s_{i+1}|$ 从 $s_{N+1}=0$ 反向重建可知能任意取值。定理\ref{thm:wall-corner}的证明取 $u=1,v=0$，在单独点权特化之前就给出该下界。由 Cauchy--Binet，乘以列为 $u_0,u_1$ 的端口矩阵仍保持下界。}
+
+\bi{At high temperature the independent-site proof of
+Theorem~\ref{thm:bond-corner} with open factors $1,zs_i$ gives
+order at least $2E_k$ in $z$. One may first set the negative-site
+weight to $y/(1-y)$ and multiply the corner by $(1-y)$ at every site.
+All coefficients below the asserted order then vanish as polynomials
+in $y$. These tensor minors are in $\Z[y,z]$, so the vanishing
+persists also at $y=1$ and modulo primes. In both cases a rectangular
+corner embeds in a square by prescribing added sites to be plus.
+Every bond to the original rectangle has precisely the required
+exterior factor. Additional open legs are in the zero state.}
+{高温端使用定理\ref{thm:bond-corner}中独立点权的证明，开口因子为 $1,zs_i$，得到在 $z$ 中至少消失 $2E_k$ 阶。可先将负点权取为 $y/(1-y)$，再给角内每个点乘以 $(1-y)$。所有低于所述次数的系数作为 $y$ 的多项式恒为零。这些张量子式属于 $\Z[y,z]$，故在 $y=1$ 以及模素数后消失性仍成立。两种情形都能将矩形角嵌入方角，只需令补点固定为正。接到原矩形的每条键恰给出要求的外边界因子，多出的开腿处于零态。}
+
+\bi{An exact row with one exposed side is a stack of rows with
+the other three sides fixed. Splitting at any column seam factors
+its reshaping as the product of two rectangular corners with
+$G^{\otimes h'}$ in between, where $h'$ is stack height.
+Cauchy--Binet gives row orders at least $2D_k^{\rm ev}$ or $4E_k$.
+Both $D_k^{\rm ev}$ and $E_k$ are at least
+$6k\log^2 k/\pi^2$ by termwise comparison and
+Lemma~\ref{lem:odd-count}. If $k$ Smith entries survive modulo
+$q^t$ or $z^t$, their orders sum to less than $kt$ and at least the
+respective row bound. This proves \eqref{eq:thermal-ranks}.
+The two local eliminations of Theorem~\ref{thm:sweep} apply without
+change. A new horizontal leg of size two at most doubles the
+intermediate dimension.}
+{单侧开口的精确行状态由多行叠成，其余三侧固定。在任意列缝分开，展平矩阵分解成两个矩形角的乘积，中间插入 $G^{\otimes h'}$，其中 $h'$ 是叠加高度。由 Cauchy--Binet，行子式次数至少为 $2D_k^{\rm ev}$ 或 $4E_k$。由逐项比较和引理\ref{lem:odd-count}，$D_k^{\rm ev}$ 和 $E_k$ 均不小于 $6k\log^2 k/\pi^2$。若模 $q^t$ 或 $z^t$ 后有 $k$ 个 Smith 项保留，则它们的次数和小于 $kt$，且至少为相应的行下界。这证明了式\eqref{eq:thermal-ranks}。定理\ref{thm:sweep}的两次局部消元仍适用，新增的水平腿大小为二，中间维数至多翻倍。}
+
+\bi{\textbf{Precision of the scalar.} Put $\xi=q$ or $z$ as
+appropriate. For a rectangle of height $h'$ and width $b'$ let
+$G_*=G^{\otimes b'}$ and let $U_i$ be row $i$ after the horizontal
+contractions, with lower and upper ports free. In this convention
+$\lambda_i^\top=\lambda_{i-1}^\top G_* U_i$ and
+$\mu_i=U_iG_*\mu_{i+1}$, with exterior zero-bit vectors. Use tildes
+for arbitrary lifts of the computed rows from modulus $\xi^t$ to
+modulus $\xi^{2t}$, keeping the exterior vectors exact. The required
+scalar modulo $\xi^{2t}$ equals}
+{\textbf{标量精度。}按情形取 $\xi=q$ 或 $z$。对高 $h'$、宽 $b'$ 的矩形令 $G_*=G^{\otimes b'}$，$U_i$ 为第 $i$ 行在水平收缩后保留下上端口的矩阵。按此约定，$\lambda_i^\top=\lambda_{i-1}^\top G_* U_i$、$\mu_i=U_iG_*\mu_{i+1}$，外侧取全零位向量。用波浪号表示把算出的各行从模 $\xi^t$ 任意提升到模 $\xi^{2t}$，外侧向量保持准确。所求标量在模 $\xi^{2t}$ 下等于}
+\begin{equation}\label{eq:thermal-scalar}
+ \sum_{i=1}^{h'}\widetilde\lambda_{i-1}^\top G_* U_i G_*
+         \widetilde\mu_{i+1}
+  -\sum_{i=1}^{h'-1}\widetilde\lambda_i^\top G_* \widetilde\mu_{i+1}.
+\end{equation}
+\bi{At exact rows the scalar is counted $h'-(h'-1)=1$ time.
+The coefficient of an error in $\lambda_i^\top$ is
+$G_*(U_{i+1}G_*\mu_{i+2}-\mu_{i+1})=0$ and that of an error
+in $\mu_i$ is $(\lambda_{i-2}^\top G_* U_{i-1}
+-\lambda_{i-1}^\top)G_*=0$. Products of errors vanish at the
+stated precision. This explains the use of the same metric in both
+sums. The result has only even powers by the spin representations.
+Take the series in $\xi^2$ through $m$, then its logarithm via
+$A'=P'/P$ for the scalar $P$ with $P(0)=1$, $A(0)=0$.
+Only integers through $m$ need to be inverted.}
+{取精确行时，标量共计 $h'-(h'-1)=1$ 次。$\lambda_i^\top$ 的误差系数为 $G_*(U_{i+1}G_*\mu_{i+2}-\mu_{i+1})=0$，$\mu_i$ 的误差系数为 $(\lambda_{i-2}^\top G_* U_{i-1}-\lambda_{i-1}^\top)G_*=0$。误差乘积在所给精度下消失。这也说明了两个和式使用同一度量的原因。自旋表示保证结果只含偶次幂。先取 $\xi^2$ 的级数到 $m$ 阶，再由标量 $P$ 的 $P(0)=1$ 及 $A'=P'/P$、$A(0)=0$ 求对数。只需求至多为 $m$ 的正整数的逆。}
+
+\bi{\textbf{Three rectangles.} Let $A(i,j)$ denote the logarithm
+just obtained for $i$ rows and $j$ columns, zero for either dimension
+zero. Use}
+{\textbf{三个矩形。}令 $A(i,j)$ 表示刚求出的 $i$ 行 $j$ 列对数，任一边为零时取零。计算}
+\begin{equation}\label{eq:thermal-rect}
+ A(u,u)-2A(u,u-1)+A(u-1,u-1),\qquad
+ u=\begin{cases}
+ \max(1,m-1)&\bi{\text{low temperature}}{\text{低温}},\\
+ m+1&\bi{\text{high temperature}}{\text{高温}}.
+ \end{cases}
+\end{equation}
+\bi{After giving the sites independent activities, the low-temperature
+logarithm contains only connected supports. In each product of
+configurations contributing to order $Y^j$, let $c_i,r_i$ count
+occupied columns and rows of configuration $i$. Each occupied column
+meets at least two vertical boundary edges and each occupied row at
+least two horizontal ones. Thus $\sum_i(c_i+r_i)\le j$.
+Connectivity of the union gives bounding width and height whose
+sum is at most $j$, hence each at most $j-1$. The total area, even
+with multiplicities, is bounded by $\sum_i c_i r_i\le j^2/4$.
+The boundary factors make each translated contribution independent
+of how close it is to the exterior.}
+{给每个格点独立活度后，低温对数只含连通支撑。对产生 $Y^j$ 的每个构型乘积，以 $c_i,r_i$ 表示其中构型 $i$ 占据的列数与行数。每个占据列至少有两条竖向边界键，每个占据行至少有两条横向边界键。故 $\sum_i(c_i+r_i)\le j$。由并集连通，包围盒宽高之和至多为 $j$，每一边至多为 $j-1$。计重后总面积仍至多为 $\sum_i c_i r_i\le j^2/4$。由于已计入外部边界权，每个平移项的贡献与它离外界的距离无关。}
+
+\bi{At high temperature assign variables $B_e$ separately.
+The expectation factors for edge sets on disjoint vertex sets.
+The logarithm thus keeps only connected edge supports. At order
+$j$ each uses at most $j$ distinct edges, hence spans at most
+$j+1$ sites in either direction. Each occurrence of an edge
+in a product contributes at most two powers of $y$, giving the
+degree bound. In either expansion there are finitely many translation
+classes at fixed order, with all copies of one class carrying the
+same coefficient. A pattern of height $b$ and width $a$ has
+$(i-b+1)_+(j-a+1)_+$ translations in an $i$ by $j$ rectangle.
+Division by $ij$ and passage to both large sides counts it once.
+So does a backward difference in each dimension at $(u,u)$ when
+$a,b\le u$. Rotation symmetry combines the two middle terms in
+\eqref{eq:thermal-rect}.}
+{高温端给每条边各自变量 $B_e$。顶点不交的边集使期望因子化，故对数只保留连通边支撑。第 $j$ 阶至多有 $j$ 条不同边，因此任一方向至多横跨 $j+1$ 个格点。乘积中每次出现一条边至多贡献两个 $y$ 次数，得到次数界。两种展开每个固定阶都只有有限多个平移类，同一类的各副本系数相同。高 $b$、宽 $a$ 的图样在 $i$ 行 $j$ 列矩形中可平移 $(i-b+1)_+(j-a+1)_+$ 次。除以 $ij$ 再令两边趋于无穷，恰好计一次。当 $a,b\le u$ 时，在 $(u,u)$ 两方向各作一次后向差分也恰好计一次。旋转对称性使式\eqref{eq:thermal-rect}中的两个中间项合并。}
+
+\bi{Each side is $O(m)$. The cubic cost of
+Theorem~\ref{thm:sweep} and at most $1+\max(\lfloor m^2/4\rfloor,2m)$
+evaluations for ordinary polynomial interpolation give the claimed
+complexity. For the first sum in \eqref{eq:temperature-pair},
+\cite[Theorem 10.1]{Reco} gives an error bound for $0<q<7/25$.
+We make no assertion that the second series converges throughout
+the high-temperature phase. For all real fields at fixed $K<K_c$,
+Corollary~\ref{cor:cone-eval} gives a convergent expansion in a
+different variable.}
+{每边长度为 $O(m)$。由定理\ref{thm:sweep}的矩阵三次方代价，再计入普通多项式插值至多 $1+\max(\lfloor m^2/4\rfloor,2m)$ 次求值，即得所述复杂度。对式\eqref{eq:temperature-pair}的第一项展开，文献\cite[定理 10.1]{Reco}在 $0<q<7/25$ 给出余项界。这里未断言第二个级数在整个高温相收敛。在固定 $K<K_c$ 的全实场上，推论\ref{cor:cone-eval}给出另一个变量下的收敛展开。}
+\end{proof}
+
+\subsection{\bi{Independent coefficient conversion}{独立的系数换算}}\label{sec:thermal-test}
+\bi{The program \path{scripts/thermal_sweep.py} reads no coefficient
+table during the contraction. For comparison only, recover $L_j$ from
+$X\partial_X L_j$ in \path{data/axis17.json} by dividing each term by
+its positive degree. For the second expansion let
+$a_{ke}=[X^kY^e]X\partial_X\Psi$ from \path{data/pressure46.json}.
+Substitution $X=w(1+B)^2$, $Y=(1+B)^{-1}$ gives for $j\ge1$}
+{程序 \path{scripts/thermal_sweep.py} 在收缩中不读取系数表。仅为比对，将 \path{data/axis17.json} 中 $X\partial_X L_j$ 的各项除以对应的正次数恢复 $L_j$。对第二个展开，从 \path{data/pressure46.json} 取 $a_{ke}=[X^kY^e]X\partial_X\Psi$。代入 $X=w(1+B)^2$、$Y=(1+B)^{-1}$，对 $j\ge1$ 有}
+\[
+ [w^k B^j]\Psi=\frac1k\sum_e a_{ke}\binom{2k-e}j,\qquad
+ [y^a]H_j=\sum_{k=1}^a\binom{a-1}{k-1}[w^k B^j]\Psi .
+\]
+\bi{The second formula follows from $w=y/(1-y)$ and the absence
+of $B$ in $\log(1+w)$ at fixed $w$. These substitutions are valid
+formally at $w=B=0$ since each fixed activity order is a polynomial
+in $Y$ stable in the bulk and every fixed $B$ coefficient is a
+polynomial in $y$ after the site term is removed. Thus only
+$k\le2j$ is needed. At $X=2/7$ or $y=2/7$ modulo $1000003$, all
+orders agree through 17 and 23 respectively. The largest retained
+dimensions were seven and five, and the final residues were $544756$
+and $671984$. At parameters $0,2/7,1$ in both tensors, rational
+enumeration on $1\times1,2\times3,3\times3$ at $t=3,5,8$
+gives 54 further comparisons of rectangle polynomials.}
+{第二式来自 $w=y/(1-y)$ 以及固定 $w$ 时 $\log(1+w)$ 中不含 $B$。在 $w=B=0$ 可以作这些形式代换，因为各固定活度阶在体内稳定为 $Y$ 的多项式，去掉独立点项后，每个固定 $B$ 阶又是 $y$ 的多项式。于是只需 $k\le2j$。模 $1000003$，取 $X=2/7$ 或 $y=2/7$，分别至 17 阶和 23 阶逐项一致。最大保留维数分别为七和五，末项余数为 $544756$ 和 $671984$。对两种张量的参数均取 $0,2/7,1$，在 $1\times1,2\times3,3\times3$ 上以 $t=3,5,8$ 作有理数枚举，另有 54 组矩形多项式比对。}

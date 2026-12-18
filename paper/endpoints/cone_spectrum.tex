@@ -1,0 +1,186 @@
+\section{\bi{Cut spectra up to zero field at high temperature}{高温区直到零场的切割谱}}\label{sec:cone-spectrum}
+\bi{Fix $0<K<K_c$ and $X=e^{-2h}$ for a nonnegative dimensionless
+field $h$. We include $X=0$ by continuity. Consider the trace-one
+positive semidefinite matrices}
+{固定 $0<K<K_c$，无量纲场 $h\ge0$，令 $X=e^{-2h}$，通过连续性包含 $X=0$。考虑以下迹为一的半正定矩阵}
+\begin{equation}\label{eq:cone-states}
+ \rho=\frac{A_N^4}{\operatorname{tr}A_N^4},\qquad
+ \rho=\frac{PP^\top}{\operatorname{tr}(PP^\top)} .
+\end{equation}
+\bi{Here $A_N$ is the corner of Section~\ref{sec:cuts}. The matrix
+$P$ reshapes $T_L^u e_+^{\otimes L}$ at any interior cut as in
+Section~\ref{sec:rows}, including after normalization and passage
+to the Perron limit at fixed width. List the eigenvalues as
+$\theta_1\ge\theta_2\ge\cdots$ with zeros appended.}
+{这里 $A_N$ 为第\ref{sec:cuts}节的角矩阵。$P$ 按第\ref{sec:rows}节将 $T_L^u e_+^{\otimes L}$ 在任意内部切口展平，也包含归一化后在固定行宽下取主本征向量极限。将本征值写成 $\theta_1\ge\theta_2\ge\cdots$，末尾补零。}
+
+\bi{Choose $a$ from Theorem~\ref{thm:cone-gap} or
+Proposition~\ref{prop:cone-fast}, reducing to $a\le1/4$.
+Set $d=a/4$ and}
+{从定理\ref{thm:cone-gap}或命题\ref{prop:cone-fast}中选取 $a$，必要时缩至 $a\le1/4$。令 $d=a/4$，}
+\begin{equation}\label{eq:cone-map}
+ X(z)=z f(z),\qquad f(z)=1-d/2+\frac{d^2}{1-(1-d)z}.
+\end{equation}
+\bi{For a real $0\le X\le1$, write $z_X$ for the inverse on
+$[0,1]$, and $z_*=z_1$. Indeed $X(z)$ increases there from zero to
+$1+d/2$, and $X'(z)\le X'(1)=2-d/2$. Thus $1-z_*\ge a/16$.}
+{对实数 $0\le X\le1$，记 $z_X$ 为 $[0,1]$ 上的逆像，$z_*=z_1$。事实上 $X(z)$ 在该段从零递增至 $1+d/2$，且 $X'(z)\le X'(1)=2-d/2$，故 $1-z_*\ge a/16$。}
+
+\begin{theorem}\label{thm:cone-spectrum}
+\bi{For $z_*<r<1$, uniformly over $0\le X\le1$, sizes and cuts,}
+{对 $z_*<r<1$，一致于 $0\le X\le1$、尺寸和切割位置，有}
+\begin{equation}\label{eq:cone-rank}
+ \theta_k\le \exp\left(\frac{48r}{(1-r)^2}
+          -\frac{24}{\pi^2}\log(r/z_*)\log^2 k\right).
+\end{equation}
+\bi{As the distances from the branch face to all four sides tend
+to infinity, the two lists have the same $\ell^1$ limit at each
+field. Keeping $\exp[O_K(\sqrt{\log(1/\epsilon)})]$ entries suffices
+for discarded weight at most $\epsilon$ as $\epsilon\downarrow0$.}
+{当分支面到四边的距离均趋于无穷时，两列谱在每个场处具有相同的 $\ell^1$ 极限。当 $\epsilon\downarrow0$ 时，保留 $\exp[O_K(\sqrt{\log(1/\epsilon)})]$ 项即可使舍弃的权重至多为 $\epsilon$。}
+\end{theorem}
+
+\begin{proof}
+\bi{\textbf{The image of the disk.} For $0<|z|<1$ and
+$|\arg z|\ge3d$ the distance from one to $(1-d)z$ is at least
+$\sin(3d)>2d$. Indeed for angles of absolute value at least
+$\pi/2$ the distance is at least one, and for the remaining angles
+project onto the ray. Thus $|f(z)|<1$ there. At smaller angles,
+$\Re f\ge1-d/2$ and $|\Im f|\le d$ imply $|\arg X(z)|<5d<2a$.}
+{\textbf{圆盘的像。}当 $0<|z|<1$ 且 $|\arg z|\ge3d$ 时，点一至 $(1-d)z$ 的距离至少为 $\sin(3d)>2d$。事实上，辐角绝对值至少为 $\pi/2$ 时距离至少为一，其余情形向射线投影即可。因此该处 $|f(z)|<1$。在较小角度上，$\Re f\ge1-d/2$ 及 $|\Im f|\le d$ 给出 $|\arg X(z)|<5d<2a$。}
+
+\bi{Let $Z$ be the partition polynomial with plus exterior normalized
+at $X=0$. Mark one vertex by setting $b_v=X_v\partial_{X_v}\log Z$
+before identifying the activities, and put $M_v=1-2b_v$.
+On $|X|<1$, $Z\ne0$ and $\Re M_v>0$ by Lemma~\ref{lem:root}
+and its single-site argument. For $|\arg X|<2a$ take the field
+$-\tfrac12\log X$, adding the real boundary shifts. Theorem~\ref{thm:cone-gap}
+gives $Z\ne0$ and $|M_v|\le2$. Hence $2+M_v(X(z))$ is analytic
+with nonnegative real part and constant three on the whole disk.
+The positive-real-part coefficient estimate gives}
+{取外部固定正、在 $X=0$ 归一化的配分多项式 $Z$。在各活度取相同值之前，标记一个点令 $b_v=X_v\partial_{X_v}\log Z$，再令 $M_v=1-2b_v$。在 $|X|<1$，由引理\ref{lem:root}及其单点论证有 $Z\ne0$、$\Re M_v>0$。当 $|\arg X|<2a$ 时取场 $-\tfrac12\log X$ 并加入实边界平移。定理\ref{thm:cone-gap}给出 $Z\ne0$ 且 $|M_v|\le2$。因此 $2+M_v(X(z))$ 在整个圆盘解析、实部非负且常数项为三。正实部函数的系数估计给出}
+\begin{equation}\label{eq:cone-bv}
+ |[z^m]b_v(X(z))|\le3,\qquad m\ge1.
+\end{equation}
+\bi{Put $u_0=1-d$ and $c_0=u_0(1-d/2)/f(0)<u_0$.
+Factoring $f(z)=f(0)(1-c_0z)/(1-u_0z)$ gives}
+{令 $u_0=1-d$、$c_0=u_0(1-d/2)/f(0)<u_0$。分解 $f(z)=f(0)(1-c_0z)/(1-u_0z)$ 得}
+\[
+ g(z)=zX'(z)/X(z)=1+\sum_{j\ge1}(u_0^j-c_0^j)z^j,
+ \qquad\sum_{j\ge0}|[z^j]g|=g(1)\le2.
+\]
+
+\bi{\textbf{Power sums.} Before taking any size limit set
+$T_l=\operatorname{tr}\rho^l=Z_l/Z_1^l$. The trace for the corner
+joins $4l$ quadrants into $l$ copies of a square. For the row,
+reflection produces a rectangle of height $2u$. The two halves
+are joined on the same sheet on one side of the cut and on consecutive
+sheets on the other side. Indeed summing each pair of port indices
+inserts $V^\top V$ and the cyclic trace advances the sheet by one
+exactly on the traced side. After a rotation or sheet reversal these
+are rectangular restrictions of $\mathcal G_l$. Plus exterior
+edges stay attached to the same vertices. We use transpose for
+complex arguments and logarithms zero at the origin.}
+{\textbf{幂和。}在取任何尺寸极限前令 $T_l=\operatorname{tr}\rho^l=Z_l/Z_1^l$。角矩阵的迹把 $4l$ 个象限拼为 $l$ 份方盒。对行向量，反射产生高 $2u$ 的矩形。切口一侧的两半在同一片拼合，另一侧则按相邻片拼合。这是因为每对端口指标求和插入 $V^\top V$，循环取迹恰在取迹侧前进一片。旋转或反转片号后两者均为 $\mathcal G_l$ 的矩形截断。外部正边仍接在相同的点上。复参数下使用转置，取在原点为零的对数分支。}
+
+\bi{Every monomial of a rooted logarithm has connected support
+containing the root by factorization after setting other activities
+to zero. At order $m$ in $z$, the support has at most $m$ sites.
+If either coordinate of the root has modulus exceeding $m$, the
+whole support lies in the corresponding open half-plane. In the
+right half-plane one may shift the sheet labels above the seam
+to remove the cyclic gluing. The other three half-planes have no
+crossing edge. This identifies the entire rooted coefficient with
+its one-sheet value. Thus at most $4m^2$ roots per sheet contribute
+a difference. By \eqref{eq:cone-bv},}
+{其余活度置零后的因子分解表明，带根对数中每个单项式的支撑均连通且含根。$z$ 的 $m$ 阶只涉及至多 $m$ 个点。若根的任一坐标绝对值超过 $m$，支撑全在相应的开半平面中。在右半平面，可将缝上方的片号平移以消去循环错接。其余三个半平面均无跨缝边。于是整个带根系数与单片值一致。故每片至多 $4m^2$ 个根有差异。由式\eqref{eq:cone-bv}，}
+\[
+ \left|[z^m](X\partial_X\log T_l)(X(z))\right|\le24lm^2 .
+\]
+\bi{Multiply by $g(z)$ and divide the coefficient of order $m$
+by $m$. It follows that}
+{乘以 $g(z)$ 并将 $m$ 阶系数除以 $m$，得到}
+\begin{equation}\label{eq:cone-traces}
+ |[z^m]\log T_l|\le48lm,\qquad
+ |\log T_l|\le l B_*(r),\quad B_*(r)=48r/(1-r)^2,\quad |z|\le r.
+\end{equation}
+
+\bi{\textbf{Exterior powers.} By Lemma~\ref{lem:cut} and the
+one-open-row proof in Lemma~\ref{thm:row-cuts}, every $k$-minor
+of a corner vanishes to order at least $E_k$ in $X$, and one of
+$P$ to order at least $2E_k$. The normalization denominators equal
+one at $X=0$. Cauchy--Binet gives order at least $4E_k$ in $z$
+for both exterior traces. The antisymmetrizer formula is}
+{\textbf{外幂。}由引理\ref{lem:cut}和引理\ref{thm:row-cuts}中单开口的证明，角矩阵的每个 $k$ 阶子式在 $X$ 中至少消失 $E_k$ 阶，$P$ 的至少消失 $2E_k$ 阶。归一化分母在 $X=0$ 处均为一。由 Cauchy--Binet，两种外幂迹在 $z$ 中都至少消失 $4E_k$ 阶。反对称投影公式为}
+\[
+ e_k(\rho)=\operatorname{tr}\bigwedge^k\rho
+  =\frac1{k!}\sum_{\pi\in S_k}\sgn(\pi)
+               \prod_{C\in\operatorname{Cyc}(\pi)}T_{|C|}.
+\]
+\bi{Since cycle lengths sum to $k$, the absolute value on $|z|=r$
+is at most $\exp(kB_*(r))$. Apply the maximum modulus principle
+after division by $z^{4E_k}$. At the target the spectrum is
+nonnegative, so}
+{循环长度和为 $k$，故在 $|z|=r$ 上模至多为 $\exp(kB_*(r))$。除以 $z^{4E_k}$ 后用最大模原理。目标点的谱非负，故}
+\[
+ \theta_k^k\le e_k(\rho)\le \exp(kB_*(r))(z_X/r)^{4E_k}.
+\]
+\bi{For $k=1$ the zero power equals one. Lemma~\ref{lem:odd-count}
+proves \eqref{eq:cone-rank}. Fixed-width Perron convergence passes
+this to the limiting row. For $c>0$ the sum over $k>D$ of
+$\exp(-c\log^2 k)$ is bounded by $\exp(-c\log^2 D/2)$ times the
+finite sum with $c/2$. This gives the stated truncation.}
+{当 $k=1$ 时零次幂取一。用引理\ref{lem:odd-count}即得式\eqref{eq:cone-rank}。固定宽度下主本征向量的收敛将此界传给极限行。对 $c>0$，$\exp(-c\log^2 k)$ 在 $k>D$ 上之和至多为 $\exp(-c\log^2 D/2)$ 乘以参数取 $c/2$ 时的有限总和。这就给出所述截断。}
+
+\bi{At every fixed order the contributing rooted neighborhoods become
+identical in both geometries when all sides recede. By
+\eqref{eq:cone-traces} the power sums converge to common limits.
+The uniform summable tail gives subsequential compactness in $\ell^1$.
+Any two limits have the same probability measure
+$\sum_k\theta_k\delta_{\theta_k}$ since all its moments $T_{j+1}$
+agree and polynomials are dense on $[0,1]$. Dividing each positive
+mass by its location recovers its multiplicity and hence the ordered
+list. For the trace-normalized corner itself take fourth roots and
+renormalize. The fourth roots also have a uniform summable tail by
+\eqref{eq:cone-rank} and sum to at least one, so this spectrum too
+converges in $\ell^1$.}
+{每个固定阶上，当四边均远离时，两种几何中有贡献的带根邻域最终完全相同。由式\eqref{eq:cone-traces}，各幂和收敛到公共极限。一致可和的尾界给出 $\ell^1$ 中的子列紧性。任意两个极限对应的概率测度 $\sum_k\theta_k\delta_{\theta_k}$ 具有相同的各阶矩 $T_{j+1}$，由多项式在 $[0,1]$ 上稠密，测度相同。将每个正位置的质量除以该位置即得重数，从而恢复有序谱。对迹归一的角矩阵本身，逐项开四次方再归一化。式\eqref{eq:cone-rank}还给出四次方根的一致可和尾界，且其和至少为一，故这个谱也在 $\ell^1$ 中收敛。}
+\end{proof}
+
+\begin{corollary}\label{cor:cone-eval}
+\bi{Write $\Psi=p-2K-h$, $b=(1-M)/2$ and denote the coefficients
+after \eqref{eq:cone-map} by $\Psi_j,b_j$. For all $n\ge0$,}
+{记 $\Psi=p-2K-h$、$b=(1-M)/2$，将式\eqref{eq:cone-map}代换后的系数记为 $\Psi_j,b_j$。对任意 $n\ge0$，}
+\begin{align}
+ \left|\Psi-\sum_{j=1}^n\Psi_j z_X^j\right|
+       &\le\frac{6z_X^{n+1}}{(n+1)(1-z_X)},\label{eq:cone-eval}\\
+ \left|M-1+2\sum_{j=1}^n b_j z_X^j\right|
+       &\le\frac{6z_X^{n+1}}{1-z_X}.\nonumber
+\end{align}
+\bi{The arithmetic work for accuracy $\epsilon$ uniformly in real
+field is $\exp[O_K(\sqrt{\log(1/\epsilon)})]$ after the search for $a$.}
+{在确定 $a$ 后，一致于实场达到精度 $\epsilon$ 的算术操作量为 $\exp[O_K(\sqrt{\log(1/\epsilon)})]$。}
+\end{corollary}
+\begin{proof}
+\bi{In plus rectangles average $b_v$ over sites. Each fixed coefficient
+converges to the common bulk value since the boundary fraction within a
+fixed distance vanishes. By \eqref{eq:cone-bv} the series converges
+locally uniformly on the $z$ disk, also for a root tending into the bulk.
+For the per-site normalized logarithm the derivative $z\partial_z$ is
+$g$ times the average and the constant term is zero. Thus its limit has
+$|j\Psi_j|\le6$ and agrees on the real interval with the thermodynamic
+pressure shift since exterior terms have surface order. Differentiating
+gives $b=X\partial_X\Psi$ and $|b_j|\le3$. The map has positive derivative
+also at $z_*$, so the real interval extends through $X=1$ and spin flip
+gives $M(K,0)=0$. Sum geometric tails to obtain \eqref{eq:cone-eval}.
+Use spin flip for negative fields.}
+{对正边界矩形，将 $b_v$ 按点平均。固定距离内的边缘点占比趋于零，故每个固定阶的平均系数收敛到共同的体内值。由式\eqref{eq:cone-bv}，级数在 $z$ 盘内局部一致收敛，对深入体内的单根也成立。每点归一化对数的 $z\partial_z$ 导数是平均值乘 $g$，常数项为零。故极限满足 $|j\Psi_j|\le6$，且因外边界项仅有周长量级，实段上与热力学压强的平移相符。求导得 $b=X\partial_X\Psi$ 和 $|b_j|\le3$。映射在 $z_*$ 导数仍为正，因此实段延伸过 $X=1$，由自旋翻转得 $M(K,0)=0$。将几何尾项相加即得式\eqref{eq:cone-eval}。负场由自旋翻转处理。}
+
+\bi{Since $z_*\!<1$, it suffices to take $n=O_K(\log(1/\epsilon))$.
+Composition and division of series use only the first $n$ coefficients
+in $X$, available by Corollary~\ref{cor:sweep} with
+$t=\lceil(n+1)/2\rceil$. Inverting \eqref{eq:cone-map} needs only a
+quadratic root. This is an arithmetic count at given parameters, with
+no bit complexity bound. The sheet-uniform width controls all traces at once.}
+{由于 $z_*<1$，取 $n=O_K(\log(1/\epsilon))$ 即可。级数代换和除法只用 $X$ 的前 $n$ 阶，由推论\ref{cor:sweep}取 $t=\lceil(n+1)/2\rceil$ 就可得到。反解式\eqref{eq:cone-map}只需求二次方程的根。这是给定参数的算术计数，未估计位复杂度。与片数无关的半宽同时控制所有迹。}
+\end{proof}

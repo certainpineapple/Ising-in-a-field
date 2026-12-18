@@ -52,6 +52,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | spectral | 81 | 15 |
 | uniform | 109 | 20 |
 | reconstruction | 69 | 5 |
+| endpoints | 82 | 17 |
 
 ## Further checks by paper
 
@@ -144,6 +145,19 @@ python -B scripts/zero_one.py --order 3
 python -B scripts/wall_analytic.py
 ~~~
 
+### Corner spectra and temperature expansions
+
+Pivot tests use particular modular substitutions. The gluing checks use direct spin counts. The thermal sweeps use rational small boxes and two modular evaluations, through low order 17 and high order 23. The last command reconstructs the low-temperature rows from finite rectangles and checks six pairs of interval widths.
+
+~~~sh
+python -B scripts/wall_corner.py
+python -B scripts/bond_corner.py
+python -B scripts/cone_check.py
+python -B scripts/thermal_sweep.py --mode wall --order 17 --small
+python -B scripts/thermal_sweep.py --mode bond --order 23
+python -B scripts/check_temperature_examples.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -154,6 +168,7 @@ python -B scripts/wall_analytic.py
 - [匹配根、反演多项式与谱矩](output/pdf/spectral-zh.pdf)　复算 46 阶反演表、23 阶整数主子式、路径证书与有向积分。外部二聚体数据仅核对至第 24 阶。
 - [正边界与全实场逼近](output/pdf/uniform-zh.pdf)　核验切口、双向收缩、临界近似式的响应符号和有理数表。充分阶数只作界的计算，双参数轮廓有额外前提。
 - [零场响应与活度多项式](output/pdf/reconstruction-zh.pdf)　小盒重建分别复至五阶与三阶。四十六阶只测整数解码，复温度常数采用有理界。
+- [角矩阵和温度展开](output/pdf/endpoints-zh.pdf)　核对有限主元、循环拼接、54 个有理矩形枚举及两次模运算，并独立重建低温表，验证六组插值宽度。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 
