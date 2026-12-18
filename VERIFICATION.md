@@ -47,6 +47,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | positive | 93 | 9 |
 | paths | 82 | 24 |
 | blocks | 80 | 18 |
+| axial | 52 | 14 |
 
 ## Further checks by paper
 
@@ -77,11 +78,22 @@ python -B -m unittest discover -s scripts -p "test_markov_rows.py"
 python -B -m unittest discover -s scripts -p "test_directional_mass.py"
 ~~~
 
+### Interpolation and moments
+
+Thirteen tests check cylinder widths, power series, row modes, the low-temperature contour counts and the finite information comparison. The order-20 example uses directed rounding. The sufficient orders up to 1900 are checked by inequalities. The implementation uses enumeration or ordinary transfers, and the sparse approximation bound is analytical.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_axial*.py"
+python -B -m unittest discover -s scripts -p "test_ordered_moments.py"
+python -B scripts/ordered_moments.py --evaluate
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
 - [关联与有限尺寸](output/pdf/paths-zh.pdf)　五项测试核对四点偏差、最短路径、单键和环展开。有限宽度谱只能提供数值例子。
 - [稳定展开与稀疏切割](output/pdf/blocks-zh.pdf)　28 项测试覆盖分块、旋转、三色标签、链参数及方向界。
+- [正交圆柱插值与固定温度矩](output/pdf/axial-zh.pdf)　13 项测试复核端点数据、传播模式、闭步计数及二十阶区间。1900 阶指通过不等式的充分阶数。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

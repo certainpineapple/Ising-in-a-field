@@ -1,0 +1,243 @@
+\section{\bi{One analytic curve for two temperature endpoints}{连结两个温度端点的解析曲线}}\label{sec:temperature-curve}
+\bi{We now interpolate in both temperature and field. The two
+points on the curve with $Y=0$ and $Y=1$ have the same activity.
+The even and odd parts of an analytic function distinguish the two
+values. A finite list of low-temperature polynomials determines both
+Taylor expansions, including the one at $Y=1$.}
+{以下同时改变温度与外场。曲线上 $Y=0$ 和 $Y=1$ 两点具有相同活度，解析函数的偶部与奇部区分两点数值。一份有限的低温多项式表就能确定两处的 Taylor 展开，包括 $Y=1$ 处的展开。}
+
+\bi{In the remainder we specialize to $K_x=K_y=K$, $H=h>0$, $q=e^{-2K}$ and $Y=q^2$. Write $\Psi=p-2K-h$. Here both couplings move, and the site activity on the curve will be $s^2$. This gives a comparison with the information contained in finitely many coefficients at a fixed temperature.}
+{下文取 $K_x=K_y=K$，$H=h>0$，$q=e^{-2K}$，$Y=q^2$。记 $\Psi=p-2K-h$。现在两个方向的耦合同时变化，曲线上格点活度取 $s^2$。我们将由此与固定温度的有限阶系数所含信息作比较。}
+\subsection{\bi{Recovery of the thermal coefficients}{恢复温度系数}}
+\bi{We use the high-temperature symmetry behind the reduction of
+fugacity coefficients \cite{Ferer} and the finite-lattice method
+\cite{EntingLow}. For this section and the following ones, write
+$S=X/(1+X)^2$ and use the three coefficient conventions}
+{这里利用减少逸度展开未知量的高温对称性\cite{Ferer}以及有限晶格方法\cite{EntingLow}。本节及随后几节令 $S=X/(1+X)^2$，使用以下三种系数记法}
+\begin{equation}\label{eq:temperature-three}
+ \Psi=\sum_{d\ge1}L_d(X)Y^d
+     =\sum_{a\ge1}c_a(Y)X^a
+     =\log(1+X)+\sum_{j\ge1} h_j(S)(Y-1)^j .
+\end{equation}
+\bi{Here $L_1=0$. Each equality is initially interpreted at the corresponding expansion point.}
+{其中 $L_1=0$。各等式先在相应的展开点按系数理解。}
+\bi{Define $L_d$ using plus boxes. For the coefficient of $Y^d$ expand the logarithm in separate site activities. In every product the sum of half-perimeters is $d$, so the total degree in $X$ is at most $d^2/4$ by the row and column projection bound on each set. Indeed every occupied row or column contributes at least two boundary edges and area is at most the product of the projection sizes. Only connected supports survive. Their bounding width plus height is at most $d$ because the two projections of their union have no gaps. Thus the translates stabilize, and the third difference of \eqref{eq:temp-diagonal} at side sum $n$ computes all $L_d$ for $d\le n$.}
+{用正边界盒定义 $L_d$。求 $Y^d$ 系数时先按各点的独立活度展开对数。每个乘积的半周长之和为 $d$，故由各集合的行列投影界，$X$ 总次数至多 $d^2/4$。事实上每个非空行或列贡献至少两条边界边，面积至多为两个投影大小之积。只有连通支撑留下。由于并集在两个方向的投影都无间断，外接宽高之和至多 $d$。故平移计数稳定，式\eqref{eq:temp-diagonal}的三阶差分取边长和 $n$ 即算出所有 $d\le n$ 的 $L_d$。}
+\begin{proposition}\label{prop:recover-hot}
+\bi{The coefficients have $\deg c_a\le2a$ and
+$h_j(S)=\sum_{i=1}^j h_{ji}S^i$. For $a\le n$, the entries
+$[X^a]L_d$ with $d\le a$ determine all $c_1,\ldots,c_n$ and
+$h_1,\ldots,h_n$.}
+{各系数满足 $\deg c_a\le2a$、$h_j(S)=\sum_{i=1}^j h_{ji}S^i$。对 $a\le n$，仅取 $d\le a$ 的 $[X^a]L_d$ 即确定全部 $c_1,\ldots,c_n$ 及 $h_1,\ldots,h_n$。}
+\end{proposition}
+\begin{proof}
+\bi{Each configuration of area $a$ has half-perimeter at most $2a$,
+a bound preserved by products in the logarithm. The connected
+supports of any fixed activity degree have identical bulk limits
+in tori and plus boxes by the factorization used in \eqref{eq:temp-diagonal}. To expand at
+$Y=1$ use the torus to avoid single-site boundary terms. For
+independent spins of mean $m=(1-X)/(1+X)$, put}
+{每个面积 $a$ 的构型半周长至多为 $2a$，对数中的乘积仍保持此界。由式\eqref{eq:temp-diagonal}中所用的分解，任一固定活度次数的连通支撑在环面和正边界方盒中有相同的体极限。为避开单点边界项，在 $Y=1$ 处用环面展开。取均值 $m=(1-X)/(1+X)$ 的独立自旋，令}
+\[
+ D=\frac14\sum_{\langle uv\rangle}(1-\sigma_u\sigma_v),\qquad
+ N^{-1}\log P_N=\log(1+X)+N^{-1}\log \E\exp(D\log Y).
+\]
+\bi{At order $j$ in $Y-1$ only joint cumulants of at most $j$
+edge terms occur, repetitions allowed. A disconnected family gives
+zero since the joint moment generating function then factors.
+The surviving families have bounded diameter and stabilize per site.
+In each product of moments, reducing $\sigma_v^2=1$ leaves an even
+total number of spins, at most $2j$, so the product is an even
+polynomial in $m$ of degree at most $2j$. Since $m^2=1-4S$ and
+$D=0$ identically for $X=0$, the stated form follows. Plus-box
+coefficients have the same limits since clusters meeting the boundary
+have surface order. Fixed additional field derivatives preserve
+the support bounds.}
+{在 $Y-1$ 的 $j$ 阶，只有至多 $j$ 条键项的联合累积量，允许重复。若键族不连通，联合矩母函数因子化，该累积量为零。留下的键族直径有界，每点系数稳定。在每个矩的乘积中，用 $\sigma_v^2=1$ 约去偶次，所余自旋总数为偶数且至多为 $2j$，所以得到 $m$ 的至多 $2j$ 次偶多项式。由于 $m^2=1-4S$ 且当 $X=0$ 时 $D$ 恒为零，得所述形式。正边界方盒有相同极限，因为触边簇只占周长量级。附加固定阶场导数不改变支撑界。}
+
+\bi{Set $h_0=\log(1+X)$ and $\mathcal B_a(Y)=\sum_{d=1}^a
+([X^a]L_d)Y^d$. The polynomial $(c_a-\mathcal B_a)/Y^{a+1}$ has degree
+at most $a-1$. Assuming the earlier $h_j$ known, read its Taylor
+series at $Y=1$, writing $v=Y-1$ and truncating in $v$,}
+{令 $h_0=\log(1+X)$、$\mathcal B_a(Y)=\sum_{d=1}^a([X^a]L_d)Y^d$。多项式 $(c_a-\mathcal B_a)/Y^{a+1}$ 次数至多为 $a-1$。已知此前各 $h_j$ 时，取其在 $Y=1$ 的 Taylor 展开，令 $v=Y-1$ 并按 $v$ 截断，得到}
+\begin{equation}\label{eq:temperature-hermite}
+ c_a(Y)=\mathcal B_a(Y)+Y^{a+1}
+ \left[\frac{\sum_{j=0}^{a-1}v^j[X^a]h_j-\mathcal B_a(1+v)}
+ {(1+v)^{a+1}}\right]_{<a}.
+\end{equation}
+\bi{Now compare powers in $S^i=X^i(1+X)^{-2i}$ to obtain}
+{再比较 $S^i=X^i(1+X)^{-2i}$ 中的幂次，得到}
+\begin{equation}\label{eq:temperature-triangle}
+ [v^a]c_j(1+v)=\sum_{i=1}^j
+       h_{ai}(-1)^{j-i}\binom{j+i-1}{j-i},\qquad 1\le j\le a.
+\end{equation}
+\bi{This unit lower triangular system gives $h_a$ and closes the
+induction. The first three results are $2S$, $S-7S^2$ and
+$-8S^2+116S^3/3$. For the cold expansion itself the terms of
+degree in $X$ larger than $n$ in $L_d$ for $d\le n$ must still be
+kept.}
+{这是对角为一的下三角系统，解出 $h_a$ 后归纳闭合。前三项为 $2S$、$S-7S^2$ 和 $-8S^2+116S^3/3$。计算冷端展开本身时，$d\le n$ 的 $L_d$ 中高于 $n$ 阶的 $X$ 项仍须保留。}
+\end{proof}
+
+
+\subsection{\bi{The isotropic curve}{各向同性曲线}}
+\bi{For the comparison assume $0<q\le 2/7$. Reset $b$ by \eqref{eq:axial-map} with $w=\sqrt X$ in place of $X$ and $q^2$ in place of $Y_y$. Thus $-w<b<0$, and}
+{作比较时假设 $0<q\le 2/7$。在式\eqref{eq:axial-map}中以 $w=\sqrt X$ 替换 $X$，以 $q^2$ 替换 $Y_y$，重新定义 $b$。从而 $-w<b<0$，且}
+\begin{equation}\label{eq:tworate}
+ \rho=T_b(w)=e^{-2\beta_K(h)},\qquad
+ \beta_K(h)=\operatorname{arsinh}\frac{\sinh h}{2q\sqrt{1-q^2}}>h .
+\end{equation}
+\bi{In this section we write $F(s)$ for the reduced logarithm on this curve and $K_*=-\frac14\log(1/2)$.}
+{本节以 $F(s)$ 记这条曲线的约化对数，记 $K_*=-\frac14\log(1/2)$。}
+\begin{theorem}\label{thm:curve-positive}
+\bi{In the $s$ disk the normalized per-site logarithms of the
+reduced polynomials and the mean magnetizations converge locally
+uniformly to common analytic limits $F(s),\mathcal M(s)$ for
+plus squares and square tori. Both are real on the real diameter.
+At $s=w$ they equal $\Psi$ and $M(K,h)$ respectively. Throughout the disk}
+{在 $s$ 盘内，正边界方盒和正方环面约化配分多项式的每点对数及平均磁化局部一致收敛到相同的解析极限 $F(s),\mathcal M(s)$。两者在实直径上取实值，$s=w$ 处分别等于 $\Psi$ 和 $M(K,h)$。在整个盘内有}
+\begin{equation}\label{eq:curve-positive}
+ \Re\mathcal M(s)>0,\qquad
+ \Re R(s)>0,\qquad R(s)=\frac{\exp F(s)}{1-s^2}.
+\end{equation}
+\bi{Magnetization uses a field derivative at fixed temperature before
+substitution.}{磁化按代入之前固定温度的场导数计算。}
+\end{theorem}
+\begin{proof}
+\bi{Take side $L\ge3$, $N=L^2$. For an occupied set of area $a$
+and half-perimeter $d$ the weight in the reduced polynomial $P_N$ is}
+{取边长 $L\ge3$，$N=L^2$。对面积为 $a$、半周长为 $d$ 的占据集，约化多项式 $P_N$ 中的权为}
+\[
+ s^{2a-d}J_b(s)^d .
+\]
+\bi{Here $2a-d$ is the number of internal occupied bonds. The
+degree is at most $2a+d$, the number of bonds touching the set,
+at most $2N+2L$ with plus boundary and $2N$ on the torus.
+At $s=0$ we sum independent sets with single-site weight
+$b^2/[4(1+b^2)^2]$, so $1\le P_N(0)\le2^N$.}
+{其中 $2a-d$ 是内部占据键数。次数至多为 $2a+d$，即接触该集合的键数，在正边界至多为 $2N+2L$，在环面至多为 $2N$。当 $s=0$ 时只对独立集求和，单点权为 $b^2/[4(1+b^2)^2]$，故 $1\le P_N(0)\le2^N$。}
+
+\bi{Pointwise choose $g^2=J_b(s)$ and $l^2=s-g^2$. On a bond
+with auxiliary endpoint variables $x,y$ use}
+{逐点选取 $g^2=J_b(s)$ 及 $l^2=s-g^2$。在一条键的两个端点引入辅助变量 $x,y$，使用}
+\[
+ 1+g(x+y)+sxy=\det(I+\operatorname{diag}(x,y)O),
+ \qquad O=\begin{pmatrix}g&l\\-l&g\end{pmatrix}.
+\]
+\bi{The matrix is unitarily diagonalizable in a fixed basis with
+eigenvalues $g\pm\ii l$. Their squares have product $s^2$ and
+sum $4J_b(s)-2s$, exactly the pair in
+the equality case of Theorem~\ref{thm:optimal}. Thus $\|O\|<1$.
+The determinant has no zero on a bidisk of radius strictly greater
+than one, by the norm bound. Fix outside variables at zero and
+contract the four probes per site as in Theorem~\ref{thm:admit}.
+More explicitly, contracting variables of radii $r_1,r_2$ gives
+radius $r_1r_2$ by scaling both to unit disks. The surviving
+coefficient for a spin set is the product of $s$ for internal
+occupied bonds and $g$ for its $2d$ crossing bonds. Hence it equals
+the weight above, independently of the square roots. The remaining
+site probes may all be set to one. Nonvanishing in a larger disk
+in each probe gives a minus-to-plus ratio of modulus less than one,
+so each magnetization has positive real part.}
+{矩阵在固定基下可酉对角化，本征值为 $g\pm\ii l$。它们的平方之积为 $s^2$，和为 $4J_b(s)-2s$，恰是定理\ref{thm:optimal}等号情形中的根对。因此 $\|O\|<1$。由范数界，在某个半径严格大于一的双圆盘内行列式无零点。外部变量固定为零，按定理\ref{thm:admit}收缩每点的四个探针。具体而言，将半径为 $r_1,r_2$ 的变量缩放至单位盘再收缩，所得半径为 $r_1r_2$。每个自旋集合留下的系数，内部占据键各乘 $s$，$2d$ 条跨界键各乘 $g$，故与上式的权一致，不依赖平方根选择。余下点探针可全部取一。每个探针在更大盘内无零点，故负正权重比的模小于一，每个磁化的实部均为正。}
+
+\bi{Choose the logarithm real at zero. It remains real on the real
+diameter since the polynomial is real and never zero there.
+Factoring $P_N/P_N(0)$ into $1-\xi_i s$, $|\xi_i|\le1$, gives a
+locally uniform bound on $N^{-1}\log P_N$. The mean magnetization
+at zero belongs to $(0,1]$ by the independent-set description and
+the ratio bound. Its positive real part gives local boundedness by
+Schwarz--Pick. For
+$|b|<s<1$ we have $0<Y(s)<1$ and $0<X(s)<1$. Both boundaries have
+the same real thermodynamic limits there by the thermodynamic limit \cite{FVbook}
+and the connected-support argument for periodic boxes. For the
+magnetization one can also sandwich the derivatives of the finite
+convex pressures by secants and use differentiability at positive
+field. Normal families and uniqueness on this interval give common
+limits throughout the disk.}
+{对数分支在零点取实值。因多项式在实直径上为实且非零，对数沿实直径保持实值。将 $P_N/P_N(0)$ 分解成 $1-\xi_i s$ 的乘积，$|\xi_i|\le1$，即得 $N^{-1}\log P_N$ 的局部一致界。由独立集表示及比值界，平均磁化在零点取 $(0,1]$ 内实值。实部为正，再用 Schwarz--Pick得到局部有界性。当 $|b|<s<1$ 时，$0<Y(s)<1$ 且 $0<X(s)<1$。由热力学极限\cite{FVbook}及应用于周期盒的连通支撑论证，两种边界在此具有相同实热力学极限。对磁化也可将有限凸压强的导数夹在两侧差商之间，再用正场可微性。正规族及此区间上的唯一性给出整个盘内的公共极限。}
+
+\bi{On the torus complementation gives
+$P_N(s)=s^{2N}P_N(1/s)$ since $Y(1/s)=Y(s)$.
+The degree is exactly $2N$ and every zero lies on the unit circle.
+At $s=\pm1$ the temperature parameters $1/2\pm b/(1+b^2)$
+are positive and all terms are nonnegative with constant
+configuration weight one. Pair conjugate roots to obtain}
+{在环面上因 $Y(1/s)=Y(s)$，取补集得 $P_N(s)=s^{2N}P_N(1/s)$。次数恰为 $2N$，全部零点位于单位圆。$s=\pm1$ 处温度参数 $1/2\pm b/(1+b^2)$ 为正，各项非负，空构型权为一。将共轭根配对得到}
+\[
+ P_N(s)=P_N(0)\prod_{j=1}^N(1-2u_js+s^2),\qquad -1<u_j<1 .
+\]
+\bi{Each normalized factor has positive real part because}
+{每个归一化因子的实部为正，因为}
+\[
+ \frac{1-2us+s^2}{1-s^2}
+   =\frac{1-u}2\frac{1+s}{1-s}+\frac{1+u}2\frac{1-s}{1+s}.
+\]
+\bi{The average of the arguments belongs to $(-\pi/2,\pi/2)$.
+Hence $R_N=P_N^{1/N}/(1-s^2)$ has positive real part on the
+chosen branch. In the limit both nonnegative harmonic real parts
+are strictly positive by their physical values and the minimum
+principle.}
+{各辐角的平均值落在 $(-\pi/2,\pi/2)$ 内，故所选分支的 $R_N=P_N^{1/N}/(1-s^2)$ 实部为正。取极限后，两个非负调和实部函数由物理点取值和最小值原理知均严格为正。}
+\end{proof}
+
+\begin{proposition}\label{prop:four-interval}
+\bi{The first $n$ polynomials $L_d$ give intervals with}
+{利用前 $n$ 个多项式 $L_d$ 可得满足下式的区间}
+\begin{equation}\label{eq:four-width}
+ W_p\le2\atanh(\rho^{n+1}),\qquad W_M\le 4\rho^{n+1}/(1+\rho^{n+1})^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{We prove positivity of the real part of $R_2=e^{2F}/(1-s^4)$, using $k_\zeta(s)=(\zeta+s)/(\zeta-s)$.}
+{以下证明 $R_2=e^{2F}/(1-s^4)$ 有正实部，记 $k_\zeta(s)=(\zeta+s)/(\zeta-s)$。}
+\bi{Take even $L\ge4$ and $N=L^2$. The torus factorization
+in Theorem~\ref{thm:curve-positive} gives}
+{取偶数 $L\ge4$、$N=L^2$。由定理\ref{thm:curve-positive}的环面分解得}
+\[
+ P_N(s)=P_N(0)\prod_{j=1}^N(1-2u_js+s^2),\qquad -1<u_j<1 .
+\]
+\bi{At $s=\ii$ the weight of a spin configuration acquires a sign
+$(-1)^{|\{\sigma_j=-1\}|}=\prod_j\sigma_j$. Put $K_*=-\tfrac14\log(1/2)$ and
+let $\partial E'$ denote the odd-degree vertices of the bond set
+$E'$. Expanding each interaction as
+$\cosh K_*(1+\sigma_j\sigma_k\tanh K_*)$ leaves exactly}
+{取 $s=\ii$，每个自旋构型的权重带有符号 $(-1)^{|\{\sigma_j=-1\}|}=\prod_j\sigma_j$。置 $K_*=-\tfrac14\log(1/2)$，用 $\partial E'$ 表示键集 $E'$ 的奇度点集。把每条键的相互作用展开为 $\cosh K_*(1+\sigma_j\sigma_k\tanh K_*)$ 后恰好留下}
+\[
+ P_N(\ii)=2^N e^{-2NK_*}(\cosh K_*)^{2N}
+                  \sum_{\partial E'=V}(\tanh K_*)^{|E'|}>0 .
+\]
+\bi{Indeed the spin sum vanishes at any unmatched parity, and
+a horizontal perfect matching contributes. Thus $u_j\ne0$.
+At $b=0$ evenness pairs $u$ with $-u$. As $b$ varies from zero
+to its prescribed value, the leading coefficient $P_N(0)$ stays
+positive, the roots vary continuously as a multiset and none
+crosses $\pm\ii$. Exactly half of the $u_j$ therefore remain
+positive. Pair them arbitrarily with the negative half. For
+$u>0>v$ one has}
+{这是因为只要有一点奇偶性不合，自旋和就为零，而一个水平完美匹配给出正贡献。于是 $u_j\ne0$。在 $b=0$ 时由偶性，$u$ 与 $-u$ 配对。当 $b$ 从零变到指定值时，首项系数 $P_N(0)$ 始终为正，根作为多重集连续变化，也没有根经过 $\pm\ii$。故 $u_j$ 中恰有一半保持为正。任意配成正负对。对 $u>0>v$ 有}
+\begin{align}
+ \frac{(1-2us+s^2)(1-2vs+s^2)}{1-s^4}
+   &=\sum_{\zeta^4=1}\lambda_\zeta k_\zeta(s),
+       \label{eq:four-pair}\\
+ \lambda_{\pm1}&=\tfrac12(1\mp u)(1\mp v),\qquad
+ \lambda_{\pm\ii}=-uv/2 .\nonumber
+\end{align}
+\bi{Multiplication by $1-s^4$ gives successive coefficients
+$1,-2(u+v),2+4uv,-2(u+v),1$ on both sides. The four weights
+are positive and sum to one. Each kernel has real part
+$(1-|s|^2)/|\zeta-s|^2$. The geometric mean over $N/2$ pairs,
+using logarithms real at zero and multiplying by $P_N(0)^{2/N}$,
+is $R_{2,N}=P_N^{2/N}/(1-s^4)$. Its argument is an average
+in $(-\pi/2,\pi/2)$. The local uniform limit $R_2$ has positive
+real part by its value at zero and the minimum principle.}
+{两边乘以 $1-s^4$ 后各次系数均为 $1,-2(u+v),2+4uv,-2(u+v),1$。四个权重均正且和为一。每个核的实部为 $(1-|s|^2)/|\zeta-s|^2$。取在零点为实的对数，对 $N/2$ 对取几何平均再乘 $P_N(0)^{2/N}$，正好得到 $R_{2,N}=P_N^{2/N}/(1-s^4)$。其辐角是 $(-\pi/2,\pi/2)$ 内各角的平均。由零点处的值与最小值原理，局部一致极限 $R_2$ 的实部为正。}
+
+\bi{By Proposition~\ref{prop:recover-hot}, the expansions in \eqref{eq:temperature-three} at $0,1$ in $Y$ are known to order $n$. In each, first apply $1-2X\partial_X\Psi$ for magnetization, or form the exponential for pressure, and then set $X=s^2,\ Y=Y(s)$. At $s=-b,b$ the respective increments in $Y$ vanish. Thus the Taylor coefficients through order $n$ depend only on those series. This substitution is valid first on plus boxes, where the reduced sum at the cold node is one, then in the limit by the compact convergence just proved. Lemma~\ref{lem:temp-schur} now gives the same product $\rho^{n+1}$ for both functions. Intersect the magnetic interval with $[0,1]$, and for pressure use}
+{由命题\ref{prop:recover-hot}，式\eqref{eq:temperature-three}关于 $Y$ 在 $0,1$ 处的展开已知到 $n$ 阶。先求磁化 $1-2X\partial_X\Psi$ 或为压强取指数，再令 $X=s^2,\ Y=Y(s)$。在 $s=-b,b$，相应的 $Y$ 增量消失，故至 $n$ 阶的 Taylor 系数只依赖上述级数。这个代入先用于正边界盒，此时冷端约化和为一，再由刚证的紧集收敛取极限。引理\ref{lem:temp-schur}对两个函数均给出乘积 $\rho^{n+1}$。磁化区间与 $[0,1]$ 取交，压强则用}
+\[
+ p(K,h)=\tfrac12\log\frac{(1-w^4)R_2(w)}{Yw^2}.
+\]
+\bi{The factor $1/2$ gives \eqref{eq:four-width}.}
+{因子 $1/2$ 给出式\eqref{eq:four-width}。}
+\end{proof}

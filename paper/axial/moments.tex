@@ -1,0 +1,427 @@
+\section{\bi{Fixed-temperature information at low temperature}{低温下的固定温度信息}}\label{sec:ordered-moments}
+\bi{We now vary the number of supplied coefficients. The argument
+requires room for perturbing the actual zero density. For the
+general theory of line densities near two-phase coexistence
+see \cite[Proposition 2.4]{BBCKK}. For the low-temperature Ising
+expansion see \cite[equations (2.23)--(2.24)]{BBCK}.
+Van Assche, Turchetti and Bessis \cite{VTB} studied orthogonal
+polynomials of the Lee--Yang measure numerically.}
+{现在让给定的系数个数变化。论证需要能在真实零点密度上作扰动。两相共存附近线密度的一般理论见文献\cite[命题 2.4]{BBCKK}，低温 Ising 展开见文献\cite[式 (2.23)--(2.24)]{BBCK}。Van Assche、Turchetti 和 Bessis \cite{VTB} 数值研究了 Lee--Yang 测度的正交多项式。}
+
+\subsection{\bi{A density bound including the endpoint}{包含端点的密度界}}
+\bi{In this section $z$ is the complex activity, $X=e^{-2h}$
+the target activity, $q=e^{-2K}$, $q_*=2/7$ and $u=q/q_*$.
+Write $M(z)$ for the magnetization in this coordinate.}
+{本节用 $z$ 表示复活度，$X=e^{-2h}$ 表示目标活度，置 $q=e^{-2K}$、$q_*=2/7$ 及 $u=q/q_*$。在此坐标下记磁化为 $M(z)$。}
+\bi{Represent every spin in a rectangle by a unit cell. Keep the
+exterior plus. The edges separating opposite spins form an even
+subgraph of the grid of cell boundaries. Conversely an even edge set
+determines all spins. Indeed a path of adjacent cells from infinity
+changes sign each time it crosses the edge set. Two paths give the
+same parity since every closed path is a sum modulo two of elementary
+circuits, each surrounding an even-degree vertex. The exterior stays
+plus. Call each nonempty connected component of edges a contour
+$\gamma$, with $k$ edges and vertex set $V(\gamma)$. At a vertex
+of degree four all four edges belong to the same component. Distinct
+contours have disjoint vertex sets, and every such family of even
+components is allowed.}
+{将矩形内的每个自旋画成单位方格，外部固定为正。异号自旋的公共边组成格网的偶度子图。反过来，偶度边集唯一决定全部自旋。从无穷远沿相邻方格行走，每次跨过所选边就变号。由于任意闭路模二可分解成围绕单个格网顶点的基本回路，而每个顶点的度为偶数，两条路径给出的奇偶性一致。矩形外部保持为正。称非空边连通分量为轮廓 $\gamma$，边数为 $k$，顶点集为 $V(\gamma)$。在四价点，四条边属于同一分量。不同轮廓的顶点集不交，反之每族顶点互异的偶度分量都允许。}
+
+\bi{For a single contour label each face by the parity of crossings
+from outside. Write $N_F$ for the number of cells in a bounded face
+$F$ and $a(\gamma)=\sum_{F\ {\rm odd}}N_F$.
+Each edge separates opposite parities, so $a\ge1$.
+The contour has an Euler circuit. Its horizontal and vertical step
+counts are at least twice the width and height of the bounding box.
+Consequently $k$ is even, $|V(\gamma)|\le k$ and}
+{对单个轮廓，用从外部跨边次数的奇偶性标记各面。记有界面 $F$ 的方格数为 $N_F$，并置 $a(\gamma)=\sum_{F\ {\rm odd}}N_F$。每条边分隔奇偶两种面，故 $a\ge1$。轮廓有欧拉回路，其水平、竖直步数各至少为外接框宽、高的两倍。于是 $k$ 为偶数，$|V(\gamma)|\le k$，并有}
+\begin{equation}\label{eq:contour-area}
+ 1\le a(\gamma)\le \operatorname{width}\cdot\operatorname{height}
+                \le k^2/16.
+\end{equation}
+
+\bi{If a second contour disjoint from the first lies in a bounded
+face $F$ of the first, all its bounded faces also lie there. To see
+this, the complement of $F$ is connected to infinity. It consists of
+the connected first contour and its other faces with boundaries, and
+is disjoint from the second contour. Thus it lies in the unbounded
+component of the complement of the second. More generally disjoint
+contours are either nested this way or have disjoint filled interiors.
+Indeed each lies in one face of the other by connectedness. When both
+lie in each other's exterior, each bounded face of one avoids the
+other contour and meets its exterior near the face boundary, hence
+lies wholly in that exterior. This gives an unambiguous grouping by
+outermost contours, also at touching corners of cells.}
+{若另一条与原轮廓不交的轮廓位于原轮廓的有界面 $F$ 内，则其所有有界面也留在 $F$ 中。因为 $F$ 的补集连通到无穷远，它由连通的原轮廓及其余各面连同边界组成，与第二条轮廓不交，故属于第二条轮廓外部的无界分量。一般而言，不交轮廓或如此嵌套，或所围区域互不相交。由连通性，每条轮廓都落在另一条的某一个面内。若互在外部，则第一条的任一有界面都避开第二条轮廓，在靠近面边界处又与第二条的外部相交，故整个面均在其外。于是可唯一地按最外层轮廓分组，方格只在角点相触时也适用。}
+
+\bi{Fix even $l\ge4$ and $0\le w\le1$. Restrict all contours to
+$k\le l$, multiplying each with $k=l$ by $w$. Let $P$ be the
+normalized spin sum with these restrictions, so a family has weight
+$q^{\sum k}w^{\#\{k=l\}}x^{\#\{\text{minus cells}\}}$. For each
+bounded face $F$ use the analogous sum $P_F$ in a plus background with
+all contour vertices strictly inside $F$. Count all its cells in $N_F$,
+even those forced by this restriction. Define the weight}
+{固定偶数 $l\ge4$ 和 $0\le w\le1$。限制所有轮廓满足 $k\le l$，对每个恰有 $l$ 条边的轮廓再乘 $w$。记有此限制的归一化自旋和为 $P$，每族权重为 $q^{\sum k}w^{\#\{k=l\}}x^{\#\{\text{负方格}\}}$。对任意有界面 $F$，在正背景上用同样的规则定义 $P_F$，当然所有轮廓顶点必须严格位于 $F$ 内。即使部分方格因此被固定，仍计入 $N_F$。定义权重}
+\begin{equation}\label{eq:contour-weight}
+ z_\gamma=q^k w^{\mathbf1_{\{k=l\}}} x^{a(\gamma)}
+       \prod_{F\ {\rm odd}}\frac{P_F(1/x)}{P_F(x)} .
+\end{equation}
+\bi{Here $w^0=1$. Let $\Xi$ be the sum of products of these weights
+over all vertex-disjoint families, including the empty one. Wherever
+the internal denominators are nonzero and $x\ne0$, $\Xi=P$.
+Induct on the number of available grid vertices. Fix the outermost
+family, which determines all regions available to further contours.
+Its bounded faces are independent for the product sum. By induction
+each gives $P_F(x)$. An even face retains this factor, while an odd
+face contributes $x^{N_F}P_F(1/x)$ after multiplication by the
+corresponding factors of \eqref{eq:contour-weight}. This complements
+the number of minus cells, exactly as spin reversal inside that face
+requires. Edge lengths and the factor $w$ are unchanged by reversal.
+With no available vertices both sums equal one.}
+{取 $w^0=1$。将这些权重对顶点互不相交的轮廓族求积再求和，包括空族，记为 $\Xi$。当内部分母非零且 $x\ne0$ 时有 $\Xi=P$。对可用格网顶点数归纳。固定最外层轮廓族后，其他轮廓的可用区域已确定。在乘积和中各有界面独立，由归纳假设各给出 $P_F(x)$。偶面保留此因子，奇面与式\eqref{eq:contour-weight}中相应因子相乘后给出 $x^{N_F}P_F(1/x)$。这正是面内自旋翻转所要求的负方格数取补，轮廓长度及 $w$ 因子均不变。无可用顶点时两边均为一。}
+
+
+\bi{For our purpose take $l$ larger than the number of available edges and $w=1$. In this contour construction $x=z$.}
+{这里取 $l$ 大于可用边数，$w=1$。在这一轮廓构造中 $x=z$。}
+\begin{theorem}\label{thm:ordered-density}
+\bi{For $0\le q\le q_*$ the magnetization of any finite rectangle
+with plus boundary satisfies}
+{当 $0\le q\le q_*$ 时，任意正边界有限矩形的磁化满足}
+\begin{equation}\label{eq:ordered-disk}
+ |M(z)-1|\le 2u^4/15\qquad (|z|\le1).
+\end{equation}
+\bi{The same bound holds on the open disk in the plane.
+The bulk angular measure of the periodic zeros has density
+$g_K$ relative to $\dd\theta/(2\pi)$, with}
+{全平面在开盘内也有同一界。周期边界零点的体极限角测度相对于 $\dd\theta/(2\pi)$ 有密度 $g_K$，且}
+\begin{equation}\label{eq:ordered-density}
+ 1-2u^4/15\le g_K(\theta)\le1+2u^4/15
+ \qquad\bi{\text{almost everywhere}}{\text{几乎处处}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{At $q=0$ the plus partition sum is one and the reduced torus
+sum is $1+z^N$. The latter has equally spaced roots. Suppose
+$0<q\le q_*$. Set}
+{当 $q=0$，正边界约化和为一，环面约化和为 $1+z^N$，其根等距。设 $0<q\le q_*$。置}
+\[
+ T=35/32,\qquad \lambda=Tq_*=5/16,\qquad D_0=u^4/15,\qquad
+ E_0=1+2D_0\le17/15 .
+\]
+
+\bi{Let $b_k$ count closed walks from the origin with $k$ steps and no immediate reversal, including across the last and first steps. Write $t=2\cos\alpha+2\cos\beta$ for independent uniform angles. For $d=(e^{\ii\alpha},e^{\ii\beta},e^{-\ii\alpha},e^{-\ii\beta})$ let $B_{ij}=d_j\ind_{j\ne i+2\bmod4}$. Expansion gives $\det(I-vB)=(1-v^2)(1-tv+3v^2)$. The constant Fourier term in $\operatorname{tr}B^k$ counts these walks. Taking powers of the four eigenvalues yields}
+{以 $b_k$ 计数从原点出发的 $k$ 步闭游走，禁止立即折返，包括末步接首步。令 $t=2\cos\alpha+2\cos\beta$，两角独立均匀。取 $d=(e^{\ii\alpha},e^{\ii\beta},e^{-\ii\alpha},e^{-\ii\beta})$，令 $B_{ij}=d_j\ind_{j\ne i+2\bmod4}$。展开得 $\det(I-vB)=(1-v^2)(1-tv+3v^2)$。$\operatorname{tr}B^k$ 的 Fourier 常数项计数这些游走。对四个特征值取幂得}
+\[
+ b_k=1+(-1)^k+\E p_k(t),\quad p_0=2,\quad p_1=t,\quad
+ p_k=tp_{k-1}-3p_{k-2}\quad(k\ge2).
+\]
+\bi{Odd moments vanish. Choosing the horizontal steps and then pairing opposite directions gives $\E t^{2j}=\sum_i (2j)!/(i!^2(j-i)!^2)=\binom{2j}{j}^2$. Each contour class gives at least $2k$ walks by choosing any oriented edge as start of an Euler circuit and translating to the origin. Coincidence would translate a finite nonempty edge set onto itself, forcing zero translation and the same initial edge. The number of placements through a vertex is at most $k$ and the number covering a specified cell in odd parity is $a(\gamma)\le k^2/16$. Hence the sums of $(Tq)^k$ for these two events are bounded respectively by}
+{奇数矩为零。选取水平步再配对相反方向得 $\E t^{2j}=\sum_i (2j)!/(i!^2(j-i)!^2)=\binom{2j}{j}^2$。每个轮廓平移类给出至少 $2k$ 条游走，因为任取有向首边均可走完欧拉回路，再平移到原点。如果重合，就把有限非空边集平移到自身，迫使平移为零且首边相同。通过指定顶点的放置数至多为 $k$，指定格为奇的放置数为 $a(\gamma)\le k^2/16$。所以这两种情形的 $(Tq)^k$ 之和分别不超过}
+\begin{align*}
+ A_l &\le \frac{u^4}2\sum_{k\ge1} b_k\lambda^k
+       <0.092105\,u^4 < T-1,\\
+ B_l &\le \frac{u^4}{32}\sum_{k\ge1} k b_k\lambda^k
+       <0.057859\,u^4 < u^4/17\le D_0/E_0 .
+\end{align*}
+
+\bi{For these strict inequalities compute through $k=200$ by the integer recurrence, with initial even counts $0,8,24,216,1520$ from $k=2$. Use $b_k\le4\cdot3^{k-1}$ thereafter. With $r=3\lambda$, the tails after removing $u^4$ are bounded respectively by}
+{为验证这两个严格不等式，用整数递推算至 $k=200$，从 $k=2$ 开始的偶数项依次为 $0,8,24,216,1520$。其后用 $b_k\le4\cdot3^{k-1}$。令 $r=3\lambda$，去掉 $u^4$ 后两个尾项分别至多为}
+\[
+ \frac{2r^{201}}{3(1-r)},\qquad
+ \frac{r^{201}}{24(1-r)}\left(201+\frac{r}{1-r}\right).
+\]
+\bi{On $|z|=1$ induct first on the number of available vertices in the rectangle or strict face interiors. After proving nonvanishing in the smaller faces, \eqref{eq:contour-weight} has modulus $q^k$ by conjugation. On all vertex deletions $G$ of the current grid use these same weights without recomputing any faces. By a second induction, starting with the empty graph, $\Xi(G)$ is nonzero and $|\Xi(G-v)/\Xi(G)|\le T$. Indeed splitting according to the contour through $v$ and deleting its other vertices one at a time gives}
+{在 $|z|=1$ 上，先按矩形或严格面内可用顶点数归纳。在更小的面证明非零后，由共轭性，式\eqref{eq:contour-weight}的模为 $q^k$。在当前格网的所有删点图 $G$ 上沿用这些权重，无须重新计算各面。从空图起再作一重归纳，得 $\Xi(G)$ 非零且 $|\Xi(G-v)/\Xi(G)|\le T$。事实上，按经过 $v$ 的轮廓分组，再逐个删去它的其余顶点，得}
+\[
+ \left|\frac{\Xi(G)}{\Xi(G-v)}-1\right|
+ \le\sum_{\gamma\ni v}q^k T^{|V(\gamma)|-1}\le A_l/T<1-1/T .
+\]
+\bi{In the outer induction prove also $|\partial_\theta\log P|\le ND_0$ for $z=e^{\ii\theta}$ with $N$ the cell count. The bound on the inner faces gives $|\partial_\theta z_\gamma|\le E_0a(\gamma)q^k$. The remaining sum after differentiating one weight is $\Xi(G-V(\gamma))$. The deletion ratios thus give}
+{在外层归纳中同时证明 $z=e^{\ii\theta}$ 时 $|\partial_\theta\log P|\le ND_0$，$N$ 为方格数。内层面的界给出 $|\partial_\theta z_\gamma|\le E_0a(\gamma)q^k$。对一个权求导所剩的和为 $\Xi(G-V(\gamma))$。由删点比得}
+\[
+ |\partial_\theta\log P|\le E_0\sum_\gamma a(\gamma)(Tq)^k\le NE_0 B_l\le ND_0.
+\]
+\bi{This closes both inductions with constant one in empty regions. Varying $q$ continuously from zero keeps the unit circle free of zeros. The argument principle excludes zeros throughout the disk. The maximum principle applied to $M-1=-2z\partial_z\log P/N$ proves \eqref{eq:ordered-disk}.}
+{空区域的和为一，两重归纳由此闭合。让 $q$ 从零连续增大，单位圆上一直没有零点。由辐角原理，盘内也无零点。对 $M-1=-2z\partial_z\log P/N$ 用最大模原理即得式\eqref{eq:ordered-disk}。}
+\bi{The real bulk limit on $0<z<1$ identifies every subsequential
+analytic limit on the disk. For a weak limit $\mu$ of the
+normalized torus zero measures one has}
+{在 $0<z<1$ 上的实体极限确定了盘内每个子列解析极限。若 $\mu$ 为环面归一化零点测度的弱极限，则}
+\[
+ M(z)=\int\frac{1+z e^{-\ii\theta}}{1-z e^{-\ii\theta}}\,\dd\mu(\theta).
+\]
+\bi{This follows by logarithmic differentiation on the torus.
+The series determines every Fourier coefficient, hence the
+measure uniquely. Its real part at $z=t e^{\ii\phi}$ is the
+Poisson integral of $\mu$. Integrate this real part against any
+nonnegative continuous function of $\phi$ with normalized angular
+measure. As $t\uparrow1$, the Poisson averages of the test function
+converge uniformly to that function. Both bounds therefore pass
+to the integral against $\mu$, giving absolute continuity and
+\eqref{eq:ordered-density}. Only periodic zeros were used as a
+measure on the circle.}
+{上式由环面上的对数微分得到。该级数确定所有 Fourier 系数，故唯一确定测度。在 $z=t e^{\ii\phi}$ 处取实部得到 $\mu$ 的 Poisson 积分。以归一化角测度对任意非负连续的 $\phi$ 检验函数乘此实部积分。当 $t\uparrow1$ 时，检验函数的 Poisson 平均一致趋于原函数。两侧的界因而传至关于 $\mu$ 的积分，给出绝对连续性和式\eqref{eq:ordered-density}。这里仅用周期边界的零点构造圆上测度。}
+\end{proof}
+
+\subsection{\bi{The information class and its widths}{信息类与取值宽度}}
+\bi{Fix $0<q\le2/7$, $0<X<1$, and a finite collection
+$\mathcal J$ of auxiliary responses specified below, independent
+of the order $n\ge1$. For a conjugation-symmetric probability
+$\mu$ on the circle write}
+{固定 $0<q\le2/7$、$0<X<1$ 以及下文规定的有限组辅助响应 $\mathcal J$。该组与阶数 $n\ge1$ 无关。对圆上共轭对称的概率 $\mu$ 记}
+\[
+ m_j=\int\cos(j\theta)\,\dd\mu(\theta),\qquad
+ F_\mu(z)=-\sum_{j\ge1}\frac{m_j}j z^j,\qquad
+ M_\mu(z)=1-2L F_\mu(z),\qquad L=z\partial_z.
+\]
+\bi{On the positive diameter set $p_\mu(h)=2K+h+F_\mu(e^{-2h})$.}{在正实直径上取 $p_\mu(h)=2K+h+F_\mu(e^{-2h})$。}
+\bi{Define $\mathcal C_n$ by the following simultaneous conditions.}
+{用下列同时成立的条件定义 $\mathcal C_n$。}
+\begin{enumerate}
+\item \bi{The first $n$ moments are $m_j=-j c_j(q^2)$.
+The radial values $F_\mu(1)=p(K,0)-2K$,
+$F_\mu(-1)=F_-$ and $M_\mu(1-)=M_0$ are fixed
+to their physical values.}
+{前 $n$ 个矩为 $m_j=-j c_j(q^2)$。径向值 $F_\mu(1)=p(K,0)-2K$、$F_\mu(-1)=F_-$ 和 $M_\mu(1-)=M_0$ 固定为真实值。}
+\item \bi{For all $h>0$ the function $M_\mu(e^{-2h})$ is in
+$[0,1]$, nondecreasing and concave. On the open disk impose
+$|M_\mu(z)-1|\le u^4/7$.}
+{对全部 $h>0$，函数 $M_\mu(e^{-2h})$ 取值于 $[0,1]$，非降且凹。在开盘内要求 $|M_\mu(z)-1|\le u^4/7$。}
+\item \bi{At each of finitely many fixed points
+$z_i\in(0,1)\setminus\{X\}$, $\mathcal J$ may specify true
+pressure, magnetization and finitely many field derivatives.
+At $\pm1$ one can prescribe finitely many radial derivatives
+of $F_\mu$ and $M_\mu$ wherever the true limits exist.}
+{在有限个固定点 $z_i\in(0,1)\setminus\{X\}$，$\mathcal J$ 可以指定真实的压强、磁化及有限阶场导数。在 $\pm1$ 处可给定 $F_\mu$ 和 $M_\mu$ 的有限阶径向导数中真实极限存在的各项。}
+\end{enumerate}
+
+\bi{Here $F_-,M_0$ denote the true radial values at $-1$ for $F$ and at $1$ for $M$. The former exists by \eqref{eq:ordered-density} and logarithmic integrability, the latter by monotonicity \cite{Yang,FVbook}. The physical measure satisfies these conditions by Theorem~\ref{thm:ordered-density} and the sign argument below. Width means the supremum minus the infimum over this class at $X$. Write $W_p^{\rm fix},W_M^{\rm fix}$ for these widths.}
+{这里 $F_-,M_0$ 分别是 $F$ 在 $-1$ 与 $M$ 在 $1$ 的真实径向值。前者由式\eqref{eq:ordered-density}和对数可积性存在，后者由单调性存在\cite{Yang,FVbook}。由定理\ref{thm:ordered-density}和下文的符号论证，物理测度满足全部条件。宽度指在 $X$ 处对整个类取上确界减下确界，记为 $W_p^{\rm fix},W_M^{\rm fix}$。}
+\begin{theorem}\label{thm:ordered-widths}
+\bi{As $D=n+1\to\infty$ with $q,X,\mathcal J$ fixed,}
+{固定 $q,X,\mathcal J$，当 $D=n+1\to\infty$ 时，}
+\begin{equation}\label{eq:ordered-widths}
+ W_p^{\rm fix}=\Theta(X^D/D),\qquad
+ W_M^{\rm fix}=\Theta(X^D).
+\end{equation}
+\bi{The constants may depend on all three fixed inputs.
+With the full low-temperature polynomials through order $n$,
+the temperature curve gives intervals for the true model with}
+{常数可依赖上述三个固定输入。使用至 $n$ 阶的完整低温多项式，温度曲线给出真实模型的区间，满足}
+\begin{equation}\label{eq:ordered-curve}
+ W_p^{\rm curve}\le2\atanh(\rho^D),\qquad
+ W_M^{\rm curve}\le\frac{4\rho^D}{(1+\rho^D)^2},\qquad
+ \rho=e^{-2\beta_K(h)}<X .
+\end{equation}
+\bi{Thus the respective ratios to the widths in
+\eqref{eq:ordered-widths} are $O(D(\rho/X)^D)$ and
+$O((\rho/X)^D)$. The conclusions also hold if the disk bound
+is omitted or the auxiliary equalities are relaxed to intervals
+containing their true values.}
+{因此相对于式\eqref{eq:ordered-widths}的宽度，比值依次为 $O(D(\rho/X)^D)$ 和 $O((\rho/X)^D)$。去掉圆盘界或将辅助等式放宽到含有真值的区间时，结论仍成立。}
+\end{theorem}
+
+\begin{proof}
+\bi{The elementary bound $|m_j|\le1$ gives the upper estimates}
+{由基本界 $|m_j|\le1$ 得到上界}
+\[
+ W_p^{\rm fix}\le\frac{2X^D}{D(1-X)},\qquad
+ W_M^{\rm fix}\le\frac{4X^D}{1-X}.
+\]
+\bi{For the physical model write $F,M$ for the two analytic
+functions. With $z=e^{-2h}$ the local conditional expectation
+gives $M\le\tanh(h+4K)$, and $M\ge M_0\ge1-2u^4/15>1/2$.
+We will use}
+{对真实模型以 $F,M$ 表示两个解析函数。取 $z=e^{-2h}$，局部条件期望给出 $M\le\tanh(h+4K)$，又 $M\ge M_0\ge1-2u^4/15>1/2$。下面使用}
+\begin{equation}\label{eq:ordered-sign}
+ \partial_h M\ge1-M^2\ge q^4 z,\qquad
+ -\partial_h^2 M\ge2M(1-M^2)\ge q^4 z .
+\end{equation}
+\bi{Indeed on a translation-invariant torus the first derivative
+is a sum of nonnegative covariances with the on-site value
+$1-M_N^2$. The second is a sum of nonpositive third cumulants
+by GHS \cite{GHS74}. If two indices coincide the summand is
+$-2M_N$ times the covariance with the remaining spin. If all
+coincide it is $-2M_N(1-M_N^2)$. These formulas follow by
+$\sigma_i^2=1$. Pass to the limit by local uniform convergence
+and differentiation in the open disk. Finally
+$\sech^2(h+4K)=4q^4 z/(1+q^4 z)^2\ge q^4 z$.}
+{事实上，在平移不变环面上，一阶导数为非负协方差之和，其中同点项为 $1-M_N^2$。由 GHS \cite{GHS74}，二阶导数为非正的三阶累积量之和。若两个指标相同，该项为 $-2M_N$ 乘与剩余自旋的协方差。若三个指标都相同，则为 $-2M_N(1-M_N^2)$。这些公式由 $\sigma_i^2=1$ 得到。用开盘内局部一致收敛及逐阶求导取极限。最后 $\sech^2(h+4K)=4q^4 z/(1+q^4 z)^2\ge q^4 z$。}
+
+\bi{Choose a polynomial with real coefficients}
+{选取实系数多项式}
+\[
+ R(z)=(1-z^2)^r\prod_i(z-z_i)^{k_i},\qquad r\ge3 .
+\]
+\bi{At each auxiliary point use $k_i$ strictly larger than the
+maximum prescribed pressure derivative order, counting the $j$th
+magnetic derivative as pressure order $j+1$. Use the analogous
+rule for $r$ at both endpoints. This works because $\partial_h=-2L$,
+and $L$ lowers the order of a zero by at most one. In particular
+$R(X)\ne0$. Let $\|P\|_1$ be the sum of the absolute coefficients
+of a polynomial. For $0\le j\le3$ put}
+{在每个辅助点取 $k_i$ 严格大于给定的最高压强导数阶数，其中磁化的 $j$ 阶导数计为压强的 $j+1$ 阶。在两个端点对 $r$ 用同样规则。这是因为 $\partial_h=-2L$ 且 $L$ 使零点阶数降低至多一。特别地 $R(X)\ne0$。以 $\|P\|_1$ 表示多项式的系数绝对值之和。对 $0\le j\le3$ 令}
+\begin{align}
+ A_j &= \left\|\frac{L^jR}{(1-z)^{3-j}}\right\|_1,\qquad
+ C_j=\sum_{\ell=0}^j\binom j\ell
+                 \big(\max(j-\ell-1,0)\big)!\,A_\ell,\nonumber\\
+ C &=\max\{2(\|R\|_1+\|LR\|_1),8C_2,16C_3\},
+ \qquad a=q^4/C .\label{eq:ordered-constants}
+\end{align}
+\bi{The quotients defining $A_j$ are polynomials. Write
+$P_D(z)=z^D R(z)/D$. We claim that both pairs}
+{定义 $A_j$ 所用的商都是多项式。记 $P_D(z)=z^D R(z)/D$。下面证明两对函数}
+\begin{equation}\label{eq:ordered-change}
+ F_\pm=F\pm aP_D,\qquad M_\pm=M\mp2aLP_D
+\end{equation}
+\bi{are realized in $\mathcal C_n$. The first $n$ coefficients
+are unchanged and all the prescribed supplementary values and
+derivatives agree by the multiplicities. To realize the two pairs,
+use the densities}
+{均可在 $\mathcal C_n$ 中实现。前 $n$ 个系数不变，由各零点重数可知给定的补充值和导数全部保持。为实现这两对函数，取密度}
+\[
+ g_\pm(\theta)=g_K(\theta)\mp2a\Re LP_D(e^{\ii\theta}).
+\]
+\bi{The correction has mean zero and is even. By orthogonality
+of the cosines its $j$th cosine moment for $j\ge1$ is
+$\mp a j[z^j]P_D$, exactly giving \eqref{eq:ordered-change}.
+Throughout $|z|\le1$ one has}
+{修正项的平均为零且为偶函数。由余弦正交性，对 $j\ge1$ 它的第 $j$ 个余弦矩为 $\mp a j[z^j]P_D$，恰好得到式\eqref{eq:ordered-change}。在整个 $|z|\le1$ 上有}
+\[
+ 2a|LP_D(z)|\le2a(\|R\|_1+\|LR\|_1)
+    \le q^4=(2/7)^4u^4\le u^4/105 .
+\]
+\bi{Thus $g_\pm$ are nonnegative by Theorem~\ref{thm:ordered-density},
+and $|M_\pm-1|\le u^4(2/15+1/105)=u^4/7$.
+The bounded densities integrate both endpoint logarithms.
+For instance $|1-t e^{\ii\theta}|^2\ge
+t|1-e^{\ii\theta}|^2$ bounds the negative part of the logarithm
+for $1/2<t<1$ by a constant plus an integrable logarithmic
+singularity. The same argument at $-\!1$ proves that the radial
+values agree with the log integrals.}
+{所以由定理\ref{thm:ordered-density}，$g_\pm$ 非负，且 $|M_\pm-1|\le u^4(2/15+1/105)=u^4/7$。有界密度可积两个端点对数。例如 $|1-t e^{\ii\theta}|^2\ge t|1-e^{\ii\theta}|^2$ 在 $1/2<t<1$ 时将对数负部控制在常数加一个可积的对数奇性以内。在 $-1$ 处同理，故径向值与对数积分相符。}
+
+\bi{For $0<z<1$ expand}
+{当 $0<z<1$ 时展开}
+\[
+ L^jP_D=z^D\sum_{\ell=0}^j\binom j\ell
+                         D^{j-\ell-1}L^\ell R .
+\]
+\bi{With $k=\max(j-\ell-1,0)$, we have $k\le3-\ell$ and}
+{令 $k=\max(j-\ell-1,0)$，则 $k\le3-\ell$ 且}
+\[
+ D^k(1-z)^k z^{D-1}
+ \le k!\binom{D+k-1}k(1-z)^k z^{D-1}\le k!.
+\]
+\bi{The first inequality uses
+$D^k\le D(D+1)\cdots(D+k-1)$, including the empty product.
+The second uses a single term in the expansion of
+$(z+(1-z))^{D+k-1}$. Extract $(1-z)^{3-\ell}$ from $L^\ell R$
+and bound the remaining polynomial by $A_\ell$. This proves
+$|L^jP_D|\le C_j z$. The changes of the first and second field
+derivatives of $M$ are bounded by $4a C_2 z$ and $8a C_3 z$,
+respectively. Both are at most $q^4 z/2$. By
+\eqref{eq:ordered-sign} the two signs are preserved. The endpoint
+magnetizations are $M_0$ at $h=0+$ and one at saturation.
+Monotonicity therefore gives the prescribed range.}
+{第一步用 $D^k\le D(D+1)\cdots(D+k-1)$，含空乘积。第二步用 $(z+(1-z))^{D+k-1}$ 展开中的一项。对 $L^\ell R$ 提出 $(1-z)^{3-\ell}$，其余多项式用 $A_\ell$ 控制，得 $|L^jP_D|\le C_j z$。磁化一阶和二阶场导数的变化分别由 $4a C_2 z$ 和 $8a C_3 z$ 控制，二者均至多为 $q^4 z/2$。由式\eqref{eq:ordered-sign}保持两个符号。磁化在 $h=0+$ 为 $M_0$，饱和时为一，故由单调性也满足取值范围。}
+
+\bi{Subtracting the two admissible values gives}
+{两组允许值相减得}
+\begin{align}
+ W_p^{\rm fix}&\ge 2a|R(X)|X^D/D,\nonumber\\
+ W_M^{\rm fix}&\ge 4a|R(X)+(LR)(X)/D|X^D .
+ \label{eq:ordered-lower}
+\end{align}
+\bi{For $D|R(X)|\ge2|(LR)(X)|$ the second bound is at least
+$2a|R(X)|X^D$. At any exceptional smaller $D$ giving zero one can
+use $P_{D+1}$, since the two factors cannot both vanish. This
+proves \eqref{eq:ordered-widths}. For \eqref{eq:ordered-curve}
+apply Proposition~\ref{prop:four-interval}. By \eqref{eq:tworate} we have
+$\rho<X$. The width ratios follow from
+$\atanh t\le t/(1-t^2)$ for $0\le t<1$. Relaxing the extra
+conditions keeps the witnesses and the elementary upper bounds.}
+{当 $D|R(X)|\ge2|(LR)(X)|$ 时第二个下界至少为 $2a|R(X)|X^D$。对使下界为零的较小 $D$ 可用 $P_{D+1}$，两因子不会同时消失。这证明了式\eqref{eq:ordered-widths}。式\eqref{eq:ordered-curve}用命题\ref{prop:four-interval}。由式\eqref{eq:tworate}有 $\rho<X$，再用 $\atanh t\le t/(1-t^2)$ 得宽度比。放宽条件仍保留见证与基本上界。}
+\end{proof}
+
+\subsection{\bi{Sufficient orders and a finite calculation}{充分阶数和一次有限阶计算}}\label{sec:ordered-check}
+\bi{For rational $q,X$, compute an upper bound $s$ on $\rho$ by}
+{对有理 $q,X$，按下式计算 $\rho$ 的上界 $s$，}
+\[
+ d=\frac{(1-X)^2}{4Xq^2(1-q^2)},\qquad
+ \rho=\frac{2}{2+d+\sqrt{d(4+d)}},\qquad
+ s=\frac{2}{2+d+2^{-44}\lfloor2^{44}\sqrt{d(4+d)}\rfloor}.
+\]
+\bi{Indeed $\rho+\rho^{-1}=2+4\sinh^2\beta_K(h)=2+d$, and
+$\rho$ is the smaller root. The floor uses the integer square
+root of $\lfloor2^{88}d(4+d)\rfloor$. For $D\ge2$, the following
+conditions suffice for both widths in \eqref{eq:ordered-curve}
+to be strictly smaller than the lower bounds
+\eqref{eq:ordered-lower} at this and every larger order,}
+{事实上 $\rho+\rho^{-1}=2+4\sinh^2\beta_K(h)=2+d$，取较小根即为 $\rho$。取整可用 $\lfloor2^{88}d(4+d)\rfloor$ 的整数平方根。对 $D\ge2$，下列条件足以使式\eqref{eq:ordered-curve}的两个宽度在该阶和全部更高阶严格小于式\eqref{eq:ordered-lower}的下界，}
+\begin{equation}\label{eq:ordered-test}
+ D|R(X)|\ge2|(LR)(X)|,\quad
+ (D+1)s\le DX,\quad
+ D(s/X)^D<a|R(X)|(1-s^{2D}).
+\end{equation}
+\bi{The first two conditions persist. The second makes
+$D(s/X)^D$ nonincreasing, and the last right hand side increases.
+For pressure use $2\atanh(\rho^D)\le2s^D/(1-s^{2D})$.
+For magnetization the upper bound is at most $4s^D$,
+strictly below $2a|R(X)|X^D$ by the last condition and $D\ge2$.}
+{前两个条件持续成立。第二个条件使 $D(s/X)^D$ 非增，最后一个条件的右端递增。对压强用 $2\atanh(\rho^D)\le2s^D/(1-s^{2D})$。磁化上界至多为 $4s^D$，由最后一个条件及 $D\ge2$ 知它严格小于 $2a|R(X)|X^D$。}
+
+\bi{For $R=(1-z^2)^3$ the three entries in the maximum of
+\eqref{eq:ordered-constants} are $64,1216,12928$. The following
+values of $n=D-1$ pass \eqref{eq:ordered-test}.}
+{取 $R=(1-z^2)^3$ 时，式\eqref{eq:ordered-constants}中取最大值的三项依次为 $64,1216,12928$。下列 $n=D-1$ 通过式\eqref{eq:ordered-test}的检验。}
+\[
+\begin{array}{c|ccccc}
+ q & 1/17 & 1/4 & 2/7 & 2/7 & 2/7\\
+ X & 121/289 & 1/4 & 1/2 & 9/10 & 49/50\\ \hline
+ n & 7 & 17 & 36 & 289 & 1900
+\end{array}
+\]
+\bi{At $q=X=1/4$ include pressure and magnetization at
+$z_1=1/5,z_2=3/8$. Multiplying $R$ by
+$(z-z_1)^2(z-z_2)^2$ gives sufficient order 29.
+The program \path{scripts/ordered_moments.py} doubles the trial
+order until the conditions hold and bisects by their monotonicity.
+These are sufficient orders. In particular the entries 289 and
+1900 require no coefficient generation to those orders.}
+{在 $q=X=1/4$ 处另给 $z_1=1/5,z_2=3/8$ 的压强与磁化。将 $R$ 乘以 $(z-z_1)^2(z-z_2)^2$ 后，充分阶数为 29。程序 \path{scripts/ordered_moments.py} 倍增试探阶数到条件成立，再利用单调性二分。这些是充分阶数。特别地，表中的 289 和 1900 无需实际生成到相应阶数的系数。}
+
+\bi{For $K=h=\log2$ the same $q=X=1/4$ applies.
+With no additional field values at $n=20$, exact rational
+comparisons give}
+{在 $K=h=\log2$ 时仍有 $q=X=1/4$。不加其他场值，取 $n=20$，用有理数精确比较得到}
+\[
+\begin{array}{c|cc}
+ &W^{\rm fix}&W^{\rm curve}\\ \hline
+ p&>5.39\cdot10^{-21}&<1.04\cdot10^{-22}\\
+ M&>2.22\cdot10^{-19}&<2.08\cdot10^{-22}
+\end{array}
+\]
+
+\bi{For direct evaluation, use $w=1/2$. Bracket $b$ with two rationals of denominator at most $2^{54}$ by continued fractions, verifying $Y(w)$ on both sides of $1/16$. The larger $Y$ gives both lower endpoints by ferromagnetic monotonicity. Intersect the bounds from $R$ and $R_2$ without removing atoms. The code encloses Schur parameters by directed dyadic interval arithmetic, doubling precision until positive lower ends and relative widths below $2^{-126}$ are certified. In \eqref{eq:temp-reverse} use all lower and all upper ends separately by monotonicity. Bound the pressure logarithm with 135-bit working precision. The resulting outer bounds are}
+{直接计算取 $w=1/2$，用连分数找到两个分母至多 $2^{54}$ 的有理数包围 $b$，检查对应的 $Y(w)$ 分处 $1/16$ 两侧。由铁磁单调性，较大的 $Y$ 提供两个下端。对 $R,R_2$ 均不扣除原子并将界取交。程序用有向二进区间算术包围 Schur 参数，倍增精度直至下端为正且相对宽度至多 $2^{-126}$。由单调性，在式\eqref{eq:temp-reverse}中分别用全部下端和全部上端。压强对数采用 135 位工作精度。所得外包围为}
+\begin{align*}
+ 2.0804475576401501518510347&<p<2.0804475576401501518510394,\\
+ 0.9979261621991307880778698&<M<0.9979261621991307880778892.
+\end{align*}
+\bi{The four tests in \path{scripts/test_ordered_moments.py}
+also count the walks directly through length 24. They fix the
+first step east, propagate position and last direction without
+immediate reversal, exclude final west steps on return and
+multiply by four. The calculation of the sufficient orders
+checks the preceding order against the same criterion. Failure
+of that criterion need not imply failure of separation.}
+{在 \path{scripts/test_ordered_moments.py} 的四项测试中，还直接计数至长度 24。首步固定向东，记录位置与末步方向，逐步延伸时排除立即折返，回到原点时排除末步向西，再乘以四。充分阶数的计算也用同一判据核验了前一阶。不满足该判据并不意味着无法分离。}
+
+\bi{Theorem~\ref{thm:ordered-widths} compares information retained
+from the same counting order. Proposition~\ref{prop:recover-hot}
+recovers the fixed-temperature moments from the full cold
+polynomials. The converse is not assumed. A method reading the
+full polynomials or using additional spin constraints need not
+obey the lower bounds for $\mathcal C_n$.}
+{定理\ref{thm:ordered-widths}比较在相同计数阶数下保留的信息。命题\ref{prop:recover-hot}可从完整冷端多项式恢复固定温度矩。读取完整多项式或使用额外自旋约束的方法不受 $\mathcal C_n$ 的下界限制。}

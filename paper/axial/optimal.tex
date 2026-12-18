@@ -1,0 +1,61 @@
+\section{\bi{Which curves attain the smallest factor?}{哪些曲线达到最小因子？}}
+\bi{Let $s,J$ be analytic in $\tau\in\D$, the open unit disk. At a specified $\tau_*$ impose $s=X,\ J=XY_y$. In \eqref{eq:axial-poly} replace $s,J_b(s)$ by $s(\tau),J(\tau)$. The vertical direction is periodic. Allow ordinary ferromagnetic horizontal edges, each with disagreement weight $e^{-2K_e}$, including the family of isolated vertical cycles of all lengths $m\ge3$. A curve is admissible if every such sum is nonzero at every $\tau$ with all probes equal to any $z\in\D$. No division by $s$ is assumed.}
+{令 $s,J$ 是开单位盘 $\tau\in\D$ 内的解析函数，在指定 $\tau_*$ 处满足 $s=X,\ J=XY_y$。把式\eqref{eq:axial-poly}中的 $s,J_b(s)$ 换成 $s(\tau),J(\tau)$。竖向周期，允许加普通铁磁横键，每条异号权重 $e^{-2K_e}$。模型族包含所有周长 $m\ge3$ 的孤立竖圈。若对每个 $\tau$，全部探针同取任意 $z\in\D$ 时每个这样的和均非零，就称曲线可行。无须除以 $s$。}
+\begin{theorem}\label{thm:admit}
+\bi{Admissibility is equivalent to $|\alpha|,|\beta|\le1$ throughout the disk for the unordered pair}
+{曲线可行当且仅当下列无序二根在全盘满足 $|\alpha|,|\beta|\le1$}
+\begin{equation}\label{eq:pair}
+ \alpha+\beta=2(2J-s),\qquad \alpha\beta=s^2 .
+\end{equation}
+\bi{It implies nonvanishing for arbitrary individual probes in $\D$.}
+{此时各探针在 $\D$ 中独立选取也无零点。}
+\end{theorem}
+\begin{proof}
+\bi{On the isolated cycle use $T=\left(\begin{smallmatrix}1&Jz\\1&sz\end{smallmatrix}\right)$ as every run has a unique start unless the column is constant. Its trace power is the sum. Compare the chain discriminant in \cite[Sec.~III]{MSfield}. At any zero of}
+{在孤立圈上用 $T=\left(\begin{smallmatrix}1&Jz\\1&sz\end{smallmatrix}\right)$，因为非常值列的每段都有唯一的起点。其 $m$ 次幂的迹就是所求的和。链的判别式可参见\cite[第 III 节]{MSfield}。考虑下式的零点}
+\[
+ D_m(z)=(1+sz)^2-4(s-J)z\cos^2(\pi/(2m)).
+\]
+\bi{If $\det T\ne0$ the ratio of eigenvalues is $e^{\pm\ii\pi/m}$, so $\operatorname{tr} T^m=0$. If $\det T=0$ both roots vanish. Hence each $D_m$ omits zero on $\D$. Since $D_m(0)=1$, Hurwitz gives the same conclusion for the limit $(1+\alpha z)(1+\beta z)$. This proves necessity.}
+{若 $\det T\ne0$，特征值之比为 $e^{\pm\ii\pi/m}$，故 $\operatorname{tr}T^m=0$。若 $\det T=0$，两根均为零。于是各 $D_m$ 在 $\D$ 中无零点。因 $D_m(0)=1$，Hurwitz 定理给出极限 $(1+\alpha z)(1+\beta z)$ 也无零点，必要性得证。}
+
+\bi{Conversely, choose $g^2=J,\ \ell^2=s-J$ at the point in question. The normal matrix $O=\left(\begin{smallmatrix}g&\ell\\-\ell&g\end{smallmatrix}\right)$ has eigenvalues $g\pm\ii\ell$ whose squares are \eqref{eq:pair}, so its norm is at most one. Thus}
+{反之，在所考察点选 $g^2=J,\ \ell^2=s-J$。正规矩阵 $O=\left(\begin{smallmatrix}g&\ell\\-\ell&g\end{smallmatrix}\right)$ 的特征值为 $g\pm\ii\ell$，平方为式\eqref{eq:pair}中的两根，故其范数至多为一。从而}
+\[
+ \det(I+\operatorname{diag}(x,y)O)=1+g(x+y)+sxy\ne0\quad (|x|,|y|<1).
+\]
+\bi{Use this factor on each vertical edge and the case $s=1,\ g=e^{-2K_e}$ on horizontal edges. Multiply with separate variables on half edges. At a common site replace $A+Bx+Cy+Dxy$ by $A+Dz$. For fixed other variables the diagonal $x=y=t$ has no zero in $\D$. Its constant term is nonzero and the product of its roots gives $|D|\le|A|$ (immediate for $D=0$). Thus this contraction preserves nonvanishing. Iterating forces equal labels on all half edges at each site and leaves one probe per occupied site. There are $a-d_y$ negative-negative vertical edges and $2d_y$ mixed edges. This gives the asserted weights.}
+{竖键用这个因子，横键用 $s=1,\ g=e^{-2K_e}$ 的情形。各半边取独立变量相乘。同一格点处将 $A+Bx+Cy+Dxy$ 换成 $A+Dz$。固定其余变量后，对角线 $x=y=t$ 上的多项式在 $\D$ 无零。常数项非零，由根的乘积得 $|D|\le|A|$，$D=0$ 时显然成立。故这种收缩保持非零性。反复收缩使每点的所有半边标签相同，每个占据点留下一个探针。竖向双负键有 $a-d_y$ 条，异号键有 $2d_y$ 条，正好给出所需权重。}
+\end{proof}
+\begin{theorem}\label{thm:optimal}
+\bi{On any admissible curve choose a finite list of zeros $a_j$ of $J(s-J)$ in $\D$, counted up to their orders in the product. Then}
+{在任意可行曲线上，取 $J(s-J)$ 在 $\D$ 内的有限列零点 $a_j$，每点至多按其在乘积中的阶数计。则}
+\begin{equation}\label{eq:minimizer}
+ \prod_j\left|\frac{\tau_*-a_j}{1-\bar a_j\tau_*}\right|\ge\rho_y .
+\end{equation}
+\bi{Equality holds precisely when the entire divisor in the open disk is used, $s$ is a finite Blaschke product and}
+{等号当且仅当取齐开盘内的全部零点和重数，$s$ 为有限 Blaschke 乘积且}
+\begin{equation}\label{eq:unique}
+ 2J-s=b(1+s^2)/(1+b^2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Set $\phi(v)=(v-b)/(1-bv)$. The symmetric expression below is single valued even at a collision of the roots. For related multiplicities on the symmetrized bidisk see \cite{ALYroyal}.}
+{令 $\phi(v)=(v-b)/(1-bv)$。下列对称表达式在两根相遇处仍为单值。对称双圆盘上相应的重数见\cite{ALYroyal}。}
+\[
+ Q=-\tfrac14(\phi(\alpha)-\phi(\beta))^2
+ =\frac{4(1-b^2)^2J(s-J)}{[1-2b(2J-s)+b^2s^2]^2}.
+\]
+\bi{The bracket is $(1-b\alpha)(1-b\beta)\ne0$ by Theorem~\ref{thm:admit}. Thus $Q$ is analytic, $|Q|\le1$, and its zeros carry exactly the stated multiplicities. At the target the transformed roots sum to zero by \eqref{eq:axial-map}, so their product is $Q(\tau_*)=\rho_y$. Dividing by the selected Blaschke factors preserves the unit bound by Schwarz's lemma, which proves \eqref{eq:minimizer}.}
+{由定理\ref{thm:admit}，方括号为 $(1-b\alpha)(1-b\beta)\ne0$。故 $Q$ 解析，$|Q|\le1$，零点恰有指定重数。在目标点由式\eqref{eq:axial-map}可知变换后的两根之和为零，其积为 $Q(\tau_*)=\rho_y$。由 Schwarz 引理，除去所取的 Blaschke 因子仍保留单位界，即得式\eqref{eq:minimizer}。}
+
+\bi{In equality the quotient is a unimodular constant by the maximum principle. All zeros were used and $|Q|\to1$ uniformly as $|\tau|\to1$. The parallelogram identity gives}
+{取等时，由最大模原理，商为模一常数。全部零点已取齐，且 $|\tau|\to1$ 时 $|Q|$ 一致趋于一。平行四边形等式给出}
+\[
+ |\phi(\alpha)+\phi(\beta)|^2\le4(1-|Q|).
+\]
+\bi{The sum is analytic by symmetry and hence identically zero. Clearing its denominator gives \eqref{eq:unique}, whence $Q=\phi(\alpha)\phi(\beta)=T_b(s)$. Thus $|s|\to1$ uniformly at the boundary as well. It has finitely many zeros, and dividing them out by Blaschke factors gives a zero-free function. Applying the maximum principle to it and its reciprocal gives a constant of modulus one. Conversely, for such $s$ and \eqref{eq:unique}, the denominator before squaring in $Q$ is $(1-b^2)(1-b^2s^2)/(1+b^2)\ne0$. The transformed roots are opposite with product $T_b(s)$ of modulus less than one. Both original roots lie in the disk. The finite Blaschke product $T_b(s)$ gives equality when all its zeros are taken.}
+{该和由对称性解析，故恒为零。清去分母得到式\eqref{eq:unique}，从而 $Q=\phi(\alpha)\phi(\beta)=T_b(s)$。边界上 $|s|$ 也一致趋于一。它只有有限个零点，用 Blaschke 因子除去后得到无零函数。对它和倒数分别用最大模原理，得到模一常数。反之，若 $s$ 为这样的乘积且满足式\eqref{eq:unique}，则 $Q$ 分母平方前为 $(1-b^2)(1-b^2s^2)/(1+b^2)\ne0$。变换后的两根互为相反数，其积 $T_b(s)$ 的模小于一。原根都在盘内。有限 Blaschke 乘积 $T_b(s)$ 取齐零点时给出等号。}
+\end{proof}
+\bi{Taking $s=\tau$ realizes the two nodes in Theorem~\ref{thm:axial-disk}. Repeating a list $D$ times raises its product to power $D$. This constrains the geometric factor only. It gives no lower bound on actual Ising errors, on how much independent information a repeated node supplies, or on methods testing a fixed nonzero horizontal coupling alone.}
+{取 $s=\tau$ 即实现定理\ref{thm:axial-disk}中的两个节点。将节点列重复 $D$ 次使乘积取 $D$ 次幂。结论只约束这个几何因子。它不给出 Ising 实际误差、重复节点独立信息量或仅检验某个固定非零横向耦合的方法的下界。}
