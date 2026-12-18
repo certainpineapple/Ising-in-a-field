@@ -1,0 +1,282 @@
+\section{\bi{A complex temperature disk uniform down to zero real field}{直到实零场的一致复温度圆盘}}\label{sec:wall-analytic}
+
+\bi{Fix the real activity $0\le X\le1$ and allow the
+unequal-spin edge weight $q$ to be complex. For a finite
+rectangle $D$ write $P_D^+(q,X)$ for \eqref{eq:poly}
+with all activities $X$, and
+$P_D^-(q,X)=X^{|D|}P_D^+(q,1/X)$ for the opposite
+boundary, interpreted as a polynomial also at zero.
+We use the distinction between small and large contours
+from Pirogov--Sinai theory, for which see
+\cite[Sec.~4]{BBCK}. The constants and comparisons
+below are for this square-lattice geometry.}
+{固定实活度 $0\le X\le1$，允许异号键权 $q$ 为复数。对有限矩形 $D$，记 $P_D^+(q,X)$ 为式\eqref{eq:poly}中活度均取 $X$ 的结果，反向边界对应 $P_D^-(q,X)=X^{|D|}P_D^+(q,1/X)$，在零点也按多项式理解。这里使用 Pirogov--Sinai 理论区分小轮廓与大轮廓的思路，见\cite[第 4 节]{BBCK}。下文的常数和比较针对本方格几何。}
+
+\begin{theorem}\label{thm:wall-disk}
+\bi{Let $Q=7/25$, $C=3/250$. For $|q|\le Q$, with
+logarithm equal to zero at $q=0$,}
+{令 $Q=7/25$、$C=3/250$。当 $|q|\le Q$ 时，对数支在 $q=0$ 取零，有}
+\begin{equation}\label{eq:wall-disk}
+ P_D^+\ne0,\qquad |P_D^-|\le |P_D^+|,\qquad
+ |\log P_D^+|\le C|D|.
+\end{equation}
+\bi{On the infinite plane, for real $0<q<Q$ and
+$h\ge0$,}
+{在无限平面上，对实 $0<q<Q$ 和 $h\ge0$，}
+\[
+ p=2K+h+\sum_{m\ge2}q^{2m}L_m(X),\qquad
+ \deg L_m\le\lfloor m^2/4\rfloor.
+\]
+\bi{If $p_N$ ends at $m=N$, then for $N\ge1$ and
+integers $j\ge0$ with right derivatives at zero,}
+{若 $p_N$ 截至 $m=N$，则对 $N\ge1$ 和整数 $j\ge0$，在零点使用右导数，有}
+\begin{equation}\label{eq:wall-tail}
+ \sup_{h\ge0}|\partial_h^j(p-p_N)|
+ \le\frac{C}{4^j}\sum_{m>N}m^{4j}(q/Q)^{2m}.
+\end{equation}
+\end{theorem}
+
+\subsection{\bi{A local deletion bound}{局部删点界}}
+\bi{Use the even connected contours of Section~\ref{sec:contours},
+including their degree-four vertices. Write $l$ for
+the length, $d(\gamma)$ for the sum of width and height
+of the bounding rectangle, and $I(\gamma)$ for the
+cells of all bounded faces, even as well as odd.
+As in \eqref{eq:contour-area},}
+{采用第\ref{sec:contours}节的偶度连通轮廓，保留四价顶点。以 $l$ 表示长度，$d(\gamma)$ 表示外接矩形宽高之和，$I(\gamma)$ 表示所有有界面的方格，奇面和偶面都计入。如式\eqref{eq:contour-area}，}
+\[
+ |V(\gamma)|\le l,\qquad 2d(\gamma)\le l,\qquad
+ |I(\gamma)|\le d(\gamma)^2/4\le d(\gamma)l/8\le l^2/16 .
+\]
+\bi{The inductive regions are the original rectangle
+and bounded faces of a contour, with every vertex of
+an inner contour required to be strictly in the face.
+Count all cells of the face even where these restrictions
+force the spin. For a region $\Omega$ and real $y>0$
+define $P_\Omega^-(q,y)=y^{|\Omega|}P_\Omega^+(q,1/y)$
+with identical restrictions in both sums. Give each
+permitted contour the weight}
+{归纳区域为原矩形和轮廓的有界面，内轮廓的每个顶点须严格位于该面内部。面内所有方格均计数，即使部分自旋由这些限制固定。对区域 $\Omega$ 和实 $y>0$ 定义 $P_\Omega^-(q,y)=y^{|\Omega|}P_\Omega^+(q,1/y)$，两种和均用相同限制。给每条允许的轮廓权}
+\begin{equation}\label{eq:wall-weight}
+ z_\gamma=q^l\prod_{F\ {\rm odd}}P_F^-(q,y)/P_F^+(q,y).
+\end{equation}
+\bi{By the outermost decomposition proving
+\eqref{eq:contour-weight}, the sum $\Xi$ of products
+over vertex-disjoint families equals $P_\Omega^+$ once
+the inner denominators are nonzero. Summing within
+an odd face supplies $P_F^+$, which cancels its
+denominator in the outer weight and leaves $P_F^-$.
+The argument also works when all sums use the small
+contours specified below.}
+{由式\eqref{eq:contour-weight}所用的最外层分解，只要内层分母非零，对顶点不交族的乘积求和 $\Xi$ 就等于 $P_\Omega^+$。在奇面中求和给出 $P_F^+$，与外轮廓权中的分母抵消，留下 $P_F^-$。所有和都只用下文小轮廓时，论证仍成立。}
+
+\bi{Let $b_l$ be the cyclically nonbacktracking return
+count of \eqref{eq:area-trace} at unit flux and
+$H_l=b_l/(2l)$. This bounds the number of contour
+shapes up to translation by choosing an Euler circuit
+and each possible oriented first edge. Each shape
+can cover a specified vertex in at most $l$ ways.
+For fixed weights, assume}
+{令 $b_l$ 为式\eqref{eq:area-trace}在磁通权一时首尾也禁止回头的闭游走数，$H_l=b_l/(2l)$。选取欧拉回路及全部有向首边即知它界定了平移等价下的形状数。每种形状盖住指定顶点的放置数至多为 $l$。固定权重，设}
+\begin{equation}\label{eq:wall-delete}
+ \sum_l l H_l\lambda^l\le T-1,\qquad
+ |z_\gamma|T^l\le\lambda^l,\qquad T>1 .
+\end{equation}
+\bi{Then any subfamily, with any vertices excluded,
+has nonzero sum, and deleting one more vertex multiplies
+its modulus by at most $T$. Induct on the available
+vertices starting at the empty graph. Divide by the
+sum omitting the chosen vertex. The term with no
+cover is one. Each contour covering the vertex costs
+at most $|z_\gamma|T^{l-1}$ by the induction hypothesis
+at the remaining vertices of the contour. The total
+correction has modulus at most $(T-1)/T$, proving
+both assertions. Differentiating in an independent
+weight deletes its full vertex set, so}
+{则任何子族即使禁用任意一些顶点，所得和也非零，且再删一个顶点使模至多乘 $T$。从空图起按可用顶点数归纳。除以去掉所选顶点的和以后，无覆盖项为一。每个覆盖该点的轮廓由对其余顶点应用归纳假设至多耗费 $|z_\gamma|T^{l-1}$。故总修正模至多为 $(T-1)/T$，两个断言均得证。对独立权变量微分相当于删去其全部顶点，故}
+\[
+ |\partial_{z_\gamma}\log\Xi|\le T^l .
+\]
+\bi{Turning off a collection of weights along straight
+segments therefore changes the continuous logarithm
+by at most the sum of their $\lambda^l$. In deletion
+and interpolation here the other weights remain fixed.}
+{沿直线段将一组权变到零，连续对数的变化因此至多为这些轮廓的 $\lambda^l$ 之和。此处删点及插值均保持其他权重不变。}
+
+\subsection{\bi{Real interpolation for the restricted sum}{受限和的实变量插值}}
+\bi{For $X=e^{-2h}>0$ classify a contour as small
+when $h d(\gamma)\le\delta_0=3/50$ and large otherwise.
+Keep this classification fixed as $y$ varies over
+$[X,1/X]$. A contour inside a small one is small by
+the bounding rectangles. Write $P_{\Omega,\rm s}^\pm$
+for the sums using only small contours. Allow holes
+consisting of all the bounded faces of disjoint
+nonnested large contours, forbidding their wall
+vertices. A small contour cannot enclose any of those
+walls or cross them. Its filled interior thus stays
+in the remaining region, and the preceding decomposition
+still applies. Put}
+{对 $X=e^{-2h}>0$，满足 $h d(\gamma)\le\delta_0=3/50$ 的称为小轮廓，其余称为大轮廓。在 $y$ 于 $[X,1/X]$ 变化时保持此分类不变。由外接矩形可知，小轮廓内部的轮廓一定小。以 $P_{\Omega,\rm s}^\pm$ 表示只用小轮廓的和。允许挖去互不相交且不嵌套的大轮廓的全部有界面，并禁用它们的墙顶点。小轮廓既不能围住这些墙，也不能跨过它们。因此它的填充内部仍在剩余区域内，前面的分解仍成立。置}
+\[
+ D_0=1/15,\qquad E=1+2D_0,\qquad T_0=35/32,\qquad \lambda_0=5/16 .
+\]
+\bi{For $|q|\le Q$ we claim}
+{对 $|q|\le Q$，断言}
+\begin{equation}\label{eq:wall-small}
+ P_{\Omega,\rm s}^+(q,y)\ne0,\qquad
+ |y\partial_y\log P_{\Omega,\rm s}^+(q,y)|\le D_0|\Omega|.
+\end{equation}
+\bi{Induct on the available vertices. Without contours
+the plus sum is one. For every odd inner face integrate
+the inductive derivative bound along the real segment
+in $\log y$ between $y$ and $1/y$. In
+$P_{F,\rm s}^-/P_{F,\rm s}^+$ the explicit power of
+$y$ contributes at most $|\log y|\,|F|$ to the log
+modulus and the quotient of the two plus sums contributes
+at most $2D_0|\log y|\,|F|$. Differentiating gives the
+same factor $E|F|$ without $|\log y|$. Therefore}
+{按可用顶点数归纳。没有轮廓时正背景和为一。对每个内层奇面，沿连接 $y$ 和 $1/y$ 的实对数区间积分归纳所得导数界。在 $P_{F,\rm s}^-/P_{F,\rm s}^+$ 的对数模中，显式的 $y$ 幂贡献至多 $|\log y|\,|F|$，两个正背景和之比贡献至多 $2D_0|\log y|\,|F|$。微分则给出同一因子 $E|F|$ 而无 $|\log y|$。故}
+\[
+ |z_\gamma|\le Q^l e^{2h E|I(\gamma)|}
+          \le (Qe^{E\delta_0/4})^l,\qquad
+ |y\partial_y z_\gamma|\le E |I(\gamma)|\,|z_\gamma|.
+\]
+\bi{Now $QT_0 e^{E\delta_0/4}\le QT_0/(1-E\delta_0/4)
+<\lambda_0$. The bounds in Appendix~\ref{app:wall-analytic}
+verify \eqref{eq:wall-delete} for $T_0,\lambda_0$ and
+$\sum_l(l^2/16)H_l\lambda_0^l<D_0/E$. Marking one
+interior cell of each shape gives at most $|\Omega|$
+placements. Differentiate $\log\Xi$ by the chain rule
+and use the weight derivative estimate. The resulting
+sum is at most $E|\Omega|\sum_l(l^2/16)H_l\lambda_0^l$,
+proving \eqref{eq:wall-small}. Integrate once more
+between $X$ and $1/X$, now retaining the sign of
+$\log X$ in the explicit power. This yields}
+{现在 $QT_0 e^{E\delta_0/4}\le QT_0/(1-E\delta_0/4)<\lambda_0$。附录\ref{app:wall-analytic}中的界验证了 $T_0,\lambda_0$ 满足式\eqref{eq:wall-delete}，并且 $\sum_l(l^2/16)H_l\lambda_0^l<D_0/E$。每种形状标记一个内部方格可知至多有 $|\Omega|$ 个放置。对 $\log\Xi$ 用链式法则及权导数界，和至多为 $E|\Omega|\sum_l(l^2/16)H_l\lambda_0^l$，式\eqref{eq:wall-small}得证。在 $X$ 与 $1/X$ 之间再积分一次，这次保留显式幂中 $\log X$ 的符号，得到}
+\begin{equation}\label{eq:wall-bias}
+ |P_{\Omega,\rm s}^-(q,X)/P_{\Omega,\rm s}^+(q,X)|
+ \le e^{-2h(1-2D_0)|\Omega|}.
+\end{equation}
+
+\subsection{\bi{Restoring all contours}{恢复全部轮廓}}
+\bi{For the full sums at $X$ use a second induction on
+available vertices, with the empty case
+$P^+=1$, $P^-=X^{|\Omega|}$. Suppose
+\eqref{eq:wall-disk} holds on all proper inner faces.
+Then $|z_\gamma|\le Q^l$ by \eqref{eq:wall-weight}.
+Use $T=53/50$, $\lambda=297/1000>QT$. The bounds
+in Appendix~\ref{app:wall-analytic} imply
+\eqref{eq:wall-delete} and $\sum_l H_l\lambda^l<C$.
+Thus $P_\Omega^+\ne0$ and integration from all weights
+zero gives}
+{对 $X$ 下的完整和再作一次按可用顶点数的归纳，无轮廓时 $P^+=1$、$P^-=X^{|\Omega|}$。假设式\eqref{eq:wall-disk}已在所有真内面上成立，则式\eqref{eq:wall-weight}给出 $|z_\gamma|\le Q^l$。取 $T=53/50$、$\lambda=297/1000>QT$。附录\ref{app:wall-analytic}中的界给出式\eqref{eq:wall-delete}及 $\sum_l H_l\lambda^l<C$。因而 $P_\Omega^+\ne0$，从全部权为零处积分得}
+\[
+ |\log P_\Omega^+|\le|\Omega|\sum_l H_l\lambda^l<C|\Omega|
+\]
+\bi{for nonempty $\Omega$. The integrated logarithm
+is continuous in $q$ and vanishes at zero, fixing the
+branch. At $h=0$ both boundary sums agree. Suppose
+$h>0$ and put}
+{其中 $\Omega$ 非空。所得对数关于 $q$ 连续且在原点消失，故分支确定。$h=0$ 时两个边界的和相等。以下设 $h>0$，置}
+\[
+ m=\max(2,\lfloor\delta_0/h\rfloor+1),\qquad
+ G_m=\sum_{l\ge2m}H_l\lambda^l,\qquad
+ V_m=\sum_{l\ge2m}(l^2/16)H_l\lambda^l.
+\]
+\bi{Every large contour has $d(\gamma)\ge m$, hence
+$l\ge2m$. In the minus sum group by the collection
+$\Gamma$ of outermost large contours. They cannot lie
+inside small ones. Delete all their bounded faces to
+leave a region $E_\Gamma$, forbidding their wall
+vertices. The exterior contains only small contours.
+Inside each bounded face use the full sum with the
+background determined by crossing parity. By
+\eqref{eq:wall-bias} and the induction hypothesis,
+the absolute contribution, with
+$L=\sum_{\gamma\in\Gamma}l(\gamma)$, is at most}
+{每个大轮廓均有 $d(\gamma)\ge m$，故 $l\ge2m$。在负背景和中按最外层大轮廓组 $\Gamma$ 分组，它们不可能处于小轮廓内部。删去其所有有界面，留下区域 $E_\Gamma$，并禁用各墙顶点。外部只有小轮廓。在每个有界面内按穿越奇偶确定背景，使用完整的和。由式\eqref{eq:wall-bias}与归纳假设，记 $L=\sum_{\gamma\in\Gamma}l(\gamma)$，此项贡献的模至多为}
+\[
+ |q|^L e^{-2h(1-2D_0)|E_\Gamma|}
+       |P_{E_\Gamma,\rm s}^+|\prod_F |P_F^+| .
+\]
+\bi{To compare the last factors to $P_\Omega^+$, first
+delete all wall vertices of $\Gamma$ from the full
+plus sum with the independent weights fixed. This
+costs at most $T^L$ in modulus. Each remaining contour
+lies wholly in a bounded face or in the exterior, so
+the inner factors are exactly $P_F^+$. The exterior
+still allows large contours enclosing holes. Turn
+off every exterior large contour before identifying
+its sum with $P_{E_\Gamma,\rm s}^+$. For a fixed
+shape mark an edge on the boundary of its unbounded
+face and the adjacent cell on its inner side. Neither
+endpoint lies on a deleted wall. The interior of that
+cell is connected to the edge midpoint without
+crossing a wall, so the cell belongs to $E_\Gamma$
+even if a hole is enclosed farther inside. Thus
+there are at most $|E_\Gamma|$ placements per shape
+and the removal costs at most $\exp(G_m|E_\Gamma|)$.
+After removal, small contours have exactly their
+restricted weights since they can contain only small
+contours. The contribution divided by $|P_\Omega^+|$
+is therefore at most}
+{为将最后几个因子与 $P_\Omega^+$ 比较，先在完整正背景和中保持独立权不变，删掉 $\Gamma$ 的全部墙顶点，模至多乘 $T^L$。留下的每条轮廓全在某个有界面内或全在外部，故内面因子恰为 $P_F^+$。外部仍允许包围孔洞的大轮廓，须先将外部大轮廓的权全部变到零，才能将该和认作 $P_{E_\Gamma,\rm s}^+$。对每种形状固定其无界面边界上的一条边，标记其内侧紧邻的方格。边的两个端点均不在已删的墙上。该方格内部可不跨墙地连到边中点，故即使更深处包有孔洞，这个方格仍属于 $E_\Gamma$。于是每种形状至多有 $|E_\Gamma|$ 个放置，删除代价至多为 $\exp(G_m|E_\Gamma|)$。删除后小轮廓的权恰为受限权，因为其内部只能含小轮廓。所以此项贡献除以 $|P_\Omega^+|$ 后至多为}
+\[
+ \lambda^L x^{|E_\Gamma|},\qquad
+ x=\exp\big(-2h(1-2D_0)+G_m\big).
+\]
+\bi{Sum this bound over a larger class of placements,
+requiring only disjoint cell sets $I(\gamma)$, keeping
+different contours distinct and weighting each unused
+cell by $x$. A given cell is covered by at most
+$|I(\gamma)|$ translates of a shape. The total
+covering weight is therefore at most $V_m$.
+Induct on the number of cells, either leaving the
+chosen cell unused or selecting the contour covering
+it and removing that entire filled set. The empty
+placement on no cells has weight one, and
+the inductive step costs at most $x+V_m$. By
+Appendix~\ref{app:wall-analytic}, $V_m<1$ and}
+{对更大的放置类求和，只要求各 $I(\gamma)$ 的方格集互不相交，保留不同轮廓的区别，对每个未覆盖方格赋权 $x$。给定方格至多由某种形状的 $|I(\gamma)|$ 个平移覆盖，故覆盖总权至多为 $V_m$。按方格数归纳，或不覆盖指定方格，或选一个覆盖它的轮廓并移除该整个填充集。没有方格时空放置权为一，归纳一步至多付出 $x+V_m$。由附录\ref{app:wall-analytic}得 $V_m<1$，且}
+\[
+ m\left(G_m+\frac{V_m}{1-V_m}\right)
+ <9/100<2(1-2D_0)\delta_0 .
+\]
+\bi{Since $mh>\delta_0$ and $-\log(1-V_m)\le
+V_m/(1-V_m)$, this gives $x\le1-V_m$.
+The total is at most one, completing the boundary
+comparison and the induction. At $X=0$, $P^+=1$
+and the comparison follows by continuity.}
+{因 $mh>\delta_0$ 且 $-\log(1-V_m)\le V_m/(1-V_m)$，可知 $x\le1-V_m$。总和至多为一，边界比较与归纳完成。$X=0$ 时 $P^+=1$，比较由连续性得出。}
+
+\subsection{\bi{The plane limit and the field derivative bound}{平面极限及场导数界}}
+\bi{All perimeters are even. At order $q^{2m}$ the
+log expansion has degree in $X$ at most
+$\lfloor m^2/4\rfloor$ by the area argument of
+Lemma~\ref{lem:zero-area}, unchanged by the scalar
+coefficients of the logarithm. For each of these
+finitely many activity degrees, connected supports
+have a limiting count per site by Lemma~\ref{lem:clusters}.
+Cauchy's estimate from \eqref{eq:wall-disk} bounds
+each finite per-site coefficient and its limit $L_m$
+by $C Q^{-2m}$ on $0\le X\le1$. Geometric domination
+gives the pressure series for $0<q<Q$, including
+$X=1$, since fixed boundary terms have vanishing
+per-site cost.}
+{周长均为偶数。在 $q^{2m}$ 阶，对数展开关于 $X$ 的次数至多为 $\lfloor m^2/4\rfloor$，这是引理\ref{lem:zero-area}的面积论证，对数中的标量系数不改变该界。对有限多个活度次数中的每一个，由引理\ref{lem:clusters}连通支撑的每格计数有极限。对式\eqref{eq:wall-disk}用 Cauchy 估计，得在 $0\le X\le1$ 上每个有限体积每格系数和其极限 $L_m$ 的模均至多为 $C Q^{-2m}$。几何级数控制使 $0<q<Q$ 时可逐项取极限，包括 $X=1$，因为固定边界的每格代价趋零。}
+
+\bi{For a polynomial $P$ of degree at most $d$, apply
+the endpoint interpolation proof of
+Theorem~\ref{thm:zero-single} at the right endpoint
+of $[0,X]$, using reflection. It gives
+$|P'(X)|\le 2d^2\|P\|_{[0,1]}/X$ for $0<X\le1$.
+The operator $\partial_h=-2X\partial_X$ thus costs
+at most $4d^2$ in uniform norm and preserves the
+degree bound. At $d\le m^2/4$ this is at most $m^4/4$.
+Iteration yields a summable bound at every fixed
+order, proving termwise right differentiation and
+\eqref{eq:wall-tail}. In particular $j=1,2$ control
+magnetization and susceptibility down to $h=0+$.
+No analyticity through both signs of the field is
+used. This completes Theorem~\ref{thm:wall-disk}.}
+{对次数至多为 $d$ 的多项式 $P$，在 $[0,X]$ 的右端点反射应用定理\ref{thm:zero-single}中的端点插值证明。对 $0<X\le1$ 得 $|P'(X)|\le 2d^2\|P\|_{[0,1]}/X$。故算符 $\partial_h=-2X\partial_X$ 在一致范数中至多付出 $4d^2$，且保持次数界。当 $d\le m^2/4$ 时该因子至多为 $m^4/4$。反复使用即得任意固定阶的可求和上界，从而证明可逐项取右导数及式\eqref{eq:wall-tail}。特别地，$j=1,2$ 控制磁化与磁化率直至 $h=0+$。这里无需跨过正负场的解析性。定理\ref{thm:wall-disk}证毕。}

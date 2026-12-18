@@ -51,6 +51,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | sampling | 61 | 15 |
 | spectral | 81 | 15 |
 | uniform | 109 | 20 |
+| reconstruction | 69 | 5 |
 
 ## Further checks by paper
 
@@ -133,6 +134,16 @@ python -B scripts/field_filter.py --q 2/5
 python -B scripts/field_filter.py --q 3/5
 ~~~
 
+### Zero-field reconstruction
+
+Two integer routines compute from plus-boundary boxes before reading the pressure coefficients for comparison. They recover five polynomials using 25 inputs or three using a single high-order derivative at a different coupling. The separate order 46 test supplies known data to the decoder. The wall bounds use rational sums and explicit infinite tails.
+
+~~~sh
+python -B scripts/zero_recover.py --order 5
+python -B scripts/zero_one.py --order 3
+python -B scripts/wall_analytic.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -142,6 +153,7 @@ python -B scripts/field_filter.py --q 3/5
 - [随机外场与临界双层](output/pdf/sampling-zh.pdf)　八项测试覆盖随机位点、符号平均、双层与成对约束。含气体压强的严格界和依赖其闭式的条件估值分列。
 - [匹配根、反演多项式与谱矩](output/pdf/spectral-zh.pdf)　复算 46 阶反演表、23 阶整数主子式、路径证书与有向积分。外部二聚体数据仅核对至第 24 阶。
 - [正边界与全实场逼近](output/pdf/uniform-zh.pdf)　核验切口、双向收缩、临界近似式的响应符号和有理数表。充分阶数只作界的计算，双参数轮廓有额外前提。
+- [零场响应与活度多项式](output/pdf/reconstruction-zh.pdf)　小盒重建分别复至五阶与三阶。四十六阶只测整数解码，复温度常数采用有理界。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

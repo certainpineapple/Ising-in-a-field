@@ -1,0 +1,33 @@
+\newcommand{\shortTitle}{\bi{Zero-field data and temperature series}{零场数据和温度展开}}
+\input{preamble}
+
+\title{\bi{Reconstructing the Ising activity series from zero-field responses}{由零场响应重建 Ising 活度级数}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{At low temperature a bounded Borel transform recovers the magnetization in the right half-plane from one-sided derivatives. At a specified auxiliary temperature, finite-precision intervals for sufficiently many derivatives determine any prescribed activity polynomial exactly. If the temperature may vary with the requested order, one high derivative suffices, with precision and order increasing together. We also prove a complex temperature bound uniform up to zero real field.}{在低温区，磁化的单侧导数通过有界 Borel 变换确定整个右半平面内的磁化。在一个指定的辅助温度，足够多项导数的有限精度区间可精确确定任意给定阶的活度多项式。若温度可随目标阶数变化，一个高阶导数即已足够，所需阶数与精度同时增长。另证直到实零场仍然一致的复温度界。}
+\end{abstract}
+\tableofcontents
+
+\bi{There are two reasons to keep track of precision. First, the expansion at the ordered zero-field endpoint only supplies a sequence of right derivatives. We control its use by estimating a Laplace integral. Second, integrality separates possible activity polynomials after evaluation at a suitable temperature. The reconstruction theorems bound how much response data suffice. Generating such data can cost much more than computing the polynomials directly.}
+{保留精度估计有两个原因。其一，有序相的零场展开只给出一列右导数，使用这些导数时要控制 Laplace 积分的余项。其二，在适当温度求值后，整性使不同的活度多项式可以彼此区分。重建定理给出足够的响应数据量，生成这些数据的计算量可能远超直接生成多项式。}
+\bi{The estimates for complex activity and complex edge weight use different variables. The first uses real positive $q$ and also appears in the companion paper on mixtures of chains. Its proof is included here. The second keeps the activity real and allows complex $q$.}
+{复活度与复键权的估计采用不同变量。前者固定实正 $q$，也用于正权链表示的配套论文，这里一并给出证明。后者固定实活度，允许 $q$ 取复数。}
+
+\input{activity}
+\input{reconstruction/heights}
+\input{reconstruction/zero_box}
+\input{reconstruction/geometry}
+\input{reconstruction/zero_borel}
+\input{reconstruction/zero_single}
+\input{reconstruction/zero_moments}
+\input{reconstruction/zero_one}
+\input{reconstruction/wall_analytic}
+\input{reconstruction/integers}
+\input{reconstruction/walks}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

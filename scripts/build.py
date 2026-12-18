@@ -72,9 +72,19 @@ def compare(name):
         return labels, cites
 
     en, zh = parse("en"), parse("zh")
-    parts = list((ROOT / "paper" / name).glob("*.tex"))
-    if any(r"\input{activity}" in p.read_text(encoding="utf-8") for p in parts):
-        parts.append(ROOT / "paper/activity.tex")
+    paper = ROOT / "paper"
+    pending = [paper / name / "main.tex"]
+    parts = set()
+    while pending:
+        path = pending.pop()
+        if path in parts:
+            continue
+        parts.add(path)
+        for key in re.findall(r"\\input\{([a-zA-Z0-9_/-]+)(?:\.tex)?\}", path.read_text(encoding="utf-8")):
+            pending.append(paper / (key + ".tex"))
+    unused = set((paper / name).glob("*.tex")) - parts
+    if unused:
+        raise SystemExit(f"{name}: unused source files {sorted(p.name for p in unused)}")
     source = [k for p in parts
               for k in re.findall(r"\\label\{([^{}]+)\}", p.read_text(encoding="utf-8"))]
     if en != zh or sorted(source) != sorted(k for k, v in en[0]):

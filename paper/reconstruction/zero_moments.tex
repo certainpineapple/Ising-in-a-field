@@ -1,0 +1,152 @@
+\section{\bi{An order-dependent temperature and a finite list of responses}{随阶数选取的温度与有限响应列}}\label{sec:zero-moments}
+
+\bi{One can bound the number of responses more directly
+by allowing the auxiliary temperature to depend on the
+desired order $N\ge1$. We first isolate the geometry
+used for this and the next construction.}
+{若允许辅助温度依赖所需阶数 $N\ge1$，可更直接地控制响应个数。先给出本节和下一节共用的几何估计。}
+
+\begin{lemma}\label{lem:zero-area}
+\bi{In $Q_R$ with plus boundary set $V=(2R+1)^2$,
+$H_R=32V^2$. Write $P_R(X,Y)$ for the probability of
+a negative spin at the center. In its expansion at
+$Y=0$,}
+{在全正边界 $Q_R$ 内令 $V=(2R+1)^2$、$H_R=32V^2$。用 $P_R(X,Y)$ 表示中心自旋为负的概率。在 $Y=0$ 展开有}
+\begin{equation}\label{eq:zero-area}
+ P_R=\sum_{\ell\ge1}Y^\ell\sum_{j\ge1}c_{\ell,j}^{(R)}X^j,
+ \quad c_{\ell,j}^{(R)}\in\Z,\quad
+ c_{\ell,j}^{(R)}=0\ (4j>\ell^2),\quad
+ \sum_j|c_{\ell,j}^{(R)}|\le H_R^\ell .
+\end{equation}
+\bi{For $j\le R+1$ we have
+$c_{\ell,j}^{(R)}=[Y^\ell]d_j(Y)$.}
+{对 $j\le R+1$ 有 $c_{\ell,j}^{(R)}=[Y^\ell]d_j(Y)$。}
+\end{lemma}
+\begin{proof}
+\bi{In \eqref{eq:poly} restrict the numerator to sets
+containing the center. With perimeter $2l$ a set uses
+at most $l$ rows and columns combined since each occupied
+line contributes two boundary crossings. Hence it has
+at most $l^2/4$ sites. In the geometric expansion of
+the reciprocal denominator multiply one nonempty
+numerator configuration by an ordered list of nonempty
+denominator configurations. Their half-perimeters
+sum to $\ell$ and $\sum l_i^2\le\ell^2$. Each set
+is determined by its boundary edges using paths in
+from the fixed exterior. At most $4V$ edges can be
+involved, so there are at most $(4V)^{2l}$ choices
+for one set. There are at most $2^\ell$ compositions
+of $\ell$, proving the sum bound and integrality.
+The last assertion follows from Lemma~\ref{lem:zero-height}.
+When $H_R|Y|<1$, any fixed number of derivatives
+at $X=1$ can be taken termwise from $X\le1$, since
+differentiation costs at most a polynomial in $\ell$.}
+{在式\eqref{eq:poly}中将分子限制为包含中心的集合。周长 $2l$ 的集合占据的行列总数至多为 $l$，因为每条占据线贡献至少两处边界交点。因此点数至多为 $l^2/4$。把分母倒数作几何展开，将分子中的一个非空构型乘以有序的一列分母非空构型。各半周长之和为 $\ell$，且 $\sum l_i^2\le\ell^2$。从固定的外部沿路径进入，可由边界键唯一确定每个集合。可能涉及的键至多 $4V$ 条，故一个集合至多有 $(4V)^{2l}$ 种选择。$\ell$ 的有序组成至多有 $2^\ell$ 个，证明了和的界与整性。最后的断言由引理\ref{lem:zero-height}得出。当 $H_R|Y|<1$ 时，在 $X=1$ 处从 $X\le1$ 一侧取任意固定阶导数可逐项进行，因为微分至多增加关于 $\ell$ 的多项式因子。}
+\end{proof}
+
+\begin{theorem}\label{thm:zero-moments}
+\bi{Let $M=N^2$ be a count in this section, and set}
+{本节以 $M=N^2$ 表示项数，置}
+\[
+ b=12(2N+1)^2,\qquad B=2^b,\qquad
+ Y=B^{-1},\qquad q=B^{-1/2},\qquad K=b(\log2)/4 .
+\]
+\bi{Let $m$ be either the infinite-volume magnetization
+or the central magnetization in any plus box with
+$N-1\le R\le8N$. Put $t=X-1$ and use coefficients
+at $t=0-$ in}
+{令 $m$ 为无限体积磁化，或任取 $N-1\le R\le8N$ 的全正边界盒中心磁化。置 $t=X-1$，以下取 $t=0-$ 的系数}
+\begin{equation}\label{eq:zero-moments}
+ u_k=[t^k]\frac{1-m(-\tfrac12\log(1+t))}{2(1+t)}
+ \quad(0\le k<M),\qquad
+ z_n=\sum_{k=n-1}^{M-1}(-1)^{k+1-n}\binom{k}{n-1}u_k .
+\end{equation}
+\bi{For $1\le n\le N$ we have}
+{则对 $1\le n\le N$ 有}
+\begin{equation}\label{eq:zero-moment-error}
+ |z_n-d_n(B^{-1})|<2^{-2Nb-3}.
+\end{equation}
+\bi{Each $u_k$ to absolute accuracy $2^{-2Nb-M-5}$
+therefore suffices to recover all the integer polynomials
+$d_1,\ldots,d_N$ exactly.}
+{因而每个 $u_k$ 给到绝对精度 $2^{-2Nb-M-5}$，就足以精确恢复全部整数多项式 $d_1,\ldots,d_N$。}
+\end{theorem}
+\begin{proof}
+\bi{The coefficient convention uses one-sided derivatives
+divided by factorials, always available here by
+Theorem~\ref{thm:zero-box}. The map from the first
+$M$ derivatives, starting with the value, is affine
+triangular with nonzero diagonal because the inner
+field argument has linear coefficient $-1/2$.
+In a finite box the transformed function is $P_R/X$.
+A term $X^j$ of $P_R$ contributes to $z_n$ with multiplier}
+{系数均为单侧导数除以阶乘，本节由定理\ref{thm:zero-box}保证其存在。从含函数值在内的前 $M$ 阶数据到这些系数的映射为仿射三角变换，因内层场变元一次系数为 $-1/2$，对角元非零。有限盒中变换后的函数为 $P_R/X$。$P_R$ 中的 $X^j$ 项对 $z_n$ 的乘数为}
+\begin{equation}\label{eq:zero-cardinal}
+ L_n(j)=\sum_{k=n-1}^{M-1}(-1)^{k+1-n}
+        \binom{k}{n-1}\binom{j-1}k
+       =\prod_{\substack{1\le i\le M\\i\ne n}}\frac{j-i}{n-i}.
+\end{equation}
+\bi{Both polynomials in $j$ have degree at most $M-1$.
+For $1\le j\le M$ the sum extracts $[X^{n-1}]X^{j-1}$
+by expanding in $X-1$, so both sides give the same
+cardinal values. For $j>M$,}
+{两边关于 $j$ 的次数至多为 $M-1$。当 $1\le j\le M$ 时，求和相当于先按 $X-1$ 展开再取 $[X^{n-1}]X^{j-1}$，故两边在各节点取值相同。对 $j>M$，}
+\[
+ |L_n(j)|\le\frac{j^{M-1}}{(n-1)!(M-n)!}
+       \le(6j/M)^M .
+\]
+\bi{For the last step use $\binom{M-1}{n-1}\le2^{M-1}$,
+$M!\ge(M/e)^M$ by integration of $\log x$, and $M/j<1$.
+When $\ell\le2N$, every area in \eqref{eq:zero-area}
+is at most $M$, so all but the required area cancel.
+At higher half-perimeters only $j>M$ can cause error.
+Thus}
+{末步用了 $\binom{M-1}{n-1}\le2^{M-1}$、积分 $\log x$ 所得的 $M!\ge(M/e)^M$ 和 $M/j<1$。当 $\ell\le2N$ 时，式\eqref{eq:zero-area}的全部面积至多为 $M$，故除所求面积外全部消去。更高半周长处也只有 $j>M$ 可造成误差。于是}
+\begin{equation}\label{eq:zero-moment-tail}
+ \sum_{\ell\ge2N+1}(H_R/B)^\ell
+       \left(\frac{3\ell^2}{2M}\right)^M
+ \le2(H_R/B)^{2N+1}16^M<2^{-2Nb-5}
+\end{equation}
+\bi{bounds the finite-box error. Indeed the ratio is
+at most $4^M H_R/B<1/2$ and
+$3(2N+1)^2/(2M)\le27/2<16$. Use
+$V\le289N^2$, $H_R<2^{22}N^4$ and}
+{给出有限盒误差的上界。事实上相邻项比至多为 $4^M H_R/B<1/2$，且 $3(2N+1)^2/(2M)\le27/2<16$。这里用到 $V\le289N^2$、$H_R<2^{22}N^4$ 及}
+\[
+ 1+(22+4\log_2 N)(2N+1)+4M
+ \le 12N^2+40N+19 < b-5
+\]
+\bi{by $\log_2 N\le N-1$.}
+{其中使用了 $\log_2 N\le N-1$。}
+
+\bi{For the infinite system compare to $R=8N$.
+At $|t|\le1/(128r^2)$ the field argument in
+\eqref{eq:zero-moments} has modulus at most $|t|$ by
+the log series, and $|1/(2(1+t))|\le1$.
+Cauchy estimates in \eqref{eq:zero-box-disk} cost
+at most $(128r^2)^M$ for each of the coefficients.
+The sum of absolute linear weights is
+$\sum_{k=n-1}^{M-1}\binom{k}{n-1}=\binom Mn\le2^M$.
+Telescoping at the derivative level therefore adds
+at most}
+{对无限系统，与 $R=8N$ 比较。在 $|t|\le1/(128r^2)$ 上，由对数级数，式\eqref{eq:zero-moments}中的场变元模至多为 $|t|$，且 $|1/(2(1+t))|\le1$。对式\eqref{eq:zero-box-disk}用 Cauchy 估计，每个系数至多增加因子 $(128r^2)^M$。线性权绝对值之和为 $\sum_{k=n-1}^{M-1}\binom{k}{n-1}=\binom Mn\le2^M$。故逐阶导数作望远镜求和，至多再加}
+\[
+\begin{aligned}
+ 6\cdot2^M\sum_{r>8N}(128r^2)^M(24q)^r
+ &\le12\cdot2^M(128(8N+1)^2)^M(24q)^{8N+1}\\
+ &<2^{-2Nb-5}.
+\end{aligned}
+\]
+\bi{The ratio is at most $4^M24q<1/2$. Omitting
+$q^{8N+1}$, the binary logarithm of the middle
+expression is less than
+$9+16M+2M\log_2N+40N\le67N^3$, using $8N+1\le9N$.
+This is below $(2N+1/2)b-5$.
+Adding \eqref{eq:zero-moment-tail} proves
+\eqref{eq:zero-moment-error}. Input errors add at most
+$2^{-2Nb-5}$. Upon multiplication by $B^{2n}$ the
+total uncertainty is below $1/2$. Round and use the
+centered residues of \eqref{eq:zero-integer} with
+$A=1$. The height bound holds since $b>6N+4$.}
+{相邻项比至多为 $4^M24q<1/2$。略去 $q^{8N+1}$，由 $8N+1\le9N$ 可知中间式的二进对数小于 $9+16M+2M\log_2N+40N\le67N^3$，而这小于 $(2N+1/2)b-5$。加上式\eqref{eq:zero-moment-tail}即证式\eqref{eq:zero-moment-error}。输入误差至多再增加 $2^{-2Nb-5}$。乘 $B^{2n}$ 后总误差小于 $1/2$。取最近整数，用式\eqref{eq:zero-integer}在 $A=1$ 时的居中余数即可。因 $b>6N+4$，系数高度界满足要求。}
+\end{proof}

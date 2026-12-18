@@ -1,0 +1,14 @@
+\section{\bi{Angular moments}{零点角矩}}
+
+\bi{Let $d_j(Y)=jc_j$, a polynomial of degree at most $2j$ by \eqref{eq:poly} and the logarithmic expansion. Put equal mass on every activity root $e^{\ii\phi}$ of a free square, counting multiplicities. The cosine moments tend to $-d_j(Y)$ by expanding the normalized logarithm $\log(1-xe^{-\ii\phi})$ and using Proposition~\ref{prop:plane}. The sine moments vanish by conjugation symmetry. Compactness and trigonometric polynomial approximation give a unique weak limit. Write $\mu$ for its image under $C=(1+\cos\phi)/2$. Expanding $\cos^{2n}(\phi/2)$ gives}
+{记 $d_j(Y)=jc_j$，由式\eqref{eq:poly}及对数展开，这是次数至多 $2j$ 的多项式。对自由方盒的每个活度根 $e^{\ii\phi}$ 按重数赋等质量。展开归一化对数中的 $\log(1-xe^{-\ii\phi})$，由命题\ref{prop:plane}知余弦矩趋于 $-d_j(Y)$。正弦矩由共轭对称性为零。由紧性和三角多项式逼近得到唯一弱极限。令 $\mu$ 为它在 $C=(1+\cos\phi)/2$ 下的像。展开 $\cos^{2n}(\phi/2)$ 得}
+\begin{equation}\label{eq:trig-moments}
+ \int C^n\dd\mu=4^{-n}\left(\binom{2n}n-2\sum_{j=1}^n\binom{2n}{n+j}d_j(Y)\right).
+\end{equation}
+\bi{Because $|1-Xe^{\ii\phi}|^2=4X(\cosh^2h-C)$, including the term $h$ in \eqref{eq:pressure} gives $p-2K=\tfrac12\int\log(4(\cosh^2h-C))\dd\mu$. Differentiation on compact subintervals of $h>0$ gives}
+{因 $|1-Xe^{\ii\phi}|^2=4X(\cosh^2h-C)$，加上式\eqref{eq:pressure}中的 $h$ 项得 $p-2K=\tfrac12\int\log(4(\cosh^2h-C))\dd\mu$。在 $h>0$ 的紧子区间上求导即得}
+\begin{equation}\label{eq:quad-M}
+ M(K,h)=\tanh h\int\frac{\dd\mu(C)}{1-C\sech^2h}.
+\end{equation}
+
+\input{chains/contours}
