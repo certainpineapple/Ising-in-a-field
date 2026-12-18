@@ -5,6 +5,9 @@ from fractions import Fraction as F
 from functools import lru_cache
 from math import comb
 
+from rational_functions import log_interval, rational_root
+from strip_bounds import decimal_end
+
 
 @lru_cache(None)
 def counts(w, h, n):
@@ -62,3 +65,59 @@ def plane(n):
                 if h != w:
                     out[a, s, r] += c
     return {k: v for k, v in out.items() if v}
+
+
+def power(lam, positive, negative, n):
+    """Series (lam+t)^positive / (1+lam*t)^negative through n."""
+    # Multiply the logarithmic derivative by both linear factors.
+    c = [lam**positive]
+    for k in range(n):
+        x = (positive - negative * lam * lam - (1 + lam * lam) * k) * c[-1]
+        if k:
+            x += lam * (positive - negative - k + 1) * c[-2]
+        c.append(x / ((k + 1) * lam))
+    return c
+
+
+def coefficients(lam, n):
+    """Isotropic balanced split, evaluated with exact rational lambda."""
+    lam = F(lam)
+    if not (0 < lam < 1 and n > 0):
+        raise ValueError("require 0<lambda<1 and positive order")
+    out = [[F(0), F(0)] for _ in range(n + 1)]
+    for k in range(1, n + 1):
+        out[k][0] = 2 * (-1) ** (k + 1) * lam**k / k
+    reduced = defaultdict(int)
+    for (a, r, s), c in plane(n).items():
+        reduced[a, r + s] += c
+    for (a, d), c in reduced.items():
+        # Two directions together give (1-lam)^(2d) t^d times
+        # (lam+t)^(2a-d) / (1+lam*t)^(2a+d).
+        base = (1 - lam) ** (2 * d) * c
+        for j, v in enumerate(power(lam, 2 * a - d, 2 * a + d, n - d)):
+            out[j + d][0] += base * v / a
+            out[j + d][1] -= 2 * base * v
+    return out
+
+
+def enclosure(q, z, n):
+    from markov_rows import parameters
+
+    q, z = F(q), F(z)
+    R, lam = parameters(q, rational_root(z), rational_root)
+    coeff = coefficients(lam, n)
+    a, b = log_interval(1 / (q * q * z * (1 + lam * R) ** 4))
+    p = sum(t[0] * R**k for k, t in enumerate(coeff))
+    m = 1 + sum(t[1] * R**k for k, t in enumerate(coeff))
+    tail = 2 * R ** (n + 1) / (1 - R)
+    return (a / 2 + p - tail / (n + 1), b / 2 + p + tail / (n + 1)), (
+        m - tail,
+        m + tail,
+    )
+
+
+if __name__ == "__main__":
+    for q, z, n in ((F(9, 16), F(1, 16), 10), (F(4, 21), F(1, 16), 10)):
+        print("q,z,n,terms", q, z, n, len(plane(n)))
+        for key, (lo, hi) in zip(("p", "M"), enclosure(q, z, n)):
+            print(key, decimal_end(lo, False, 24), decimal_end(hi, True, 24))

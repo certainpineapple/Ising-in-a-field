@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 164 |
+| Derivation in manuscript / 已收入推导 | 167 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 128 |
+| Pending treatment / 待整理 | 125 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -50,9 +50,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 025 | 一般非零外场的二维旋转积分级数 | Derivation in manuscript / 已收入推导 | [thm:polar-determinant](paper/sections/polar_rotations.tex#L54) [eq:polar-endpoint](paper/sections/polar_rotations.tex#L142) [lem:polar-disk](paper/sections/polar_rotations.tex#L151) [lem:polar-connected](paper/sections/polar_rotations.tex#L243) [def:polar-integral](paper/sections/polar_rotations.tex#L312) [prop:polar-ellipse](paper/sections/polar_rotations.tex#L473) [app:midpoint](paper/appendices/midpoint.tex#L1) Two-dimensional reference determinant, connected momentum integrals, error bounds and a domain for complex sign means. / 二维基准行列式、连通动量积分、误差界与复符号均值区域。 |
 | 026 | 错位长方形的跨块展开与三块共享投影 | Derivation in manuscript / 已收入推导 | [lem:brick-bond](paper/sections/brick_pressure.tex#L60) [eq:brick-balance](paper/sections/brick_pressure.tex#L99) [prop:brick-optimal](paper/sections/brick_pressure.tex#L125) [eq:brick-junction](paper/sections/brick_pressure.tex#L214) [thm:bricks](paper/sections/brick_pressure.tex#L268) [eq:brick-path](paper/sections/brick_pressure.tex#L317) [eq:brick-difference](paper/sections/brick_pressure.tex#L256) [app:bricks](paper/appendices/bricks.tex#L2) Unequal decorations, bounded-block obstruction, three activation counts, plane series, limiting regimes and rational pair enclosures. / 非对称装饰、有界分块限制、三种激活计数、平面级数、极限与成对法有理区间。 |
 | 027 | 自适应切线、激活计数与三色张量的谱约束 | Derivation in manuscript / 已收入推导 | [thm:sparse-cut](paper/sections/sparse_sectors.tex#L12) [eq:sparse-selector](paper/sections/sparse_sectors.tex#L73) [eq:sparse-count](paper/sections/sparse_sectors.tex#L144) [cor:sparse-ordinary](paper/sections/sparse_sectors.tex#L202) [prop:brick-colors](paper/sections/color_tensors.tex#L24) [thm:brick-spectral](paper/sections/color_tensors.tex#L77) [ex:brick-seams](paper/sections/color_tensors.tex#L162) [app:bricks](paper/appendices/bricks.tex#L2) Unique adaptive cuts and bit cost. Planar functional bounds for exact, correlated and two-error representations of the independent-probe tensor. / 切线唯一选择与位代价。独立探测张量的精确、相关及双误差表示的平面谱泛函界。 |
-| 028 | 三键路径的最优旋转与共享二元标签 | Pending treatment / 待整理 |   |
-| 029 | 整条链的共享标签与有场压强 | Pending treatment / 待整理 |   |
-| 030 | 任意方向的逆关联长度和有限圆柱误差 | Pending treatment / 待整理 |   |
+| 028 | 三键路径的最优旋转与共享二元标签 | Derivation in manuscript / 已收入推导 | [thm:junction-rotation](paper/sections/junction_rotation.tex#L21) [eq:junction-det](paper/sections/junction_rotation.tex#L50) [eq:junction-states](paper/sections/junction_rotation.tex#L94) [prop:junction-optimal](paper/sections/junction_rotation.tex#L114) [eq:junction-transition](paper/sections/junction_rotation.tex#L141) [app:markov-rows](paper/appendices/markov_rows.tex#L2) Rotated path determinant, sharp modulus for a pinned corner, stationary transition and rational finite checks. / 路径旋转行列式、固定角点下的最优模、平稳转移与有理数核验。 |
+| 029 | 整条链的共享标签与有场压强 | Derivation in manuscript / 已收入推导 | [lem:markov-physical](paper/sections/markov_rows.tex#L41) [lem:markov-disk](paper/sections/markov_rows.tex#L87) [thm:markov-row](paper/sections/markov_rows.tex#L162) [eq:markov-recursion](paper/sections/markov_rows.tex#L267) [cor:markov-first](paper/sections/markov_rows.tex#L294) [thm:markov-two](paper/sections/contour_rows.tex#L43) [prop:markov-cut](paper/sections/contour_rows.tex#L116) [cor:markov-temperature](paper/sections/contour_rows.tex#L195) [eq:temp-diagonal](paper/appendices/temperatures.tex#L10) [app:markov-rows](paper/appendices/markov_rows.tex#L2) Uniform chain disk, stationary series in one and two directions, triangular recursion, half-perimeter counting, low-temperature transformation and 305 exact run entries. / 链的统一圆盘、单向与双向平稳展开、三角递推、半周长计数、低温系数变换与 305 项精确段数表。 |
+| 030 | 任意方向的逆关联长度和有限圆柱误差 | Derivation in manuscript / 已收入推导 | [lem:directional-existence](paper/sections/directional_mass.tex#L22) [thm:directional-mass](paper/sections/directional_mass.tex#L55) [cor:directional-axis](paper/sections/directional_mass.tex#L155) [thm:directional-cylinder](paper/sections/directional_mass.tex#L214) [eq:directional-example](paper/appendices/markov_rows.tex#L183) [app:markov-rows](paper/appendices/markov_rows.tex#L2) Anisotropic covariance limit by conditioning, joint directional bound, isotropic optimum, explicit errors for periodic cylinders and the rational example. / 条件化证明各向异性协方差极限、联合方向界、各向同性最优分配、周期圆柱显式误差与有理算例。 |
 
 ## 031–047　Interpolation and winding terms · 插值与绕行项
 

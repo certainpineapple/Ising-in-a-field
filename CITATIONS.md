@@ -368,6 +368,25 @@ crossing labels are proved in the manuscript. The estimates after
 a change of basis require the stated norm and divisibility conditions
 in that basis.
 
+[Agler and Young](https://doi.org/10.1112/blms/33.2.175) motivate the
+[determinant interpolation](paper/sections/junction_rotation.tex).
+The norm calculation and pinned-site extremal argument are included.
+For the [two-direction expansion](paper/sections/contour_rows.tex)
+compare the field polynomials of [Jensen, Guttmann and Enting](https://arxiv.org/pdf/cond-mat/9604080#page=3)
+and the rectangular sublattices in
+[Arisue and Tabata](https://arxiv.org/pdf/cond-mat/9704148#page=3).
+These papers concern higher spins and the Potts model respectively.
+The [chain calculation](paper/sections/markov_rows.tex) starts from
+the ordinary two-state transfer matrix.
+
+[Ott, Theorem 1.2](https://arxiv.org/pdf/1810.06869#page=2)
+states existence of the directional rate under the symmetries on
+page one. The [directional proof](paper/sections/directional_mass.tex)
+uses conditional association and subadditivity to include unequal
+couplings. See [Fröhlich and Rodriguez](https://arxiv.org/abs/1512.05707)
+for the use of Lee–Yang analyticity in decay estimates. The explicit
+cylinder bounds use vanishing in two independent parameters.
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -414,6 +433,10 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [自适应切线](paper/sections/sparse_sectors.tex)可对照[自旋一有限晶格法](https://arxiv.org/abs/hep-lat/9410005)、[平面图案计数](https://arxiv.org/abs/1904.11285)和 [Chan 第 2–3 页](https://arxiv.org/pdf/1107.1677#page=3)对角转移级数复杂度的讨论。本文计算的是切线选择递归的代价。
 
 [三色张量](paper/sections/color_tensors.tex)直接调用 OpenAI 的[平面谱泛函与双误差定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L219-L252)、[共享标签相关性定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2205-L2214)和[模谱平面存在性](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5129-L5140)。分块、换基、标签计数在文中证明，范数与整除条件均在指定的新基中使用。
+
+[两角点行列式](paper/sections/junction_rotation.tex)受 [Agler 和 Young](https://doi.org/10.1112/blms/33.2.175) 启发，文中直接证明范数界和固定一点的极值性质。[双向展开](paper/sections/contour_rows.tex)的先例包括[高自旋模型的场多项式](https://arxiv.org/pdf/cond-mat/9604080#page=3)和 [Potts 模型的矩形组合](https://arxiv.org/pdf/cond-mat/9704148#page=3)。
+
+[Ott 定理 1.2](https://arxiv.org/pdf/1810.06869#page=2)使用该文第一页的对称性假设。[方向衰减率](paper/sections/directional_mass.tex)用条件关联不等式和次可加性另证横纵耦合不等时的存在性。以 Lee–Yang 解析性证明衰减的先例见 [Fröhlich 和 Rodriguez](https://arxiv.org/abs/1512.05707)。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

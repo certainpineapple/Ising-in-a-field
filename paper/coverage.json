@@ -304,6 +304,46 @@
     ],
     "scope": "Unique adaptive cuts and bit cost. Planar functional bounds for exact, correlated and two-error representations of the independent-probe tensor. / 切线唯一选择与位代价。独立探测张量的精确、相关及双误差表示的平面谱泛函界。"
   },
+  "28": {
+    "state": "integrated",
+    "targets": [
+      "thm:junction-rotation",
+      "eq:junction-det",
+      "eq:junction-states",
+      "prop:junction-optimal",
+      "eq:junction-transition",
+      "app:markov-rows"
+    ],
+    "scope": "Rotated path determinant, sharp modulus for a pinned corner, stationary transition and rational finite checks. / 路径旋转行列式、固定角点下的最优模、平稳转移与有理数核验。"
+  },
+  "29": {
+    "state": "integrated",
+    "targets": [
+      "lem:markov-physical",
+      "lem:markov-disk",
+      "thm:markov-row",
+      "eq:markov-recursion",
+      "cor:markov-first",
+      "thm:markov-two",
+      "prop:markov-cut",
+      "cor:markov-temperature",
+      "eq:temp-diagonal",
+      "app:markov-rows"
+    ],
+    "scope": "Uniform chain disk, stationary series in one and two directions, triangular recursion, half-perimeter counting, low-temperature transformation and 305 exact run entries. / 链的统一圆盘、单向与双向平稳展开、三角递推、半周长计数、低温系数变换与 305 项精确段数表。"
+  },
+  "30": {
+    "state": "integrated",
+    "targets": [
+      "lem:directional-existence",
+      "thm:directional-mass",
+      "cor:directional-axis",
+      "thm:directional-cylinder",
+      "eq:directional-example",
+      "app:markov-rows"
+    ],
+    "scope": "Anisotropic covariance limit by conditioning, joint directional bound, isotropic optimum, explicit errors for periodic cylinders and the rational example. / 条件化证明各向异性协方差极限、联合方向界、各向同性最优分配、周期圆柱显式误差与有理算例。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

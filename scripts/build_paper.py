@@ -34,13 +34,17 @@ def build(language):
                 if local.is_file():
                     shutil.copyfile(local, work / "amsthm.sty")
                     break
-        for step, command in enumerate([args, [bib, stem], args, args], 1):
+        # A longer contents page can shift labels on the third XeLaTeX pass.
+        # Stop early when stable. Any warnings left at the limit still fail.
+        for step, command in enumerate([args, [bib, stem], args, args, args, args], 1):
             p = subprocess.run(command, cwd=work, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT)
             log = p.stdout.decode("utf-8", errors="replace")
             (buildroot / f"{stem}-{step}.txt").write_text(log, encoding="utf-8")
             if p.returncode or (step == 2 and "Warning--" in log):
                 raise SystemExit(f"{stem}, step {step}\n{log[-3200:]}")
+            if step >= 4 and "Rerun to get cross-references right" not in log:
+                break
         for ext in (".log", ".toc", ".aux", ".blg"):
             shutil.copyfile(work / (stem + ext), buildroot / (stem + ext))
         texlog = (work / (stem + ".log")).read_text(encoding="utf-8", errors="replace")

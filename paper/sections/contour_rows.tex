@@ -1,0 +1,247 @@
+\section{\bi{Two stationary chains and half-perimeter}
+{两条平稳链与半周长}}\label{sec:contour-rows}
+
+\bi{Choose $H_x,H_y>0$ with sum $H$, and apply
+\eqref{eq:markov-params} in direction $d=x,y$ with
+$(q_d,z_d)=(e^{-2K_d},e^{-2H_d})$, obtaining $R_d,\lambda_d$.
+On a $w$ by $h$ rectangle fix a one-site frame of exterior
+spins to plus. In each row and column use a chain starting
+and ending on that frame, with variable $t_d$. Match its
+interior bits with those in the other direction. Pinning
+a bit amounts to setting its probe to zero, so
+Lemma~\ref{lem:markov-disk} still applies. After removing
+the factor $e^{wh\eta}$ from the extra uniform interior
+field, divide each transition by $1+\lambda_dt_d$. Call
+the result $P_{w,h}$.}
+{取 $H_x,H_y>0$ 且和为 $H$，在方向 $d=x,y$ 以 $(q_d,z_d)=(e^{-2K_d},e^{-2H_d})$ 应用式\eqref{eq:markov-params}，得到 $R_d,\lambda_d$。在 $w$ 乘 $h$ 的矩形外固定一圈正自旋。每行、每列各取一条从外圈开始、在外圈结束的链，变量为 $t_d$。在内点匹配两个方向的位。固定为正等于将探针置零，故引理\ref{lem:markov-disk}仍适用。去掉内部附加均匀场的因子 $e^{wh\eta}$，再把每个转移除以 $1+\lambda_dt_d$，记结果为 $P_{w,h}$。}
+
+\bi{For the negative set $S$ let $a=|S|$ and let $r_x,r_y$
+be its horizontal and vertical run counts as in
+\eqref{eq:dir-def}. Each run has one entry, one exit and
+all remaining steps internal. This gives}
+{设负点集为 $S$，$a=|S|$，$r_x,r_y$ 为式\eqref{eq:dir-def}处的横竖负段计数。每一段有一次进入、一次退出，其余均为内部步，故}
+\begin{equation}\label{eq:markov-runs}
+ P_{w,h}=\sum_{S\subseteq[w]\times[h]} e^{-2\eta a}
+ \prod_{d=x,y}
+ \left(\frac{(1-\lambda_d)^2t_d}{(1+\lambda_dt_d)^2}\right)^{r_d}
+ \left(\frac{\lambda_d+t_d}{1+\lambda_dt_d}\right)^{a-r_d}.
+\end{equation}
+\bi{At $t_d=R_d$ this is the plus-boundary physical sum
+divided by the all-plus weight, with terms
+$e^{-2(H+\eta)a}q_x^{2r_x}q_y^{2r_y}$.
+Indeed the endpoint factors in \eqref{eq:markov-physical}
+are one. Write}
+{在 $t_d=R_d$ 处，这就是除去全正权重的正边界物理和，各项为 $e^{-2(H+\eta)a}q_x^{2r_x}q_y^{2r_y}$，因为式\eqref{eq:markov-physical}的端点因子为一。记}
+\[
+ R=\max(R_x,R_y),\qquad \theta_d=R_d/R,\qquad t_d=\theta_dt,
+ \qquad L_{w,h}=\log P_{w,h}.
+\]
+\bi{Use the mixed difference
+$\mathcal D_m L=L_{m,m}-L_{m-1,m}-L_{m,m-1}+L_{m-1,m-1}$.}
+{用混合差分 $\mathcal D_m L=L_{m,m}-L_{m-1,m}-L_{m,m-1}+L_{m-1,m-1}$。}
+
+\begin{theorem}\label{thm:markov-two}
+\bi{Let $m=n+1$. For $1\le j\le n$ put}
+{取 $m=n+1$。对 $1\le j\le n$ 置}
+\begin{equation}\label{eq:markov-bidifference}
+\begin{aligned}
+ C_j&=[t^j]\left.\left(\mathcal D_m L+
+                     \sum_d\log(1+\lambda_dt_d)\right)\right|_{\eta=0},\\
+ D_j&=[t^j]\left.\partial_\eta\mathcal D_m L\right|_{\eta=0}.
+\end{aligned}
+\end{equation}
+\bi{These coefficients are independent of $n\ge j$ and give}
+{这些系数与 $n\ge j$ 无关，且}
+\begin{equation}\label{eq:markov-two}
+ \begin{aligned}
+ p&=K_x+K_y+H-\sum_d\log(1+\lambda_dR_d)
+                              +\sum_{j\ge1} C_jR^j, &|C_j|&\le 2/j,\\
+ M&=1+\sum_{j\ge1}D_jR^j,&|D_j|&\le2 .
+ \end{aligned}
+\end{equation}
+\bi{The respective tail bounds are
+$2R^{n+1}/((n+1)(1-R))$ and $2R^{n+1}/(1-R)$.}
+{相应的余项上界为 $2R^{n+1}/((n+1)(1-R))$ 和 $2R^{n+1}/(1-R)$。}
+\end{theorem}
+\begin{proof}
+\bi{Restore the independent site probes in
+\eqref{eq:markov-runs}. In the formal log, a monomial can
+occur only with connected site support. Setting probes outside
+its support to zero leaves the plus state there, and each
+intervening transition between two positive spins has been
+normalized to one. Thus separated components factor.
+For each nonempty factor in the logarithm expansion the
+lowest degree is at least $r_x+r_y$, which bounds from
+above the sum of its occupied row and column counts.
+The union of supports at degree $j$ therefore occupies
+at most $j$ rows and columns in total. Connectivity means
+that the occupied rows and columns have no gaps. The
+bounding rectangle has width $a_1$ and height $a_2$ with
+$a_1+a_2\le j$. At fixed order there are finitely many
+terms per translation class, since at most $j/2$ factors
+occur and each has area at most $j^2/4$.}
+{在式\eqref{eq:markov-runs}中恢复格点独立探针。形式对数中只可能出现格点支撑连通的单项式。将支撑外探针置零即在该处固定正自旋，正正转移已归一化为一，故分离的分支因式分解。对数展开中每个非空因子的最低次数至少为 $r_x+r_y$，后者又不小于该因子所占行列数之和。故第 $j$ 阶的支撑并集占用的行列数之和至多为 $j$。连通性使所占行列均无空隙，所以外接矩形的宽 $a_1$、高 $a_2$ 满足 $a_1+a_2\le j$。固定阶数后，每个平移类的求和有限，因为至多有 $j/2$ 个因子，每个面积至多为 $j^2/4$。}
+
+\bi{The placement count $(w-a_1+1)_+(h-a_2+1)_+$
+becomes one after the mixed difference. This equals its
+per-site limit as $w,h\to\infty$, also after differentiating
+in $\eta$. Before division by the positive-to-positive
+weights, the polynomial is}
+{放置数 $(w-a_1+1)_+(h-a_2+1)_+$ 在混合差分后变成一，恰等于 $w,h\to\infty$ 的每点极限，求 $\eta$ 导数后也如此。除去正正转移权之前的多项式为}
+\[
+ P_{w,h}(1+\lambda_xt_x)^{(w+1)h}
+         (1+\lambda_yt_y)^{w(h+1)} .
+\]
+\bi{Its degree is at most $2wh+w+h$. Its constant term
+is one and it is nonvanishing for $|t|<1$ by the two-chain
+probe radii and matching. The extra logarithms in
+\eqref{eq:markov-bidifference} are exactly the limiting
+per-site contribution of the two powers above. The root
+bound gives $(2+1/w+1/h)/j$ at finite size. For the
+magnetization restore the all-plus source and use the
+positive-real-part argument of Theorem~\ref{thm:bricks},
+giving the bound two. Summability at $R<1$ and the physical
+plus-boundary limit prove \eqref{eq:markov-two}.}
+{其次数至多为 $2wh+w+h$，常数项为一。由两方向的探针半径及匹配，在 $|t|<1$ 上无零点。式\eqref{eq:markov-bidifference}中补入的两个对数恰是上面两个幂的每点对数极限。有限体积的根估计给出 $(2+1/w+1/h)/j$。对磁化补回全正源因子，用定理\ref{thm:bricks}的正实部论证得到上界二。在 $R<1$ 处可求和，再取正边界物理极限即得式\eqref{eq:markov-two}。}
+
+\bi{For example, $C_1=\sum_d\lambda_d\theta_d$ and $D_1=0$.
+At second order the only nonempty set is a single site.
+After the two log terms are removed it contributes
+$B=(1-\lambda_x)^2(1-\lambda_y)^2\theta_x\theta_y$
+to $C_2$ and $-2B$ to $D_2$.}
+{例如 $C_1=\sum_d\lambda_d\theta_d$ 且 $D_1=0$。二阶唯一的非空集合是单点，去掉两个对数项后它对 $C_2$ 贡献 $B=(1-\lambda_x)^2(1-\lambda_y)^2\theta_x\theta_y$，对 $D_2$ 贡献 $-2B$。}
+\end{proof}
+
+\subsection{\bi{Choosing cuts by spin changes}{按自旋变化选择切线}}
+\begin{proposition}\label{prop:markov-cut}
+\bi{The tables counting $(a,r_x,r_y)$ through
+$r_x+r_y\le n$ in the four rectangles of
+\eqref{eq:markov-bidifference} can be obtained in
+$2^{O(\sqrt n)}$ bit operations. The same bound holds
+for the exact coefficients at fixed algebraic $q_d,z_d$,
+and $2^{O_{K_x,K_y,H_x,H_y}(\sqrt d)}$ bit operations
+suffice for absolute error $2^{-d}$ in $p,M$.}
+{在式\eqref{eq:markov-bidifference}所用的四个矩形中，统计 $r_x+r_y\le n$ 的 $(a,r_x,r_y)$ 表可用 $2^{O(\sqrt n)}$ 次位运算。固定代数数 $q_d,z_d$ 时精确计算系数也满足这一界，求 $p,M$ 到绝对误差 $2^{-d}$ 可用 $2^{O_{K_x,K_y,H_x,H_y}(\sqrt d)}$ 次位运算。}
+\end{proposition}
+\begin{proof}
+\bi{The budget is $2n$ disagreeing bonds including the
+original exterior bonds. Use the central dyadic list of
+gaps of Theorem~\ref{thm:sparse-cut}, of length $m\ge L/6$
+for longer side $L$. For a cut between columns assign a gap
+the sum of vertical spin changes within the two adjacent
+columns of the current rectangle. Each internal vertical
+edge is counted at most twice, so the total of all scores
+is at most $4n$ for any admissible configuration. Repeatedly
+keep the half of smaller total score, breaking ties toward
+the first half. The selected gap has score at most $4n/m$.
+For a horizontal cut interchange rows and columns.}
+{预算为 $2n$ 条异号键，包括原始外边界键。按定理\ref{thm:sparse-cut}取长边 $L$ 中间的二次幂长度间隙表，长度 $m\ge L/6$。若切在列间，每个间隙的分数取当前矩形内紧邻两列的竖向自旋变化数之和。每条内部竖键至多计两次，故任一合格构型的全部分数之和至多为 $4n$。反复保留总分较小的一半，平局取前半，所得间隙分数至多为 $4n/m$。行间切分时交换行列。}
+
+\bi{Enumerate the candidate gap, the initial spin in each
+flanking column and at most $4n/m$ changes among at most
+$2L$ possible locations. They specify both columns completely.
+Reject conflicts with inherited spins. Pass one specified
+column to each child. Keep tables of area, horizontal and
+vertical disagreements and all ancestor comparison increments.
+A vertex is charged in its leaf, an original exterior edge at
+its interior site and an internal edge at the first split
+separating its endpoints or within a leaf. In particular the
+join counts each edge crossing its seam once. An edge also
+adds its signed contributions to each still relevant gap
+comparison, with both contributions if it occurs in two
+scores. At a merge add the keys and seam data, multiply
+counts, discard if the disagreement budget is exceeded,
+test the local comparisons and then drop them.}
+{枚举候选间隙、两侧各列的首自旋，以及至多 $2L$ 个可能位置中不超过 $4n/m$ 处变化。由此两列完全确定，若与继承的自旋冲突就排除。两子问题各固定一列。表中记录面积、横竖异号数及全部祖先比较的增量。顶点在其叶节点计数，原始外边界键在其内点计数，内部边在首次分开两端的切分处或叶节点内计数。因此合并时每条跨缝边恰计一次。每条边还按符号给各相关间隙比较提供增量，若出现在两个分数中则两次贡献都算。合并时索引和接缝数据相加、计数相乘，剔除异号数超预算项，检验本层比较后消去它们。}
+
+\bi{The children retain the global upper bound $2n$.
+Their new sides receive no artificial exterior weight.
+Every feasible configuration survives in exactly one branch
+by the same comparison induction as before. At a leaf the
+previous row and the row being filled suffice. At the root
+halve each of the two disagreement counts to get the run
+counts. The logarithm of the number of column assignments is
+$O((n/L)\log(2+L^2/n))$ by \eqref{eq:sparse-count}, with
+different constants. The three physical counters add only
+polynomial factors. The dyadic sum and comparison costs
+therefore give $2^{O(\sqrt n)}$ operations. Counts are
+bounded by $2^{wh}$. Expanding the two rational powers,
+taking the logarithm and differentiating add polynomial
+work and polynomial bit lengths by the fixed-field argument
+of Theorem~\ref{thm:sparse-cut}. Apply the tails of
+Theorem~\ref{thm:markov-two} for the last assertion.}
+{子问题保持全局上界 $2n$，新边界不另加外界权。沿用前述比较归纳，每个合格构型恰在一个分支中保留。叶节点只需上一行及正在填写的行。根节点将两类异号数分别除以二即得段数。由式\eqref{eq:sparse-count}，列赋值数的对数为 $O((n/L)\log(2+L^2/n))$，只有常数不同。三个物理计数只增加多项式因子。故二次幂各档加总并计入比较代价后需 $2^{O(\sqrt n)}$ 次运算。计数至多为 $2^{wh}$。展开两个有理幂、取对数及求导，按定理\ref{thm:sparse-cut}的固定数域论证只增加多项式运算量和位长。最后一项由定理\ref{thm:markov-two}的余项界得到。}
+\end{proof}
+
+\subsection{\bi{Transforming the ordinary low-temperature coefficients}
+{变换通常的低温展开系数}}
+
+\bi{For $K_x=K_y=K$ and $H_x=H_y=H/2$ both directions have the same $\lambda$ and $R$.}
+{取 $K_x=K_y=K$ 和 $H_x=H_y=H/2$，两个方向有共同的 $\lambda$ 和 $R$。}
+\[
+ R=\exp[-2\operatorname{arsinh}(e^{2K}\sinh(H/2))].
+\]
+\bi{Write $g_d=L_d$ in the notation of \eqref{eq:temperature-three},
+so $g_d(X)$ is the coefficient of $Y^d$ in the plus-boundary
+logarithm per site with weights $X^aY^{r_x+r_y}$, taken
+order by order in the plane. For finite-lattice precedents
+in spin and Potts series see \cite{EntingLow,JGE,ArisueTabata}.
+Define}
+{用式\eqref{eq:temperature-three}的记号令 $g_d=L_d$，即 $g_d(X)$ 为权重 $X^aY^{r_x+r_y}$ 的正边界每点对数中 $Y^d$ 的系数，逐阶取平面极限。自旋和 Potts 级数的有限晶格法先例见\cite{EntingLow,JGE,ArisueTabata}。定义}
+\begin{equation}\label{eq:markov-map}
+ X(t)=\left(\frac{\lambda+t}{1+\lambda t}\right)^2,\qquad
+ Y(t)=\frac{(1-\lambda)^2t}{(1+\lambda t)(\lambda+t)}.
+\end{equation}
+\begin{corollary}\label{cor:markov-temperature}
+\bi{We have $X(R)=e^{-2H}$ and $Y(R)=e^{-4K}$. At each
+order $j$ of \eqref{eq:markov-two} one may use}
+{有 $X(R)=e^{-2H}$ 及 $Y(R)=e^{-4K}$。对式\eqref{eq:markov-two}的每一阶 $j$，可用}
+\begin{equation}\label{eq:markov-transform}
+\begin{aligned}
+ C_j&=[t^j]\left(2\log(1+\lambda t)
+         +\sum_{d=2}^{j}g_d(X(t))Y(t)^d\right),\\
+ D_j&=[t^j]\sum_{d=2}^{j}-2X(t)g_d'(X(t))Y(t)^d.
+\end{aligned}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{The endpoint identities follow from
+Lemma~\ref{lem:markov-physical}. With $d=r_x+r_y$ the two
+directional factors in \eqref{eq:markov-runs} multiply to}
+{端点等式由引理\ref{lem:markov-physical}得到。令 $d=r_x+r_y$，式\eqref{eq:markov-runs}两方向因子之积为}
+\[
+ X(t)^a Y(t)^d=(1-\lambda)^{2d}t^d
+    \frac{(\lambda+t)^{2a-d}}{(1+\lambda t)^{2a+d}} .
+\]
+\bi{Each run contains at least one site, so $d\le2a$.
+This inequality persists under products in the log expansion
+and eliminates the apparent pole at $t=-\lambda$ termwise.
+Each term has order at least $d$. Thus the finite coefficient
+operation uses only $d\le j$ and commutes with the
+translation count in Theorem~\ref{thm:markov-two}. The
+source replaces $X$ by $Xe^{-2\eta}$ and gives the stated
+derivative.}
+{每段至少有一个格点，故 $d\le2a$。此不等式在对数展开的乘积中保持，逐项消除了 $t=-\lambda$ 的表面极点。每项阶数至少为 $d$，故有限取系数操作只用到 $d\le j$，可与定理\ref{thm:markov-two}中的平移计数交换。附加场把 $X$ 换为 $Xe^{-2\eta}$，给出所述导数。}
+\end{proof}
+
+\bi{For instance, a singleton has half-perimeter two and
+a domino has three with two orientations. At four there are
+six triominoes and one square per site, and the two-singleton
+term loses the coincident site and its four neighbors in
+the logarithm. More explicitly, two distinct nonadjacent
+singletons are allowed at half-perimeter four and cancel
+their ordered product divided by two, while the five
+excluded ordered placements leave $-5X^2/2$. The bounding
+rectangle constraint $a_1+a_2\le4$ excludes other connected
+shapes. Thus}
+{例如单点半周长为二，双连点为三，有两个取向。半周长四时每点有六种三连点和一个正方形，两单点项在对数中扣除重合点和四个邻点。具体地，两个不同且不相邻的单点在半周长四时允许出现，与有序乘积除以二抵消，而五种排除的有序放置留下 $-5X^2/2$。由外接矩形条件 $a_1+a_2\le4$ 排除其他连通形状。故}
+\[
+ g_2=X,\qquad g_3=2X^2,\qquad
+ g_4=-\tfrac52X^2+6X^3+X^4 .
+\]
+\bi{Only the series in $t$ has been summed here. This use
+of ordinary low-temperature coefficients makes no assumption
+of convergence of their series at physical $Y$ or on a complex
+path. It supplies no algebraic differential equation at fixed
+nonzero field of the kind considered in \cite{LuoTian}.}
+{这里求和的只有 $t$ 级数。使用通常低温系数时不假定原级数在物理 $Y$ 或某条复路径上收敛。也没有由此得到文献\cite{LuoTian}讨论的固定非零场下的代数微分方程。}

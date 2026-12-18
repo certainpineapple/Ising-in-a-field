@@ -1,0 +1,190 @@
+\section{\bi{Rotation, chain and cylinder calculations}
+{旋转、平稳链与圆柱计算}}\label{app:markov-rows}
+
+\bi{The report \path{output/checks/markov.json} stores
+rational numbers as strings, including all coefficients used
+in the seven evaluations below. The all-plus field contribution
+is included in the final magnetization. Coefficient pairs
+at index zero in the lists of corrections are zero.}
+{报告 \path{output/checks/markov.json} 将有理数存为字符串，包括下列七次求值使用的全部系数。最后的磁化包含全正态的场贡献。修正列表中第零项的系数对为零。}
+
+\subsection{\bi{Rotating a path}{旋转一条路径}}
+
+\bi{Use the eight port bits in \eqref{eq:brick-pair} and
+one additional flag for each of the two incoming paths.
+The flag is set in columns two and six of
+\eqref{eq:junction-states}, numbering from one. At a given
+corner pair the other admissible column has flag zero.
+Thus the receiver distinguishes the two possible powers
+for $00$ or $11$, while each $01$ or $10$ has one possible
+power. With the state weight in that table the ten-bit
+lookup evaluates $W/W_0$ and its derivative. Clear their
+common denominator and divide out its power given by the
+area in blocks, as in Appendix~\ref{app:bricks}.}
+{在式\eqref{eq:brick-pair}的八个端口位外，为每条接收路径各加一标志位。按从一开始编号，式\eqref{eq:junction-states}的第二、第六列将标志位置一。同一角点对的另一允许列取零。于是接收方可区分 $00$ 或 $11$ 的两种幂次，$01$ 或 $10$ 各只有一种幂次。结合表中状态乘子，十位查表给出 $W/W_0$ 及导数。如附录\ref{app:bricks}所述，清去公分母，再除以它的块数次幂。}
+
+\bi{On the four by four torus of Appendix~\ref{app:bricks}
+enumerate $6^4$ path states to get a polynomial of degree
+at most eight. Restore $W_0^2$ and divide by
+$(1+\lambda R)^4$ at $R$. The independent spin computation
+counts configurations by $(k,b)$, the number of cut bonds
+and negative sites. Contract its histogram with $q^kz^b$
+and $(16-2b)q^kz^b$ to get the sum and derivative.
+Exact comparison of the sum and mean agrees at}
+{在附录\ref{app:bricks}的四乘四环面上枚举 $6^4$ 种路径赋值，得到次数至多为八的多项式。在 $R$ 处补回 $W_0^2$ 并除以 $(1+\lambda R)^4$。独立自旋计算按异号键数和负点数 $(k,b)$ 统计构型数，再分别乘 $q^kz^b$ 和 $(16-2b)q^kz^b$ 求和，得到配分和及导数。以下各组的配分和与均值精确比较均一致}
+\[
+ (q,z)=(1/2,1/2),\quad(3/7,9/10),\quad(1/8,1/3).
+\]
+\bi{In the plane use \eqref{eq:junction-series} through
+degree three. For example at $q=z=1/2$ the outward-rounded
+intervals, shortened for display, are}
+{平面用式\eqref{eq:junction-series}至三阶。例如 $q=z=1/2$ 时，向外舍入并缩短显示后的区间为}
+\[
+ 1.07687646134\le p\le1.07976931849,\qquad
+ 0.87966252996\le M\le0.92426028155 .
+\]
+\bi{In the log formula the argument of the single logarithm
+with multiplier $1/8$ is $W_0(0)/(q^8z^4(1+\lambda R)^2)$.
+Two further parameter pairs are $(1/16,1/4)$ and
+$(1/16,1/16)$.}
+{写成单个系数为 $1/8$ 的对数时，宗量为 $W_0(0)/(q^8z^4(1+\lambda R)^2)$。另两组参数是 $(1/16,1/4)$ 和 $(1/16,1/16)$。}
+
+\subsection{\bi{Two ways of obtaining the transformed coefficients}
+{两种变换系数的算法}}
+
+\bi{For a single direction we implement
+\eqref{eq:markov-recursion} on column subsets with rational
+pairs. For the two-direction calculation we use row sweeps
+at small orders. The complexity proof of
+Proposition~\ref{prop:markov-cut} concerns the cut recursion.
+For each new bit mask $s$ following mask $s'$ add
+$|s|$ to area, the number of starts of horizontal runs to
+$r_x$, and $|s\setminus s'|$ to $r_y$. Start with an empty
+mask. This counts every set exactly once including the first
+and last runs, since we only count starts. A direct enumeration
+of the $2^{12}$ spin assignments on a three by four rectangle
+gives the same table.}
+{单方向在列子集上用有理数对实现式\eqref{eq:markov-recursion}。双方向的小阶计算采用逐行扫描，命题\ref{prop:markov-cut}的复杂度证明针对切线递归。每遇到接在掩码 $s'$ 之后的新行 $s$，面积增加 $|s|$，$r_x$ 增加水平段起点数，$r_y$ 增加 $|s\setminus s'|$。从空行起步。由于只计起点，这恰好把每个集合计一次，包括首尾的段。三乘四矩形的 $2^{12}$ 种自旋赋值直接枚举得到相同表格。}
+
+\bi{Write $P=\sum N_{a,r,s}X^aY^r Z^s$. Compute the
+integer coefficients of $X\partial_X\log P$ by solving
+$P(X\partial_X\log P)=X\partial_X P$ successively in total
+degree $r+s$. The constant term of $P$ is one and every
+other term has $r+s\ge2$, so each step subtracts known
+integer products. Combine rectangles by
+\eqref{eq:temp-diagonal}. Indeed the placement count in all
+boxes with side sum $l$ of a support with bounding sides
+$i,j$ is $[z^l]z^{i+j}/(1-z)^4$ by summing each side
+independently. The third backward difference multiplies
+by $(1-z)^3$, leaving one copy for $l\ge i+j$. The same
+argument works with directions separate.}
+{写 $P=\sum N_{a,r,s}X^aY^r Z^s$。由 $P(X\partial_X\log P)=X\partial_X P$ 按总次数 $r+s$ 递推 $X\partial_X\log P$ 的整数系数。因 $P$ 的常数项为一，其他项均有 $r+s\ge2$，每步只需减去已知的整数乘积。按式\eqref{eq:temp-diagonal}组合矩形。事实上，外接边长为 $i,j$ 的支撑在边长和为 $l$ 的全部盒中的放置数为 $[z^l]z^{i+j}/(1-z)^4$，由两边分别求和得到。三阶后向差分相当于乘 $(1-z)^3$，故在 $l\ge i+j$ 时只留一份。两个方向分别记录时该论证仍成立。}
+
+\bi{At order ten this yields 305 nonzero triples with
+their area-weighted coefficients. Sum at fixed $a,d=r+s$
+and divide by $a$ to obtain 75 nonzero coefficients of
+$g_d$. They agree with \path{scripts/packed_perimeters.py}.
+For the final transformation put $P_0=2a-d$, $Q_0=2a+d$
+and let $f_k$ be the Taylor coefficients of
+$(\lambda+t)^{P_0}/(1+\lambda t)^{Q_0}$. Multiplying
+the derivative by $(\lambda+t)(1+\lambda t)$ gives}
+{十阶得到 305 个非零三元组和相应的面积加权系数。按 $a,d=r+s$ 求和再除以 $a$，得到 $g_d$ 的 75 个非零系数，与 \path{scripts/packed_perimeters.py} 一致。最后变换时，置 $P_0=2a-d$、$Q_0=2a+d$，令 $f_k$ 为 $(\lambda+t)^{P_0}/(1+\lambda t)^{Q_0}$ 的 Taylor 系数。将导数乘以 $(\lambda+t)(1+\lambda t)$ 得}
+\[
+\begin{aligned}
+ f_{-1}&=0,\quad f_0=\lambda^{P_0},\\
+ (k+1)\lambda f_{k+1}
+ &=\big(P_0-Q_0\lambda^2-(1+\lambda^2)k\big)f_k
+        +\lambda(P_0-Q_0-k+1)f_{k-1}.
+\end{aligned}
+\]
+\bi{For an independent evaluation of the two series in
+\eqref{eq:markov-transform}, use the binomial expression}
+{独立复算式\eqref{eq:markov-transform}中的两个级数时，用二项式表达式}
+\[
+ f_k=\sum_{i=0}^{\min(k,P_0)}\binom{P_0}i\lambda^{P_0-i}
+       \binom{Q_0+k-i-1}{k-i}(-\lambda)^{k-i}.
+\]
+\bi{Both value and derivative coefficients agree through
+degree ten for $\lambda=1/7,4/17$.}
+{在 $\lambda=1/7,4/17$ 下，值和导数的系数均一致至十阶。}
+
+\bi{For both calculations let the full field activity be
+$z=e^{-2H}$ and take $q_x=q_y=q$. For one chain use $z=1/4$,
+$n=5$. For two chains use $z=1/16$, $n=10$, so the assigned
+activity remains $1/4$ per chain. The parameter pairs
+$(R,\lambda)$ are $(1/9,1/7)$ at $q=9/16$ and $(1/64,4/17)$
+at $q=4/21$. With $k$ chain directions the log constant is
+$\tfrac12\log(1/(q^2z(1+\lambda R)^{2k}))$. Apply the
+rational logarithm bounds in Appendix~\ref{app:bricks}
+and the corresponding tails. The two-direction intervals
+rounded outwards are}
+{两种计算都记总场活度为 $z=e^{-2H}$，取 $q_x=q_y=q$。单链用 $z=1/4$、$n=5$。双链用 $z=1/16$、$n=10$，每条链分到的活度仍为 $1/4$。在 $q=9/16$ 时 $(R,\lambda)=(1/9,1/7)$，在 $q=4/21$ 时为 $(1/64,4/17)$。有 $k$ 个链方向时，对数常数为 $\tfrac12\log(1/(q^2z(1+\lambda R)^{2k}))$。使用附录\ref{app:bricks}的有理对数界及相应余项，双方向区间向外舍入后为}
+\[
+\begin{array}{cr|rr}
+ q&&\bi{lower}{下端}&\bi{upper}{上端}\\\hline
+ 9/16&p&1.96807020702811600788862&1.96807020704115224421041\\
+     &M&0.986856743362770701695645&0.986856743506169301235268\\
+ 4/21&p&3.04460506649740369048822&3.04460506649740369049324\\
+     &M&0.999834020635418278814755&0.999834020635418278869826
+\end{array}
+\]
+\bi{At all seven parameter and method choices, before
+decimal conversion the resulting bounds strictly enclose
+the strip intervals of Section~\ref{sec:strip-verify}.
+We use width eight for the rotation and nine for the chains,
+130 bits for strip bounds and seven pairs of field activities
+at successive ratios $257/256$ for magnetization.}
+{全部七组参数及方法在转十进制前所得的界都严格包含第\ref{sec:strip-verify}节的条带区间。旋转用宽度八，链用宽度九，条带界取 130 位，磁化用相邻比为 $257/256$ 的七对场活度。}
+
+\subsection{\bi{Directional optimization and an exact cylinder example}
+{方向优化与圆柱精确算例}}
+
+\bi{For a numerical evaluation of \eqref{eq:directional-mass},
+choose one term in each maximum and optimize over the
+shares before maximizing over the four choices. With
+$k=A+B$ and selected terms $\ell_i B_{c_i}(x_i)$,
+$\ell_i\le k$, a common marginal value $p\ge k$ gives
+each share by maximizing $\ell_iB_{c_i}(x)-px$ on
+$[0,H]$. The derivative in Corollary~\ref{cor:directional-axis}
+gives the clipped solution}
+{数值计算式\eqref{eq:directional-mass}时，先从各最大值中选一项，优化场分配后再在四种选择中取最大。令 $k=A+B$，所选项为 $\ell_iB_{c_i}(x_i)$，$\ell_i\le k$。对共同边际值 $p\ge k$，每份场由在 $[0,H]$ 上最大化 $\ell_iB_{c_i}(x)-px$ 决定。用推论\ref{cor:directional-axis}中的导数得到截到区间内的解}
+\[
+ x_i(p)=
+ \begin{cases}
+ 0,&\ell_i\le c_i p,\\
+ H,&p\le\ell_i,\\
+ \min\{H,\operatorname{arsinh}\sqrt{(\ell_i^2-c_i^2p^2)/(p^2-\ell_i^2)}\},
+       &\bi{otherwise}{其他}.
+ \end{cases}
+\]
+\bi{If the sum at $p=k$ is at most $H$, assign the rest
+to $h$. Otherwise bisect for a sum of $H$ up to
+$p=\max_i(\ell_i/c_i)$, where the sum vanishes. These
+continuous nonincreasing shares solve the constrained
+problem since each summand minus its linear charge is
+maximized and the unused share has marginal value $k$.
+The program makes 70 bisections for numerical comparisons.
+In the isotropic interior axial case the equivalent formula
+is $\tanh x=(r\cosh H-q)/(r\sinh H)$.}
+{若在 $p=k$ 时总和至多为 $H$，余量给 $h$。否则在 $k$ 与 $\max_i(\ell_i/c_i)$ 之间二分，使总和等于 $H$，上端处总和为零。这些连续不增的分配解出约束问题，因为扣除线性费用后各项分别最大，而剩余场的边际值为 $k$。程序进行 70 次二分用于数值比较。各向同性轴向内点情形的等价公式为 $\tanh x=(r\cosh H-q)/(r\sinh H)$。}
+
+\bi{An exact example needs no optimization. Use
+$q_x=q_y=16/33$, $e^{-2x}=2/17$, $b=e^{-y}=3/11$,
+so $e^{-2H}=18/2057$. The vertical leg $c=1/8$ satisfies
+$c/(1+c^2)=q_y b/(1+b^2)$ and is the smaller root.
+By \eqref{eq:markov-params} and \eqref{eq:midpoint-bond},}
+{精确算例无须优化。取 $q_x=q_y=16/33$、$e^{-2x}=2/17$、$b=e^{-y}=3/11$，于是 $e^{-2H}=18/2057$。竖向支路因子 $c=1/8$ 满足 $c/(1+c^2)=q_y b/(1+b^2)$，且为较小根。由式\eqref{eq:markov-params}和式\eqref{eq:midpoint-bond}得}
+\[
+ U=\frac{17}{512},\qquad V=\frac{b^2-c^2}{1-b^2c^2}
+       =\frac1{17},\qquad UV=\frac1{512}.
+\]
+\bi{Substituting in \eqref{eq:directional-cylinder} gives}
+{代入式\eqref{eq:directional-cylinder}即得}
+\begin{equation}\label{eq:directional-example}
+ p_6-p\le\frac1{52248792551915520},\qquad
+ M-M_6\le\frac1{4354066045992960}.
+\end{equation}
+\bi{These rational inequalities use the plane as reference.
+The separate spectral checks at widths three through six
+use width twelve for comparison and are numerical only.}
+{这些有理不等式以平面为参照。另行进行的宽三至宽六的谱核验以宽十二为参照，只作数值比较。}

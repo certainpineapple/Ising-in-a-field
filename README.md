@@ -206,6 +206,14 @@ obstructions. The project does not claim a closed-form solution of the general f
   concerns representations of the full array of local responses.
   [Checks](paper/appendices/bricks.tex) include two plane intervals for
   each observable and the finite coefficients in [integer form](output/checks/bricks.json).
+- A [two-corner rotation](paper/sections/junction_rotation.tex) leads to
+  a stationary transition. Using [whole rows](paper/sections/markov_rows.tex)
+  gives a finite column recurrence. Using [rows and columns](paper/sections/contour_rows.tex)
+  transforms low-temperature coefficients into a convergent series at
+  nonzero field. [Directional estimates](paper/sections/directional_mass.tex)
+  bound the plane covariance decay rate from below and bound the two
+  cylinder errors from above. See the [worked examples](paper/appendices/markov_rows.tex)
+  and [run counts and intervals](output/checks/markov.json).
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -427,6 +435,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [独立行展开](paper/sections/polar_chains.tex)给出收敛级数和圆柱的首个绕行系数。[二维行列式](paper/sections/polar_rotations.tex)从另一出发点给出第二种展开。两者都需要随阶数增长的数据。参见[有限精确核验及数值对照](paper/appendices/midpoint.tex)。
 
 [错位八点分块](paper/sections/brick_pressure.tex)给出三种带显式余项的展开。[自适应切线](paper/sections/sparse_sectors.tex)以 $2^{O(\sqrt n)}$ 次算术运算求到第 $n$ 阶。[三色张量界](paper/sections/color_tensors.tex)研究保留全部局部响应时所需的标签代价。[核验附录](paper/appendices/bricks.tex)列出两组平面压强和磁化区间及小环面的[整数系数表](output/checks/bricks.json)。
+
+[两角点旋转](paper/sections/junction_rotation.tex)引出平稳转移。[整行展开](paper/sections/markov_rows.tex)得到有限列递推，[双向展开](paper/sections/contour_rows.tex)把低温系数变换成非零场处的收敛级数。[方向估计](paper/sections/directional_mass.tex)给出平面协方差衰减率的下界和两种圆柱误差的上界，另附[算例](paper/appendices/markov_rows.tex)及[段数与区间表](output/checks/markov.json)。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

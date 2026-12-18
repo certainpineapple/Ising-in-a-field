@@ -1,0 +1,318 @@
+\section{\bi{Simultaneous directional bounds and cylinder errors}
+{多方向联合估计与圆柱误差}}\label{sec:directional-mass}
+
+\bi{Use $K_x,K_y,H>0$ and define}
+{以下取 $K_x,K_y,H>0$，定义}
+\[
+ q_d=e^{-2K_d},\qquad r_d=\sqrt{1-q_d^2},\qquad
+ B_c(t)=\operatorname{arsinh}(\sinh(t)/c),\quad 0<c<1 .
+\]
+\bi{For $v=(a,b)\in\Z^2\setminus\{0\}$ use the plane
+covariance $U(i,j)=\Cov(\sigma_i,\sigma_j)$ and put}
+{给定 $v=(a,b)\in\Z^2\setminus\{0\}$，记平面协方差为 $U(i,j)=\Cov(\sigma_i,\sigma_j)$，并置}
+\[
+ A=|a|,\qquad B=|b|,\qquad
+ \tau(v)=-\lim_{k\to\infty}k^{-1}\log U(0,kv).
+\]
+\bi{The normalization is per step $v$. For existence under
+the symmetries assumed there see \cite[Theorem 1.2]{OttOZ}.
+Here we give the short argument also for unequal couplings.}
+{该归一化按一步 $v$ 计。在文献\cite[定理 1.2]{OttOZ}所设对称性下可直接引用其中的存在性。下面给出也适用于不等耦合的简短证明。}
+
+\begin{lemma}\label{lem:directional-existence}
+\bi{The limit exists for all the stated parameters.}
+{上述参数下极限均存在。}
+\end{lemma}
+\begin{proof}
+\bi{Condition on the spin at an intermediate site $j$.
+The conditional measure is ferromagnetic, possibly with
+changed local fields, hence has nonnegative covariances by
+FKG \cite{FKG}. The two conditional means are affine
+functions of this binary spin. The law of total covariance
+therefore gives}
+{给定中间点 $j$ 的自旋。条件测度仍为铁磁，局部场可以改变，由 FKG 不等式\cite{FKG}知条件协方差非负。两个条件均值是该二值自旋的仿射函数，由全协方差公式得}
+\[
+ U(i,k)\ge\frac{U(i,j)U(j,k)}{\Var(\sigma_j)}
+            \ge U(i,j)U(j,k).
+\]
+\bi{This holds first in finite boxes and then in their
+unique positive-field limit. Adjacent covariances are
+strictly positive. Indeed condition on all other spins.
+The two by two table has strictly positive determinant
+because the ratio of the products of diagonal and off-diagonal
+probabilities is $e^{4K_d}>1$. The conditional covariance is
+four times that determinant and has a positive minimum over
+the finitely many neighboring values. The covariance of the
+conditional means is nonnegative by FKG because both means
+increase in the conditioning spins, as follows by differentiating
+in the induced fields. Thus products along paths give
+positivity at every displacement. Translation invariance
+makes $-\log U(0,kv)$ a nonnegative subadditive sequence,
+so its quotient by $k$ converges to its infimum.}
+{先在有限方盒成立，再取正场下唯一的极限。相邻点协方差严格为正。事实上给定其余全部自旋，两点概率表的对角乘积与非对角乘积之比为 $e^{4K_d}>1$，故行列式严格为正。条件协方差为该行列式的四倍，在有限种近邻取值中有正下界。两个条件均值都随所给自旋递增，这可对诱导场求导得到，所以由 FKG 知两条件均值的协方差非负。沿路径相乘即得任意位移处的正性。平移不变性使 $-\log U(0,kv)$ 成为非负次可加序列，故除以 $k$ 后趋于其下确界。}
+\end{proof}
+
+\begin{theorem}\label{thm:directional-mass}
+\begin{equation}\label{eq:directional-mass}
+\begin{aligned}
+ \tfrac12\tau(a,b)\ \ge\!
+ \max_{\substack{x+y+h=H\\x,y,h\ge0}}\big[ &(A+B)h\\
+       &+\max\{B B_{q_x}(x), A B_{r_x}(x)\}\\
+       &+\max\{A B_{q_y}(y), B B_{r_y}(y)\}\big].
+\end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Work in an open rectangle containing both sites,
+initially with $x,y,h>0$. In each direction choose either
+a whole chain \eqref{eq:markov-chain} or a midpoint on
+each bond \eqref{eq:midpoint-bond}. The field assigned
+to that direction is $x$ or $y$. For the horizontal
+direction the two possible physical activities are}
+{在包含两点的开放矩形内，先取 $x,y,h>0$。每个方向分别选整条链式\eqref{eq:markov-chain}或每键的中点式\eqref{eq:midpoint-bond}，分到该方向的场为 $x$ 或 $y$。横向两种物理活度分别为}
+\[
+ e^{-2 B_{q_x}(x)},\qquad e^{-2 B_{r_x}(x)}.
+\]
+\bi{The vertical ones replace $x,q_x,r_x$ by $y,q_y,r_y$.
+Keep separate variables for each chain or for each whole
+gap between consecutive columns of horizontal bonds
+(and between consecutive rows of vertical bonds).
+The remaining site activities $w_i$ have physical value
+$e^{-2h}$. By Lemma~\ref{lem:markov-disk}, the midpoint
+symbol proof of Proposition~\ref{prop:midpoint-optimal}
+and contraction, the sum is nonzero throughout these open
+unit disks. Boundary endpoint factors modify fields only
+at the boundary. At real physical values, every limit taken
+with distances to the boundary tending to infinity satisfies
+the same interior Gibbs equations, hence is the unique plane
+state at positive field.}
+{纵向对应地把 $x,q_x,r_x$ 换为 $y,q_y,r_y$。每条链分别用一个变量，或对每个相邻列间的整组横键用一个变量，竖键则对每个相邻行间的整组用一个变量。剩余格点活度 $w_i$ 的物理值为 $e^{-2h}$。由引理\ref{lem:markov-disk}、命题\ref{prop:midpoint-optimal}中的中点符号论证和收缩，配分和在这些开单位圆盘的直积中无零点。端点因子只改变边界的场。在实物理参数处，当两点到边界的距离都趋于无穷时，任何极限均满足同一内部 Gibbs 方程，故为正场唯一平面态。}
+
+\bi{The covariance is analytic there as a rational function
+of the variables. Identify the variables within each of the
+two directions only after examining the following zeros.}
+{协方差是这些变量的有理函数，在上述区域解析。先检查如下零点，再将每个方向内部的变量统一。}
+\begin{enumerate}
+\item \bi{A horizontal chain at parameter zero fixes a
+positive row. If either endpoint lies there the covariance
+vanishes. If the row lies between them it separates the
+two parts, since fixing its spins splits all remaining
+nearest-neighbor weights. Thus the covariance is divisible
+by each of the $B+1$ row variables from one endpoint row
+to the other, inclusive. A vertical chain gives $A+1$.}
+{横链参数为零时固定一行正自旋。若某个端点在该行，协方差为零。若该行在两点间，固定自旋后所有最近邻权在两侧分开。因此协方差被两端所在行及中间各行的 $B+1$ 个变量分别整除。竖链同理得到 $A+1$。}
+\item \bi{A horizontal midpoint variable set to zero
+turns every bond across that column gap into a rank-one
+factor. Each separating gap gives a zero, hence order at
+least $A$ in the common horizontal midpoint parameter.
+For vertical midpoints the order is at least $B$.}
+{一个横向中点变量为零时，该列间隙上的全部键化成秩一因子。每条分隔间隙给一个零点，故统一横向中点参数后至少为 $A$ 阶。纵向中点至少为 $B$ 阶。}
+\item \bi{In a monomial in the $w_i$, set the variables
+outside its support to zero. All those spins are fixed.
+Unless the support contains a path joining the endpoints,
+the covariance vanishes identically by factorization.
+The path needs at least $A+B+1$ sites, giving that order
+in a common variable $w$.}
+{对各 $w_i$ 的一个单项式，将其支撑外的变量置零，这些自旋随即固定。若支撑内没有连接两端的路径，由分解性协方差恒为零。该路径至少需要 $A+B+1$ 个点，故统一变量 $w$ 后至少有此阶数。}
+\end{enumerate}
+
+\bi{All three statements constrain the same joint Taylor
+series, so their factors multiply. To bound the remaining
+analytic function independently of the box, let $|w|\le s<1$
+and keep both directional parameters in the open unit disk.
+An extra independent probe at each site has radius $D=1/s$.
+With all other probes at one the site mean $M_i$ has positive
+real part and $|M_i|\le(D+1)/(D-1)$ by the ratio argument
+in Theorem~\ref{thm:bricks}. Vary the other site's probe
+$\xi_j$ in $|\xi_j|<D$. Schwarz--Pick for the right half-plane
+gives}
+{三种条件约束的是同一联合 Taylor 级数，因此这些因子可相乘。为得到与方盒无关的解析界，令 $|w|\le s<1$，两个方向的参数在开单位圆盘内。每个格点允许附加独立探针，半径 $D=1/s$。其余探针为一时，由定理\ref{thm:bricks}的比值论证，单点均值 $M_i$ 有正实部且 $|M_i|\le(D+1)/(D-1)$。使另一点的探针 $\xi_j$ 在 $|\xi_j|<D$ 内变化，右半平面的 Schwarz--Pick 不等式给出}
+\[
+ |U(i,j)|=2|\partial_{\xi_j}M_i(1)|
+  \le \frac{4D\operatorname{Re}M_i(1)}{D^2-1}
+  \le\frac{4D}{(D-1)^2}.
+\]
+\bi{The equality uses $s_j=(1-\sigma_j)/2$. Successive
+Schwarz bounds in the three disks now multiply this last
+constant by}
+{等式使用 $s_j=(1-\sigma_j)/2$。在三个圆盘内依次用高阶 Schwarz 引理，就给最后的常数乘上}
+\[
+ u_x^{k_x}u_y^{k_y}(e^{-2h}/s)^{A+B+1},
+\]
+\bi{where $e^{-2h}<s<1$, $u_d$ is the chosen physical
+activity and $k_d$ its vanishing order from the list.
+Take the plane limit, replace the displacement by $kv$,
+take minus the logarithm divided by $2k$, and let first
+$k\to\infty$ and then $s\uparrow1$. In particular the
+additive ones in the orders drop out. Maximizing the two
+choices separately and extending to zero shares by continuity
+proves \eqref{eq:directional-mass}.}
+{其中 $e^{-2h}<s<1$，$u_d$ 是所选物理活度，$k_d$ 为上列相应消失阶数。先取平面极限，再把位移换成 $kv$，取负对数并除以 $2k$，依次令 $k\to\infty$ 及 $s\uparrow1$。各消失阶数中额外的一因而消去。分别对两种方向选择取最大，再由连续性容许零分配，即得式\eqref{eq:directional-mass}。}
+\end{proof}
+
+\subsection{\bi{Optimization on the axis}{轴向优化}}
+
+\begin{corollary}\label{cor:directional-axis}
+\bi{For the vertical axis take $q=q_x$, $r=r_y$. Then}
+{对竖直轴取 $q=q_x$、$r=r_y$。则}
+\begin{equation}\label{eq:directional-axis}
+ \tau(0,1)\ge\alpha=2\max_{0\le x\le H}\{B_q(x)+B_r(H-x)\}.
+\end{equation}
+\bi{In the isotropic case $q^2+r^2=1$, and}
+{各向同性时 $q^2+r^2=1$，且}
+\begin{equation}\label{eq:directional-explicit}
+ \alpha=\begin{cases}
+  2B_{\min(q,r)}(H),&\cosh H\le\max(q/r,r/q),\\
+  2\operatorname{arcosh}(\cosh H/(qr)-1),
+                          &\cosh H>\max(q/r,r/q).
+ \end{cases}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{For $0<c<1$ we have}
+{当 $0<c<1$ 时有}
+\[
+ B_c'(x)=\frac{\cosh x}{\sqrt{c^2+\sinh^2 x}}>1,\qquad
+ B_c''(x)=-\frac{(1-c^2)\sinh x}{(c^2+\sinh^2 x)^{3/2}}.
+\]
+\bi{The residual share $h$ in \eqref{eq:directional-mass}
+cannot help on this axis. Strict concavity gives a unique
+optimum. For $y=H-x$ the equality $B_q'(x)=B_r'(y)$ reduces
+in the isotropic case to $q\cosh x=r\cosh y$. The left
+side increases and the right side decreases. An interior
+solution requires and suffices that $q<r\cosh H$ and
+$q\cosh H>r$. Otherwise all the field goes to the smaller
+denominator. At the interior solution write
+$\cosh x=r a$, $\cosh y=q a$. Then}
+{在此轴上给式\eqref{eq:directional-mass}的剩余场 $h$ 分配正值无益。严格凹性给出唯一最优点。令 $y=H-x$，各向同性时 $B_q'(x)=B_r'(y)$ 化为 $q\cosh x=r\cosh y$。左侧递增而右侧递减，存在内点解的充要条件为 $q<r\cosh H$ 且 $q\cosh H>r$。否则将场全分给分母较小者。在内点解处写 $\cosh x=r a$、$\cosh y=q a$，则}
+\[
+ \sqrt{q^2+\sinh^2x}\sqrt{r^2+\sinh^2y}
+   =qr(a^2-1)=\cosh x\cosh y-qr .
+\]
+\bi{The addition formula now gives
+$\cosh(B_q(x)+B_r(y))=\cosh H/(qr)-1$.
+Strict concavity makes this choice strictly better than
+either endpoint in the interior case.}
+{用加法公式得 $\cosh(B_q(x)+B_r(y))=\cosh H/(qr)-1$。有内点解时，由严格凹性知该选择严格优于任一端点。}
+\end{proof}
+
+\bi{For $K=H=(\log2)/2$ this gives $\alpha=\log(2+\sqrt3)$.
+At fixed $K$ and large $H$, using
+$\operatorname{arcosh} u=\log(2u)+O(u^{-2})$ gives}
+{当 $K=H=(\log2)/2$ 时，得到 $\alpha=\log(2+\sqrt3)$。固定 $K$ 令 $H$ 增大，用 $\operatorname{arcosh}u=\log(2u)+O(u^{-2})$ 得}
+\[
+ \alpha=2H-2\log(qr)-4qr e^{-H}+O_K(e^{-2H}).
+\]
+\bi{This expands the lower bound. Near zero field for
+fixed couplings the right side of \eqref{eq:directional-mass}
+is only of linear order by the derivative formula.}
+{这是下界的展开。固定耦合时，由导数公式，式\eqref{eq:directional-mass}右端在弱场仅有线性量级。}
+
+\subsection{\bi{Two vanishing orders on a cylinder}
+{圆柱上的两重消失阶数}}
+
+\begin{theorem}\label{thm:directional-cylinder}
+\bi{Use circumference $m\ge3$ in the vertical direction
+and infinite horizontal length. Write $p_m,M_m$ for the
+per-site quantities, and choose $x,y>0$ with $x+y=H$.
+With the local notation}
+{取竖直周长 $m\ge3$ 和无限横长。记圆柱每点量为 $p_m,M_m$，取 $x,y>0$ 满足 $x+y=H$。本小节记}
+\[
+ U=e^{-2B_{q_x}(x)},\qquad V=e^{-2B_{r_y}(y)},\qquad P=UV .
+\]
+\bi{Then}{则}
+\begin{equation}\label{eq:directional-cylinder}
+ 0\le p_m-p\le\frac{2P^m}{m(1-\min(U,V))},\qquad
+ 0\le M-M_m\le\frac{4P^m}{1-U}.
+\end{equation}
+\bi{The pressure estimate extends to both endpoints by
+continuity and the magnetization estimate to $y=0$.
+The minimum possible $P$ is $e^{-\alpha}$ for
+\eqref{eq:directional-axis}.}
+{由连续性，压强估计可延至两个端点，磁化估计可延至 $y=0$。式\eqref{eq:directional-axis}给出 $P$ 的最小值 $e^{-\alpha}$。}
+\end{theorem}
+
+\begin{proof}
+\bi{Compare circumferences $m'>m$ with a common finite
+horizontal length $L$. Use a horizontal chain in each row
+with parameter $u$ and a midpoint on each vertical bond
+with parameter $v$. Match the spin bits and use unit site
+probes. Let $Z_m(u,v;\eta)$ be the resulting sum including
+the uniform source $e^{\eta\sum_i\sigma_i}$, before removing
+any transition or midpoint normalization. At $\eta=0$ it
+is zero-free throughout the open bidisk by
+Lemma~\ref{lem:markov-disk} and contraction. Moreover the
+spin probes can be enlarged slightly for each fixed
+$(u,v)$, so all site means have positive real part.
+Take the analytic log real at $(0,0)$ and define}
+{比较横向开放、共同有限长度 $L$ 的两个周长 $m'>m$。每行用参数 $u$ 的横链，每条竖键用参数 $v$ 的中点。匹配自旋位，格点探针置一。把计入均匀源 $e^{\eta\sum_i\sigma_i}$、尚未除去转移或中点归一化常数的和记为 $Z_m(u,v;\eta)$。在 $\eta=0$，由引理\ref{lem:markov-disk}及收缩，开双圆盘内无零点。对每个固定 $(u,v)$，格点探针半径还可略增，故每个格点均值实部为正。取在 $(0,0)$ 为实值的解析对数，定义}
+\[
+ D=\left.\left(\frac{\log Z_m}{mL}
+                  -\frac{\log Z_{m'}}{m'L}\right)\right|_{\eta=0},
+ \quad
+ E=\left.\partial_\eta\left(\frac{\log Z_m}{mL}
+                  -\frac{\log Z_{m'}}{m'L}\right)\right|_{\eta=0}.
+\]
+\bi{We prove that both differences are divisible by
+$u^mv^m$. First fix $v$ and vary all row parameters
+independently. At $u=0$ every row is positive, so the
+per-site log is $\eta+\log(1+c^2v)$ where $c$ is the
+vertical leg of \eqref{eq:midpoint-map}. Factor this
+constant out of the sum, equivalently normalizing the
+positive-positive entry of every vertical bond and removing
+the positive spin source. As in Theorem~\ref{thm:markov-row}
+an unused row fixes its spins and splits the remaining
+weights. A contributing support of fewer than $m$ rows
+is a single interval with a positive boundary on both sides.
+After division by the circumference, the number of placements
+and the corresponding weights agree, even with just one
+unused row. Thus $D$ and $E$ vanish to order at least $m$
+in $u$.}
+{先证这两个差都能被 $u^mv^m$ 整除。固定 $v$，各行参数独立变化。在 $u=0$ 所有行均为正，每点对数为 $\eta+\log(1+c^2v)$，其中 $c$ 为式\eqref{eq:midpoint-map}的竖向支路因子。在和中提出相应常因子，等价于归一化每条竖键的正正元并去掉正自旋源。如定理\ref{thm:markov-row}中所证，未用行固定其自旋，分开剩余权重。小于 $m$ 行的非零贡献支撑是两侧有正边界的单一区间。除以周长后，放置数和对应权重相同，即使只有一行未用也成立。故 $D,E$ 关于 $u$ 至少有 $m$ 阶零点。}
+
+\bi{Next fix $u$ and assign a separate variable to each
+gap between consecutive rows, shared across the $L$
+vertical bonds there. At a gap with variable zero the
+bond is $(1,c)^\top(1,c)$, so each neighboring row receives
+its own independent factor. With all gaps inactive there
+are identical independent rows and the constant per-site
+log and derivative agree at both circumferences. Divide
+by that baseline product. For any proper set of active gaps
+the remaining expression factors over runs of consecutive
+gaps, since at an inactive gap there is no joint weight.
+A run of $\ell$ gaps uses $\ell+1$ rows and receives one
+leg at each end. At $\ell=m-1$ the two legs come from
+the same inactive gap but still multiply independently.
+The same translation count applies and gives order $m$
+in $v$. This factorization is valid for the derivative as
+well, initially near the origin. Analyticity on the bidisk
+extends both divisibilities, so every surviving monomial
+has both exponents at least $m$.}
+{再固定 $u$，给每个相邻行间隙分配独立变量，该间隙内的 $L$ 条竖键共用此变量。间隙变量为零时，键为 $(1,c)^\top(1,c)$，两邻行各接一个独立因子。全部间隙未激活时，各行相同且独立，两个周长的每点常数对数及导数一致。除以该基准乘积后，对任意未占满的激活间隙集，剩余表达式按连续激活间隙段分解，因为未激活间隙没有联合权重。长 $\ell$ 的一段占 $\ell+1$ 行，两端各得一条支路。即使 $\ell=m-1$ 时两条支路来自同一个未激活间隙，仍独立相乘。用同样的平移计数得到关于 $v$ 的 $m$ 阶消失。分解在原点附近对导数也成立。由双圆盘内的解析性延拓这两种整除关系，故留下的每个单项式两个幂次都至少为 $m$。}
+
+\bi{For fixed $v$, the degree in $u$ of each partition sum
+is at most its site count. Thus $|[u^j]D|\le2/j$ for
+$j\ge1$ by root factorization. For each circumference
+the mean at $u=0$ is one, giving $|[u^j]E|\le4$ by the
+positive-real-part bound. Schwarz's lemma of order $m$
+in $v$ improves the bounds to $2|v|^m/j$ and $4|v|^m$.
+Sum from $j=m$ at $(U,V)$ to get}
+{固定 $v$，每个配分和对 $u$ 的次数至多为其格点数。由根分解，$j\ge1$ 时 $|[u^j]D|\le2/j$。每个周长在 $u=0$ 的均值均为一，由正实部界得 $|[u^j]E|\le4$。对 $v$ 使用 $m$ 阶 Schwarz 引理，分别改进为 $2|v|^m/j$ 和 $4|v|^m$。在 $(U,V)$ 从 $j=m$ 起求和得}
+\[
+ |D|\le\frac{2P^m}{m(1-U)},\qquad |E|\le\frac{4P^m}{1-U}.
+\]
+\bi{The degree bound for the log also holds with $u,v$
+interchanged because the vertical bond count equals the
+site count. Take the smaller pressure bound. At the
+physical point all normalization constants per site agree
+at the two circumferences. The horizontal endpoint fields
+disappear as $L\to\infty$ by the positive transfer argument
+in Theorem~\ref{thm:markov-row}. Then let $m'\to\infty$.
+For the signs, apply Corollary~\ref{cor:cover-pressure} on
+finite tori to successive doublings of the circumference.
+The pressure decreases and the magnetization increases.
+Taking first infinite length and then infinitely many
+doublings proves both signs, also for direction-dependent
+translation-invariant couplings.}
+{因竖键数等于格点数，交换 $u,v$ 后对数的次数界仍成立。压强取两个上界中较小者。在物理点，两个周长的每点归一化常数相同。由定理\ref{thm:markov-row}的正转移矩阵论证，令 $L\to\infty$ 后横链端点场的影响消失。再令 $m'\to\infty$。符号方面，在有限环面上对周长连续倍增应用推论\ref{cor:cover-pressure}，压强递减，磁化递增。先取无限长极限，再取无限次倍增，就得到两个符号，这对随方向而变的平移不变耦合也成立。}
+\end{proof}

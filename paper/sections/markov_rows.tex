@@ -1,0 +1,320 @@
+\section{\bi{Stationary chains in one direction}
+{单方向平稳链}}\label{sec:markov-rows}
+
+\subsection{\bi{Physical normalization and a uniform disk}
+{物理归一化和统一圆盘}}
+
+\bi{Use the transition in \eqref{eq:junction-transition} for
+a chain of arbitrary length, now choosing its parameters
+from the infinite chain instead of a four-site path. For
+coupling $K>0$ and assigned field $h>0$ per site let}
+{将式\eqref{eq:junction-transition}的转移用于任意长度的链，这次按无限链来选参数。耦合为 $K>0$，每点分到场 $h>0$，令}
+\begin{equation}\label{eq:markov-params}
+\begin{aligned}
+ q&=e^{-2K},\qquad z=e^{-2h},\qquad
+ \Delta=\sqrt{(1-z)^2+4zq^2},\\
+ R&=\frac{4zq^2}{(1-z+\Delta)^2}
+   =\exp\!\left[-2\operatorname{arsinh}\frac{\sinh h}q\right],
+ &\lambda&=\frac{1+z-\Delta}{1+z+\Delta}.
+\end{aligned}
+\end{equation}
+\bi{Here $0<R<z<1$ and $0<\lambda<1$ since
+$1-z<\Delta<1+z$ and $\sinh h/q>\sinh h$.
+For $s_i=0,1$ define}
+{由 $1-z<\Delta<1+z$ 和 $\sinh h/q>\sinh h$ 得 $0<R<z<1$ 及 $0<\lambda<1$。对 $s_i=0,1$ 定义}
+\begin{equation}\label{eq:markov-chain}
+\begin{aligned}
+ B_u&=\begin{pmatrix}1+\lambda u&(1-\lambda)u\\
+                  1-\lambda&\lambda+u\end{pmatrix},\\
+ F_L(u;\boldsymbol x)&=\sum_{s_1,\ldots,s_L}
+   u^{s_1}\prod_{i=1}^{L-1} B_u(s_i,s_{i+1})
+           \prod_{i=1}^L x_i^{s_i}.
+\end{aligned}
+\end{equation}
+\bi{For real $u>0$ the row sums of $B_u$ are $1+u$ and
+$(1,u)B_u=(1+u)(1,u)$. Thus $F_L(u;\boldsymbol 1)=(1+u)^L$
+and normalization gives the stationary Markov chain with
+one-site odds $u$. At zero the initial bit is zero and the
+transition $0\to1$ has weight zero, so the whole row is fixed.}
+{当 $u>0$ 为实数，$B_u$ 各行和为 $1+u$，且 $(1,u)B_u=(1+u)(1,u)$。于是 $F_L(u;\boldsymbol 1)=(1+u)^L$，归一化给出单点负正概率比为 $u$ 的平稳 Markov 链。零参数时初始位为零且 $0\to1$ 转移权为零，故整行固定。}
+
+\begin{lemma}\label{lem:markov-physical}
+\bi{At $u=R$ the chain agrees with the physical spin chain
+up to endpoint fields, specifically}
+{在 $u=R$，该链和物理自旋链只相差端点场，具体为}
+\begin{equation}\label{eq:markov-physical}
+ \frac{R^{s_1}\prod_{i<L}B_R(s_i,s_{i+1})}
+ {(1+\lambda R)^{L-1}}
+ =z^{\sum_i s_i} q^{\sum_{i<L}|s_i-s_{i+1}|}
+       (R/z)^{(s_1+s_L)/2}.
+\end{equation}
+\bi{The odds in the infinite physical chain are $R$. Among
+unit-disk analytic stable interpolations which pin at least
+one site positive at zero and recover these finite stationary
+weights with all probes up to scalar, the least possible
+target modulus is $R$.}
+{无限物理链的负正概率比为 $R$。在单位圆盘解析、探针无零、零参数时至少固定一点为正且在目标处保留全部探针恢复有限平稳权重至相差一个非零标量的插值中，目标模的最小值是 $R$。}
+\end{lemma}
+\begin{proof}
+\bi{The transfer matrix for the rescaled physical chain
+is $A=\left(\begin{smallmatrix}1&q\sqrt z\\q\sqrt z&z\end{smallmatrix}\right)$,
+with eigenvalues $\Lambda_\pm=(1+z\pm\Delta)/2$.
+The eigenvector at $\Lambda_+$ is $(1,\sqrt R)^\top$
+by rationalizing $(\Lambda_+-1)/(q\sqrt z)$.
+The ratio of eigenvalues is $\lambda$. This is the
+usual one-dimensional transfer calculation, cf.\ \cite{Baxter}.
+Using the two orthogonal eigendirections gives}
+{去掉全正因子的一维物理转移矩阵为 $A=\left(\begin{smallmatrix}1&q\sqrt z\\q\sqrt z&z\end{smallmatrix}\right)$，特征值 $\Lambda_\pm=(1+z\pm\Delta)/2$。将 $(\Lambda_+-1)/(q\sqrt z)$ 有理化得 $\Lambda_+$ 的特征向量 $(1,\sqrt R)^\top$，两特征值之比为 $\lambda$。这是一维转移矩阵的通常计算，参见\cite{Baxter}。用两个正交特征方向得到}
+\[
+ \frac{A}{\Lambda_+}=\frac1{1+R}
+ \begin{pmatrix}1+\lambda R&(1-\lambda)\sqrt R\\
+                  (1-\lambda)\sqrt R&\lambda+R\end{pmatrix}.
+\]
+\bi{Hence $z=(\lambda+R)/(1+\lambda R)$ and
+$q=(1-\lambda)\sqrt R/\sqrt{(1+\lambda R)(\lambda+R)}$.
+The entry $B_R(s,t)/(1+\lambda R)$ equals
+$A_{st}R^{(t-s)/2}$. The powers telescope to
+\eqref{eq:markov-physical}. In the infinite chain the
+positive eigenvector enters from both sides, so its squared
+components give the stated odds. In any admissible
+interpolation use the pinned site in the one-variable
+argument of Proposition~\ref{prop:junction-optimal}.
+The ratio at the target is $R$ by stationarity. The next
+lemma shows that \eqref{eq:markov-chain} attains this bound.}
+{故 $z=(\lambda+R)/(1+\lambda R)$ 且 $q=(1-\lambda)\sqrt R/\sqrt{(1+\lambda R)(\lambda+R)}$。矩阵元 $B_R(s,t)/(1+\lambda R)$ 等于 $A_{st}R^{(t-s)/2}$，幂次相消得式\eqref{eq:markov-physical}。在无限链中，正特征向量从两侧进入，其分量的平方给出上述概率比。对任一合乎条件的插值，将命题\ref{prop:junction-optimal}的单变量论证用于固定点。由平稳性，目标处的比值为 $R$。下一引理表明式\eqref{eq:markov-chain}达到此界。}
+\end{proof}
+
+\begin{lemma}\label{lem:markov-disk}
+\bi{Let $0<s<1$ and $0<\lambda<1$. Define}
+{令 $0<s<1$ 和 $0<\lambda<1$，定义}
+\begin{equation}\label{eq:markov-disk}
+ T^2=1+\frac{(1-\sqrt\lambda)^2(1-s^2)}{4(1-\lambda)s^2},
+ \qquad b=\frac{4\lambda}{(1+\sqrt\lambda)^2},\qquad
+ D_s=\frac{T}{\sqrt{1+b(T^2-1)}}.
+\end{equation}
+\bi{Take the positive root $T$. Then $D_s>1$, and
+$F_L(u;\boldsymbol x)\ne0$ whenever $|u|\le s$ and
+$|x_i|\le D_s$, uniformly in $L$.}
+{取正根 $T$。则 $D_s>1$，且对所有 $L$，当 $|u|\le s$、$|x_i|\le D_s$ 时 $F_L(u;\boldsymbol x)\ne0$。}
+\end{lemma}
+\begin{proof}
+\bi{Conditional on the bit at position $i$, form the sum
+from $i$ to the right including its probe and omitting
+the initial factor. Divide the negative component by the
+positive one. At the last site $w_L=x_L$ and the recursion
+and final test are}
+{给定第 $i$ 位，求从该点到右端的和，计入该点探针，略去初始因子。将负分量除以正分量，末点 $w_L=x_L$，递推和最后的检验为}
+\[
+ w_i=x_i f_u(w_{i+1}),\qquad f_u(w)=
+ \frac{1-\lambda+(\lambda+u)w}{1+\lambda u+(1-\lambda)uw}
+  =\frac ND,\qquad 1+uw_1\ne0 .
+\]
+\bi{The positive component at each step is multiplied by
+$D$. Expanding the two squares gives}
+{正分量每步乘上 $D$。展开两个模平方得}
+\begin{equation}\label{eq:markov-identity}
+ |D|^2-|N|^2=\lambda |1+u|^2(1-|w|^2)
+      +\lambda(1-\lambda)(1-|u|^2)|1-w|^2.
+\end{equation}
+\bi{We have $b<1$ and $s^2T^2=s^2+
+(1-s^2)(1-\sqrt\lambda)/(4(1+\sqrt\lambda))<1$.
+Thus $D_s>1$ and $|\lambda u+(1-\lambda)uw|\le sT<1$
+on $|w|\le T$. If $|f_u(w)|>1$, then}
+{有 $b<1$ 且 $s^2T^2=s^2+(1-s^2)(1-\sqrt\lambda)/(4(1+\sqrt\lambda))<1$。故 $D_s>1$，且在 $|w|\le T$ 上 $|\lambda u+(1-\lambda)uw|\le sT<1$。若 $|f_u(w)|>1$，则}
+\[
+ |w-1|\le |1+u|\sqrt{\frac{T^2-1}{(1-\lambda)(1-s^2)}} .
+\]
+\bi{Substituting in $D=1+u+(1-\lambda)u(w-1)$ gives
+$|D|\ge |1+u|(1+\sqrt\lambda)/2$. Dropping the positive
+second term of \eqref{eq:markov-identity} now yields
+$|f_u(w)|^2\le1+b(T^2-1)$. This also holds when
+$|f_u(w)|\le1$. Since $D_s\sqrt{1+b(T^2-1)}=T$, the
+recursion stays in the closed $T$ disk, and $|uw_1|<1$.}
+{代入 $D=1+u+(1-\lambda)u(w-1)$ 得 $|D|\ge |1+u|(1+\sqrt\lambda)/2$。在式\eqref{eq:markov-identity}中舍去非负的第二项即得 $|f_u(w)|^2\le1+b(T^2-1)$。当 $|f_u(w)|\le1$ 时也成立。由于 $D_s\sqrt{1+b(T^2-1)}=T$，递推始终在闭 $T$ 盘内，且 $|uw_1|<1$。}
+\end{proof}
+
+\bi{At a site shared by two chains or by a chain and
+ordinary bonds, use independent probe variables before
+matching bits. Keeping the constant and the joint term in
+$a+bx+cy+dxy$ amounts to averaging under $(x,y)\mapsto
+(\epsilon x,\epsilon y)$ for a common uniform sign and
+replacing $xy$ by one variable. Lemma~\ref{lem:midpoint-contract}
+ensures that the allowed open radii multiply. Ordinary
+bonds supply radius one. One chain therefore supplies a
+strict enlargement at every site, and with two chains the
+two radii in \eqref{eq:markov-disk} multiply.}
+{格点同时属于两条链或一条链和普通键时，匹配各位之前使用独立探针。保留 $a+bx+cy+dxy$ 的常数项和联合项，等价于在 $(x,y)\mapsto(\epsilon x,\epsilon y)$ 下对共用的均匀随机符号平均，再将 $xy$ 换成一个变量。由引理\ref{lem:midpoint-contract}可将允许的开盘半径相乘。普通键提供半径一，故一条链已使每点半径严格增大，两条链时式\eqref{eq:markov-disk}的两个半径相乘。}
+
+\subsection{\bi{One row variable and a finite algebraic recurrence}
+{一个行变量与有限代数递推}}
+
+\bi{Set $q_x=e^{-2K_x},q_y=e^{-2K_y}$ with $K_x,K_y>0$,
+and assign $h=H>0$ to the horizontal direction. Use
+\eqref{eq:markov-params} with $q=q_x$. On a cylinder with
+$m\ge3$ rows of length $L$, open in the horizontal direction,
+take the product of \eqref{eq:markov-chain} over rows and
+match vertical bonds of weight $q_y^{s_i\oplus s_j}$,
+periodic in the vertical direction. Let $F(u;\eta)$ denote
+the sum, with an extra factor $e^{\eta\sum_i(1-2s_i)}$ and
+all chain parameters held fixed.}
+{令 $q_x=e^{-2K_x},q_y=e^{-2K_y}$，$K_x,K_y>0$，给横向分配 $h=H>0$。式\eqref{eq:markov-params}取 $q=q_x$。在 $m\ge3$ 行、每行长 $L$ 的圆柱上，横向开放，将式\eqref{eq:markov-chain}按行相乘，匹配纵向周期的竖键 $q_y^{s_i\oplus s_j}$。再乘 $e^{\eta\sum_i(1-2s_i)}$，固定所有链参数，将所得和记为 $F(u;\eta)$。}
+
+\begin{theorem}\label{thm:markov-row}
+\bi{With $N=mL$ take the coefficients of $N^{-1}\log F$
+and its derivative in $\eta$ at $\eta=0$. At order $j\ge1$,
+their limits $c_j,d_j$ as $L\to\infty$ are identical for
+every $m>j$, $m\ge3$. In the plane}
+{取 $N=mL$，考察 $N^{-1}\log F$ 及其对 $\eta$ 的导数在 $\eta=0$ 的系数。对每个 $j\ge1$，当 $L\to\infty$ 时，这两种系数的极限 $c_j,d_j$ 对所有 $m>j$、$m\ge3$ 相同。平面上有}
+\begin{equation}\label{eq:markov-one}
+ \begin{aligned}
+ p&=K_x+K_y+H-\log(1+\lambda R)+\sum_{j\ge1}c_jR^j,
+      & |c_j|&\le1/j,\\
+ M&=1+\sum_{j\ge1}d_jR^j,& |d_j|&\le2.
+ \end{aligned}
+\end{equation}
+\bi{Through order $n$ the coefficients cost
+$2^n\operatorname{poly}(n)$ arithmetic operations.}
+{算到 $n$ 阶需要 $2^n\operatorname{poly}(n)$ 次算术运算。}
+\end{theorem}
+
+\begin{proof}
+\bi{At $\eta=0$ the constant term is one and the degree
+is at most $N$, since each row contributes one initial
+factor and $L-1$ linear transitions. Lemma~\ref{lem:markov-disk}
+and matching give a zero-free unit disk with a neighborhood
+of unit probes at each fixed interior parameter. Factoring
+the polynomial and taking Fourier coefficients of the
+positive real part of the magnetization, as in
+Theorem~\ref{thm:bricks}, proves the stated coefficients'
+bounds uniformly, with magnetization one at zero.}
+{在 $\eta=0$ 时常数项为一，次数至多为 $N$，因为每行贡献一个初始因子和 $L-1$ 次线性转移。由引理\ref{lem:markov-disk}及匹配，在单位圆盘内每个固定参数处，探针全一的邻域中无零点。如定理\ref{thm:bricks}中那样，分解多项式并取磁化正实部的 Fourier 系数，得到一致的系数界。零点处的磁化为一。}
+
+\bi{At fixed $L$ let the rows have separate variables.
+Divide by $e^{N\eta}$ so a positive spin has source factor
+one. For a coefficient of the logarithm set every row
+variable outside its support to zero. Each such row is
+positive, so the sum factors over consecutive intervals of
+active rows. A nonempty support must therefore be a single
+interval. If it has fewer than $m$ rows, it can be opened
+on the line and has one boundary bond to a fixed positive
+spin on each side at each column. Even when the same row is
+fixed on both sides these are distinct bonds. Every
+translated interval with given exponents has the same
+weight and there are $m$ translations counted by the first
+active row. The division by $m$ cancels this count. Since
+at most $j$ rows occur at degree $j$, the per-site
+coefficients agree for every circumference exceeding $j$.
+The factorization holds for all $\eta$ near zero.}
+{固定 $L$，令每行有独立变量。先除以 $e^{N\eta}$，令正自旋的源因子为一。对一个对数系数，将支撑外的行变量全置零。这些行固定为正，故求和按连续的活动行区间分解。于是非空支撑只能是单一区间。若占用行数小于 $m$，它能切开到直线上，且每一列在两侧各有一条边界键接到固定正自旋。即使两侧固定的是同一行，两条键仍分别保留。对给定幂次的区间，每个平移具有相同权重，以活动首行为标记有 $m$ 个平移，除以 $m$ 后抵消。次数 $j$ 至多涉及 $j$ 行，故所有周长大于 $j$ 的每点系数相同。该分解对零附近的 $\eta$ 均成立。}
+
+\bi{For fixed $m$, represent a column by its negative set
+$S$ on the cycle. Let $|\partial S|$ count its disagreeing
+edges, and write}
+{固定 $m$，以周期列上的负点集合 $S$ 表示一列。令 $|\partial S|$ 计数该列异号边，并写}
+\begin{equation}\label{eq:markov-transfer}
+ a_S=q_y^{|\partial S|}e^{-2\eta|S|},\qquad
+ T(u)=B_u^{\otimes m}\operatorname{diag}(a_S)=\sum_{j=0}^m T_j u^j.
+\end{equation}
+\bi{After removing $e^{N\eta}$ the sum is the row vector
+$(u^{|S|}a_S)_S$ times $T(u)^{L-1}$ times the vector of
+ones. At zero}
+{去掉 $e^{N\eta}$ 后，求和等于行向量 $(u^{|S|}a_S)_S$ 乘 $T(u)^{L-1}$ 再乘全一列向量。在零处}
+\[
+ T_0[A,S]=\ind_{S\subseteq A}(1-\lambda)^{|A|-|S|}
+                          \lambda^{|S|}a_S .
+\]
+\bi{In inclusion order this is triangular with simple
+eigenvalue one and left eigenvector $\delta_\varnothing$.
+All other diagonal entries have modulus below one for
+$\eta$ near zero. A small contour around one gives an
+analytic rank-one spectral projection for $(u,\eta)$ near
+zero by integrating the resolvent. The boundary contraction
+of this projection is one at zero and remains nonzero
+nearby. The remaining powers decay exponentially relative
+to this branch, uniformly on a smaller neighborhood, by
+a second resolvent contour of smaller radius about zero.
+Thus the per-site logarithm tends locally after restoring
+the source to $\eta+m^{-1}\log e(u)$, where $e$ is the
+eigenvalue continuing one. Cauchy integration gives convergence
+of every coefficient and its field derivative.}
+{按包含关系排序后这是三角矩阵，特征值一为单根，左特征向量为 $\delta_\varnothing$。在 $\eta$ 的零点邻域内，其余对角元的模都小于一。围绕一取小轮廓积分预解式，在 $(u,\eta)$ 零点附近得到解析的秩一谱投影。该投影的边界收缩在原点等于一，附近仍非零。再取一个以零为心、半径小于主根模的预解式轮廓，在缩小的邻域内其余幂相对于该分支一致指数衰减。因此补回源后每点对数在局部趋于 $\eta+m^{-1}\log e(u)$，$e$ 为从一延拓的特征值。由 Cauchy 积分，每阶系数及其场导数均收敛。}
+
+\bi{At $R$ the endpoint correction in
+\eqref{eq:markov-physical} affects only the two outer
+columns. The positive real transfer matrix has a simple
+Perron root and the two endpoint vectors have nonzero overlap
+with its positive eigenvectors. Hence the endpoint factors
+do not affect the infinite-length pressure or derivative.
+There are $m(L-1)$ horizontal normalization factors. Now
+let $m$ tend to infinity, using surface comparison for
+pressure and convexity at nonzero field for magnetization.
+The uniform tails}
+{在 $R$ 处，式\eqref{eq:markov-physical}的端点修正只影响最外两列。正实转移矩阵有简单 Perron 根，两个端向量与相应正特征向量的内积不为零。故端点因子不影响无限长压强和导数。横向归一化因子共有 $m(L-1)$ 个。再令 $m$ 趋于无穷，压强用表面比较，磁化用非零场处的凸性。一致余项界}
+\[
+ \frac{R^{n+1}}{(n+1)(1-R)},\qquad
+ \frac{2R^{n+1}}{1-R}
+\]
+\bi{allow both limits under the sums, giving
+\eqref{eq:markov-one}.}
+{允许将两重极限移入级数，得到式\eqref{eq:markov-one}。}
+
+\bi{For computation take $m=\max(n+1,3)$. Expand
+$e=\sum e_k u^k$ and a right eigenvector $v=\sum v_k u^k$,
+normalizing $v(\varnothing)=1$. Solve $T_0v_0=v_0$ with
+$v_0(\varnothing)=1$ and $e_0=1$. At subsequent orders,
+comparing coefficients and using the left eigenvector gives}
+{为计算取 $m=\max(n+1,3)$。展开 $e=\sum e_k u^k$ 和右特征向量 $v=\sum v_k u^k$，归一化为 $v(\varnothing)=1$。先取 $e_0=1$，以 $v_0(\varnothing)=1$ 解 $T_0v_0=v_0$。以后各阶比较系数并使用左特征向量得}
+\begin{equation}\label{eq:markov-recursion}
+\begin{aligned}
+ Y_k&=\sum_{j=1}^k T_jv_{k-j}-\sum_{j=1}^{k-1}e_jv_{k-j},
+ &e_k&=Y_k(\varnothing),\\
+ (I-T_0)v_k&=Y_k-e_kv_0,& v_k(\varnothing)&=0 .
+\end{aligned}
+\end{equation}
+\bi{Set $T_j=0$ for $j>m$. Each application of $T(u)$
+through degree $n$ starts with diagonal scaling and applies
+$m$ two by two linear polynomial factors, each touching
+$2^{m-1}$ pairs of polynomials. To solve $(I-T_0)x=y$,
+bisect the subset indices into those omitting or containing
+one chosen bit. In this order the diagonal blocks of $T_0$
+are $A_0,A_1$, the upper right block is zero and the lower
+left is $(1-\lambda)A_0$. This follows directly from the
+subset formula, also within any subcube of fixed bits.
+Solve for $x_0$ first. The lower right-hand side then
+receives $(1-\lambda)A_0x_0=(1-\lambda)(x_0-y_0)$.
+Recursing requires $O(m2^m)$ operations, with scalar
+divisions by nonzero $1-\lambda^{|S|}a_S$ at nonempty
+leaves and the prescribed empty value at the other leaf.
+All steps including the logarithm recurrence of
+Theorem~\ref{thm:sparse-cut} work on value-derivative pairs.
+This proves the cost bound.}
+{约定 $j>m$ 时 $T_j=0$。将 $T(u)$ 作用至 $n$ 阶时，先作对角缩放，再施加 $m$ 个二阶线性多项式矩阵，每个处理 $2^{m-1}$ 对多项式。为解 $(I-T_0)x=y$，按一个指定位是否出现把子集指标分为两半。按此顺序，$T_0$ 的两个对角块记为 $A_0,A_1$，右上块为零，左下块为 $(1-\lambda)A_0$。这直接来自子集公式，在已固定位的子立方体内仍成立。先解出 $x_0$，再将下半部右端加上 $(1-\lambda)A_0x_0=(1-\lambda)(x_0-y_0)$。递归共用 $O(m2^m)$ 次运算。在非空集合的叶节点除以非零的 $1-\lambda^{|S|}a_S$，空集处取指定值。所有步骤包括定理\ref{thm:sparse-cut}中的对数递推均可用数值和导数对运算。这证明了计算量界。}
+\end{proof}
+
+\begin{corollary}\label{cor:markov-first}
+\[
+ c_1=\lambda+\frac{(1-\lambda)^2 q_y^2}{1-\lambda q_y^2},
+ \qquad d_1=-\frac{2(1-\lambda)^2 q_y^2}{(1-\lambda q_y^2)^2}.
+\]
+\end{corollary}
+\begin{proof}
+\bi{In an otherwise positive configuration a positive-to-positive
+transition has linear term $\lambda u$. A single internal
+negative interval of length $\ell\ge1$ has coefficient
+$(1-\lambda)^2\lambda^{\ell-1}q_y^{2\ell}e^{-2\eta\ell}$.
+It uses one entry transition and one exit. Additional
+intervals cost another power of $u$ each. At fixed $\ell$
+there is one internal placement per site in the limit,
+and contributions touching a chain end vanish after length
+division by geometric summability for $\eta$ near zero.
+Sum the geometric series and differentiate.}
+{全正构型的正到正转移有线性项 $\lambda u$。单个长度 $\ell\ge1$ 的内部负段各有一次进入和退出，系数为 $(1-\lambda)^2\lambda^{\ell-1}q_y^{2\ell}e^{-2\eta\ell}$。每多一段至少再耗一个 $u$。固定 $\ell$ 时，极限中每点有一次内部放置，触及链端的贡献因 $\eta$ 零点附近几何可求和，在除以长度后消失。几何求和并求导即得。}
+\end{proof}
+
+\bi{For $q_y=1$ the rows are independent and their
+normalized pressure and mean are $\log(1+u)$ and
+$(1-u)/(1+u)$. Thus $c_j=(-1)^{j+1}/j$ and $d_j=2(-1)^j$.
+At $K_x\downarrow0$ one has $\lambda\to0$ and $R\to z$,
+so $B_u(s,t)\to u^t$ recovers the ordinary activity count.
+At $q_x=z=1/2$ we have $R=2-\sqrt3$.}
+{当 $q_y=1$ 时各行独立，归一化后的压强与均值为 $\log(1+u)$ 和 $(1-u)/(1+u)$，故 $c_j=(-1)^{j+1}/j$、$d_j=2(-1)^j$。当 $K_x\downarrow0$，有 $\lambda\to0$、$R\to z$，于是 $B_u(s,t)\to u^t$ 恢复普通活度计数。$q_x=z=1/2$ 时有 $R=2-\sqrt3$。}
