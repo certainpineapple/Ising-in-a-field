@@ -1,0 +1,29 @@
+\section{\bi{Comparisons at fixed maximum width}{相同最大行宽下的计算}}\label{se84:7}
+\bi{For a first test set $n=8,s=2,t=1$, $q=1/2$ and use diagonal transfer. Prescribe the all-plus row and each row with one negative spin. At every field node recompute the residual for these nine columns. The largest number of free spins is five. Compare with the two-trace method of \cite{IsingPurity} at width five and five recurrence steps. The table gives full widths rounded to the nearest three significant figures.}
+{第一组检验取 $n=8,s=2,t=1$，$q=1/2$，用斜向转移。预先指定全正行和八个只有一个负自旋的行。在每个场节点重新计算这九列的残差。最大自由行宽为五。用 \cite{IsingPurity} 的双迹法在宽度五递推五轮作比较。下表为区间全宽，四舍五入至三位有效数字。}
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+$X$&\bi{Two traces}{双迹} $p$&\bi{Projection}{投影} $p$&\bi{Two traces}{双迹} $M$&\bi{Projection}{投影} $M$\\
+\midrule
+$1/12$&$3.14\cdot10^{-17}$&$3.97\cdot10^{-21}$&$4.14\cdot10^{-15}$&$1.82\cdot10^{-17}$\\
+$1/3$&$1.18\cdot10^{-10}$&$3.25\cdot10^{-12}$&$2.22\cdot10^{-8}$&$4.50\cdot10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The enclosure at $X=1/12$ is}
+{$X=1/12$ 的完整外包为}
+\[
+\begin{aligned}
+ 1.94096438253553762939173363 &\le p\le1.94096438253553762939570043,\\
+ 0.98894768778504405460922755 &\le M\le0.98894768778504407284443856 .
+ \end{aligned}
+\]
+\bi{Including field interpolation, these runs used 299 and 253 distinct strip queries. The independent width-eight diagonal two-trace intervals lie inside the corresponding enclosures. At width five the ratios exceed 7900 and 226 in the first row, 36 and 4.9 in the second. These are gains in precision at a given width. The numbers of strip evaluations differ.}
+{两次计算分别用 299 和 253 次去重后的条带求和，包括场插值。与直接计算宽度八的斜向两迹独立交叉，后者给出的两个区间都落在相应外包内。宽度五的精度改进不能解释为时间加速。第一行可复算的宽度比超过 7900 和 226，第二行超过 36 和 4.9。}
+
+
+\bi{Axially at $n=9,s=3,t=1$, $q=1/2,X=1/12$ and tolerance $10^{-7}$ the central prefix selection gives the binary row codes $0,1,2,4,8,16,32,64,128,257$, with one for a negative spin and the first site least significant. The pressure width from \eqref{e83:7} is about $1.735\cdot10^{-9}$. The second projection with one extra layer gives $7.077\cdot10^{-16}$. A cap on selection can leave the requested tolerance unmet. The interval always uses the observed residual.}
+{轴向取 $n=9,s=3,t=1$，$q=1/2,X=1/12$，容差 $10^{-7}$，中央场按前缀法得到十个行编码 $0,1,2,4,8,16,32,64,128,257$，负自旋取一，第一位为最低位。仅用 \eqref{e83:7} 时压强区间全宽约 $1.735\cdot10^{-9}$，加一层再投影后约 $7.077\cdot10^{-16}$。限制构型数时有可能达不到目标容差。程序始终按实际残差给出区间。}
+\bi{The diagonal scan sums the half-integer column between successive integer columns one bit at a time. A half-integer site has two neighbors in the preceding integer column. The next transition uses the transpose. The transverse trace closes on the first column. The code packs several starts into disjoint bit ranges of a large integer. With $w_0$ free integer sites, $l$ half-integer sites and common denominator $D$, each intermediate accumulation per start and end is below $4D\,2^{(w_0+l)n}$. All terms are nonnegative, each path contributes at most $D$ and a single gate adds at most two old states. Allocate $\operatorname{bitlength}(D)+(w_0+l)n+2$ bits. Independent full-row sums test fixed ends and middle prefixes on small graphs.}
+{斜条带把相邻整数列之间的半整数列逐位求和。每个半整数点对前一整数列有两条键。转到下一整数列用相应映射的转置。整个横向闭合时对首列求迹。程序用大整数的互不重叠位段同时传播若干种首列。设整数列有 $w_0$ 个自由点，半整数列 $l$ 个，公分母为 $D$。每个起点至每个终点的任一中途累积整数小于 $4D\,2^{(w_0+l)n}$，因为每条路径的单项不超过完整公分母，所有混合都是非负的。程序保留 $\operatorname{bitlength}(D)+(w_0+l)n+2$ 位。单步门中的额外临时求和也只涉及两种旧位。小图用独立全行枚举核验了带固定端点和中间前缀的转移值。}

@@ -1,0 +1,206 @@
+\section{\bi{Plane intervals at fixed aspect ratio}{固定长宽比下的平面区间}}\label{se84:1}
+\begin{theorem}\label{thm:plane}
+\bi{Let $s\ge3$, $w=2s+1$ and $n\ge2s$ with $n/(2s)\to a\ge1$ fixed. From strips with at most $w$ free spins per column and polynomial-size matrix operations, the rule in Section~\ref{se84:5} computes rigorous intervals for $p,M$ without an input correlation length. Each full width is bounded by}
+{\textbf{固定行空间的精度。} 令 $s\ge3$，$w=2s+1$，$n\ge2s$。固定一个实数 $a\ge1$，让 $s\to\infty$ 且 $n/(2s)\to a$。例如可取 $n=\lceil 2as\rceil$。只需扫描每列至多 $w$ 个自由自旋的短条带，配合多项式规模的矩阵运算，即可给出平面 $p,M$ 的严格区间。第\ref{se84:5}节的自动规则不输入任何关联长度。两个区间的宽度都至多}
+\begin{equation}\label{e84:1}
+\boxed{\qquad \exp[-\mu n+o(n)]=\exp[-a\mu w+o(w)].\qquad}
+\end{equation}
+\bi{Use $2n+1$ field nodes and $O(n^{\lfloor a\rfloor})$ boundary configurations per node. For nonintegral $a$, \eqref{e83:8} gives the matching power for approximating the intermediate operator. The width counts free spins per column. Fixed boundaries, repeated scans to close traces, selection and exact arithmetic contribute separately to running time.}
+{每个场值至多需 $O(n^{\lfloor a\rfloor})$ 个边界构型，共 $2n+1$ 个场值。若 $a$ 不是整数，\eqref{e83:8}还给出逼近中间算子所需的相同幂次下界。此处行宽只计算每列自由自旋数，长度 $n$ 的固定边界、闭合周期行所需的多次扫描、选列和有理运算均另计入时间。没有限制总共只能取常数个迹。}
+
+\end{theorem}
+\bi{In particular $n=2m$ and $s=\lfloor(m-1)/2\rfloor$ give $w\le m$ and diagonal error at most $e^{-2\kappa m+o(m)}$ with $O(m^2)$ rows per field. Section~\ref{se85:1} reduces that count by relaxing the tolerance slightly.}
+{例如取 $n=2m$ 和 $s=\lfloor(m-1)/2\rfloor$，则 $w\le m$。斜向误差至多 $e^{-2\kappa m+o(m)}$，每个场值用 $O(m^2)$ 行。第\ref{se85:1}节将略微放宽容差以减少构型数。}
+\section{\bi{A second projection squares the trace error}{再投影一次，得到平方误差}}\label{se84:2}
+\bi{For $T=T_n$ keep the notation of Section~\ref{se83:1} and put $e=\operatorname{tr}R$. Any nonempty $S$ with invertible $A_{SS}$ will do.}
+{对 $T=T_n$ 沿用第\ref{se83:1}节记号，令 $e=\operatorname{tr}R$。这里允许任何非空且 $A_{SS}$ 可逆的构型集 $S$。}
+
+\bi{Form $C=(T^s)_{:,S}$ and project orthogonally onto its columns by $P$. The earlier projection used columns of $A^{1/2}$. Since $(I-P)\widehat A=0$,}
+{令 $C=T^s_{:,S}$ 表示 $T^s$ 的选中列，$P$ 为到其张成空间的正交投影。它与第\ref{se83:1}节对 $A^{1/2}$ 的列所作的投影不同。由于 $(I-P)\widehat A=0$，有}
+\begin{equation}\label{e84:2}
+\operatorname{tr}[(I-P)T^{2s}]
+ =Z_s^2\|(I-P)A\|_{\rm F}^2
+ =Z_s^2\|(I-P)R\|_{\rm F}^2
+ \le Z_s^2 e^2 .
+\end{equation}
+\bi{The inequality uses positivity of $R$. Now use $G=C^\top C=(T^{2s})_{SS}$ and $J=C^\top T C=(T^{2s+1})_{SS}$, adding one layer. For each integer $l\ge2s$ put}
+{最后一步用 $R$ 半正定。设 $G=C^\top C=(T^{2s})_{SS}$，$J=C^\top T C=(T^{2s+1})_{SS}$。只多算一层。对任一整数 $l\ge2s$ 定义}
+\[
+D_l=\operatorname{tr}\big[(G^{-1}J)^l\big],
+ \qquad Q_2=\operatorname{tr}(\widehat A^2)>0 .
+\]
+\bi{Since $CG^{-1/2}$ has orthonormal columns, the compression is $G^{-1/2}JG^{-1/2}$ and $D_l=\operatorname{tr}[(PTP)^l]$. With $\lambda_0$ the largest eigenvalue,}
+{$CG^{-1/2}$ 列正交，压缩后的矩阵为 $G^{-1/2}JG^{-1/2}$，故 $D_l=\operatorname{tr}[(PTP)^l]$。若 $\lambda_0$ 为 $T$ 的主根，则}
+\begin{equation}\label{e84:3}
+\boxed{\quad
+ 0\le Z_l-D_l\le l\lambda_0^{l-2s}Z_s^2 e^2,\qquad
+ \frac{Z_l-D_l}{Z_l}\le u_l:=l(e/Q_2)^2 .
+ \quad}
+\end{equation}
+
+\bi{\textbf{Proof.} Let $Y=T^{1/2}P T^{1/2}$. It has the same nonzero spectrum as $PTP$ and $0\preceq Y\preceq T$. Ordered eigenvalue monotonicity gives the lower bound. For $B=Y+v(T-Y)$, $0\le v\le1$, $\operatorname{tr}B^l$ is convex. Its second derivative for $l\ge2$ is $l$ times $\sum_{j=0}^{l-2}\operatorname{tr}(B^j (T-Y)B^{l-2-j}(T-Y))$, a sum of squared norms. Thus}
+{\textbf{证明。} 令 $Y=T^{1/2}P T^{1/2}$。它和 $PTP$ 有相同非零谱，且 $0\preceq Y\preceq T$。用本征值单调性得下界。沿 $Y+v(T-Y)$，$0\le v\le1$，迹的 $l$ 次幂函数为凸函数。直接求二阶导数，对 $l\ge2$ 是 $l$ 倍的$\sum_{j=0}^{l-2}\operatorname{tr}(B^j (T-Y)B^{l-2-j}(T-Y))$，其中 $B=Y+v(T-Y)$，每项为平方范数。因此}
+\[
+\operatorname{tr}(T^l-Y^l)
+ \le l\operatorname{tr}[T^{l-1}(T-Y)]
+ = l\operatorname{tr}[(I-P)T^l]
+ \le l\lambda_0^{l-2s}\operatorname{tr}[(I-P)T^{2s}].
+\]
+\bi{Now \eqref{e84:2} gives the absolute bound. Use $Z_l\ge\lambda_0^l$ and $Q_2\le\operatorname{tr}A^2\le\|A\|_{\rm op}=\lambda_0^s/Z_s$ for the relative estimate. No commutation is needed.}
+{由 \eqref{e84:2} 得绝对界。又 $Z_l\ge\lambda_0^l$，$Q_2\le\operatorname{tr} A^2\le\|A\|_{\rm op}=\lambda_0^s/Z_s$，给出相对界。这个推导没有交换 $P,T$。}
+
+\bi{In computation use}
+{实际计算取}
+\[
+D_l\le Z_l\le D_l/(1-u_l)\quad (u_l<1).
+\]
+\bi{If $s$ divides $l$ also use $Z_l\le D_l+l Z_s^{l/s}e^2$, intersecting whenever possible. If divisibility and the relative test both fail, use $D_l+l e^2\max(1,Z_s^{\lceil l/s\rceil})$ since $\lambda_0^s\le Z_s$. Removing the all-plus factor scales $Z_l,D_l$ identically. The endpoint factors act on $G^{-1}J$ by similarity.}
+{若 $l$ 是 $s$ 的整数倍，则还可独立取 $Z_l\le D_l+l Z_s^{l/s}e^2$。两者均可算时取交。若 $s$ 不整除 $l$ 且相对误差不合格，保底使用 $D_l+l e^2\max(1,Z_s^{\lceil l/s\rceil})$，因 $\lambda_0^s\le Z_s$。所有状态除去全正态因子后，$D_l$ 与 $Z_l$ 同比例缩放。$G^{-1}J$ 在固定端点的无平方根表达下只作相似变换。}
+
+\section{\bi{Preserving quadratic accuracy for magnetization}{磁化的平方精度如何保留}}\label{se84:3}
+\bi{Use reduced sums. For a square of side $n$ write $N=\nu n^2$ and $F(z)=Z_n(q,Xz)$, a degree-$N$ polynomial with nonnegative coefficients. Its magnetization satisfies}
+{以下 $Z_l$ 专指约化配分函数，$l=n$ 为方形，$N=\nu n^2$。约化后 $F(z)=Z_n(q,Xz)$ 为次数 $N$、系数非负的多项式，方形磁化满足}
+\[
+M_n=1-\frac{2F'(1)}{N F(1)}.
+\]
+\bi{The choices of $S$ may differ between nodes. Even for fixed $S$, \eqref{e84:3} controls a trace rather than its derivative.}
+{不同的 $z$ 可以选完全不同的 $S$。即使 $S$ 固定，\eqref{e84:3} 也只界定迹，不能直接把它当作导数界。}
+
+\bi{Take an integer $r\ge1$, rational step $h>0$ with $rh<1$ and $X(1+rh)<1$. Enclose $F(1+jh)$ by \eqref{e84:3} for $-r\le j\le r$. Put}
+{设 $r\ge1$，取有理步长 $h>0$ 使 $rh<1,\ X(1+rh)<1$。以 $j=0,\pm1,\ldots,\pm r$ 为指标，分别用 \eqref{e84:3} 包围 $F(1+jh)$。置}
+\[
+c_j=\frac{(-1)^{j+1}}{j}\frac{\binom{2r}{r+j}}{\binom{2r}{r}},
+ \qquad
+ L=\frac1h\sum_{j=1}^r c_j\,[F(1+jh)-F(1-jh)] .
+\]
+\bi{Then}
+{则有}
+\begin{equation}\label{e84:4}
+\boxed{\quad
+ |F'(1)-L|\le F(1)\,(r!)^2 h^{2r}
+                     \binom N{2r+1}(1+rh)^N .\quad}
+\end{equation}
+\bi{In Lagrange interpolation the central derivative weights are $c_j/h$ for positive $j$, their negatives for negative indices and zero at the center. Subtract a multiple of the nodal polynomial from the interpolation error for a double zero at the center and apply Rolle's theorem repeatedly. The nodal derivative there has absolute value $(r!)^2h^{2r}$ and $F^{(2r+1)}(v)/(2r+1)!\le F(1)\binom N{2r+1}(1+rh)^N$. For $2r\ge N$ interpolation is exact. Choose endpoints by sign, add \eqref{e84:4}, use $F'(1)\ge0$, then divide by the positive interval for $F(1)$ and intersect the resulting magnetization interval $[m_-,m_+]$ with $[0,1]$.}
+{这由等距节点的 Lagrange 插值给出。$c_j/h$ 是第 $j$ 个基多项式在中心的导数，负指标取反，中心项为零。在插值余项中减去适当倍数的节点多项式，使中心再多一个零点，反复应用 Rolle 定理。节点多项式的中心导数绝对值为 $(r!)^2 h^{2r}$。又 $F^{(2r+1)}(v)/(2r+1)!\le F(1)\binom N{2r+1}(1+rh)^N$。若 $2r\ge N$ 则完全精确。依 $c_j$ 的符号依次取端点并加上 \eqref{e84:4} 的余量，利用 $F'(1)\ge0$，最后用 $F(1)$ 的正区间相除。得到方形磁化区间 $[m_-,m_+]$，并可与 $[0,1]$ 取交。}
+
+
+\section{\bi{From two traces to the plane}{四副本怎样控制剩余的无限尾}}\label{se84:4}
+\bi{Enclose the reduced square trace $Z_n$ in $[A_-,A_+]$ and the rectangle $Z_{2n}$ in $[B_-,B_+]$, with positive lower bounds. Restore the all-plus pressure $2K+H=-\frac12\log(q^2X)$ and put}
+{设约化方形迹 $Z_n\in[A_-,A_+]$，约化长方形迹 $Z_{2n}\in[B_-,B_+]$。将全正态压强 $2K+H=-\frac12\log(q^2X)$ 加回，令}
+\[
+t_\pm=2K+H+\frac{\log A_\pm}{N},\qquad
+ x_n=1-\frac{Z_{2n}^2}{Z_n^4},\qquad x=1-\frac{B_-^2}{A_+^4}.
+\]
+\bi{Then $0\le x_n\le x$. For $x\le1/8$ let $\beta=(1-4x)/(1-2x)$. We have}
+{有 $0\le x_n\le x$。当 $x\le1/8$ 时，令 $\beta=(1-4x)/(1-2x)$。则}
+\begin{equation}\label{e84:5}
+\boxed{\quad t_-+\frac{\log\beta}{4N}\le p\le t_+,\qquad
+        m_-\le M\le \min(1,m_+/\beta).\quad}
+\end{equation}
+\bi{Write $T_0,R_0,C_0$ for the sums on $(n,n),(n,2n),(2n,2n)$ and $G_0$ for the double cover exchanging sheets at both seams. The four-replica inequality and positive association \cite[Eq.~(4.1)]{IsingPurity} give}
+{取边长 $(n,n),(n,2n),(2n,2n)$ 的配分函数 $T_0,R_0,C_0$，以及两接缝都换层的二重覆盖配分函数 $G_0$。由四副本不等式与正关联 \cite[式 (4.1)]{IsingPurity} 得}
+\[
+c_n:=\frac{C_0}{T_0^4}\ge
+ \frac{2R_0^2+G_0^2-T_0^4}{2T_0^4}
+ \ge h_0(x_n),\qquad h_0(y)=1-2y+y^2/2 .
+\]
+\bi{The common labels ensure positivity of the weight for two independent windings. Use also the purity inequality \cite[Eq.~(4.2)]{IsingPurity}, valid for nonnegative $a_i$,}
+{共同标签使两个独立绕行同时发生的权重非负。另用对非负谱 $a_i$ 成立的纯度不等式 \cite[式 (4.2)]{IsingPurity}}
+\[
+1-\frac{\sum a_i^4}{(\sum a_i^2)^2}
+ \le\frac12\left(\frac{(\sum a_i)^2}{\sum a_i^2}-1\right)^2 ,
+\]
+\bi{to obtain}
+{可得}
+\[
+x_{2n}\le\left(\frac{R_0^2}{C_0}-1\right)^2
+       \le\left(\frac{x_n-x_n^2/2}{h_0(x_n)}\right)^2\le2x_n^2 .
+\]
+\bi{Here $a_i$ are the $n$th powers of the eigenvalues at width $2n$. Exchange axes for the next rectangle. Thus $x_{2^j n}\le x(2x)^j$ and $\prod_{j\ge0} c_{2^j n}\ge1-2x/(1-2x)=\beta$. The pressure increments multiplied by $4N$ sum to $\sum 4^{-j}\log c_{2^j n}\in[\log\beta,0]$. By the double-cover inequality \cite[Eq.~(3.2)]{IsingPurity} each round multiplies magnetization by a factor between one and $R_0 T_0^2/C_0\le 1/c_n$. Passage to the limit gives \eqref{e84:5}.}
+{此处 $a_i$ 是横向长为 $2n$ 的转移矩阵本征值的 $n$ 次幂，交换两轴后读出新的矩形。故 $x_{2^j n}\le x(2x)^j$，$\prod_{j\ge0} c_{2^j n}\ge1-2x/(1-2x)=\beta$。压强沿加倍的对数差乘以 $4N$ 后为 $\sum 4^{-j}\log c_{2^j n}$，介于 $\log\beta$ 和零。双覆盖磁化满足\cite[式 (3.2)]{IsingPurity}，每轮放大率介于一和 $R_0 T_0^2/C_0\le 1/c_n$。取极限得到 \eqref{e84:5}。}
+
+\bi{In every case use the following bounds, intersecting with \eqref{e84:5} when available,}
+{无论 $x$ 合格与否，另取下面的界并在两者都可用时取交，}
+\[
+t_--\frac{2X^{\nu n}}{\nu n(1-X)}\le p\le t_+,\qquad
+ m_-\le M\le \min\left(1,m_++\frac{4X^{\nu n}}{1-X}\right).
+\]
+\bi{Indeed the square agrees with the plane in the reduced expansion through order $\nu n-1$ \cite{IsingFilters}. The circle theorem bounds each order-$j$ coefficient of the difference by $2/j$, and differentiation costs $2j$. One-sidedness follows by doubling. The four-replica estimate further captures the physical inverse correlation length.}
+{这直接使用连通图的提升与圆定理 \cite{IsingFilters}的系数论证，对场求导后每阶至多多一个 $2j$ 因子。上、下的单侧性来自双覆盖。四副本判据使证书的指数可以反映真实关联长度，通常强于仅用 $X$ 的界。}
+
+
+\section{\bi{Automatic tolerance and proof of the rate}{自动选精度与无限宽度结论}}\label{se84:5}
+\bi{Display the width $b$ in $E_i(b)$ and $z_l(b)=\sum_{i\ge0} e^{-lE_i(b)}$. Setting $y=z_b(b)-1$ gives}
+{先记一个随宽度 $b$ 变化的恒等式。$E_i(b)$ 为前述转移谱的能量，$z_l(b)=\sum_{i\ge0}e^{-lE_i(b)}$。写 $y=z_b(b)-1$，则}
+\[
+x_b=1-\frac{z_{2b}(b)^2}{z_b(b)^4},\qquad
+ e^{-bE_1(b)}\le y\le 4e^{-(b-O(\log b))E_1(b)} .
+\]
+\bi{The upper estimate follows from \cite[Eq.~(2.2)]{IsingBands}. Since $0\le z_{2b}(b)-1\le y^2$, the gap estimate $E_1(b)=\mu+O(\log b/b)$ gives}
+{上界来自 \cite[式 (2.2)]{IsingBands}。因 $0\le z_{2b}(b)-1\le y^2$，结合谱隙估计 $E_1(b)=\mu+O(\log b/b)$ 得}
+\begin{equation}\label{e84:6}
+x_b=4y+O(y^2)=\exp[-\mu b+O(\log b)].
+\end{equation}
+\bi{Only strips, integers and the input activities are needed for the following rule.}
+{下面的规则只用短条带、整数和给定的 $q,X$。}
+
+\bi{Using width $s$, compute $x_s$ and take the least integer $j$ with $2^{-j}\le x_s$. The transfer has rank at least two, so $x_s>0$. Put}
+{用宽度 $s$ 计算 $x_s$，取最小整数 $j$ 使 $2^{-j}\le x_s$。该数严格为正，因为非平凡双覆盖有换层奇圈。令}
+\[
+t=\lfloor\sqrt{s}\rfloor,\quad L=\left\lceil\frac{nj}{2s}\right\rceil,\quad
+ \epsilon=2^{-L},\quad
+ r=n,\quad h=\min\left(\frac1{2Nn},\frac{1-X}{2Xn}\right).
+\]
+\bi{At each node select by prefixes until $e\le\epsilon$. If $s$ does not divide $n$, continue until $u_{2n}<1$, which holds at full rank. Apply \eqref{e84:3}--\eqref{e84:5} with rational log bounds of absolute precision $2^{-2L-30}$.}
+{在每个节点用第\ref{se83:2}节的前缀规则，直到 $e\le\epsilon$。若 $s$ 不整除 $n$，再确保 $u_{2n}<1$，否则继续选。满秩时 $e=0$ 一定合格。计算 \eqref{e84:3}–\eqref{e84:5}。自然对数用有理上下界，绝对误差取至多 $2^{-2L-30}$。}
+
+\bi{Intersections of successive intervals enclose $p,M$ and converge to singletons. For activity intervals in the positive-field region use rational endpoints and monotonicity in the couplings and field \cite{KS}. Treat negative fields by reversal.}
+{输出两个区间。对于固定 $K,H$，逐次增加 $s$，取前面所有区间的交，端点都收敛到同一个物理值。对于明确给出的实参数区间，在正场用铁磁关联不等式 \cite{KS} 给出的单调性可分别对参数上下端用有理活度外包。负场照整体翻转。}
+
+\bi{\textbf{Cost.} By \eqref{e84:6}, $\log(1/\epsilon)=\mu n/2+o(n)$. At the central field $z_s,z_t\to1$. At every node the relative change in $X$ is at most $1/(2N)$, so each diagonal multiplier differs from identity by $O(1/n)$. Axial transfer changes by diagonal congruence and diagonal half steps by left and right multiplication. By singular-value min--max each ordered positive eigenvalue changes in logarithm by at most $C/n$, using squared half-step singular values for diagonal transfer. The nullity is unchanged. Thus the fixed-window counts apply with slightly enlarged thresholds at all nodes, $z_t=O(1)$ and $z_s\to1$ by the gap and $t=o(s)$. Apply \eqref{e83:6} with $a\mu<\Lambda'<(\lfloor a\rfloor+1)\mu$ and \cite[Theorem 1.1]{IsingBands} to obtain $k=O(n^{\lfloor a\rfloor})$ at each node. Since $\|A\|_{\rm op}=1/z_s$ and $\|\widehat A-A\|_{\rm op}\le e$, $Q_2\to1$. Thus the additional test eventually holds automatically.}
+{\textbf{代价。} 由 \eqref{e84:6}，$\log(1/\epsilon)=\mu n/2+o(n)$。中心场上 $z_s,z_t$ 趋于一。各节点的 $X$ 相对变化不超过 $1/(2N)$，单行的对角因子与恒等矩阵相差相对 $O(1/n)$。普通方向 $T$ 只发生正对角合同变换，斜向半步矩阵 $L_{\rm half}$ 发生左右对角乘法。由奇异值的极小极大原理，各序号正本征值的对数移动至多 $C/n$，斜向用半步奇异值的平方。零谱维数不变。故 \cite[定理 1.1]{IsingBands} 的能窗计数在固定阈值略放宽后同时适用于各节点，$z_t=O(1)$，而由首隙及 $t=o(s)$ 得 $z_s\to1$。这里用于计数的是\eqref{e83:6} 的平均能量约束及 \cite[定理 1.1]{IsingBands}。取任意$a\mu<\Lambda'<(\lfloor a\rfloor+1)\mu$，得每个节点 $k=O(n^{\lfloor a\rfloor})$。$Q_2\to1$，因为 $A$ 的最大本征值为 $1/z_s$，$\|\widehat A-A\|_{\rm op}\le e$。所以额外的 $u_{2n}$ 条件最终自动满足。}
+
+
+\bi{\textbf{Precision.} For $l=n,2n$, \eqref{e84:3} gives relative widths $O(n\epsilon^2)$, hence $x\le x_n+O(n\epsilon^2)$. In \eqref{e84:4} the ratios $F(1+jh)/F(1)\le(1+nh)^N\le e^{1/2}$, $\sum|c_j|\le1+\log n$ and $1/h$ is polynomially bounded at fixed field. Thus interval propagation costs at most polynomial factors. Dividing the remainder by $NF(1)$ gives at most}
+{\textbf{精度。} \eqref{e84:3} 对 $l=n,2n$ 给出的相对区间宽度至多 $O(n\epsilon^2)$，于是 \eqref{e84:5} 的输入 $x\le x_n+O(n\epsilon^2)$。在 \eqref{e84:4} 中，各节点 $F(1+jh)/F(1)\le(1+nh)^N\le \exp(1/2)$，$\sum|c_j|\le1+\log n$，$1/h$ 在固定非零场只多项式增长。故磁化的输入区间损失至多是多项式因子。插值余项除以 $NF(1)$ 后至多为}
+\[
+\exp(1/2)\frac{(n!)^2}{(2n+1)!}(2n)^{-2n}.
+\]
+\bi{This is superexponentially small. Equations \eqref{e84:5}--\eqref{e84:6} prove \eqref{e84:1}. For a lower target exponent use $L=\lceil a'j\rceil$, $0<a'<a$. The bound becomes $e^{-2s a'\mu+o(s)}$, with power $\lfloor a'\rfloor$ in the row count.}
+{这是超指数小量。代入 \eqref{e84:5}、\eqref{e84:6} 即得 \eqref{e84:1}。若只求某个较小指数，可将 $L$ 改为 $\lceil a' j\rceil$，$0<a'<a$。此时仍有 $e^{-2s a'\mu+o(s)}$ 的界，所需幂次降至 $\lfloor a'\rfloor$。}
+
+\bi{The scans require at most $2s$ free spins per column axially and $2s+1$ diagonally. For fixed rational activities and fixed $a$ the total bit complexity, including interpolation and rational operations, is $2^{O(w)}\operatorname{poly}_a(n)$. The polynomial degree can grow with $a$.}
+{短条带查询的每列自由自旋数轴向最多 $2s$，斜向最多 $2s+1$。固定有理参数和固定 $a$ 时总位复杂度为 $2^{O(w)}\operatorname{poly}_a(n)$，包括插值与分数运算。多项式次数可以随 $a$ 增加。}
+
+\section{\bi{Resolving the bias of torus combinations}{分辨环面组合的偏差}}\label{se84:6}
+\bi{Let $R_j,D_j$ denote pressures on periods $m\langle(1,0),(0,j)\rangle$ and $m\langle(1,1),(0,j)\rangle$. Write $R_1(2m)$ for the axial square of side $2m$. Use}
+{以 $R_j,D_j$ 分别表示周期格 $m\langle(1,0),(0,j)\rangle$ 和 $m\langle(1,1),(0,j)\rangle$ 的压强，$R_1(2m)$ 为边长 $2m$ 的轴向正方形压强。令}
+\[
+\begin{gathered}
+ C_m=(2R_2+D_2-R_1)/2,\quad
+ \widehat C_m=(2D_4+R_1(2m)-D_2)/2,\\
+ J_m=4D_4-D_2-2D_3+2R_2-2R_4 .
+\end{gathered}
+\]
+
+\bi{For $A_m=C_m$ take the axial basis $(v,w)$ of the table, with $\mu=\tau$. For $\widehat C_m,J_m$ use the diagonal basis and $\mu=\kappa$. Set $S=\min_b(\xi(b)+\xi(v-b)+\xi(w-b))$, denoted by $S_*$ and $\widehat S$ respectively. This application uses \cite[Theorems 7.1 and 8.1]{IsingBranches} and \cite[Theorem 14.1]{IsingMagnetic}. Both $p-A_m$ and $\partial_H A_m-M$ are $e^{-mS+o(m)}$, with $S<2\mu$ and $\widehat S<3\tau$.}
+{取 $A_m=C_m$ 时用表中轴向基 $(v,w)$，$\mu=\tau$。对 $\widehat C_m,J_m$ 用斜向基，$\mu=\kappa$。令 $S=\min_b(\xi(b)+\xi(v-b)+\xi(w-b))$，两种取向分别记为 $S_*,\widehat S$。这一应用使用 \cite[定理 7.1 和 8.1]{IsingBranches} 及 \cite[定理 14.1]{IsingMagnetic}。$p-A_m$ 和 $\partial_H A_m-M$ 均为 $e^{-mS+o(m)}$，且 $S<2\mu$，$\widehat S<3\tau$。}
+\bi{Set $s=\lfloor(m-1)/2\rfloor$, $n=2m$. Choose $S/\mu<a'<2$. The relaxed rule of Section~\ref{se84:5} gives midpoints $\widetilde p_m,\widetilde M_m$ with errors at most $e^{-a'\mu m+o(m)}$. Dividing by the errors just stated yields}
+{令 $s=\lfloor(m-1)/2\rfloor$，$n=2m$。固定 $S/\mu<a'<2$。第\ref{se84:5}节的放宽规则给出两区间的中点 $\widetilde p_m,\widetilde M_m$，误差至多 $e^{-a'\mu m+o(m)}$。除以上述偏差，得到}
+\begin{equation}\label{e84:7}
+\frac{\widetilde p_m-A_m}{p-A_m}=1+O(e^{-\delta m}),\qquad
+ \frac{\partial_H A_m-\widetilde M_m}{\partial_H A_m-M}
+           =1+O(e^{-\delta m}),\qquad 0<\delta<a'\mu-S .
+\end{equation}
+\bi{This uses $O(m)$ rows at each node. The automatic rule at $a=2$ uses $O(m^2)$ without $S$. At finite widths, test the relative width and exclusion of zero directly. By \cite[Theorem 8.1]{IsingBranches} we also have}
+{每节点 $O(m)$ 个构型即够。用 $a=2$ 的自动规则时无需输入 $S$，代价上界为每节点 $O(m^2)$ 个构型。有限时可用区间是否排除零以及相对宽度直接判定偏差估计精度，避免用未知的起效宽度。这里额外算了固定边界的短条带。对 $J_m$ 的首项还可由 \cite[定理 8.1]{IsingBranches} 得}
+\[
+8m^2(\widetilde p_m-J_m)=
+ \widehat{\mathcal R}_m(1+O(e^{-\delta' m}))
+\]
+
+\bi{for some $\delta'>0$, where $\widehat{\mathcal R}_m$ is the diagonal four-replica probability of two independent winding classes modulo two. Thus the intervals determine this probability to exponentially small relative error without constructing a full double-width transfer.}
+{对某个 $\delta'>0$ 成立，其中 $\widehat{\mathcal R}_m$ 是斜环面上四副本共同检验的秩二概率。因而可以在不显式构造双宽度完整转移矩阵的情况下恢复这个正概率到相对指数精度。区间本身不以该渐近关系为输入。}
+
+\bi{For the separate axial square $R_1(2m)$ in $\widehat C_m$, apply \eqref{e84:3} and \eqref{e84:4} without the plane tail. Take $L=3j$ with axial $j$ as in Section~\ref{se84:5}. Both square errors are bounded by $e^{-3\tau m+o(m)}$, sufficient since $\widehat S<3\tau$, using $O(m^3)$ rows per node. Replacing three by any known number strictly between $\widehat S/\tau$ and three lowers the power to two. One may also enclose the large tori in the four-copy formula separately.}
+{若要求单独恢复 $\widehat C_m$ 所用的 $R_1(2m)$，只需把 \eqref{e84:3}、\eqref{e84:4} 用到普通方形，\textbf{不作第\ref{se84:4}节的平面尾修正}。取 $L=3j$，普通取向的 $j$ 按第\ref{se84:5}节定义。则方形压强、磁化的误差至多 $e^{-3\tau m+o(m)}$，足以利用 $\widehat S<3\tau$。每节点 $O(m^3)$。若已知严格介于 $\widehat S/\tau$ 和三之间的常数，可将幂次降至二。这一步也可把四副本表达式中的大环面分别用 \eqref{e84:3} 包围，再用区间运算直接求秩二概率。}

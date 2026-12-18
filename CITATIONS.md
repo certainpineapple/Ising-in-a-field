@@ -34,6 +34,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [Diagonal half steps and plus strips](output/pdf/halfstep-en.pdf) uses the [two-dimensional square mixing theorem](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=93-154), [planar cone points](https://arxiv.org/abs/1810.06869) and the [row estimates](output/pdf/bands-en.pdf).
 - [Adjacent-pair dispersion](output/pdf/dispersion-en.pdf) takes [Khrapov’s one-particle theorem](https://doi.org/10.1007/BF01018259) as background. The strong-field argument uses the [all-orders cylinder cancellation](output/pdf/bands-en.pdf).
 - [Torus moments and cylinder series](output/pdf/filters-en.pdf) uses [the spectral window expansion](output/pdf/bands-en.pdf) and [the edge phase](output/pdf/halfstep-en.pdf). Compare [Lasserre’s moment bounds](https://arxiv.org/abs/1011.0138) and [Chebyshev reconstruction](https://arxiv.org/abs/2001.11779).
+- [Weighted minors and short strips](output/pdf/profiles-en.pdf) compares prefix selection with [Massei’s ratio rule](https://arxiv.org/abs/2007.04858) and uses the [transfer window counts](output/pdf/bands-en.pdf).
 
 ## 引用说明
 

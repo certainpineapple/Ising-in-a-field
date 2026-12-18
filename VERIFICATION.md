@@ -70,6 +70,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | halfstep | 41 | 10 |
 | dispersion | 33 | 3 |
 | filters | 58 | 15 |
+| profiles | 36 | 11 |
 
 ## Further checks by paper
 
@@ -404,6 +405,19 @@ python -B scripts/filter_bounds.py 9 1/2 1/3 --places 34
 python -B scripts/joint_moments.py 6 36 1/4 1/12 --places 37 --rounds 6
 ~~~
 
+### Weighted minors and short strips
+
+All arithmetic in these checks is rational. Run the 15 tests, the prescribed and prefix-selected examples, and the 46-row enclosure of the width-five bias. The last script compares independent width-eight and width-ten results, including signs and containment. Width counts free spins in one column, independently of the number of fixed-end evaluations.
+
+~~~sh
+python -B -m unittest discover -s scripts -p test_profiles.py -q
+python -B scripts/square_profiles.py 8 2 1 1/2 1/12 --tilted --seed 1 --cap 9 --eps 1/1000000000 --r 6 --step 1/2600 --places 26
+python -B scripts/square_profiles.py 8 2 1 1/2 1/3 --tilted --seed 1 --cap 9 --eps 1/100000 --r 5 --step 1/650 --places 24
+python -B scripts/square_profiles.py 9 3 1 1/2 1/12 --places 20
+python -B scripts/five_correction.py --places 34
+python -B scripts/check_profiles.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -432,6 +446,7 @@ python -B scripts/joint_moments.py 6 36 1/4 1/12 --places 37 --rounds 6
 - [斜向半步与全正边界](output/pdf/halfstep-zh.pdf)　核验扭转闭合、单元几何、扇区相位及有限条带读数。
 - [相邻对的强场色散](output/pdf/dispersion-zh.pdf)　核对投影协方差，独立检验 6 组精确系数和 27 组有限宽度数值。
 - [环面矩与圆柱级数](output/pdf/filters-zh.pdf)　检验 22 项，复算两种部分和、不同校准下的区间全宽和四组径向与混合矩区间。
+- [短条带的带权选列](output/pdf/profiles-zh.pdf)　15 项单测。复算指定构型与前缀选列的例子，另用宽八、宽十的两迹法核对区间和五环面的偏差。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

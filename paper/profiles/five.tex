@@ -1,0 +1,35 @@
+\section{\bi{Resolving the five-torus bias at width five}{用宽度五分辨五张环面的误差}}\label{se85:2}
+\bi{Set $q=1/2,X=1/12$. Compute the combination $J_5$ defined in Section~\ref{se84:6} and its derivative by direct transfer. Independently use diagonal strips with $n=9,s=2$, hence maximum free width five. Prescribe all $1+9+\binom92=46$ rows with at most two negative spins and verify the residual. With $r=9,h=1/2200$, \eqref{e84:2}--\eqref{e84:5} give}
+{取 $q=1/2,X=1/12$。直接转移得到第\ref{se84:6}节定义的 $J_5$ 及其磁化。独立使用斜向 $n=9,s=2$ 的条带，最大自由行宽为五。指定至多有两个负自旋的 $1+9+\binom92=46$ 个构型，直接核验残差。取 $r=9,h=1/2200$，由 \eqref{e84:2}--\eqref{e84:5} 得}
+
+\begin{equation}\label{e85:3}
+\boxed{\begin{aligned}
+ 1.973316974\cdot10^{-25}&\le p-J_5\le1.973630365\cdot10^{-25},\\
+ 6.2638251554\cdot10^{-24}&\le\partial_HJ_5-M\le6.2957477769\cdot10^{-24}.
+ \end{aligned}}
+\end{equation}
+
+\bi{Endpoints are rounded outwards. The maximum residual is below $8.714\cdot10^{-16}$ and the upper bound for $x_9$ below $1.015\cdot10^{-26}$. The stencil required 6916 distinct strip queries in addition to the five tori. The two signs here are certified at these parameters and this width.}
+{区间上下端已分别向下和向上舍入。场节点的最大残差小于 $8.714\cdot10^{-16}$，$x_9$ 的上界小于 $1.015\cdot10^{-26}$。中央与相邻场点合计 6916 次去重后的条带查询，另有计算 $J_5$ 的五张环面。这里额外的边界数据很多。该例检验纠偏幅度和符号，不代表五张环面的符号对每个尺寸或全参数成立。}
+
+\bi{The independent width-ten diagonal two-trace check \cite{IsingPurity} gives}
+{独立使用宽度十的斜向双迹作核对，\cite{IsingPurity}的区间给}
+\[
+p-J_5\in[1.97331783,1.97331798]\,10^{-25},\qquad
+ \partial_HJ_5-M\in[6.2886456,6.2886494]\,10^{-24}.
+\]
+\bi{Both intervals are inside \eqref{e85:3}. Width ten serves only as a check.}
+{它们均在 \eqref{e85:3} 内。宽度十只用于复查。}
+
+\section{\bi{Rounding under cancellation}{接近相消时怎样防止舍入错误}}\label{se85:3}
+\bi{Construct $L_s,L_{2s},L_{2s+1}$ rationally. To compute $D^{-1}B$ for two of these kernels restricted to the selected rows, first approximate a left inverse $Y$ by fixed-point elimination. Compute $\delta=\|YD-I\|_\infty$ exactly with integers, using maximum absolute row sum. Accept only if $\delta<1$, which proves invertibility. Rounding $YB$ down entrywise to denominator $2^b$ gives $U$ with}
+{程序以有理数构造 $L_s,L_{2s},L_{2s+1}$。为求 $D^{-1}B$，$D$、$B$ 分别是相应的短条带矩阵在所选构型上的限制。先用二进制定点消元得到近似左逆 $Y$，再用\textbf{整数}精确计算 $\delta=\|YD-I\|_\infty$。这里矩阵范数是最大绝对行和。只在 $\delta<1$ 时使用结果，因此也验证了 $D$ 的可逆性。将 $YB$ 逐项向下舍入到分母 $2^b$，所得矩阵 $U$ 满足}
+\[
+\|D^{-1}B-U\|_\infty\le
+ \eta=\frac{k\,2^{-b}+\delta\|U\|_\infty}{1-\delta},\qquad k=46.
+\]
+\bi{Indeed $(YD)(D^{-1}B-U)=YB-U+(I-YD)U$. For any power up to $l$ the trace error is at most $k l\eta\max(1,\|U\|_\infty+\eta)^{l-1}$. If necessary double $b$ or stop without a result. For the trace deficit round in the direction enlarging the residual. A second rounding reduces bit lengths before exact integer powering. For tolerance $2^{-p_0}$ let $g=\operatorname{bitlength}(\lceil\|U\|_\infty\rceil+1)$ and $d=p_0+g(l-1)+\operatorname{bitlength}(lk^2)$. Rounding down to a $2^{-d}$ grid leaves both norms at most $2^g$, differing in matrix norm by at most $k2^{-d}$. Thus the additional trace error is at most $lk^2 2^{g(l-1)-d}\le2^{-p_0}$. Charge both errors. Endpoint square roots cancel by the similarity of Section~\ref{se83:6}.}
+{这是从 $(YD)(D^{-1}B-U)=YB-U+(I-YD)U$ 得到的。故到第 $l$ 次幂为止的迹误差均至多$k l\eta\max(1,\|U\|_\infty+\eta)^{l-1}$。若精度不足则将 $b$ 加倍，若达到尝试次数上限则终止且不返回区间。残差计算中只需一次迹，取有利于放大残差的舍入方向。最终的矩阵幂在另一次定点缩短后以整数精确计算，缩短过程按同一幂差引理再加一份误差。具体地，要求迹误差不超过 $2^{-p_0}$，取 $g=\operatorname{bitlength}(\lceil\|U\|_\infty\rceil+1)$，$d=p_0+g(l-1)+\operatorname{bitlength}(lk^2)$。向下舍入到 $2^{-d}$ 格点后新旧矩阵范数均至多 $2^g$，相差至多 $k2^{-d}$，所以第二层的迹误差至多 $lk^2 2^{g(l-1)-d}\le2^{-p_0}$。程序对两层舍入分别入账。子式的平方根端点因子按第\ref{se83:6}节完全消去。}
+
+\bi{Finite tests include direct enumeration with fixed prefixes, the determinant budget, the absolute fallback, singular diagonal blocks, exact versus fixed-point solves, trace inclusions and field reversal.}
+{单测包含直接按原图枚举的带前缀小条带、前缀选列、主子式预算、不整除时的绝对误差分支、退化的斜向主子式、无分数消元与定点逆的比较、真迹与区间，以及正负场。第\ref{se85:1}节的渐近结论不由这些算例推出。}
