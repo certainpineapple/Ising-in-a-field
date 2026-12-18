@@ -1,0 +1,51 @@
+\section{\bi{First returns and two marked ends}{首返与两端标记}}\label{sec:endreturn}
+\bi{Take rows $0,\ldots,j$ with plus exterior, and mark each minus spin on the first and last rows by extra factors $u,v$ respectively. Write $f_j(u,v)$ for the log growth per pair of columns, including both end rows. Thus $f_j=f_j(0,0)$, with $f_1=0$. For $j\ge1$ set}
+{取 $0,\ldots,j$ 行，外部全正。首行和末行的每个负自旋分别额外乘以 $u,v$。以 $f_j(u,v)$ 记包含两端行在内的每两列对数增长量。故 $f_j=f_j(0,0)$，其中 $f_1=0$。对 $j\ge1$ 置}
+\begin{align*}
+ \tau&=XY^2,\qquad b_j=[u]f_j(u,0)=[v]f_j(0,v),\qquad c_j=[uv]f_j(u,v),\\
+ F&=\sum_{j\ge1} f_jt^j,\quad B=\sum_{j\ge1} b_jt^j,\quad
+ C=\tau+\sum_{j\ge1} c_jt^j,\quad W=\tau/C,\quad G=(1-t)BW .
+\end{align*}
+\bi{Equality of the one-end coefficients follows from reflection. The marked germs exist coefficientwise by the placement count in Lemma~\ref{lem:strip-cylinder} with endpoint labels retained. Put $[A]_L=\sum_{j=0}^L[t^j]A$.}
+{两端一次项由反射相等。引理\ref{lem:strip-cylinder}的放置计数保留端点标记即可逐阶定义这些级数。记 $[A]_L=\sum_{j=0}^L[t^j]A$。}
+\begin{theorem}\label{thm:single-return}
+\bi{For every integer $L\ge2$, as a formal identity in $X$,}
+{对每个整数 $L\ge2$ 有如下关于 $X$ 的形式恒等式，}
+\[
+ P=f_L-f_{L-1}+\frac1\tau\left(\frac{[G]_L^2}{[W]_L}-[(1-t)BG]_L\right)+O(X^{2L}).
+\]
+\bi{Only units are inverted in $W$ and $1/[W]_L$. The last numerator is divisible by $X^2$.}
+{计算 $W$ 与 $1/[W]_L$ 时仅对单位元求逆。末项括号内的量可被 $X^2$ 整除。}
+\end{theorem}
+\begin{proof}
+\bi{On a transverse cycle of size $n$ use $T_{xy}=\tau^{|y|}Y^{-x\cdot y-(Sx)\cdot y}$, which puts the activity on the arriving row. Retain $\mathcal S$ consisting of the empty row and the one-site rows. For $T^j$ restrict both ends to $\mathcal S$, take one representative of the starting orbit and sum over each distinct ending orbit member. Write $M_j$ for this two-by-two matrix. With a subscript $n$ denoting finite-cycle values per cell and $Z=\exp(n f_{j,n})$,}
+{在大小为 $n$ 的横向周期上取 $T_{xy}=\tau^{|y|}Y^{-x\cdot y-(Sx)\cdot y}$，把活度计在到达行。保留空行及所有单点行组成的集合 $\mathcal S$。对 $T^j$ 的两端限制到 $\mathcal S$，起点轨道取一代表，终点轨道对不同成员求和，得二阶矩阵 $M_j$。用下标 $n$ 表示有限周期上每单元的量，令 $Z=\exp(n f_{j,n})$，则}
+\[
+ M_0=I,\qquad M_j=Z\begin{pmatrix}1&n b_{j,n}\\
+ b_{j,n}/\tau&(c_{j,n}+n b_{j,n}^2)/\tau\end{pmatrix}\quad (j\ge1).
+\]
+\bi{In fact $[u]Z(u,0)=n b_{j,n}Z$ counts all initial sites and includes the initial activity, so divide by $n\tau$. For $[uv]Z(u,v)$ the two derivatives of the exponential give $Z(n c_{j,n}+n^2 b_{j,n}^2)$ before the same division. Translation covariance permits concatenation after summing over an intermediate orbit, since the sum of the next segment is independent of the representative.}
+{事实上 $[u]Z(u,0)=n b_{j,n}Z$ 计入所有初始点和起点活度，需除以 $n\tau$。对 $[uv]Z(u,v)$，指数的两次求导在相同除法前给出 $Z(n c_{j,n}+n^2 b_{j,n}^2)$。平移协变性使下一段的和与代表选择无关，故对中间轨道求和后可拼接路径。}
+
+\bi{Let $R_j$ count the first return to $\mathcal S$ at time $j$ with the same orbit convention. Then $M=I+RM$ for the two generating matrices. Every intermediate row of a first return contains at least two minus spins, so the two columns of $R_j$ have orders at least $2j-2$ and $2j-1$. Let $\lambda(0)=1$ be the principal root. Iterating the eigenvector equation to first return, the part on $\mathcal S$ is fixed by $\sum_{j\ge1}R_j\lambda^{-j}$. Indeed paths still outside after $j$ steps have order at least $2j$, and the eigenvector is translation invariant by simplicity with nonzero empty coordinate. Therefore}
+{同样聚合轨道，以 $R_j$ 只计第 $j$ 步首次回到 $\mathcal S$ 的路径。两个生成矩阵满足 $M=I+RM$。首返路径每条中间行至少含两个负点，故 $R_j$ 两列的阶数至少为 $2j-2$ 与 $2j-1$。记 $\lambda(0)=1$ 为主根。把本征向量方程迭代至首次返回，限制到 $\mathcal S$ 的向量被 $\sum_{j\ge1}R_j\lambda^{-j}$ 固定。事实上第 $j$ 步仍未返回的路径至少有 $2j$ 阶，且由单性主向量平移不变，空行分量非零。于是}
+\[
+ \det\left(I-\sum_{j=1}^L R_j\lambda^{-j}\right)=O(X^{2L}).
+\]
+\bi{At fixed order and all sufficiently large $n$, use \eqref{eq:strip-lift} with marks to replace the finite coefficients by the limiting ones and $\lambda$ by $\exp(nP)$. Keep one extra order before division by $\tau$. Every fixed coefficient of $M_j$ is then polynomial in $n$, hence so is that of $R_j$ by the return relation. The displayed identity holds for infinitely many integers and thus holds coefficientwise as a polynomial identity. The lower bounds on the two column orders hold in the same sense.}
+{在每个固定阶数，对所有充分大的 $n$，用带标记的式\eqref{eq:strip-lift}将有限系数换成极限值，$\lambda$ 换成 $\exp(nP)$。除以 $\tau$ 前多保留一阶。$M_j$ 逐阶是 $n$ 的多项式，首返关系表明 $R_j$ 也一样。上式在无穷多个整数成立，所以逐阶是多项式恒等式。两列阶数下界也具有相同意义。}
+
+\bi{Inverting $M$ by the lower right entry now gives}
+{按右下角取 Schur 补求逆即得}
+\begin{align*}
+ M&=\begin{pmatrix}(1-t)^{-1}+nF+O(n^2)&nB+O(n^2)\\
+ B/\tau+O(n)&C/\tau+O(n)\end{pmatrix},\\
+ I-R&=\begin{pmatrix}1-t-nA+O(n^2)&-nG+O(n^2)\\
+ -G/\tau+O(n)&W+O(n)\end{pmatrix},\qquad A=(1-t)^2 F-(1-t)BG/\tau .
+\end{align*}
+\bi{In particular $[t^j]W,[t^j]G=O(X^{2j-1})$ and $[t^j]A=O(X^{2j-2})$ for $j\ge1$. Truncate at $t^L$ before substituting $t=e^{-nP}$. The upper left entry is $n(P-[A]_L)+O(n^2)$, so the linear coefficient of the determinant is $(P-[A]_L)[W]_L-[G]_L^2/\tau$. This proves the theorem by telescoping.}
+{特别地，对 $j\ge1$，$[t^j]W,[t^j]G=O(X^{2j-1})$，$[t^j]A=O(X^{2j-2})$。先截至 $t^L$ 再代入 $t=e^{-nP}$。左上角为 $n(P-[A]_L)+O(n^2)$，故行列式一次项为 $(P-[A]_L)[W]_L-[G]_L^2/\tau$。望远镜相消即得定理。}
+\end{proof}
+
+\bi{For implementation with $Y=a_0/b_0$, substitute $X=b_0^2 x$. The three possible local minus weights are $a_0^2x,a_0b_0x,b_0^2x$. Keep the four coefficients $Z_0,Z_1,Z_2,Z_{12}$ in the quotient by $(u^2,v^2)$. The mixed log coefficient is $Z_{12}/Z_0-Z_1Z_2/Z_0^2$. Difference the two rectangles at $k=\lfloor D/2\rfloor+1$ and $k+1$ for degree $D<2L$. In products divided by $\tau$, compute one extra convolution degree. Both factors start in degree one so degree $D$ suffices in each, and degree $D-1$ suffices for $C/\tau$. This procedure evaluates a finite sum before setting $t=1$.}
+{对 $Y=a_0/b_0$，实现时取 $X=b_0^2 x$，新负点的三种可能权为 $a_0^2x,a_0b_0x,b_0^2x$。在模 $(u^2,v^2)$ 的环中保存四个系数 $Z_0,Z_1,Z_2,Z_{12}$，对数的混合项为 $Z_{12}/Z_0-Z_1Z_2/Z_0^2$。欲求 $D<2L$ 阶，取 $k=\lfloor D/2\rfloor+1$ 与 $k+1$ 的两个矩形作差。除以 $\tau$ 的乘积要多算一阶卷积，因两因子均从一次开始，各保留到 $D$ 即可，$C/\tau$ 保留到 $D-1$ 即可。求值时先作有限截断再令 $t=1$。}

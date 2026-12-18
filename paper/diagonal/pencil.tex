@@ -1,0 +1,73 @@
+\section{\bi{Two lengths with restricted endpoints}{只限制端点的两个长度}}\label{sec:pencil}
+\bi{Allow different couplings $K_1,K_2>0$ and put $Y_i=e^{-4K_i}$ and $P=p-K_1-K_2-h$. On level $l$ number the sites $(l+j,-j)$ by $0\le j<n$. The two predecessors then have indices $j,j+1$. Use $x_n=0$ for an open side or $x_n=x_0$ for a cycle, and $(Sx)_j=x_{j+1}$. Define}
+{允许两个方向耦合 $K_1,K_2>0$ 不等，置 $Y_i=e^{-4K_i}$，$P=p-K_1-K_2-h$。在第 $l$ 层以 $0\le j<n$ 编号格点 $(l+j,-j)$，两个前驱编号为 $j,j+1$。开边界时取 $x_n=0$，周期边界时取 $x_n=x_0$，令 $(Sx)_j=x_{j+1}$。定义}
+\begin{equation}\label{eq:diagT}
+ d_y=|y|,\qquad W_{xy}=Y_1^{|y\setminus x|}Y_2^{|y\setminus Sx|},\qquad
+ T_{xy}=X^{d_y} W_{xy}.
+\end{equation}
+\bi{Here a word is identified with its occupied set. A new minus site pays $XY_1Y_2$, and each occupied predecessor cancels its corresponding $Y_i$. For the cycle one may pass to the invariant subspace by the same orbit sums as before. Hereafter $W,T$ denote the matrices after this optional operation. The principal root $\lambda_n$ is unchanged because the eigenvector equal to $\mathbf1$ at zero is invariant by uniqueness after normalization at the empty row. Any physical trace is taken before this reduction.}
+{把字与其占据集合等同。每个新负点付 $XY_1Y_2$，每个负前驱消去相应的 $Y_i$。周期情形可按上节轨道求和限制到平移不变子空间。下文的 $W,T$ 表示选择是否作此限制之后的矩阵。在空行分量归一后，原点取值为 $\mathbf1$ 的本征向量由唯一性可知平移不变，故主根 $\lambda_n$ 不变。物理配分函数的迹须在限制前计算。}
+
+\bi{Choose integers $s\ge1$, $0\le r<n$ and order the labels by increasing $d$. Write}
+{取整数 $s\ge1$、$0\le r<n$，按 $d$ 递增排列标签，记}
+\begin{align*}
+ \mathcal S&=\{x:d_x\le r\},\qquad \mathcal R=\{x:d_x=r+1\},\quad k=|\mathcal S|,\\
+ B&=\sum_{i\in\mathcal S}d_i,\quad E=(r+1)(s+1),\quad
+ A_j=(T^j)_{\mathcal S,\mathcal S},\quad D=\det W_{\mathcal S,\mathcal S}.
+\end{align*}
+\begin{theorem}\label{thm:pencil}
+\bi{If $D\ne0$, the polynomial $F(u)=X^{-sB}\det(A_{s+1}-uA_s)$ has a unique analytic root $\Lambda_n$ with value one at $X=0$. Define}
+{若 $D\ne0$，则多项式 $F(u)=X^{-sB}\det(A_{s+1}-uA_s)$ 具有唯一在 $X=0$ 处取一的解析根 $\Lambda_n$。定义}
+\[
+ K_*=W_{\mathcal R,\mathcal R}-W_{\mathcal R,\mathcal S}
+ W_{\mathcal S,\mathcal S}^{-1}W_{\mathcal S,\mathcal R},
+ \qquad \delta_n=W_{0,\mathcal R}K_*^s\mathbf1 .
+\]
+\bi{Then $\log\lambda_n-\log\Lambda_n=\delta_n X^E+O(X^{E+1})$. Consequently}
+{则 $\log\lambda_n-\log\Lambda_n=\delta_n X^E+O(X^{E+1})$。从而}
+\[
+ P=\begin{cases}
+ n^{-1}(\log\Lambda_n+\delta_n X^E)+O(X^{E+1})&
+ \bi{cycle}{周期},\ 2n>E,\\
+ \log(\Lambda_{n+1}/\Lambda_n)+(\delta_{n+1}-\delta_n)X^E+O(X^{E+1})&
+ \bi{open}{开边界},\ n\ge E-1 .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+\bi{Every minor from columns $I$ of $T$ costs at least $\sum_{i\in I}d_i$ powers of $X$. Among sets of size $k$, only $\mathcal S$ realizes $B$. Apply Cauchy--Binet to $(T-uI)T^s$. This removes all negative powers in $F$ and gives $F(u)|_{X=0}=D^s(1-u)(-u)^{k-1}$, since $T(0)=\mathbf1e_0^\top$. Thus $\partial_u F(1)|_{X=0}=(-1)^k D^s$.}
+{$T$ 中列集为 $I$ 的子式至少含 $\sum_{i\in I}d_i$ 次 $X$。大小为 $k$ 的集合中只有 $\mathcal S$ 达到 $B$。对 $(T-uI)T^s$ 用 Cauchy--Binet 公式，知 $F$ 无负幂，且由 $T(0)=\mathbf1e_0^\top$ 得 $F(u)|_{X=0}=D^s(1-u)(-u)^{k-1}$。因此 $\partial_u F(1)|_{X=0}=(-1)^k D^s$。}
+
+\bi{Write $Tv=\lambda_n v$, $v_0=1$, and let $*$ stand for all nonempty rows. Put $Q=(-v_*,I)$ and $C=T_{*,*}-v_*T_{0,*}$. Directly $QT=CQ$, $Qv=0$ and $T-\lambda_n I=(T-\lambda_n I)_{:,*}Q$. Hence}
+{写 $Tv=\lambda_n v$，$v_0=1$，以 $*$ 表示所有非空行。置 $Q=(-v_*,I)$，$C=T_{*,*}-v_*T_{0,*}$。逐列可得 $QT=CQ$，$Qv=0$ 及 $T-\lambda_n I=(T-\lambda_n I)_{:,*}Q$。所以}
+\[
+ A_{s+1}-\lambda_n A_s=(T-\lambda_n I)_{\mathcal S,*} C^s Q_{:,\mathcal S}.
+\]
+\bi{Each column of $C$ keeps its full grade. Selecting $k$ nonempty labels now costs $B+r+1$ at every step. The left factor also needs a column outside $\mathcal S$, costing at least $r+1$ since it misses the identity. The resulting order after normalization is at least $E$. For equality each intermediate set is $I_j=(\mathcal S\setminus\{0\})\cup\{j\}$ with $j\in\mathcal R$ last. In the left minor the coefficient of $X^{r+1}$ is $W_{0j}$ by expansion in row zero with the other diagonal entries $-1$. The corresponding right minor of $Q$ has constant term $(-1)^k$. The leading coefficient in each middle minor is}
+{$C$ 每列仍含其等级对应的全部因子。每一步选 $k$ 个非空标签至少需要 $B+r+1$ 阶。左因子还需一列来自 $\mathcal S$ 外，该列无单位阵项，至少再给 $r+1$ 阶。归一化后至少为 $E$ 阶。取等时每个中间集合均为 $I_j=(\mathcal S\setminus\{0\})\cup\{j\}$，其中 $j\in\mathcal R$ 排在末位。在左端子式按第零行展开，其余对角项为 $-1$，故 $X^{r+1}$ 的系数为 $W_{0j}$。右端 $Q$ 的相应子式常数项为 $(-1)^k$。各中间子式的最低容许阶系数为}
+\[
+ \det(W_{*,*}-\mathbf1 W_{0,*})_{I_i,I_j}=D(K_*)_{ij}.
+\]
+\bi{Indeed insert the empty row and column in the bordered minor of $W$ and eliminate the empty column or the whole $\mathcal S$ block first. Summation gives $[X^E]F(\lambda_n)=(-1)^k D^s\delta_n$. Dividing by the derivative proves the root difference, which is unchanged at this order by taking logarithms.}
+{事实上在 $W$ 的扩边子式中补回空行空列，先消空列或先消整个 $\mathcal S$ 块就得到两边。求和得 $[X^E]F(\lambda_n)=(-1)^k D^s\delta_n$。除以导数即得两根之差，取对数不改变该阶。}
+
+\bi{For the transverse cycle apply the lifting proof in Lemma~\ref{lem:strip-cylinder} to degree $E$. For the open side take a long longitudinal trace. The complementary block $C=O(X)$ drops out at any fixed order as the length grows. A connected support of order $j$ has transverse span $h'\le j-1$ in the coordinate $-y$. Each translation class has $(n-h')_+$ placements per longitudinal step. Increasing $n$ by one therefore adds one placement for $j\le n+1$. These counts preserve the two separate bond weights and give the plane formulas.}
+{横向周期时用引理\ref{lem:strip-cylinder}的提升证明至 $E$ 阶。开边界时沿纵向取长周期迹。长度增大后补块 $C=O(X)$ 在任意固定阶都无贡献。$j$ 阶连通支撑在横向坐标 $-y$ 的跨度 $h'\le j-1$。每个平移类每个纵向步长有 $(n-h')_+$ 个位置，故 $j\le n+1$ 时宽度加一恰多一个位置。计数保留两方向各自的键权，即得平面公式。}
+\end{proof}
+
+\subsection{\bi{Nondegeneracy and working precision}{非退化性与计算精度}}
+\bi{For an open side and any downward closed family $\mathcal I$ of subsets one has}
+{开边界下，对任意关于取子集向下封闭的行字族 $\mathcal I$ 有}
+\[
+ \det W_{\mathcal I,\mathcal I}
+ =((1-Y_1)Y_2)^{\sum_{y\in\mathcal I} |y|}\,
+ Y_2^{-\sum_{y\in\mathcal I}\sum_{j<n-1}y_jy_{j+1}} .
+\]
+\bi{Remove $(Y_1Y_2)^{|y|}$ from each column and put $U=1/Y_1$, $V=1/Y_2$. Change its entries to $\prod_{j\in y}(U^{x_j}V^{x_{j+1}}-V^{y_{j+1}})$. This only adds strict subset columns. In increasing binary order the highest differing bit for $x<y$ gives zero, and the diagonal equals $(U-1)^{|y|}V^{\sum_j y_jy_{j+1}}$. This proves the identity. On a cycle $D$ is nonzero as a polynomial. Indeed at $Y_2=1$ the scaled entries are $\sum_{A\subseteq x\cap y}(U-1)^{|A|}$, including the full intersection. The subset inclusion matrix is invertible, giving a strictly positive Gram matrix also on normalized orbit sums. At a singular specialization one must interpolate the final plane coefficients or simplify them before substitution, since the individual terms may be singular.}
+{每列提出 $(Y_1Y_2)^{|y|}$，令 $U=1/Y_1$，$V=1/Y_2$。把该列改成 $\prod_{j\in y}(U^{x_j}V^{x_{j+1}}-V^{y_{j+1}})$，只加了严格子集列。按二进制递增排列时，$x<y$ 的最高差异位给零，对角元为 $(U-1)^{|y|}V^{\sum_j y_jy_{j+1}}$，即证。周期时 $D$ 是非零多项式。取 $Y_2=1$，缩放后元素为 $\sum_{A\subseteq x\cap y}(U-1)^{|A|}$。子集包含矩阵可逆，所得 Gram 矩阵在归一化轨道和上仍正定。若特化遇到奇点，须插值或先约简最终的平面系数，单项可能有奇性。}
+
+\bi{For $u\ne0,1$ the principal minor through grade $h$ has exact order $s\sum_{d_i\le h}d_i$ by the same constant term calculation, provided every such $D_h$ is nonzero. After eliminating lower grades, each remaining entry is a bordered minor divided by the previous principal minor. One additional column costs at least $h$ at each of the $s$ steps, giving divisibility by $X^{sh}$. After extracting these factors the diagonal block at grade $h$ is invertible at zero by the two consecutive principal minors. Thus block elimination divides by $X^s$ only $r$ times on successive remaining matrices. Inputs modulo $X^{sr+E+1}$ suffice to obtain $F$ modulo $X^{E+1}$ by interpolation at $k+1$ distinct values of $u$.}
+{对 $u\ne0,1$，若各级 $D_h$ 均非零，则由同一常数项计算，至等级 $h$ 的主子式精确阶为 $s\sum_{d_i\le h}d_i$。消去低等级后，剩余元为扩边子式除以前一主子式。增添一列在 $s$ 步中每步至少多付 $h$ 阶，故剩余元均含 $X^{sh}$。提取因子后，由相邻主子式之比知第 $h$ 级对角块在零点可逆。逐块消元只对剩余矩阵依次做 $r$ 次除以 $X^s$。输入保留到模 $X^{sr+E+1}$，取 $k+1$ 个不同 $u$ 插值，即得模 $X^{E+1}$ 的 $F$。}
+
+\bi{For $s=2m$ with endpoints fixed, a sweep by $x-y$ leaves at most $m$ free bits in a column, since the interior levels have prescribed parity. Successive columns can be updated one bit at a time in the direction that reads both old neighbors before overwriting one. Missing sites are fixed plus. For fixed $r$, $n=O(E)$, the numbers of endpoint labels and of first omitted labels are $O_r(n^{r+1})$. This gives $2^m E^{O(r+1)}$ arithmetic operations for the open case. A cycle can be closed by conditioning on the first column, at an additional factor at most $2^m$.}
+{当 $s=2m$ 且端点固定时，按 $x-y$ 扫描，每列内部层号的奇偶性固定，至多有 $m$ 个自由位。按先读两个旧邻居再覆盖其中一位的方向逐位更新，缺位固定为正。固定 $r$，取 $n=O(E)$ 时端点标签和首个遗漏等级的标签数均为 $O_r(n^{r+1})$。开边界共需 $2^m E^{O(r+1)}$ 次算术运算，周期时可另付至多 $2^m$ 倍代价枚举起始列以闭合周期。}

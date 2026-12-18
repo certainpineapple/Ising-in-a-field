@@ -1,0 +1,31 @@
+\section{\bi{Finite checks and precision}{有限复核与精度}}\label{sec:diagchecks}
+\bi{The integer arithmetic in Appendix~\ref{app:strips} covers the uncorrected orders. At the extra degree $D=2s+4$ the correction $4Y^4a^{s+1}D_s$ also evaluates to an integer at the packing base $Y=B=2^{6D+4}$. Indeed $D_s$ is a polynomial in $c$ of degree at most $s+2$ with denominator dividing $2^{s+2}$ by \eqref{eq:pairpath}. Substitution $c=(1-B)/B$ costs at most $B^{s+2}$ in the denominator. The factor $B^{2s+6}$ in $Y^4a^{s+1}$ leaves more than enough powers of two. Therefore the exact divisions at this order follow by subtracting this integral evaluation from the exact pressure coefficient multiplied by the common denominator. The digit bound applies to the corrected output. For $s=21$ the resulting polynomials through degree 46 agree with those obtained without a correction at $s=22$. Bisection with rational endpoints gives}
+{附录\ref{app:strips}的整数运算覆盖未修正的阶数。在新增的 $D=2s+4$ 阶，修正 $4Y^4a^{s+1}D_s$ 在打包底数 $Y=B=2^{6D+4}$ 处也是整数。事实上由式\eqref{eq:pairpath}，$D_s$ 为 $c$ 的次数至多 $s+2$ 的多项式，分母整除 $2^{s+2}$。代入 $c=(1-B)/B$ 至多引入分母 $B^{s+2}$，$Y^4a^{s+1}$ 中的因子 $B^{2s+6}$ 仍留下足够多的二因子。故从乘上公分母的精确压强系数中减去同样缩放的整数修正值，即得该阶的整除性。数位界用于修正后的结果。$s=21$ 修正所得至 46 阶的多项式与 $s=22$ 不加修正的结果一致。有理端点二分给出}
+\[
+ 0.6067996763462<Y_{20}<0.6067996763465,\quad
+ 0.6065082770911<Y_{21}<0.6065082770914.
+\]
+\bi{With $L=24$ the first-return calculation at $Y=1/2,2/3$ reproduces the 46 marked coefficients at each specialization. For the endpoint determinant the table reports $\delta_n$ modulo $1000003$. The computation compares the root with the full transfer through degree $E$. In the fourth row the comparison is for a finite strip, since $n<E-1$.}
+{取 $L=24$，首返法在 $Y=1/2,2/3$ 两个特化点各复现 46 个带标记系数。下表列出端点行列式的 $\delta_n$ 模 $1000003$ 的值。程序与完整转移的主根逐项比较至 $E$ 阶。第四行中 $n<E-1$，故比较限于有限条带。}
+\[
+\begin{array}{c|ccc|cc|r}
+ &n&r&s&Y_1&Y_2&\delta_n\\\hline
+ \bi{cycle}{周期}&9&2&4&1/2&1/2&916743\\
+ \bi{cycle}{周期}&7&3&2&1/4&1/4&989829\\
+ \bi{open}{开边界}&5&2&1&1/2&1/2&281495\\
+ \bi{open}{开边界}&5&2&3&1/3&2/5&330234
+\end{array}
+\]
+\bi{To compute $\Theta$, reduce to the largest invertible leading block of the denominator matrix. This is exact by the Vandermonde factorization on its positive support, since $l\ge1$. Bisect the scalar for which the denominator matrix times that scalar minus the numerator becomes positive definite. The search runs from $a_{l+1}/a_l$ to $(1+T_l)a_{l+1}/a_l$ by \eqref{eq:plusmom}. Round $b_m$ upwards by integer power comparisons, remaining below one. This only increases the trial bound. For any positive rational $y$ scale by powers of two to $1\le y'\le2$. With $t=(y'-1)/(y'+1)$ sum $2t^{2j+1}/(2j+1)$ for $j=0,\ldots,N-1$ to bound $\log y'$ from below, adding $2t^{2N+1}/((2N+1)(1-t^2))$ for the upper bound. Use the same procedure for $\log 2$. With $(n,l,d,Y,X)=(10,1,3,1/4,1/3)$ it gives}
+{求 $\Theta$ 时只保留分母矩阵最大可逆顺序主块。由于 $l\ge1$，在正支撑点上的 Vandermonde 分解保证这一步精确。对使分母矩阵乘以标量再减分子矩阵成为正定的临界值作二分。由式\eqref{eq:plusmom}，搜索范围为 $a_{l+1}/a_l$ 至 $(1+T_l)a_{l+1}/a_l$。通过整数幂比较把 $b_m$ 向上舍入至仍小于一的数，只会放宽上界。对正有理数 $y$ 用二的幂缩放到 $1\le y'\le2$。令 $t=(y'-1)/(y'+1)$，将 $2t^{2j+1}/(2j+1)$ 从 $j=0$ 累加到 $N-1$ 得 $\log y'$ 的下界，加上 $2t^{2N+1}/((2N+1)(1-t^2))$ 得上界。$\log 2$ 同法处理。对 $(n,l,d,Y,X)=(10,1,3,1/4,1/3)$ 得}
+\[
+ 1.2661725952972002749932\le p\le 1.2661725953314404187841 .
+\]
+\bi{One can also evaluate a fixed strip at real activity by differencing rectangles at $k,k+1$. With $N_k$ the site count, put $T=(N_k+N_{k+1}+l-1)X^{2k}/(1-X)$. Coefficient agreement below order $2k$ and the disk bound on each of the three logarithms give errors at most $T/(2k)$ for $f_l$ and $2T$ for its field derivative. Compute each finite derivative by the mean minus count times $-2$ for positive field. Use interval operations on the resulting increments, dividing only by intervals excluding zero. At $X=1/12$, $s=5$, $k=32$ with 240 binary places, comparison with the degree 46 plane interval gives}
+{在实活度下也可对 $k,k+1$ 两个矩形作差估计指定条带。以 $N_k$ 记点数，置 $T=(N_k+N_{k+1}+l-1)X^{2k}/(1-X)$。由低于 $2k$ 阶的系数相等及三个对数的盘内界，$f_l$ 的误差至多为 $T/(2k)$，其场导数误差至多为 $2T$。正场下每个有限对数的场导数为负点数期望乘以 $-2$。对所得增量作区间运算，除法要求分母区间不含零。取 $X=1/12$、$s=5$、$k=32$ 及 240 位二进制精度，与 46 阶平面区间比较，得}
+\begin{align*}
+ 2.7930\cdot10^{-21}&<P-\widehat P_5<2.7931\cdot10^{-21} &&(Y=1/4),\\
+ -3.5667\cdot10^{-21}&<P-\widehat P_5<-3.5666\cdot10^{-21} &&(Y=2/3).
+\end{align*}
+\bi{These two evaluations concern finite widths and do not determine a limiting sign at fixed field.}
+{两次计算针对有限宽度，不能确定固定外场下宽度趋于无穷时的符号。}
