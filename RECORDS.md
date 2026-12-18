@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 122 |
+| Derivation in manuscript / 已收入推导 | 125 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 169 |
+| Pending treatment / 待整理 | 166 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -384,9 +384,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 289 | 一处温度的零场右导数能否确定一般实场方程 | Derivation in manuscript / 已收入推导 | [lem:zero-height](paper/sections/zero_data.tex#L13) [eq:zero-point](paper/sections/zero_single.tex#L8) [thm:zero-single](paper/sections/zero_single.tex#L18) [eq:zero-integer](paper/sections/zero_single.tex#L60) [app:zero](paper/appendices/zero.tex#L1) One fixed auxiliary coupling, finite precision per order, integer recovery and a separate decoding-only test. / 一个固定辅助耦合、逐阶有限精度、整数恢复与单列的解码测试。 |
 | 290 | 用前 N² 个零场响应恢复前 N 个强场整系数多项式 | Derivation in manuscript / 已收入推导 | [lem:zero-area](paper/sections/zero_moments.tex#L9) [thm:zero-moments](paper/sections/zero_moments.tex#L47) [eq:zero-moment-tail](paper/sections/zero_moments.tex#L105) [app:zero](paper/appendices/zero.tex#L1) Order-dependent coupling and a quadratic number of one-sided data, with plus-box and plane bounds. / 随目标阶数选取耦合，使用平方个单侧数据，含全正边界盒及无限平面误差界。 |
 | 291 | 一个高阶零场响应携带的整系数信息 | Superseded with explanation / 已修订 | [eq:zero-one-parameters](paper/sections/zero_one.tex#L7) [thm:zero-one](paper/sections/zero_one.tex#L23) [eq:zero-one-plane](paper/sections/zero_one.tex#L55) [eq:zero-one-size](paper/sections/zero_one.tex#L65) [app:zero](paper/appendices/zero.tex#L1) One high derivative at an order-dependent coupling. Corrected the ceiling estimate without changing the required precision. / 随目标阶数选取耦合的单个高阶导数。修正向上取整估计，精度要求不变。 |
-| 292 | 角矩阵在低温与强场联合展开中的全部首项 | Pending treatment / 待整理 |   |
-| 293 | 从高温端与强场端共用的角矩阵次数 | Pending treatment / 待整理 |   |
-| 294 | 复温度圆盘与包括零场端点的低温余项 | Pending treatment / 待整理 |   |
+| 292 | 角矩阵在低温与强场联合展开中的全部首项 | Derivation in manuscript / 已收入推导 | [eq:wall-cost](paper/sections/wall_corner.tex#L8) [thm:wall-corner](paper/sections/wall_corner.tex#L21) [eq:wall-leading](paper/sections/wall_corner.tex#L27) [eq:wall-slack](paper/sections/wall_corner.tex#L101) [app:corner-ends](paper/appendices/reproducibility.tex#L107) Joint low-temperature and field order, equality in the weighted cut and the complete fixed-size leading exterior matrices. / 低温及场联合次数、加权切口的等号与全部固定边长外幂首项。 |
+| 293 | 从高温端与强场端共用的角矩阵次数 | Derivation in manuscript / 已收入推导 | [thm:bond-corner](paper/sections/bond_corner.tex#L10) [eq:bond-leading](paper/sections/bond_corner.tex#L14) [eq:bond-raw](paper/sections/bond_corner.tex#L29) [app:corner-ends](paper/appendices/reproducibility.tex#L107) Rank-one edge expansion, two-variable divisibility, high-temperature leading eigenvalues and raw Smith orders. / 秩一边展开、双变量整除、高温本征值首项与原始矩阵的 Smith 次数。 |
+| 294 | 复温度圆盘与包括零场端点的低温余项 | Derivation in manuscript / 已收入推导 | [thm:wall-disk](paper/sections/wall_analytic.tex#L15) [eq:wall-disk](paper/sections/wall_analytic.tex#L19) [eq:wall-small](paper/sections/wall_analytic.tex#L125) [eq:wall-bias](paper/sections/wall_analytic.tex#L156) [eq:wall-tail](paper/sections/wall_analytic.tex#L33) [app:wall-analytic](paper/appendices/contours.tex#L134) Complex temperature disk, opposite-boundary comparison and uniform real-field tails for all derivative orders. / 复温度圆盘、相反边界比较与全阶实场导数的一致余项。 |
 | 295 | 任意片数的方格锥面在整个高温区的无零带 | Pending treatment / 待整理 |   |
 | 296 | 包括零场端点的高温角谱、行谱与压强 | Pending treatment / 待整理 |   |
 | 297 | 在两个温度端点直接压缩有场压强的系数 | Pending treatment / 待整理 |   |

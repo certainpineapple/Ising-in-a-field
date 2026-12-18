@@ -130,3 +130,55 @@ use the first 46 coefficients. The rational verifier reconstructs all
 walk counts and validates the radii without rerunning the optional
 floating-point search.}
 {这些余项估计无需压强系数表。第\ref{sec:cold-response}节的响应计算另用前 46 阶系数。有理核验程序重建全部游走计数，直接验证半径，无须重做可选的浮点搜索。}
+
+\subsection{\bi{Rational bounds for the complex temperature disk}{复温度圆盘的有理界}}\label{app:wall-analytic}
+\bi{For \texttt{wall\_analytic.py} use the same recurrence
+\eqref{eq:area-trace} with unit flux through length 240.
+For instance $b_l$ at $l=2,4,6,8,10$ is
+$0,8,24,216,1520$. Bound every later term by
+$4\cdot3^{l-1}$, allowing any first step and then
+excluding just the reverse step. At radius $r$ put
+$n=241$, $x=3r$, $a=x/(1-x)$,
+$P=4x^n/(3(1-x))$. Upper bounds for
+$\sum_{l\ge n} l^i b_l r^l$ at $i=0,1,2$ are}
+{程序 \texttt{wall\_analytic.py} 用同一递推\eqref{eq:area-trace}在磁通权为一时算至长度 240。例如 $l=2,4,6,8,10$ 时 $b_l$ 分别为 $0,8,24,216,1520$。此后各项以 $4\cdot3^{l-1}$ 控制，即首步任选、随后只排除直接反向。对半径 $r$ 令 $n=241$、$x=3r$、$a=x/(1-x)$、$P=4x^n/(3(1-x))$。当 $i=0,1,2$ 时，$\sum_{l\ge n} l^i b_l r^l$ 的上界分别为}
+\[
+ A_0=P,\qquad A_1=P(n+a),\qquad
+ A_2=P(n^2+2na+a+2a^2),
+\]
+\bi{by differentiating the geometric sum. Use these
+at $r=\lambda_0,\lambda$ of Section~\ref{sec:wall-analytic}.
+In $G_m,V_m$ for $2\le m\le120$ add the exact terms
+$2m\le l\le240$ to the tails $A_0/(2n),A_1/32$.
+For $m>120$ use $m\le l/2$ throughout the sum and
+$V_m\le A_1/32$ to bound
+$m(G_m+V_m/(1-V_m))$ by $A_0/4+A_2/(64(1-A_1/32))$.
+All comparisons in the following table are strict
+and use rational numbers.}
+{各式由几何级数求导得到。在第\ref{sec:wall-analytic}节的 $r=\lambda_0,\lambda$ 处使用这些量。对 $2\le m\le120$ 的 $G_m,V_m$，分别在尾界 $A_0/(2n),A_1/32$ 上加 $2m\le l\le240$ 的精确项。对 $m>120$，在和中逐项使用 $m\le l/2$ 并用 $V_m\le A_1/32$，将 $m(G_m+V_m/(1-V_m))$ 控制在 $A_0/4+A_2/(64(1-A_1/32))$ 内。下表各项都是有理数严格比较。}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\bi{Quantity}{量} & \bi{Upper bound}{上界}\\
+\midrule
+$\sum_l l H_l\lambda_0^l$&0.09209\\
+$\sum_l(l^2/16)H_l\lambda_0^l$&0.05756\\
+$\sum_l l H_l\lambda^l$&0.05993\\
+$G_2$&0.01101\\
+$V_2$&0.02753\\
+$\sup_{m\ge2}m(G_m+V_m/(1-V_m))$&0.07863\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The largest of the comparison bounds was at $m=2$.
+To evaluate \eqref{eq:wall-tail}, put $s=N+1$,
+$r=(q/Q)^2$ and $L_i=\sum_{m\ge s}m^i r^m$.
+Shifting the summation by one gives the exact recurrence}
+{比较界中最大者在 $m=2$ 处。为计算式\eqref{eq:wall-tail}，令 $s=N+1$、$r=(q/Q)^2$、$L_i=\sum_{m\ge s}m^i r^m$。将求和指标移一格得精确递推}
+\[
+ (1-r)L_i=s^i r^s+r\sum_{a=0}^{i-1}\binom ia L_a .
+\]
+\bi{The program displays these bounds for three real
+values $q=1/10,1/5,1/4$, five truncation orders
+$12,24,48,96,192$ and $j=0,1,2$.}
+{程序列出三个实值 $q=1/10,1/5,1/4$、五个截断阶数 $12,24,48,96,192$ 和 $j=0,1,2$ 时的界。}

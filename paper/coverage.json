@@ -1336,6 +1336,39 @@
     ],
     "scope": "One high derivative at an order-dependent coupling. Corrected the ceiling estimate without changing the required precision. / 随目标阶数选取耦合的单个高阶导数。修正向上取整估计，精度要求不变。"
   },
+  "292": {
+    "state": "integrated",
+    "targets": [
+      "eq:wall-cost",
+      "thm:wall-corner",
+      "eq:wall-leading",
+      "eq:wall-slack",
+      "app:corner-ends"
+    ],
+    "scope": "Joint low-temperature and field order, equality in the weighted cut and the complete fixed-size leading exterior matrices. / 低温及场联合次数、加权切口的等号与全部固定边长外幂首项。"
+  },
+  "293": {
+    "state": "integrated",
+    "targets": [
+      "thm:bond-corner",
+      "eq:bond-leading",
+      "eq:bond-raw",
+      "app:corner-ends"
+    ],
+    "scope": "Rank-one edge expansion, two-variable divisibility, high-temperature leading eigenvalues and raw Smith orders. / 秩一边展开、双变量整除、高温本征值首项与原始矩阵的 Smith 次数。"
+  },
+  "294": {
+    "state": "integrated",
+    "targets": [
+      "thm:wall-disk",
+      "eq:wall-disk",
+      "eq:wall-small",
+      "eq:wall-bias",
+      "eq:wall-tail",
+      "app:wall-analytic"
+    ],
+    "scope": "Complex temperature disk, opposite-boundary comparison and uniform real-field tails for all derivative orders. / 复温度圆盘、相反边界比较与全阶实场导数的一致余项。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

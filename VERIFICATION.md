@@ -1060,6 +1060,29 @@ That comparison covers decoding only. The plane error bounds and
 Borel formula are mathematical arguments in the manuscript.
 The finite checks include the size-bound counterexample at N = 19.
 
+### Temperature endpoints and the uniform low-temperature disk
+
+~~~sh
+python scripts/wall_corner.py --n 7
+python scripts/bond_corner.py --n 7
+python scripts/wall_analytic.py
+~~~
+
+The [corner checks](paper/appendices/reproducibility.tex) compare a site
+sweep to enumeration through side four. Exact interval lengths give
+all 450 edge coefficients in the low-temperature cut at size 15 and
+the largest radial coefficient 26/27 for each high-temperature cut.
+The pivot tests use powers of 101 for four parameter pairs and sizes
+one through seven. They gave 1016 agreements in the raw low-temperature
+case and 1016 each in the two high-temperature bases.
+
+The [contour bounds](paper/appendices/contours.tex) use integer
+nonbacktracking walk counts through length 240. All six rational
+inequalities passed, including the tail over all larger lengths and
+the comparison over all cutoffs. The program also evaluates 45 uniform
+truncation bounds by exact geometric moments. Only the displayed
+decimals are rounded.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1247,6 +1270,11 @@ the rational integral enclosure and the conditional dimension counts.
 All 313 English and 300 Chinese pages rendered identically.
 The editions had 1055 common labels and 65 references.
 
+A separate checkout of `a52c9f1` passed the two builds, concordance
+and the full zero-field box comparisons for orders 1 through 5
+and 1 through 3 respectively. All 324 English and 311 Chinese pages
+rendered identically. Both editions had 1093 labels and 65 references.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1428,5 +1456,9 @@ mathematical correctness of a proof.
 独立检出 `9904289` 后通过双语编译、对照表、原有选取规则测试、两种模重建、面积比较、有理积分包围及条件维数计数。英文 313 页、中文 300 页逐页渲染一致，共有 1055 个标签及 65 条文献。
 
 [零场输入整数计算](paper/appendices/zero.tex)只用标准库，两种方盒算法均在恢复结束后读取参考表。多响应法核验目标阶数 1 至 5，最高一组在 9 乘 9 方盒以 25 项输入恢复了 35 个系数位置。单响应法核验 1 至 3，最高一组使用 1548 阶导数，内部精度 171525 位。另用 46 个已知多项式生成测试输入，只验证固定辅助耦合的整数解码。无限平面误差与 Borel 积分由正文论证。程序还核对 N = 19 的取整反例。
+
+独立检出 `a52c9f1` 后通过双语编译、对照表及两种零场方盒恢复的全部列明算例。英文 324 页、中文 311 页逐页渲染一致，共有 1093 个标签及 65 条文献。
+
+[角矩阵两端核验](paper/appendices/reproducibility.tex)中，逐点扫描与直接枚举一致至边长四。边长 15 的低温切口核验了 450 条键的平均系数，两种高温切口的最大径向系数均为 26/27。模 101 的幂检查四组参数及边长一至七，低温原始矩阵与两种高温基底各 1016 次主元比较均相符。[复温度圆盘的有理界](paper/appendices/contours.tex)使用长度至 240 的整数游走数及其后的解析尾界，六个有理不等式全部通过。程序还以精确几何矩算出 45 个截断界，显示时才取小数近似。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

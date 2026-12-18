@@ -101,6 +101,12 @@ obstructions. The project does not claim a closed-form solution of the general f
   [integer calculation](paper/appendices/spin.tex) recovers [26 rational functions](data/spin12.json).
   [Field coefficients](paper/sections/spin_filter.tex) further bound the dimension
   of the low-temperature interpolation problem.
+- The [low-temperature cut](paper/sections/wall_corner.tex) and the
+  [high-temperature cut](paper/sections/bond_corner.tex) give the
+  first nonzero coefficient of each exterior power of a finite corner.
+  The [complex temperature disk](paper/sections/wall_analytic.tex)
+  gives a uniform real-field error bound including the one-sided
+  derivatives at zero for the low-temperature pressure series.
 - [Finite constraints on the chain measure](paper/sections/zero_data.tex)
   allow distinct pressures. The [Borel integral](paper/sections/zero_borel.tex)
   recovers magnetization from all one-sided derivatives under a proved
@@ -273,6 +279,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [温度估计](paper/sections/thermal.tex)给出对外场一致的连续模，并可确定[两种指定截断的最坏误差幂次](paper/sections/critical_table.tex)。[分量展开](paper/sections/components.tex)另行控制遗漏大型连通集的误差。更强的临界结论所需的条件见[依赖与修订](DEPENDENCIES.md)。
 
 [物理响应分母](paper/sections/spin_physical.tex)给出两个实根外的精确磁化率极点阶。[整数矩形计算](paper/appendices/spin.tex)恢复了 [26 个有理函数](data/spin12.json)。[逐场次约束](paper/sections/spin_filter.tex)进一步限制低温插值问题的维数。
+
+[低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 
 [链测度的有限约束](paper/sections/zero_data.tex)仍允许不同的候选压强。在已证的低温衰减界下，[Borel 积分](paper/sections/zero_borel.tex)由全部单侧导数恢复磁化，深低温区可由[零场平面方盒](paper/sections/zero_box.tex)生成导数。
 

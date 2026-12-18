@@ -54,6 +54,9 @@ separately by a zero-free sector.
 
 For the low-temperature angular expansion see
 [Biskup, Borgs, Chayes and Kotecký, equations (2.23) and (2.24)](https://arxiv.org/pdf/math-ph/0312041#page=11).
+The [small and large contour strategy in Section 4](https://arxiv.org/pdf/math-ph/0312041#page=28)
+is background for the [complex temperature disk](paper/sections/wall_analytic.tex).
+Its numerical bounds are derived in the manuscript.
 For the graph determinant see [Bass](https://doi.org/10.1142/S0129167X92000357).
 The contour section proves the weighted closed-walk identity with reciprocal
 edge weights and bounds the coefficient tails perimeter by perimeter.
@@ -188,7 +191,7 @@ Baxter 的角转移矩阵论文提供角方程和级数方法的背景。本文�
 
 Baker 的工作提供有场铁磁 Ising 不等式的背景。Gauss、Radau 和 Lobatto 求积界见 Golub 与 Meurant。文中对余弦平方的分布给出两套求积界的直接证明，支撑上界由无零扇形另行证明。
 
-低温下零点角度的展开见 Biskup、Borgs、Chayes 与 Kotecký 的式 (2.23) 和 (2.24)。图的行列式公式见 Bass。文中给出反向边权互为倒数时的带权闭游走恒等式证明，再按轮廓周长控制系数余项。
+低温下零点角度的展开见 Biskup、Borgs、Chayes 与 Kotecký 的式 (2.23) 和 (2.24)。该文[第 4 节的轮廓截断方法](https://arxiv.org/pdf/math-ph/0312041#page=28)是[复温度圆盘](paper/sections/wall_analytic.tex)的背景，数值界由本文推导。图的行列式公式见 Bass。文中给出反向边权互为倒数时的带权闭游走恒等式证明，再按轮廓周长控制系数余项。
 
 [Jha 第 V 节式 (16)–(18)](https://arxiv.org/pdf/2504.18744v2#page=6) 已给出链积分核、反演和原子，允许带符号权重。该文的平方间隙为本文的 $1-u$。本文对共用概率测度给出正性成立及不成立的显式温区。对数矩下界使用 Lee–Yang 虚场解，公式见 [Matveev 和 Shrock 式 (2.23)](https://arxiv.org/pdf/hep-lat/9412105#page=6)。
 
