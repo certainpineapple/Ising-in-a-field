@@ -1505,6 +1505,37 @@ Their displayed truncation estimates omit rounding and quadrature
 errors. The default command compares the report. Use `--write` to
 regenerate.
 
+## Three counts on staggered rectangles
+
+~~~sh
+python -B scripts/test_brick_series.py
+python -B scripts/test_junction_series.py
+python -B scripts/junction_series.py
+python -B scripts/junction_certificate.py
+python -B scripts/check_bricks.py
+~~~
+
+Both suites passed six tests. The bond tests compare the two-leg
+identity, the physical sum on a four by four torus at three parameter
+pairs, the unique gap selector for ternary gap counts at five lengths,
+four rational rectangles with direct enumeration and two sweep limits,
+a negative-field example and port incidence. The junction tests
+compare all 256 assignments on the same torus at four parameter pairs,
+reciprocal roots, both cost conventions on an open three by two rectangle,
+the inverse map, colors and cuts for six block rows, two third-order
+examples and the rational intervals. The inverse uses an absolute
+tolerance of 1e-13 and the reciprocal root comparison allows 1e-10.
+
+The [block report](output/checks/bricks.json) reproduces all 14 pairs of
+integer coefficients at q = z = 1/2 from direct spin enumeration and
+from rational path weights. Both rational pair enclosures contain
+the independently calculated width-six strip intervals before display
+rounding. The [appendix](paper/appendices/bricks.tex) specifies the
+scaling and log bounds. The separate floating-point rows are compared
+within 1e-12. Use `--write` on the last command to regenerate the report.
+The examples do not implement arbitrary algebraic number fields or test
+an asymptotic running-time claim.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1783,6 +1814,11 @@ the three rotation tests, the three examples and the exact report.
 The 1483 common labels and 108 references matched. All 463 English
 and 444 Chinese pages rendered identically to the committed copies.
 
+A separate clone at `0adc7e0` passed both builds, the concordance,
+both five-test suites, the two midpoint examples and the report.
+The 1525 common labels and 113 references matched. All 478 English
+and 459 Chinese pages rendered identically to the committed copies.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -2036,5 +2072,9 @@ mathematical correctness of a proof.
 独立检出 `591e957` 后，双语编译、对照表、三项旋转测试、三个示例及精确报告复算通过。两版 1483 个标签、108 条文献相符。英文 463 页和中文 444 页逐页渲染一致。
 
 [中点与二维行列式](paper/appendices/midpoint.tex)的两组各五项测试通过。独立行组包括变换、环面枚举、绕行项、圆柱幂迭代和条带比较。二维组包括复偏置椭圆、物理端点、虚附加场下的插值圆盘、直接换行和零偏置的前两阶及基准值。磁化中心差分步长为 1e-5，绝对容差为 2e-9。[报告](output/checks/midpoint.json)精确核对四组有理绕行系数及二乘四圆柱的 6561 种赋值，八次降阶比值均小于 544/1000。十二阶行展开和 32 乘 32 动量网格示例按 1e-12 绝对容差重算。截断估值未计入舍入和求积误差。
+
+独立检出 `0adc7e0` 后，双语编译、对照表、两组各五项测试、两个中点示例及报告复算通过。两版 1525 个标签、113 条文献相符。英文 478 页和中文 459 页逐页渲染一致。
+
+[错位矩形](paper/appendices/bricks.tex)的两组各六项测试通过，覆盖逐边变换、环面枚举、切线唯一选择、开放矩形的有理数核对、端口、角点计数、逆矩阵、三色与跨列标签、数值级数和区间。[报告](output/checks/bricks.json)逐项比较了十四对整数系数。两组成对法有理区间在十进制显示前都包含独立的宽六条带区间。浮点示例比较容差为 1e-12，未实现通用代数数域，复杂度由正文证明。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

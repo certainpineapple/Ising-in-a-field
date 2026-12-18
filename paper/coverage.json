@@ -276,6 +276,34 @@
     ],
     "scope": "Two-dimensional reference determinant, connected momentum integrals, error bounds and a domain for complex sign means. / 二维基准行列式、连通动量积分、误差界与复符号均值区域。"
   },
+  "26": {
+    "state": "integrated",
+    "targets": [
+      "lem:brick-bond",
+      "eq:brick-balance",
+      "prop:brick-optimal",
+      "eq:brick-junction",
+      "thm:bricks",
+      "eq:brick-path",
+      "eq:brick-difference",
+      "app:bricks"
+    ],
+    "scope": "Unequal decorations, bounded-block obstruction, three activation counts, plane series, limiting regimes and rational pair enclosures. / 非对称装饰、有界分块限制、三种激活计数、平面级数、极限与成对法有理区间。"
+  },
+  "27": {
+    "state": "integrated",
+    "targets": [
+      "thm:sparse-cut",
+      "eq:sparse-selector",
+      "eq:sparse-count",
+      "cor:sparse-ordinary",
+      "prop:brick-colors",
+      "thm:brick-spectral",
+      "ex:brick-seams",
+      "app:bricks"
+    ],
+    "scope": "Unique adaptive cuts and bit cost. Planar functional bounds for exact, correlated and two-error representations of the independent-probe tensor. / 切线唯一选择与位代价。独立探测张量的精确、相关及双误差表示的平面谱泛函界。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

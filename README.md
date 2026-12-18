@@ -199,6 +199,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   gives a second expansion about a different starting point. Both
   require more data at higher orders. See the [exact finite checks
   and numerical comparisons](paper/appendices/midpoint.tex).
+- [Staggered eight-site blocks](paper/sections/brick_pressure.tex) give
+  three expansions with explicit tails. [Adaptive cuts](paper/sections/sparse_sectors.tex)
+  evaluate all coefficients through degree $n$ in $2^{O(\sqrt n)}$
+  arithmetic operations. The [three-color bound](paper/sections/color_tensors.tex)
+  concerns representations of the full array of local responses.
+  [Checks](paper/appendices/bricks.tex) include two plane intervals for
+  each observable and the finite coefficients in [integer form](output/checks/bricks.json).
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -418,6 +425,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [格边上的实旋转](paper/sections/rotation_filter.tex)将配分函数写成行列式平均，符号展开的系数由闭合轨迹正权计数给出。[逐次平均符号](paper/sections/rotation_pressure.tex)将压强和磁化表示为积分和各个长度尺度上的修正。[复算附录](paper/appendices/rotations.tex)逐项核对了三种算法，并给出有理端点的压强区间。
 
 [独立行展开](paper/sections/polar_chains.tex)给出收敛级数和圆柱的首个绕行系数。[二维行列式](paper/sections/polar_rotations.tex)从另一出发点给出第二种展开。两者都需要随阶数增长的数据。参见[有限精确核验及数值对照](paper/appendices/midpoint.tex)。
+
+[错位八点分块](paper/sections/brick_pressure.tex)给出三种带显式余项的展开。[自适应切线](paper/sections/sparse_sectors.tex)以 $2^{O(\sqrt n)}$ 次算术运算求到第 $n$ 阶。[三色张量界](paper/sections/color_tensors.tex)研究保留全部局部响应时所需的标签代价。[核验附录](paper/appendices/bricks.tex)列出两组平面压强和磁化区间及小环面的[整数系数表](output/checks/bricks.json)。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

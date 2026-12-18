@@ -1,0 +1,436 @@
+\section{\bi{Staggered rectangles and three choices of activity}
+{错位矩形上的三种活度}}\label{sec:bricks}
+
+\bi{We use the isotropic model with $K,H>0$, $q=e^{-2K}$,
+$z=e^{-2H}$. Spin reversal covers negative fields, with the
+sign of $M$ reversed. Divide out the all-plus weight
+$e^{(2K+H)N}$ on a torus of $N$ sites. The bit $s_i$ is one
+at a negative spin and zero otherwise. A bond now has weight
+$V_{st}=q^{s\oplus t}$, where $\oplus$ denotes addition modulo two,
+and a site has weight $z^s$. We shall expand around independent
+eight-site systems. The inter-block interactions admit three
+different degree counts.}
+{取各向同性模型 $K,H>0$，$q=e^{-2K}$，$z=e^{-2H}$。负场用自旋反演，磁化 $M$ 变号。在 $N$ 点环面上除去全正权重 $e^{(2K+H)N}$。位 $s_i$ 表示负自旋，正自旋对应零。此时键权为 $V_{st}=q^{s\oplus t}$，$\oplus$ 表示模二加法，点权为 $z^s$。以下从互相独立的八点系统展开，对块间相互作用采用三种不同的次数计法。}
+
+\bi{Place the lower left corner of block $(i,j)$ at
+$(4i+2j,2j)$ and include four columns and two rows.
+Each horizontal bond crossing from $(i,j)$ to $(i+1,j)$
+connects two corners $C,D$. Adjoin the vertical bond
+pointing out of the row at each of these corners. The other
+endpoints $a,b$ occupy the middle two columns of the same
+block, $(i+1,j-1)$ for the bottom row and $(i,j+1)$ for the
+top. Thus the external bonds form disjoint paths}
+{块 $(i,j)$ 的左下角为 $(4i+2j,2j)$，含四列两行。从 $(i,j)$ 横跨至 $(i+1,j)$ 的每条水平键连接两个角点 $C,D$。在两端各接一条从该行向块外伸出的竖键。另两个端点 $a,b$ 在同一块的中间两列，底行对应 $(i+1,j-1)$，顶行对应 $(i,j+1)$。于是所有外键组成互不相交的路径}
+\[
+  a\;-\;C\;-\;D\;-\;b .
+\]
+\bi{Indeed each corner occurs once in the middle of a path
+and every other site once as a leaf. This accounts for every
+outgoing vertical bond. Per block there are ten internal
+bonds, two external horizontal and four external vertical
+bonds after sharing, and two paths. Each path spans one
+unit of each block coordinate. We can take periodic boundary
+conditions in block coordinates. Removing the seams changes
+the log partition function by at most $K$ times the number
+of cut bonds. The open parallelograms have the usual pressure
+limit by tiling with fixed squares, discarding the vanishing
+boundary fraction and then increasing the square size as
+in Proposition~\ref{prop:plane}.}
+{每个角点恰作一次路径中点，其余每个格点恰作一次叶端，这也用尽所有向外的竖键。每块有十条内键，分摊两条外横键、四条外竖键和两条路径。每条路径在两个块坐标上的跨度均为一。可对块坐标取周期条件。剪开接缝使对数配分函数至多改变 $K$ 乘以所剪键数。所得开放平行四边形具有通常的压强极限，按命题\ref{prop:plane}的论证以固定大小的正方形铺砌，略去占比趋零的边界，再增大方形边长即可。}
+
+\subsection{\bi{A decoration with unequal fields}{两端场不同的装饰变换}}
+
+\bi{Assign nonnegative portions $h,k$ of the endpoint fields
+to a bond. In the notation below $\rho(h,k)$ specializes to
+\eqref{eq:midpoint-map} at $h=k=H/2$. Define}
+{给一条键的两端分配非负场 $h,k$。下式的 $\rho(h,k)$ 在 $h=k=H/2$ 时还原式\eqref{eq:midpoint-map}。定义}
+\begin{equation}\label{eq:brick-B}
+\begin{aligned}
+ \mathcal B(h,k)&=\operatorname{arsinh}
+ \sqrt{\sinh^2(h+k)+\frac{q^2}{1-q^2}\sinh(2h)\sinh(2k)},\\
+ \rho(h,k)&=\exp[-2\mathcal B(h,k)],\\
+ \tanh S&=q\frac{\cosh(h-k)}{\cosh(h+k)},\qquad
+ \tanh T=q\frac{\sinh(k-h)}{\sinh(h+k)},\\
+ c&=\tanh((S+T)/2),\qquad d=\tanh((S-T)/2).
+\end{aligned}
+\end{equation}
+\bi{Set $T=0$ when $h=k=0$.}
+{当 $h=k=0$ 时取 $T=0$。}
+
+\begin{lemma}\label{lem:brick-bond}
+\bi{Both leg factors $c,d$ are in $[0,1)$, and for $s,t=0,1$}
+{两条支路的因子 $c,d$ 都属于 $[0,1)$，且对 $s,t=0,1$ 有}
+\begin{equation}\label{eq:brick-bond}
+ V_{st}e^{-2hs-2kt}
+ =\frac{c^s d^t+\rho(h,k)c^{1-s}d^{1-t}}{1+cd\rho(h,k)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Assume $h+k>0$. Then $|\tanh T|\le\tanh S<1$ by
+$|\tanh(k-h)|\le\tanh(h+k)$. To compare the two matrices
+write their entries in row order as $a,b,f,g$ and form}
+{设 $h+k>0$。由 $|\tanh(k-h)|\le\tanh(h+k)$ 得 $|\tanh T|\le\tanh S<1$。将待比较矩阵按行记为 $a,b,f,g$，考察}
+\[
+ U=\frac{b+f}{a+g},\quad V'=\frac{f-b}{a-g},\quad
+ y=\frac{a-g}{a+g},\quad
+ I=\frac{a^2+g^2-b^2-f^2}{2(ag-bf)}.
+\]
+\bi{The left side gives $U=\tanh S$, $V'=\tanh T$.
+For the right side the ratios are $(c+d)/(1+cd)$ and
+$(c-d)/(1-cd)$, respectively, hence the same. Both have
+$y>0$. In the numerator matrix on the right, with $\rho=\rho(h,k)$,
+the determinant is $\rho(1-c^2)(1-d^2)$ and the numerator
+of $I$ is $(1+\rho^2)(1-c^2)(1-d^2)$. On the left we get}
+{左端给出 $U=\tanh S$、$V'=\tanh T$。右端两比值分别为 $(c+d)/(1+cd)$ 和 $(c-d)/(1-cd)$，故相等。两端均有 $y>0$。令 $\rho=\rho(h,k)$，右端分子矩阵的行列式为 $\rho(1-c^2)(1-d^2)$，$I$ 的分子为 $(1+\rho^2)(1-c^2)(1-d^2)$。左端给出}
+\[
+ I=\frac{\cosh(2h+2k)-q^2\cosh(2h-2k)}{1-q^2}
+  =1+2\sinh^2\mathcal B(h,k)=\frac{1+\rho^2}{2\rho}.
+\]
+\bi{Since $(I-1)/(I+1)=(1-(V')^2)y^2/(1-U^2)$ this
+determines $y$. The common value $a=1$ fixes the scale.
+Taking $h=k\downarrow0$ gives the remaining case.}
+{由 $(I-1)/(I+1)=(1-(V')^2)y^2/(1-U^2)$ 唯一确定 $y$，共同的 $a=1$ 固定比例。沿 $h=k\downarrow0$ 取极限即补上零场情形。}
+\end{proof}
+
+\bi{Give each horizontal external bond fields $x,x$ and
+each vertical external bond $H-x,H$ in corner-to-leaf order.
+This exhausts the field at every site. Choose}
+{外横键两端各取场 $x$，外竖键按角点至叶端的顺序分到 $H-x,H$。这样恰好用尽每点的场。取}
+\begin{equation}\label{eq:brick-balance}
+ \mathcal B(x,x)=\mathcal B(H-x,H),\qquad
+ H/2<x<2H/3,\qquad \rho_*=\rho(x,x).
+\end{equation}
+\bi{Each argument strictly increases $\mathcal B$ on the
+nonnegative quadrant. At $x=H/2$ the left side is smaller.
+At $2H/3$ the sums of the arguments agree, and the product
+of the two hyperbolic sines in \eqref{eq:brick-B} is strictly
+larger for equal arguments, by the difference-of-coshes identity.
+This gives existence, uniqueness and $\rho_*<\rho(H/2,H/2)<z$.
+With $T_*=e^{-2x}$ one can instead equate the two numerators
+of $I$ in the proof, multiply by $2z^2T_*^2$ and solve}
+{在非负象限内 $\mathcal B$ 对每个变元严格递增。$x=H/2$ 时左端较小。$x=2H/3$ 时两边的两变元之和相同，由积化差公式，式\eqref{eq:brick-B}中两个双曲正弦之积在均分时严格更大。故解存在且唯一，并有 $\rho_*<\rho(H/2,H/2)<z$。也可置 $T_*=e^{-2x}$，令证明中两个 $I$ 的双曲余弦表达式分子相等，乘以 $2z^2T_*^2$ 后求解}
+\begin{equation}\label{eq:brick-quartic}
+\begin{gathered}
+ z^2(1+T_*^4)-2q^2z^2T_*^2-T_*^3-z^4T_*
+       +q^2z^2(T_*^3+T_*)=0,\\
+ z^{2/3}<T_*<z^{1/2}.
+\end{gathered}
+\end{equation}
+\bi{All leg factors and $\rho_*$ are algebraic over
+$\mathbb Q(q,z)$, since taking the hyperbolic half angles
+in \eqref{eq:brick-B} requires only square roots once the
+exponentials of the fields are known.}
+{所有支路因子和 $\rho_*$ 均在 $\mathbb Q(q,z)$ 上代数，因为给定各场的指数后，式\eqref{eq:brick-B}中的双曲半角只需开平方。}
+
+\begin{proposition}\label{prop:brick-optimal}
+\bi{Partition the infinite square lattice into blocks of
+uniformly bounded diameter. At each site distribute at most
+$H$ in nonnegative portions among the external bonds.
+For each such bond assume an analytic family in $w\in\D$
+of two-port matrices with zero-free symbols on the open
+bidisk, of rank one at $w=0$, and proportional with nonzero
+factor to the assigned bond at a common $w_*$. Then
+$|w_*|\ge\rho_*$. The staggered rectangles attain equality.}
+{将无限正方晶格分为直径一致有界的块。每点向相接外键分配总和不超过 $H$ 的非负场。设每条外键各有一个在 $w\in\D$ 上解析的两端口矩阵族，符号在开双圆盘上无零点，$w=0$ 时秩一，在公共参数 $w_*$ 处等于分到相应场的键矩阵的非零倍数。则 $|w_*|\ge\rho_*$。错位矩形达到等号。}
+\end{proposition}
+\begin{proof}
+\bi{For a single bond put $X=(c+u)/(1+cu)$,
+$Y=(d+v)/(1+dv)$ in its port variables $u,v$. Divide the
+symbol by $(1+cu)(1+dv)$ and use $X,Y$ as coordinates.
+These invertible changes preserve stability and rank. By
+\eqref{eq:brick-bond} the target becomes proportional to
+$1+\rho(h,k)XY$. The argument of
+Proposition~\ref{prop:midpoint-optimal} applies verbatim
+with these two different disk automorphisms. In detail,
+the ratio of the coefficient of $Y$ to the constant in $Y$
+maps $w$ into the closed disk at each fixed $X$. At $X=\pm s$,
+$0<s<1$, the two maps agree at zero by rank one and end at
+$\pm s\rho(h,k)$, so both take values in the open disk by
+the maximum principle. Schwarz--Pick and the triangle
+inequality give $2\atanh(s\rho(h,k))\le2\atanh|w_*|$.
+Let $s\uparrow1$. This excludes an interior target when both
+portions are zero.}
+{对单键的端口变量 $u,v$ 作变换 $X=(c+u)/(1+cu)$、$Y=(d+v)/(1+dv)$。将符号除以 $(1+cu)(1+dv)$ 后改用 $X,Y$ 作坐标。可逆变换保留无零性和秩，由式\eqref{eq:brick-bond}目标正比于 $1+\rho(h,k)XY$。命题\ref{prop:midpoint-optimal}的论证容许两个不同的圆盘自同构。具体而言，固定 $X$ 后，$Y$ 的系数与关于 $Y$ 的常数项之比将 $w$ 映入闭圆盘。取 $X=\pm s$，$0<s<1$，两个映射在零点因秩一而相等，终值分别为 $\pm s\rho(h,k)$，故由最大值原理都取值于开圆盘。由 Schwarz--Pick 和三角不等式得 $2\atanh(s\rho(h,k))\le2\atanh|w_*|$。令 $s\uparrow1$。特别地，两端均未分到场时无法在圆盘内部达到目标。}
+
+\bi{Some unit square must meet at least three blocks at its
+vertices. Otherwise send each vertex to a representative
+of its block and interpolate affinely on the triangles of a
+fixed triangulation by diagonals. The resulting continuous
+map $f$ satisfies $\|f(x)-x\|\le C$ by convexity. For each
+$y$, $x\mapsto y+x-f(x)$ maps the closed ball of radius $C$
+about $y$ into itself. Brouwer's fixed point theorem gives a
+preimage of $y$, impossible since the image is contained in
+countably many line segments of zero plane measure.}
+{必有某个单位方格的顶点属于至少三个块。否则将各顶点送到本块的代表点，沿对角线将各方格分为三角形，在三角形上仿射延拓。由凸性，连续映射 $f$ 满足 $\|f(x)-x\|\le C$。对任意 $y$，映射 $x\mapsto y+x-f(x)$ 把以 $y$ 为心、半径为 $C$ 的闭球映入自身。Brouwer 不动点定理给出 $y$ 的原像。这不可能，因为全像落在可数条平面测度为零的线段上。}
+
+\bi{At least three consecutive edges of that square cross
+blocks. If both endpoint portions on the middle edge are at
+most $x$, its $\mathcal B$ is at most $\mathcal B(x,x)$.
+Otherwise the adjacent outer edge at the larger portion has
+$\mathcal B$ at most $\mathcal B(H-x,H)$. The single-bond
+bound gives the conclusion. For equality use the numerator
+in \eqref{eq:brick-bond} with $\rho(h,k)$ replaced by $w$
+and the split \eqref{eq:brick-balance}. The transformed
+symbol $1+wXY$ has the required properties. This argument
+places no restriction on interpolation of joint path weights.}
+{该方格至少有三条连续的跨块边。若中边两端分得的场均至多为 $x$，该边的 $\mathcal B$ 至多为 $\mathcal B(x,x)$。否则超出 $x$ 的一端所接外侧边的 $\mathcal B$ 至多为 $\mathcal B(H-x,H)$。用单键界即得结论。为达到等号，按式\eqref{eq:brick-balance}分场，将式\eqref{eq:brick-bond}分子中的 $\rho(h,k)$ 换成 $w$。变换后的符号 $1+wXY$ 满足要求。该论证没有限制多条键联合插值的情形。}
+\end{proof}
+
+\subsection{\bi{Block weights and reference states}{块权和参照态}}
+
+\bi{Write $u$ for an extra uniform field and hold the entire
+decoration fixed when differentiating in $u$. Write
+$\Sigma_B=\sum_{i\in B}(1-2s_i)$ and let $k_B$ count internal
+bonds with unequal spins. Use $v$ as the series variable, so
+that $v=1$ restores the physical model. We specify an activity
+factor for each position and a weight $W(\eta;u)$ for each
+block, with incident labels denoted by $\eta$.}
+{用 $u$ 表示附加均匀场，对 $u$ 求导时固定整个装饰变换。写 $\Sigma_B=\sum_{i\in B}(1-2s_i)$，令 $k_B$ 计数块内异号键。级数变量为 $v$，$v=1$ 恢复物理模型。以下为每个位置规定活度因子，并为每个块规定依赖于所接标签 $\eta$ 的权重 $W(\eta;u)$。}
+
+\bi{\textbf{Bond count.} Write $c_0$ for the common leg
+at $(x,x)$ and $c_1,c_2$ for the two legs at $(H-x,H)$.
+The twelve ports of a block have factors $c_{ie}$ given
+by their respective legs. Give both ends of each external
+bond $e$ the same bit $\eta_e$, and charge $(v\rho_*)^{\eta_e}$
+once per bond. Set}
+{\textbf{逐边计数。}记 $(x,x)$ 的公共支路因子为 $c_0$，$(H-x,H)$ 的两个支路因子为 $c_1,c_2$。每块的十二个端口按对应支路取因子 $c_{ie}$。每条外键 $e$ 两端取相同的位 $\eta_e$，只对该键计一次 $(v\rho_*)^{\eta_e}$。置}
+\begin{equation}\label{eq:brick-edge}
+ W(\eta;u)=\sum_{s_B\in\{0,1\}^8}e^{u\Sigma_B}q^{k_B}
+      \prod_{(i,e)\text{ \bi{at}{接于} }B}c_{ie}^{s_i\oplus\eta_e}.
+\end{equation}
+\bi{Summing each bit restores the numerator of
+\eqref{eq:brick-bond} at $v=1$. The omitted denominators
+contribute a per-site subtraction}
+{在 $v=1$ 对每一位求和，恰恢复式\eqref{eq:brick-bond}的分子。略去的分母给出每格点应减的项}
+\[
+ \kappa=\tfrac14\log(1+c_0^2\rho_*)+
+             \tfrac12\log(1+c_1c_2\rho_*).
+\]
+
+\bi{\textbf{Site and pair counts.} Use $a,C,D,b$ also for
+the bits on one path. The four by four matrix of the path,
+with leaf pair as row and corner pair as column, is}
+{\textbf{逐点与成对计数。}也用 $a,C,D,b$ 表示一条路径上的位。以叶端对为行、角点对为列，路径的四阶矩阵为}
+\begin{equation}\label{eq:brick-junction}
+ J_{ab,CD}=V_{aC}V_{CD}V_{Db},\qquad
+ J=(V\otimes V)\operatorname{diag}(1,q,q,1).
+\end{equation}
+\bi{It is invertible since $\det V=1-q^2$. Send $C$ and
+$D$ from the two corner blocks to the block of the leaves,
+where all three bonds can now be evaluated. Only two binary
+labels are shared. There are four outgoing and four incoming
+bits per block. Fix the corners at their outgoing values,
+sum over the four middle-column sites, and set}
+{因 $\det V=1-q^2$，矩阵可逆。将 $C,D$ 从两个角点块送到叶端块，在那里计算三条键，只用两个共享的二元标签。每块发出四位并接收四位。令角点等于发出的位，对中间两列的四个点求和，取}
+\begin{equation}\label{eq:brick-pair}
+ W(\eta;u)=\sum_{s_{\rm mid}\in\{0,1\}^4}
+       e^{u\Sigma_B}z^{\sum_{i\in B}s_i}q^{k_B}
+       \prod_{\text{\bi{two incoming pairs}{两对接收标签}}}J_{ab,CD}.
+\end{equation}
+\bi{Charge $v^{C+D}$ per path in the site count and
+$v^{\ind_{C+D>0}}$ in the pair count. The latter keeps
+the three active states distinct. In both cases $\kappa=0$.
+At $v=0$ every corner is positive, whereas at $v=1$ summing
+the labels recovers the spin sum without any extra factor.}
+{逐点法每条路径计 $v^{C+D}$，成对法计 $v^{\ind_{C+D>0}}$。成对法仍区分三种激活状态。两法均取 $\kappa=0$。当 $v=0$ 时所有角点为正，$v=1$ 时求和恢复自旋和，无额外因子。}
+
+\bi{For each of these choices separately put}
+{对以上各法分别定义}
+\begin{equation}\label{eq:brick-base}
+ \begin{aligned}
+ W_0(u)&=W(0;u),\qquad
+ m_{\rm blk}=\tfrac18 W_0'(0)/W_0(0),\\
+ p_{\rm blk}&=2K+H+\tfrac18\log W_0(0)-\kappa,\\
+ A&=z(q+z)/(1+qz),\qquad D=A(2q+A).
+ \end{aligned}
+\end{equation}
+\bi{The symbol $D$ in this formula denotes a real number,
+independent of the path bits. Let $F(v;u)$ denote the sum of
+products of block weights and activity factors on a periodic
+array. For an open $w$ by $h$ rectangle of blocks, use only
+positions with all incident blocks inside the rectangle.
+Fix all other labels at zero and divide by $W_0(u)^{wh}$.
+Denote the resulting polynomial by $G_{w,h}(v;u)$. Its
+constant term is one. Define}
+{此处 $D$ 为实数，与路径上位的取值无关。记周期阵列上块权与活度因子的乘积之和为 $F(v;u)$。对 $w$ 乘 $h$ 的开放块矩形，仅允许所涉各块全在矩形内的位置激活。将其余标签固定为零，结果除以 $W_0(u)^{wh}$，所得多项式记为 $G_{w,h}(v;u)$，常数项为一。定义}
+\begin{equation}\label{eq:brick-difference}
+ \begin{aligned}
+ L_n&=\log G_{n+1,n+1}-\log G_{n+1,n}
+           -\log G_{n,n+1}+\log G_{n,n},\\
+ p_j&=\tfrac18[v^j]L_n(v;0),\qquad
+ m_j=\tfrac18[v^j]\partial_u L_n(v;0),\qquad 1\le j\le n,
+ \end{aligned}
+\end{equation}
+\bi{where $\partial_u$ precedes evaluation at zero. All
+logarithms here are formal at $v=0$.}
+{其中先求 $\partial_u$ 再取零值。这里的对数均为 $v=0$ 处的形式展开。}
+
+\begin{theorem}\label{thm:bricks}
+\bi{The coefficients in \eqref{eq:brick-difference}
+are independent of $n\ge j$. Use the following constants
+and domains.}
+{式\eqref{eq:brick-difference}的系数与 $n\ge j$ 的选取无关。各法所用常数和范围如下。}
+\[
+\begin{array}{c|ccc}
+ \bi{count}{计数}&R&\nu&\bi{domain}{范围}\\ \hline
+ \bi{bond}{逐边}&\rho_*&3/4&K,H>0\\
+ \bi{site}{逐点}&A&1/2&K,H>0\\
+ \bi{pair}{成对}&D&1/4&K,H>0,\ D<1
+\end{array}
+\]
+\bi{Then the plane pressure and magnetization satisfy}
+{则平面压强和磁化满足}
+\begin{equation}\label{eq:brick-series}
+\begin{aligned}
+ p&=p_{\rm blk}+\sum_{j\ge1}p_j,\qquad
+ &\left|\sum_{j>n}p_j\right|&\le
+       \frac{\nu R^{n+1}}{(n+1)(1-R)},\\
+ M&=m_{\rm blk}+\sum_{j\ge1}m_j,
+ &\left|\sum_{j>n}m_j\right|&\le
+       \frac{2m_{\rm blk}R^{n+1}}{1-R}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\bi{First multiply the negative-spin weights by independent
+variables $x_i$. We analyze the sum before contracting the
+bits at each site. For an external bond of the first construction,
+the symbol with its two site variables, divided by
+$(1+cx_i)(1+dx_j)$, becomes}
+{先将各负自旋权乘上独立变量 $x_i$，在收缩同点的位之前分析权重。对第一种构造的外键，将带两点变量的符号除以 $(1+cx_i)(1+dx_j)$ 后得到}
+\[
+  1+v\rho_*\,\frac{c+x_i}{1+cx_i}\frac{d+x_j}{1+dx_j}.
+\]
+\bi{It cannot vanish on the closed bidisk if $|v|\rho_*<1$.
+For the other two constructions assign the entire site weights
+to the disjoint paths for this calculation. Sum the two leaves
+first. Each contributes $1+qzx_a$ or $q+zx_a$ according to
+the bit at its neighbor, and similarly at $b$. Put}
+{若 $|v|\rho_*<1$，它在闭双圆盘上无零点。另两种构造在此计算中将全部点权分配给不交路径。先求和两叶端，按相邻位的取值，一个叶端贡献 $1+qzx_a$ 或 $q+zx_a$，$b$ 端同理。置}
+\[
+ f(s)=\frac{q+zs}{1+qzs},\qquad P=zx_C f(x_a),\qquad Q=zx_D f(x_b).
+\]
+\bi{After division by $(1+qzx_a)(1+qzx_b)$ the path
+symbols are}
+{除以 $(1+qzx_a)(1+qzx_b)$ 后，两个路径符号分别为}
+\begin{equation}\label{eq:brick-path}
+ 1+qv(P+Q)+v^2PQ,\qquad 1+v\{q(P+Q)+PQ\}.
+\end{equation}
+\bi{On $|s|=1$ the squared modulus of $f$ is
+$(q^2+z^2+2qz\operatorname{Re}s)/(1+q^2z^2+2qz\operatorname{Re}s)$,
+increasing in the real part. Thus $|P|,|Q|\le A<z$ for
+$|x_i|\le1$. The first symbol is the two-spin symbol evaluated
+at $vP,vQ$, hence nonzero for $|v|A<1$ by the disk map
+$(q+w)/(1+qw)$. The second is nonzero for $|v|D<1$ by the
+triangle inequality. Both local radii are sharp. Set all
+$x_i=1$ and take respectively $vA=-q\pm\ii\sqrt{1-q^2}$
+and $v=-1/D$. This argument does not identify the first
+zero of the entire lattice.}
+{在 $|s|=1$ 上，$f$ 的模平方为 $(q^2+z^2+2qz\operatorname{Re}s)/(1+q^2z^2+2qz\operatorname{Re}s)$，随实部递增。故当 $|x_i|\le1$ 时有 $|P|,|Q|\le A<z$。第一个符号是二自旋符号在 $vP,vQ$ 的值，由圆盘映射 $(q+w)/(1+qw)$ 知 $|v|A<1$ 时无零点。第二个由三角不等式在 $|v|D<1$ 时无零点。两个局部半径都达到等号，取全部 $x_i=1$，再分别取 $vA=-q\pm\ii\sqrt{1-q^2}$ 和 $v=-1/D$ 即可。整个晶格的首个零点仍未确定。}
+
+\bi{For fixed $|v|R<1$ all external symbols thus allow
+their site disks to be enlarged slightly beyond radius one
+by compactness. Use fresh variables for all ports, including
+the internal bonds whose symbols are zero-free on open
+unit bidisks. Apply Lemma~\ref{lem:midpoint-contract}
+successively at every site. The radii multiply, and every
+site is on an external bond or path. The contracted sum at
+$u=0$ is therefore nonzero on a neighborhood of the closed
+unit polydisk in the $x_i$. At $x_i=1$ it is $F(v;0)$,
+of degree at most $\nu N$ by the counts per block above,
+with $F(0;0)=W_0(0)^{N/8}$. Factoring over its zeros
+$\lambda$ gives}
+{对固定的 $|v|R<1$，由紧性，全部外部符号的格点圆盘半径均可稍增至大于一。给每个端口独立变量，内键符号在开双单位圆盘上无零点。逐点反复应用引理\ref{lem:midpoint-contract}，各半径相乘，每点都在外键或路径上。故收缩所得的 $u=0$ 自旋和在各 $x_i$ 的闭单位多圆盘的一个邻域中无零点。令各 $x_i=1$ 得 $F(v;0)$，由每块的计数，次数至多为 $\nu N$，且 $F(0;0)=W_0(0)^{N/8}$。按零点 $\lambda$ 分解得到}
+\[
+ \left|[v^j]\frac{\log F(v;0)}N\right|
+  =\frac1{jN}\left|\sum_\lambda\lambda^{-j}\right|
+  \le\frac{\nu R^j}j,\qquad j\ge1.
+\]
+\bi{With just $x_i$ left free write the sum as $a+b x_i$.
+Then $|a|>|b|$, so $(a-b)/(a+b)$ has positive real part.
+The average of these ratios equals
+$g(v)=N^{-1}\partial_u\log F(v;0)$, since the extra field
+couples to the original spins. Its constant is $m_{\rm blk}$.
+For $j>0$ the $j$th Fourier coefficient of $\operatorname{Re}g$
+on radius $r<1/R$ is $r^j[v^j]g/2$ and has modulus at most
+the mean $m_{\rm blk}$. Sending $r$ up to $1/R$ bounds the
+coefficients by $2m_{\rm blk}R^j$.}
+{仅保留 $x_i$ 为自由变量，将自旋和写为 $a+b x_i$。由 $|a|>|b|$ 知 $(a-b)/(a+b)$ 实部为正。由于附加场耦合原自旋，各点比值的平均等于 $g(v)=N^{-1}\partial_u\log F(v;0)$，常数项为 $m_{\rm blk}$。当 $j>0$ 时，在半径 $r<1/R$ 的圆上 $\operatorname{Re}g$ 的第 $j$ 个 Fourier 系数为 $r^j[v^j]g/2$，模至多为平均值 $m_{\rm blk}$。令 $r$ 趋于 $1/R$ 得系数界 $2m_{\rm blk}R^j$。}
+
+\bi{It remains to identify the limits of these coefficients.
+Give each position a separate variable in place of $v$,
+and work with weights divided by $W_0(u)$. A monomial
+of total degree $j$ uses at most $j$ positions. Its logarithmic
+coefficient is determined after all other positions are set
+to zero. Join two positions if they share a block. If the
+support is disconnected, the normalized sum factors over
+components, since inactive blocks have weight one. The
+logarithm adds, so the coefficient vanishes. A nonempty
+connected support has coordinate spans $d_1,d_2\le j$,
+since adding an incident position increases either span by
+at most one. On a torus with both block periods greater
+than $2j+2$ it lifts uniquely up to translation. Indeed,
+extend along a spanning tree, then compare the endpoints of
+each remaining incidence. A nonzero period discrepancy
+would exceed the length of the closed walk in either coordinate.
+Thus per block in the periodic logarithm each translation
+class, including its exponents, contributes once.}
+{还需识别这些系数的极限。给每个位置单独的变量代替 $v$，以 $W_0(u)$ 归一化各块权。总次数 $j$ 的单项式最多用 $j$ 个位置。其对数系数在将其余位置设为零后不变。若两位置共用块则连接它们。支撑不连通时，未激活块权为一，归一化和按各分支因式分解，对数相加，故该系数为零。非空连通支撑的坐标跨度 $d_1,d_2\le j$，因为每添一个相接位置，每个方向至多增一。当环面的两个块周期都大于 $2j+2$，支撑在相差平移的意义下唯一提升到平面。沿生成树延拓，再检查其余关联的端点，任何非零周期偏差都会超出相应闭步在该方向能走的总长度。因此周期对数按每块计时，带幂次的每个平移类恰贡献一次。}
+
+\bi{For the rectangle the same class occurs
+$(w-d_1)_+(h-d_2)_+$ times, where $x_+=\max(x,0)$.
+The mixed difference in \eqref{eq:brick-difference}
+changes this count to one for $n\ge j$. The argument
+holds for $u$ near zero, so differentiation is valid and
+acts also on the denominator $W_0(u)$. Dividing by eight
+converts to a per-site coefficient. This explains why one
+extracts coefficients before setting $v=1$.}
+{同一类在矩形中出现 $(w-d_1)_+(h-d_2)_+$ 次，其中 $x_+=\max(x,0)$。当 $n\ge j$，式\eqref{eq:brick-difference}的混合差分把计数变为一。该论证在 $u$ 的零点邻域内成立，故可求导，分母 $W_0(u)$ 也要求导。除以八即为每格点系数。这也说明了为什么需要先提取系数再令 $v=1$。}
+
+\bi{The finite-volume bounds are summable at $v=1$ and
+give the claimed remainders by geometric summation. At
+that point the omitted all-plus factor and denominators
+restore exactly $p_{\rm blk}$ for the constant and leave
+$g$ unchanged. The finite-volume magnetizations converge
+to $M$ by convexity of the pressure in the extra field and
+differentiability at $H>0$. This proves both series.}
+{有限体积界在 $v=1$ 可求和，几何求和即得所列余项。此时补回全正因子及分母，常数项恰为 $p_{\rm blk}$，$g$ 不变。由压强对附加场的凸性及在 $H>0$ 处可微，有限体积磁化收敛到 $M$。由此得到两个级数。}
+\end{proof}
+
+\subsection{\bi{Limiting checks}{极限检验}}
+\bi{At fixed $H>0$, as $K\downarrow0$, $\rho_*\to0$
+uniformly for the splits in \eqref{eq:brick-balance},
+since both fields on either type of bond stay bounded
+away from zero. In \eqref{eq:brick-bond} the off-diagonal
+entries then force $c-e^{-2h},d-e^{-2k}\to0$.
+Hence the inactive block tends to eight independent spins,
+$\kappa\to0$, and the bounds give $p\to\log(2\cosh H)$
+and $M\to\tanh H$.}
+{固定 $H>0$，当 $K\downarrow0$ 时，式\eqref{eq:brick-balance}范围内任一分配的两类键两端场均远离零，故 $\rho_*\to0$ 一致成立。由式\eqref{eq:brick-bond}的非对角项得 $c-e^{-2h},d-e^{-2k}\to0$。零激活块趋于八个独立自旋，$\kappa\to0$，由余项界得 $p\to\log(2\cosh H)$ 和 $M\to\tanh H$。}
+
+\bi{As $K\to\infty$, $\mathcal B(h,k)\to h+k$ uniformly
+on bounded nonnegative fields, so $x\to2H/3$ and the
+three factors tend to $z^{4/3},z^2,z^4$ in table order.
+At $q=0$ in the pair count a nonzero weight requires
+each block to be monochromatic. Negative corners require
+the adjacent blocks on their paths also to be negative.
+In a finite open rectangle a rightmost negative block
+cannot satisfy this condition, since a missing path fixes
+its outgoing corner at zero. Thus only the all-plus state
+survives, $W_0(u)\to e^{8u}$ and every fixed positive
+coefficient tends to zero. With $D$ bounded below one
+by a fixed margin, $p-2K\to H$ and $M\to1$.}
+{当 $K\to\infty$，在有界非负场上 $\mathcal B(h,k)\to h+k$ 一致成立，故 $x\to2H/3$，表中三个因子依次趋于 $z^{4/3},z^2,z^4$。在成对法中置 $q=0$，权重非零要求每块同号。负角点要求同一路径上的相邻块也为负。有限开放矩形中最靠右的负块无法满足此条件，因为缺失的路径会将其发出的角点固定为零。故仅全正态存留，$W_0(u)\to e^{8u}$，各固定正阶系数趋于零。此时 $D$ 与一保持正间隔，故 $p-2K\to H$，$M\to1$。}
+
+\bi{For $z\downarrow0$ at fixed $K$ the one-spin change has
+weight $q^4z$. In the pair scheme the four free sites in
+$W_0$ contribute $q^4z/2$ per site to the pressure correction.
+The four corners give the other half in $p_1$, since at
+order $z$ only a single corner can be negative and activates
+one path. Terms from $j\ge2$ are $O(z^2)$ by $D=O(z)$.
+This recovers $p-2K-H=q^4z+O(z^2)$. In the opposite
+limit $H\downarrow0$ the bond and site factors tend to one
+and $D\to1+2q>1$. Comparisons of these bounds concern
+guaranteed tails only.}
+{固定 $K$ 令 $z\downarrow0$，单点翻转权为 $q^4z$。成对法中 $W_0$ 内四个自由点对每点压强修正贡献 $q^4z/2$。另四个角点在 $p_1$ 给出另一半，因为在 $z$ 的一次项中只有一个角点可为负，激活一条路径。由 $D=O(z)$ 知 $j\ge2$ 的和为 $O(z^2)$。这给出 $p-2K-H=q^4z+O(z^2)$。反之当 $H\downarrow0$，逐边、逐点因子趋于一，$D\to1+2q>1$。以上比较只针对可保证的余项界。}

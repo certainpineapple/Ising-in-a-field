@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 162 |
+| Derivation in manuscript / 已收入推导 | 164 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 130 |
+| Pending treatment / 待整理 | 128 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -48,8 +48,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 023 | 均匀非零场压强的旋转积分与逐尺度修正 | Derivation in manuscript / 已收入推导 | [thm:rotation-pressure](paper/sections/rotation_pressure.tex#L18) [lem:rotation-integral](paper/sections/rotation_pressure.tex#L44) [lem:rotation-local](paper/sections/rotation_pressure.tex#L170) [prop:rotation-schur](paper/sections/rotation_pressure.tex#L261) [app:rotations](paper/appendices/rotations.tex#L1) Dyadic pressure and magnetization formulas, finite local coefficients and rational enclosures with both tails. / 逐尺度压强及磁化公式、有限局部系数和计入两类余项的有理区间。 |
 | 024 | 一般外场的独立链展开、局部最优性与首次绕行项 | Derivation in manuscript / 已收入推导 | [thm:midpoint](paper/sections/polar_chains.tex#L27) [prop:midpoint-optimal](paper/sections/polar_chains.tex#L99) [lem:midpoint-disk](paper/sections/polar_chains.tex#L154) [eq:midpoint-recurrence](paper/sections/polar_chains.tex#L295) [thm:midpoint-winding](paper/sections/polar_chains.tex#L357) [prop:midpoint-decay](paper/sections/polar_chains.tex#L468) [app:midpoint](paper/appendices/midpoint.tex#L1) Optimal single-bond disk path, independent rows, coefficient costs, first cylindrical winding and spin decay. / 单键最优圆盘路径、独立行、系数代价、圆柱首次绕行与自旋关联衰减。 |
 | 025 | 一般非零外场的二维旋转积分级数 | Derivation in manuscript / 已收入推导 | [thm:polar-determinant](paper/sections/polar_rotations.tex#L54) [eq:polar-endpoint](paper/sections/polar_rotations.tex#L142) [lem:polar-disk](paper/sections/polar_rotations.tex#L151) [lem:polar-connected](paper/sections/polar_rotations.tex#L243) [def:polar-integral](paper/sections/polar_rotations.tex#L312) [prop:polar-ellipse](paper/sections/polar_rotations.tex#L473) [app:midpoint](paper/appendices/midpoint.tex#L1) Two-dimensional reference determinant, connected momentum integrals, error bounds and a domain for complex sign means. / 二维基准行列式、连通动量积分、误差界与复符号均值区域。 |
-| 026 | 错位长方形的跨块展开与三块共享投影 | Pending treatment / 待整理 |   |
-| 027 | 自适应切线、激活计数与三色张量的谱约束 | Pending treatment / 待整理 |   |
+| 026 | 错位长方形的跨块展开与三块共享投影 | Derivation in manuscript / 已收入推导 | [lem:brick-bond](paper/sections/brick_pressure.tex#L60) [eq:brick-balance](paper/sections/brick_pressure.tex#L99) [prop:brick-optimal](paper/sections/brick_pressure.tex#L125) [eq:brick-junction](paper/sections/brick_pressure.tex#L214) [thm:bricks](paper/sections/brick_pressure.tex#L268) [eq:brick-path](paper/sections/brick_pressure.tex#L317) [eq:brick-difference](paper/sections/brick_pressure.tex#L256) [app:bricks](paper/appendices/bricks.tex#L2) Unequal decorations, bounded-block obstruction, three activation counts, plane series, limiting regimes and rational pair enclosures. / 非对称装饰、有界分块限制、三种激活计数、平面级数、极限与成对法有理区间。 |
+| 027 | 自适应切线、激活计数与三色张量的谱约束 | Derivation in manuscript / 已收入推导 | [thm:sparse-cut](paper/sections/sparse_sectors.tex#L12) [eq:sparse-selector](paper/sections/sparse_sectors.tex#L73) [eq:sparse-count](paper/sections/sparse_sectors.tex#L144) [cor:sparse-ordinary](paper/sections/sparse_sectors.tex#L202) [prop:brick-colors](paper/sections/color_tensors.tex#L24) [thm:brick-spectral](paper/sections/color_tensors.tex#L77) [ex:brick-seams](paper/sections/color_tensors.tex#L162) [app:bricks](paper/appendices/bricks.tex#L2) Unique adaptive cuts and bit cost. Planar functional bounds for exact, correlated and two-error representations of the independent-probe tensor. / 切线唯一选择与位代价。独立探测张量的精确、相关及双误差表示的平面谱泛函界。 |
 | 028 | 三键路径的最优旋转与共享二元标签 | Pending treatment / 待整理 |   |
 | 029 | 整条链的共享标签与有场压强 | Pending treatment / 待整理 |   |
 | 030 | 任意方向的逆关联长度和有限圆柱误差 | Pending treatment / 待整理 |   |
