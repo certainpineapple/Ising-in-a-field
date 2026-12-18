@@ -98,6 +98,28 @@
     ],
     "scope": "Four positive measures satisfying the exact moments, both log constraints and global concavity. The width comparison applies to this information class. / 四份正测度满足精确矩、两个对数约束及全域凹性。宽度比较限于指定的信息类。"
   },
+  "37": {
+    "state": "integrated",
+    "targets": [
+      "thm:ordered-density",
+      "eq:ordered-density",
+      "lem:perimeter",
+      "lem:area-count",
+      "eq:contour-sums"
+    ],
+    "scope": "Disk and angular density bounds through q = 2/7, using the nested contour and walk estimates. / 利用嵌套轮廓与游走估计给出含 q = 2/7 端点的圆盘及角密度界。"
+  },
+  "38": {
+    "state": "integrated",
+    "targets": [
+      "thm:ordered-widths",
+      "eq:ordered-change",
+      "eq:ordered-lower",
+      "eq:ordered-test",
+      "sec:ordered-check"
+    ],
+    "scope": "All-order lower and upper bounds for the fixed-temperature information class and comparison using the full cold polynomials. / 固定温度信息类的任意阶上下界及与完整低温多项式的比较。"
+  },
   "48": {
     "state": "integrated",
     "targets": [

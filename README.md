@@ -131,6 +131,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   [arithmetic proof](paper/appendices/field_data.tex) and
   [comparison report](output/checks/field_constraints.json) make the distinction
   between these two statements explicit.
+- The [low-temperature moment argument](paper/sections/ordered_moments.tex)
+  treats arbitrary orders for q at most 2/7. It gives sharp orders of the
+  two widths for a specified measure class, even with finitely many extra
+  field derivatives at fixed auxiliary points.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -327,6 +331,9 @@ obstructions. The project does not claim a closed-form solution of the general f
 [跨场约束](paper/sections/shared_measure.tex)给出 K = 0.44、h = 0.01 的压强与磁化区间。
 [四份测度](paper/sections/moment_witness.tex)则证明，覆盖一组指定固定温度数据所容许的全部测度需要多宽的区间。
 详见[输入与见证](data/field_constraints)、[算术证明](paper/appendices/field_data.tex)和[对照报告](output/checks/field_constraints.json)。
+
+[低温矩的证明](paper/sections/ordered_moments.tex)处理 q 不超过 2/7 时的任意阶数。
+即使额外给出固定辅助场处的有限阶导数，也可确定指定测度类中两种区间宽度的渐近阶。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

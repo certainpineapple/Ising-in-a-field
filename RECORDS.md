@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 137 |
+| Derivation in manuscript / 已收入推导 | 139 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 155 |
+| Pending treatment / 待整理 | 153 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -64,8 +64,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 034 | 用同一 Lee–Yang 测度把多个外场的压强和磁化界传到弱场 | Derivation in manuscript / 已收入推导 | [prop:measure-kernels](paper/sections/shared_measure.tex#L25) [prop:measure-dual](paper/sections/shared_measure.tex#L71) [thm:measure-example](paper/sections/shared_measure.tex#L111) [prop:measure-finite](paper/sections/shared_measure.tex#L184) [app:measure-table](paper/appendices/field_data.tex#L1) [app:measure-check](paper/appendices/field_data.tex#L92) Joint pressure and magnetization enclosures, auxiliary tables, continuous kernel certification and finite-sign relaxation. / 压强与磁化联合界、辅助表、连续核的核验和有限符号放宽。 |
 | 035 | 从固定外场的收敛到全温度、全外场的一致收敛 | Derivation in manuscript / 已收入推导 | [eq:pin-fredholm](paper/sections/clustering.tex#L95) [eq:pin-diagonal](paper/sections/clustering.tex#L130) [eq:pin-sum](paper/sections/clustering.tex#L57) [cor:pin-envelope](paper/sections/clustering.tex#L189) [thm:uniform-field](paper/sections/uniform_field.tex#L17) [eq:uniform-M](paper/sections/uniform_field.tex#L26) [eq:uniform-p](paper/sections/uniform_field.tex#L31) [eq:uniform-simple](paper/sections/uniform_field.tex#L91) Ordered covariance estimate, bounds uniform in coupling and field, finite quadrature error and pointwise comparison. / 有序相协方差估计、耦合和场的一致误差界、有限求积误差与逐点比较。 |
 | 036 | 双端谱曲线提供了哪些固定温度数据没有的约束 | Derivation in manuscript / 已收入推导 | [def:moment-class](paper/sections/moment_witness.tex#L10) [lem:moment-true](paper/sections/moment_witness.tex#L31) [thm:moment-separation](paper/sections/moment_witness.tex#L59) [lem:moment-correction](paper/sections/moment_witness.tex#L87) [lem:moment-concave](paper/sections/moment_witness.tex#L143) [app:measure-check](paper/appendices/field_data.tex#L92) Four positive measures satisfying the exact moments, both log constraints and global concavity. The width comparison applies to this information class. / 四份正测度满足精确矩、两个对数约束及全域凹性。宽度比较限于指定的信息类。 |
-| 037 | 有明确低温范围的 Lee–Yang 角密度界 | Pending treatment / 待整理 |   |
-| 038 | 低温下固定温度矩的精确误差阶与双端法的指数改进 | Pending treatment / 待整理 |   |
+| 037 | 有明确低温范围的 Lee–Yang 角密度界 | Derivation in manuscript / 已收入推导 | [thm:ordered-density](paper/sections/ordered_moments.tex#L17) [eq:ordered-density](paper/sections/ordered_moments.tex#L28) [lem:perimeter](paper/sections/contours.tex#L90) [lem:area-count](paper/sections/contours.tex#L201) [eq:contour-sums](paper/appendices/contours.tex#L15) Disk and angular density bounds through q = 2/7, using the nested contour and walk estimates. / 利用嵌套轮廓与游走估计给出含 q = 2/7 端点的圆盘及角密度界。 |
+| 038 | 低温下固定温度矩的精确误差阶与双端法的指数改进 | Derivation in manuscript / 已收入推导 | [thm:ordered-widths](paper/sections/ordered_moments.tex#L136) [eq:ordered-change](paper/sections/ordered_moments.tex#L210) [eq:ordered-lower](paper/sections/ordered_moments.tex#L270) [eq:ordered-test](paper/sections/ordered_moments.tex#L300) [sec:ordered-check](paper/sections/ordered_moments.tex#L285) All-order lower and upper bounds for the fixed-temperature information class and comparison using the full cold polynomials. / 固定温度信息类的任意阶上下界及与完整低温多项式的比较。 |
 | 039 | 只改变一个方向的耦合，用两个正交圆柱求有场压强与磁化 | Pending treatment / 待整理 |   |
 | 040 | 双端圆柱系数的近似计算与热端传播模式展开 | Pending treatment / 待整理 |   |
 | 041 | 一条自旋链的零点如何强制双端谱几何 | Pending treatment / 待整理 |   |

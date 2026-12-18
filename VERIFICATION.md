@@ -1222,6 +1222,24 @@ and both witness files after JSON serialization. Other solver builds
 can propose different candidates. The stored data checks and the
 continuous inequalities are independent of LP optimality.
 
+## Low-temperature moment widths
+
+~~~sh
+python -B scripts/test_ordered_moments.py
+python -B scripts/ordered_moments.py --evaluate
+~~~
+
+All four tests passed. The walk recurrence agrees with direct counts
+through length 24. Including the infinite tails gives upper bounds
+0.09210447794 and 0.05785880593 on the two contour sums. The three
+constants for the perturbation polynomial are 64, 1216 and 12928.
+Five rational sufficient orders are 7, 17, 36, 289 and 1900, and
+the extra two-field example gives 29. These are tests of the sufficient
+condition. Only the order-20 example at K = h = log 2 evaluates
+the temperature interpolant here. Its computed interval widths
+are below 4.62 × 10⁻²⁴ and 1.93 × 10⁻²³ for pressure and magnetization.
+See the [proof and endpoints](paper/sections/ordered_moments.tex).
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1652,5 +1670,7 @@ mathematical correctness of a proof.
 独立检出 `c8a7be0` 后，对照表、编译、四点测试与区间算例通过。两版 1215 个标签及 78 条文献相符，英文 368 页、中文 353 页逐页渲染与提交版相同。
 
 跨场计算的两个输入表均从头重算，零场和各 15 行完全一致。九项测试通过。八组核不等式在连续支撑上核验。四份精确矩见证的凹性检验分别用了 27、17、15、28 个末段。默认核验只依赖 Python 标准库。可选的 NumPy 伪逆复现了相同区间，NumPy 1.26.4 和 HiGHS 1.16.1 的独立搜索复现了两份乘子和两份见证的 JSON 数据。[算术报告](output/checks/field_constraints.json)和[证明](paper/sections/moment_witness.tex)列出比较范围。
+
+低温矩的四项测试通过。闭游走递推与直接计数至长度 24 一致，两项含尾上界为 0.09210447794 和 0.05785880593。五个充分阶数为 7、17、36、289 和 1900，增加两个辅助场后相应算例为 29。这些数字检验充分条件。本节直接计算的是 K = h = log 2 的二十阶插值，压强和磁化区间宽度分别小于 4.62 × 10⁻²⁴ 和 1.93 × 10⁻²³。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

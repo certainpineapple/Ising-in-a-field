@@ -215,7 +215,17 @@ The [separation theorem](paper/sections/moment_witness.tex) here concerns
 a particular class of probability measures on the zero set. It does not
 bound what could follow from adding spin identities.
 
+For [low-temperature density and moment widths](paper/sections/ordered_moments.tex),
+[Biskup and coauthors, Proposition 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)
+give a general line density result. [Van Assche, Turchetti and Bessis](https://doi.org/10.1007/BF01010573)
+studied orthogonal polynomials for the Lee–Yang measure numerically.
+The two-sided density bound here uses explicit closed-walk sums.
+
 ## 中文说明
+
+Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
+Van Assche、Turchetti 和 Bessis 数值研究了 Lee–Yang 测度的正交多项式。
+文中的[低温矩宽度](paper/sections/ordered_moments.tex)使用闭游走计数所得的双侧密度界。
 
 [跨场约束](paper/sections/shared_measure.tex)所用磁化表示的背景见 Baker 及上方链接。
 Cho 与 Sun 的方法施加概率界与马尔可夫链不变性。[宽度分离定理](paper/sections/moment_witness.tex)针对指定的零点测度约束，加入自旋恒等式后可推到何种精度仍未确定。
