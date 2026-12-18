@@ -39,6 +39,7 @@ Research manuscripts for independent review. Each paper contains its own assumpt
 | How does the second cylinder correction change across a threshold? | A moving branch point, its fourth-order threshold curve and a slope-dependent transition for a single period. | [English](output/pdf/threshold-en.pdf) · [中文](output/pdf/threshold-zh.pdf) | [TeX](paper/threshold/main.tex) |
 | Can cylinder averages bracket the pressure and locate the threshold? | Eventual signs, a short counterexample, growing Hankel orders and an exponentially accurate local threshold equation. | [English](output/pdf/hankel-en.pdf) · [中文](output/pdf/hankel-zh.pdf) | [TeX](paper/hankel/main.tex) |
 | How do pinned blocks affect a complex bond perturbation near criticality? | Whole-block comparison, a mixed-boundary energy estimate and a zero-free polydisk for independent bonds and fields. | [English](output/pdf/screen-en.pdf) · [中文](output/pdf/screen-zh.pdf) | [TeX](paper/screen/main.tex) |
+| How does a weak field cut off the logarithmic heat singularity? | A uniform bounded remainder, a subtracted integral at criticality and fixed-order mixed responses. | [English](output/pdf/heat-en.pdf) · [中文](output/pdf/heat-zh.pdf) | [TeX](paper/heat/main.tex) |
 
 The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The verification guide describes the scope of the other calculations.
 

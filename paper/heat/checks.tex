@@ -1,0 +1,22 @@
+\section{\bi{Finite checks}{有限周长核对}}\label{ht:num}
+\bi{The tests accompanying \path{scripts/thermal_checks.py} compare the signed products and their first two derivatives with direct sums on $3\times3$ and $4\times4$ tori at and on both sides of $K_c$. They also check cylinder derivatives by symmetric matrix perturbation and the independent-spin value $p_{KK}(0,H)=2(1-m^4)+12(m^2-m^4)$ for $m=\tanh H$, obtained by counting pairs of incident bonds. The first table gives $p_{KK}^{(n)}(K_c,H)$ on infinite cylinders by propagating two transfer derivatives.}
+{配套测试在临界点及两侧用 $3\times3$ 和 $4\times4$ 环面的逐态求和核对有符号乘积及前两阶导数。另用实对称矩阵微扰核对圆柱导数，并按共端点键计数核对独立自旋公式 $p_{KK}(0,H)=2(1-m^4)+12(m^2-m^4)$，其中 $m=\tanh H$。第一表列出转移两阶导数所得无限长圆柱上的 $p_{KK}^{(n)}(K_c,H)$。}
+\begin{center}\begin{tabular}{rrrr}\toprule
+$H$ & $n=8$ & $n=12$ & $n=16$\\\midrule
+$0.08$ & $3.357682$ & $3.352228$ & $3.352115$\\
+$0.04$ & $4.447340$ & $4.396947$ & $4.393005$\\
+$0.02$ & $5.630719$ & $5.470009$ & $5.431637$\\
+$0.01$ & $6.604552$ & $6.630606$ & $6.507000$\\
+$0.005$ & $6.723856$ & $7.639757$ & $7.666216$\\
+\bottomrule\end{tabular}\end{center}
+\bi{For the second table \path{scripts/thermal_checks.py} first differentiates twice in $K$. With $g(x)=p_{KK}^{(n)}(K_c,(1+x)H)$, it estimates $g'(0)$ by $[4D(s)-D(2s)]/3$ where $D(s)=[g(s)-g(-s)]/(2s)$, $s=1/128$. The $K=0$ check is $H(24m-56m^3)(1-m^2)$.}
+{在\path{scripts/thermal_checks.py}中，用转移矩阵先对 $K$ 作两阶解析微分，再记 $g(x)=p_{KK}^{(n)}(K_c,(1+x)H)$，以 $[4D(s)-D(2s)]/3$ 估计 $g'(0)$，其中 $D(s)=[g(s)-g(-s)]/(2s)$，$s=1/128$。在 $K=0$ 的独立自旋模型，另用 $H(24m-56m^3)(1-m^2)$ 核验，$m=\tanh H$。}
+\begin{center}\begin{tabular}{rrrr}\toprule
+$H$ & $n=8$ & $n=12$ & $n=16$\\\midrule
+$0.08$ & $-1.521787$ & $-1.500020$ & $-1.499315$\\
+$0.04$ & $-1.639725$ & $-1.515546$ & $-1.499306$\\
+$0.02$ & $-1.718777$ & $-1.602203$ & $-1.506303$\\
+$0.01$ & $-0.860601$ & $-1.708520$ & $-1.619302$\\
+\bottomrule\end{tabular}\end{center}
+\bi{These are floating-point checks. For \eqref{e54:2} take the plane limit first. The displayed widths do not resolve the limiting value $-1.35812218\ldots$. At fixed width the leading transfer eigenvalue is analytic near zero field, so the second table's observable tends to zero in the reverse order.}
+{表中均为浮点核对。式 \eqref{e54:2} 先取无限平面极限。这些宽度尚不能辨认目标值 $-1.35812218\ldots$。固定周长时最大特征值在零场附近解析，逆序取极限时第二表的量趋零。}

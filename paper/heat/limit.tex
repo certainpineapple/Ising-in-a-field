@@ -1,0 +1,125 @@
+\section{\bi{The finite part on the critical isotherm}{临界等温线上的有限部分}}\label{se53:1}
+\begin{theorem}
+\bi{Put $\gamma=64/(15\pi)$. With independent dimensionless couplings $K,H$ there exist $A_E>0$, $B_E\in\mathbb R$ such that}
+{用每点对数配分函数 $p$，偏导的两个变量是独立的无量纲 $K,H$。记 $\gamma=64/(15\pi)$。存在 $A_E>0,\ B_E\in\mathbb R$ 使得}
+\begin{equation}\label{e53:1}
+\boxed{
+ \begin{aligned}
+ p_K(K_c,H)&=\sqrt2+A_E H^{8/15}+o(H^{8/15}),\\
+ p_{KK}(K_c,H)&=\gamma\log(1/H)+B_E+o(1)
+ \end{aligned}} \qquad(H\downarrow0).
+\end{equation}
+\end{theorem}
+\bi{Section~\ref{se53:2} constructs the limiting correlations, Section~\ref{se53:3} gives a convergent subtraction for $B_E$. Differentiating the errors requires a separate estimate in Section~\ref{se54:4}.}
+{第\ref{se53:2}节构造能量关联极限，第\ref{se53:3}节通过短距离相减给出 $B_E$ 的收敛积分。对余项求导还需第\ref{se54:4}节的独立估计。}
+
+\bi{With $R=\lceil H^{-8/15}\rceil$ we have $HR^{15/8}\to1$. Put $Y_e=X_e-1/\sqrt2$. For $k=1,2$ take sequences of bonds of fixed orientations whose bases divided by $R$ approach distinct finite points $z_j$ in the plane. We first construct the limits}
+{令 $R=\lceil H^{-8/15}\rceil$，故 $H R^{15/8}\to1$。记 $X_e=\sigma_i\sigma_j,\ Y_e=X_e-1/\sqrt2$。先证明在全平面正场系统中，对 $k=1,2$ 和任意一列键，其基点除以 $R$ 后趋于互异的有限平面位置 $z_j$，方向固定，}
+\begin{equation}\label{e53:2}
+\mathcal E_k(z_1,\ldots,z_k)
+   =\lim_{H\downarrow0}R^k\left\langle\prod_{j=1}^kY_{e_j}\right\rangle_H
+\end{equation}
+\bi{They depend only on the limiting positions and given orientations. For a single bond symmetry removes both dependencies. Then $A_E=2\mathcal E_1>0$ by \eqref{e52:10}.}
+{存在，只依赖极限位置及所给方向。对于一条键，平移和正方格旋转使极限与位置、方向无关，$A_E=2\mathcal E_1$，且\eqref{e52:10}保证它严格为正。}
+
+\section{\bi{Reduction to zero-field integrals}{有限区域与零场积分}}\label{se53:2}
+\subsection{\bi{Field truncation and exclusion of the insertions}{将场限制到大方盒并避开插入点}}\label{se53:2.1}
+\bi{Keep the points bounded and uniformly separated. Replace the plane by a free box $Q_{\lfloor DR\rfloor}$ at scaled cost $Ce^{-cD}$ for large $D$. Indeed surround the bonds by nonadjacent boxes of radii $\lfloor bR\rfloor$ for small fixed $b>0$. Given their exterior the conditional expectation factors. Each factor is $O_b(R^{-1})$ by \cite[Eq.~(12.1)]{IsingScreen} and depends on one ring. All rings meet a bounded number of whole blocks. Condition on a distant enclosing layer of complete blocks in the free box. By \cite[Section 5.1]{IsingScreen} the joint ring laws differ by at most $Ce^{-cD}$, allowing multiplication by $R^k$. No divisibility is required of the free box.}
+{先将位置限制在有界集，点间最短距离有固定正下界。取足够大的 $D$，以 $Q_{\lfloor DR\rfloor}$ 自由盒代替平面。缩放后的误差至多 $C e^{-cD}$，常数可依赖上述位置限制。为证此式，在每条键周围取半径 $\lfloor bR\rfloor$ 的两两不相邻方盒，$b>0$ 充分小且固定。给定这些方盒外的自旋，乘积的条件均值为 $k$ 个条件均值的乘积。由\cite[式 (12.1)]{IsingScreen}，各因子为 $O_b(R^{-1})$。这些函数只依赖紧邻各方盒的外圈。所有外圈只涉及固定数目的基本块。保留自由盒内的完整基本块，在更远处第一层完整块上条件化，由\cite[第 5.1 小节]{IsingScreen}，平面与自由盒的外圈联合分布相差至多 $C e^{-cD}$。所以可以先乘回 $R^k$ 再取大盒极限。自由盒边长无需整除基本块长。}
+
+\bi{Delete the field in each concentric box of radius $\lfloor\delta R\rfloor$, $0<\delta<b/4$. The scaled cost is $C_b\delta^{7/8}$. Given the exterior of the previous boxes, each conditional factor changes by at most $CH(\delta R)^{7/8}$, summing only the last layers in the outside-in tilt of \cite[Section 14]{IsingScreen}. Both factors are still $O_b(1/R)$. The exterior law changes by at most $C\delta^{15/8}$ since in each deleted box the tilt $e^{HM}$ has $\mathbb E|e^{HM}-1|\le CH(\delta R)^{15/8}$ uniformly given its exterior. Normalization costs the same order. Treat the boxes successively, taking $R\to\infty$ first.}
+{现在在每个中心的 $Q_{\lfloor\delta R\rfloor}$ 中去掉外场，$0<\delta<b/4$。缩放后的误差至多 $C_b\delta^{7/8}$。仍然条件在前述半径 $bR$ 方盒之外。只改内盒场时，每个条件因子变化至多 $C H(\delta R)^{7/8}$。这是在\cite[第 14 小节]{IsingScreen}的由外向内倾斜中，只计最后半径 $\delta R$ 以内的各层。条件因子本身亦为 $O_b(1/R)$。外部联合分布的变化至多 $C\delta^{15/8}$，因为条件在小盒外后，打开小盒场的密度乘子为 $e^{H M}$，未加场时一致有 $\mathbb E|e^{H M}-1|\le C H(\delta R)^{15/8}$，归一化也只改变同阶。至多两个小盒顺序处理即可。该估计对 $R$ 足够大成立，极限次序是先 $R\to\infty$。}
+
+\subsection{\bi{Critical correlations with the field removed}{剩余问题是已知的临界零场关联}}\label{se53:2.2}
+\bi{Let $U$ exclude the squares of radius $\delta$ from $[-D,D]^2$. Only the field support is restricted. Keep the spins in the holes. In the intact free box at zero field put}
+{固定 $D,\delta$。将 $[-D,D]^2$ 去掉各中心半径 $\delta$ 的小方盒，余下区域记为 $U$。仅将 $U$ 用于限定加场支撑，\textbf{没有从自旋图删去小方盒}。用 $\langle\cdot\rangle_{D,0}$ 表示完整大方盒的零场自由边界期望。定义}
+\[
+W_R=R^{-15/8}\sum_{x\in U_R}\sigma_x,\qquad u_R=H R^{15/8},
+ \qquad A_R=R^k\prod_{j=1}^k Y_{e_j},
+\]
+\bi{with $U_R$ the actual field support. We seek the limit of}
+{其中 $U_R$ 是实际保留场的格点集。要取极限的是}
+\begin{equation}\label{e53:3}
+\frac{\langle A_R e^{u_R W_R}\rangle_{D,0}}
+      {\langle e^{u_R W_R}\rangle_{D,0}}.
+\end{equation}
+\bi{Given spins outside the holes, the conditional mean of $A_R$ is bounded by $C\delta^{-k}$ by the same zero-field estimate and conditional independence. For any exterior variable $G$ this gives}
+{给定所有小方盒外自旋，$A_R$ 的条件均值绝对值至多 $C\delta^{-k}$，由同一零场局部界 和条件独立得。对任何仅依赖外面的随机变量 $G$，这给出}
+\begin{equation}\label{e53:4}
+|\langle A_R G\rangle_{D,0}|\le C\delta^{-k}\langle |G|\rangle_{D,0}.
+\end{equation}
+
+\bi{GHS \cite{GHS74} and the free two-point upper bound in \cite[Section 2]{IsingScreen} give $\langle e^{t|W_R|}\rangle_{D,0}\le C(D,t)$ for fixed $t$ by integrating the variance bound twice. By \eqref{e53:4} both expansions in \eqref{e53:3} have uniformly small tails. At $|u_R|\le2$ the numerator error after degree $m$ is bounded by $C\delta^{-k}2^{-m}\langle e^{4|W_R|}\rangle_{D,0}$. Symmetry bounds the denominator below by one.}
+{由零场 GHS \cite{GHS74} 和自由边界两点上界 \cite[第 2 小节]{IsingScreen}，将方差界积分两次，$\langle \exp(t|W_R|)\rangle_{D,0}\le C(D,t)$ 对每个固定 $t$ 一致成立。用 \eqref{e53:4} 可逐项展开 \eqref{e53:3}，两条幂级数的尾在 $R$ 上一致趋零。例如对 $|u_R|\le2$，截于 $m$ 阶后的分子绝对误差至多 $C\delta^{-k}2^{-m}\langle e^{4|W_R|}\rangle_{D,0}$。分母由对称性至少为一。}
+
+\bi{At order $m$ first keep spin positions at distances at least $\lambda R$ from one another and the boundary. Since $R^{-15/8}=R^{-2}R^{1/8}$, the uncut sum is}
+{对第 $m$ 阶先把所有自旋位置限在离大盒边界、彼此距离均至少为 $\lambda R$ 的部分。因 $R^{-15/8}=R^{-2}R^{1/8}$，}
+\[
+\langle A_R W_R^m\rangle_{D,0}
+ =R^{-2m}\!\!\sum_{x_1,\ldots,x_m\in U_R}\!
+ R^{k+m/8}
+ \left\langle \prod_jY_{e_j}\prod_i\sigma_{x_i}\right\rangle_{D,0}.
+\]
+\bi{On this compact restriction apply the uniform mixed limit \cite[Theorem 1.2, Eq.~(1.6)]{CHIprimary} and Riemann summation. A fully free boundary is allowed. Write $\mathcal C^D_{k,m}$ for the limit including $R^{k+m/8}$. In that paper $\varepsilon_e=\sqrt2\,Y_e$ and the mesh is the half-diagonal $1/(\sqrt2 R)$. With the domain and points rotated together the conversion factor multiplying its continuum correlation is $2^{-k/2}(\sqrt2)^{-(k+m/8)}C_\varepsilon^k C_\sigma^m$. Odd spin moments vanish.}
+{在限制后的紧集上，用 \cite[定理 1.2、式 (1.6)]{CHIprimary} 的一致混合关联极限，即得通常的 Riemann 积分。该文标准边界允许整圈自由。为消除长度约定的歧义，记 $\mathcal C^D_{k,m}$ 为上式中乘 $R^{k+m/8}$ 的格点极限。该文 $\varepsilon_e=\sqrt2\,Y_e$，网格参数为方格面对角线的一半，即 $1/(\sqrt2 R)$，故相对于该文连续态约定，因子为 $2^{-k/2}(\sqrt2)^{-(k+m/8)} C_\varepsilon^k C_\sigma^m$。奇数个自旋项自动消失。}
+
+\bi{To undo the restriction let $G_{\rm bad}$ sum all terms of $W_R^m$ having a close collision or a point near the boundary. We use the zero-field pairing bound}
+{去掉距离限制时不能直接把 $R^k$ 当作常数。令 $G_{\rm bad}$ 是 $W_R^m$ 中至少发生一次近碰撞或贴边的项的和。由零场铁磁自旋偶矩的配对上界，}
+\[
+\left\langle\prod_{j=1}^{2m}\sigma_{w_j}\right\rangle_{D,0}
+ \le \sum_{\bi{\text{pairing }}{\text{配对 }}\pi}\prod_{\{i,j\}\in\pi}
+       \langle\sigma_{w_i}\sigma_{w_j}\rangle_{D,0}.
+\]
+\bi{Pair repeated sources first. For the remaining even set $S$, expand two spin sums with sources $S$ and $\varnothing$ in powers on every edge. At total multiplicities $n_e$ label and colour all copies by the two sums. The common factor per colouring is $2^{2|V|}\prod_e K^{n_e}/n_e!$ since the binomial coefficients count colourings. In this multigraph a fixed $i\in S$ connects to some other $j\in S$ by parity. For any such pair choose a path from the total graph alone. Swapping colours along it bijects colourings with odd sets $(S,\varnothing)$ and $(S\setminus\{i,j\},\{i,j\})$. Take a union bound over $j$, drop the connectivity restriction on the right, divide by the squared partition function and iterate.}
+{为完整起见，可直接证明这个配对递推。重复源先两两配对。对剩余的偶数源集 $S$，分别对带源 $S$ 和无源的自旋和逐边作指数幂级数展开。两份边重数合起来给一张多重图，每条边的每一个副本视为有标号。再把各副本分到两种颜色，按颜色规定奇度集。设每条原边的总重数为 $n_e$，每种着色共享因子 $\prod_e K^{n_e}/n_e!$，因为着色数包含了分配两色的二项式系数。两份自旋求和另有相同因子 $2^{2|V|}$。固定 $i\in S$，在总图上必与某个 $j\in S\setminus\{i\}$ 连通，否则其分量有奇数个奇度点。对每个这样的 $j$ 固定一条只依赖总图的路径，交换沿途两色，便把奇度集 $(S,\varnothing)$ 双射到 $(S\setminus\{i,j\},\{i,j\})$。对 $j$ 取并集上界，与后者比较时再放宽总图的联通限制。除以零场配分函数的平方并递归，即得所需配对和。}
+
+\bi{Extend on lattice cells. Each two-point function times $R^{1/4}$ is bounded almost everywhere by $C|x-y|^{-1/4}$, even in the same or adjacent cells. The pairs use disjoint integration variables, giving an integrable product. Dominated convergence in the $2m$-fold sum yields}
+{每个两点函数在乘上 $R^{1/4}$ 并按网格小格延拓后，几乎处处由 $C|x-y|^{-1/4}$ 控制，邻格及同一格也成立。每组配对涉及互不重复的积分变量，故乘积可积。在 $G_{\rm bad}^2$ 的 $2m$ 重和上支配收敛，得}
+\[
+\lim_{\lambda\downarrow0}\limsup_{R\to\infty}
+      \langle G_{\rm bad}^2\rangle_{D,0}=0 .
+\]
+\bi{Use \eqref{e53:4} and Cauchy--Schwarz to discard these terms also with the energy insertions. Set $k=0$ for the denominator. The limit of \eqref{e53:3} is}
+{再用 \eqref{e53:4} 和 Cauchy–Schwarz，混合能量的坏项也消失。对分母直接取 $k=0$。因此可把 \eqref{e53:3} 的极限写为}
+\begin{equation}\label{e53:5}
+E_{k,D,\delta}=
+ \frac{\displaystyle\sum_{m\ge0}\frac1{m!}\int_{U^m}
+                 \mathcal C^D_{k,m}(\mathbf z,\mathbf x)\,d^{2m}x}
+      {\displaystyle\sum_{m\ge0}\frac1{m!}\int_{U^m}
+                 \mathcal C^D_{0,m}(\mathbf x)\,d^{2m}x}.
+\end{equation}
+\bi{The integrals may first be cut off as above. For absolute convergence multiply each bad term by the sign of its mixed expectation and use \eqref{e53:4} again. Nonnegative even spin moments bound the signed polynomial's second moment by the unsigned one. The same bound on the whole sum, together with uniform exponential moments, controls the absolute series.}
+{积分可先按上述距离截断取极限。对分子若需绝对收敛，在坏项中为每一项乘其混合期望的符号，再用 \eqref{e53:4}。带符号多项式的二阶矩由非负的零场偶矩控制在相应无符号二阶矩以下。因而同一论证也控制绝对值和。}
+
+\bi{Section~\ref{se53:2.1} places both plane liminf and limsup within $C_b(\delta^{7/8}+e^{-cD})$ of the same $E_{k,D,\delta}$. Let $\delta\downarrow0$ then $D\to\infty$ to obtain \eqref{e53:2} and a representation in terms of zero-field functions.}
+{由第\ref{se53:2.1}节，全平面量的上、下极限与同一个 $E_{k,D,\delta}$ 之差均不超过 $C_b(\delta^{7/8}+e^{-cD})$。依次让 $\delta\downarrow0,D\to\infty$，得到 \eqref{e53:2}。这同时给出了由已知零场函数出发的积分表示。它不要求在无场的大盒内直接估计两个邻近插入点的能量乘积。}
+
+
+\section{\bi{Subtraction at the origin}{热容中对数项以外的有限常数}}\label{se53:3}
+\bi{Fix a horizontal bond $e$ at zero. For orientations $j=1,2$ place $f_j(x)$ at $\lfloor Rx\rfloor$. Put $P=[-8,8)^2$ and define}
+{固定水平键 $e$，基点为零。对水平和竖直两个方向 $j=1,2$，设 $f_j(x)$ 的基点为 $\lfloor R x\rfloor$。令 $P=[-8,8)^2$。定义}
+\[
+U_j(x)=\lim_{H\downarrow0}R^2\operatorname{Cov}_{K_c,H}(X_e,X_{f_j(x)}),
+ \quad
+ V_j(x)=\lim_{R\to\infty}R^2\operatorname{Cov}_{16R,K_c,0}^{\rm tor}(X_e,X_{f_j(x)}).
+\]
+\bi{The first limit exists off zero by \eqref{e53:2}. On $P\setminus\{0\}$ use \cite[Theorem 5]{IKT} for one and two energies at mesh $1/R$ and periods $(16,0),(0,16)$, then subtract the product of the means. Shifting the lattice energies by constants preserves covariance.}
+{前者对 $x\in\mathbb R^2\setminus\{0\}$ 由 \eqref{e53:2} 存在。后者在 $P\setminus\{0\}$ 用 \cite[定理 5]{IKT}，取网距 $1/R$、周期向量 $(16,0),(0,16)$，使用一能量和二能量的极限后再减均值乘积。两种约定里格点能量减常数不影响协方差。}
+
+\bi{Write the torus sum as an integral of cell functions over $P$ and the positive-field sum as one over the plane. After subtraction, Section~\ref{se52:2} gives majorants $C\|x\|_\infty^{-2+\kappa}$ near zero and $Ce^{-c\|x\|_\infty}$ at infinity, with bounded middle part. First exclude the finitely many terms with $d\le d_0$. Their differences tend to zero since the argument for \eqref{e52:6} applies to a fixed inner box and an outer radius $\lfloor\sqrt R\rfloor$. Elsewhere cell distances are comparable to those of their bases. The exponential tail passes the positive-field sum from large tori to the plane.}
+{将无场环面上的和写成 $P$ 上的格子积分，有场模型写成平面积分。由第\ref{se52:2}节的逐项估计，二者做差以后，原点外 $0<\|x\|_\infty\le1$ 的主要控制函数为 $C\|x\|_\infty^{-2+\kappa}$，无穷远为 $C e^{-c\|x\|_\infty}$，中间有界。严谨地，先去掉固定格距 $d\le d_0$ 的有限多个键，它们对差的贡献趋零。因为两种模型在任何固定局部区域的边缘都收敛至同一个临界零场分布，也可以在\eqref{e52:6} 取固定内盒、半径 $\lfloor\sqrt R\rfloor$ 的外盒直接证明。其余小格上的距离可与基点距离相互比较，上述界为一致可积的支配函数。正场无穷和可先在大周期盒用上述指数尾再取极限。}
+
+\bi{By dominated convergence and the square torus constant $C_0(1)$ of \cite[Eq.~(4.19)]{SalasT},}
+{由支配收敛及\cite[式 (4.19)]{SalasT} 中正方环面的常数 $C_0(1)$ 得}
+\begin{equation}\label{e53:6}
+\boxed{\quad
+ B_E=C_0(1)+\frac8\pi\log16+
+ 2\sum_{j=1}^2 \int_{\mathbb R^2}
+ \big[U_j(x)-\mathbf1_P(x)V_j(x)\big]\,d^2x .
+ \quad}
+\end{equation}
+\bi{We used $\log(16R)=\log16+\tfrac8{15}\log(1/H)+o(1)$. The absolute value is integrable for the difference in each direction. The separate integrals diverge logarithmically at zero. Replacing $16$ throughout by another sufficiently large integer gives the same $B_E$. This proves \eqref{e53:1}.}
+{第二项使用 $\log(16R)=\log16+\tfrac8{15}\log(1/H)+o(1)$。每个方向的差都绝对可积。绝对值在相减之后取，不单独对原点附近两个有对数发散的函数积分。参考环面的边长倍数 16 是计算选择，换成其他足够大的固定整数也得到相同的常数。这样完成了 \eqref{e53:1}。}
+
+\bi{The source integrals have increasing dimension and we do not supply certified numbers for the constants.}
+{积分维度随阶数增长，这里未求出带误差保证的振幅或常数数值。}

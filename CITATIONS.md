@@ -39,6 +39,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [A moving threshold in cylinder pressure](output/pdf/threshold-en.pdf) [Khrapov](https://doi.org/10.1007/BF01018259) studies the strong-field transfer spectrum. Here a moving zero and branch point govern the second term in a sum of cylinder pressures and its Fourier coefficients.
 - [Hankel estimates and threshold equations](output/pdf/hankel-en.pdf) [Shanks](https://doi.org/10.1002/sapm19553411) introduces the extrapolation used on cylinder windows. [Borghi and Weniger](https://arxiv.org/abs/1405.2474) study the related factorial series approach. The signed jump near the moving branch point controls the error here.
 - [Block comparison and complex bonds](output/pdf/screen-en.pdf) The proof uses the real-field inequality of [Ding, Song and Sun](https://arxiv.org/abs/2107.09243), the replica deletion of [Camia, Jiang and Newman](https://arxiv.org/abs/2611.09151) and the multiscale estimates in [Feng](https://arxiv.org/abs/2610.32860). The transition from internal increasing events to bounded functions of the full boundary partition is proved in Section 13.
+- [Magnetic cutoff of the specific heat](output/pdf/heat-en.pdf) [Mangazeev et al.](https://arxiv.org/abs/1002.4234) give the scaling prediction. The subtraction uses [critical mixed correlations](https://arxiv.org/abs/2103.10263), [torus correlations](https://arxiv.org/abs/2104.01084) and [Salas](https://arxiv.org/abs/cond-mat/0009054).
 
 ## 引用说明
 

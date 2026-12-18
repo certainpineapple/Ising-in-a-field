@@ -1,0 +1,117 @@
+\section{\bi{Mixed response on the critical isotherm}{临界等温线的混合响应}}\label{se54:1}
+\begin{theorem}
+\bi{With $\gamma,A_E$ as above, for every fixed integer $m\ge1$,}
+{记 $p(K,H)$ 为每点对数配分函数，$\gamma=64/(15\pi)$，$A_E>0$ 为上面的键能振幅。对每一固定整数 $m\ge1$，}
+\begin{equation}\label{e54:1}
+\boxed{\begin{aligned}
+ \lim_{H\downarrow0} H^{m-8/15}\partial_H^m\partial_K p(K_c,H)
+    &=A_E\prod_{j=0}^{m-1}(8/15-j),\\
+ \lim_{H\downarrow0} H^m\partial_H^m\partial_K^2 p(K_c,H)
+    &=(-1)^m(m-1)!\,\gamma .
+ \end{aligned}}
+\end{equation}
+\bi{In particular, for the magnetization $M=p_H$ and derivatives in $K$ at fixed dimensionless field,}
+{特别对物理磁化 $M=p_H$，固定无量纲外场对温度耦合求偏导有}
+\begin{equation}\label{e54:2}
+\partial_K M(K_c,H)\sim \tfrac8{15} A_E H^{-7/15},\qquad
+ \boxed{\quad \lim_{H\downarrow0} H\,\partial_K^2 M(K_c,H)=-\frac{64}{15\pi} .\quad}
+\end{equation}
+\end{theorem}
+\bi{The second limit eliminates the unknown amplitude. At $K_c$ and sufficiently small positive $H$, $M$ is strictly increasing and strictly concave as a function of $K$ locally.}
+{最后一式完全消去了未知的临界场振幅。在 $K_c$ 处且 $H$ 充分小为正时，磁化关于 $K$ 严格递增、严格凹。并未推出任意温度的凹性。}
+
+\section{\bi{Whole blocks at complex field}{复场下的整块衰减}}\label{se54:2}
+\bi{Take $R=\lceil H^{-8/15}\rceil$, $|K-K_c|\le a/R$ with $K$ real and $\ell$ as in \cite[Theorem 1.1]{IsingScreen}. Give all free spins field $zH$, $|z-1|<c_0$ for a small constant independent of $H$ and volume. Write $\langle\cdot\rangle_z$ for normalized expectation. Norms of weight vectors are sums of moduli.}
+{设 $R=\lceil H^{-8/15}\rceil$，$|K-K_c|\le a/R$，基本块边长 $\ell$ 如\cite[定理 1.1]{IsingScreen}。取复数 $z$ 满足 $|z-1|<c_0$，$c_0$ 是与 $H$、体积无关的充分小常数。下文所有自由自旋的实际场是 $zH$。记 $\langle\cdot\rangle_z$ 为除以复配分函数后的线性泛函，范数均指向量的绝对值和。}
+
+
+\bi{Nonvanishing and the one-block norm bound $B=17/16$ under every whole-block pinning follow from \cite[Section 10]{IsingScreen}. Multiplying successive conditional kernels then marginalizing gives $B^k$ for any subset of $k$ blocks. For the centre block $T$ condition on the free outer ring $S=\tau$ two blocks away. In $U$, the free part of the central nine blocks, the real kernel $p_\tau$ is tilted by $\exp((z-1)H\sum_U\sigma)$ before projection to $T$. By \cite[Eq.~(9.3)]{IsingScreen}, choose $c_0$ to make the unnormalized change at most $1/256$. After normalization the kernel $P_\tau$ satisfies}
+{\cite[第 10 小节]{IsingScreen}已保证在任意整块钉点历史下的非零性及单块边缘范数 $\le B=17/16$，所以任何 $k$ 个完整块以及集合内任意子集的联合边缘范数至多 $B^k$。确实可以先指定整块再求边缘。给定中心块 $T$ 的外圈 $S=\tau$ 后，内部复条件核记为 $P_\tau$。它由实模型给定 $\tau$ 后在 $U$ 内以 $\exp((z-1)H\sum_U\sigma)$ 倾斜得到。按\cite[式 (9.3)]{IsingScreen}，取 $c_0$ 充分小，使未归一化核距实核 $p_\tau$ 至多 $1/256$，故归一化后}
+\begin{equation}\label{e54:3}
+\|P_\tau-p_\tau\|_1\le 2/255,\qquad
+ \sup_\tau\|P_\tau-p_+\|_1\le 3/255.
+\end{equation}
+\bi{Use \cite[Eq.~(1.1)]{IsingScreen} with $\epsilon=1/255$, where $p_+$ is the real kernel with plus ring. The same tilt ensures the interior sum is nonzero. Factorization of the weights avoids dividing by small event probabilities.}
+{最后一步用\cite[式 (1.1)]{IsingScreen}，$p_+$ 为全正外圈的实核。条件在整个自由外圈后，内部配分函数已由同一小倾斜估计保证非零。也可以直接将有限权重因子分解，避免对单个罕见事件的概率作估计。}
+
+\bi{As in \cite[Section 5.1]{IsingScreen}, let $D_n$ be the supremum of the norm difference of target marginals when two pinnings differ only in values at block sup distance at least $n$. Then $D_1,D_2\le2B$. For $n\ge3$ the given-ring kernels agree. Telescope the two joint ring marginals one block at a time, comparing conditionals at identical pasts. Summing moduli backwards gives}
+{如\cite[第 5.1 小节]{IsingScreen}，令 $D_n$ 为仅在距离至少 $n$ 块的钉点取值上不同的两个系统，目标块的复边缘之差的范数上确界。$D_1,D_2\le 2B$。$n\ge3$ 时，给定外圈之后两个系统使用完全相同的核。外圈的两份联合边缘逐因子作差，每项由此前全部块历史相同的条件差乘两边的其他因子。按逆序求绝对值之和得到}
+\[
+\|\nu_1-\nu_2\|_1\le16 B^{15} D_{n-2}.
+\]
+\bi{Both marginals have mass one. Subtract $p_+$ from $P_\tau$. By \eqref{e54:3},}
+{两份联合边缘总和都是一，故可从 $P_\tau$ 减去同一 $p_+$。由 \eqref{e54:3}，}
+\begin{equation}\label{e54:4}
+D_n\le(3/255)\,16 B^{15}D_{n-2},\qquad
+ (3/255)\,16(17/16)^{15}<1/2.
+\end{equation}
+\bi{Telescope again for a fixed group of targets. In sufficiently large tori, if $f,g$ are supported on groups of at most $k$ blocks each, at distance $n$,}
+{对固定个数的目标块同样逐因子作差。由此在足够大的周期盒，对分别支撑在至多 $k$ 个基本块上的自旋函数 $f,g$，其两支撑块集合相距 $n$ 块时有}
+\begin{equation}\label{e54:5}
+|\langle fg\rangle_z-\langle f\rangle_z\langle g\rangle_z|
+ \le C_k\|f\|_\infty\|g\|_\infty e^{-c n}.
+\end{equation}
+\bi{Condition on the blocks supporting $g$. The diameter of the conditional expectations of $f$ is bounded using \eqref{e54:4}. Subtract a reference value, use norm at most $B^k$ on the conditioning blocks and $|g-\langle g\rangle_z|\le(1+B^k)\|g\|_\infty$.}
+{为证此式，给定承载 $g$ 的整组块，条件 $f$ 的期望在不同构型间的直径由 \eqref{e54:4} 控制。减去其中一个参考值，再用这组块边缘范数 $\le B^k$ 及 $|g-\langle g\rangle_z|\le(1+B^k)\|g\|_\infty$。这里没有把复权重当作可作概率耦合的测度。}
+
+\section{\bi{Local energy with complex field}{复场小盒的局部能量}}\label{se54:3}
+\bi{In a box $Q_s$ of radius $s\le R$ with arbitrary exterior spins $\tau$, put $M_P=\sum_{x\in P}\sigma_x$ for any subset $P$. At zero interior field, by \cite[Section 14]{IsingScreen}, for fixed $\lambda$,}
+{对半径 $s\le R$ 的小盒 $Q_s$、外部任意指定自旋 $\tau$ 和小盒中任意点集 $P$，记 $M_P=\sum_{x\in P}\sigma_x$。盒中先取零场，外边界保留。由\cite[第 14 小节]{IsingScreen}的指数矩，对任意固定 $\lambda$ 有}
+\[
+\mathbb E_{\tau,0} \exp(\lambda |M_P|/s^{15/8})\le C_\lambda.
+\]
+\bi{Hence $W_P(z)=e^{zHM_P}$ satisfies}
+{于是对 $W_P(z)=e^{zH M_P}$ 有}
+\begin{equation}\label{e54:6}
+|\mathbb E_{\tau,0} W_P(z)|\ge c_1,\qquad
+ \mathbb E_{\tau,0}|W_P(z)|\le C,\qquad
+ \mathbb E_{\tau,0}|W_P(z)-1|\le C H s^{15/8}.
+\end{equation}
+\bi{For the lower bound use Jensen at $z=1$ then bound the change by $|z-1|$ times a first absolute exponential moment. Since $HR^{15/8}$ is bounded one $c_0$ suffices. The full normalized kernel has bounded norm and differs from the zero-field kernel by at most $CHs^{15/8}$.}
+{第一条先在 $z=1$ 用 Jensen 得一致下界，再用 $|z-1|$ 乘一阶绝对指数矩界消去扰动。因 $H R^{15/8}$ 有界，$c_0$ 可统一选择。故盒内任意一批点加上复场时，整个归一化核范数有常数上界，距零场核至多 $CHs^{15/8}$。}
+
+\bi{Turn the field on from outside in. Keep the original zero-field expectation $\mathbb E_0$ throughout. Let $P$ be the exterior sites already treated, $A$ the next layer in $Q_b\setminus Q_{\lfloor b/2\rfloor}$. By Cauchy--Schwarz, \eqref{e54:6} and the zero-field moments of that layer,}
+{将场从外向内逐层打开。要注意较外层已带复数，不能再直接用实条件概率。固定原始半径 $s$ 的方盒及外边界，对原始实零场期望 $\mathbb E_0$，令 $P$ 是已开场的外部点集，$A$ 是半径 $b$ 的下一层，位于 $Q_b\setminus Q_{\lfloor b/2\rfloor}$。由 Cauchy–Schwarz、\eqref{e54:6} 和该层的零场指数矩，}
+\[
+\mathbb E_0|W_{P\cup A}-W_P|
+ \le (\mathbb E_0|W_P|^2)^{1/2}
+     (\mathbb E_0|W_A-1|^2)^{1/2}\le C H b^{15/8}.
+\]
+\bi{Bound the second factor after conditioning outside $Q_b$. By \eqref{e54:6} both denominators are bounded below. The normalized density difference has the same order in norm and mass zero. Given the exterior of the untouched inner box, the conditional law inside is real at zero field, with mean central bond within $C/b$ of $e_K$. Multiply and sum over dyadic layers to obtain}
+{第二因子可先条件于 $Q_b$ 的外部再估计。两次归一化的分母均由 \eqref{e54:6} 控制，相应密度之差的绝对值积分仍为 $O(H b^{15/8})$，并且差的总和为零。条件在内盒外部，未打开的内盒仍为实零场。中心键能的条件期望与 $e_K$ 相差至多 $C/b$。逐层相乘再求和，得到}
+\begin{equation}\label{e54:7}
+|\langle X_e\rangle_{\tau,zH}-\mathbb E_{\tau,0} X_e|
+       \le CH s^{7/8},\qquad
+ |\langle X_e\rangle_{\tau,zH}-e_K|\le C/s .
+\end{equation}
+\bi{On the last bounded box use $|X_e|\le1$ and the $O(H)$ tilt bound. Only the inside sum needs to be nonzero. Even if an exterior marginal vanishes one can sum inside first and multiply by that marginal.}
+{最后剩下的固定大小内盒若不足以包含中心键，直接以 $|X_e|\le1$ 和 \eqref{e54:6} 的 $O(H)$ 倾斜界估计。条件在小盒外部的公式只需要小盒配分函数非零。若外部某种取值的复边缘为零，先对该取值下的内部变量求和再相乘依然成立。}
+
+\section{\bi{A bounded heat remainder in the field disk}{复场圆盘内的热容余项}}\label{se54:4}
+\bi{Take a full large torus. For $s\le R$ the immediate ring meets a bounded number of blocks, hence has bounded norm. Average \eqref{e54:7} at $s=R$ to get $|\langle X_e\rangle_z-e_K|\le C/R$.}
+{现在在完整的正场大周期盒上进行比较。对半径 $s\le R$ 的小盒，外部紧邻一圈支撑在固定数目的基本块上，其复边缘范数有一致界。由 \eqref{e54:7} 对这圈求和即得 $|\langle X_e\rangle_z-e_K|\le C/R$，这里选 $s=R$。}
+
+\bi{For two bonds repeat Section~\ref{se52:2}. The conditional factorization inside nonadjacent boxes still holds algebraically. Use \eqref{e54:7} and the joint ring norm bound $B^8$ to get $O(d^{-2})$ at $1\ll d\le R$, and \eqref{e54:5} for $O(R^{-2}e^{-cd/R})$ beyond. The same \eqref{e54:7} gives \eqref{e52:5}.}
+{对两个键，沿用第\ref{se52:2}节的记号。条件在两个不相邻方盒的外部，实模型中条件独立的代数等式仍成立。两个边界函数均有 \eqref{e54:7} 的界，外圈联合范数至多 $B^8$，故 $1\ll d\le R$ 时协方差模为 $O(d^{-2})$，$d\ge R$ 的尾部再用 \eqref{e54:5} 得 $O(R^{-2} e^{-cd/R})$。比较两个条件函数时，\eqref{e52:5} 也直接来自 \eqref{e54:7}。}
+
+\bi{For small $d/R$ take $t=\lfloor\sqrt{dR}\rfloor$ and fix the exterior ring of $Q_t$. By \eqref{e54:6} the interior kernel differs in norm from its zero-field version by at most $CHt^{15/8}$. By the dual circuit comparison in \eqref{e52:6} the latter, restricted to the two small rings, is within $C(d/t)^\alpha$ of the reference torus law. Subtract that same law for each fixed boundary before averaging over the large complex torus. Its $Q_t$ ring has mass one and uniformly bounded norm. This gives $C(d/R)^\kappa$ without comparing global densities. For larger $d/R$ use the constant norm bound.}
+{还要比较两圈的联合边缘。对 $d/R$ 足够小取 $t=\lfloor\sqrt{dR}\rfloor$。在半径 $t$ 的外盒上先固定外边界。由 \eqref{e54:6}，内部复核距内部零场核的范数至多 $CHt^{15/8}$。再用\eqref{e52:6} 的零场对偶回路比较，内部零场核限制到两圈后，距参考零场环面的两圈分布至多 $C(d/t)^\alpha$。\textbf{先对每个边界取值与同一个参考分布作差}，然后乘原来复场大盒的这层外边缘并求和。该层只接触固定数目的基本块，所以其复边缘范数有统一上界，且总和为一。这就得到同样的 $C(d/R)^\kappa$ 误差，完全不需比较两个大体积复密度。对于 $d$ 与 $R$ 同阶时的差，直接用范数常数界。}
+
+\bi{Thus \eqref{e52:7} holds. Joint analyticity and local uniform convergence from \cite[Theorem 7.1]{IsingScreen} pass the temperature derivatives to the limit. For $|z-1|<c_0$,}
+{因此\eqref{e52:7} 的可求和估计仍成立。对正场大周期盒取极限时由\cite[定理 7.1]{IsingScreen} 的联合解析性与局部一致收敛传递温度导数。对 $|z-1|<c_0$，得到}
+\begin{equation}\label{e54:8}
+|p_K(K_c,zH)-\sqrt2|\le C/R,\qquad
+ \left|p_{KK}(K_c,zH)-\gamma\log(1/H)\right|\le C .
+\end{equation}
+\bi{The logarithm uses real $H$. Direct Cauchy estimates in temperature would lose powers of $\log R$.}
+{注意右边的对数取实数 $H$。这两条一致界比直接对复温度半径作 Cauchy 估计少了对数损失。}
+
+\section{\bi{Passing from real limits to mixed derivatives}{从实极限到混合导数}}\label{se54:5}
+\bi{For $|z-1|<c_0<1$ consider}
+{在 $|z-1|<c_0<1$ 的圆盘上考虑}
+\[
+f_H(z)=H^{-8/15}[p_K(K_c,zH)-\sqrt2],\qquad
+ g_H(z)=p_{KK}(K_c,zH)-\gamma\log(1/H).
+\]
+\bi{Both analytic families are bounded by \eqref{e54:8}. For real $z$, \eqref{e53:1} gives $f_H(z)\to A_E z^{8/15}$ and $g_H(z)\to B_E-\gamma\log z$. Normality and uniqueness yield locally uniform convergence, with branches real at one. Taking derivatives of any fixed order at one proves \eqref{e54:1} and \eqref{e54:2}.}
+{由 \eqref{e54:8} 二者分别是有界的解析函数族。对实 $z$，\eqref{e53:1} 给 $f_H(z)\to A_E z^{8/15}$ 和 $g_H(z)\to B_E-\gamma\log z$。由正规族和唯一性定理，收敛在紧子集上一致，复幂与对数取 $z=1$ 处的实分支。因而所有固定阶导数均能在该点取极限，得到 \eqref{e54:1} 和 \eqref{e54:2}。}
