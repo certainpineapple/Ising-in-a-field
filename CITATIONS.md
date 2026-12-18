@@ -41,6 +41,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [Block comparison and complex bonds](output/pdf/screen-en.pdf) The proof uses the real-field inequality of [Ding, Song and Sun](https://arxiv.org/abs/2107.09243), the replica deletion of [Camia, Jiang and Newman](https://arxiv.org/abs/2611.09151) and the multiscale estimates in [Feng](https://arxiv.org/abs/2610.32860). The transition from internal increasing events to bounded functions of the full boundary partition is proved in Section 13.
 - [Magnetic cutoff of the specific heat](output/pdf/heat-en.pdf) [Mangazeev et al.](https://arxiv.org/abs/1002.4234) give the scaling prediction. The subtraction uses [critical mixed correlations](https://arxiv.org/abs/2103.10263), [torus correlations](https://arxiv.org/abs/2104.01084) and [Salas](https://arxiv.org/abs/cond-mat/0009054).
 - [Thermal responses and crossover pressure](output/pdf/crossover-en.pdf) Use the integrated two-phase zero-field moments in [Palmer and Tracy](https://www.math.ucdavis.edu/~tracy/selectedPapers/1980s/CV18.pdf) and compare [Park](https://arxiv.org/abs/2211.13468). The scaling conventions are related to [Mangazeev et al.](https://arxiv.org/abs/1002.4234).
+- [A zero-free disk at the magnetic scale](output/pdf/disk-en.pdf) Compare [Ott](https://arxiv.org/abs/1905.12928) on local analyticity, [Junnila, Saksman and Webb](https://arxiv.org/abs/1806.02118) on nearest-neighbour moments, and [Fonseca and Zamolodchikov](https://arxiv.org/abs/hep-th/0112167) on the scaling expansion.
 
 ## 引用说明
 

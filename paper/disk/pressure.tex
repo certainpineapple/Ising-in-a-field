@@ -1,0 +1,205 @@
+\section{\bi{The magnetic-scale disk}{磁场尺度上的无零圆盘}}\label{se58:1}
+\begin{theorem}\label{ds:disk}
+\bi{There are $a,c,H_0,C>0$ such that for $0<H<H_0$, real $K$, $R=\lceil H^{-8/15}\rceil$ and $|K-K_c|\le a/R$, $p$ is single-valued and holomorphic on a neighbourhood of the closed bidisk below, with}
+{存在 $a,c,H_0,C>0$，当 $0<H<H_0$、$K$ 实、$R=\lceil H^{-8/15}\rceil$ 且 $|K-K_c|\le a/R$ 时，$p$ 在以下闭双圆盘的一个开邻域单值全纯，且}
+\begin{equation}\label{e58:1}
+\boxed{\begin{gathered}
+ |u|\le c/R,\qquad |v|\le c R^{-15/8},\\[2mm]
+ \left|p(K+u,H+v)-p(K,H)-p_0'(K)u
+                         -\frac4\pi u^2\log R\right|\le C/R^2 .
+ \end{gathered}}
+\end{equation}
+\bi{Spin reversal covers negative fields. This removes the logarithmic loss in the radius of \cite[Section 15]{IsingScreen}. The real second derivative in \cite[Section 1]{IsingHeat} explains the necessary logarithmic subtraction.}
+{负场由自旋翻转。与\cite[第 15 小节]{IsingScreen} 的 $1/(R\log R)$ 半径比较，这里半径去掉了对数。复压强中必须显式扣掉二次对数项，\cite[第 1 小节]{IsingHeat} 的实二阶导数已经说明原因。}
+
+\bi{On the square tori in \cite[Theorem 1.1]{IsingScreen} one may perturb each bond and site independently, $|u_e|\le c/R$, $|v_x|\le cR^{-15/8}$. Write $N$ for the site count and $L_{ef}$ for the same-temperature zero-field bond covariance on the $16R$ reference torus, using the shortest displacement and both orientations, set to zero if $1+d(e,f)>R$. The finite partition function is nonzero and}
+{还可在\cite[定理 1.1]{IsingScreen} 指定的一列正方周期盒中，对每条键和每个点分别施加不同的复扰动，$|u_e|\le c/R,\ |v_x|\le c R^{-15/8}$。设 $N$ 为点数，$X_e=\sigma_i\sigma_j$，$e_K=p_0'(K)/2$。定义 $L_{ef}$ 为同温零场、边长 $16R$ 的参考环面上的键协方差，基点的最短位移和两个方向均照搬。限制 $1+d(e,f)\le R$，超过时取零。则有限配分函数不为零且}
+\begin{equation}\label{e58:2}
+\left|\log\frac{Z(K+u_e,H+v_x)}{Z(K,H)}
+      -e_K\sum_e u_e-\tfrac12\sum_{e,f}u_e u_f L_{ef}\right|
+       \le C N/R^2 .
+\end{equation}
+\bi{Take the logarithm vanishing at zero perturbation. Use at least five blocks per direction, with $\ell\ge4R$ from \cite[Theorem 1.1]{IsingScreen} at $\epsilon=1/255$. This finite-volume statement assumes divisibility.}
+{对数在扰动为零处取零。每方向的块数可任取至少五，基本块边长 $\ell$ 由 \cite[定理 1.1]{IsingScreen} 的 $\epsilon=1/255$ 给出，可取 $\ell\ge4R$。不要求这一有限体积结论对所有不整除的边长自动成立。}
+
+\end{theorem}
+\section{\bi{Connected regions with buffers}{带有缓冲的连通区域}}\label{se58:2}
+\bi{Use the scaled insertions of Section~\ref{se57:2} with $z_e=u_e/R$, $z_x=v_x/R^{1/8}$ so $|z_\lambda|\le c/R^2$. At markers one, \eqref{e57:10} gives}
+{在实模型的周期盒中，按第\ref{se57:2}节定义 $V_e=R(X_e-e_K)$、$V_x=R^{1/8}\sigma_x$，对应 $z_e=u_e/R$、$z_x=v_x/R^{1/8}$。则 $|z_\lambda|\le c/R^2$。令 $\mathcal A$ 为\eqref{e57:10}，即对所有这些插入作指数生成，再扣掉那个二次型。令每个块的标记变量都为一，恰有}
+\[
+\mathcal A(\mathbf1)=\frac{Z(K+u_e,H+v_x)}{Z(K,H)}
+           \exp\left(-e_K\sum_e u_e-\tfrac12\sum_{e,f}u_eu_f L_{ef}\right).
+\]
+\bi{Join distinct blocks in $\mathcal G$ at periodic block sup distance at most three, giving maximum degree $\Delta\le48$. For each nonempty connected set $A$, enlarge it by one and two block layers to $A^+,A^{++}$. Given the spins outside $A^+$ in the real model, compute \eqref{e57:10} for insertions based in $A$. Keep terms of positive degree in every block of $A$ and sum at markers one, defining $W_A$. It uses only exterior spins adjacent to $A^+$, so it is supported in $A^{++}$ of size at most $25|A|$. If $A^+$ fills the torus use unconditional expectation. The buffer allows \eqref{e57:11}, giving}
+{在块指标上定义图 $\mathcal G$，不同两块的周期最大坐标距离不超过三时相邻。最大度 $\Delta\le48$。对非空连通块集 $A$，令 $A^+$ 为距 $A$ 至多一块的块集，$A^{++}$ 为距 $A$ 至多两块的块集。定义一个函数 $W_A$，只取基点在 $A$ 中的插入，在实模型中给定 $A^+$ 之外的所有自旋作条件期望，按\eqref{e57:10} 提取恰好在 $A$ 的每个块上都有正次数的项并在标记一处求和。其值只依赖 $A^+$ 紧邻的外部自旋，因而支撑在 $A^{++}$，$|A^{++}|\le25|A|$。若 $A^+$ 覆盖全盒，则直接取无条件期望。缓冲距离足以使用\eqref{e57:11}，一致有}
+\begin{equation}\label{e58:3}
+\|W_A\|_\infty\le\mu^{|A|},\qquad
+ \mu=\frac{C'c}{1-C'c}.
+\end{equation}
+\bi{Inclusion-exclusion over zero and one markers proves holomorphy in all perturbations. Shrinking $c$ makes $\mu$ arbitrarily small.}
+{所有函数关于原扰动全纯，可由有限个标记取零或一的包含排除直接得到。$\mu$ 可通过缩小 $c$ 任意减小。}
+
+\bi{Write $\mathcal B$ for all blocks. For $S\subseteq\mathcal B$ let}
+{令 $\mathcal B$ 为所有基本块，对 $S\subseteq\mathcal B$ 写}
+\[
+\Xi_S(\sigma)=\sum_{T\subseteq S}\prod_{A\in\mathrm{Comp}_{\mathcal G}(T)}
+                      W_A(\sigma).
+\]
+\bi{The empty product is one. We claim}
+{取空集的积为一。关键恒等式是}
+\begin{equation}\label{e58:4}
+\mathcal A(\mathbf1)=\mathbb E_{K,H}\Xi_{\mathcal B}.
+\end{equation}
+\bi{Group by the set $T$ of occupied blocks. Distinct components have distance at least four. Nonzero $C_{ij}$ stay in one component, so the matchings of \eqref{e57:6} and the factorials factorize. The enlarged sets $A^+$ are nonadjacent and contain the corresponding spins and bonds. Given the exterior of their union the real interiors are independent. The immediate outer rings are revealed and may overlap. The conditional sum is the product of the $W_A$. Average and sum over $T$ to get \eqref{e58:4}. Finite-volume exponential series converge absolutely.}
+{为证此式，对指数展开的每一项，先固定所有带插入的块组成的集合 $T$。不同分量之间的块距离至少四。任何非零 $C_{ij}$ 的两插入都在同一分量，故\eqref{e57:6} 的部分配对在分量间分解，每块的阶乘亦独立分解。各分量的 $A^+$ 不相邻，插入的自旋和键全部在相应的 $A^+$ 内。条件在这些 $A^+$ 的并以外，内部实模型相互独立。每个 $W_A$ 所需的紧邻外圈都在条件给定的部分，故该组项的条件和是相应 $W_A$ 的乘积。外圈之间可以重叠。求实期望再对 $T$ 求和即得 \eqref{e58:4}。有限体积下原指数级数绝对收敛，全部重排合法。}
+
+\section{\bi{The logarithm as a sum of local interactions}{按支撑分解对数}}\label{se58:3}
+\bi{Hold spins fixed and multiply each $W_A$ by $\lambda^{|A|}$, writing $\Xi_S(\lambda)$, $\Xi_S(0)=1$. There is $\rho>0$ depending only on $\Delta$ such that for $|\lambda|\mu\le\rho$ all $\Xi_S(\lambda)$ are nonzero and for $i\in S$,}
+{此节固定整张图的自旋取值。对每个 $W_A$ 另乘 $\lambda^{|A|}$，相应记为 $\Xi_S(\lambda)$，注意 $\Xi_S(0)=1$。存在只依赖 $\Delta$ 的 $\rho>0$，使 $|\lambda|\mu\le\rho$ 时全部 $\Xi_S(\lambda)$ 非零，且对于 $i\in S$，}
+\begin{equation}\label{e58:5}
+\left|\frac{\Xi_S(\lambda)}{\Xi_{S\setminus\{i\}}(\lambda)}-1\right|\le\frac12,
+ \qquad |\log\Xi_S(\lambda)|\le |S|.
+\end{equation}
+\bi{Induct on $|S|$. When $i$ is occupied let $A$ be its unique component. Write $N[A]$ for its closed graph neighbourhood. Then}
+{对 $|S|$ 归纳。若 $i$ 被占，取其唯一的连通分量 $A$。写 $N[A]$ 表示 $A$ 连同 $\mathcal G$ 内邻点的并。则}
+\[
+\Xi_S=\Xi_{S\setminus\{i\}}+
+ \sum_{\substack{i\in A\subseteq S\\A\bi{\text{ connected}}{\text{ 连通}}}}
+       \lambda^{|A|} W_A\,\Xi_{S\setminus N[A]} .
+\]
+\bi{By induction, deleting one site at a time bounds the last $\Xi$ divided by $\Xi_{S\setminus\{i\}}$ by $2^{(\Delta+1)|A|}$ in modulus. At most $D_0^s$ connected sets of size $s$ contain $i$, with $D_0=(\Delta+1)^2$, since a depth-first traversal of a spanning tree in $2(s-1)$ steps specifies the visited set. Choose $\rho$ with $\sum_{s\ge1}(D_0 2^{\Delta+1}\rho)^s<1/2$. Each ratio then has a logarithm of modulus at most $\log 2$ near one. Add these with branches matched at zero to obtain \eqref{e58:5}.}
+{由更小集合的归纳结论，将最后一个 $\Xi$ 除以 $\Xi_{S\setminus\{i\}}$，逐点删除的比值模至多 $2^{(\Delta+1)|A|}$。含指定点的大小 $s$ 连通集数至多 $D_0^s$，可取 $D_0=(\Delta+1)^2$，沿任何生成树从该点出发深度优先往返恰需 $2(s-1)$ 步，访问集合即原集合。取 $\rho$ 使 $\sum_{s\ge1}(D_0 2^{\Delta+1}\rho)^s<1/2$ 即可。再逐个取上述比值在一附近的对数，每项模至多 $\log 2$，在 $\lambda=0$ 匹配分支，得 \eqref{e58:5}。}
+
+\bi{For nonempty $A$ invert over subsets,}
+{对非空 $A$ 作子集反演，}
+\[
+f_A(\lambda)=\sum_{T\subseteq A}(-1)^{|A|-|T|}\log\Xi_T(\lambda).
+\]
+\bi{For disconnected $A$ this vanishes because $\Xi_T$ factors over the components of $A$, so each logarithmic summand omits at least one component. At zero $f_A$ vanishes to order at least $|A|$. Indeed each surviving monomial in the formal logarithm must cover $A$ by the union of its sets, contributing at least $|A|$ powers of $\lambda$ even with repeated sets. Apply \eqref{e58:5} and the maximum principle after dividing by $\lambda^{|A|}$. For $\mu<\rho$,}
+{若 $A$ 不连通，则 $f_A=0$，因为 $\Xi_T$ 按 $A$ 的各分量相乘，对数相加，每项至少遗漏一整个分量。$f_A$ 在零点有至少 $|A|$ 阶零点。确实，在 $\log(1+(\Xi_T-1))$ 的形式幂级数中，每个单项式用到的若干块集的并必须覆盖 $A$ 才不被反演消掉，相应的 $\lambda$ 总次数至少是 $|A|$。这也适用于同一块集多次出现。由 \eqref{e58:5} 和最大模原理，当 $\mu<\rho$ 时}
+\[
+\|f_A(1)\|_\infty\le |A|2^{|A|}(\mu/\rho)^{|A|}
+                   \le(4\mu/\rho)^{|A|}.
+\]
+\bi{Thus $\Xi_\mathcal B=\exp(\sum_A f_A(1))$ with each term supported on $A^{++}$. Take $B=17/16$. For any prescribed $\varepsilon>0$ choose $c$ small enough to get}
+{故 $\Xi_\mathcal B=\exp(\sum_A f_A(1))$，每个函数支撑在 $A^{++}$。令 $B=17/16$，对任意预定 $\varepsilon>0$，取 $c$ 足够小便有}
+\begin{equation}\label{e58:6}
+\sup_{i\in\mathcal B}\sum_{A:\ i\in A^{++}}
+ B^{|A^{++}|}\|f_A(1)\|_\infty
+ \le25\sum_{s\ge1}(4D_0B^{25}\mu/\rho)^s\le\varepsilon .
+\end{equation}
+\bi{This argument held at fixed spins. Nonvanishing after averaging in \eqref{e58:4} remains to be proved.}
+{这一步只做了固定自旋构型下的代数。仍须证明 \eqref{e58:4} 的实期望不为零。}
+
+\section{\bi{The real model under small many-body perturbations}{实模型受小多体相互作用扰动时的非零性}}\label{se58:4}
+\bi{Suppose the real model satisfies \cite[Eq.~(1.1)]{IsingScreen} with error at most $1/255$, allowing arbitrary whole-block pins. Give finitely many complex functions $g_j$ on block sets $J_j$. After pinning, keep only free blocks in each support, extracting constants of empty support. Assume}
+{设实模型满足\cite[式 (1.1)]{IsingScreen}，误差至多 $1/255$。允许任意完整块的自旋已指定。给有限族复函数 $g_j$，各自支撑在块集 $J_j$ 上。固定一些块后，支撑只保留还自由的块，空支撑的函数先作为常数因子提出。设}
+\begin{equation}\label{e58:7}
+\sup_i\sum_{j:\ i\in J_j} B^{|J_j|}\|g_j\|_\infty\le\varepsilon,
+ \qquad B=17/16,\qquad e^{9\varepsilon}-1\le 1/256 .
+\end{equation}
+\bi{Then $\mathbb E\exp(\sum_jg_j)\ne0$ and each normalized one-block marginal has norm at most $B$. Condition \eqref{e58:7} persists under further whole-block pins and removal of arbitrary interactions.}
+{则 $\mathbb E\exp(\sum_jg_j)\ne0$，并且归一化后任何单块复边缘的绝对值和至多 $B$。给定更多整块自旋及删除任意一批作用后，\eqref{e58:7} 仍成立。}
+
+\bi{Induct strongly on the number of free blocks, starting from none. Let $U$ contain the target $T$ and the free neighbours in the first ring, at most nine blocks altogether. Let $S$ consist of at most sixteen free blocks in the second ring. Split the sum into $G_{\rm in}+G_{\rm out}$ according as $J_j$ touches $U$ or not. Inner interactions may reach arbitrarily far. Write $\xi$ for the free exterior of $U$, $\tau$ for its restriction to $S$. The conditional law in $U$ under the real model depends only on $\tau$. Write $p_\tau$ for the target law, $p_*$ for its plus-ring version and $a_0$ for the all-plus target. By \cite[Theorem 1.1 and Section 10]{IsingScreen} and FKG likelihood monotonicity,}
+{按自由块数强归纳。空系统显然。取目标块 $T$，$U$ 为目标及周围一层的至多九个自由块，$S$ 为再外一层的至多十六个自由块。按 $J_j$ 是否接触 $U$ 将总和写成 $G_{\rm in}+G_{\rm out}$。内作用可伸到任意远。令 $\xi$ 表示 $U$ 外全部自由自旋，$\tau$ 为其在 $S$ 的限制。原实模型中给定 $\xi$ 后，$U$ 的条件律只依赖 $\tau$。记目标的实条件概率向量为 $p_\tau$，$p_*$ 为全正外圈的实条件向量，$a_0$ 为目标全正构型。由 \cite[定理 1.1 和第 10 小节]{IsingScreen} 和 FKG 似然比单调性，}
+\[
+r_\tau=\frac{p_*(a_0)}{p_\tau(a_0)},\qquad
+ 1\le r_\tau\le256/255,\qquad r_\tau p_\tau\ge p_*
+\]
+\bi{entrywise. With empty ring the ratio is one. Set}
+{逐项成立。外圈为空时比为一。设}
+\[
+C_*=\mathbb E[\mathbf1_{\{\sigma_T=a_0\}}e^{G_{\rm out}}],
+ \qquad
+ \nu(\xi)=\frac{\mathbb E[\mathbf1_{\{\sigma_T=a_0,\,\sigma_{U^c}=\xi\}}e^{G_{\rm out}}]}{C_*}.
+\]
+\bi{Pinning the target plus leaves fewer free blocks and preserves the induction hypothesis with the outer interactions, so $C_*\ne0$. Here $U^c$ refers only to remaining free exterior blocks. For any $l$ exterior blocks the corresponding joint marginal of $\nu$ has norm at most $B^l$ by sequential pinning, nonvanishing and backward summation of absolute values. Use this only on the required blocks.}
+{钉正目标后已少了一个自由块，保留外作用符合归纳假设，故 $C_*\ne0$。此处 $U^c$ 只指剩余外部自由块。对任意 $l$ 个外部整块，$\nu$ 在这些块的联合边缘范数至多 $B^l$。这是按顺序给它们赋值，用每一步的非零性与归纳单块界，再逆序求绝对值和得到。\textbf{不对全部外部同时使用这个界。}}
+
+\bi{Put}
+{令}
+\[
+d_\xi(a)=\mathbb E[\mathbf1_{\{\sigma_T=a\}}e^{G_{\rm in}}\mid\xi],\qquad
+ D(a)=\sum_\xi\nu(\xi)r_\tau d_\xi(a).
+\]
+\bi{Expanding the real conditional law yields}
+{展开实条件期望得到}
+\[
+D(a)=\frac{p_*(a_0)}{C_*}
+        \mathbb E[\mathbf1_{\{\sigma_T=a\}}e^{G_{\rm in}+G_{\rm out}}].
+\]
+\bi{First replace $d_\xi$ by $p_\tau$. Since $\sum\nu=1$ and $\|r_\tau p_\tau-p_*\|_1=r_\tau-1$, this gives a vector within $B^{16}/255$ of $p_*$. Expand $e^{G_{\rm in}}-1$. For each ordered list $j_1,\ldots,j_m$, $m\ge1$, inserting $\prod g_{j_i}$ into the inner conditional kernel gives a vector of norm at most $\prod\|g_{j_i}\|_\infty$. As a function of $\xi$ it depends only on}
+{先把 $d_\xi$ 换成 $p_\tau$。因 $\sum\nu=1$、$\|r_\tau p_\tau-p_*\|_1=r_\tau-1$，所得向量距 $p_*$ 至多 $B^{16}/255$。接着展开 $e^{G_{\rm in}}-1$。对每个 $m\ge1$ 的有序指标列 $j_1,\ldots,j_m$，将内条件核乘上 $\prod g_{j_i}$ 后得到的向量范数至多 $\prod\|g_{j_i}\|_\infty$。该向量作为 $\xi$ 的函数只依赖}
+\[
+S\ \cup\ \bigcup_{h=1}^m(J_{j_h}\setminus U).
+\]
+\bi{Sum out the other variables first and use the joint marginal bound on this union. Including $r_\tau$, all orders together cost at most}
+{因此可先把其余变量求和，再用上述联合边缘界。计入 $r_\tau$ 后，各阶总贡献至多}
+\[
+\begin{aligned}
+ \frac{256}{255} B^{16}\sum_{m\ge1}\frac1{m!}
+ \left(\sum_{j:\ J_j\cap U\ne\emptyset} B^{|J_j|}\|g_j\|_\infty\right)^m
+ &\le\frac{256}{255} B^{16}(e^{9\varepsilon}-1)\\
+ &\le B^{16}/255 .
+ \end{aligned}
+\]
+\bi{Hence $\|D-p_*\|_1\le2B^{16}/255<1/33$. Its sum is nonzero, with norm after normalization at most $(1+1/33)/(1-1/33)=17/16$. This closes the induction. Compared with \cite[Section 10]{IsingScreen}, the extra cost of each interaction comes only from the exterior blocks on which it depends.}
+{于是 $\|D-p_*\|_1\le 2B^{16}/255<1/33$。向量总和非零，归一化后绝对值和至多 $(1+1/33)/(1-1/33)=17/16$，归纳闭合。与\cite[第 10 小节]{IsingScreen}相比，新的一步是每个多体项只消耗实际读到的外部块对应的范数因子。}
+
+\bi{Apply the same statement to $tg_j$, $0\le t\le1$. With no empty supports and $n_{\rm b}$ blocks,}
+{对 $0\le t\le1$ 同样应用于 $t g_j$。若无空支撑且基本块总数为 $n_{\rm b}$，则}
+\[
+\left|\frac{d}{dt}\log\mathbb E e^{t\sum g_j}\right|
+  =\left|\sum_j\left\langle g_j\right\rangle_t\right|
+  \le\sum_j B^{|J_j|}\|g_j\|_\infty\le n_{\rm b}\varepsilon .
+\]
+\bi{Sum \eqref{e58:7} over blocks for the last step. Even a constant may be assigned a prescribed nonempty support. Take $g_j=f_A(1)$, $J_j=A^{++}$ using \eqref{e58:6}. Thus \eqref{e58:4} is nonzero and its logarithm has modulus at most $n_{\rm b}\varepsilon$. The integral in $t$ is continuous and zero at zero perturbation, so agrees with the holomorphic log on the open polydisk. Since $n_{\rm b}=N/\ell^2$, this proves \eqref{e58:2}.}
+{最后一个不等式可用 \eqref{e58:7} 对所有基本块求和。实际使用中即使某个 $g_j$ 为常数，也可按预先给定的非空支撑 $J_j$ 计。由 \eqref{e58:6} 取 $g_j=f_A(1)$、$J_j=A^{++}$，得 \eqref{e58:4} 非零，且其对数模至多 $n_{\rm b}\varepsilon$。所有分支取扰动为零时的值零。一方面通过 $t$ 积分得到的值连续，另一方面整个扰动开双圆盘内配分函数非零，因而与该全纯分支相同。由于 $n_{\rm b}=N/\ell^2$，得到 \eqref{e58:2}。}
+
+\section{\bi{Holomorphic pressure and the scaling limit}{全纯压强及其标度极限}}\label{se58:5}
+\bi{For constant perturbations $u_e=u$, $v_x=v$, translation and rotation invariance give}
+{对均匀 $u_e=u$、$v_x=v$，按平移及旋转对称性，}
+\[
+\frac1N\sum_{e,f}L_{ef}=2\sum_f L_{e_0f}
+                  =p_{16R,0}''(K)+O(1)
+                  =\frac8\pi\log R+O(1).
+\]
+\bi{Fix horizontal $e_0$. The omitted tail on the reference torus has $O(R^2)$ terms each bounded by $C/R^2$. Use \cite[Section 3]{IsingHeat} with $16R|K-K_c|$ bounded for the last estimate. The linear coefficient per site is $2e_K$. Divide \eqref{e58:2} by $N$ and absorb the $O(u^2)$ error for finite-volume \eqref{e58:1}. Send the block counts to infinity at fixed $K,H$. Local boundedness, the real thermodynamic limit and uniqueness in each variable give the holomorphic limit. Reduce $c$ by a factor of two for closed disks.}
+{$e_0$ 是固定的水平键。第一步误差来自被截去的参考环面远尾，共 $O(R^2)$ 项，每项至多 $C/R^2$。第二步见\cite[第 3 小节]{IsingHeat}，$16R|K-K_c|$ 有界。线性项为 $2e_K u$。所以 \eqref{e58:2} 除以 $N$ 后给出 \eqref{e58:1} 的有限盒形式，$O(1)$ 系数乘 $u^2$ 可以吸收。固定 $K,H$ 取组成周期盒的块数趋于无穷。由一致局部有界性、实参数热力学极限及逐变量唯一性定理，获得 \eqref{e58:1} 的全纯极限。先给半径留一倍余量再缩小 $c$ 即可取到闭双圆盘。}
+
+\bi{Set $L=H^{-8/15}$, $R=\lceil L\rceil$. In \eqref{e58:1} take $K=K_c$, $u=x/L$, $v=(y-1)H$. Then $p_0'(K_c)=\sqrt2$ and $p(K_c,H)-p(K_c,0)=O(L^{-2})$ by integrating \cite[Eq.~(7.1)]{IsingCrossover} over $0\le y\le1$. Since $\log R-\log L$ is bounded, for some $b>0$}
+{令 $L=H^{-8/15}$，$R=\lceil L\rceil$。直接在 \eqref{e58:1} 取实基点 $K=K_c$，$u=x/L,\ v=(y-1)H$。有 $p_0'(K_c)=\sqrt2$，且 $p(K_c,H)-p(K_c,0)=O(L^{-2})$，后者由\cite[式 (7.1)]{IsingCrossover} 在 $0\le y\le1$ 积分。因 $\log R-\log L$ 有界，存在 $b>0$ 使}
+\[
+G_L(x,y)=L^2\left[p(K_c+x/L,yL^{-15/8})-p(K_c,0)-\sqrt2 x/L\right]
+             -\frac4\pi x^2\log L
+\]
+\bi{forms a uniformly bounded holomorphic family on $|x|<b$, $|y-1|<b$. Real convergence on a small rectangle \cite[Sections 6--10]{IsingCrossover}, normality and uniqueness twice give compact convergence throughout the bidisk. Therefore $\Psi(x)=\lim_{L\to\infty}G_L(x,1)$ is analytic also at zero. This only uses the real scaling limit, before taking high differences or proving convergence of its derivatives.}
+{在 $|x|<b,\ |y-1|<b$ 上构成与 $L$ 无关的一致有界全纯函数族。由\cite[第 6--10 小节]{IsingCrossover}在小实矩形上的极限，正规族和两次一元唯一性定理给出整个双圆盘内紧一致收敛。因此 $\Psi(x)=\lim_{L\to\infty}G_L(x,1)$ 在 $x=0$ 也解析。这里用不到高阶差分论证或逐阶温度界，不存在以标度函数解析性为前提的循环。}
+
+\bi{Cauchy's formula in \eqref{e58:1} gives for $j+k\ge1$}
+{若把 \eqref{e58:1} 中的常数重新记为 $C,c$，对于 $j+k\ge1$，可直接由 Cauchy 公式得}
+\begin{equation}\label{e58:8}
+\left|\frac{\partial_K^j\partial_H^k p(K,H)}{j!k!}
+    -p_0'(K)\mathbf1_{(j,k)=(1,0)}
+    -\frac4\pi\log R\,\mathbf1_{(j,k)=(2,0)}\right|
+ \le C R^{-2}(R/c)^j (R^{15/8}/c)^k .
+\end{equation}
+\bi{In particular $|\Psi^{(j)}(0)|/j!\le C_1 b_0^{-j}$ for some $b_0>0$. For $|x|<b_0$,}
+{特别有某个 $b_0>0$、$C_1$ 使 $|\Psi^{(j)}(0)|/j!\le C_1 b_0^{-j}$，$|x|<b_0$ 时}
+\begin{equation}\label{e58:9}
+\boxed{\quad
+ \begin{gathered}\Psi(x)=\Psi(0)+A_E x+\tfrac12 B_E x^2+
+                \sum_{j=3}^\infty\frac{A_j}{j!}x^j ,\\
+ |\bi{\text{remainder}}{\text{余项}}_m|\le C_1\frac{(|x|/b_0)^{m+1}}{1-|x|/b_0}\quad(m\ge2).\end{gathered}
+ \quad}
+\end{equation}
+\bi{Here $A_E,B_E$ come from \cite[Eq.~(5.1)]{IsingHeat} and $A_j$ from \cite[Eq.~(4.1)]{IsingCrossover}. The analyticity argument does not require their numerical values.}
+{$A_E,B_E$ 由 \cite[式 (5.1)]{IsingHeat}，$A_j$ 由 \cite[式 (4.1)]{IsingCrossover}。若仅要得到解析性，并不需要先从积分算出这些常数。}
+
+\section{\bi{Scope and related work}{前例与范围}}\label{se58:6}
+\bi{For local analyticity at a fixed nonzero real field see \cite[Theorem 1.3 and Corollary 1.4]{Ott}. We need a radius $cH^{8/15}$ as the field vanishes and a bound on the pressure after subtraction. For the field-theory expansion at zero thermal variable see \cite[Section 3.3]{FZ}, and for the conversion of scaling fields see \cite{MDBB}. This local argument neither identifies the closest singularity nor establishes global extended analyticity.}
+{\cite[定理 1.3 和推论 1.4]{Ott}给出了固定实非零场时的局部解析性。这里需要的是场趋零时仍有 $cH^{8/15}$ 的复温度半径，并控制扣掉二次对数项后的压强。\cite[第 3.3 小节]{FZ}在场论约定下讨论非零磁场时热变量在原点的解析性。\cite{MDBB}讨论格点变量和标度变量的换算。这些工作是解析性及级数形式的物理先例。本文的局部结论不等于确定最近奇点的位置，也没有证明整套复平面扩展解析猜想或场论与格点的全部归一化等价。}
+
+\bi{The constants $a,b_0,c$ are existential. They do not determine a practical truncation at general temperature and field.}
+{这里的 $a,b_0,c$ 只规定存在性，尚不足以在一般温度和外场下指定数值截断。}

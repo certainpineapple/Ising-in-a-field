@@ -41,6 +41,7 @@ Research manuscripts for independent review. Each paper contains its own assumpt
 | How do pinned blocks affect a complex bond perturbation near criticality? | Whole-block comparison, a mixed-boundary energy estimate and a zero-free polydisk for independent bonds and fields. | [English](output/pdf/screen-en.pdf) · [中文](output/pdf/screen-zh.pdf) | [TeX](paper/screen/main.tex) |
 | How does a weak field cut off the logarithmic heat singularity? | A uniform bounded remainder, a subtracted integral at criticality and fixed-order mixed responses. | [English](output/pdf/heat-en.pdf) · [中文](output/pdf/heat-zh.pdf) | [TeX](paper/heat/main.tex) |
 | What fixes the joint thermal and magnetic scaling limit? | Fixed-order cumulant integrals and a unique crossover pressure from zero-field moments, including mixed derivatives on compact sets. | [English](output/pdf/crossover-en.pdf) · [中文](output/pdf/crossover-zh.pdf) | [TeX](paper/crossover/main.tex) |
+| How large a complex temperature disk survives in a weak field? | Quadratic subtraction gives a radius of order $H^{8/15}$ and an analytic expansion of the crossover function at zero. | [English](output/pdf/disk-en.pdf) · [中文](output/pdf/disk-zh.pdf) | [TeX](paper/disk/main.tex) |
 
 The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The verification guide describes the scope of the other calculations.
 

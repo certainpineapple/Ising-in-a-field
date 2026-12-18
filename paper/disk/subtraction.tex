@@ -1,0 +1,235 @@
+\section{\bi{Counting labelled insertions at all orders}{任意阶的点集计数}}\label{se57:1}
+\bi{Tile the plane square lattice or a square torus by blocks of side $\ell$, with integer $R\ge2$, $R\le\ell\le C_0R$ and at least five blocks per torus direction. Use sup distance $d$, periodic on the torus. Assign $n_B\ge0$ labels to each block, with finite $k=\sum_B n_B$. The base $x_i$ of each label ranges over its assigned block with repetitions allowed. Put}
+{设 $R\ge2$ 为整数，平面正方格或正方环面以边长 $\ell$ 的方块平铺，$R\le\ell\le C_0 R$，环面每方向至少五块。用 $d$ 表示最大坐标距离，周期情形取周期距离。在每个块 $B$ 指定 $n_B\ge0$ 个标号，$k=\sum_B n_B$ 有限。每个标号 $i$ 的基点 $x_i$ 可以在指定块任取，允许重合。记}
+\[
+\begin{gathered}
+ w_{ij}=1+d(x_i,x_j),\qquad
+ a_i=\min(R,\min_{j\ne i} w_{ij}),\\
+ D_{ij}=\min(R,\min_{u\in\{i,j\},\,v\notin\{i,j\}}w_{uv}),\qquad
+ \eta_{ij}=\min(1,w_{ij}/D_{ij}),\\
+ m_B=\sum_{B':\,d_{\rm block}(B',B)\le1} n_{B'} .
+ \end{gathered}
+\]
+\bi{Empty minima are infinite. Block distance also uses the sup norm, and $m_B$ includes $B$. Fix $0<\theta\le1/2$ and define}
+{空集的最小值取正无穷。$m_B$ 包含本块。块指标的距离也是最大坐标距离。给定 $0<\theta\le 1/2$，令}
+\[
+W(\mathbf x)=\prod_{i=1}^k\frac{R}{a_i}
+        \prod_{i<j}\eta_{ij}^{\theta}.
+\]
+\begin{lemma}\label{ds:count}
+\bi{There exists $C$ depending only on $C_0,\theta$ such that}
+{存在只依赖 $C_0,\theta$ 的 $C$ 使}
+\begin{equation}\label{e57:1}
+\boxed{\quad R^{-2k}\!\sum_{x_i\in B_i} W(\mathbf x)
+       \le C^k\prod_{B:n_B>0}m_B^{n_B/2} .\quad}
+\end{equation}
+\end{lemma}
+\bi{Sum all labels independently over their assigned blocks $B_i$. Only strict mutual nearest pairs with $w_{ij}<R$ can have $\eta_{ij}<1$. Such pairs are disjoint.}
+{这里 $B_i$ 是第 $i$ 个标号的块，左侧按所有标号独立求和。第二个乘积中小于一的因子只出现在一对点互为严格最近邻且距离小于 $R$ 时。这样的点对互不重叠。}
+
+\subsection{\bi{A random order for one-sided distances}{借随机顺序将距离换成单向距离}}\label{se57:1.1}
+\bi{In occupied blocks put $\rho_B=R/\sqrt{m_B}$, possibly below one. For a uniform random permutation $\pi$ let $b_i$ be the smallest $w$ to a predecessor, capped at $R$. Put $p=2-\theta<2$. We claim}
+{为每个有标号的块置 $\rho_B=R/\sqrt{m_B}$，允许 $\rho_B<1$。取所有标号的均匀随机排列 $\pi$，令 $b_i$ 为 $R$ 和所有排在 $i$ 之前的点到它的 $w$ 距离的最小值。取 $p=2-\theta<2$。要证}
+\begin{equation}\label{e57:2}
+\sum_i \log^+(\rho_{B_i}/a_i)
+ -\theta\sum_{i<j}\log(1/\eta_{ij})
+ \ \le\ p\,\mathbb E_\pi\sum_i\log^+(2\rho_{B_i}/b_i).
+\end{equation}
+\bi{Write $\log^+(t)=\max(0,\log t)$. At $1\le r<R$ join pairs with $w_{ij}\le r$. In integration against $dr/r$ the first sum counts labels with neighbours and $r\le\rho_{B_i}$. Each subtracted log measures exactly the scales $[w_{ij},D_{ij})$ at which the pair is a component, with empty intervals contributing zero.}
+{$\log^+(t)=\max(0,\log t)$。在半径 $1\le r<R$ 时只连接 $w_{ij}\le r$ 的边。左侧第一项按 $dr/r$ 积分的被积量，是有邻点且 $r\le\rho_{B_i}$ 的标号数。第二项中每一对的对数恰是它们自成二元连通分量时的 $dr/r$ 测度，因为所需区间是 $[w_{ij},D_{ij})$，为空时取零。}
+
+\bi{For each label counted in the first sum proceed as follows.}
+{对每个计入第一项的点作比较。}
+
+\begin{itemize}
+\item
+\bi{If the component is a pair, allocate $\theta/2$ of the subtraction to each counted label. The other label precedes it with probability $1/2$, so $1-\theta/2=p/2\le p\Pr(b_i\le2r)$.}
+{若所属分量只有两个点，分给此点 $\theta/2$ 的扣除额。两点中只有一个计入时仍足够。另一点早于它的概率为 $1/2$，故剩余 $1-\theta/2=p/2$ 不超过 $p\,\Pr(b_i\le2r)$。}
+
+\item
+\bi{In a larger component at least two other labels lie within two steps and hence within $w$-distance $2r$. At least one precedes $i$ with probability $2/3$ for two specified labels. Thus $1\le2p/3\le p\Pr(b_i\le2r)$.}
+{若分量至少有三个点，沿至多两步可见至少两个不同的其他标号。三角不等式使它们的 $w$ 距离都至多 $2r$。至少一个早于当前标号的概率为 $2/3$，故 $1\le 2p/3\le p\,\Pr(b_i\le2r)$。}
+
+\end{itemize}
+\bi{Count labels even at coincident positions. Integration bounded on the right by $\log^+(2\rho_{B_i}/b_i)$ gives \eqref{e57:2}. Since $R/a_i\le\sqrt{m_{B_i}}\max(1,\rho_{B_i}/a_i)$, Jensen gives}
+{这两个判断在坐标重合时仍按标号计数。积分，并把右侧从 $1$ 到 $\rho_{B_i}$ 的积分以上界 $\log^+(2\rho_{B_i}/b_i)$ 代替，得 \eqref{e57:2}。由 $R/a_i\le\sqrt{m_{B_i}}\max(1,\rho_{B_i}/a_i)$ 和 Jensen，}
+\begin{equation}\label{e57:3}
+W(\mathbf x)\le
+ \prod_B m_B^{n_B/2}\ \mathbb E_\pi
+ \prod_i\max(1,2\rho_{B_i}/b_i)^p .
+\end{equation}
+\bi{Omit unoccupied blocks in products, with $0^0=1$.}
+{所有只涉及非空块的乘积省略空块，约定 $0^0=1$。}
+
+\subsection{\bi{Position sums and partial pairings}{逐点求和和配对数}}\label{se57:1.2}
+\bi{Fix an order and the earlier positions. If $b_i=R$ the factor is at most $2^p$. Otherwise the nearest predecessor is in the same or a neighbouring block. Hence}
+{固定顺序和早于 $i$ 的位置。用 $\rho_B\le R$，若 $b_i=R$，因子至多 $2^p$。否则最近的早到点只可能在本块或相邻八块。于是}
+\[
+\sum_{x_i\in B_i}\max(1,2\rho_{B_i}/b_i)^p
+ \le 2^p\ell^2+
+ C\sum_{\substack{j\prec_\pi i\\d_{\rm block}(B_j,B_i)\le1}}
+   \sum_{1\le u\le 2\rho_{B_i}}u\,(2\rho_{B_i}/u)^p
+ \le C_p(\ell^2+m_{B_i}\rho_{B_i}^2)\le C'R^2 .
+\]
+\bi{Each distance shell has at most $Cu$ sites and $p<2$ controls the radial sum. Sum in reverse order and average over permutations for \eqref{e57:1}.}
+{每个距离层的格点数至多 $Cu$，$p<2$ 保证径向求和。按排列倒序依次求和，再对排列平均，便得 \eqref{e57:1}。}
+
+\bi{Consider partial matchings using edges $w_{ij}\le R$. Orient each from the endpoint with smaller $m_{B_i}$, breaking ties by label. Each start has at most $m_{B_i}$ partner choices. For a feasible start set $S$, any one realization gives}
+{还需计算标号的部分配对数。只许 $w_{ij}\le R$ 的边入选，每个点至多配一个伙伴。给每条边按 $m_{B_i}$ 较小的端点为起点，同值按标号打破平局。每个起点可选伙伴数至多 $m_{B_i}$。先选起点子集。为严格利用方向，可以按各个可行的起点子集 $S$ 计数。只要它有一个实现，取该实现就有}
+\[
+\prod_{i\in S} m_{B_i}
+ \le \prod_{\{i,j\}\bi{\text{ matched}}{\text{ 配对}}}\sqrt{m_{B_i}m_{B_j}}
+ \le \prod_B m_B^{n_B/2}.
+\]
+\bi{Thus at most $2^k\prod_B m_B^{n_B/2}$ partial matchings occur. Combining with \eqref{e57:1} and dividing by the block factorials gives}
+{故所有部分配对的数量最多是 $2^k\prod_B m_B^{n_B/2}$。与 \eqref{e57:1} 相乘后，恰有}
+\begin{equation}\label{e57:4}
+\prod_{B:n_B>0}\frac{m_B^{n_B}}{n_B!}
+       \le \exp\left(\sum_{B:n_B>0}m_B\right)\le e^{9k}.
+\end{equation}
+\bi{The exponential constant uses local occupancies. A global $k$ per partner would lose volume control.}
+{式 \eqref{e57:4} 保留了指数级常数。只按全局 $k$ 估计每个点可选的伙伴，在大体积时不足以得到后面的结论。}
+
+\bi{Compare the continuum nearest-neighbour estimate \cite[Lemma 3.10]{JSW}. In two dimensions inverse power one per point already gives a logarithm at a pair collision without $\eta$. Here subtraction supplies a gain at that endpoint and the count tracks each block.}
+{连续区域的近邻距离负幂积分可参照 \cite[引理 3.10]{JSW}。二维中若负幂恰为一且没有 $\eta$ 因子，仅两个点重合附近就会有对数发散。式 \eqref{e57:1} 需要在这个端点利用相减产生的增益，并且分别跟踪每个块的占用数。}
+
+\section{\bi{Centering and the quadratic subtraction}{中心化变量与所扣二次项}}\label{se57:2}
+\bi{Use nearest-neighbour Ising spins $\sigma_i=\pm1$ on the square lattice with weight $\exp(K\sum_{e=ij}\sigma_i\sigma_j+H\sum_v\sigma_v)$. Let $p$ denote thermodynamic pressure per site and $p_0(K)=p(K,0)$, $K_c=\tfrac12\log(1+\sqrt2)$.}
+{在正方格上取 $\sigma_i=\pm1$，权重为 $\exp(K\sum_{e=ij}\sigma_i\sigma_j+H\sum_v\sigma_v)$，对最近邻键求和。令 $p$ 为每点对数配分函数的热力学极限，$p_0(K)=p(K,0)$，$K_c=\tfrac12\log(1+\sqrt2)$。}
+\bi{Let $H>0$ be small, $R=\lceil H^{-8/15}\rceil$, $K$ real with $|K-K_c|\le a/R$, $a$ small enough for \cite[Theorem 1.1 and Eq.~(12.1)]{IsingScreen}. Work on a large square torus with uniform real field, possibly conditioning on distant spins. Require complete boxes of radius $R$ about each insertion, with the same internal coupling and field. Each label represents the rightward or upward bond from its base, or the spin there. Write}
+{令 $H>0$ 足够小，$R=\lceil H^{-8/15}\rceil$，$K$ 实且 $|K-K_c|\le a/R$。取 $a>0$ 足够小使\cite[定理 1.1 与式 (12.1)]{IsingScreen} 的估计成立。以下期望可取大正方环面上的均匀实场模型，也可条件在更远的任意固定自旋上，只要求所有插入基点周围半径 $R$ 的方盒完整、内部耦合和实场相同。每个标号另有三种类型，分别为从基点出发的水平键、竖直键和该点的自旋。记}
+\[
+X_e=\sigma_i\sigma_j,\qquad e_K=\tfrac12 p_0'(K),\qquad
+ V_e=R(X_e-e_K),\qquad V_v=R^{1/8}\sigma_v .
+\]
+\bi{Repetitions are allowed. For bond labels with $w_{ij}\le R$ set}
+{同一条键或同一个点允许出现多次。对两个键标号且 $w_{ij}\le R$，设}
+\[
+C_{ij}=R^2\operatorname{Cov}^{\rm tor}_{16R,K,0}(X_{e_i},X_{e_j}) .
+\]
+\bi{Use the shortest displacement and the same orientations on a zero-field torus of side $16R$ at the same $K$. Otherwise set $C_{ij}=0$. By \cite[Section 2.1]{IsingHeat},}
+{右侧在零场、同一个实温度、边长 $16R$ 的参考环面中计算，用两基点的短位移和各自方向定位。其他情形 $C_{ij}=0$。由\cite[第 2.1 小节]{IsingHeat}，}
+\begin{equation}\label{e57:5}
+|C_{ij}|\le C R^2/w_{ij}^2.
+\end{equation}
+\bi{For any list of insertions define}
+{对一列插入定义多项式}
+\begin{equation}\label{e57:6}
+\mathcal W(V_1,\ldots,V_k)=
+ \sum_{P}\ \prod_{\{i,j\}\in P}(-C_{ij})\,
+                 \prod_{i\notin V(P)}V_i ,
+\end{equation}
+\bi{Sum over partial matchings $P$ with endpoint set $V(P)$. The empty product is one. This is the coefficient identity from subtracting a deterministic quadratic form in an exponential generating function. No Gaussian law is assumed.}
+{其中 $P$ 遍历所有部分配对，$V(P)$ 为其端点集。取空配对和空插入时按通常约定。式 \eqref{e57:6} 是在指数生成函数中减去一个确定二次型得到的系数恒等式，不需要自旋场服从高斯分布。}
+
+\begin{lemma}\label{ds:sub}
+\bi{For some $0<\theta\le1/2$ and constant $C$, uniformly in order, positions and allowed boundaries,}
+{存在 $0<\theta\le1/2$ 和常数 $C$，使所有阶数、位置和上述边界一致满足}
+\begin{equation}\label{e57:7}
+\boxed{\qquad
+ |\mathbb E\mathcal W(V_1,\ldots,V_k)|
+       \le C^k \prod_B m_B^{n_B/2}\ W(\mathbf x).
+ \qquad}
+\end{equation}
+\end{lemma}
+\bi{Conditioning below is in the real model. Constants in the exponential bound must be independent of boundary, $R$ and order.}
+{下面的条件化只使用实模型。指数级常数不能依赖边界、$R$ 或插入个数。}
+
+\section{\bi{Simultaneous subtraction on isolated pairs}{对真正孤立的二元组同时相减}}\label{se57:3}
+\subsection{\bi{Local estimates for singles and pairs}{单点与双点的局部界}}\label{se57:3.1}
+\bi{Call a pair isolated if $w=w_{ij}<2^{-16}D_{ij}$ and put $d=D_{ij}$. These pairs are disjoint and $a_i=a_j=w$. At the first base take a box of radius $\lfloor d/16\rfloor$ containing both possible bonds. For remaining labels with $a_i\ge32$ take individual boxes of radius $\lfloor a_i/16\rfloor$. The boxes are nonadjacent since one plus the distance between centres dominates both scales, each at least 32. Unboxed labels and their possible bond ends remain outside. All boxes are in the real-field region.}
+{称 $w=w_{ij}<2^{-16}D_{ij}$ 的标号对为孤立对，记 $d=D_{ij}$。它们互不重叠，且 $a_i=a_j=w$。在第一个基点取半径 $\lfloor d/16\rfloor$ 的方盒，包含两条可能出现的键。其余标号若 $a_i\ge32$，各在基点取半径 $\lfloor a_i/16\rfloor$ 的盒。不同盒之间不相邻。事实上任意两组第一基点的 $1+$ 距离同时不小于两组分别使用的尺度，且取盒的尺度至少为 32。未取盒的标号与其可能的另一键端均留在外部。所有这些盒都在规定的实场区域内。}
+
+\bi{Given the exterior, internal laws are independent. Use \cite[Eq.~(12.1) and Section 9]{IsingScreen} for a central bond and the plus-boundary and GHS estimates for a spin. With a complete box of radius $s\le R$,}
+{给定全部盒以外的自旋。盒内条件分布独立。对于单个标号，\cite[式 (12.1) 和第 9 小节]{IsingScreen} 给出温度键的条件均值界，其中全正边界与 GHS 估计给出自旋条件均值界。具体地，在中心有完整半径 $s\le R$ 的盒时，}
+\begin{equation}\label{e57:8}
+|\mathbb E_{\tau,H}(X_e-e_K)|\le C/s,\qquad
+ |\mathbb E_{\tau,H}\sigma_v|\le C s^{-1/8}.
+\end{equation}
+\bi{For the spin use minus boundary at zero field below and plus boundary with an additional $CHs^{7/4}$ above. Unmatched single labels contribute at most $CR/a_i$, using absolute values for unboxed labels. A lone surviving label of an isolated pair contributes at most $CR/d$ using radius a small fraction of $d$.}
+{第二式的负向由全负边界、零场及单调性控制，正向用全正边界再加 $CHs^{7/4}$。因此单独标号若未被配走，条件均值绝对值至多 $C R/a_i$。未取盒的直接用变量的模亦有此界。孤立对中若只余一个未被配走，以 $s$ 为 $d$ 的固定小比例即有 $C R/d$ 的界。}
+
+\bi{For a complete isolated pair we need, for every boundary $\tau$,}
+{对完整孤立对，还需在任意外边界 $\tau$ 下证明}
+\begin{equation}\label{e57:9}
+\left|\mathbb E_{\tau,H}(V_iV_j)-C_{ij}\right|
+       \le C (R/w)^2(w/d)^\theta .
+\end{equation}
+\bi{If either label is a spin then $C_{ij}=0$. For $w\ge32$ condition outside boxes of radius $\lfloor w/8\rfloor$ about both bases. Independence and \eqref{e57:8} bound the conditional product by $C(R/w)^{1+1/8}$, with exponent $1/4$ for two spins. Use bounded spins for smaller $w$. As $w\le d\le R$ this gives \eqref{e57:9} for $\theta\le7/8$.}
+{当至少一项是自旋时，$C_{ij}=0$。若 $w\ge32$，在各基点取半径 $\lfloor w/8\rfloor$ 的两个小盒，条件化后用独立性与 \eqref{e57:8}，两项之积至多 $C(R/w)^{1+1/8}$。若都是自旋，实际指数仅为 $1/4$。小 $w$ 直接用变量有界。因为 $w\le d\le R$，这些估计都给出 \eqref{e57:9}，只需 $\theta\le7/8$。}
+
+\subsection{\bi{Subtraction for two bonds}{两条键的相减}}\label{se57:3.2}
+\bi{For two bonds write $Y_e=X_e-e_K$. In the pair box of Section~\ref{se57:3.1} compare $\mathbb E_{\tau,H}Y_iY_j$ with $\mathbb E_0 Y_iY_j$ on the reference torus. When $w\ge32$ condition outside the two boxes of radii $\lfloor w/8\rfloor$. The product becomes a product of ring functions of norm $C/w$ by \eqref{e57:8}. Removing the field in each small box at fixed ring costs at most $CHw^{7/8}$ per function by \cite[Eq.~(12.1)]{IsingScreen}. Thus the product changes by at most}
+{设两项都是键。记 $Y_e=X_e-e_K$。仍取第\ref{se57:3.1}节孤立对的大盒，条件在外部 $\tau$。以下比较大盒中的 $\mathbb E_{\tau,H}Y_iY_j$ 和参考环面的 $\mathbb E_0 Y_iY_j$。若 $w\ge32$，在两个半径 $\lfloor w/8\rfloor$ 的小盒外取条件期望，两项乘积变成两个紧邻外圈的函数乘积。由 \eqref{e57:8} 及\cite[式 (12.1)]{IsingScreen}，函数的模均至多 $C/w$，保持外圈取值不变把小盒场清零后，各自最多改变 $CHw^{7/8}$。所以乘积的改变至多}
+\[
+Cw^{-2}(w/R)^{15/8}.
+\]
+\bi{For $w<32$ keep the original bounded product, including repeated bonds. In either case it remains to compare the same function of norm at most $C/w^2$ inside radius $3w$.}
+{当 $w<32$ 时不做此步，直接在原图保留有界乘积，也包括两条相同的键。两种情形待比较的都是半径 $3w$ 内的同一个函数，模至多 $C/w^2$。}
+
+\bi{Choose $t=\lfloor\sqrt{wd}/4\rfloor$. The intermediate box of radius $t$ lies inside the pair box with room outside radius $3w$. Given the exterior, removing its field costs $CHt^{15/8}$ in total variation by \cite[Section 14]{IsingScreen}. Compare the resulting zero-field law inside $3w$ to the reference torus. By \cite[Eq.~(2.1)]{IsingScreen} and dual blocking in separated annuli this costs $C(w/t)^\alpha$, $\alpha>0$. Compare each boundary to the same reference before averaging. Hence}
+{取 $t=\lfloor\sqrt{wd}/4\rfloor$。半径 $t$ 的中盒完整位于该孤立对的大盒内，并在半径 $3w$ 以外留有缓冲。给定中盒外自旋，在盒内去场的总变差代价至多 $CHt^{15/8}$，见\cite[第 14 小节]{IsingScreen}的指数矩论证。再将中盒零场系统的半径 $3w$ 内边缘与参考零场环面比较。由\cite[式 (2.1)]{IsingScreen} 和各分离方环的对偶阻断，任意外边界下的总变差代价至多 $C(w/t)^\alpha$，$\alpha>0$。先对每个固定外边界和同一参考比较，再求实概率平均。故}
+\[
+|\mathbb E_{\tau,H}Y_iY_j-\mathbb E_0Y_iY_j|
+ \le C w^{-2}\left[(w/R)^{15/8}+Ht^{15/8}+(w/t)^\alpha\right]
+ \le C w^{-2}(w/d)^{\min(15/16,\alpha/2)}.
+\]
+\bi{Each reference $Y$ has mean at most $C/R$ in modulus by \cite[Section 12]{IsingScreen}, so subtracting the product of means costs $C/R^2$. Multiply by $R^2$ to get \eqref{e57:9} with $\theta=\min(1/2,\alpha/2)$.}
+{还要减去参考的均值乘积。两条参考键的 $Y$ 均值各由 \cite[第 12 小节]{IsingScreen} 至多 $C/R$，故这一项至多 $C/R^2$。乘回 $R^2$，得到 \eqref{e57:9}，统一取 $\theta=\min(1/2,\alpha/2)>0$ 即可。}
+
+\subsection{\bi{Combining the gains}{同时使用各对的增益}}\label{se57:3.3}
+\bi{Group \eqref{e57:6} by the matching $P'$ left after removing all edges internal to isolated pairs. For fixed $P'$ sum the internal options on every untouched isolated pair to get $V_iV_j-C_{ij}$, valid also when $C_{ij}=0$. Other unmatched labels give individual variables. Conditioning on the exterior of all boxes in Section~\ref{se57:3.1} now gives \eqref{e57:9} simultaneously on all untouched pairs. Use \eqref{e57:8} for lone survivors.}
+{将 \eqref{e57:6} 的配对按\textbf{去掉所有孤立对内部的配边}后剩下的部分配对 $P'$ 分组。固定 $P'$。凡孤立对中两个端点都未被 $P'$ 触及的，对内部可选或不选这条边求和，恰给因子 $V_iV_j-C_{ij}$。若 $C_{ij}=0$，同一等式仍成立。其他未被 $P'$ 匹配的点给单个 $V_i$。所以在给定第\ref{se57:3.1}节的全部盒外自旋后，每个未被触及的孤立对都同时得到 \eqref{e57:9} 的因子。只有一个端点未被触及的，按 \eqref{e57:8} 取单点界。}
+
+\bi{For any edge of $P'$ use \eqref{e57:5} in the form}
+{对 $P'$ 中任一条配边，由 \eqref{e57:5} 有}
+\[
+|C_{iv}|\le C\frac{R}{a_i}\frac{R}{a_v}
+                    \frac{a_i}{w_{iv}}\frac{a_v}{w_{iv}} .
+\]
+\bi{Both last factors are at most one. If $i$ belongs to an isolated pair $\{i,j\}$, then $v\ne j$, hence $a_i/w_{iv}\le w_{ij}/D_{ij}$. Each touched isolated pair obtains at least one required gain. For an edge joining two such pairs the two endpoints pay separately.}
+{最后两个因子均不超过一。若 $i$ 属于孤立对 $\{i,j\}$，必有 $v\ne j$，故 $a_i/w_{iv}\le w_{ij}/D_{ij}$。于是每个被外部配边触及的孤立对至少有一次所需的增益。若一条配边接触两个不同的孤立对，其两个端点的因子分别供给各自的一次增益。没有将同一因子重复使用。}
+
+\bi{For each fixed $P'$ this bounds the absolute conditional mean by}
+{因此每个固定 $P'$ 的条件期望绝对值都至多}
+\[
+C^k\prod_i(R/a_i)\prod_{\{i,j\}\bi{\text{ isolated}}{\text{ 孤立}}}\eta_{ij}^\theta .
+\]
+\bi{The remaining pairs with $\eta_{ij}<1$ are disjoint and have $\eta_{ij}\ge2^{-16}$. Include them by increasing $C$ by a fixed factor. Average over the boundary and apply the matching count in Section~\ref{se57:1.2} for \eqref{e57:7}. All internal subtractions precede absolute values.}
+{其他满足 $\eta_{ij}<1$ 的对互不重叠且 $\eta_{ij}\ge2^{-16}$，补入它们只需将 $C$ 增大一个固定倍数。对边界求平均，再用第\ref{se57:1.2}节的配对数估计即得 \eqref{e57:7}。这里在求模之前已经完成所有孤立对内部的相减。若对 \eqref{e57:6} 的每项先取模，这个结论就会丢掉关键的小距离幂次。}
+
+\section{\bi{Coefficients at fixed block occupancies}{固定一批方块后的指数系数}}\label{se57:4}
+\bi{Give bonds and sites complex weights $|z_\lambda|\le\delta/R^2$. In a finite union of blocks mark each insertion by $u_{B(\lambda)}$ for its base block. Define}
+{令 $z_\lambda$ 表示每条键或每个点的复权，满足 $|z_\lambda|\le\delta/R^2$。令 $B(\lambda)$ 是其基点所在块。对一批有限块的并，设 $u_B$ 是标记该块插入个数的形式变量，考虑}
+\begin{equation}\label{e57:10}
+\mathcal A(\mathbf u)=
+ \mathbb E\exp\left(\sum_\lambda u_{B(\lambda)}z_\lambda V_\lambda
+   -\frac12\sum_{\lambda,\lambda'}
+       u_{B(\lambda)}u_{B(\lambda')}z_\lambda z_{\lambda'} C_{\lambda\lambda'}\right).
+\end{equation}
+\bi{Include all ordered pairs, allowing identical labels. Set unused markers to zero. Exterior pins are allowed with a complete buffer of at least $R$ sites around the selected blocks. The coefficient $[\prod u_B^{n_B}]\mathcal A$ is}
+{第二项含所有有序对，允许两标签相同。此处凡未列入所选块的标记都置为零。外部可以固定，但所有所选块外仍须保留至少 $R$ 格的完整缓冲。按各标号在各块内求和，$[\prod u_B^{n_B}]\mathcal A$ 是}
+\[
+\frac1{\prod_B n_B!}
+ \sum_{\lambda_i:\ B(\lambda_i)=B_i}\left(\prod_i z_{\lambda_i}\right)
+          \mathbb E\mathcal W(V_{\lambda_1},\ldots,V_{\lambda_k}) .
+\]
+\bi{The factor $1/2$ cancels the two orders of each paired edge. Labels stay distinct even for identical physical insertions. Use \eqref{e57:1}, \eqref{e57:4} and \eqref{e57:7} with at most $3^k$ type choices to get}
+{把指数中的线性项和二次项分别展开即可核对这个公式。二次项的 $1/2$ 消掉每条配边的两种顺序。即使物理标签有重复，标号仍不同。代入 \eqref{e57:1}、\eqref{e57:4}、\eqref{e57:7}，每基点三种标签至多给出 $3^k$，得到}
+\begin{equation}\label{e57:11}
+\boxed{\quad
+ \left|\left[\prod u_B^{n_B}\right]\mathcal A\right|
+ \le (C\delta)^k\prod_B \frac{m_B^{n_B}}{n_B!}
+ \le (C'\delta)^k .\quad}
+\end{equation}
+\bi{This even bounds the position sum with absolute values on each $\mathbb E\mathcal W$. Summing the terms with exact nonempty support $A$ at markers one thus costs at most}
+{甚至对每一项中的 $\mathbb E\mathcal W$ 先取绝对值再求位置和也成立。给定非空块集合 $A$，只保留恰在 $A$ 上每块至少插入一次的项，然后取 $u=1$，总绝对值至多}
+\[
+\left[\frac{C'\delta}{1-C'\delta}\right]^{|A|}
+ \quad(C'\delta<1).
+\]
+\bi{The estimate is for $|\mathbb E\mathcal W|$. Taking the modulus before conditional summation would lose the cancellation.}
+{注意 \eqref{e57:7} 控制的是 $|\mathbb E\mathcal W|$，不能换成 $\mathbb E|\mathcal W|$。式 \eqref{e57:11} 必须在相减并对内部求条件期望之后再取绝对值。}
+
+\bi{Only a uniform real background with $0\le HR^{15/8}\le C_1$, $|K-K_c|R\le a$ was needed. This permits $H=0$ and an independently chosen integer $R$. Product rectangles with both side lengths in $[R,C_0R]$ also work since Section~\ref{se57:1.2} uses only a nine-block cover and the area bound $C_0^2R^2$. We still require a buffer. We next control the dependence between regions.}
+{上述系数估计实际只用到实背景场在内部恒定、$0\le H R^{15/8}\le C_1$ 及 $|K-K_c|R\le a$，因而包括实背景 $H=0$ 和另行选取的整数 $R$。规则分块也可换成沿两个坐标轴各自分段，段长均在 $[R,C_0 R]$ 内的直积矩形块。第\ref{se57:1.2}节只用到九块覆盖、块内格点数至多 $C_0^2R^2$。这仍是带缓冲的区域结论。大系统的非零性还需控制各区域在实模型下的关联，下文证明。}
