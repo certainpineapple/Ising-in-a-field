@@ -1,0 +1,77 @@
+\section{\bi{A second directional norm}{第二种方向长度确实存在}}\label{se79:5}
+\bi{Put $B(z)=B(0,z)$. For each $v\in\R^2$ the limit}
+{记 $B(z)=B(0,z)$。对任一 $v\in\mathbb R^2$，}
+\[
+\zeta(v)=-\lim_{m\to\infty}m^{-1}\log B(\lfloor mv\rfloor)
+\]
+\bi{exists and defines a norm. More precisely,}
+{存在，且为范数。更具体地，}
+\begin{equation}\label{e79:9}
+\xi(v)+c|v|_1\le\zeta(v)\le2\xi(v),\qquad
+ B(z)\le C(1+|z|_1)^C e^{-\zeta(z)} .
+\end{equation}
+\bi{We work directly with complete components in \eqref{e79:8}. Insertion can join a component to the ghost, so invoking insertion tolerance here would require additional justification.}
+{不直接使用一般渗流的插入容许性。增加一条边有可能把原来的分量接到虚点。下面从 \eqref{e79:8} 中的\textbf{完整分量}出发构造正权候选。}
+
+\bi{For general percolation results under insertion and mixing hypotheses see \cite{OttPerc}.}
+{在插入容许性与混合条件下的一般渗流结果见\cite{OttPerc}。}
+\bi{\textbf{Joining components.} For disjoint $W_1,W_2$,}
+{\textbf{拼接费用。} 两个不交的点集 $W_1,W_2$ 有}
+\[
+D(W_1\cup W_2)\ge D(W_1)D(W_2),\qquad
+ D(W)=2^{|W|}(Z_{G-W}/Z_G)^2 .
+\]
+\bi{To delete $W_2$, first remove incident bonds and divide by isolated site factors. If $W_1$ was already deleted, remaining spin correlations are smaller by GKS and missing bonds cost nothing further. Thus the conditional ratio is no smaller. Each additional one-site deletion ratio is bounded below. Join disjoint components by a lattice path of positive even edges, preserving parity. In \eqref{e79:8} the cost is a fixed factor per step and an additional $1/2$ per merger. If path and blocks are prescribed and interiors disjoint, cutting restores all inputs uniquely. A shortest path with all edges positive even gives $B(z)\ge e^{-C(r+1)}$. Moreover,}
+{在给定背景上删去 $W_2$，可以先关掉所有接触它的键，再除以孤点配分函数。若已经删过 $W_1$，现有边的自旋相关由 GKS 只减不增，少掉的边不再付费。因此条件删点比不小于原删点比。每多删一个点的比值有统一正下界。用一条格路把不交分量相接，每条桥边取正偶，保持无源。由 \eqref{e79:8}，每步至多损失一个固定倍数，每次并合还要计一次因子 $1/2$。若桥接路线和分块位置已知且除端点外不碰原图，切断桥可唯一恢复各幅图。沿一条长 $r$ 的最短路全取正偶，得到 $B(z)\ge e^{-C(r+1)}$。另有}
+\[
+|\log B(z+e)-\log B(z)|\le C\qquad (|e|_1=1).
+\]
+\bi{Keep the component if it already contains the new site. Otherwise add that site and a prescribed even edge. Each result has at most two preimages. Apply also in reverse.}
+{确实，若新点已经在分量上则保持原图，否则加一条指定正偶边和新点。每个输出至多两份原像。反向同理。}
+
+\bi{\textbf{Selecting a repeatable strip.} For nonzero integral $z$ write $n=|z|_1$. By the volume tail for \eqref{e79:8} take $D_0$ so that components of size at most $D_0 n$ retain weight at least $B(z)/2$. Every site set $W$ contains $0,z$. Take}
+{\textbf{选择可重复的条带。} 固定非零整数向量 $z$，记 $n=|z|_1$。用 \eqref{e79:8} 的体积尾取常数 $D_0$，保留大小至多 $D_0 n$ 的分量，权至少 $B(z)/2$。每一幅的点集 $W$ 都含 $0,z$。令}
+\[
+P=\operatorname{conv}(W)-\operatorname{conv}(W)+[-2,2]^2 .
+\]
+\bi{The positive ray along $z$ reaches the boundary at $\lambda z$ with $\lambda\ge1$. Take an incident edge and its outer normal $f$, breaking ties deterministically. Its two ends have representations}
+{从零沿 $z$ 的射线在 $\lambda z$ 达到凸多边形边界，$\lambda\ge1$。选包含该点的一条边和外法向 $f$。若是顶点，按给定规则选其相邻边之一。边的两端可写成}
+\[
+d_\pm=A_\pm-B_\pm+h_\pm,\qquad
+ f\cdot A_\pm=\max_W f\cdot w,\quad f\cdot B_\pm=\min_W f\cdot w,\quad
+ f\cdot h_\pm=2|f|_1 .
+\]
+\bi{Here $A_\pm,B_\pm\in W$ and $h_\pm$ are corners of the small square. The supporting face is the sum of the three faces, so take their respective extreme points along the edge. All listed lattice coordinates are $O(n)$ and the normal is fixed by the ends and orientation. Group by these data. Some group has total weight $b\ge B(z)/[C(1+n)^C]$. Its components are in one strip with specified entrance and exit points on opposite sides, and $f\cdot z>0$.}
+{其中 $A_\pm,B_\pm\in W$，$h_\pm$ 为小方形的角。因为支撑面是三个支撑面的和，沿边方向分别取端点即可。所有这些整点的坐标为 $O(n)$，$f$ 从两端之差和朝向可以确定。按所列资料分组，选一组总权为 $b\ge B(z)/[C(1+n)^C]$。组内所有分量都位于同一条带，两侧各有指定的出入口点。$f\cdot z>0$。}
+
+\bi{\textbf{Balancing the displacements.} Write $\lambda z=\theta d_++(1-\theta)d_-$, $0\le\theta\le1$. Choose arbitrary components of this same group, translating the entrance $B_\pm$ of each to the current start, with plus chosen when $\lfloor i\theta\rfloor-\lfloor(i-1)\theta\rfloor=1$. From the exit $A_\pm$ use $h_\pm$ to reach the next entrance. The length-four bridge lies strictly between the strips except at its ends. For a zero normal coordinate, take one positive projection step, the zero projection steps, then the last positive one. Strips advance strictly in projection so components and bridges can be recovered. After $j$ copies the displacement is $j\lambda z+O(n)$ with exact projection along $f$. The same holds for partial sequences.}
+{\textbf{平衡两种位移。} 令 $\lambda z=\theta d_++(1-\theta)d_-$，$0\le\theta\le1$。逐份取上述同一组的任意图，把第 $i$ 份的入口 $B_\pm$ 平移到当前起点，按 $\lfloor i\theta\rfloor-\lfloor(i-1)\theta\rfloor$ 选正负。出口为 $A_\pm$，用 $h_\pm$ 走到下一个入口。桥长四，除端点外严格在两条带之间。若 $f$ 有一个坐标为零，先沿非零方向走一步，夹入零投影的步子，最后再走一步。各条带按 $f$ 严格前进，故图和桥都可恢复。$j$ 份后位移为 $j\lambda z+O(n)$，且沿 $f$ 的投影没有误差。部分位移也满足同一界。}
+
+\bi{To reach $Nz$ take $j=\lfloor N/\lambda\rfloor$. After the last bridge finish with a path of length $O_z(1)$, taking nonnegative projections first so as to stay outside the last component. Positive even edges can merge if this path meets the final bridge, whose position is fixed. The joining bound gives}
+{给目标 $Nz$，取 $j=\lfloor N/\lambda\rfloor$。最后一座桥后向目标补一条长度 $O_z(1)$ 的路，先走非负投影步再走负投影步，始终可留在最后一份原图之外。若补路碰到末桥，则允许合并正偶边，因位置确定，仍可按条带恢复原图。由拼接费用，}
+\[
+B(Nz)\ge e^{-C_z}\,(c_2 b)^j ,
+ \qquad
+ \limsup_{N\to\infty}\frac{-\log B(Nz)}N
+ \le\frac{-\log(c_2b)}{\lambda}
+ \le-\log B(z)+C\log(2+n).
+\]
+\bi{Take $0<c_2<1$. Apply this to $z=kv$ with $v$ a nonzero integer vector. The one-step log bound extends from multiples of $kv$ to all multiples of $v$. Divide by $k$ and let it tend to infinity along a liminf sequence. The limsup cannot exceed the liminf. This proves existence in integer directions and the polynomial upper bound in \eqref{e79:9}. The same step estimate gives the rational and real continuous homogeneous extension.}
+{这里 $0<c_2<1$。现在取 $z=kv$，$v$ 是固定非零整数向量。利用一步对数差界将 $kv$ 的倍数扩展到 $v$ 的全部倍数。除以 $k$ 后，令 $k\to\infty$ 并沿下极限取子列，即有上极限不大于下极限。由此得所有整方向极限和 \eqref{e79:9} 的多项式上界。再由同一差界得有理及实方向的连续齐次延拓。}
+
+\bi{\textbf{Triangle inequality.} For nonparallel integer $v,w$ and $\epsilon>0$ choose sufficiently large fixed grouping lengths. The construction gives families from zero to $Nv$ in a strip of fixed width about the segment and total weight at least $e^{-N(\zeta(v)+\epsilon)-C_\epsilon}$, and similarly for $w$. The width may depend on $\epsilon,v,w$, independently of $N$. End the first segment $lv$ earlier and start the next $lw$ later. A fixed large $l$ makes their truncated strips disjoint. Join near the corner by a fixed path of length $O_\epsilon(1)$, retaining existing edges and assigning positive even state to missing ones. Outside the path each original edge belongs to a unique strip. On it there are only boundedly many original choices. The original components were disjoint, so the cost is a constant factor. Taking rates and sending $\epsilon\downarrow0$ gives $\zeta(v+w)\le\zeta(v)+\zeta(w)$. Parallel directions follow by symmetry, nonnegativity and homogeneity. Use continuity for all directions and \eqref{e79:1} for the norm comparisons of \eqref{e79:9}.}
+{\textbf{三角不等式。} 对两个不平行的整方向 $v,w$，给定任意 $\epsilon>0$，分别取充分大的固定分组长度 $k$。上面的构造给从零到 $Nv$ 的分量族，其全部点在该线段的固定宽度带中，总权至少 $e^{-N(\zeta(v)+\epsilon)-C_\epsilon}$，第二段同理。宽度可以依赖 $\epsilon,v,w$，与 $N$ 无关。把第一段终点提前 $l v$，第二段起点推后 $l w$，取大而固定的 $l$，使两条截短的带互不相交。在拐角附近以长度 $O_\epsilon(1)$ 的固定格路连接原端点，已有活动边保持原状，缺的边取正偶。若桥碰到原图，桥外由两条带唯一分配，桥上的原选择至多有常数种。原图仍不交，故总损失只有常数倍。取 $N$ 的指数率再令 $\epsilon\downarrow0$，得到 $\zeta(v+w)\le\zeta(v)+\zeta(w)$。平行情形用偶性、非负性和齐次性。连续性给出所有方向。由 \eqref{e79:1} 得到 \eqref{e79:9} 的两项范数比较。}
+
+\section{\bi{Checking the conditional moments}{条件矩的有限核验}}\label{se79:6}
+\bi{The program \path{ghost_check.py} computes $B$ both from absent, positive even and odd edge states and by recursion on induced graphs using spin sums. It also checks the law of $S$ and the conditional connection probability in $O$. For opposite sites of a four-cycle, $q=e^{-2K}=1/2,\ X=e^{-2H}$, the results are}
+{程序 \path{ghost_check.py} 分别按未占、正偶、奇三种边状态枚举，以及用诱导子图自旋求和递归，两次计算 $B$。另外核对 $S$ 的分布和给定 $V$ 时 $O$ 中的连通概率。取四点环对径点与 $q=e^{-2K}=1/2,\ X=e^{-2H}$，得到}
+\[
+\begin{array}{c|ccc}
+ X& U & B &\Cov(I_x,I_y)\\\hline
+ 1&9/41&81/1681&0\\
+ 1/2&5/49&85/3969&10820/194481\\
+ 1/3&37665/954529&7425/954529&35137234080/911125611841
+\end{array}
+\]
+\bi{The zero-field row tests only finite identities. There $V$ is the full graph deterministically, so $B=U^2$.}
+{零场行仅检验有限恒等式，此时 $V$ 确定为全图，故 $B=U^2$。}

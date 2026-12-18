@@ -1,0 +1,116 @@
+\section{\bi{Two orientations of the square torus}{方形与斜方形的共同记号}}\label{se80:1}
+\bi{Fix $K,H>0$ and orthogonal periods of equal length with directions $a,b$ as below. Let $T$ have periods $ma,mb$. Let $R$ double the second, $D$ have periods $m(a+b),m(a-b)$ and $C$ double both. Use these letters also for partition functions. Write $N=m^2|\det(a,b)|$ and denote the respective pressures by $t,r,g,t'$. Set}
+{固定 $K,H>0$，令 $a,b$ 为正交等长的两个周期方向。只考虑下表两种情况。$T$ 是以 $ma,mb$ 为周期的基环面。$R$ 将第二个周期加倍，$D$ 的周期为 $m(a+b),m(a-b)$，$C$ 将两个基周期都加倍。字母也用作相应配分函数。$N=m^2|\det(a,b)|$。对应的每点压强写作 $t,r,g,t'$。定义}
+\[
+\begin{gathered}L_m=(2r+g-t)/2,\qquad
+ \Psi(s,t)=\xi(sa+tb),\quad \mu=\Psi(1,0),\quad \lambda=\Psi(1,1),\\
+ \qquad
+ S=\min_{0\le s\le1/2}\{s\lambda+2\Psi(1-s,s)\}.\end{gathered}
+\]
+\bi{With $\tau=\xi(1,0)$ and $\kappa=\xi(1,1)$ these choices are}
+{记 $\tau=\xi(1,0)$、$\kappa=\xi(1,1)$，取下表两组周期方向。}
+
+\[
+\begin{array}{cc|cccc}
+ a&b&\mu&\lambda&S&L_m\\\hline
+ (1,0)&(0,1)&\tau&\kappa&S_*&C_m\\
+ (1,1)&(1,-1)&\kappa&2\tau&\widehat S&\widehat C_m
+\end{array}
+\]
+\bi{In both cases $\mu<\lambda<S<2\mu$. In the second row one can put $x=2s$. Write}
+{两者均有 $\mu<\lambda<S<2\mu$。后一行用 $x=2s$。记}
+\[
+X_T=R/T^2,\quad Y_T=D/T^2,\quad Z_D=C/D^2,\qquad
+ {\cal R}=1-2X_T^2-Y_T^2+2Y_T^2 Z_D .
+\]
+\bi{The four-replica expansion in \cite{IsingBranches} identifies $\mathcal R$ as the probability of two linearly independent binary tests. We will need the lower exponential rate from its theorem on the two squares,}
+{由\cite{IsingBranches}的四副本展开，$\mathcal R$ 是两个二元检验线性独立的概率。我们要用其中两种正方形的误差定理给出的指数下界，}
+\begin{equation}\label{e80:1}
+p-L_m=\frac{\mathcal R}{8N}+O(e^{-2\mu m+o(m)})
+              =e^{-Sm+o(m)}.
+\end{equation}
+\bi{For clarity, the $O$ bound in \eqref{e80:1} follows separately from the double-cover estimates proved below. The input about the leading exponential uses the three-source lower bound in the four-replica expansion. It supplies no comparison of derivatives of the two sides.}
+{式\eqref{e80:1}内的 $O$ 界由下文双覆盖估计另行得到。主指数用到四副本展开中三源项的下界。两边的导数仍须逐阶比较。}
+\begin{proposition}\label{prop:positive}
+\bi{At every base field $H_0>0$ there are fixed geometric selection rules, $\delta>0$ and a nonnegative finite sum $\mathcal P_m$ such that at $H=H_0$, for each fixed $j\ge0$,}
+{\textbf{主张。} 对每个基准场 $H_0>0$，存在固定的几何筛选规则、常数 $\delta>0$ 和有限非负和 $\mathcal P_m$，使每个固定整数 $j\ge0$ 在 $H=H_0$ 有}
+\begin{equation}\label{e80:2}
+\boxed{\quad
+ \partial_H^j\left[N(p-L_m)-\mathcal P_m\right],
+ \quad \partial_H^j\left[\mathcal R/8-\mathcal P_m\right]
+       =O_j(e^{-(S+\delta)m}).\quad}
+\end{equation}
+\bi{Both quantities satisfy this bound. One can reduce $\delta$ for a given $j$. The rules are fixed at the base field during differentiation. Each term involves just one winding component and the interaction of its two lifts, avoiding subtraction of comparable leading terms.}
+{逗号分开的两项各自满足同一界。可随 $j$ 缩小 $\delta$。规则一经在基准场选定，求导时保持固定。$\mathcal P_m$ 的每项只涉及一支绕行分量和它的两份提升之间的相互作用，不再包含两个同阶主项的相减。}
+
+\end{proposition}
+\section{\bi{Complete components and positive weights}{完整分量与正项}}\label{se80:2}
+\bi{As in \cite{IsingBranches}, separate two spins by agreement and disagreement. Between disagreements expand $e^{2K\sigma_i\sigma_j}=1+(\cosh 2K-1)+\sigma_i\sigma_j\sinh2K$. The last two terms are active edges and the last one is odd. On each active component $F$ the odd subgraph $\eta_F$ has even degrees. A family of disjoint complete active components with vertex union $B$ has weight}
+{按\cite{IsingBranches}把两份自旋分成同号与分歧点。在分歧点间展开 $e^{2K\sigma_i\sigma_j}=1+(\cosh 2K-1)+\sigma_i\sigma_j\sinh2K$。后两项为活动边，最后一项为奇边。活动分量记为 $F$，奇边子图 $\eta_F$ 在每点偶度。指定一族两两不交的完整活动分量，记顶点并集为 $B$，总权为}
+\begin{equation}\label{e80:3}
+W_G=\prod_F w(F)\,2^{|B|}(Z_{G-B}/Z_G)^2,\qquad
+ w(F)=(\sinh 2K)^{|\eta_F|}(\cosh 2K-1)^{|F\setminus\eta_F|}.
+\end{equation}
+\bi{Here $|F|$ counts active edges. All other components have been summed out. Measure cycle displacements modulo two in units of $ma,mb$. Add the classes in any edge-disjoint cycle decomposition of the odd edges. A target component has total class $11$. Use the same base coordinates on $T$ and $D$, so $D$ periods have image $00$ or $11$.}
+{$|F|$ 在此指活动边数。所有其它分量已经求和。闭路位移以 $ma,mb$ 为单位取模二，奇边的总同调类由任一不交边的分圈求和。称其为 $11$ 的分量为目标分量。$T,D$ 都用同一个基坐标，$D$ 的周期只可能投成 $00,11$。}
+
+\bi{Let $J$ count target components. On $T$ two distinct nonzero binary classes have intersection one and cannot occur on disjoint components. Thus the total odd class is $11$ exactly when $J$ is odd. Write $v,w$ for the respective probabilities on $T,D$. The double-cover characters and binomial expansion give}
+{令 $J$ 为目标分量数。基环面上两个不同的非零二元类交数为一，不可能由两支不交的分量分别承载。因此全图奇边类为 $11$ 恰好是 $J$ 为奇数。记在 $T,D$ 上的这个概率为 $v,w$。由双覆盖字符平均与二项式展开，}
+\begin{equation}\label{e80:4}
+v=\frac{1-2X_T+Y_T}{4},\qquad w=\frac{1-Z_D}2,\qquad
+ \Pr_G(J\equiv1\bmod 2)=\sum_{k\ge1}(-2)^{k-1}\mathbb E_G\binom Jk.
+\end{equation}
+\bi{Indeed, across a seam the double-cover sum divided by the square of the base sum is the expectation of $(-1)$ to the number of crossing odd edges. Interchanging replicas across each seam edge changes the disagreement interaction from $2K$ to $-2K$, leaving all other factors unchanged. Fourier inversion on the two binary coordinates gives $v$, using reflection for the equal test values. On $D$ one binary coordinate distinguishes $11$ from $00$ and its kernel gives $C$.}
+{事实上，双覆盖配分函数除以基图配分函数平方就是奇边跨缝数的奇偶符号期望。在每条接缝边上交换副本，使分歧点间耦合由 $2K$ 变为 $-2K$，其余因子不变。在两个二元坐标上作 Fourier 反演得到 $v$，其中两个相等的检验值由正方形对称性给出。在 $D$ 上只需一个二元坐标便可区分 $11$ 与 $00$，其核给出 $C$。}
+\bi{Each expectation sums \eqref{e80:3} over unordered families of $k$ target components.}
+{每一项期望是 $k$ 支目标分量无序族的 \eqref{e80:3} 之和。}
+
+\bi{Let $\pi:D\to T$ be the double cover. Scale lattice spacing to $1/m$ and measure distances in $\xi$. For small $\epsilon>0$ a family is paired if its full preimage splits into $B^+,B^-$ interchanged by deck translation, each containing one isomorphic lift per component, with intergroup distance greater than $\epsilon$ and every pair of components within a group at distance less than $\epsilon/4$. Use closed edge supports. The last condition is empty for one component. Grouping is unique up to exchange. Paired families on $D$ are the individual groups so obtained and project uniquely to their family on $T$.}
+{用 $\pi:D\to T$ 表示双覆盖。将格距缩至 $1/m$，距离用 $\xi$ 测量。给定小常数 $\epsilon>0$，称一族可配对，若其在 $D$ 的全逆像可分为两组 $B^+,B^-$，各组包含每一支的一个同构提升，换层平移互换两组，组间最小距离大于 $\epsilon$，组内任两支最小距离小于 $\epsilon/4$。距离可用闭边支撑。对一支族，组内要求为空。分组至多相差一次整体换层。$D$ 上的配对族恰是这些组中的一组，投影唯一确定对应的 $T$ 族。}
+
+\bi{For paired families put}
+{对可配对族令}
+\[
+I(B)=\log\frac{Z_D Z_{D-B^+-B^-}}{Z_{D-B^+}Z_{D-B^-}} .
+\]
+\bi{Supermodularity of deletion gives $I\ge0$. A cycle in $T-B$ avoids an odd subgraph of class $11$, hence does not change sheets. Therefore $Z_{D-B^+-B^-}=Z_{T-B}^2$. Both lifts give equal deletion ratios. Substitution into \eqref{e80:3} gives the weight ratio for one lift}
+{删点超模性给 $I\ge0$。$T-B$ 中的闭路与一个 $11$ 奇边集不交，故在 $D$ 上不换层。因而 $Z_{D-B^+-B^-}=Z_{T-B}^2$。两提升删点比相同，直接代入 \eqref{e80:3} 给一份提升的权重比}
+\begin{equation}\label{e80:5}
+W_D/W_T=Y_T^{-1}e^{-I(B)}.
+\end{equation}
+\bi{We use the positive sum}
+{取如下正项和}
+\begin{equation}\label{e80:6}
+ \mathcal P_m=\sum_{B} W_T\,I(B).
+\end{equation}
+\bi{Here $B$ runs over single paired target components on $T$, including edge states, with $|B|\le D_0m$ sites. We choose $D_0$ large.}
+{这里 $B$ 遍历 $T$ 上单支可配对的目标分量，计入边状态，并要求点数 $|B|\le D_0m$，其中 $D_0$ 取充分大。}
+\section{\bi{The cost of even parity on a straight segment}{无源奇偶约束在直线段上的代价}}\label{se80:3}
+\bi{We recall the geometric bounds needed here. For a fixed number of complete components with at most $D_0m$ sites in total, traverse each odd edge once and each other edge twice, at bounded rescaled speed. Along subsequences the rescaled supports have compact limits $E$. Each target limit contains a closed walk of class $11$ and has support length at least $\lambda$. Both base coordinates project onto the full circle, so the integral of the absolute value of each coordinate of the tangent on the support is at least one. By symmetry and convexity $\Psi(x,y)\ge\lambda(|x|+|y|)/2$. Integrating proves the claim without charging repeated traversals twice. The component and joint cost bounds in \cite{IsingBranches} give local upper bounds for the sum of \eqref{e80:3} near $E$ with exponential cost $\ell_\xi(E)$ up to arbitrary losses. Length is the integral of the norm on tangents of the union.}
+{用到的长度估计先列清楚。对总顶点数至多 $D_0m$ 的固定支数完整分量族，按每条奇边走一次、其它边走两次作有界速度的遍历。缩放支撑沿子列有紧极限 $E$。每个目标分量的极限包含一条类为 $11$ 的闭游走，支撑长至少 $\lambda$。确切地说，该游走的两基坐标均投影满单位圆，所以支撑上每个坐标方向的切线全变差至少为一。由对称性和凸性，$\Psi(x,y)\ge \lambda(|x|+|y|)/2$。积分给出下界，无需给重复走过的部分多次计费。按\cite{IsingBranches}的分量代价与联合代价证明，在支撑接近给定 $E$ 的局部上界中，\eqref{e80:3} 的总权可取代价 $\ell_\xi(E)$，任意小的指数损失允许。$\ell_\xi$ 按支撑并集的切线积分计，不对重叠部分重复计费。}
+
+\bi{Suppose we also multiply by a spin covariance in $D$ from near $B^+$ to near $B^-$, allowing incident bonds to weaken to $[0,K]$. Denote a source component in the covariance and its limit by $Y$. The joint cost can be taken to be}
+{若另乘在 $D$ 上从 $B^+$ 的邻域到 $B^-$ 邻域的两点协方差，允许将接触两组的键弱化到 $[0,K]$，协方差展开中的一支带源分量记为 $Y$，也用此字母表示极限。则联合上界可取代价}
+\begin{equation}\label{e80:7}
+\ell_\xi(E)+\ell_\xi(Y\setminus\pi^{-1}E)
+                         \ge\ell_\xi(E\cup\pi Y).
+\end{equation}
+\bi{Here $E$ is on $T$. Choose cutting disks along $E$, then on the part of $Y$ outside $\pi^{-1}E$, keeping weakened bonds near the first part. For components on $D$ alone use their length on $D$.}
+{这一条以 $E$ 在 $T$ 上为约定。在 $E$ 上取切割盘，再在 $Y$ 离开 $\pi^{-1}E$ 的部分取切割盘，弱化键始终留在第一部分附近。若只算 $D$ 上的分量，则用 $D$ 上支撑自身的长度。}
+
+\bi{More precisely, cost $b$ means an upper bound $C_\varepsilon e^{-(b-\varepsilon)m}$ for each $\varepsilon>0$ in a sufficiently small neighborhood of the indicated limits. In the argument of \cite{IsingBranches} finitely many disjoint tangent disks recover all but arbitrarily little of the union length by the density and covering theorems for rectifiable curves. The logarithm of the deletion ratio for two sets differs from the sum by at most a constant times the sum of exponential distance kernels between the sets \cite{IsingRenewal}. Cutting at circles with $O(\sqrt m)$ vertices in their $\sqrt m$ collars therefore costs $e^{o(m)}$, including replacement by plane weights inside. Boundary information has at most $e^{o(m)}$ choices. Summing paths between opposite ends using the planar two-point bound gives the diameter cost. The argument allows a prescribed disjoint disk to be estimated separately, covering the rest up to arbitrarily small loss. For \eqref{e80:7} the disks away from the two lifts can be summed first uniformly in all permitted weakenings.}
+{确切地说，代价 $b$ 指对每个 $\varepsilon>0$，在所述极限的充分小邻域内有上界 $C_\varepsilon e^{-(b-\varepsilon)m}$。\cite{IsingBranches}用可求长曲线的密度与覆盖定理选有限个不交切向盘，使并集长度只损失任意小量。两集合合并的对数删点比与分开值之和，差至多为两集合间指数距离核之和的常数倍\cite{IsingRenewal}。选择 $\sqrt m$ 厚的圆周带内仅有 $O(\sqrt m)$ 个顶点的圆切开，盘内换成平面权一起只损失 $e^{o(m)}$。边界信息也仅有 $e^{o(m)}$ 种。由平面两点界求和对径两端之间的路径，得到直径代价。论证允许单独估计一个指定盘后，在其余部分只损失任意小量。对式\eqref{e80:7}，可先对远离两份提升的盘求和，关于容许的弱化方式一致。}
+\bi{\textbf{Improvement.} Suppose a fixed positive length of support is locally an isolated straight line. A small disk around an interior point has entrances only near its two ends. If the total crossing parity of odd edges is even along this segment, the cost has a strictly positive extra term. Count crossings modulo two at a transverse section of the thin tube, avoiding vertices. Moving the section while the side walls stay clear leaves this value unchanged by even degree. Use the sum over the entire family.}
+{\textbf{加强。} 假定某一段固定正长的支撑在局部是一条孤立直线。取其中一点附近的小盘，两端附近是唯一能进出该盘的位置。若穿过此长段的奇边数为偶，则上述长度代价有严格正余量。奇偶的严格定义是用小盘横断这条管道，在横截线处算穿越的奇边数模二。横截线可以避开格点。凡两侧边界均不碰支撑，变动横截线不改变该数，因为奇边图为偶度。给定一族分量时在全族上求和。}
+
+\bi{Change one cutting disk on this segment. Its limiting radius is $r>0$, away from both branches. For small $\gamma>0$ choose a radius in $[(1-\gamma)rm,rm]$. Restrict the support to the $\rho m$ neighborhood of the line within this disk, taking $\rho$ small after $\gamma$. Since the edge count is $O(D_0m)$, averaging permits at most $C(D_0,r,\gamma)$ crossing edges and $O(\sqrt m)$ sites within $\sqrt m+2$ of the circle simultaneously. Exclude values over four times either average and avoid vertices. Positions and parities have $e^{o(m)}$ choices. Each of the two groups of cuts lies within $C\rho m+O(1)$ of the corresponding diameter end at the chosen radius.}
+{证明如下。只修改上述论证中一个选在此段上的盘。设极限半径为 $r>0$，盘远离两端分支。给定小 $\gamma>0$，在 $[(1-\gamma)rm,rm]$ 选切割半径。限制活动图在直线的 $\rho m$ 邻域，先固定 $\gamma$，再取 $\rho$ 充分小。由总边数 $O(D_0m)$，平均可使跨界活动边数至多常数 $C(D_0,r,\gamma)$，同时使距圆周 $\sqrt m+2$ 内的顶点数为 $O(\sqrt m)$。对两个坏事件各取四倍平均值即可。选半径可避开格点。切口位置与奇偶状态的记录数为 $e^{o(m)}$。两群切口分别距\textbf{所选半径}对应的直径端点至多 $C\rho m+O(1)$。}
+
+\bi{Separate the deletion ratios and return to plane weights inside at cost $e^{o(m)}$. The severed odd edges give an even number of odd sites near each end. Pair them separately at the ends, toggling parity along prescribed paths of total length at most $C(D_0,r,\gamma)\rho m+O(1)$. Retain all touched edges as active, adding missing ones. All interior pieces are now sourceless. Every original interior piece reaches a cut. Join the cuts at each end by short paths. If still disconnected, take representatives at spacing $O(\rho m)$ along the diameter. Each reaches an end along the original graph. Either a path already crosses or two consecutive representatives reach opposite ends and a path of length $O(\rho m+1)$ suffices. Use positive even states on added edges. Two-sided Hausdorff closeness supplies the representatives, moving the end samples inwards a few tube widths. Include isolated cut vertices. If one end has no cut, take a representative within $O(\rho m+1)$ of that end. All representatives reach the other end. Paths are added on the plane after the separation of weights. This gives a connected sourceless component between points within $O(\rho m+1)$ of the two diameter ends.}
+{照上文分离删点比，盘内回到平面，误差 $e^{o(m)}$。切口奇边给盘内的奇点，每端的奇点数均偶。把两端各自的奇点配对，用总长至多 $C(D_0,r,\gamma)\rho m+O(1)$ 的确定格路翻转沿路的奇偶。经过的边一律保留活动状态，原本未选的边也可加入。如此盘内所有分量都无源。每盘内原分量接触切口，沿两群切口旁的短路把各群的切口点合并。若仍未连通，沿直径按 $O(\rho m)$ 间距取代表点。每个代表点沿原图通向某一端。或已有一条横跨的路，或有一对相邻代表点分属两端，补一条长 $O(\rho m+1)$ 的格路即可。补路上的新边均可取正偶。这里用支撑的双向 Hausdorff 逼近，保证每个样点近旁有原图点。切口孤点也一并连接。若某一端没有切口，取距离该端 $O(\rho m+1)$ 的盘内代表点，此时所有代表点均通向另一端，仍得到一条横跨的路。补路在删点比已分离后的整平面上进行。最后得到一个无源连通分量，连接距直径两端各 $O(\rho m+1)$ 的两点。}
+
+\bi{The joining cost, including deletion ratios and multiplicities, is at most $e^{C(D_0,r,\gamma)\rho m+o(m)}$. Outside added paths the edge states are unchanged. Component ordering costs only a fixed factorial and the path endpoints have polynomially many choices at fixed tolerances. By \eqref{e79:8} the sum for this component is at most half the probability of a common cluster avoiding the ghost. By \eqref{e79:1} this improves the ordinary two-point bound by $e^{-crm}$ with $c>0$ fixed first. Take $\gamma$ small enough that the radius loss is below a quarter of the gain and then $\rho$ small enough to absorb the joining cost. Outside the disk use the original cuts with arbitrary small loss. For \eqref{e80:7} only disks off $\pi^{-1}E$ are needed on $Y$, and the two graphs can be estimated separately.}
+{加入这些格路的代价，包括删点比和恢复边状态的重数，在 $e^{C(D_0,r,\gamma)\rho m+o(m)}$ 以内。路外边状态不变，原分量编号至多带来固定阶乘。补路端点只需多项式种记录。按式\eqref{e79:8}，这样的无源完整分量权之和至多为两点不接虚点的同簇概率的一半。由式\eqref{e79:1}，比一般两点上界再多一个因子 $e^{-c r m}$，其中 $c>0$ 可先固定。先缩小 $\gamma$ 使半径损失小于其四分之一，再缩小 $\rho$ 吸收短补路损失。其余支撑仍可在盘外用原切割证明，长度损失也取任意小。故局部代价严格增加。若有 \eqref{e80:7} 的第二支，在 $Y$ 上只需要离开 $\pi^{-1}E$ 的那些盘，仍可保持与选定小盘分开，或分别对两个图估计。}
+
+\bi{The parity test concerns the whole family on the segment. Two disjoint loops may coincide completely after rescaling. In that case support length alone gives no improvement, while the parity test still applies.}
+{这里需要的是同一支撑段上的\textbf{全族}奇偶性。两支互不相交的环在缩放后可以完全重合。此时仅按极限支撑长无法增加代价，上面的偶数检验仍有效。}

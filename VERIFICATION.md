@@ -65,6 +65,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | branches | 38 | 14 |
 | bessel | 26 | 7 |
 | renewal | 60 | 12 |
+| magnetic | 44 | 7 |
 
 ## Further checks by paper
 
@@ -335,6 +336,18 @@ On a two-row box rational deletion increments reassemble the full deletion ratio
 python -B -m unittest discover -s scripts -p "test_renewal.py"
 ~~~
 
+### Double currents and the magnetic error
+
+Check conditional moments, the energy covariance identity and finite log derivatives by rational enumeration and transfer. The weak-field cases check counterexamples to extrapolating eventual signs to small widths.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_ghost.py"
+python -B scripts/ghost_check.py
+python -B scripts/branch_response.py --width 3 4 5
+python -B scripts/branch_response.py --q 2/3 --X 9/10 --width 3 4
+python -B scripts/branch_response.py --X 5/6 --width 3 4
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -358,6 +371,7 @@ python -B -m unittest discover -s scripts -p "test_renewal.py"
 - [三点关联与环面组合的误差指数](output/pdf/branches-zh.pdf)　用有限自旋和复核带源恒等式，复算秩二比值与小宽度反例。
 - [强场下三自旋关联与绕行修正的贝塞尔极限](output/pdf/bessel-zh.pdf)　分别复算环面与平面系数，直接代入外场包住有限迹比值。
 - [关联长度、最低转移能带与有限尺寸修正](output/pdf/renewal-zh.pdf)　精确复算删点增量重组，并核对转移核、动量及平移接缝的迹。
+- [双流与环面压强估计的磁响应](output/pdf/magnetic-zh.pdf)　独立复算条件矩、能量协方差和磁化误差比值，并核对小宽度反号例。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 
