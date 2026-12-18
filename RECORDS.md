@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 129 |
+| Derivation in manuscript / 已收入推导 | 130 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 162 |
+| Pending treatment / 待整理 | 161 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -18,7 +18,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 001 | 二维有场 Ising 模型的带权码张量与条带压强界 | Pending treatment / 待整理 |   |
+| 001 | 二维有场 Ising 模型的带权码张量与条带压强界 | Derivation in manuscript / 已收入推导 | [thm:strip-gap](paper/sections/strip_gap.tex#L25) [eq:strip-sharp](paper/sections/strip_gap.tex#L35) [prop:weighted-code](paper/sections/strip_gap.tex#L145) [eq:entropy-gap](paper/sections/strip_gap.tex#L198) [eq:strip-derivative](paper/sections/strip_gap.tex#L232) [sec:strip-verify](paper/sections/strip_gap.tex#L253) Weighted code min-entropy, nested strip bounds, the first nonzero term and signed interpolation errors. / 带权码最小熵、条带嵌套界、首个非零项及带符号的插值误差。 |
 | 002 | 有场正方晶格 Ising 压强的混合导数能否满足代数关系 | Derivation in manuscript / 已收入推导 | [thm:mixed](paper/sections/mixed_derivatives.tex#L13) [lem:mixed-linear](paper/sections/mixed_derivatives.tex#L25) [eq:mixed-stable](paper/sections/mixed_derivatives.tex#L79) [eq:mixed-truncate](paper/sections/mixed_derivatives.tex#L92) Algebraic independence of isotropic mixed pressure derivatives from the growing area band and logarithmic monodromy. / 用增长的面积带与对数绕行证明各向同性压强混合导数的代数独立性。 |
 | 003 | 带评分的外幂能否给出二维有场 Ising 压强 | Pending treatment / 待整理 |   |
 | 004 | 消去一半自旋后，外幂能否处理相邻格点共享的约束 | Pending treatment / 待整理 |   |

@@ -1,0 +1,299 @@
+\section{\bi{Weighted binary codes and nested strip intervals}{带权二元码与条带嵌套区间}}\label{sec:strip-gap}
+\bi{We need an independent source of pressure intervals for checking
+interpolation in the field and temperature. Use ordinary horizontal
+strips with two choices of boundary fields. For background on
+successive strip differences under a mixing hypothesis see
+\cite[Theorem 7.2]{MarcusPavlov}, and for zero-free regions and local
+calculation see \cite{ShaoShi}. We derive the inequalities below from
+ferromagnetism and one-site ratios.}
+{为独立核验场与温度插值，需要另一种压强区间。取普通水平条带，使用两种边界场。混合性假设下的相邻条带差见\cite[定理 7.2]{MarcusPavlov}，无零区与局部计算的关系见\cite{ShaoShi}。下文从铁磁性与单点比值推出所需不等式。}
+
+\subsection{\bi{The two boundaries}{两种边界}}
+\bi{Let $Z_{n,L}^{a,b}$ be the full partition function for $n$ rows
+of length $L\ge3$, periodic along each row and open across rows.
+Add $a$ to the common field $h\ge0$ in the first row and $b$ in the
+last. At $n=1$ add both. Write}
+{令 $Z_{n,L}^{a,b}$ 为 $n$ 行、行长 $L\ge3$ 的完整配分函数，沿行周期、跨行开放。在公共场 $h\ge0$ 之上为首行加场 $a$，末行加场 $b$。$n=1$ 时两个场都加上。记}
+\[
+ F_n^{a,b}=\lim_{L\to\infty} L^{-1}\log Z_{n,L}^{a,b},\qquad
+ D_n^{a,b}=F_n^{a,b}-F_{n-1}^{a,b}\quad(n\ge2).
+\]
+\bi{The limit exists by the positive column transfer matrix given
+below. Set $L_n=D_n^{K,K}$, $U_n=D_n^{0,K}$, $g_n=U_n-L_n$.}
+{下文的正列转移矩阵保证极限存在。令 $L_n=D_n^{K,K}$、$U_n=D_n^{0,K}$、$g_n=U_n-L_n$。}
+
+\begin{theorem}\label{thm:strip-gap}
+\bi{For every $K>0$, $h\ge0$ and $n\ge2$,}
+{对每个 $K>0$、$h\ge0$ 及 $n\ge2$，}
+\begin{align}
+ L_n\le L_{n+1}&\le p(K,h)\le U_{n+1}\le U_n,\label{eq:strip-nest}\\
+ 0\le g_n&\le \min\left\{\frac{\log((1+X)/(1+qX))}{n-1},
+                  2(1-q)X^n\right\}.\label{eq:strip-coarse}
+\end{align}
+\bi{For $0<X<1$ let $\gamma_n=q^3[q^2(1-q^2)]^{n-1}$. Then}
+{对 $0<X<1$ 令 $\gamma_n=q^3[q^2(1-q^2)]^{n-1}$，则}
+\begin{equation}\label{eq:strip-sharp}
+ g_n\le(1-q)X^n\frac{\gamma_n+2X}{1+\gamma_n X/2},\qquad
+ g_n=(1-q)\gamma_n X^n+O_{n,K}(X^{n+1})\quad(X\downarrow0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{First fix $L$. Stack rows with a symmetric transfer matrix
+$T=D^{1/2}BD^{1/2}$, where $D$ is the diagonal weight of a periodic
+row including field $h$, and $B=(e^{Kst})_{s,t=\pm1}^{\otimes L}$.
+The two one-spin eigenvalues $2\cosh K$ and $2\sinh K$ are positive.
+For $v(s)=D(s)^{1/2}e^{K\sum_i s_i}$ we have
+$Z_{n,L}^{K,K}=v^\top T^{n-1}v$. Cauchy--Schwarz for
+$T^{(n-2)/2}v,T^{n/2}v$ gives log convexity, so the successive log
+differences increase.}
+{先固定 $L$。叠行使用对称转移矩阵 $T=D^{1/2}BD^{1/2}$，其中 $D$ 为含场 $h$ 的周期行对角权，$B=(e^{Kst})_{s,t=\pm1}^{\otimes L}$。单点矩阵两个本征值 $2\cosh K$ 和 $2\sinh K$ 均为正。取 $v(s)=D(s)^{1/2}e^{K\sum_i s_i}$，有 $Z_{n,L}^{K,K}=v^\top T^{n-1}v$。对 $T^{(n-2)/2}v,T^{n/2}v$ 用 Cauchy--Schwarz 得对数凸性，故相邻对数差递增。}
+
+\bi{For the mixed boundary add a new row at the free end.
+Expanding the new vertical bonds gives, with
+$\sigma_A=\prod_{i\in A}\sigma_i$ and the last expectation on
+the old first row,}
+{对混合边界，从自由端加一行。展开新竖键，记 $\sigma_A=\prod_{i\in A}\sigma_i$，最后一个期望取旧条带首行，得到}
+\[
+ \frac{Z_{n+1,L}^{0,K}}{Z_{n,L}^{0,K}}
+ =Z_{\rm row}(\cosh K)^L\!
+ \sum_{A\subseteq[1,L]}(\tanh K)^{|A|}
+        \langle\sigma_A\rangle_{\rm row}\langle\sigma_A\rangle_{n,L;1}^{0,K}.
+\]
+\bi{All coefficients are nonnegative by GKS \cite[Ch.~3]{FVbook}.
+For $n\ge2$ pin the old last row plus by sending its field to
+infinity. Every first-row product expectation increases weakly
+by the second GKS inequality. The remaining $n-1$ rows have the same
+mixed boundary condition. Thus the displayed ratio decreases with
+$n$. Both monotonicities persist as $L\to\infty$.
+Tiling a large box by width-$n$ strips changes the log weight by at
+most $K$ per removed edge and at most $2K$ per column of each strip
+for the boundary fields. Periodic end corrections cost $O(nK)$ per
+strip. Taking $L\to\infty$ gives $F_n^{a,b}/n=p+O(K/n)$ in both
+cases. The successive differences have Cesàro limit $p$, proving
+\eqref{eq:strip-nest}.}
+{由 GKS \cite[第 3 章]{FVbook}，各系数非负。$n\ge2$ 时将旧末行的场送至正无穷以钉正。由第二 GKS 不等式，每个首行自旋乘积的期望均不减。余下的 $n-1$ 行具有相同混合边界。故上式比值随 $n$ 递减。两种单调性均保持到 $L\to\infty$。将大方盒分成宽 $n$ 的条带，每删一条边对数权变化至多为 $K$，每条带每列的边界场代价至多为 $2K$。行端改周期的代价为每条带 $O(nK)$。令 $L\to\infty$ 得两种情形均有 $F_n^{a,b}/n=p+O(K/n)$。相邻差的 Cesàro 极限为 $p$，证得式\eqref{eq:strip-nest}。}
+
+\bi{Set $b_n=F_n^{K,K}-F_n^{0,K}$, so $g_n=b_{n-1}-b_n$.
+Add the first-row field $K$ one site at a time. At the current
+site $v$ write $r$ for its minus-to-plus weight ratio just before
+adding the field, and $\widehat r$ for the same calculation with
+the last row pinned plus. The log increment is $K-\phi(r)$, where}
+{令 $b_n=F_n^{K,K}-F_n^{0,K}$，故 $g_n=b_{n-1}-b_n$。逐点为首行增加场 $K$。在当前点 $v$ 加场前，以 $r$ 表示负正权重比，$\widehat r$ 表示另将末行钉正后作相同计算的比值。对数增量为 $K-\phi(r)$，其中}
+\[
+ \phi(t)=\log\frac{1+t}{1+qt},\qquad
+ \phi'(t)=\frac{1-q}{(1+t)(1+qt)}.
+\]
+\bi{By monotonicity and comparison with independent spins,
+$0\le\widehat r\le r\le X$. Thus $K-\phi(X)\le b_n\le K$.
+Since $g_n$ decreases, $(n-1)g_n\le b_1-b_n\le\phi(X)$.
+Moreover $g_n$ is the limit of the average of
+$\phi(r)-\phi(\widehat r)$ over the $L$ additions.}
+{由单调性及与独立自旋比较，有 $0\le\widehat r\le r\le X$。故 $K-\phi(X)\le b_n\le K$。由于 $g_n$ 递减，$(n-1)g_n\le b_1-b_n\le\phi(X)$。此外，$g_n$ 正是 $L$ 次加场时 $\phi(r)-\phi(\widehat r)$ 的均值极限。}
+
+\bi{Now vary the common activity $x$ in the unit disk. At $v$ write
+the partition polynomial as $P_++wP_-$. Other activities are $x$
+times real factors in $[0,1]$, including zero at pinned sites.
+Lemma~\ref{lem:disk} gives $P_+\ne0$, $|P_-/P_+|\le1$ and hence
+$|r(x)|,|\widehat r(x)|\le|x|$ on setting $w=x$.
+The logarithmic derivative at $v$ gives $r/(1+r)$.
+By connected support in Lemma~\ref{lem:clusters}, setting the last
+row activities to zero can only remove terms reaching that row from
+$v$. Their degree is at least $n$. At degree $n$ the only support
+is a straight column, each site appearing once.}
+{现在令公共活度 $x$ 在单位盘内变化。在 $v$ 处写配分多项式为 $P_++wP_-$。其余点活度均为 $x$ 乘 $[0,1]$ 内实因子，钉点取零。引理\ref{lem:disk}给出 $P_+\ne0$、$|P_-/P_+|\le1$，取 $w=x$ 即有 $|r(x)|,|\widehat r(x)|\le|x|$。在 $v$ 处取活度对数导数得到 $r/(1+r)$。由引理\ref{lem:clusters}的连通支撑性质，将末行活度置零只能去掉从 $v$ 延伸到该行的项。次数至少为 $n$。在 $n$ 阶，支撑只能是一条直列，每点出现一次。}
+
+\bi{The effective degrees, including plus neighbors representing
+extra fields, are three at $v$ and four elsewhere in the column.
+The negative-pair multiplier is $q^{-2}=1+(q^{-2}-1)$.
+For a square-free monomial the log keeps exactly the connected
+choices of pair terms. Indeed a choice with $j$ components acquires
+the sum over partitions of these components of
+$(-1)^{|\pi|-1}(|\pi|-1)!$, equal to $\ind_{j=1}$ by the exponential
+generating function $\log(1+(e^t-1))=t$.
+The column needs all $n-1$ pairs. Recovering ratios from probabilities
+preserves the leading difference since $u/(1-u)$ has derivative one
+at zero. Thus}
+{把代表附加场的正邻点计入有效度数，$v$ 处为三，列上其余点为四。负负相邻点对因子为 $q^{-2}=1+(q^{-2}-1)$。对无平方因子的单项式，对数恰保留连通的点对项选择。事实上，若选出的图有 $j$ 个分量，系数因子是对这些分量的所有分划 $\pi$ 求和 $(-1)^{|\pi|-1}(|\pi|-1)!$。由指数生成函数 $\log(1+(e^t-1))=t$，此和为 $\ind_{j=1}$。直列必须取全部 $n-1$ 对。由概率还原比值时首项差不变，因为 $u/(1-u)$ 在零点导数为一。因此}
+\[
+ r(x)-\widehat r(x)
+ = q^{3+4(n-1)}(q^{-2}-1)^{n-1}x^n+O(x^{n+1})
+ = \gamma_n x^n+O(x^{n+1}).
+\]
+\bi{By repeated Schwarz, $f=(r-\widehat r)/(2x^n)$ extends to a
+disk self-map with $f(0)=\gamma_n/2$. Schwarz--Pick yields
+$|f(X)|\le(\gamma_n/2+X)/(1+\gamma_n X/2)$.
+Use $\phi'\le1-q$, with equality at zero, and average. The
+Taylor remainder is uniform in $L$ and the order of additions by
+Cauchy bounds on any smaller circle, since both ratios are bounded
+there and $\phi$ is analytic on the disk. This proves
+\eqref{eq:strip-sharp} and the exponential part of
+\eqref{eq:strip-coarse}, also at $X=1$ by continuity.
+The asymptotic statement fixes $n$ and $K$.}
+{反复使用 Schwarz 引理，$f=(r-\widehat r)/(2x^n)$ 可延拓为单位盘自映射，$f(0)=\gamma_n/2$。由 Schwarz--Pick，$|f(X)|\le(\gamma_n/2+X)/(1+\gamma_n X/2)$。利用 $\phi'\le1-q$ 及其在零点取等号，再取均值。两个比值在任一较小圆周上有公共模界，$\phi$ 在盘内解析，因此 Cauchy 界保证 Taylor 余项一致于 $L$ 和加场次序。由此得到式\eqref{eq:strip-sharp}及式\eqref{eq:strip-coarse}中的指数界，后者经连续性也包括 $X=1$。渐近式固定 $n,K$。}
+\end{proof}
+
+\subsection{\bi{The gap as a combination of cut entropies}{用切割熵组合表示区间宽度}}
+\bi{The Gaussian cut formula for abelian codes
+\cite[Appendix A]{ATG} integrates logarithmic ranks.
+For strictly positive weights the diagonal filters below are
+invertible local maps. Ranks, and any quantity monotone under local
+linear maps in both directions of such an equivalence, are unchanged.
+We use instead a quantity depending on the inner products in the
+chosen bases. The logarithms here are natural.}
+{阿贝尔码的高斯切割公式\cite[附录 A]{ATG}对切割对数秩作积分。权重严格为正时，下面的对角滤波是局部可逆映射。秩保持不变，任何在这种等价关系的正反局部线性映射下均满足单调性的量也保持不变。这里使用依赖所选基底内积的量。对数取自然底。}
+
+\begin{proposition}\label{prop:weighted-code}
+\bi{For $C\le\mathbb F_2^J$ and $0\le w_j\le1$ set}
+{给定 $C\le\mathbb F_2^J$ 及 $0\le w_j\le1$，令}
+\[
+ W(S)=\sum_{\substack{c\in C\\\supp(c)\subseteq S}}
+             \prod_{j:c_j=1}w_j,\qquad
+ \psi=\frac1{\sqrt{W(J)}}\sum_{c\in C}
+             \left(\prod_{j:c_j=1}\sqrt{w_j}\right)|c\rangle .
+\]
+\bi{Let $S_\infty(A)$ be minus the log of the largest squared
+singular value across $A\mid A^c$ in the standard orthonormal bases.
+Then}
+{将 $\psi$ 在标准正交归一基中沿 $A\mid A^c$ 展平，记最大奇异值平方的负对数为 $S_\infty(A)$。则}
+\begin{equation}\label{eq:weighted-code}
+ S_\infty(A)=\log W(J)-\log W(A)-\log W(A^c).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{Write $C_A,C_{A^c}$ for the two subcodes supported on the
+respective sides. Group words in cosets of $C_A\oplus C_{A^c}$.
+Each group is a Cartesian product of two side cosets. Distinct
+groups share neither rows nor columns, since equality on one side
+would put the difference in the opposite subcode. Each block is
+an outer product. Its squared singular value is the product of the
+two coset weight sums divided by $W(J)$. For the weight function
+$f(x)=\prod_{j:x_j=1}w_j$ on either side the unnormalized Fourier
+coefficients are $\prod_j(1+(-1)^{k_j}w_j)\ge0$. Summing over
+a subspace keeps the frequencies orthogonal to it, with a common
+positive factor. Translation multiplies each surviving coefficient by
+a sign. Thus each coset sum is maximal on the zero coset, and both
+maxima are attained together. This proves \eqref{eq:weighted-code},
+including zero weights. At unit weights the nonzero blocks all have
+the same squared singular value, giving the logarithmic rank.}
+{以 $C_A,C_{A^c}$ 表示分别支撑在两侧的子码。按 $C_A\oplus C_{A^c}$ 的陪集分组，每组为两个单侧陪集的直积。若两个组在一侧相同，则差落在另一侧子码中，故不同组的行、列均不重叠。每块是一个外积，奇异值平方等于两侧陪集权重和之积除以 $W(J)$。任一侧的权函数 $f(x)=\prod_{j:x_j=1}w_j$ 有未归一化 Fourier 系数 $\prod_j(1+(-1)^{k_j}w_j)\ge0$。对子空间求和只留下与它正交的频率，乘以公共正因子。平移仅使留下的系数各乘一个符号。故每侧陪集和均在零陪集最大，且可同时取到。于是得到式\eqref{eq:weighted-code}，包括权重为零的情形。权重全为一时，各非零块的奇异值平方相同，得到对数秩。}
+\end{proof}
+
+\bi{Use one coordinate for each bond or field term, even for
+several terms at one site. In the expansion
+$e^{c\sigma_A}=\cosh c(1+\sigma_A\tanh c)$, summation over spins
+keeps precisely those choices with even incidence at every vertex,
+a binary code. Hence $Z=2^{nL}(\prod\cosh c)W(J)$ with weights
+$\tanh c$, the usual subgraph expansion \cite{JerrumSinclair}.
+Starting with the mixed strip, add a group $A$ of first-row fields
+$K$ and a group $B$ of last-row fields tending to positive infinity.
+The latter weights tend to one after removing cosh factors.
+Because $n\ge2$, the sites of these two groups are all distinct and
+$W(A)=W(B)=W(A\cup B)=1$. Consequently}
+{对每个键或场项取一个坐标，同一点有多个项时也分别取坐标。展开 $e^{c\sigma_A}=\cosh c(1+\sigma_A\tanh c)$ 并对自旋求和，只留下每个顶点出现偶数次的选择，构成二元码。因此 $Z=2^{nL}(\prod\cosh c)W(J)$，权为 $\tanh c$，即通常的子图展开\cite{JerrumSinclair}。在混合条带上加一组首行场 $A$，强度 $K$，再加一组末行场 $B$，强度趋于正无穷。提出双曲余弦后后一组权趋于一。因 $n\ge2$，这两组场对应的点均不相同，故 $W(A)=W(B)=W(A\cup B)=1$。所以}
+\begin{align}
+ S_\infty(A)+S_\infty(B)-S_\infty(A\cup B)
+ &=\log\frac{W(J)W(J\setminus(A\cup B))}
+                {W(J\setminus A)W(J\setminus B)}\nonumber\\
+ &=\log\frac{Z_{n-1,L}^{K,K} Z_{n,L}^{0,K}}
+                {Z_{n-1,L}^{0,K} Z_{n,L}^{K,K}}.\label{eq:entropy-gap}
+\end{align}
+\bi{All cosh factors cancel, and pinning the last row leaves the
+same constant with or without $A$. Division by $L$ and passage to
+the limit give exactly $g_n$. Its sign follows from the strip proof.
+This argument does not give subadditivity of min-entropy for arbitrary
+states.}
+{所有双曲余弦因子相消，末行钉正后留下的常数与是否加入 $A$ 无关。除以 $L$ 取极限恰得 $g_n$。符号由条带证明得到。这项论证未给出任意量子态的最小熵次可加性。}
+
+\subsection{\bi{From pressure to magnetization}{从压强到磁化}}
+\bi{For $h>0$ let $x=\cosh(2h)=(X+X^{-1})/2$ and
+$P(x)=p(K,h)$. On tori the roots of the reduced polynomial
+are $e^{\ii\theta_j}$ by Lemma~\ref{lem:disk}. Give each
+$\cos\theta_j$ mass $1/N$ on a torus of $N$ sites.
+Take any weak subsequential limit $\nu$ of these probabilities.
+Since $|X-e^{\ii\theta}|^2=2X(x-\cos\theta)$ and
+$h+\tfrac12\log(2X)=\tfrac12\log2$,}
+{取 $h>0$，令 $x=\cosh(2h)=(X+X^{-1})/2$、$P(x)=p(K,h)$。由引理\ref{lem:disk}，环面约化多项式的根为 $e^{\ii\theta_j}$。在 $N$ 点环面上给每个 $\cos\theta_j$ 赋质量 $1/N$。对这些概率取任意弱收敛子列极限 $\nu$。由于 $|X-e^{\ii\theta}|^2=2X(x-\cos\theta)$ 及 $h+\tfrac12\log(2X)=\tfrac12\log2$，}
+\[
+ P(x)=2K+\tfrac12\log2+\tfrac12\int_{-1}^1\log(x-u)\dd\nu(u).
+\]
+\bi{The kernels of all positive derivatives are bounded for
+$x\ge x_{\min}>1$, giving}
+{所有正阶导数的核在 $x\ge x_{\min}>1$ 上有界，故}
+\[
+ 0<(-1)^{j-1} P^{(j)}(x)\le\frac{(j-1)!}{2(x_{\min}-1)^j}.
+\]
+\bi{Choose distinct nodes $x=x_0,x_1,\ldots,x_{2k}>1$ and
+write $I$ for the interpolating polynomial of degree at most $2k$.
+Subtract from $P-I$ a multiple of $\prod_{j=0}^{2k}(s-x_j)$
+so that the difference also has zero derivative at $x$.
+It has $2k+2$ zeros counting multiplicity. Repeated Rolle gives,
+for some $\xi$ between the extreme nodes,}
+{取互异节点 $x=x_0,x_1,\ldots,x_{2k}>1$，$I$ 为至多 $2k$ 次的插值多项式。从 $P-I$ 减去 $\prod_{j=0}^{2k}(s-x_j)$ 的一个倍数，使差在 $x$ 处导数也为零。计重后共有 $2k+2$ 个零点。反复使用 Rolle 定理，得存在位于最小与最大节点之间的 $\xi$ 使}
+\begin{equation}\label{eq:strip-derivative}
+ P'(x)-I'(x)=\frac{P^{(2k+1)}(\xi)}{(2k+1)!}
+                         \prod_{j=1}^{2k}(x-x_j).
+\end{equation}
+\bi{The sign is that of the product, and its multiplier is bounded
+by $1/[2(2k+1)(x_{\min}-1)^{2k+1}]$ with $x_{\min}$ the least node.
+Use activities $X,Xr^{\pm1},\ldots,Xr^{\pm k}$, $r>1$, $Xr^k<1$.
+For each $j>0$ the Lagrange coefficient of $P(x_j)$ in $I'(x)$ is}
+{余项符号等于乘积的符号，乘积前的因子至多为 $1/[2(2k+1)(x_{\min}-1)^{2k+1}]$，$x_{\min}$ 取最小节点。取各活度为 $X,Xr^{\pm1},\ldots,Xr^{\pm k}$，其中 $r>1$ 且 $Xr^k<1$。对 $j>0$，$I'(x)$ 中 $P(x_j)$ 的 Lagrange 系数为}
+\[
+ c_j=\frac1{x_j-x}\prod_{\substack{1\le i\le 2k\\i\ne j}}
+              \frac{x-x_i}{x_j-x_i},\qquad c_0=-\sum_{j=1}^{2k}c_j.
+\]
+\bi{For a lower estimate take the lower pressure endpoint if
+$c_j\ge0$ and the upper one otherwise. Reverse for an upper estimate,
+add the signed remainder interval and multiply by
+$\partial_h x=X^{-1}-X$. Intersect with $[\tanh h,1]$ by GKS.
+The factor involving $x_{\min}-1$ can make this estimate poor
+near $h=0$.}
+{求下界时，若 $c_j\ge0$ 就取压强下端点，否则取上端点。求上界时反过来选。加入单侧余项区间，再乘 $\partial_h x=X^{-1}-X$，由 GKS 与 $[\tanh h,1]$ 取交集。含 $x_{\min}-1$ 的因子可使估计在接近 $h=0$ 时变差。}
+
+\subsection{\bi{Integer verification of the strip bounds}{条带界的整数核验}}\label{sec:strip-verify}
+\bi{Use a column string $s\in\{0,1\}^n$ marking minus spins.
+Let $d(s)=\sum_{i<n}|s_i-s_{i+1}|$. For $j=0,1$ put}
+{以列位串 $s\in\{0,1\}^n$ 标记负自旋。令 $d(s)=\sum_{i<n}|s_i-s_{i+1}|$。对 $j=0,1$ 置}
+\[
+ T_{n,j}(s,t)=X^{|s|}q^{d(s)+js_1+s_n+|s\oplus t|}.
+\]
+\bi{Each column carries $n-1$ internal bonds, $n$ bonds to the
+next column and $j+1$ additional fields of strength $K$.
+Multiplying around the cylinder therefore gives the trace of
+$T_{n,j}^L$ times the all-plus factor. For Perron root $\lambda_{n,j}$,}
+{每列包含 $n-1$ 条列内键、$n$ 条通向下一列的键及 $j+1$ 个强度为 $K$ 的附加场。故沿圆柱相乘再求和，得到 $T_{n,j}^L$ 的迹乘以全正因子。记 Perron 根为 $\lambda_{n,j}$，则}
+\begin{equation}\label{eq:strip-perron}
+ F_n^{jK,K}=(2n+j)K+nh+\log\lambda_{n,j},\qquad
+ e^{2D_n^{jK,K}}=\frac{(\lambda_{n,j}/\lambda_{n-1,j})^2}{q^2 X}.
+\end{equation}
+\bi{For rational $q=a/b$, $X=c/d$, multiply the matrix by
+$b^{2n+1}d^n$ to clear denominators. The intercolumn factor uses
+$n$ successive one-bit operations with matrix
+$\left(\begin{smallmatrix} b&a\\a&b\end{smallmatrix}\right)$,
+followed by the diagonal weights. A multiplication costs
+$O(n2^n)$ arithmetic operations. For any strictly positive trial
+vector $v$, $\lambda_{n,j}$ lies between the extreme ratios
+$(T_{n,j}v)_i/v_i$ because the left Perron vector makes their
+weighted mean equal to $\lambda_{n,j}$ using weights $u_i v_i$.
+In \path{scripts/strip_bounds.py} only the next trial vector is
+rounded and kept positive. Ratios are compared exactly after
+rescaling. The logarithm of a positive rational is evaluated by
+directed decimal division followed by a correctly rounded natural
+logarithm, one step outwards and directed division by two.
+Insufficient iteration is reported as an error.}
+{对有理数 $q=a/b$、$X=c/d$，给矩阵乘 $b^{2n+1}d^n$ 以清分母。列间部分依次用矩阵 $\left(\begin{smallmatrix} b&a\\a&b\end{smallmatrix}\right)$ 在 $n$ 个位上操作，再乘对角权。一次矩阵乘向量需要 $O(n2^n)$ 次算术运算。对任意严格正试探向量 $v$，$\lambda_{n,j}$ 位于各比值 $(T_{n,j}v)_i/v_i$ 的最小值和最大值之间，因为用左 Perron 向量给出的权重 $u_i v_i$ 作加权平均恰得 $\lambda_{n,j}$。程序 \path{scripts/strip_bounds.py} 只对下一轮试探向量取整并保持正性。还原缩放后精确比较各比值。求正有理数的半对数时，先作定向十进制除法，再取正确舍入的自然对数，向外移动一格，最后定向除以二。迭代不足时报错。}
+
+\bi{At $q=X=1/2$, $n=12$, $k=4$ and $r=65/64$ the enclosures are}
+{当 $q=X=1/2$、$n=12$、$k=4$、$r=65/64$ 时得到区间}
+\begin{align*}
+ 1.0783391221818286 &\le p \le 1.0783391222198928,\\
+ 0.90174927410526374 &\le M \le 0.90174931067813869 .
+\end{align*}
+\bi{At $n=9$, $q=2/5$ and $X=49/50$, the reported pressure width
+is at most $0.000436974$. The six tests in
+\path{scripts/test_strip_bounds.py} include exact matrix entries
+and an independent code and spin enumeration on a two-by-three
+cylinder. They also compare numerical transfer energies, nested
+bounds and the leading coefficient, zero-field quadrature and
+convex secants. These last comparisons are numerical checks.}
+{取 $n=9$、$q=2/5$、$X=49/50$ 时，报告的压强宽度至多为 $0.000436974$。\path{scripts/test_strip_bounds.py} 的六项测试包括矩阵元的精确核对，以及二乘三圆柱上分别枚举码字和自旋。另有转移能量、嵌套界与首项系数、零场求积和凸性差商的数值比对。}

@@ -1116,6 +1116,21 @@ corresponding results over the rationals were -138/2401 and
 171312/5764801. The input variable is the spin activity on the low
 temperature side and the independent Bernoulli mean on the high side.
 
+## Adjacent strip widths
+
+```sh
+python scripts/test_strip_bounds.py
+python scripts/strip_bounds.py --width 12 --q 1/2 --z 1/2 --magnetization --pairs 4 --ratio 65/64
+python scripts/strip_bounds.py --width 9 --q 2/5 --z 49/50
+```
+
+All six tests passed. Only the tests require mpmath. The sign of
+the interpolation remainder is included in the magnetization interval.
+The command-line option `--z` denotes the activity $X$. The pressure
+interval widths were at most $3.80641\,10^{-11}$ and $0.000436974$.
+The [derivation and endpoints](paper/sections/strip_gap.tex) give
+the precise normalization of the Perron ratios.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1318,6 +1333,11 @@ the two programs for phases and cyclic traces. The two editions agreed
 on 1141 labels and 71 references. All 343 English and 329 Chinese pages
 matched the published renderings.
 
+At `1dfdd1c`, a separate clone rebuilt both PDFs, passed the
+concordance, checked 1149 labels and 71 bibliography entries, and
+repeated the three temperature expansion commands and the default
+order-seven run. All 345 English and 331 Chinese pages matched on rendering.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1511,5 +1531,9 @@ mathematical correctness of a proof.
 [温度展开](paper/sections/thermal_sweep.tex)在小矩形上通过 54 组有理数全枚举核对。取低温负自旋活度或高温独立位均值为 2/7，模 1000003 分别核对至 17、23 阶，最后一项为 544756、671984，最大保留维数为七、五。四阶有理系数分别为 -138/2401、171312/5764801。
 
 独立检出 `5a2016f` 后通过双语编译、对照表、相位和循环迹检查。两版的 1141 个标签和 71 条文献相同。英文 343 页和中文 329 页的渲染逐页一致。
+
+[条带压强和磁化](paper/sections/strip_gap.tex)的六项测试通过，另复跑了宽度 12、9 的两个例子，压强区间宽度分别至多为 $3.80641\,10^{-11}$ 和 $0.000436974$。参数 `--z` 表示正文的负自旋活度。磁化插值计入单侧余项。
+
+在 `1dfdd1c` 另行检出后，双语编译、对照表、两版的 1149 个标签及 71 条文献比对、温度展开三条命令及默认七阶检查均通过。英文 345 页、中文 331 页逐页渲染一致。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

@@ -176,7 +176,20 @@ and [random-cluster comparison and conditioning](https://arxiv.org/pdf/1111.0144
 The single-branch-face geometry and the estimate in the sheet direction
 are treated in the manuscript.
 
+### Weighted codes and adjacent widths
+
+The [Gaussian cut formula in Appendix A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)
+uses logarithmic ranks. The [weighted cut calculation](paper/sections/strip_gap.tex)
+uses the largest squared singular value after normalization. The spin
+expansion is related to [Jerrum and Sinclair](https://doi.org/10.1137/0222066).
+[Marcus and Pavlov, Theorem 7.2](https://cs.du.edu/~rpavlov/MRFpaperFinal.pdf#page=26)
+prove exponential convergence of strip differences under a mixing condition.
+[Shao and Shi](https://doi.org/10.4230/LIPIcs.ITCS.2026.114) study local
+approximation algorithms using the Lee–Yang region.
+
 ## 中文说明
+
+[算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 
 [Borgnia、Chung 与 Shapiro 的猜想 1.2](https://arxiv.org/pdf/2609.25348v1#page=3)提出实背景下的近临界无零区问题。本文采用该文引理 4.2 和 5.2 的实条件比较和零场分块界，给出复相位重建与范数估计。实场比较还使用 Ding、Song 与 Sun 的定理 1.1 及推论 1.3。临界涨落可用 Camia、Garban 与 Newman 的命题 3.5，或由 Chelkak、Hongler 与 Izyurov 的定理 1.2 推出。Watanabe 的引理 2.25 取非负实背景，虚场有其指定范围。多片拼接部分先用普通平面亚临界衰减，再用随机簇比较及条件化处理单分支面上的片号方向。
 

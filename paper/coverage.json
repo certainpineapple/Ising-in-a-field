@@ -1,4 +1,16 @@
 {
+  "1": {
+    "state": "integrated",
+    "targets": [
+      "thm:strip-gap",
+      "eq:strip-sharp",
+      "prop:weighted-code",
+      "eq:entropy-gap",
+      "eq:strip-derivative",
+      "sec:strip-verify"
+    ],
+    "scope": "Weighted code min-entropy, nested strip bounds, the first nonzero term and signed interpolation errors. / 带权码最小熵、条带嵌套界、首个非零项及带符号的插值误差。"
+  },
   "2": {
     "state": "integrated",
     "targets": [
