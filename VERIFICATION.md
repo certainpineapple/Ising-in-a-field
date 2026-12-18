@@ -76,6 +76,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | hankel | 46 | 5 |
 | screen | 48 | 13 |
 | heat | 42 | 11 |
+| crossover | 48 | 10 |
 
 ## Further checks by paper
 
@@ -473,6 +474,14 @@ Reproduce the cylinder values for the second thermal derivative and its logarith
 python -B scripts/thermal_checks.py
 ~~~
 
+### Thermal responses and crossover pressure
+
+Check the component counts and pair gains on 2,401 labelled tuples, 65 exact difference identities and the zero-field background coefficient by angular integration on both sides of the critical coupling. The last comparison uses high precision floating point.
+
+~~~sh
+python -B scripts/scaling_checks.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -507,6 +516,7 @@ python -B scripts/thermal_checks.py
 - [圆柱压强的行列式估计](output/pdf/hankel-zh.pdf)　检查三组短长度符号、十个有限方程根区间和二十组行列式首项。末表共用同一窗口，根区间只针对有限方程。
 - [整块比较与复键扰动](output/pdf/screen-zh.pdf)　六项测试含 32 种外场符号的连通分量恒等式、有固定点和跨界键的复权重建、环面导数与有限周长核对。
 - [比热截断和混合响应](output/pdf/heat-zh.pdf)　复算三个有限周长的两张表。固定周长后先取零场与先取平面极限不同。
+- [高阶热响应与双变量标度极限](output/pdf/crossover-zh.pdf)　对照五元组树分层、差分恒等式和零场背景的两侧数值积分。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

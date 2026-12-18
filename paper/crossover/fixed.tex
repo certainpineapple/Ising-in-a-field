@@ -1,0 +1,181 @@
+\section{\bi{Fixed-order responses}{逐阶的响应界与临界极限}}\label{se55:1}
+\bi{Take the nearest-neighbour square-lattice model with spins $\sigma_i=\pm1$ and weights $\exp(K\sum_{e=ij}\sigma_i\sigma_j+H\sum_i\sigma_i)$. Write $p$ for the thermodynamic log partition function per site, $p_0(K)=p(K,0)$, $K_c=\tfrac12\log(1+\sqrt2)$.}
+{正方格最近邻模型中 $\sigma_i=\pm1$，权重为 $\exp(K\sum_{e=ij}\sigma_i\sigma_j+H\sum_i\sigma_i)$。用 $p$ 表示每点对数配分函数的热力学极限，$p_0(K)=p(K,0)$，$K_c=\tfrac12\log(1+\sqrt2)$。}
+\begin{theorem}\label{hi:fixed}
+\bi{For small $H>0$ put $R=\lceil H^{-8/15}\rceil$. For each fixed $k\ge3$, uniformly for real $|K-K_c|\le a/R$ and $|z-1|<c_0$,}
+{沿用 $p(K,H)$、$K_c$、$R=\lceil H^{-8/15}\rceil$ 的约定。设 $H>0$ 充分小，$K$ 为实数。对每个固定整数 $k\ge3$，在 $|K-K_c|\le a/R,\ |z-1|<c_0$ 上有}
+\begin{equation}\label{e55:1}
+\big|\partial_K^k p(K,zH)\big|\le C_k R^{k-2}.
+\end{equation}
+\bi{This avoids the logarithmic loss from Cauchy estimates in \cite[Section 15]{IsingScreen}. At $K_c$ there exist real numbers $A_k$, given by absolutely convergent integrals below, such that}
+{与直接在\cite[第 15 节]{IsingScreen}上用 Cauchy 估计相比，此处不损失 $\log R$ 的幂。在 $K=K_c$，存在由下文绝对收敛积分给出的实数 $A_k$，使}
+\begin{equation}\label{e55:2}
+\boxed{\ \lim_{H\downarrow0} H^{\alpha_k+m}
+      \partial_H^m\partial_K^k p(K_c,H)=
+      (-1)^m(\alpha_k)_m A_k,\qquad
+      \alpha_k=\tfrac8{15}(k-2),\qquad m=0,1,2,\ldots .\ }
+\end{equation}
+\end{theorem}
+\bi{Here $(a)_0=1$ and $(a)_m=a(a+1)\cdots(a+m-1)$. No nonvanishing of $A_k$ is asserted. Order two has a separate logarithmic term \cite{IsingHeat}.}
+{这里 $(a)_0=1$，$(a)_m=a(a+1)\cdots(a+m-1)$。没有证明各 $A_k$ 非零。$k=2$ 有一个独立的对数项，见 \cite{IsingHeat}。}
+
+\bi{For $k$ labelled variables define the cumulant}
+{对 $k$ 个有标号随机变量 $V_i$ 定义联合累积量}
+\[
+\kappa(V_1,\dots,V_k)=
+ \sum_{\pi\in\mathcal P([k])}
+   (-1)^{|\pi|-1}(|\pi|-1)!\prod_{C\in\pi}
+     \left\langle\prod_{i\in C} V_i\right\rangle .
+\]
+\bi{Sum over all set partitions. Complex weights of mass one are allowed. This is the coefficient of $t_1\cdots t_k$ in $\log\langle\prod_i(1+t_i V_i)\rangle$. Working modulo $t_i^2=0$, shifting any variable changes only the linear part. Factorization of all subset moments over a nontrivial split makes the mixed coefficient vanish.}
+{$\mathcal P([k])$ 是集合划分全体。期望可由总质量为一的复权重给出。它等于形式幂级数 $\log\langle\prod_i(1+t_iV_i)\rangle$ 中 $t_1\cdots t_k$ 的系数。故对 $k\ge2$，给任一变量加常数不影响累积量，若所有子集的矩都沿一个非平凡二分完全因子化，则累积量为零。这里也可在 $t_i^2=0$ 的商环中展开，直接看到两个性质。}
+
+\bi{Use large square tori tiled by blocks of side $\ell\asymp R$ from \cite[Theorems 1.1 and 7.1]{IsingScreen}. Set $X_e=\sigma_i\sigma_j$ and fix horizontal $e_1$. Then}
+{在\cite[定理 1.1、7.1]{IsingScreen} 的大正方周期盒上计算，边长取 $\ell$ 的整数倍。令 $X_e=\sigma_i\sigma_j$，固定水平键 $e_1$，则}
+\begin{equation}\label{e55:3}
+\partial_K^k p_{\rm tor}(K,zH)=
+ 2\sum_{e_2,\ldots,e_k}\kappa_z(X_{e_1},\ldots,X_{e_k}).
+\end{equation}
+\bi{Differentiate the log partition function and use translation and rotation invariance. Repetitions are allowed. Each summed bond has both orientations, the prefactor counts orientations of the first bond only.}
+{由配分函数的对数求导、平移与旋转对称可得。各键可重复，每个待求和键有两个方向，外因子二只对应第一条键。先证明对右端的一致绝对估计。}
+
+\section{\bi{Local estimates at different scales}{不同长度尺度的局部比较}}\label{se55:2}
+\bi{Base each bond at its left or bottom endpoint. Use periodic sup distances $d_{ij}$ between bases, $w_{ij}=1+d_{ij}$ and $D=\max d_{ij}$. Put $L=2^M\le R<2L$ and}
+{取键的左端或下端为基点。记 $d_{ij}$ 为两基点的周期最大坐标距离，$w_{ij}=1+d_{ij}$，$D=\max d_{ij}$。取 $L=2^M\le R<2L$。定义}
+\[
+a_i=\min\{L,\min_{j\ne i}w_{ij}\},\qquad
+ D_{ij}=\min\{L,\min_{u\in\{i,j\},\,v\notin\{i,j\}} w_{uv}\},\qquad
+ \eta_{ij}=\min(1,w_{ij}/D_{ij}).
+\]
+\bi{Thus $D$ is the diameter and $D_{ij}$ the separation of a pair from the rest, capped at $L$. We prove for some $b_k,\theta_k>0$}
+{下文 $D$ 是整体直径，$D_{ij}$ 是这对点与其他点的分离尺度。我们将证明，存在 $b_k,\theta_k>0$ 使}
+\begin{equation}\label{e55:4}
+\boxed{\quad |\kappa_z(X_{e_1},\ldots,X_{e_k})|
+ \le C_k e^{-b_kD/L}\prod_i a_i^{-1}
+                  \prod_{i<j}\eta_{ij}^{\theta_k}.\quad}
+\end{equation}
+\subsection{\bi{Nearest-neighbour factors by conditioning}{条件化给出最近邻因子}}\label{se55:2.1}
+\bi{If $a_i\ge32$ take a box of radius $\lfloor a_i/16\rfloor$ at the base. These boxes are nonadjacent and avoid all other bonds. Subtract $e_K=p_0'(K)/2$ from each $X_{e_i}$. For a boxed bond substitute its conditional mean given the immediate exterior ring. Multiply the resulting variables by $a_i$ to obtain $F_i$. By \cite[Eqs.~(10.1)--(10.2)]{IsingHeat} the conditional denominators are nonzero and $\|F_i\|_\infty\le C$. Each support lies within $a_i/16+1$ of its base and meets a bounded number of blocks.}
+{对 $a_i\ge32$ 在基点取半径 $\lfloor a_i/16\rfloor$ 的盒。各盒不相邻，都不触及其他键。先把每个 $X_{e_i}$ 减去 $e_K=p_0'(K)/2$。对取盒的键，以给定紧邻外圈后的条件均值代替中心化变量。对未取盒的键保留原中心化变量。最后把第 $i$ 个变量乘 $a_i$ 得 $F_i$。\cite[式 (10.1)--(10.2)]{IsingHeat} 给出每个条件分母非零和 $\|F_i\|_\infty\le C$。每个 $F_i$ 的支撑都在距其基点 $a_i/16+1$ 内，接触至多固定数目的基本块。}
+
+\bi{Conditional on the exterior, summation inside factors for every subset moment. Unused boxes contribute normalization factors. Repeated or incident bonds are unboxed. Hence}
+{给定这些盒之外的自旋，盒内求和分别因子化。此式对任意子集的矩都适用，因为未选中的盒只贡献归一化因子。特别是重合键或共端点的键均在未取盒的组中，未用它们之间的独立性。因此}
+\[
+\kappa_z(X_{e_1},\ldots,X_{e_k})=
+ \left(\prod a_i^{-1}\right)\kappa_z(F_1,\ldots,F_k).
+\]
+\bi{By \cite[Section 9]{IsingHeat}, the marginal on $j$ blocks has norm at most $(17/16)^j$, so all subset moments are bounded by $C_k$. If each differs by at most $\varepsilon$ from its factorization across a given nontrivial split, then $|\kappa_z(F_1,\ldots,F_k)|\le C_k\varepsilon$. Indeed the cumulant vanishes for the factorized moments and we can telescope each finite product.}
+{由\cite[第 9 节]{IsingHeat}，$j$ 个完整基本块的复边缘绝对值和至多 $(17/16)^j$。从而 $F_i$ 的所有子集矩均有上界 $C_k$。下文若对某一非平凡二分 $A,A^{\rm c}$，每个子集的矩与其两部分的矩的乘积相差至多 $\varepsilon$，则 $|\kappa_z(F_1,\ldots,F_k)|\le C_k\varepsilon$。确实，将所有矩换成因子化后的值累积量恰为零，在有限和中逐个因子作差即可。}
+
+\subsection{\bi{Large diameter}{整体直径很大时}}\label{se55:2.2}
+\bi{For $D/L$ sufficiently large join bases at distance at most $D/(2k)$. The graph is disconnected since a path of $k-1$ steps cannot span $D$. Separate a component from its complement. Their support blocks are at distance at least $c_kD/L$, using the fixed upper bound on $\ell/L$. Applied to subset products, \cite[Eq.~(9.3)]{IsingHeat} gives factorization error $C_ke^{-c_kD/L}$ and thus this cumulant bound. Increase the constant at smaller diameters.}
+{若 $D$ 超过 $L$ 的充分大倍数，以距离不超过 $D/(2k)$ 为邻接关系，图必不连通，否则一条最多 $k-1$ 步的路已连接一对相距 $D$ 的基点。取一分量与其补集。两组支撑的基本块距离至少为 $c_kD/L$，因 $\ell/L$ 的上界固定，此处充分大倍数允许依赖 $k$ 和该上界。对任一子集落在两组的 $F_i$ 乘积用\cite[式 (9.3)]{IsingHeat}，矩的因子化误差至多 $C_k e^{-c_kD/L}$。当 $D/L$ 较小时用常数界即可。因此累积量也有此指数界。}
+
+\subsection{\bi{An isolated pair}{孤立二元组}}\label{se55:2.3}
+\bi{For a pair set $w=w_{ij},d=D_{ij}$. If $w/d$ is small, centre a box of radius $t=\lfloor\sqrt{wd}\rfloor$ at $i$. The pair supports are within radius $3w$, all others outside radius $t+1$ since $a_v\le w_{iv}$ and $w_{iv}\ge d$. Take products $F$ on any subset of the pair and $G$ on any subset of the remainder.}
+{固定 $i,j$，写 $w=w_{ij}$、$d=D_{ij}$。当 $w/d$ 小于足够小的常数，取半径 $t=\lfloor\sqrt{wd}\rfloor$ 的方盒，以 $i$ 的基点为中心。$F_i,F_j$ 支撑均在半径 $3w$ 内。其他 $F_v$ 的支撑均在半径 $t+1$ 以外，因为 $a_v\le w_{iv}$，且 $w_{iv}\ge d$。令 $F$ 为这对中的任意子集乘积，$G$ 是其他变量的任意子集乘积。}
+
+\bi{Fix the exterior. Removing the interior field costs at most $CHt^{15/8}$ in kernel norm by \cite[Eq.~(10.1)]{IsingHeat}. At zero field, \cite[Eq.~(2.1)]{IsingScreen} and blocking circuits between $3w$ and $t$ bound the inner marginal difference from a common plus-boundary reference by $C(w/t)^\alpha$. Keep $F$ fixed as a spin function throughout. For every exterior $\tau$,}
+{固定半径 $t$ 盒外自旋。先由\cite[式 (10.1)]{IsingHeat} 去掉盒内的复场，整个条件核的绝对值和改变量至多 $C Ht^{15/8}$。在没有磁场的盒中，由\cite[式 (2.1)]{IsingScreen}及从 $3w$ 到 $t$ 的分离方环阻断，中心半径 $3w$ 的分布相对于同一个全正外边界零场分布，绝对差和至多 $C(w/t)^\alpha$。这里 $F$ 是固定的局部自旋函数，去场时不改变它的数值。故给定任意外边界 $\tau$ 后}
+\[
+|\mathbb E_{\tau,zH}F-c_F|\le
+ C_k[Ht^{15/8}+(w/t)^\alpha]\le C_k(w/d)^\lambda ,
+ \quad \lambda=\min(15/16,\alpha/2)>0 ,
+\]
+\bi{Here $c_F$ is the reference mean and $d\le R$. Multiply the difference by $G$ and by one and sum. The ring and $G$ meet only $O_k(1)$ blocks with bounded joint marginal norm, giving}
+{其中 $c_F$ 是全正外边界零场参考值，使用了 $d\le R$。将左边差值分别乘 $G$ 和一再求和。外圈及 $G$ 只接触 $O_k(1)$ 个基本块，其联合复边缘有统一范数界。这样得到}
+\[
+|\langle FG\rangle_z-\langle F\rangle_z\langle G\rangle_z|
+ \le C_k(w/d)^\lambda .
+\]
+\bi{For larger ratios the bound $C_k\eta_{ij}^{\lambda}$ is automatic. The pair split is nontrivial as $k\ge3$. The cumulant of the $F_i$ obeys this same bound. Take the geometric mean over all pairs and the diameter estimate to get \eqref{e55:4} with $\theta_k=\lambda/(1+\binom k2)$. This uses no independence between pairs.}
+{当 $w/d$ 不小时将右侧换为 $C_k\eta_{ij}^{\lambda}$ 仍成立。因为 $k\ge3$，取这对与其补集确为非平凡二分。故 $\kappa_z(F_1,\ldots,F_k)$ 本身也有界于 $C_k\eta_{ij}^{\lambda}$。对全部 $\binom k2$ 个单独的界和第\ref{se55:2.2}节的界取几何平均即可得 \eqref{e55:4}，其中 $\theta_k=\lambda/(1+\binom k2)$。并未假设各个二元分量之间独立。}
+
+\section{\bi{Counting tree levels}{树的分层计数与绝对可积性}}\label{se55:3}
+\bi{Choose a minimum spanning tree for edge weights $w_{ij}$. At levels $j=1,\ldots,M$ retain edges of weight at most $L2^{-j}$. The component partitions in tree and full graph coincide, since a discrepancy would allow replacing a heavier tree edge. Let $c_j$ count components, $q_j$ vertices in nonsingletons, $b_j$ components of size two, and $h_e$ levels retaining tree edge $e$. The retained forest gives}
+{对标号顶点完全图按边权 $w_{ij}$ 取一棵最小生成树。对每层 $j=1,\ldots,M$，保留权至多 $L2^{-j}$ 的边。整图与树在每一阈值下给出相同的分量划分。否则有一条低于阈值或等于阈值的边，可在树上替换掉一条高于阈值的边而严格降低总权。记各层的分量数为 $c_j$，所有非单点分量包含的顶点总数为 $q_j$，恰有两个顶点的分量数为 $b_j$。对每条树边 $e$ 记 $h_e$ 为它在多少层被保留。由于树的子图是森林，}
+\[
+\sum_{e} h_e=\sum_j(k-c_j).
+\]
+\bi{Fix $N=\lfloor D/L\rfloor$, the labelled tree and $h_e$. Starting at the fixed bond, choose each child relative to its parent. For $h_e>0$ there are at most $C(L2^{-h_e})^2$ choices, otherwise at most $C(1+N)^2L^2$, also on tori. Including orientations, the count is bounded by}
+{把 $N=\lfloor D/L\rfloor$、带标号树、各 $h_e$ 固定。第一个键固定后，沿树从父到子选基点。若 $h_e>0$，相对位移有至多 $C(L2^{-h_e})^2$ 种。若 $h_e=0$，则有至多 $C(1+N)^2L^2$ 种。数目在环面上同样成立。包括方向后，满足给定数据的构型数量至多}
+\begin{equation}\label{e55:5}
+C_k(1+N)^{2(k-1)}L^{2(k-1)}\prod_{j=1}^M2^{-2(k-c_j)} .
+\end{equation}
+\bi{Resolve ties deterministically. Vertex $i$ lies in nonsingletons for $\lfloor\log_2(L/a_i)\rfloor$ levels. Hence}
+{相等权重导致多棵最小生成树时可固定顺序选一棵，或在上界中全部计入。对每个点，出现于非单点分量的层数为 $\lfloor\log_2(L/a_i)\rfloor$。因而}
+\[
+\prod_i a_i^{-1}\le 2^k L^{-k}\prod_j 2^{q_j}.
+\]
+\bi{A pair forms a component exactly when $w_{uv}\le L2^{-j}<D_{uv}$. Over $h$ such levels $\eta_{uv}\le2^{1-h}$, also valid for $h=0$. Therefore}
+{一对标号 $u,v$ 自成分量的层恰满足 $w_{uv}\le L2^{-j}<D_{uv}$。若共有 $h$ 层，则 $\eta_{uv}\le2^{1-h}$，零层时也成立。因此}
+\[
+\prod_{u<v}\eta_{uv}^{\theta_k}\le
+ 2^{\theta_k\binom k2}\prod_j 2^{-\theta_k b_j}.
+\]
+\bi{Multiplying \eqref{e55:5} by \eqref{e55:4} gives net decay exponent at each level}
+{在 \eqref{e55:5} 中乘回 \eqref{e55:4} 后，每层净衰减指数为}
+\[
+2(k-c_j)-q_j+\theta_k b_j
+ =\sum_{\substack{C\bi{\text{ a component}}{\text{ 为该层分量}}\\ |C|\ge3}}(|C|-2)
+  +\theta_k b_j.
+\]
+\bi{A nonempty edge level gains at least $\zeta_k=\min(1,\theta_k)>0$. Without Section~\ref{se55:2.3} components of size two would give a logarithm.}
+{只要该层至少有一条边，指数就不小于 $\zeta_k=\min(1,\theta_k)>0$。这解释了为什么只需另外处理独立成分量的二元组。若没有第\ref{se55:2.3}节的增益，恰是这种分量会留下对数。}
+
+\bi{The active levels are $1,\ldots,h_*=\max_e h_e$. With $h_*$ fixed there are at most $(1+h_*)^{k-1}$ height lists. Sum over trees, $h_*$ and $N$ to obtain}
+{令 $h_*=\max_e h_e$，有边的层恰为 $1,\ldots,h_*$。给定 $h_*$ 至多有 $(1+h_*)^{k-1}$ 种高度列表。对有限棵树、$h_*$ 和 $N$ 求和得到}
+\begin{equation}\label{e55:6}
+\begin{aligned}
+ L^{2-k}\sum_{e_2,\ldots,e_k}|\kappa_z(X_{e_1},\ldots,X_{e_k})|
+ &\le C_k\sum_{N=0}^{\infty}(1+N)^{2(k-1)}e^{-b_kN}
+          \sum_{h=0}^{\infty}(1+h)^{k-1}2^{-\zeta_k h}\\
+ &<\infty .
+ \end{aligned}
+\end{equation}
+\bi{Both series are volume and scale independent. For $D\ge BL$ retain $N\ge\lfloor B\rfloor$. For $w_{uv}\le\delta L$, $h_*\ge\lfloor\log_2(1/\delta)\rfloor$ since an edge in the full graph forces a retained tree edge. Thus both tails of the scaled absolute sum vanish uniformly as $B\to\infty$ and $\delta\downarrow0$. Repeated bases have weight one.}
+{两级数与 $L$ 和整个周期盒大小无关。限制到 $D\ge BL$ 时只需保留 $N\ge\lfloor B\rfloor$。限制到某一对 $w_{uv}\le\delta L$ 时有 $h_*\ge\lfloor\log_2(1/\delta)\rfloor$，因为原图该层有边就保证树在该层有边。因此在缩放后的绝对和中，大直径尾和近碰撞尾分别随 $B\to\infty$、$\delta\downarrow0$ 一致趋零。重复基点满足 $w_{uv}=1$，在这套计数内。}
+
+\bi{Now \eqref{e55:3}, \eqref{e55:6} and the analytic volume limit \cite[Section 11]{IsingScreen} imply \eqref{e55:1}. At real positive field local moments converge by taking whole-block boundaries to infinity \cite[Section 5.1]{IsingScreen}. The diameter tail then yields the plane version of \eqref{e55:3}.}
+{由 \eqref{e55:3}、\eqref{e55:6} 和\cite[第 11 节]{IsingScreen} 的解析体极限，得到 \eqref{e55:1}。在实正场下，每个固定局部矩有平面极限，可由\cite[第 5.1 小节]{IsingScreen}取越来越远的固定整块边界直接得到。用上述大直径尾界，还可把平面热响应写成 \eqref{e55:3} 的平面无穷和。}
+
+\section{\bi{Integrals of the scaled coefficients}{缩放后各系数的积分}}\label{se55:4}
+\bi{Set $K=K_c,z=1$. The limit of $R^j\langle\prod_{i=1}^j(X_{e_i}-1/\sqrt2)\rangle$ at distinct scaled points in \cite[Eq.~(5.2)]{IsingHeat} extends to each fixed $j$. On a bounded separated set choose $j$ nonadjacent boxes of radius $bR$. Conditional expectations factor with each factor bounded by $C_b/R$. The scaled error from truncating at radius $D_0R$ is $C_{b,j}e^{-cD_0}$. Removing fields in boxes of radius $\delta R$ costs $C_{b,j}\delta^{7/8}$ by telescoping factors and reweighting the exterior. With cutoffs fixed replace the constant in \cite[Eq.~(6.2)]{IsingHeat} by $C_j\delta^{-j}$. The discarded spin terms have the same second moment bound. The mixed convergence theorem \cite[Theorem 1.2]{CHIprimary} allows any fixed number of separated insertions, giving the moments $\mathcal E_j$ by the zero-field series.}
+{在 $K=K_c$ 上取 $z=1$。先说明\cite[式 (5.2)]{IsingHeat} 的重标度中心矩极限对任一固定个数 $j$ 的互异插入点仍成立。固定有界位置与正的最短点距后，选 $j$ 个不相邻的半径 $bR$ 方盒，仍可将中心化乘积的条件均值分解为 $j$ 项，各项至多 $C_b/R$。外盒截断误差乘 $R^j$ 后至多 $C_{b,j}e^{-cD_0}$，其中 $D_0$ 是外盒的缩放半径。在各点半径 $\delta R$ 内逐个去场，按乘积作差和外部重新加权，乘 $R^j$ 后的总误差至多 $C_{b,j}\delta^{7/8}$。固定截断后，\cite[式 (6.2)]{IsingHeat} 的右侧常数改为 $C_j\delta^{-j}$，自旋插入的坏项二阶矩原样适用。\cite[定理 1.2]{CHIprimary}允许任意固定数的分离能量及自旋插入。故从零场级数得到每个固定阶的 $\mathcal E_j$。这些常数都没有要求对 $j$ 一致。}
+
+\bi{Fix $x_1=0$, $s_1$ horizontal and let each $s_i$ otherwise be either orientation at base $\lfloor Rx_i\rfloor$. Off the diagonals put}
+{令 $x_1=0$，方向 $s_1$ 水平，其余 $s_i$ 各取水平或竖直，基点为 $\lfloor Rx_i\rfloor$。在所有位置互异时，定义}
+\[
+\mathcal U_k(\mathbf x,\mathbf s)=
+ \sum_{\pi\in\mathcal P([k])}(-1)^{|\pi|-1}(|\pi|-1)!
+      \prod_{C\in\pi}\mathcal E_{|C|}(\mathbf x_C,\mathbf s_C).
+\]
+\bi{This is the limit of $R^k\kappa(X_{e_1},\ldots,X_{e_k})$ since we may subtract $1/\sqrt2$ at each point. Hence}
+{它是 $R^k\kappa(X_{e_1},\ldots,X_{e_k})$ 的极限，因为累积量可在各点减去 $1/\sqrt2$。于是}
+\begin{equation}\label{e55:7}
+\boxed{\quad A_k=
+ 2\sum_{s_2,\ldots,s_k}\int_{(\mathbb R^2)^{k-1}}
+ \mathcal U_k(\mathbf x,\mathbf s)\,d^2x_2\cdots d^2x_k .\quad}
+\end{equation}
+\bi{Write $R^{2-k}$ times the plane sum \eqref{e55:3} as an integral of $R^k\kappa$ on cells of volume $R^{-2(k-1)}$. On bounded separated configurations use \eqref{e55:4} and dominated convergence. The rest has uniformly small absolute integral by \eqref{e55:6} and $L\le R<2L$, up to rounding the thresholds by $O(1/R)$. Fatou gives absolute integrability in \eqref{e55:7}. Since $RH^{8/15}\to1$, this proves \eqref{e55:2} at $m=0$.}
+{为证明 \eqref{e55:7}，将 $R^{2-k}$ 乘平面版 \eqref{e55:3} 写成网格体积 $R^{-2(k-1)}$ 乘重标度后的 $R^k\kappa$ 之和。先在缩放直径有上界且两两间距有正下界的区域，\eqref{e55:4} 使格点阶梯函数有界，故可用支配收敛。由 $L\le R<2L$，\eqref{e55:6} 给出其余区域一致小的绝对积分，格子边缘的舍入仅使距离阈值变动 $O(1/R)$。对极限的绝对值使用 Fatou 引理即知全积分绝对收敛。由 $RH^{8/15}\to1$ 得到 \eqref{e55:2} 的 $m=0$。}
+
+\bi{By \eqref{e55:1} and \cite[Theorem 7.1]{IsingScreen}, $H^{\alpha_k}\partial_K^k p(K_c,zH)$ is a locally bounded holomorphic family. Its real limit on the disk is $A_kz^{-\alpha_k}$. Normal families and uniqueness give locally uniform convergence and all fixed derivatives at one, proving \eqref{e55:2}.}
+{最后考虑 $H^{\alpha_k}\partial_K^k p(K_c,zH)$。由 \eqref{e55:1} 和 \cite[定理 7.1]{IsingScreen}，这是一组局部一致有界的全纯函数。对实数 $z$ 在所给圆盘内，极限为 $A_kz^{-\alpha_k}$。由正规族和唯一性再取任意固定阶导数，得 \eqref{e55:2}。}
+
+\section{\bi{What the coefficients determine}{逐阶系数能确定什么}}\label{se55:5}
+
+\bi{For fixed $q\ge2$ and $|x|$ small enough to stay in the real window, Taylor's formula with \eqref{e55:1} at order $q+1$ yields, writing $h=H^{8/15}$,}
+{令 $h=H^{8/15}$。固定 $q\ge2$，取 $|x|$ 足够小，保证平移后仍在实窗口内。由 \eqref{e55:1} 的 $q+1$ 阶界及 Taylor 公式，}
+\[
+\begin{gathered}
+T_H(x)=h^{-2}[p(K_c+xh,H)-p(K_c,H)-xh p_K(K_c,H)]
+-\tfrac12x^2p_{KK}(K_c,H),\\
+\left|T_H(x)-\sum_{k=3}^q\frac{x^k}{k!}H^{\alpha_k}\partial_K^k p(K_c,H)\right|\le C_q|x|^{q+1}.
+\end{gathered}
+\]
+\bi{For the scaled pressure difference the derivatives up to order two vanish at zero, hence are uniformly bounded on smaller closed windows by integration of the third derivative. All higher derivatives are uniformly bounded at each fixed order. Arzelà--Ascoli and diagonal extraction give smoothly convergent subsequences, with derivatives of orders $k\ge3$ at zero given by \eqref{e55:7}.}
+{因此任一收敛子列在零点的各阶展开系数相同。更精确地，括号内压强差乘 $H^{-16/15}$ 后，在任一更小闭窗口上各阶导数一致有界，零至二阶用在零点为零及三阶界积分即可。Arzelà–Ascoli 和对角抽取给出光滑收敛子列。各极限在零点三阶及以上导数就是 \eqref{e55:7}。}
+
+\bi{The estimates allow order-dependent constants. Smooth limits agreeing to all orders may differ away from zero. We obtain uniqueness next from the two off-critical zero-field spin fields.}
+{上界允许常数依赖阶数。光滑极限即使在零点的各阶导数相同，在零点外仍可能不同。下面另用临界点两侧的零场自旋场确定唯一极限。}
