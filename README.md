@@ -106,6 +106,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   [single branch face](paper/sections/cone_gap.tex) argument gives
   a strip uniform in the number of sheets at fixed high temperature.
   This yields [cut spectrum estimates through zero field](paper/sections/cone_spectrum.tex).
+- A [two-direction sweep](paper/sections/thermal_sweep.tex) computes
+  low- and high-temperature coefficients at a fixed field parameter.
+  [Direct contractions](scripts/thermal_sweep.py) check the two stored
+  tables by different changes of variables.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -286,6 +290,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [物理响应分母](paper/sections/spin_physical.tex)给出两个实根外的精确磁化率极点阶。[整数矩形计算](paper/appendices/spin.tex)恢复了 [26 个有理函数](data/spin12.json)。[逐场次约束](paper/sections/spin_filter.tex)进一步限制低温插值问题的维数。
 
 [独立复场](paper/sections/field_blocks.tex)处理近临界区变号实背景下的无零带。[单分支面](paper/sections/cone_gap.tex)的证明在固定高温下对所有片数给出统一半宽，由此得到[直到零场的切割谱估计](paper/sections/cone_spectrum.tex)。
+
+[温度系数的双向扫描](paper/sections/thermal_sweep.tex)在给定场参数处直接求两种展开。[矩形收缩程序](scripts/thermal_sweep.py)通过两种不同的变量代换核验已有数据。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

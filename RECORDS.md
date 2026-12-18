@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 128 |
+| Derivation in manuscript / 已收入推导 | 129 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 163 |
+| Pending treatment / 待整理 | 162 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -389,7 +389,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 294 | 复温度圆盘与包括零场端点的低温余项 | Derivation in manuscript / 已收入推导 | [thm:wall-disk](paper/sections/wall_analytic.tex#L15) [eq:wall-disk](paper/sections/wall_analytic.tex#L19) [eq:wall-small](paper/sections/wall_analytic.tex#L125) [eq:wall-bias](paper/sections/wall_analytic.tex#L156) [eq:wall-tail](paper/sections/wall_analytic.tex#L33) [app:wall-analytic](paper/appendices/contours.tex#L134) Complex temperature disk, opposite-boundary comparison and uniform real-field tails for all derivative orders. / 复温度圆盘、相反边界比较与全阶实场导数的一致余项。 |
 | 295 | 任意片数的方格锥面在整个高温区的无零带 | Derivation in manuscript / 已收入推导 | [thm:cone-gap](paper/sections/cone_gap.tex#L12) [eq:cone-radial](paper/sections/cone_gap.tex#L77) [eq:cone-width](paper/sections/cone_gap.tex#L167) Free zero-field decay and a complex strip for arbitrary real backgrounds on cyclic covers with a single branch face. / 单分支面循环覆盖上的自由零场衰减和任意实背景复场无零带。 |
 | 296 | 包括零场端点的高温角谱、行谱与压强 | Derivation in manuscript / 已收入推导 | [prop:cone-fast](paper/sections/cone_gap.tex#L191) [thm:cone-spectrum](paper/sections/cone_spectrum.tex#L29) [eq:cone-traces](paper/sections/cone_spectrum.tex#L103) [cor:cone-eval](paper/sections/cone_spectrum.tex#L150) [app:cone](paper/appendices/cone.tex#L1) Explicit substitution, all-field high-temperature spectral tails, bulk limits and evaluation from field coefficients. / 显式代换、高温全实场谱尾和体极限及由场系数求值。 |
-| 297 | 在两个温度端点直接压缩有场压强的系数 | Pending treatment / 待整理 |   |
+| 297 | 在两个温度端点直接压缩有场压强的系数 | Derivation in manuscript / 已收入推导 | [thm:thermal-sweep](paper/sections/thermal_sweep.tex#L30) [eq:thermal-ranks](paper/sections/thermal_sweep.tex#L36) [eq:thermal-scalar](paper/sections/thermal_sweep.tex#L118) [eq:thermal-rect](paper/sections/thermal_sweep.tex#L139) [sec:thermal-test](paper/sections/thermal_sweep.tex#L187) Row compression at both temperature endpoints, three rectangles and two finite coefficient comparisons. / 两个温度端点的行压缩、三个矩形及两组有限阶系数核验。 |
 | 298 | 同一张量维数上限下的两端插值与真实角谱 | Pending treatment / 待整理 |   |
 
 ## 299–299　The stepped boundary · 台阶边界

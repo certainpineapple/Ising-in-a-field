@@ -1099,6 +1099,23 @@ intervals passed exact comparisons with the printed endpoints, including
 the order-46 tails. The near-critical scale and the infinite-sheet
 argument are separate proofs.
 
+## Direct temperature expansions
+
+```sh
+python scripts/thermal_sweep.py --order 17 --mode wall --small
+python scripts/thermal_sweep.py --order 23 --mode bond
+python scripts/thermal_sweep.py --order 4 --prime 0
+```
+
+The [two sweeps](paper/sections/thermal_sweep.tex) passed 54 exact
+comparisons to enumerated rectangles. At parameter 2/7 the first
+17 low-temperature and 23 high-temperature orders matched the reference
+conversions modulo 1000003. The last residues were 544756 and 671984,
+with maximum retained dimensions seven and five. At order four the
+corresponding results over the rationals were -138/2401 and
+171312/5764801. The input variable is the spin activity on the low
+temperature side and the independent Bernoulli mean on the high side.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1296,6 +1313,11 @@ temperature-end checks. Both editions agreed on 1112 labels and
 65 references. The rebuilt 332 English and 319 Chinese pages all
 rendered identically to the corresponding committed pages.
 
+A fresh clone at `5a2016f` passed both builds, the concordance and
+the two programs for phases and cyclic traces. The two editions agreed
+on 1141 labels and 71 references. All 343 English and 329 Chinese pages
+matched the published renderings.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1485,5 +1507,9 @@ mathematical correctness of a proof.
 独立检出 `0a5fe6a` 后，双语编译和三项温度端点核验通过。两个版本的 1112 个标签、65 条参考文献相同。英文 332 页、中文 319 页逐页渲染与提交版本一致。
 
 [局部相位及循环拼接](paper/appendices/cone.tex)的三个 14 点枚举均通过实条件比较、16 个中心复权重的重建和两项范数检查。单片至四片共 36 个有理值的自旋和与矩阵迹相符。另以 46 阶系数和严格余项核对压强及磁化的十进制区间端点。
+
+[温度展开](paper/sections/thermal_sweep.tex)在小矩形上通过 54 组有理数全枚举核对。取低温负自旋活度或高温独立位均值为 2/7，模 1000003 分别核对至 17、23 阶，最后一项为 544756、671984，最大保留维数为七、五。四阶有理系数分别为 -138/2401、171312/5764801。
+
+独立检出 `5a2016f` 后通过双语编译、对照表、相位和循环迹检查。两版的 1141 个标签和 71 条文献相同。英文 343 页和中文 329 页的渲染逐页一致。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

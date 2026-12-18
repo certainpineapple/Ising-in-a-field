@@ -1402,6 +1402,17 @@
     ],
     "scope": "Explicit substitution, all-field high-temperature spectral tails, bulk limits and evaluation from field coefficients. / 显式代换、高温全实场谱尾和体极限及由场系数求值。"
   },
+  "297": {
+    "state": "integrated",
+    "targets": [
+      "thm:thermal-sweep",
+      "eq:thermal-ranks",
+      "eq:thermal-scalar",
+      "eq:thermal-rect",
+      "sec:thermal-test"
+    ],
+    "scope": "Row compression at both temperature endpoints, three rectangles and two finite coefficient comparisons. / 两个温度端点的行压缩、三个矩形及两组有限阶系数核验。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
