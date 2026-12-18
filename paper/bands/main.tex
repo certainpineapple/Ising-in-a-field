@@ -1,0 +1,31 @@
+\newcommand{\shortTitle}{\bi{Transfer spectra and tilted cylinders}{转移谱与斜周期圆柱}}
+\input{preamble}
+
+\title{\bi{Counting transfer levels and recovering dispersion curves from tilted Ising cylinders}{有场 Ising 转移谱的计数与斜周期圆柱上的色散关系重构}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{At positive field the number of transfer levels in a fixed energy window grows like an integer power of the row width. We determine the power away from multiples of the inverse correlation length. For an axial step, a Fourier inversion over primitive periods produces a determinant whose zeros recover all limiting levels below twice the gap, with multiplicities. Discrete levels converge exponentially there. We use these cancellations to estimate planar pressure and magnetization from finitely many cylinder pressures and their derivatives.}{在正外场下，固定能窗中的转移能级数按行宽的整数次幂增长。除逆关联长度的整数倍端点外，我们确定该幂次。对格轴方向，按原始周期作傅里叶反演，得到一个行列式，其零点按重数给出两倍谱隙以下的所有极限能级。该区间的离散能级指数收敛。利用这些消去关系，可由有限个圆柱压强及其导数估计平面压强和磁化。}
+\end{abstract}
+\tableofcontents
+\section*{\bi{Context and method}{背景与方法}}
+\bi{Cluster expansions describe the transfer spectrum at strong field \cite{Khrapov84}. Transfer matrices also give numerical mass estimates on the critical isotherm \cite{CH}. In a different setting, polynomial low-energy counts enter the hypotheses of algorithms for one-dimensional quantum Hamiltonians \cite{ALVV}. Here the object is the logarithmic decay spectrum of a classical row transfer at arbitrary fixed positive coupling and field. We use planar mixing and correlation asymptotics \cite{Ott,OttOZ}. The renewal approach to the lowest band is developed separately \cite{IsingRenewal}.}
+{强场下的转移谱可用簇展开研究 \cite{Khrapov84}。在临界等温线上也有用转移矩阵估计质量的数值研究 \cite{CH}。另一个背景是一维量子哈密顿量的算法中对低能计数的多项式假设 \cite{ALVV}。本文研究任意固定正耦合和正场下经典行转移的对数衰减谱，使用平面弱混合及两点函数渐近 \cite{Ott,OttOZ}。最低能带的更新方法见另文 \cite{IsingRenewal}。}
+
+\bi{In tensor products we test every copy with the same length and the same transverse translation. The common test parameter is motivated by \cite{ATG}. It selects total momentum. Reducing the winding integers before Fourier inversion produces Ramanujan sums. For arithmetic grouping of multiple covers in a different model see \cite[Section 3.1]{DMVV}. All spectral statements here follow from finite matrix traces and estimates given below.}
+{在张量积中，所有副本共用一个长度和一个横移。这种共同检验参数的选取受 \cite{ATG} 启发，它选择的是总动量。先将绕行整数约为互素再作傅里叶反演会给出 Ramanujan 和。另一模型中多重覆盖的算术分组见 \cite[第 3.1 节]{DMVV}。本文谱结论的推导仅用有限矩阵迹和下文的估计。}
+\input{bands/window}
+\input{bands/count}
+\input{bands/fourier}
+\input{bands/det}
+\input{bands/pair}
+\input{bands/est}
+\input{bands/calc}
+\input{bands/grade}
+\input{bands/tail}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

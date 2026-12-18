@@ -1,0 +1,72 @@
+\section{\bi{Finite-width accuracy of the branches}{低能分支的有限宽度误差}}\label{se90:5}
+\begin{theorem}\label{thm:pair}
+\bi{Fix real $k_0$ and $b_0<2\mu$ outside the atoms of $B(k_0)$. There are a neighborhood $I$ and $c>0$ such that for large $n$, at every $k_h\in I$, the excited levels $E_i<b_0$ of momentum $k_h$ pair with the atoms $E_\alpha(k_h)<b_0$, with multiplicities, so that}
+{取任一实 $k_0$ 和 $b_0<2\mu$，$b_0$ 不等于 $B(k_0)$ 的原子位置。则存在 $k_0$ 的邻域 $I$ 和 $c>0$，对所有充分大的 $n$，所有 $k_h\in I$，实际谱中 $E_i<b_0,\ k_i=k_h$ 的能级与 $B(k_h)$ 中 $E_\alpha<b_0$ 的原子可按重数配对，满足}
+\begin{equation}\label{e90:8}
+\boxed{\quad |E_i-E_\alpha(k_h)|\le C e^{-cn} .\quad}
+\end{equation}
+\bi{In particular $-\log\rho_n=\mu+O(e^{-cn})$. No simplicity assumption or planar renewal representation enters this argument.}
+{特别地，$-\log\rho_n=\mu+O(e^{-cn})$。这里无须假设最低原子单重，也无须引入平面更新表示。}
+
+\end{theorem}
+\bi{By Section~\ref{se90:4} shrink $I$ and take $0<u<b_0<v<2\mu$ so that $[u,v]$ is free of atoms for all these $k$, with a common count $d$ below $u$. The case $b_0\le0$ is immediate. After narrowing the gap use a nonnegative smooth majorant on the closed interval in \eqref{e90:3}. Its discrete count is eventually zero. Another cutoff equal to one below the gap and integrality give exactly $d$ lower discrete levels as well. Suppose $d>0$.}
+{由第\ref{se90:4}节，可先缩小 $I$ 并取 $0<u<b_0<v<2\mu$，使所有 $B(k)$ 在 $[u,v]$ 内无原子，且低于 $u$ 的原子数为同一整数 $d$。若 $b_0\le0$ 则结论直接成立。可略缩空隙后由 \eqref{e90:3} 用非负光滑函数覆盖该闭区间，离散谱在此亦无能级。再用取值为一的截断与整数性，知低于 $u$ 的离散数也恰为 $d$。只需考虑 $d>0$。}
+
+
+\bi{For each fixed $b<2\mu$ there exists $a>0$ so that uniformly in $an\le l\le2an$ and $h$,}
+{\textbf{长度与宽度成正比时的矩比较。} 对任意固定 $b<2\mu$，有常数 $a>0$ 使下式对 $an\le l\le2an$、所有 $h$ 一致成立，}
+\begin{equation}\label{e90:9}
+\sum_{i>0:\ k_i=k_h} e^{-lE_i}= F_l(k_h)+O(e^{-bl}).
+\end{equation}
+\bi{Indeed $h_n(l)\le e^{-\mu l+O(\log n)}$. Linearizing $\log(1+\sum_{i>0}e^{-l E_i+is k_i})$ costs $O(h_n(l)^2)$. Its normalized discrete Fourier transform in $s$ gives the left side at first order. By \eqref{e89:2} it remains to replace}
+{证明如下。$h_n(l)\le e^{-\mu l+O(\log n)}$。对$\log(1+\sum_{i>0}e^{-lE_i+is k_i})$ 保留一次项，误差 $O(h_n(l)^2)$。对 $s$ 作归一化离散傅里叶变换，其一次项恰为左侧。由\eqref{e89:2}，剩下要把}
+\[
+\sum_{-n/2<s\le n/2} e^{-ik_hs} l(p_{n;l,s}-p_n)
+\]
+\bi{by $F_l(k_h)$. An untwisted length estimate cannot be used uniformly over $s$.}
+{换为 $F_l(k_h)$。这里不能对每个 $s$ 直接作无扭转的长边估计。}
+
+
+\bi{Choose an integer $J>2$ with $\gamma J>2\mu$, then $a$ small so $n>4J^2l$. For $|s|\le Jl$ the area comparison puts independent periods at length at least $n/J$, giving replacement by $C(l,s)$ with exponent above $2\mu$. For $|s|>Jl$ use \eqref{e90:4} for cylinders and the omitted tail. If the torus has no nonzero period shorter than $Jl$, compare directly with the plane. Otherwise reduce a short period to a primitive $(jl,t)$ with $j\ge0$, $t=js-cn$, $c\in\Z$. As $\min_{c\in\Z}|s-cn|=|s|>Jl$ and $n>Jl$, we have $2\le j<J$. Independent periods have length at least $n/J$. Pass to the cylinder of period $(jl,t)$ and use \eqref{e90:4} to get $e^{-2\mu l+O(\log l)}$. The slack in $b<2\mu$ absorbs polynomial costs from $O(n)$ terms and the field bound controls $p_n-p$. This proves \eqref{e90:9}.}
+{选整数 $J>2$ 足够大使 $\gamma J>2\mu$，再取 $a$ 足够小使 $n> 4J^2l$。在 $|s|\le Jl$，面积比较给出所有独立周期长至少 $n/J$，故可换为 $C(l,s)$，误差指数严格大于 $2\mu$。在 $|s|>Jl$，\eqref{e90:4} 控制圆柱项及全部被省的尾。对环面，若无长度小于 $Jl$ 的非零周期，则由系数界直接与平面比较。否则，取一个这样的周期，在周期格中先约成原始的 $(jl,t)$，其中 $j\ge0$，$t=js-cn$、$c\in\mathbb Z$。由于 $\min_{c\in\mathbb Z}|s-cn|=|s|>Jl$ 且 $n>Jl$，必有 $2\le j<J$。此短周期与所有独立周期之间的面积比较给后者长至少 $n/J$。换成 $(jl,t)$ 圆柱后，\eqref{e90:4} 给出 $e^{-2\mu l+O(\log l)}$ 的上界。所有 $O(n)$ 项的多项式因子可吸收到 $b<2\mu$ 留下的余量。$p_n-p$ 同样由场界控制。这证明了 \eqref{e90:9}。}
+
+
+\bi{Choose $u<b'<b''<v$ in the gap. In \eqref{e90:6} and \eqref{e90:9} remove all energies at least $v$. Denote the remaining finite and limiting ratios by $x_i,y_i\in[e^{-u},1]$. For $L_0=\lceil an\rceil$ and $0\le j\le2d-1$ we obtain}
+{在上述空隙内选 $u<b'<b''<v$。由 \eqref{e90:6}、\eqref{e90:9} 和 $h_n(L)\le1/2$，去掉能量至少 $v$ 的全部项后，记剩余离散比值与极限比值分别为 $x_i,y_i$，它们在 $[e^{-u},1]$ 内。对 $L_0=\lceil an\rceil$ 和 $0\le j\le 2d-1$，}
+\[
+\left|\sum_{i=1}^d x_i^{L_0+j}-\sum_{i=1}^d y_i^{L_0+j}\right|
+       \le C e^{-b' L_0}.
+\]
+\bi{Use $b=b'$, $b_1=b''$ in \eqref{e90:6} and bound the discrete tail by $e^{-v(l-L)}/2$. Removing the large power requires a bound independent of root spacing.}
+{具体地，\eqref{e90:6} 取 $b=b'$、$b_1=b''$，离散尾至多 $e^{-v(l-L)}/2$。以下消去大幂时不能假设不同根之间有一致下界。}
+
+
+\bi{For $1\le j\le d$ interpolate $t^{j-L_0}$ at the distinct nodes of both lists by a polynomial of degree at most $2d-1$. The mean-value formula for divided differences bounds its absolute coefficient sum by $C_d(1+L_0)^{2d}e^{u(L_0+2d)}$. Indeed derivatives of orders up to $2d-1$ on $[e^{-u},1]$ suffice in the Newton formula, whose products have coefficient sum at most $2^{2d-1}$. Multiply by $t^{L_0}$, evaluate and sum to get differences $O(e^{-c_1 n})$ of the first $d$ ordinary power sums. The monic root polynomials have the same coefficient accuracy.}
+{对每个 $1\le j\le d$，在两组比值的全部\textbf{不同}节点上插值 $t^{j-L_0}$，次数至多 $2d-1$。由实差商中值定理，Newton 插值多项式的幂系数绝对值和至多$C_d(1+L_0)^{2d} e^{u(L_0+2d)}$，因为节点在 $[e^{-u},1]$，差商只需至多 $2d-1$ 阶导数并除以相应阶乘。该界不含节点间距。乘以 $t^{L_0}$ 在每个节点取值再求和，得前 $d$ 个普通幂和的差为 $O(e^{-c_1 n})$。两组首一根多项式的系数差亦然。}
+
+
+\bi{Let the polynomial difference on $|z|\le2$ be at most $\delta=Ce^{-c_1 n}$. Take the union of disks about the $y_i$ of radius $(2\delta)^{1/d}$. On each component boundary the limiting polynomial has modulus at least $2\delta$. Increase the radius slightly to avoid tangencies if necessary. Rouché's theorem gives equal counts inside each component. Their diameters are $O(d\delta^{1/d})$, giving exponential matching with multiplicities. Taking logarithms proves \eqref{e90:8}. At zero momentum take $b_0$ just above the lowest atom for the gap assertion.}
+{设系数差在 $|z|\le2$ 导致多项式差至多 $\delta=Ce^{-c_1n}$。以 $y_i$ 为圆心取半径 $(2\delta)^{1/d}$ 的圆盘并集。每一连通块边界上极限多项式模至少 $2\delta$。必要时略增半径避免相切，用 Rouché 定理知块内两组根数相等。块直径至多常数倍 $d\delta^{1/d}$，故可按重数指数配对。对正比值取对数得到 \eqref{e90:8}。在 $k_0=0$，最低原子局部孤立，取略高的 $b_0$ 即得谱隙的结论。}
+
+\section{\bi{Field derivatives}{实场附近的一致性与磁化}}\label{se90:6}
+\bi{Fix $K,H>0$. GHS \cite{GHS74} makes $\Cov(W_0,W_l)$ nonincreasing in the uniform field, first in finite volume and then on each infinite cylinder. The two bounds in Section~\ref{se90:2} identify its $l$-th root limit with $\rho_n$. Thus $\rho_n(H')\le\rho_n(H)$ for $H'\ge H$. Given $0<b<2\mu$, choose $b/2<\mu'<\mu$. On a short right interval in field, $\rho_n\le e^{-\mu'}$ uniformly for all sufficiently large widths.}
+{固定 $K,H>0$。由 GHS 不等式 \cite{GHS74}，$\Cov(W_0,W_l)$ 随均匀外场不增，先在有限体积成立，再传至各无限圆柱。第\ref{se90:2}节的两侧界表明其 $l$ 次根极限为 $\rho_n$。因此 $H'\ge H$ 时有 $\rho_n(H')\le\rho_n(H)$。给定 $0<b<2\mu$，取 $b/2<\mu'<\mu$。在右侧小区间内，所有充分大的宽度一致满足 $\rho_n\le e^{-\mu'}$。}
+
+\bi{For uniformity use $2H$ as the common lower energy bound in Sections~\ref{se89:3}--\ref{se89:5}, initially summing $j$ up to $B_0/(2H)$. All moment estimates are uniform by the same circle bound. Taking the limit gives support in $[\mu',\infty)$ and the same integer count proof below $2\mu'$, with a common bound by a fixed cutoff supported there. In \eqref{e90:4} replace $\mu$ by $\mu'$, using the uniform ratio bound. The proof of \eqref{e90:5} remains uniform. Taking $b<b_1<b_2<2\mu'$ with slack in \eqref{e90:7} gives the coefficient estimate on the real interval.}
+{为取得一致估计，在第\ref{se89:3}至\ref{se89:5}节使用共同能量下界 $2H$，先将 $j$ 加到 $B_0/(2H)$。由同一圆定理估计，各矩界一致。取极限得到支撑在 $[\mu',\infty)$，在 $2\mu'$ 以下沿用整数计数证明，并以支撑在该区间的固定截断给出统一计数上界。由一致比值界可把 \eqref{e90:4} 中 $\mu$ 换为 $\mu'$。\eqref{e90:5} 的证明仍一致。取 $b<b_1<b_2<2\mu'$ 留有余量，由 \eqref{e90:7} 得实区间内的系数估计。}
+\bi{In a complex field neighborhood at fixed $K$, $|X|\le X_0<1$. Section~\ref{se89:2} gives}
+{对固定 $K$，$H$ 在一复邻域内有 $|X|\le X_0<1$。第\ref{se89:2}节给出}
+\begin{equation}\label{e90:10}
+|C(l,s)|\le\frac{2 X_0^{\,l+|s|}}{(l+|s|)(1-X_0)} .
+\end{equation}
+\bi{Hence each $g_m(k)$ depends analytically on field. Uniform boundedness in \eqref{e90:1} on a disk of radius greater than one gives $|g_m(k)|\le C$. Combining with the real interval estimate yields for fixed integer $j\ge0$ and $b<2\mu$}
+{故 $g_m(k)$ 作为 $H$ 的函数解析，并由 \eqref{e90:1} 在某个半径大于一的 $z$ 盘上一致有界得到 $|g_m(k)|\le C$。从右侧实区间上更强的界推出，对固定整数 $j\ge0$ 及任意 $b<2\mu$，}
+\begin{equation}\label{e90:11}
+\boxed{\quad
+ \sup_{k\in\mathbb R}|\partial_H^j g_m(k)|\le C_{b,j} e^{-bm},\qquad
+ |\partial_H^j C(l,s)|\le C_{b',j}e^{-b'd}
+ \quad(b'<\mu).
+ \quad}
+\end{equation}
+\bi{Take the Taylor polynomial in field of degree $\lceil Am\rceil$ on a disk centered at $H$, using the right half of its half-radius real diameter. Cauchy's estimate bounds the discarded part by $C2^{-Am}$ and the required derivative at the center is unchanged. Markov's inequality on that interval, including its endpoint, bounds the derivative by the polynomial norm times $C_j(1+m)^{2j}$. Start with a slightly stronger real rate and take $A$ sufficiently large. Use $d$ in place of $m$ for $C(l,s)$. The first derivative controls magnetization. Real and imaginary parts can be treated separately.}
+{以 $H$ 为中心在小复盘展开，保留 $\lceil Am\rceil$ 次，取从中心至右侧半径一半的实区间。由 Cauchy 估计，舍去部分至多 $C2^{-Am}$，中心处所需固定阶导数保持不变。实区间上用 Markov 不等式，端点处的 $j$ 阶导数也至多为多项式一致范数乘 $C_j(1+m)^{2j}$。先取略大于 $b$ 的实指数，再选充分大的 $A$。对 $C(l,s)$ 将 $m$ 换为 $d$ 即可。这里 $j=1$ 给磁化所需估计。复系数可分别处理实部和虚部。}

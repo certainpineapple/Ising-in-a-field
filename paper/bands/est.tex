@@ -1,0 +1,128 @@
+\section{\bi{Short periods and the activity variable}{短周期与活度变量}}\label{se91:1}
+\bi{Keep $K,H>0$, $q=e^{-2K}$, $Y=q^2$ and $X=e^{-2H}$. Write $M=\partial_H p$. For every $(l,s)\in\Z^2$ with $l\ge1$ define $p(l,s)$ by retaining this period and $M(l,s)=\partial_H p(l,s)$. For negative field use the absolute field and reverse magnetization. The physical free energy per site is $-k_BT p$.}
+{设 $K,H>0$，$q=e^{-2K}$，$X=e^{-2H}$，$Y=q^2$。继续用每格点无量纲压强，磁化为 $M=\partial_Hp$。取任意 $(l,s)\in\mathbb Z^2$，$l\ge1$。定义 $p(l,s)$ 为保留这一周期、另一方向无限长的压强，$M(l,s)=\partial_H p(l,s)$。负场时用 $|H|$ 计算，磁化取反号。每格点物理自由能为 $-k_BT p$。}
+
+
+\bi{On the quotient send one bond from each site in each positive coordinate direction. Count parallel bonds with multiplicity and give each loop constant exponent $K$. The all-plus log weight per site stays $2K+H$. Period $(1,0)$ gives a chain with a loop on each site, and $(2,0)$ gives double bonds between the rows. The trace formula $Z(n;l,s)=\operatorname{tr}(T_n^l S_n^s)$ still holds.}
+{\textbf{短周期约定。} 在商格上由每个格点沿两个正坐标方向各发一条键。平行键计重数，自环的能量固定为 $K$。这样对每个有限商图，全正态的每点对数仍为 $2K+H$。例如周期 $(1,0)$ 给每点带一个自环的一维链，$(2,0)$ 的两行之间有双键。对所有 $l$ 仍有 $Z(n;l,s)=\operatorname{tr}(T_n^l S_n^s)$。}
+
+
+\bi{The length comparison for $C(l,s)=p(l,s)-p$ extends to short periods. Divide by the all-plus weight. Each labelled minus spin costs $Xq^4$ and every bond with both ends selected returns $q^{-2}$, including loops. Enforce distinct labels by multiplying by $1-\ind_{x_i=x_j}$ on each pair, along with}
+{记 $C(l,s)=p(l,s)-p$。在下文需要短周期时，第\ref{se89:2}节的长度比较也成立。说明如下。将全正态权除去，给每个选中的负自旋一个权 $Xq^4$。每条两端都选中的原格子键再乘 $q^{-2}$。对自环只要其点被选中就乘一次。用互异的带标号负自旋求和，随后把互异条件改为所有标号对都乘 $1-\mathbf1_{x_i=x_j}$。对每对标号还乘}
+\[
+\prod_{e=\pm e_1,\pm e_2}
+ \big(1+(q^{-2}-1)\mathbf1_{x_j-x_i=e}\big).
+\]
+\bi{The total product vanishes for coincident labels. When $e=0$ in the quotient test loops separately on single labels using only the two positive unit directions. Expanding now permits parallel edges and loops. A loop tests membership of a displacement in the period lattice. Taking logs and lifting trees still bounds each fundamental cycle length by the label count, including lengths one and two. Lee--Yang applies after removing loops and summing parallel couplings. For all $l\ge1$ we get}
+{在重合的标号上最终积为零。若已在商格中 $e=0$，它对应的自环另在单标号处按两个\textbf{正向}单位向量检验，不能遗漏。展开后为允许平行边、长度一自环的标号图。单标号的自环指示也可视为检验位移 $e$ 是否为周期。取对数保留连通项，生成树提升的每个基本回路长度仍至多为标号数，含长度一和二。Lee–Yang 圆定理不受全正因子中的自环和非负平行耦合之和影响。所以对每个 $l\ge1$，}
+\begin{equation}\label{e91:1}
+[X^d]C(l,s)=0\quad(d<l+|s|),\qquad
+ |C(l,s)|\le\frac{2|X|^{l+|s|}}{(l+|s|)(1-|X|)} .
+\end{equation}
+\bi{The coefficient statement is formal at zero and the bound holds on $|X|<1$.}
+{这里第一式比较原点的形式系数，第二式允许 $|X|<1$。}
+
+\section{\bi{Positive powers of the length variable}{只留纵向的正次数}}\label{se91:2}
+\bi{Let $w$ mark the transverse shift. Complete \eqref{e90:1} by adding $l=1,2$ to define}
+{$w$ 是横移标记。将\eqref{e90:1} 补齐 $l=1,2$ 两行，定义}
+\begin{equation}\label{e91:2}
+\mathcal D(z,w)=\exp\!\left(-\sum_{l\ge1}\sum_{s\in\mathbb Z}
+                       C(l,s) z^l w^s\right)
+                =\sum_{j\ge0}\sum_{t\in\mathbb Z} d_{j,t} z^j w^t .
+\end{equation}
+\bi{At $w=e^{-ik}$ the extra factor is the zero-free exponential of a quadratic polynomial in $z$. By \eqref{e91:1}, \eqref{e90:2} and \eqref{e90:11}, for every $b<2\mu$ and fixed integer $a\ge0$,}
+{$w=e^{-ik}$ 时，补入的只是关于 $z$ 的二次多项式的指数，无零。由 \eqref{e91:1} 及\eqref{e90:2}、\eqref{e90:11}，对任何 $b<2\mu$ 和固定整数 $a\ge0$，}
+\begin{equation}\label{e91:3}
+| \partial_H^a d_{m,0}|\le C_{b,a} e^{-bm}.
+\end{equation}
+\bi{Here $\mu=\xi(1,0)$. For the new factor and each derivative use Cauchy on an arbitrarily large fixed circle, then convolve and average in $k$. By \eqref{e91:1} the series \eqref{e91:2} converges absolutely for $|z|,|w|,|1/w|<R$ for some $R>1$. The coefficients and their fixed field derivatives are absolutely summable. Define}
+{$\mu=\xi(1,0)$。对乘积求导时，可对新增因子在任意固定大圆上作 Cauchy 估计，再与原式卷积。由 \eqref{e91:1}，\eqref{e91:2} 在 $|z|,|w|,|1/w|$ 都小于某个 $R>1$ 时绝对收敛，系数和 $\sum_{j,t} |d_{j,t}|$ 及其各阶固定场导数都可和。定义正数}
+\[
+d_*=\mathcal D(1,1)
+       =\exp\!\left(-\sum_{l\ge1,s\in\mathbb Z} C(l,s)\right)>0 .
+\]
+\bi{Its use in the proof requires no prior input of $p$.}
+{它只用于证明。没有要求提前知道 $p$。}
+
+\section{\bi{Pressure and magnetization by one Newton step}{压强与磁化公式}}\label{se91:3}
+\bi{For $m\ge2$ use the cylinders $1\le l\le m,\ |s|\le m$. Put}
+{取 $m\ge2$，只用 $1\le l\le m,\ |s|\le m$ 的圆柱。置}
+\begin{equation}\label{e91:4}
+\begin{aligned}
+ P_m(v)&=[z^m w^0]\exp\!\left(
+    \sum_{l=1}^m\sum_{s=-m}^m (v-p(l,s))z^l w^s\right),\\
+ u_m&=p(m,0),\qquad
+ J_m=u_m-\frac{P_m(u_m)}{P_m'(u_m)} .
+ \end{aligned}
+\end{equation}
+\bi{The prime differentiates only $v$. The real polynomial $P_m$ has degree at most $m$. The algorithm makes a single Newton step without choosing a root. Denote}
+{撇号只对实变量 $v$ 求导。$P_m$ 是次数至多 $m$ 的实多项式。算法只做一次 Newton 修正，不需要选择多项式的根。记}
+\[
+A=P_m(u_m),\quad B=P_m'(u_m),\qquad
+ \dot A=\frac{d}{dH}P_m(u_m),\quad
+ \dot B=\frac{d}{dH}P_m'(u_m).
+\]
+\begin{theorem}\label{thm:estimate}
+\bi{We have $B\to d_*>0$. Whenever $B\ne0$ the estimates are}
+{则 $B\to d_*>0$。取 $B\ne0$ 时}
+\begin{equation}\label{e91:5}
+\boxed{\quad J_m=u_m-A/B,\qquad
+ \widehat M_m=M(m,0)-\frac{\dot A B-A\dot B}{B^2} .\quad}
+\end{equation}
+\bi{For each $b<2\mu$ and all sufficiently large $m$,}
+{对任意 $b<2\mu$，充分大的 $m$ 都有}
+\begin{equation}\label{e91:6}
+\boxed{\quad |p-J_m|+|M-\widehat M_m|\le C_b e^{-bm} .\quad}
+\end{equation}
+\end{theorem}
+\bi{The inputs to \eqref{e91:5} contain no unknowns. The constant $C_b$ is implicit. Section~\ref{se92:5} gives a finite error bound separately.}
+{式 \eqref{e91:5} 的输入无需未知量。$C_b$ 未显式给出。有限数据误差界另见第\ref{se92:5}节。}
+
+
+\begin{proof}
+\bi{Consider $P_m(p)$. Dropping $l>m$ in \eqref{e91:2} preserves $[z^m]$. To control the omission of $|s|>m$, use that a removed shift $s_i$ in a term of total shift zero requires the other shifts to sum to $-s_i$. Hence}
+{先考察 $P_m(p)$。把 \eqref{e91:2} 截去 $l>m$ 不改变 $z^m$ 项。要控制删除 $|s|>m$ 的影响，可利用横移零次项中被删去的 $s_i$ 必由其余横移相加得到 $-s_i$。所以}
+\[
+\sum_j \max(l_j,|s_j|)\ge \sum_j |s_j|\ge2(m+1).
+\]
+\bi{For every $0<c<\mu$,}
+{对任意 $0<c<\mu$，有}
+\[
+\sum_{l,s} e^{c\max(l,|s|)}
+  \left(|C(l,s)|+|\partial_H C(l,s)|\right)<\infty
+\]
+\bi{Indeed put the larger length first by symmetry and use \eqref{e90:11} at lengths at least three and \eqref{e91:1} on the remaining finite set. Weight each term of the exponential expansion accordingly. Its absolute sum is bounded by the exponential of this weighted sum. A field derivative inserts one further finite weighted sum. Thus}
+{（先交换坐标使较大的一个成为纵向长度。该长度至少三时用\eqref{e90:11}，仅 $\max(l,|s|)\le2$ 的有限个圆柱用 \eqref{e91:1}）。在指数展开每一项中乘入该权，求绝对值后由上述和的指数控制。求一次场导数只多插入一份有限加权和。因此}
+\[
+|P_m(p)-d_{m,0}|+
+    \left|\frac{d}{dH}(P_m(p)-d_{m,0})\right|\le C_c e^{-2cm}.
+\]
+\bi{Together with \eqref{e91:3} this bounds $P_m(p)$ and its total field derivative by $O_b(e^{-bm})$.}
+{联合 \eqref{e91:3} 即得 $P_m(p)$ 及其全场导数都是 $O_b(e^{-bm})$。}
+
+
+\bi{Write $L_m=\sum_{1\le l\le m, |s|\le m}z^l w^s$ and denote the exponential in \eqref{e91:4} at $v=p$ by $D_m$. Then}
+{记 $L_m=\sum_{1\le l\le m, |s|\le m}z^l w^s$，$D_m$ 是 \eqref{e91:4} 在 $v=p$ 的指数函数。则}
+\[
+P_m'(p)=[z^m w^0]L_m D_m=\sum_{j=0}^{m-1}\sum_{t=-m}^m [z^j w^t]D_m .
+\]
+\bi{By \eqref{e91:1} and the exponential series $D_m\to\mathcal D$ in the absolute coefficient norm. Thus $P_m'(p)\to d_*$. For $v=p+x$,}
+{在系数绝对值和范数下，$D_m\to\mathcal D$，由指数级数及 \eqref{e91:1} 可直接证明。故 $P_m'(p)\to d_*$。对 $v=p+x$ 有}
+\[
+P_m^{(j)}(p+x)=[z^m w^0]L_m^j D_m e^{xL_m},\qquad
+ \|L_m\|_1=m(2m+1).
+\]
+\bi{On $|x|\le |u_m-p|$ the right side and its field derivative with $x$ fixed and $p$ varying are $O_j(m^{2j})$, since $u_m-p$ and its derivative are $O_c(e^{-cm})$. Therefore $B\to d_*$ and $\dot B$ has at most polynomial growth.}
+{所以在 $|x|\le|u_m-p|$ 上，右端及对 $H$ 的导数（固定 $x$，让 $p$ 同时变化）至多为 $O_j(m^{2j})$。这里用到 $u_m-p$ 及其导数是 $O_c(e^{-cm})$。因此 $B\to d_*$，$\dot B$ 至多多项式增长。}
+
+
+\bi{Finally put $e=u_m-p$. The integral remainder is exactly}
+{最后令 $e=u_m-p$。精确的积分余项给出}
+\[
+J_m-p=\frac{-P_m(p)+
+                e^2\int_0^1 t\,P_m''(p+te)\,dt}{B}.
+\]
+\bi{Differentiate this identity once and take $b<2c<2\mu$, starting with a slightly larger exponent in \eqref{e91:3}. This proves \eqref{e91:6}. The same argument works at every fixed derivative order. No uncontrolled remainder was differentiated.}
+{用前述界并求一次全场导数，取 $b<2c<2\mu$，在 \eqref{e91:3} 中也先取稍大于 $b$ 的指数，即得 \eqref{e91:6}。对任意固定阶场导数也可用同一论证。这里没有对未知的大 $O$ 余项直接求导。}
+
+\end{proof}

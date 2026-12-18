@@ -66,6 +66,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | bessel | 26 | 7 |
 | renewal | 60 | 12 |
 | magnetic | 44 | 7 |
+| bands | 75 | 14 |
 
 ## Further checks by paper
 
@@ -348,6 +349,19 @@ python -B scripts/branch_response.py --q 2/3 --X 9/10 --width 3 4
 python -B scripts/branch_response.py --X 5/6 --width 3 4
 ~~~
 
+### Transfer levels and tilted cylinders
+
+The tests check the conditional middle row and Fourier inversion numerically, a repeated-root product over the rationals and 21 exact series including the seven vanishing coefficients. Each reference run compares a finite Newton estimate with a separate two-trace interval. Only the radius option computes the direct plane enclosure in Section 27.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_bands.py"
+python -B scripts/helical_bounds.py 5 1/4 1/12 --reference 7 --places 28
+python -B scripts/helical_bounds.py 6 1/4 1/3 --reference 8 --places 26
+python -B scripts/helical_bounds.py 4 361/400 1/4 --reference 7 --places 32
+python -B scripts/helical_bounds.py 5 1/4 1/100 --radius 1/3 --reference 6 --places 30
+python -B scripts/helical_bounds.py 3 1/4 1/4 --radius 1/2 --places 9
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -372,6 +386,7 @@ python -B scripts/branch_response.py --X 5/6 --width 3 4
 - [强场下三自旋关联与绕行修正的贝塞尔极限](output/pdf/bessel-zh.pdf)　分别复算环面与平面系数，直接代入外场包住有限迹比值。
 - [关联长度、最低转移能带与有限尺寸修正](output/pdf/renewal-zh.pdf)　精确复算删点增量重组，并核对转移核、动量及平移接缝的迹。
 - [双流与环面压强估计的磁响应](output/pdf/magnetic-zh.pdf)　独立复算条件矩、能量协方差和磁化误差比值，并核对小宽度反号例。
+- [能级计数与斜周期圆柱](output/pdf/bands-zh.pdf)　核对中间行概率和逐动量反演，精确复算 21 组级数、实场误差及直接区间。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 
