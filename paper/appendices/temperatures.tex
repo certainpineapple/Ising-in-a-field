@@ -1,0 +1,279 @@
+\section{\bi{Reproducing the two temperature interpolations}{复算两种温度插值}}\label{app:temperatures}
+\subsection{\bi{Two ways of counting half-perimeters}{半周长的两种计数法}}
+\bi{For the Taylor and equal-order Schur calculations,
+\path{scripts/packed_perimeters.py} independently tabulates $L_d$
+through $d=n$. We give the coefficient extraction since a wrong
+choice of a finite rectangle can leave surface terms. For each box
+of width $u$, height $v$, let $C(u,v)=\log P^+_{u,v}$. Then through
+order $n$ in $Y$ the desired series is}
+{对 Taylor 和等阶 Schur 计算，\path{scripts/packed_perimeters.py} 独立列出 $d\le n$ 的 $L_d$。若有限矩形选取不当会留下边缘项，下面给出系数提取过程。对宽 $u$、高 $v$ 的方盒令 $C(u,v)=\log P^+_{u,v}$。则按 $Y$ 截至 $n$ 阶，所求级数为}
+\begin{equation}\label{eq:temp-diagonal}
+ \sum_{j=0}^3(-1)^j\binom3j
+            \sum_{\substack{u+v=n-j\\ u,v\ge1}} C(u,v).
+\end{equation}
+\bi{Indeed a connected pattern of bounding width $a$ and height $b$
+contributes in the inner diagonal at total size $l$ with generating
+function in $l$ equal to}
+{事实上，包围盒宽高为 $a,b$ 的连通图样，在总尺寸 $l$ 对应的内部对角和中，其放置次数关于 $l$ 的生成函数为}
+\[
+ \sum_{u\ge a,\,v\ge b}(u-a+1)(v-b+1)z^{u+v}
+       =z^{a+b}/(1-z)^4 .
+\]
+\bi{The third difference removes three powers of the denominator,
+so the weight is one for $a+b\le n$ and zero otherwise.
+By Theorem~\ref{thm:thermal-sweep} this covers all required supports.
+Rotation allows $u\le v$ with a factor two for unequal sides.}
+{三阶差分消去分母中的三次幂，故 $a+b\le n$ 时权重为一，否则为零。由定理\ref{thm:thermal-sweep}知所需支撑全部包括在内。旋转对称性允许只取 $u\le v$，不等边时乘二。}
+
+\bi{For fixed width $u$ share the row propagation up to height
+$n-u$. Let $A=u(n-u)$. Store $X^aY^d$ in digit
+$a+(A+1)d$ of a nonnegative integer in base $2^{A+1}$.
+Start with an empty row. Half-perimeter counts the number of
+horizontal and vertical runs of occupied sites, since each run
+has two ends including the plus exterior. When a new bit replaces
+an old one vertically, a new run starts only on $0\to1$.
+With new bits indexing rows the single-bit matrix is}
+{固定宽度 $u$，向上扫描至高度 $n-u$，共用不同高度的结果。令 $A=u(n-u)$。用进制 $2^{A+1}$ 的非负整数，将 $X^aY^d$ 存于第 $a+(A+1)d$ 位。从空行出发。连续占据段在计入正外界后各有两个端点，故半周长等于横竖占据段总数。竖向更新时仅 $0\to1$ 开始新段。以新位为行标，单个位的矩阵为}
+\[
+ \begin{pmatrix}1&1\\Y&1\end{pmatrix}.
+\]
+\bi{After updating a row, shift by its area and its horizontal run
+count. During a partial update each contributing assignment is
+specified by all earlier rows and the new bits determined so far,
+at most $A$ bits. Every counter is at most $2^A$, hence there is
+no carry. Exponents increase monotonically and area never exceeds
+$A$, so discard digits above half-perimeter $n$. For each box
+use $P(X\partial_X\log P)=X\partial_X P$ recursively in $Y$ to
+obtain integers, apply \eqref{eq:temp-diagonal} and divide each
+positive-area entry by the area. The log has no area-zero term.
+The comparison in \path{scripts/contour_rows.py} tracks the two
+run counts separately by summing over pairs of adjacent bit strings,
+with a new vertical run for each occupied site above an empty site.}
+{更新一行后，按该行面积和横向占据段数移位。部分更新时，每个贡献由此前的完整行及已确定的新位指定，共至多 $A$ 位。每个计数至多为 $2^A$，故无进位。次数单调增加且面积不超过 $A$，于是可丢弃半周长高于 $n$ 的数位。对每个盒沿 $Y$ 次数递推 $P(X\partial_X\log P)=X\partial_X P$ 得整数，再用式\eqref{eq:temp-diagonal}并将正面积各项除以面积。对数无面积零项。对照程序 \path{scripts/contour_rows.py} 按相邻位串对求和，分别跟踪两种段数，每个下方为空的占据点开一个新竖段。}
+
+\bi{This implementation is for moderate orders. For the asymptotic
+arithmetic bound one may compute all $L_d$ using
+Theorem~\ref{thm:thermal-sweep} in $\exp(O(\sqrt n))$ operations.
+For fixed algebraic $b,w$ with $b\ne0$ the subsequent Taylor
+calculation takes polynomially many operations on quantities of
+polynomial bit length, keeping logarithmic constants separate.
+To see the size bound, rectangle coefficients through $n$ are
+counts on $O(n^2)$ sites. The first $n$ terms of a log involve
+products of at most $n$ such counts with denominators dividing $n!$.
+Each step of \eqref{eq:temperature-hermite} and
+\eqref{eq:temperature-triangle} is linear in known data with integer
+binomials of $O(n)$ bits, apart from the given log coefficients.
+There are polynomially many additions and multiplications by these
+fixed constants.}
+{这个实现用于中等阶数。为得渐近算术界，可用定理\ref{thm:thermal-sweep}在 $\exp(O(\sqrt n))$ 次运算内求出全部 $L_d$。固定代数数 $b,w$ 且 $b\ne0$ 时，若将对数常数单独保留，后续 Taylor 计算只需多项式次运算，操作量的位长为多项式。事实上，矩形至 $n$ 阶的系数是在 $O(n^2)$ 个点上计数。对数前 $n$ 项中至多有 $n$ 个此类计数相乘，分母整除 $n!$。式\eqref{eq:temperature-hermite}和式\eqref{eq:temperature-triangle}每一步对已知数据线性，除给定的对数系数外只用位长 $O(n)$ 的整数二项式系数。只需多项式次加法及乘以这些固定常数的运算。}
+
+\bi{The series in \eqref{eq:temp-jets} use fixed algebraic constants,
+geometric and binomial series through degree $n$, and powers at most
+$O(n^2)$. In a fixed number field use a rational basis and clear the
+fixed denominators of its multiplication table and the constants.
+For square roots expand $(1+v)^{1/2}$ with $v(0)=0$ after extracting
+the nonzero constant. Binomial denominators divide $2^n n!$.
+Thus the expansions use products of polynomial length, with common
+denominators bounded by polynomial powers of these denominators and
+fixed integers. Each convolution of at most $O(n^2)$ factors involves
+at most $(n+1)^{O(n^2)}$ summands before collecting terms. This gives
+the bit bound also for the compositions. At $b=0$ the direct
+activity expansion suffices. No such denominator bound for general
+exact Schur iterates is needed here.}
+{式\eqref{eq:temp-jets}只用固定代数常数、至 $n$ 阶的几何和二项级数，以及至多 $O(n^2)$ 次幂。在固定数域中选有理基，清去乘法表及常数的固定分母。开平方时提出非零常数后展开 $(1+v)^{1/2}$，其中 $v(0)=0$。二项式分母整除 $2^n n!$。因此展开只含多项式长度的乘积，公共分母由上述分母及固定整数的多项式次幂控制。至多 $O(n^2)$ 因子的卷积在合并同类项前至多有 $(n+1)^{O(n^2)}$ 个加项。故复合后的位长仍满足所述界。当 $b=0$ 时直接用活度展开即可。这里无需对一般精确 Schur 迭代的分母作此断言。}
+
+\bi{The two enumerations agree for cutoffs $2,3,5,8,10,12$.
+At cutoff 20 there are 625 nonzero area and half-perimeter pairs.
+The rows through 17 agree with \path{data/axis17.json}.
+Using only entries with $d\le a$ to reconstruct the first 20
+activity polynomials gives all 440 positions including zeros in
+\path{data/pressure46.json} after the factor $a$ is restored.
+All 210 entries of the hot triangular table match the independent
+conversion from these activity data.}
+{两种计数在截断阶 $2,3,5,8,10,12$ 上一致。截到 20 阶共有 625 个非零的面积与半周长组合。前 17 行与 \path{data/axis17.json} 一致。仅用 $d\le a$ 的项重建前 20 个活度多项式，再乘回 $a$，与 \path{data/pressure46.json} 中含零项的全部 440 个位置一致。热端三角表的 210 项与从该活度数据独立换算的结果相符。}
+
+\subsection{\bi{Rounding and endpoint subtraction}{舍入和端点扣除}}\label{app:temperature-round}
+\bi{In \path{scripts/temperature_bounds.py} decimal strings specify
+$K>0$ and $h\ne0$. Work first with $|h|$. Bracket $Y$ and
+$w=e^{-|h|}$ by the neighbors of the correctly rounded decimal
+exponentials, with sufficient precision for the products in their
+arguments. This uses the \texttt{Decimal.exp} rounding guarantee for
+the normal results used here. For rational $X,Y$, bound $\sqrt X$
+by consecutive multiples of $2^{-r}$ using the integer square root
+of $\lfloor 2^{2r}X\rfloor$, retaining an exact square if possible.
+Use a lower and an upper dyadic value for $w$. At the lower $w$
+and lower $Y$, bisect \eqref{eq:temperature-b} in $b$ and round
+down. At the upper pair round up. For each fixed $w$ this puts the
+resulting $Y$ on the required side, even though the two values of
+$w$ differ. Double $r$ until both satisfy $|b|<w<1$, possible by
+continuity and the strict inequalities at the true point.}
+{在 \path{scripts/temperature_bounds.py} 中，十进制字符串指定 $K>0$ 和 $h\ne0$。先取 $|h|$。算指数时用足够精度使自变量中的乘法准确，再用正确舍入结果的前后两个相邻十进制数夹住 $Y$ 和 $w=e^{-|h|}$。这里使用 \texttt{Decimal.exp} 对算例中正规数的舍入保证。输入有理 $X,Y$ 时，对 $\lfloor 2^{2r}X\rfloor$ 取整数平方根，以相邻两个 $2^{-r}$ 的倍数夹住 $\sqrt X$，能精确表示的平方根直接保留。将 $w$ 向下和向上取到二进格点。在较小的 $w$ 和较小的 $Y$ 处对式\eqref{eq:temperature-b}二分求 $b$ 并向下取整，对较大的一对向上取整。尽管两处的 $w$ 不同，每处固定 $w$ 后所得的 $Y$ 都落在所需一侧。倍增 $r$ 直至两点均满足 $|b|<w<1$。由连续性和真值处的严格不等式可知这是可行的。}
+
+\bi{In the positive quadrant the first Griffiths inequality makes
+the pressure increasing in both couplings and field. Its derivatives
+are sums of bond and site means. The derivatives of the magnetization
+are sums of covariances, nonnegative by the second Griffiths
+inequality. Monotonicity passes to the limit. Hence larger $Y,w$
+give the lower endpoints for both observables and smaller $Y,w$
+give the upper endpoints. A negative field reverses and negates
+the magnetization interval alone.}
+{正象限中压强导数为键均值与自旋均值的和，由第一 Griffiths 不等式知压强随耦合和场均递增。磁化导数是协方差之和，由第二 Griffiths 不等式非负。取极限保留单调性。因此较大的 $Y,w$ 给出两个观测量的下端，较小的给出上端。负场时只需将磁化区间反序并取负。}
+
+\bi{For logarithms use reciprocals and powers of two to reduce to
+$1\le t\le2$. For $z=(t-1)/(t+1)$ the geometric series integrated
+from zero gives}
+{对数用倒数及二的幂归约到 $1\le t\le2$。令 $z=(t-1)/(t+1)$，对几何级数从零开始积分得}
+\[
+ 0\le\log t-2\sum_{j=0}^{k-1}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{2k+1}}{(2k+1)(1-z^2)},\qquad 0\le z\le1/3.
+\]
+\bi{This also bounds $\log 2$. In the Taylor calculation keep
+the coefficient of $\log(1+b^2)$ rational through the combination
+of both branches and reverse bounds for a negative multiplier.
+In the Schur calculation use}
+{此式也包围 $\log 2$。Taylor 计算合并两支时始终保留 $\log(1+b^2)$ 前的有理系数，若乘数为负则交换上下界。Schur 计算用}
+\[
+ p=\frac12\log\frac{(1-w^2)^2 R(w)^2}{Yw^2}.
+\]
+\bi{For the two endpoint masses, iterate the ratio of terms in
+\eqref{eq:onsager} with directed binary rounding. Bound the omitted
+sum as there, also on early termination when the last upper
+numerator falls below two units of the working grid. For an
+exponent $-S$ with $0\le i\le S\le j<1$, odd Taylor truncations
+of $e^{-j}$ and even truncations of $e^{-i}$ bound $e^{-S}$ below
+and above by the alternating series test. The code checks this
+range and uses one quarter of the lower bound on $J_0$ at each
+endpoint in Proposition~\ref{prop:temp-atoms}. For the separate
+zero-field pressure, $J_0$ increases with $Y$ because every
+finite normalized partition sum has nonnegative coefficients.
+Use the two bounding $Y$ values before adding back the exact $2K$
+to the logarithm.}
+{计算两端原子时，按式\eqref{eq:onsager}各项的比值递推，二进制向外舍入。用该式后的余项界，包括末项分子上界小于工作网格的两个单位时提前终止的情况。设指数为 $-S$ 且 $0\le i\le S\le j<1$。交错级数判别法给出下界为 $e^{-j}$ 的奇阶截断，上界为 $e^{-i}$ 的偶阶截断。程序检查该范围，在命题\ref{prop:temp-atoms}的每一端用 $J_0$ 下界的四分之一。单独计算零场压强时，由于有限归一化配分和的系数均非负，$J_0$ 随 $Y$ 递增。用两个边界 $Y$ 计算，取对数后再加回准确的 $2K$。}
+
+\bi{In \path{scripts/schur_fixed.py} each coefficient is enclosed
+by an integer pair divided by $2^r$. Add and subtract by interval
+arithmetic. For multiplication or division take the minimum and
+maximum of the four endpoint results and round outwards. Division
+requires the denominator to exclude zero. For division of series,
+$Q=A/B$ satisfies}
+{在 \path{scripts/schur_fixed.py} 中，每个系数由一对整数除以 $2^r$ 夹住。加减用区间运算。乘除取四个端点结果的最小和最大值并向外舍入，除数必须排除零。级数相除 $Q=A/B$ 满足}
+\[
+ Q_k=\left(A_k-\sum_{j<k}Q_j B_{k-j}\right)/B_0 .
+\]
+\bi{Induction thus encloses the exact coefficients at every step.
+Discard the constant in $D(s)-D(a)$ at $a$ by identity. For
+requested accuracy $l$, reject a nonpositive lower parameter
+$c^-$ or $2^l(c^+-c^-)>c^-$. Start at $r=\max(128,l+48)$ and
+double after failure. If five attempts fail, use fractions with
+the exact termination test of Lemma~\ref{lem:temp-schur}.
+Otherwise monotonicity of \eqref{eq:temp-reverse} lets us use all
+lower parameters for the lower bound and all upper parameters
+for the upper bound. This remains valid with dependencies among
+parameters. The widths in \eqref{eq:thermal-schur} describe the
+exact ranges. The reported outer intervals also include rounding.}
+{故归纳可知每步均包围准确系数。在 $a$ 处按恒等式丢弃 $D(s)-D(a)$ 的常数项。若要求精度为 $l$，则在参数下界 $c^-$ 非正或 $2^l(c^+-c^-)>c^-$ 时放弃该次计算。从 $r=\max(128,l+48)$ 开始，失败后倍增。五次都失败时转用分数和引理\ref{lem:temp-schur}的精确终止检验。否则由式\eqref{eq:temp-reverse}的单调性，取所有参数下界反推下端，取所有上界反推上端。参数间有依赖关系也成立。式\eqref{eq:thermal-schur}描述精确范围的宽度，下面报告的外包区间还计入舍入。}
+
+\subsection{\bi{Examples at equal orders}{两端等阶算例}}\label{app:temperature-examples}
+\bi{Here and below decimal endpoints are rounded outwards.
+Using $n=10$ in Theorem~\ref{thm:temp-taylor} gives at
+$(K,h)=(1,0.4)$}
+{以下十进制端点均向外舍入。定理\ref{thm:temp-taylor}取 $n=10$，在 $(K,h)=(1,0.4)$ 处给出}
+\begin{align*}
+ 2.40015322190965&\le p\le2.40015322191189,\\
+ 0.99968843564362&\le M\le0.99968843565759.
+\end{align*}
+\bi{The intersection with Theorem~\ref{thm:thermal-schur} using
+a 64-bit parameter grid and up to 4096 zero-field terms gives}
+{将网格取为 64 位、零场至多取 4096 项，与定理\ref{thm:thermal-schur}的区间相交得到}
+\begin{align*}
+ 2.40015322191041666&\le p\le2.40015322191118030,\\
+ 0.999688435649081051&\le M\le0.999688435652486970.
+\end{align*}
+\bi{At $(K,h)=(0.5,-2)$ the Taylor calculation gives}
+{在 $(K,h)=(0.5,-2)$ 处 Taylor 计算给出}
+\begin{align*}
+ 3.0003368527234026016&\le p\le3.0003368527234026017,\\
+ -0.99932349744430898632&\le M\le-0.99932349744430898631.
+\end{align*}
+
+\bi{For rational $(q,w)$, use $Y=q^2$, $X=w^2$. The Taylor
+calculation at $(1/17,11/17)$ has $b=-7/11$, $\rho=2/121$ and gives}
+{对有理 $(q,w)$，取 $Y=q^2$、$X=w^2$。在 $(1/17,11/17)$ 处有 $b=-7/11$，$\rho=2/121$，Taylor 计算得到}
+\begin{align*}
+ 3.268536442775692795602&\le p\le3.268536442775692795625,\\
+ 0.999989915873982193046&\le M\le0.999989915873982193167.
+\end{align*}
+\bi{At $(5/6,8/27)$ it gives}
+{在 $(5/6,8/27)$ 处则得}
+\begin{align*}
+ 1.44171386447842&\le p\le1.44171386447856,\\
+ 0.91273484576596&\le M\le0.91273484576883.
+\end{align*}
+\bi{For $(q,w)=(1/17,11/17),(9/20,1/4),(5/6,8/27),(2/5,3/5)$
+the independent adjacent-strip enclosures of
+Section~\ref{sec:strip-verify} are strictly inside both order-ten
+Taylor intervals. The larger widths are $9,9,9,10$ respectively,
+using 135 bits, seven pairs and ratio $257/256$ for the field
+differences. The inclusion tests use the unshortened endpoints.}
+{对 $(q,w)=(1/17,11/17),(9/20,1/4),(5/6,8/27),(2/5,3/5)$，第\ref{sec:strip-verify}节的独立相邻条带包围均严格落在两个十阶 Taylor 区间内部。较宽条带的宽度依次为 $9,9,9,10$，采用 135 位，场差分取七对、比率为 $257/256$。包含检验用未经缩写的端点。}
+
+\bi{At $(K,h)=(0.44,0.01)$, let A mean Schur interpolation with
+the endpoint masses, B the intersection after
+Proposition~\ref{prop:temp-weak}. At order ten take $(x,y)=(0.20,0.28)$
+and 32768 terms as the zero-field cutoff. At order twenty take
+$(0.11,0.16)$ and $(0.12,0.16)$, intersect the two answers,
+and use cutoff 150000. Both runs use a 20-bit input grid.}
+{在 $(K,h)=(0.44,0.01)$，A 表示含端点原子的 Schur 插值，B 表示应用命题\ref{prop:temp-weak}后取交集。十阶用 $(x,y)=(0.20,0.28)$，零场截断为 32768 项。二十阶用 $(0.11,0.16)$ 和 $(0.12,0.16)$，取两者交集，截断为 150000 项。两次的输入网格均取 20 位。}
+\[
+\begin{array}{ccll}
+ n&&p&M\\ \hline
+ 10&\mathrm A &[0.9300311,0.9792359]&[0.1327768,1]\\
+ 10&\mathrm B &[0.9310206,0.9375897]&[0.4585935,0.8859478]\\
+ 20&\mathrm A &[0.9309930,0.9551541]&[0.2384026,1]\\
+ 20&\mathrm B &[0.9330352,0.9374521]&[0.6531567,0.8739573]
+\end{array}
+\]
+\bi{For comparison, rounding each of $q=e^{-0.88}$ and
+$X=e^{-0.02}$ outwards to denominator $2^{30}$ and using widths
+12 and 11 gives $0.93590759<p<0.93621370$ by the strip method.
+Here that pressure interval is narrower. The order-twenty
+magnetization interval B still has width above $0.22$.}
+{作为对照，将 $q=e^{-0.88}$ 和 $X=e^{-0.02}$ 各向外舍入到分母 $2^{30}$，以宽度 12 和 11 的条带得到 $0.93590759<p<0.93621370$。此处条带压强区间更窄。二十阶磁化区间 B 的宽度仍大于 $0.22$。}
+
+\subsection{\bi{Unequal orders}{两端不等阶算例}}\label{app:temperature-paired}
+\bi{Use the low-temperature table through 17 and the activity
+table through 46, converting to the hot coefficients by
+\eqref{eq:temperature-triangle}. Take $w=4/5$. Here $b=1/3$
+corresponds to $Y=323/400$ and $b=-1/2$ to $Y=9/100$.
+The table gives strict upper bounds on the absolute full widths
+from \path{scripts/paired_thermal.py} without endpoint subtraction.
+The requested accuracy in the Schur parameters is 125 bits.
+The comparisons in \path{scripts/check_temperature_examples.py}
+are rational and precede rounding for display.}
+{输入 17 阶低温表和 46 阶活度表，按式\eqref{eq:temperature-triangle}生成热端数据。取 $w=4/5$。此时 $b=1/3$ 对应 $Y=323/400$，$b=-1/2$ 对应 $Y=9/100$。下表为 \path{scripts/paired_thermal.py} 不扣除端点原子时所得区间绝对全宽的严格上界。Schur 参数的要求精度为 125 位。\path{scripts/check_temperature_examples.py} 在显示舍入前用有理数比较。}
+\[
+\begin{array}{crrcc}
+ b&m&n&\Delta p&\Delta M\\ \hline
+ 1/3&10&10&7.75\cdot10^{-8}&6.87\cdot10^{-8}\\
+ 1/3&10&20&6.02\cdot10^{-14}&5.56\cdot10^{-14}\\
+ 1/3&17&34&1.28\cdot10^{-23}&1.23\cdot10^{-23}\\
+ -1/2&10&10&1.17\cdot10^{-4}&5.16\cdot10^{-4}\\
+ -1/2&10&20&3.49\cdot10^{-5}&1.60\cdot10^{-4}\\
+ -1/2&17&34&4.55\cdot10^{-8}&2.32\cdot10^{-7}
+\end{array}
+\]
+\bi{The effects of increasing the hot order differ substantially.
+A common limit on bond dimension does not imply equal running
+times or prove optimality. With $m=n=3,5,7$, $b=\pm1/3$ and
+$w=2/3$, the check independently reconstructs both input tables,
+tests inclusion of the exact magnetization range in the rounded
+range and verifies the exact ratio bounds for $M,R$.
+The eight further tests in \path{scripts/test_two_temperatures.py}
+include enumeration of all $2^9$ configurations of a $3\times3$
+torus. The reciprocal coefficient identity is checked exactly.
+The root moduli and the physical parameter transformation there
+are floating-point diagnostics. The suite also checks the two
+forced terminal signs, rounded against exact Schur arithmetic,
+strip inclusions at order nine, input reflection and the weak-field
+calculation.}
+{增加热端阶数的效果差异很大。共同的键维数上限不能保证运行时间相同，也不能证明最优性。在 $m=n=3,5,7$、$b=\pm1/3$、$w=2/3$ 时，检验程序独立重建两个输入表，检查舍入后的范围包含精确磁化范围，并对 $M,R$ 核对精确端点比界。\path{scripts/test_two_temperatures.py} 的八项测试包括枚举 $3\times3$ 环面的全部 $2^9$ 种构型。系数互反恒等式用精确运算核对。零点的模和物理参数变换用浮点数诊断。测试还检查两种强制终止符号、舍入与精确 Schur 运算的关系、九阶条带包含、输入的场反射及弱场计算。}

@@ -1,0 +1,223 @@
+\section{\bi{Positive real parts and two-point interpolation}{正实部与两点插值}}\label{sec:thermal-schur}
+\bi{For $K,h>0$ use $b,w,\rho$ in \eqref{eq:temperature-b}.
+The positive real parts in Theorem~\ref{thm:curve-positive}
+give a second way of using the same coefficients.}
+{对 $K,h>0$ 使用式\eqref{eq:temperature-b}的 $b,w,\rho$。由定理\ref{thm:curve-positive}的正实部性质，可用另一方法处理同一批系数。}
+
+\begin{theorem}\label{thm:thermal-schur}
+\bi{The polynomials $L_1,\ldots,L_n$ and exact input parameters
+give nested intervals $[p^-,p^+]$ and $[M^-,M^+]$ for the pressure
+and positive-field magnetization with}
+{从多项式 $L_1,\ldots,L_n$ 及准确的输入参数可得压强和正场磁化的嵌套区间 $[p^-,p^+]$、$[M^-,M^+]$，满足}
+\begin{equation}\label{eq:thermal-schur}
+ p^+-p^-\le4\atanh(\rho^{n+1}),\qquad
+ \log(M^+/M^-)\le4\atanh(\rho^{n+1}).
+\end{equation}
+\bi{The same width bounds hold when subtracting the known
+nonnegative endpoint contributions to $R$ described below. Nesting
+presumes fixed auxiliary information and exact arithmetic.}
+{扣去下文所述 $R$ 的已知非负端点项后，宽度界仍成立。嵌套性针对固定辅助信息和精确运算。}
+\end{theorem}
+
+\subsection{\bi{The zero-field contribution}{零场贡献}}
+\bi{For $\sigma=\pm1$ define}
+{对 $\sigma=\pm1$ 定义}
+\[
+ Y_\sigma=\tfrac12+\frac{\sigma b}{1+b^2},\qquad
+ K_\sigma=-\tfrac14\log Y_\sigma,\qquad
+ C_\sigma=\tfrac14\exp(p(K_\sigma,0)-2K_\sigma),\qquad
+ k_\sigma(s)=\frac{1+\sigma s}{1-\sigma s}.
+\]
+\begin{proposition}\label{prop:temp-atoms}
+\bi{For $0\le c_\pm\le C_\pm$, the residual
+$R_{\rm res}=R-c_+k_+-c_-k_-$ has nonnegative real part. In particular}
+{对 $0\le c_\pm\le C_\pm$，余量 $R_{\rm res}=R-c_+k_+-c_-k_-$ 实部非负。特别地，}
+\begin{equation}\label{eq:temp-atoms}
+ \exp\Psi\ge C_+(1+w)^2+C_-(1-w)^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{For $D$ in \eqref{eq:temp-herglotz}, the limit of
+$(1-r)D(\sigma r)/(1+r)$ as $r\uparrow1$ is $\mu(\{\sigma\})$. The normalized kernel is bounded by one and tends to zero except
+at that point, where it is one. For the torus function
+$R_N=P_N^{1/N}/(1-s^2)$ the limit is $P_N(\sigma)^{1/N}/4$ because
+$P_N(\sigma)>0$. Remove these two atoms in finite volume. The
+remainder has nonnegative real part. At $\sigma$ the activity is
+one and the coupling is $K_\sigma$. Thus the two weights tend to
+$C_\sigma$ by the real thermodynamic limit. Local uniform
+convergence of $R_N$ proves the assertion first with the full
+weights and then with any smaller weights by adding positive-real
+kernels. Evaluate at $s=w$ and multiply by $1-w^2$ for
+\eqref{eq:temp-atoms}. This proof only needs the limiting weights
+as lower bounds on the atom masses.}
+{对式\eqref{eq:temp-herglotz}中的 $D$，当 $r\uparrow1$ 时 $(1-r)D(\sigma r)/(1+r)$ 趋于 $\mu(\{\sigma\})$。归一化后的核模至多为一，除该点恒为一外处处趋于零。对环面函数 $R_N=P_N^{1/N}/(1-s^2)$，由 $P_N(\sigma)>0$，此极限为 $P_N(\sigma)^{1/N}/4$。在有限体积去掉这两个原子后，余量实部非负。在 $\sigma$ 处活度为一，耦合为 $K_\sigma$。故由实热力学极限，两权重趋于 $C_\sigma$。由 $R_N$ 的局部一致收敛先得到扣去全部权重的结论，再加回正实部核即可取任意更小权重。令 $s=w$ 并乘 $1-w^2$ 得式\eqref{eq:temp-atoms}。此证明只需极限权重为原子质量的下界。}
+\end{proof}
+
+\bi{Equation~\eqref{eq:onsager} and its tail proof compute
+$4C_\sigma$ with $Y=Y_\sigma$. In detail, start with $a_0=1$ and put}
+{在式\eqref{eq:onsager}及其尾界证明中取 $Y=Y_\sigma$ 即可计算 $4C_\sigma$。具体而言，取 $a_0=1$，令}
+\[
+ V=\frac{16Y(1-Y)^2}{(1+Y)^4},\qquad
+ a_j=a_{j-1}V\left(\frac{2j-1}{2j}\right)^2,\qquad
+ 4C_\sigma=(1+Y)\exp\left(-\sum_{j\ge1}\frac{a_j}{4j}\right).
+\]
+\bi{The omitted positive sum after $m\ge1$ terms is at most
+$1/(12m)$, and also at most $a_m V/[4(m+1)(1-V)]$ if $V<1$.
+One can use strict lower approximations to keep the residual
+strictly positive on the real diameter.}
+{截至 $m\ge1$ 项后，所略正项之和至多为 $1/(12m)$，若 $V<1$ 还至多为 $a_m V/[4(m+1)(1-V)]$。可取严格偏小的近似下界以保持余量在实直径上严格为正。}
+
+\subsection{\bi{A finite sequence of real transformations}{有限步实数递推}}
+\begin{lemma}\label{lem:temp-schur}
+\bi{Suppose $D$ is analytic with positive real part on $\D$ and
+real on the diameter. Take a finite nonempty list of real nodes
+$a_i\in(-1,w)$ with repetitions and $-1<w<1$. A node of multiplicity
+$m$ prescribes the Taylor coefficients at that node through degree $m-1$.
+Assume consistent data. Among such functions the possible values
+$D(w)$ fill an interval $[l,u]$ computable by real arithmetic with}
+{设 $D$ 在 $\D$ 上解析且实部为正，并在实直径上取实值。取非空有限实节点列 $a_i\in(-1,w)$，允许重复，$-1<w<1$。重数 $m$ 表示该点给定至 $m-1$ 阶的 Taylor 系数。假设数据相容。在这类函数中，$D(w)$ 的可能值构成一个可用实数四则运算求得的区间 $[l,u]$，且}
+\begin{equation}\label{eq:temp-schur-product}
+ \tanh\left(\tfrac14\log(u/l)\right)\le
+            \prod_i\frac{w-a_i}{1-a_i w}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{We spell out the real version of the Schur algorithm
+\cite{Schur}. At a current node $a$ put $c=D(a)>0$ and form}
+{下面写出 Schur 算法\cite{Schur}在实节点上的形式。在当前节点 $a$ 取 $c=D(a)>0$，令}
+\begin{equation}\label{eq:temp-deflate}
+ B_a(s)=\frac{s-a}{1-as},\quad
+ f(s)=\frac{D(s)-c}{D(s)+c}\,\frac1{B_a(s)},\qquad
+ D_{\rm next}(s)=\frac{1+f(s)}{1-f(s)} .
+\end{equation}
+\bi{The first quotient maps into the disk and vanishes at $a$.
+Schwarz after recentering gives $|f|\le1$. If equality occurs in
+the disk, $f$ is a unimodular constant and is real, hence $1$ or
+$-1$. Whenever a remaining node value detects this, the problem
+is determined. Otherwise the next function has positive real part.
+At $a$, exact cancellation of the constant followed by division by
+$s-a$ consumes one coefficient. At any other node the division is
+by a unit, leaving the number unchanged. If this was the last
+coefficient, the remaining $f$ may be any real-symmetric disk
+function of modulus at most one, including the two constants.}
+{第一个商映入单位盘且在 $a$ 消失。重定中心后由 Schwarz 引理有 $|f|\le1$。若盘内达到等号，则 $f$ 为模一实常数，故等于 $1$ 或 $-1$。当余下的节点值检出这一情形时，问题已唯一确定。其余情形下下一函数实部为正。在 $a$ 处常数项精确相消，再除以 $s-a$ 消耗一个系数。在其他节点处除数可逆，所知系数个数不变。若刚用完最后一个系数，剩余 $f$ 可取任意模至多为一的实对称盘函数，包括两个端点常数。}
+
+\bi{Store $(a,c)$ at every step. For $v=D_{\rm next}(w)$
+and $\beta=B_a(w)\in(0,1)$ the inverse step is}
+{每步存下 $(a,c)$。对 $v=D_{\rm next}(w)$ 和 $\beta=B_a(w)\in(0,1)$，逆向一步为}
+\begin{equation}\label{eq:temp-reverse}
+ v\longmapsto c\,\frac{(1+\beta)v+(1-\beta)}
+                          {(1-\beta)v+(1+\beta)} .
+\end{equation}
+\bi{It is increasing in both arguments $v,c$. Start from
+$[0,\infty]$, or the singleton $\infty$ or $0$ for forced $f=1$
+or $-1$ respectively. For any allowed terminal choice, undoing a step
+as $D=c(1+B_af)/(1-B_af)$ preserves strict positivity and reinstates
+exactly the eliminated data by multiplication of series. Thus the
+endpoints are attained and every intermediate value is possible by
+constant terminal $f$. This proves exactness within the prescribed
+function class.}
+{它随 $v,c$ 均递增。从 $[0,\infty]$ 出发。若强制 $f=1$ 或 $-1$，则分别从单点 $\infty$ 或 $0$ 出发。对任一允许的终端选择，用 $D=c(1+B_af)/(1-B_af)$ 逆推会保持严格正实部，并由级数相乘恰好恢复被消去的数据。故两个端点都能达到，取常数终端 $f$ 可实现所有中间值。这给出指定函数类内的精确范围。}
+
+\bi{In the variable $v=e^{2z}$ the step reads
+$z\mapsto \tfrac12\log c+\atanh(\beta\tanh z)$.
+The derivative $\beta(1-\tanh^2z)/(1-\beta^2\tanh^2 z)$ is even
+and decreases with $|z|$. Its integral over an interval of given
+length is therefore largest for the centered interval, as is seen
+by differentiating in the center. A centered interval $[-d,d]$
+is sent to an interval of half-length $\atanh(\beta\tanh d)$.
+Taking the hyperbolic tangent of the half-length gives a contraction
+factor at most $\beta$, including the whole line by a limit.
+Iterate to obtain \eqref{eq:temp-schur-product}.}
+{用 $v=e^{2z}$ 作变量，每步为 $z\mapsto\tfrac12\log c+\atanh(\beta\tanh z)$。导数 $\beta(1-\tanh^2z)/(1-\beta^2\tanh^2 z)$ 为偶函数且随 $|z|$ 递减。对区间中心求导即知，固定长度的区间上导数积分以居中时最大。居中区间 $[-d,d]$ 映到半长 $\atanh(\beta\tanh d)$ 的区间。取半长的双曲正切，每步缩小因子至多为 $\beta$，全实轴情形通过取极限得到。迭代即证式\eqref{eq:temp-schur-product}。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:thermal-schur}}{定理\ref{thm:thermal-schur}的证明}]
+\bi{Use the lemma for $\mathcal M$ and $R$ or $R_{\rm res}$.
+A residual with zero real part at an interior point is identically
+zero by the minimum principle and real symmetry. Then the pressure
+is determined directly. For $b\ne0$, substitute $X=s^2$ and
+$Y=Y(s)$ in the two expansions of \eqref{eq:temperature-three}
+at $s=-b,b$ using Proposition~\ref{prop:recover-hot}.
+Use $1-2X\partial_X\Psi$ at fixed $Y$ for the magnetization.
+Exponentiating the pressure series starts with $1$ at the cold
+point and $1+b^2$ at the hot point. Division by $1-s^2$ and
+subtraction of the chosen two kernels are regular at both.
+These operations give $n+1$ Taylor coefficients at each node,
+so the product in \eqref{eq:temp-schur-product} equals}
+{对 $\mathcal M$ 及 $R$ 或 $R_{\rm res}$ 应用引理。若余量在某个内点的实部为零，由最小值原理及实对称性它恒为零，此时压强直接确定。当 $b\ne0$ 时，利用命题\ref{prop:recover-hot}，在 $s=-b,b$ 附近将 $X=s^2$、$Y=Y(s)$ 代入式\eqref{eq:temperature-three}的两个展开。磁化用固定 $Y$ 的 $1-2X\partial_X\Psi$。压强级数取指数后，冷端常数为 $1$，热端为 $1+b^2$。除以 $1-s^2$ 及减去选定的两个核在两节点处均正则。这些操作给出每节点 $n+1$ 个 Taylor 系数，故式\eqref{eq:temp-schur-product}中乘积为}
+\[
+ \left(\frac{w+b}{1+bw}\frac{w-b}{1-bw}\right)^{n+1}
+     =\rho^{n+1}.
+\]
+\bi{For $b=0$ the temperature is $Y=1/2$ and the unsubtracted
+functions are even. Knowledge through order $n$ in $X$ gives all
+coefficients through $2n+1$ in $s$. Subtracting the known kernels
+preserves the count, and $w^{2n+2}=\rho^{n+1}$.
+Adding back a nonnegative number at $w$ decreases the ratio of
+interval endpoints. Finally}
+{当 $b=0$ 时，温度为 $Y=1/2$，扣除前两函数均为偶函数。已知 $X$ 至 $n$ 阶即可得 $s$ 至 $2n+1$ 阶的全部系数。减去已知核不改变个数，且 $w^{2n+2}=\rho^{n+1}$。在 $w$ 处加回非负数只会减小区间端点的比值。最后}
+\[
+ p=2K+h+\log((1-w^2)R(w)),\qquad M=\mathcal M(w).
+\]
+\bi{This proves \eqref{eq:thermal-schur}. More Taylor data restrict
+the possible functions, so their exact ranges nest. Sharpness in
+Lemma~\ref{lem:temp-schur} is for the class with only those data.
+It need not imply sharpness for Ising observables.}
+{这证明了式\eqref{eq:thermal-schur}。增加 Taylor 数据会缩小允许的函数类，故精确范围嵌套。引理\ref{lem:temp-schur}的可达性针对只给定这些数据的函数类，不能据此断言在 Ising 观测量中同样可达。}
+\end{proof}
+
+\subsection{\bi{Transferring information from larger fields}{从较大外场传递信息}}
+\bi{Fix $K$ and $0<2h<x<y$. Denote available pressure and
+magnetization intervals at field $u$ by $P_u^\pm,m_u^\pm$.
+The zero-field pressure may be read from \eqref{eq:onsager}.
+Use the nonnegative right limit at zero for the magnetization.
+Define}
+{固定 $K$ 和 $0<2h<x<y$。以 $P_u^\pm,m_u^\pm$ 表示场 $u$ 处已有的压强与磁化区间端点。零场压强可由式\eqref{eq:onsager}得到。零点磁化取非负的右极限。定义}
+\[
+ d=\max\left\{0,\frac{m_y^--m_x^+}{y-x},
+ \frac{2(P_y^--P_x^+-(y-x)m_x^+)}{(y-x)^2}\right\},\qquad
+ L(u)=m_x^+-d(x-u).
+\]
+\begin{proposition}\label{prop:temp-weak}
+\bi{The following estimates may be intersected with all existing
+intervals, first updating the magnetization and then the pressure,}
+{下列各界可与已有区间取交集，先更新磁化，再更新压强，}
+\begin{align}
+ M(K,h)&\ge\max\left\{\frac h x m_x^-,\frac{P_h^--P_0^+}h,
+ \frac{P_x^--P_0^+-(x-2h)L(x/2+h)}{2h}\right\},\nonumber\\
+ M(K,h)&\le\min\left\{L(h),\frac{2(P_x^+-P_0^-)-(x-h)m_x^-}{x}\right\},
+ \label{eq:temp-weak}\\
+ p(K,h)&\ge\max\left\{P_0^-+\frac h2 m_h^-,
+                    P_x^--(x-h)L((x+h)/2)\right\},\nonumber\\
+ p(K,h)&\le\min\left\{P_0^++h\min(m_h^+,L(h/2)),
+                    P_x^+-\tfrac12(x-h)(m_h^-+m_x^-)\right\}.\nonumber
+\end{align}
+\end{proposition}
+\begin{proof}
+\bi{Write $m(u)=M(K,u)$, increasing by convexity and concave by
+GHS \cite{GHS74}. The tangent at $x$ dominates $m$.
+Evaluating at $y$ and integrating from $x$ to $y$ gives, respectively,}
+{记 $m(u)=M(K,u)$。由凸性它递增，由 GHS \cite{GHS74} 它为凹函数。$x$ 处切线支配 $m$。分别在 $y$ 处取值及在 $[x,y]$ 上积分，得到}
+\[
+ m(y)\le m(x)+(y-x)m'(x),\qquad
+ p(K,y)-p(K,x)\le(y-x)m(x)+\tfrac12(y-x)^2m'(x).
+\]
+\bi{Thus $m'(x)\ge d$ and $m(u)\le L(u)$ on $[0,x]$.
+The chord on $[0,x]$ and the average over $[0,h]$ give the first
+two lower bounds for $m(h)$. For the third, concavity bounds the
+integral on $[0,2h]$ above by $2hm(h)$, and the rest up to $x$
+by the integral of $L$. Integrating the lower chords on $[0,h]$
+and $[h,x]$ gives}
+{因此 $m'(x)\ge d$，在 $[0,x]$ 有 $m(u)\le L(u)$。$[0,x]$ 上的弦线和 $[0,h]$ 上的均值给出 $m(h)$ 前两个下界。对第三个下界，由凹性，$[0,2h]$ 上的积分至多为 $2hm(h)$，再到 $x$ 以 $L$ 的积分为上界。在 $[0,h]$ 及 $[h,x]$ 上积分下弦线给出}
+\[
+ 2(p(K,x)-p(K,0))\ge x m(h)+(x-h)m(x).
+\]
+\bi{This and $L(h)$ prove the upper estimates. For the pressure
+integrate forward from zero, using the chord below and either
+$m(h)$ or $L$ above. Alternatively integrate back from $x$, using
+$L$ above and the chord below on $[h,x]$. The integral of $L$ is
+its midpoint value times the length. The updated pressure can be
+used again in $m(h)\ge(P_h^--P_0^+)/h$.}
+{这与 $L(h)$ 给出磁化上界。求压强时从零正向积分，用弦线作下界，$m(h)$ 或 $L$ 作上界。也可从 $x$ 反向积分，在 $[h,x]$ 上用 $L$ 作上界、弦线作下界。$L$ 的积分恰为中点值乘区间长度。更新压强后还可再使用 $m(h)\ge(P_h^--P_0^+)/h$。}
+\end{proof}

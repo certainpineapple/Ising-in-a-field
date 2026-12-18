@@ -1,0 +1,417 @@
+\section{\bi{One analytic curve for two temperature endpoints}{连结两个温度端点的解析曲线}}\label{sec:temperature-curve}
+\bi{We now interpolate in both temperature and field. The two
+points on the curve with $Y=0$ and $Y=1$ have the same activity.
+The even and odd parts of an analytic function distinguish the two
+values. A finite list of low-temperature polynomials determines both
+Taylor expansions, including the one at $Y=1$.}
+{以下同时改变温度与外场。曲线上 $Y=0$ 和 $Y=1$ 两点具有相同活度，解析函数的偶部与奇部区分两点数值。一份有限的低温多项式表就能确定两处的 Taylor 展开，包括 $Y=1$ 处的展开。}
+
+\subsection{\bi{Recovery of the thermal coefficients}{恢复温度系数}}
+\bi{We use the high-temperature symmetry behind the reduction of
+fugacity coefficients \cite{Ferer} and the finite-lattice method
+\cite{EntingLow}. For this section and the following ones, write
+$S=X/(1+X)^2$ and use the three coefficient conventions}
+{这里利用减少逸度展开未知量的高温对称性\cite{Ferer}以及有限晶格方法\cite{EntingLow}。本节及随后几节令 $S=X/(1+X)^2$，使用以下三种系数记法}
+\begin{equation}\label{eq:temperature-three}
+ \Psi=\sum_{d\ge1}L_d(X)Y^d
+     =\sum_{a\ge1}c_a(Y)X^a
+     =\log(1+X)+\sum_{j\ge1} h_j(S)(Y-1)^j .
+\end{equation}
+\bi{Here $L_1=0$ and $h_j$ is a polynomial in $S$, distinct from
+$H_j(y)$ in \eqref{eq:temperature-pair}. Each equality is initially
+interpreted at the corresponding expansion point.}
+{其中 $L_1=0$，$h_j$ 是 $S$ 的多项式，与式\eqref{eq:temperature-pair}中的 $H_j(y)$ 有别。各等式先在相应的展开点按系数理解。}
+
+\begin{proposition}\label{prop:recover-hot}
+\bi{The coefficients have $\deg c_a\le2a$ and
+$h_j(S)=\sum_{i=1}^j h_{ji}S^i$. For $a\le n$, the entries
+$[X^a]L_d$ with $d\le a$ determine all $c_1,\ldots,c_n$ and
+$h_1,\ldots,h_n$.}
+{各系数满足 $\deg c_a\le2a$、$h_j(S)=\sum_{i=1}^j h_{ji}S^i$。对 $a\le n$，仅取 $d\le a$ 的 $[X^a]L_d$ 即确定全部 $c_1,\ldots,c_n$ 及 $h_1,\ldots,h_n$。}
+\end{proposition}
+\begin{proof}
+\bi{Each configuration of area $a$ has half-perimeter at most $2a$,
+a bound preserved by products in the logarithm. The connected
+supports of any fixed activity degree have identical bulk limits
+in tori and plus boxes by Lemma~\ref{lem:clusters}. To expand at
+$Y=1$ use the torus to avoid single-site boundary terms. For
+independent spins of mean $m=(1-X)/(1+X)$, put}
+{每个面积 $a$ 的构型半周长至多为 $2a$，对数中的乘积仍保持此界。由引理\ref{lem:clusters}，任一固定活度次数的连通支撑在环面和正边界方盒中有相同的体极限。为避开单点边界项，在 $Y=1$ 处用环面展开。取均值 $m=(1-X)/(1+X)$ 的独立自旋，令}
+\[
+ D=\frac14\sum_{\langle uv\rangle}(1-\sigma_u\sigma_v),\qquad
+ N^{-1}\log P_N=\log(1+X)+N^{-1}\log \E\exp(D\log Y).
+\]
+\bi{At order $j$ in $Y-1$ only joint cumulants of at most $j$
+edge terms occur, repetitions allowed. A disconnected family gives
+zero since the joint moment generating function then factors.
+The surviving families have bounded diameter and stabilize per site.
+In each product of moments, reducing $\sigma_v^2=1$ leaves an even
+total number of spins, at most $2j$, so the product is an even
+polynomial in $m$ of degree at most $2j$. Since $m^2=1-4S$ and
+$D=0$ identically for $X=0$, the stated form follows. Plus-box
+coefficients have the same limits since clusters meeting the boundary
+have surface order. Fixed additional field derivatives preserve
+the support bounds.}
+{在 $Y-1$ 的 $j$ 阶，只有至多 $j$ 条键项的联合累积量，允许重复。若键族不连通，联合矩母函数因子化，该累积量为零。留下的键族直径有界，每点系数稳定。在每个矩的乘积中，用 $\sigma_v^2=1$ 约去偶次，所余自旋总数为偶数且至多为 $2j$，所以得到 $m$ 的至多 $2j$ 次偶多项式。由于 $m^2=1-4S$ 且当 $X=0$ 时 $D$ 恒为零，得所述形式。正边界方盒有相同极限，因为触边簇只占周长量级。附加固定阶场导数不改变支撑界。}
+
+\bi{Set $h_0=\log(1+X)$ and $\mathcal B_a(Y)=\sum_{d=1}^a
+([X^a]L_d)Y^d$. The polynomial $(c_a-\mathcal B_a)/Y^{a+1}$ has degree
+at most $a-1$. Assuming the earlier $h_j$ known, read its Taylor
+series at $Y=1$, writing $v=Y-1$ and truncating in $v$,}
+{令 $h_0=\log(1+X)$、$\mathcal B_a(Y)=\sum_{d=1}^a([X^a]L_d)Y^d$。多项式 $(c_a-\mathcal B_a)/Y^{a+1}$ 次数至多为 $a-1$。已知此前各 $h_j$ 时，取其在 $Y=1$ 的 Taylor 展开，令 $v=Y-1$ 并按 $v$ 截断，得到}
+\begin{equation}\label{eq:temperature-hermite}
+ c_a(Y)=\mathcal B_a(Y)+Y^{a+1}
+ \left[\frac{\sum_{j=0}^{a-1}v^j[X^a]h_j-\mathcal B_a(1+v)}
+ {(1+v)^{a+1}}\right]_{<a}.
+\end{equation}
+\bi{Now compare powers in $S^i=X^i(1+X)^{-2i}$ to obtain}
+{再比较 $S^i=X^i(1+X)^{-2i}$ 中的幂次，得到}
+\begin{equation}\label{eq:temperature-triangle}
+ [v^a]c_j(1+v)=\sum_{i=1}^j
+       h_{ai}(-1)^{j-i}\binom{j+i-1}{j-i},\qquad 1\le j\le a.
+\end{equation}
+\bi{This unit lower triangular system gives $h_a$ and closes the
+induction. The first three results are $2S$, $S-7S^2$ and
+$-8S^2+116S^3/3$. For the cold expansion itself the terms of
+degree in $X$ larger than $n$ in $L_d$ for $d\le n$ must still be
+kept.}
+{这是对角为一的下三角系统，解出 $h_a$ 后归纳闭合。前三项为 $2S$、$S-7S^2$ 和 $-8S^2+116S^3/3$。计算冷端展开本身时，$d\le n$ 的 $L_d$ 中高于 $n$ 阶的 $X$ 项仍须保留。}
+\end{proof}
+
+\subsection{\bi{Squared eigenvalues of a bond}{单键特征值的平方}}
+\bi{Fix $0<Y<1$, $w=e^{-h}\in(0,1)$ and $X=w^2$. Put
+$r_q=\sqrt{1-q^2}$. The scaled rotation with entries
+$\sqrt w\left(\begin{smallmatrix} q&r_q\\-r_q&q\end{smallmatrix}\right)$ has eigenvalues
+$A_*=\sqrt w(q+\ii r_q)$ and $B_*=\sqrt w(q-\ii r_q)$.
+At $q=1$ they coincide and at $q=0$ they are opposite.
+Squaring gives coincidence at both ends. One route to this pair of
+squares is the common-sign projection of \cite{ATG}. Apply the same
+independent fair diagonal signs to both factors of
+$\sum_{i,j}\lambda_i\lambda_j e_i\otimes e_j$.
+Since $\E\epsilon_i\epsilon_j=\ind_{i=j}$, precisely the squares
+remain on the diagonal. This motivates a choice of parameters.
+The following determinant argument acts on a single copy of the
+spin system.}
+{固定 $0<Y<1$、$w=e^{-h}\in(0,1)$ 及 $X=w^2$。令 $r_q=\sqrt{1-q^2}$。写成 $\sqrt w\left(\begin{smallmatrix} q&r_q\\-r_q&q\end{smallmatrix}\right)$ 的缩放旋转矩阵有特征值 $A_*=\sqrt w(q+\ii r_q)$ 和 $B_*=\sqrt w(q-\ii r_q)$。当 $q=1$ 时两者相同，当 $q=0$ 时两者相反，平方后两端都重合。可以从\cite{ATG}的共享符号投影得到这对平方。对 $\sum_{i,j}\lambda_i\lambda_j e_i\otimes e_j$ 的两因子施以同一组独立等概率对角符号。由于 $\E\epsilon_i\epsilon_j=\ind_{i=j}$，对角线上恰留下平方。这启发了参数选择。以下行列式论证只使用一份自旋系统。}
+
+\bi{Choose $b$ as the unique solution in $(-w,w)$ of}
+{在 $(-w,w)$ 中取 $b$ 为下式唯一解}
+\begin{equation}\label{eq:temperature-b}
+ \frac b{1+b^2}=\frac{(2Y-1)w}{1+w^2},\qquad
+ \rho=\frac{w^2-b^2}{1-b^2w^2}.
+\end{equation}
+\bi{Uniqueness and existence follow by strict increase of
+$x/(1+x^2)$ on $(-1,1)$. Clearly $0<\rho\le w^2$, with equality
+in the upper bound only for $Y=1/2$. Squaring the equation for $b$
+gives $(1-\rho)/(2\sqrt\rho)=\sinh h/(2q r_q)$, so}
+{函数 $x/(1+x^2)$ 在 $(-1,1)$ 上严格递增，给出存在唯一性。显然 $0<\rho\le w^2$，上界取等号仅当 $Y=1/2$。将关于 $b$ 的方程平方得到 $(1-\rho)/(2\sqrt\rho)=\sinh h/(2q r_q)$。所以}
+\[
+ \rho=\exp\left[-2\operatorname{arsinh}
+            \frac{\sinh h}{2q r_q}\right]
+ <\exp\left[-2\operatorname{arsinh}\frac{\sinh(h/2)}q\right].
+\]
+\bi{The comparison uses $\cosh(h/2)>r_q$. It compares geometric
+factors only. Define on the $s$ disk}
+{比较使用 $\cosh(h/2)>r_q$，只涉及几何因子。对 $s$ 盘定义}
+\begin{equation}\label{eq:temperature-curve}
+ X(s)=s^2,\quad J_b(s)=\frac{(s+b)(1+bs)}{2(1+b^2)},\quad
+ Y(s)=J_b(s)/s,\quad t=T_b(s)=\frac{s^2-b^2}{1-b^2s^2}.
+\end{equation}
+\bi{Here $J_b$ denotes the polynomial $sY(s)$.
+We recover the target at $s=w$ and $t=\rho$. If $b\ne0$,
+$Y(-b)=0$, $Y(b)=1$, both with nonzero derivative.
+We will always use polynomial continuation at $s=0$.}
+{这里 $J_b$ 表示多项式 $sY(s)$。在 $s=w$、$t=\rho$ 时回到目标。若 $b\ne0$，则 $Y(-b)=0$、$Y(b)=1$，两处导数均非零。在 $s=0$ 始终用多项式延拓。}
+
+\begin{lemma}\label{lem:temperature-squares}
+\bi{Let $\alpha,\beta$ be the unordered roots with}
+{以 $\alpha,\beta$ 表示满足以下和与积的无序根}
+\[
+ \alpha+\beta=\frac{2b(1+s^2)}{1+b^2},\qquad\alpha\beta=s^2.
+\]
+\bi{Then $\alpha,\beta\in\D$ for $s\in\D$. For any polynomial $c$
+of degree at most $2j$ and $0<r<1$, set}
+{当 $s\in\D$ 时 $\alpha,\beta\in\D$。给定次数至多 $2j$ 的多项式 $c$ 及 $0<r<1$，令}
+\[
+ v_r=\sqrt{\frac{r^2+b^2}{1+b^2r^2}},\qquad
+ r_*=\frac{|b|+v_r}{1+|b|v_r}<1.
+\]
+\bi{Then}{则}
+\begin{equation}\label{eq:curve-poly}
+ \max_{|s|\le r}|s^{2j}c(Y(s))|
+       \le r_*^{2j}\max_{0\le y\le1}|c(y)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Put $\phi_b(u)=(u-b)/(1-bu)$. Substitution gives}
+{令 $\phi_b(u)=(u-b)/(1-bu)$。代入得}
+\begin{align}
+ (1-b\alpha)(1-b\beta)&=(1-b^2)(1-b^2s^2)/(1+b^2)\ne0,\nonumber\\
+ \phi_b(\alpha)+\phi_b(\beta)&=0,\qquad
+ \phi_b(\alpha)\phi_b(\beta)=T_b(s).\label{eq:temperature-phi}
+\end{align}
+\bi{Both transformed moduli are $\sqrt{|T_b(s)|}\le v_r$ for
+$|s|\le r$, since at fixed $|s|$ the maximum occurs at $s^2$
+negative real. Applying $\phi_b^{-1}$ bounds both original moduli
+by $r_*$. To pass from the real temperature interval to the disk,
+consider the polynomial}
+{两像的模都是 $\sqrt{|T_b(s)|}$。当 $|s|\le r$ 时此模至多为 $v_r$，因为固定 $|s|$ 后在 $s^2$ 为负实时达到最大值。应用 $\phi_b^{-1}$，两个原根的模均至多为 $r_*$。为从实温度区间转到盘内，考虑多项式}
+\[
+ U(z)=z^{2j}c((2+z+z^{-1})/4).
+\]
+\bi{On the circle its temperature argument is real in $[0,1]$,
+so $|U|$ is bounded by the indicated maximum on the closed disk.
+At $s\ne0$ label $|\alpha|\ge|\beta|$ and set $z=s/\alpha$.
+Then $|z|\le1$ and $z+z^{-1}=(\alpha+\beta)/s$. It follows that
+$s^{2j}c(Y(s))=\alpha^{2j}U(z)$. Continuity of the left polynomial
+covers zero.}
+{在单位圆上温度参数落在实区间 $[0,1]$，故最大模原理给出闭盘内 $|U|$ 的相应上界。当 $s\ne0$ 时编号使 $|\alpha|\ge|\beta|$，取 $z=s/\alpha$。则 $|z|\le1$ 且 $z+z^{-1}=(\alpha+\beta)/s$，从而 $s^{2j}c(Y(s))=\alpha^{2j}U(z)$。左侧多项式的连续性包含零点。}
+\end{proof}
+
+\bi{The pair $(\alpha+\beta,\alpha\beta)$ traces a flat geodesic
+of the symmetrized bidisk \cite{ALY}, of the form
+$(\gamma+\bar\gamma u,u)$ with $\gamma=2b/(1+b^2)$.
+There is a precise extremal property relevant here. Suppose an
+analytic map of the disk into unordered pairs in $\D$ (sum and product
+analytic) starts at a double root and takes the value
+$\{A_*^2,B_*^2\}$ at $\tau_*$. For its roots $\alpha,\beta$ the function}
+{二元组 $(\alpha+\beta,\alpha\beta)$ 描出对称双圆盘中的平坦测地线\cite{ALY}，其形式为 $(\gamma+\bar\gamma u,u)$，$\gamma=2b/(1+b^2)$。这里有如下精确的极值性质。设一个从单位盘到 $\D$ 内无序根对的解析映射（和与积解析）从重根出发，在 $\tau_*$ 处取值 $\{A_*^2,B_*^2\}$。对其两根 $\alpha,\beta$，函数}
+\[
+ Q(\tau)=-\tfrac14(\phi_b(\alpha)-\phi_b(\beta))^2
+\]
+\bi{is symmetric rational with nonzero denominator, maps the disk
+to itself and vanishes at zero. At the target the sum and product
+are those above at $s=w$, hence $Q(\tau_*)=\rho$. Schwarz gives
+$|\tau_*|\ge\rho$. Equality is attained by using the sum and
+product in Lemma~\ref{lem:temperature-squares} with
+$s^2=(b^2+\tau)/(1+b^2\tau)$. By \eqref{eq:temperature-phi},
+$Q(\tau)=\tau$ and the roots agree at zero. This optimality concerns
+only that class of disk maps.}
+{是分母非零的对称有理函数，将单位盘映入自身且在零点消失。目标处和与积等于上述 $s=w$ 时的值，故 $Q(\tau_*)=\rho$。由 Schwarz 引理有 $|\tau_*|\ge\rho$。在引理\ref{lem:temperature-squares}的和与积中取 $s^2=(b^2+\tau)/(1+b^2\tau)$ 可取到等号。由式\eqref{eq:temperature-phi}，$Q(\tau)=\tau$，零点处两根相等。这一最优性只适用于所述盘映射类。}
+
+\subsection{\bi{The finite systems and their bulk limits}{有限系统与体极限}}
+\begin{theorem}\label{thm:curve-positive}
+\bi{In the $s$ disk the normalized per-site logarithms of the
+reduced polynomials and the mean magnetizations converge locally
+uniformly to common analytic limits $F(s),\mathcal M(s)$ for
+plus squares and square tori. Both are real on the real diameter.
+At $s=w$ they equal $\Psi$ and $M(K,h)$ respectively. Throughout the disk}
+{在 $s$ 盘内，正边界方盒和正方环面约化配分多项式的每点对数及平均磁化局部一致收敛到相同的解析极限 $F(s),\mathcal M(s)$。两者在实直径上取实值，$s=w$ 处分别等于 $\Psi$ 和 $M(K,h)$。在整个盘内有}
+\begin{equation}\label{eq:curve-positive}
+ \Re\mathcal M(s)>0,\qquad
+ \Re R(s)>0,\qquad R(s)=\frac{\exp F(s)}{1-s^2}.
+\end{equation}
+\bi{Magnetization uses a field derivative at fixed temperature before
+substitution.}{磁化按代入之前固定温度的场导数计算。}
+\end{theorem}
+\begin{proof}
+\bi{Take side $L\ge3$, $N=L^2$. For an occupied set of area $a$
+and half-perimeter $d$ the weight in the reduced polynomial $P_N$ is}
+{取边长 $L\ge3$，$N=L^2$。对面积为 $a$、半周长为 $d$ 的占据集，约化多项式 $P_N$ 中的权为}
+\[
+ s^{2a-d}J_b(s)^d .
+\]
+\bi{Here $2a-d$ is the number of internal occupied bonds. The
+degree is at most $2a+d$, the number of bonds touching the set,
+at most $2N+2L$ with plus boundary and $2N$ on the torus.
+At $s=0$ we sum independent sets with single-site weight
+$b^2/[4(1+b^2)^2]$, so $1\le P_N(0)\le2^N$.}
+{其中 $2a-d$ 是内部占据键数。次数至多为 $2a+d$，即接触该集合的键数，在正边界至多为 $2N+2L$，在环面至多为 $2N$。当 $s=0$ 时只对独立集求和，单点权为 $b^2/[4(1+b^2)^2]$，故 $1\le P_N(0)\le2^N$。}
+
+\bi{Pointwise choose $g^2=J_b(s)$ and $l^2=s-g^2$. On a bond
+with auxiliary endpoint variables $x,y$ use}
+{逐点选取 $g^2=J_b(s)$ 及 $l^2=s-g^2$。在一条键的两个端点引入辅助变量 $x,y$，使用}
+\[
+ 1+g(x+y)+sxy=\det(I+\operatorname{diag}(x,y)O),
+ \qquad O=\begin{pmatrix}g&l\\-l&g\end{pmatrix}.
+\]
+\bi{The matrix is unitarily diagonalizable in a fixed basis with
+eigenvalues $g\pm\ii l$. Their squares have product $s^2$ and
+sum $4J_b(s)-2s$, exactly the pair in
+Lemma~\ref{lem:temperature-squares}. Thus $\|O\|<1$.
+The determinant has no zero on a bidisk of radius strictly greater
+than one, by the norm bound. Fix outside variables at zero and
+contract the four probes per site as in Lemma~\ref{lem:disk}.
+More explicitly, contracting variables of radii $r_1,r_2$ gives
+radius $r_1r_2$ by scaling both to unit disks. The surviving
+coefficient for a spin set is the product of $s$ for internal
+occupied bonds and $g$ for its $2d$ crossing bonds. Hence it equals
+the weight above, independently of the square roots. The remaining
+site probes may all be set to one. Nonvanishing in a larger disk
+in each probe gives a minus-to-plus ratio of modulus less than one,
+so each magnetization has positive real part.}
+{矩阵在固定基下可酉对角化，本征值为 $g\pm\ii l$。它们的平方之积为 $s^2$，和为 $4J_b(s)-2s$，恰是引理\ref{lem:temperature-squares}中的根对。因此 $\|O\|<1$。由范数界，在某个半径严格大于一的双圆盘内行列式无零点。外部变量固定为零，按引理\ref{lem:disk}收缩每点的四个探针。具体而言，将半径为 $r_1,r_2$ 的变量缩放至单位盘再收缩，所得半径为 $r_1r_2$。每个自旋集合留下的系数，内部占据键各乘 $s$，$2d$ 条跨界键各乘 $g$，故与上式的权一致，不依赖平方根选择。余下点探针可全部取一。每个探针在更大盘内无零点，故负正权重比的模小于一，每个磁化的实部均为正。}
+
+\bi{Choose the logarithm real at zero. It remains real on the real
+diameter since the polynomial is real and never zero there.
+Factoring $P_N/P_N(0)$ into $1-\xi_i s$, $|\xi_i|\le1$, gives a
+locally uniform bound on $N^{-1}\log P_N$. The mean magnetization
+at zero belongs to $(0,1]$ by the independent-set description and
+the ratio bound. Its positive real part gives local boundedness by
+the coefficient estimate used in \eqref{eq:cone-bv}. For
+$|b|<s<1$ we have $0<Y(s)<1$ and $0<X(s)<1$. Both boundaries have
+the same real thermodynamic limits there by Proposition~\ref{prop:plane}
+and the connected-support argument for periodic boxes. For the
+magnetization one can also sandwich the derivatives of the finite
+convex pressures by secants and use differentiability at positive
+field. Normal families and uniqueness on this interval give common
+limits throughout the disk.}
+{对数分支在零点取实值。因多项式在实直径上为实且非零，对数沿实直径保持实值。将 $P_N/P_N(0)$ 分解成 $1-\xi_i s$ 的乘积，$|\xi_i|\le1$，即得 $N^{-1}\log P_N$ 的局部一致界。由独立集表示及比值界，平均磁化在零点取 $(0,1]$ 内实值。实部为正，再用式\eqref{eq:cone-bv}所用的系数估计得到局部有界性。当 $|b|<s<1$ 时，$0<Y(s)<1$ 且 $0<X(s)<1$。由命题\ref{prop:plane}及应用于周期盒的连通支撑论证，两种边界在此具有相同实热力学极限。对磁化也可将有限凸压强的导数夹在两侧差商之间，再用正场可微性。正规族及此区间上的唯一性给出整个盘内的公共极限。}
+
+\bi{On the torus complementation gives
+$P_N(s)=s^{2N}P_N(1/s)$ since $Y(1/s)=Y(s)$.
+The degree is exactly $2N$ and every zero lies on the unit circle.
+At $s=\pm1$ the temperature parameters $1/2\pm b/(1+b^2)$
+are positive and all terms are nonnegative with constant
+configuration weight one. Pair conjugate roots to obtain}
+{在环面上因 $Y(1/s)=Y(s)$，取补集得 $P_N(s)=s^{2N}P_N(1/s)$。次数恰为 $2N$，全部零点位于单位圆。$s=\pm1$ 处温度参数 $1/2\pm b/(1+b^2)$ 为正，各项非负，空构型权为一。将共轭根配对得到}
+\[
+ P_N(s)=P_N(0)\prod_{j=1}^N(1-2u_js+s^2),\qquad -1<u_j<1 .
+\]
+\bi{Each normalized factor has positive real part because}
+{每个归一化因子的实部为正，因为}
+\[
+ \frac{1-2us+s^2}{1-s^2}
+   =\frac{1-u}2\frac{1+s}{1-s}+\frac{1+u}2\frac{1-s}{1+s}.
+\]
+\bi{The average of the arguments belongs to $(-\pi/2,\pi/2)$.
+Hence $R_N=P_N^{1/N}/(1-s^2)$ has positive real part on the
+chosen branch. In the limit both nonnegative harmonic real parts
+are strictly positive by their physical values and the minimum
+principle.}
+{各辐角的平均值落在 $(-\pi/2,\pi/2)$ 内，故所选分支的 $R_N=P_N^{1/N}/(1-s^2)$ 实部为正。取极限后，两个非负调和实部函数由物理点取值和最小值原理知均严格为正。}
+\end{proof}
+
+\subsection{\bi{A Taylor expansion through both sheets of the square root}{穿过平方根两支的 Taylor 展开}}
+\bi{We first check that \eqref{eq:temperature-three} also supplies
+analytic derivatives in temperature when $|X|<1$.
+For finite plus boxes the per-site coefficients $c_{a,N}(Y)$
+in the activity have degree at most $2a$ and modulus at most $1/a$
+on $[0,1]$, by Lemma~\ref{lem:disk} and factorization of the
+degree-$N$ polynomial. At $Y=0,1$ use continuity. For $|X|\le r<1$
+choose $\sqrt r<\lambda<1$. Each $Y_0\in[0,1]$ has a complex
+neighborhood in which the smaller-modulus root of
+$z^2+(2-4Y)z+1=0$ satisfies $\lambda<|z|\le1$. Otherwise some limit
+root at $Y_0$ has modulus at most $\lambda$, whereas both have
+modulus one. Apply the bound on $U$ in Lemma~\ref{lem:temperature-squares}
+with $c=c_{a,N}$ to get}
+{先说明当 $|X|<1$ 时，式\eqref{eq:temperature-three}也给出温度的解析导数。对有限正边界方盒，每点活度系数 $c_{a,N}(Y)$ 次数至多为 $2a$。由引理\ref{lem:disk}及对 $N$ 次多项式的分解，在 $[0,1]$ 上其模至多为 $1/a$，在 $Y=0,1$ 处用连续性。对 $|X|\le r<1$ 取 $\sqrt r<\lambda<1$。每个 $Y_0\in[0,1]$ 都有一个复邻域，使 $z^2+(2-4Y)z+1=0$ 的较小模根满足 $\lambda<|z|\le1$。否则在 $Y_0$ 处将有模至多为 $\lambda$ 的极限根，与两根模均为一矛盾。以 $c=c_{a,N}$ 应用引理\ref{lem:temperature-squares}中对 $U$ 的界，得}
+\[
+ |X^a c_{a,N}(Y)|\le (r/\lambda^2)^a/a.
+\]
+\bi{The resulting normal convergence allows finite derivatives on
+smaller neighborhoods. Each fixed activity coefficient converges as
+a polynomial by connected support, so these analytic limits have
+the endpoint coefficients already computed. In particular one may
+differentiate at fixed $Y$ and then substitute the curve.}
+{由此得到的正规收敛允许在更小邻域内作有限阶求导。每个固定活度系数由连通支撑知作为多项式收敛，故这些解析极限具有已经算出的端点系数。特别地，可以先固定 $Y$ 求导，再代入曲线。}
+
+\bi{Assume $b\ne0$. Let $p_0=b^2$, $\epsilon=\sgn b$ and, near
+$t=0$, take}
+{设 $b\ne0$。令 $p_0=b^2$、$\epsilon=\sgn b$，在 $t=0$ 附近取}
+\begin{align*}
+ X_t&=\frac{p_0+t}{1+p_0t},\qquad u_t=\sqrt{X_t},\qquad u_0=|b|,\\
+ y_t&=\tfrac12\left(1-\frac{|b|(1+t)}{(1+p_0t)u_t}\right),
+ \qquad S_t=\frac{X_t}{(1+X_t)^2}.
+\end{align*}
+\bi{The two values $s=-\epsilon u_t,\epsilon u_t$ give
+$Y=y_t,1-y_t$ respectively. To compute through degree $n$ in
+$t$ use the following formulas modulo $t^{n+1}$, since $y_0=0$,}
+{取 $s=-\epsilon u_t,\epsilon u_t$ 分别得到 $Y=y_t,1-y_t$。因 $y_0=0$，计算到 $t$ 的 $n$ 阶只需下列模 $t^{n+1}$ 的公式}
+\begin{align}
+ P_c&=\sum_{d=1}^n L_d(X_t)y_t^d,&
+ P_h&=\log(1+X_t)+\sum_{j=1}^n h_j(S_t)(-y_t)^j,\nonumber\\
+ M_c&=1-2\sum_{d=1}^n X_t L_d'(X_t)y_t^d,&
+ M_h&=\frac{1-X_t}{1+X_t}\left(1-2\sum_{j=1}^n
+                       S_t h_j'(S_t)(-y_t)^j\right).\label{eq:temp-jets}
+\end{align}
+\bi{Indeed $X\partial_X S=S(1-X)/(1+X)$.
+For $i=p,M$ take $(D_c,D_h)=(P_c,P_h),(M_c,M_h)$ respectively
+and form}
+{这里 $X\partial_X S=S(1-X)/(1+X)$。对 $i=p,M$，依次令 $(D_c,D_h)=(P_c,P_h),(M_c,M_h)$，取}
+\[
+ E_i=(D_h+D_c)/2,\qquad O_i=(D_h-D_c)/(2u_t).
+\]
+\begin{theorem}\label{thm:temp-taylor}
+\bi{The full $E_i,O_i$ extend analytically to $|t|<1$ and}
+{完整的 $E_i,O_i$ 可解析延拓至 $|t|<1$，且}
+\begin{equation}\label{eq:temp-sums}
+ \Psi=\sum_{j\ge0}\rho^j[t^j](E_p+\epsilon w O_p),\qquad
+ M=\sum_{j\ge0}\rho^j[t^j](E_M+\epsilon w O_M).
+\end{equation}
+\bi{Let $T_n=\rho^{n+1}/(1-\rho)$. After degree $n$ the absolute
+errors are bounded by}
+{记 $T_n=\rho^{n+1}/(1-\rho)$，则截至 $n$ 阶的绝对误差满足}
+\begin{align}
+ |\Delta p_n|&\le T_n\left(\frac{1+p_0^{n+1}}{n+1}
+ +w\min\left\{1+p_0,\frac{(1+p_0)^2}{(1-p_0)^2(n+1)}\right\}\right),
+ \label{eq:temp-tails}\\
+ |\Delta M_n|&\le\frac{2(1+w)}{1+p_0}T_n .\nonumber
+\end{align}
+\bi{For $b=0$ use $c_j(1/2)$ in \eqref{eq:temperature-three}
+and its field derivative. The bounds are $T_n/(n+1)$ and $2T_n$.}
+{当 $b=0$ 时，使用式\eqref{eq:temperature-three}的 $c_j(1/2)$ 及场导数。两界分别为 $T_n/(n+1)$、$2T_n$。}
+\end{theorem}
+\begin{proof}
+\bi{For $D=F,\mathcal M$ both $(D(s)+D(-s))/2$ and
+$(D(s)-D(-s))/(2s)$ are analytic in $s^2$ on the disk by their
+power series. Composing with $s^2=X_t$ gives $E_i,\epsilon O_i$,
+including the removable point $t=-p_0$. Thus $s=w$ gives
+\eqref{eq:temp-sums}. This only requires analytic continuation of the
+combined components.}
+{对 $D=F,\mathcal M$，由幂级数知 $(D(s)+D(-s))/2$ 及 $(D(s)-D(-s))/(2s)$ 均为单位盘上 $s^2$ 的解析函数。代入 $s^2=X_t$ 得 $E_i,\epsilon O_i$，包括可去点 $t=-p_0$。因此取 $s=w$ 得式\eqref{eq:temp-sums}。这里只需组合分量具有解析延拓。}
+
+\bi{For the pressure use the finite plus boxes and factor the
+polynomial as above. A single $\log(1-\xi s)$ has even part
+$\tfrac12\log(1-\xi^2 X_t)$, and its odd part divided by $s$ is
+$-\xi\int_0^1(1-\lambda^2\xi^2 X_t)^{-1}\dd\lambda$
+by the power series. For $|\eta|\le1$ put
+$z_\eta=(\eta-p_0)/(1-p_0\eta)$. Then}
+{压强使用有限正边界方盒及前述多项式分解。单个 $\log(1-\xi s)$ 的偶部为 $\tfrac12\log(1-\xi^2X_t)$。由幂级数，奇部除以 $s$ 为 $-\xi\int_0^1(1-\lambda^2\xi^2 X_t)^{-1}\dd\lambda$。对 $|\eta|\le1$ 令 $z_\eta=(\eta-p_0)/(1-p_0\eta)$，则}
+\begin{align*}
+ 1-\eta X_t&=(1-p_0\eta)(1-z_\eta t)/(1+p_0 t),\\
+ [t^j](1-\eta X_t)^{-1}
+ &=\frac{(1-p_0^2)\eta}{(1-p_0\eta)^2}z_\eta^{j-1},
+ \qquad j\ge1.
+\end{align*}
+\bi{Since $|z_\eta|\le1$ and there are at most $2N+2L$ factors,
+the even coefficients per site are bounded by
+$(1+1/L)(1+p_0^j)/j$. For $|\eta|\le\lambda^2$, the largest
+$|z_\eta|$ is $R_\lambda=(p_0+\lambda^2)/(1+p_0\lambda^2)$,
+at $\eta=-\lambda^2$. Thus after division by $1+1/L$ the odd
+coefficient bound per site is}
+{由于 $|z_\eta|\le1$，且因子至多 $2N+2L$ 个，每点偶部系数上界为 $(1+1/L)(1+p_0^j)/j$。当 $|\eta|\le\lambda^2$ 时，$|z_\eta|$ 在 $\eta=-\lambda^2$ 处最大，为 $R_\lambda=(p_0+\lambda^2)/(1+p_0\lambda^2)$。因此每点奇部系数的上界除以 $1+1/L$ 后为}
+\[
+ 2(1-p_0^2)\int_0^1
+ \frac{\lambda^2 R_\lambda^{j-1}}{(1-p_0\lambda^2)^2}\dd\lambda
+ \le\min\left\{1+p_0,\frac{(1+p_0)^2}{(1-p_0)^2j}\right\}.
+\]
+\bi{The first bound integrates with $\lambda^2\le\lambda$ and
+$R_\lambda\le1$. For the second use
+$R_\lambda'=2\lambda(1-p_0^2)/(1+p_0\lambda^2)^2$ and
+$\int_0^1 R_\lambda'R_\lambda^{j-1}\dd\lambda\le1/j$.
+Local uniform convergence passes the bounds to the limit.}
+{第一界用 $\lambda^2\le\lambda$ 及 $R_\lambda\le1$ 积分。第二界用 $R_\lambda'=2\lambda(1-p_0^2)/(1+p_0\lambda^2)^2$ 以及 $\int_0^1 R_\lambda'R_\lambda^{j-1}\dd\lambda\le1/j$。局部一致收敛将各界传给极限。}
+
+\bi{For any analytic $D$ with nonnegative real part on the disk
+and real on the diameter we use}
+{对任一在盘内解析、实部非负且在实直径上取实值的 $D$，使用}
+\begin{equation}\label{eq:temp-herglotz}
+ D(s)=\int_{|\xi|=1}\frac{1+\xi s}{1-\xi s}\dd\mu(\xi),\qquad
+ \mu\ge0 .
+\end{equation}
+\bi{Indeed put mass density $\Re D(r e^{\ii\theta})/(2\pi)$
+at $\xi=e^{-\ii\theta}$. Its mass $D(0)$ is fixed. Its $j$-th
+moment for $j>0$ is $r^j[s^j]D/2$, so a weak limit as $r\uparrow1$
+has exactly the expansion required. For $D=\mathcal M$ each kernel
+contributes $(1+\xi^2 X_t)/(1-\xi^2 X_t)$ and
+$2\xi/(1-\xi^2X_t)$ to the two parts before the sign $\epsilon$.
+At degree $j\ge1$ both coefficient moduli equal
+$2(1-p_0^2)/|1-p_0\xi^2|^2$. Their integral equals $2\Re E_M(0)$
+by the real part of the even kernel. The endpoint values
+$1,(1-p_0)/(1+p_0)$ give $2\Re E_M(0)=2/(1+p_0)$.
+Summing geometric tails proves \eqref{eq:temp-tails}.
+At $b=0$ the temperature is constant, $\rho=X$, and
+$|c_j(1/2)|\le1/j$ gives both assertions directly.}
+{事实上，将密度 $\Re D(r e^{\ii\theta})/(2\pi)$ 置于 $\xi=e^{-\ii\theta}$。总质量恒为 $D(0)$，$j>0$ 时第 $j$ 阶矩为 $r^j[s^j]D/2$。令 $r\uparrow1$ 取弱极限即得所需展开。对 $D=\mathcal M$，计入符号 $\epsilon$ 前，每个核的两部分为 $(1+\xi^2 X_t)/(1-\xi^2 X_t)$ 及 $2\xi/(1-\xi^2X_t)$。当 $j\ge1$，两部分的系数模均为 $2(1-p_0^2)/|1-p_0\xi^2|^2$。由偶部核的实部知此量的积分为 $2\Re E_M(0)$。两个端点值为 $1,(1-p_0)/(1+p_0)$，故 $2\Re E_M(0)=2/(1+p_0)$。几何尾求和证得式\eqref{eq:temp-tails}。当 $b=0$ 时温度恒定，$\rho=X$，直接用 $|c_j(1/2)|\le1/j$ 即得两式。}
+\end{proof}

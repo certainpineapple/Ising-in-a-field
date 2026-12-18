@@ -21,6 +21,32 @@
     ],
     "scope": "Algebraic independence of isotropic mixed pressure derivatives from the growing area band and logarithmic monodromy. / 用增长的面积带与对数绕行证明各向同性压强混合导数的代数独立性。"
   },
+  "31": {
+    "state": "integrated",
+    "targets": [
+      "prop:recover-hot",
+      "lem:temperature-squares",
+      "thm:curve-positive",
+      "thm:temp-taylor",
+      "app:temperatures",
+      "app:temperature-round",
+      "app:temperature-examples"
+    ],
+    "scope": "Conversion of three expansions, disk curve, Taylor tails and rational examples. / 三种展开的转换、圆盘曲线、Taylor 余项与有理算例。"
+  },
+  "32": {
+    "state": "integrated",
+    "targets": [
+      "thm:curve-positive",
+      "thm:thermal-schur",
+      "prop:temp-atoms",
+      "lem:temp-schur",
+      "prop:temp-weak",
+      "app:temperature-round",
+      "app:temperature-examples"
+    ],
+    "scope": "Positive real parts, endpoint atoms, Schur ranges and weak-field comparisons. / 正实部、端点原子、Schur 范围与弱场比较。"
+  },
   "35": {
     "state": "partial",
     "targets": [
@@ -1424,6 +1450,17 @@
       "sec:thermal-test"
     ],
     "scope": "Row compression at both temperature endpoints, three rectangles and two finite coefficient comparisons. / 两个温度端点的行压缩、三个矩形及两组有限阶系数核验。"
+  },
+  "298": {
+    "state": "integrated",
+    "targets": [
+      "thm:paired-thermal",
+      "eq:paired-factor",
+      "eq:paired-width",
+      "eq:paired-spectrum",
+      "app:temperature-paired"
+    ],
+    "scope": "Unequal orders, physical cut spectra and six pairs of certified widths. / 两端不等阶、物理切割谱和六组区间宽度证书。"
   },
   "299": {
     "state": "integrated",

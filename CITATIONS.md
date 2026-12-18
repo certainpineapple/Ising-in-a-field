@@ -187,7 +187,25 @@ prove exponential convergence of strip differences under a mixing condition.
 [Shao and Shi](https://doi.org/10.4230/LIPIcs.ITCS.2026.114) study local
 approximation algorithms using the Lee–Yang region.
 
+### From low-temperature counts to two-point interpolation
+
+[Ferer](https://doi.org/10.1103/PhysRevB.2.4616) studies high-temperature constraints
+on fugacity coefficients. [Enting](https://doi.org/10.1071/PH780515) discusses the
+relation between low- and high-temperature series. The [common sign average](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2215-L2221)
+motivates squaring the two eigenvalues. The disk curve belongs to the flat
+geodesics described by [Agler, Lykova and Young](https://arxiv.org/pdf/2012.03304).
+The [curve proof](paper/sections/temperature_curve.tex) derives the necessary
+extremal and positivity properties explicitly. For decimal inputs, see the
+rounding specifications for [exp](https://docs.python.org/3/library/decimal.html#decimal.Decimal.exp)
+and [ln](https://docs.python.org/3/library/decimal.html#decimal.Decimal.ln).
+
 ## 中文说明
+
+Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展开的联系。
+算术张量几何中的共享符号平均启发了对两个特征值取平方的做法。
+这里的曲线属于 Agler、Lykova 和 Young 所讨论的平坦测地线。
+[温度曲线一节](paper/sections/temperature_curve.tex)直接证明用到的极值和正性结论。
+十进制输入和输出所依赖的 Python 舍入说明见上方链接。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

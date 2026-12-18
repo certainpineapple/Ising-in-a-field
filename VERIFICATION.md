@@ -1131,6 +1131,34 @@ interval widths were at most $3.80641\,10^{-11}$ and $0.000436974$.
 The [derivation and endpoints](paper/sections/strip_gap.tex) give
 the precise normalization of the Perron ratios.
 
+## Two temperature endpoints
+
+```sh
+python -B scripts/test_two_temperatures.py
+python -B scripts/packed_perimeters.py 20
+python -B scripts/two_temperatures.py
+python -B scripts/temperature_bounds.py 1 0.4 -n 10 --digits 20
+python -B scripts/temperature_bounds.py 0.5 -2 -n 10 --digits 20
+python -B scripts/temperature_bounds.py 1 0.4 -n 10 --bits 64 --schur
+python -B scripts/weak_thermal.py
+python -B scripts/weak_thermal.py --refine
+python -B scripts/paired_thermal.py --b=-1/2 --w 4/5 --cold 17 --hot 34 --check
+python -B scripts/check_temperature_examples.py
+```
+
+The eight tests passed. NumPy is needed for the finite torus and root checks.
+The two counters agree at six cutoffs through 12. At order 20, 625 nonzero
+entries give 440 activity positions including zeros and 210 hot entries,
+all matching the tables obtained independently from the pressure data.
+The tenth-order Taylor intervals contain the strip enclosures strictly for
+four rational input pairs. For the weak-field comparison the pressure
+bounds from widths 12 and 11 lie between 0.93590759 and 0.93621370.
+The six pairs of width bounds in the [appendix](paper/appendices/temperatures.tex)
+passed exact rational comparisons. The small equal-order checks include
+both signs of the interpolation parameter. The numerical root checks
+provide diagnostics. The proof of the disk statement uses a determinant
+and a zero-free region.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1338,6 +1366,10 @@ concordance, checked 1149 labels and 71 bibliography entries, and
 repeated the three temperature expansion commands and the default
 order-seven run. All 345 English and 331 Chinese pages matched on rendering.
 
+A separate checkout of `f0aca0d` passed the concordance, build, numbering
+and adjacent-strip commands. The 1160 labels and 74 references agreed.
+All 349 English and 335 Chinese pages rendered identically to the stored PDFs.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1535,5 +1567,9 @@ mathematical correctness of a proof.
 [条带压强和磁化](paper/sections/strip_gap.tex)的六项测试通过，另复跑了宽度 12、9 的两个例子，压强区间宽度分别至多为 $3.80641\,10^{-11}$ 和 $0.000436974$。参数 `--z` 表示正文的负自旋活度。磁化插值计入单侧余项。
 
 在 `1dfdd1c` 另行检出后，双语编译、对照表、两版的 1149 个标签及 71 条文献比对、温度展开三条命令及默认七阶检查均通过。英文 345 页、中文 331 页逐页渲染一致。
+
+在 `f0aca0d` 另行检出后，对照表、编译、编号、相邻条带各命令均通过。两版的 1160 个标签及 74 条文献一致，英文 349 页、中文 335 页逐页渲染与仓库版相同。
+
+两端温度展开的八项测试通过。环面和零点检查需要 NumPy。两种计数在至十二阶的六个截断上一致。二十阶的 625 个非零项可恢复含零项的 440 个活度系数和 210 个热端系数，与从压强表独立得到的数据全部一致。四组有理点上的十阶 Taylor 区间均严格包含条带区间。弱场例中宽 12 与 11 的条带压强界落在 0.93590759 与 0.93621370 之间。六组不等阶及等阶宽度界均通过有理数比较。数值求根仅作诊断，圆盘性质的证明见正文。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

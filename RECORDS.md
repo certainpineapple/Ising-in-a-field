@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 130 |
+| Derivation in manuscript / 已收入推导 | 133 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 161 |
+| Pending treatment / 待整理 | 158 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -58,8 +58,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 031 | 用同一组低温多项式同时展开冷端和热端 | Pending treatment / 待整理 |   |
-| 032 | 两个正实部函数、零场端点与有场压强区间 | Pending treatment / 待整理 |   |
+| 031 | 用同一组低温多项式同时展开冷端和热端 | Derivation in manuscript / 已收入推导 | [prop:recover-hot](paper/sections/temperature_curve.tex#L25) [lem:temperature-squares](paper/sections/temperature_curve.tex#L126) [thm:curve-positive](paper/sections/temperature_curve.tex#L193) [thm:temp-taylor](paper/sections/temperature_curve.tex#L335) [app:temperatures](paper/appendices/temperatures.tex#L1) [app:temperature-round](paper/appendices/temperatures.tex#L95) [app:temperature-examples](paper/appendices/temperatures.tex#L176) Conversion of three expansions, disk curve, Taylor tails and rational examples. / 三种展开的转换、圆盘曲线、Taylor 余项与有理算例。 |
+| 032 | 两个正实部函数、零场端点与有场压强区间 | Derivation in manuscript / 已收入推导 | [thm:curve-positive](paper/sections/temperature_curve.tex#L193) [thm:thermal-schur](paper/sections/thermal_schur.tex#L7) [prop:temp-atoms](paper/sections/thermal_schur.tex#L31) [lem:temp-schur](paper/sections/thermal_schur.tex#L71) [prop:temp-weak](paper/sections/thermal_schur.tex#L182) [app:temperature-round](paper/appendices/temperatures.tex#L95) [app:temperature-examples](paper/appendices/temperatures.tex#L176) Positive real parts, endpoint atoms, Schur ranges and weak-field comparisons. / 正实部、端点原子、Schur 范围与弱场比较。 |
 | 033 | 用零场和纯虚场的精确值限制真实外场压强 | Pending treatment / 待整理 |   |
 | 034 | 用同一 Lee–Yang 测度把多个外场的压强和磁化界传到弱场 | Pending treatment / 待整理 |   |
 | 035 | 从固定外场的收敛到全温度、全外场的一致收敛 | Part of the argument / 部分收入 | [eq:pin-fredholm](paper/sections/clustering.tex#L95) [eq:pin-diagonal](paper/sections/clustering.tex#L130) [eq:pin-sum](paper/sections/clustering.tex#L57) [cor:pin-envelope](paper/sections/clustering.tex#L189) The diagonal estimate, covariance sum and field envelope are included. Uniform interpolation widths still need the two-temperature construction. / 已收入对角估计、协方差和及磁化界。全域插值宽度待双温构造。 |
@@ -390,7 +390,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 295 | 任意片数的方格锥面在整个高温区的无零带 | Derivation in manuscript / 已收入推导 | [thm:cone-gap](paper/sections/cone_gap.tex#L12) [eq:cone-radial](paper/sections/cone_gap.tex#L77) [eq:cone-width](paper/sections/cone_gap.tex#L167) Free zero-field decay and a complex strip for arbitrary real backgrounds on cyclic covers with a single branch face. / 单分支面循环覆盖上的自由零场衰减和任意实背景复场无零带。 |
 | 296 | 包括零场端点的高温角谱、行谱与压强 | Derivation in manuscript / 已收入推导 | [prop:cone-fast](paper/sections/cone_gap.tex#L191) [thm:cone-spectrum](paper/sections/cone_spectrum.tex#L29) [eq:cone-traces](paper/sections/cone_spectrum.tex#L103) [cor:cone-eval](paper/sections/cone_spectrum.tex#L150) [app:cone](paper/appendices/cone.tex#L1) Explicit substitution, all-field high-temperature spectral tails, bulk limits and evaluation from field coefficients. / 显式代换、高温全实场谱尾和体极限及由场系数求值。 |
 | 297 | 在两个温度端点直接压缩有场压强的系数 | Derivation in manuscript / 已收入推导 | [thm:thermal-sweep](paper/sections/thermal_sweep.tex#L30) [eq:thermal-ranks](paper/sections/thermal_sweep.tex#L36) [eq:thermal-scalar](paper/sections/thermal_sweep.tex#L118) [eq:thermal-rect](paper/sections/thermal_sweep.tex#L139) [sec:thermal-test](paper/sections/thermal_sweep.tex#L187) Row compression at both temperature endpoints, three rectangles and two finite coefficient comparisons. / 两个温度端点的行压缩、三个矩形及两组有限阶系数核验。 |
-| 298 | 同一张量维数上限下的两端插值与真实角谱 | Pending treatment / 待整理 |   |
+| 298 | 同一张量维数上限下的两端插值与真实角谱 | Derivation in manuscript / 已收入推导 | [thm:paired-thermal](paper/sections/paired_thermal.tex#L14) [eq:paired-factor](paper/sections/paired_thermal.tex#L4) [eq:paired-width](paper/sections/paired_thermal.tex#L20) [eq:paired-spectrum](paper/sections/paired_thermal.tex#L29) [app:temperature-paired](paper/appendices/temperatures.tex#L243) Unequal orders, physical cut spectra and six pairs of certified widths. / 两端不等阶、物理切割谱和六组区间宽度证书。 |
 
 ## 299–299　The stepped boundary · 台阶边界
 
