@@ -231,9 +231,11 @@ def export(tab, p=P, path="loop12mod.json"):
     )
 
 
-def load_mod(path=TABLE):
+def load_mod(path=TABLE, prime=P):
     d = json.loads(Path(path).read_text("ascii"))
-    assert d["prime"] == P and [a["b"] for a in d["rows"]] == list(range(2, d["n"] + 1))
+    assert d["prime"] == prime and [a["b"] for a in d["rows"]] == list(
+        range(2, d["n"] + 1)
+    )
     return to_mod({a["b"]: (a["N"], den(a["b"])) for a in d["rows"]}, d["prime"])
 
 

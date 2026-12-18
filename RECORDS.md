@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 114 |
+| Derivation in manuscript / 已收入推导 | 117 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
 | Superseded with explanation / 已修订 | 3 |
-| Pending treatment / 待整理 | 178 |
+| Pending treatment / 待整理 | 175 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -370,9 +370,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 280 | 任意阶磁响应的首次极点和最高次权重 | Derivation in manuscript / 已收入推导 | [thm:resonance-response](paper/sections/resonance_response.tex#L29) [eq:resonance-response](paper/sections/resonance_response.tex#L36) [app:response](paper/appendices/resonance.tex#L83) First pole, maximal coefficient at every field order and reconstruction through ten field derivatives. / 任意场阶的首个极点、最高阶系数和十阶场导数以内的重建。 |
 | 281 | 最高次项因奇偶消失后的下一项 | Superseded with explanation / 已修订 | [thm:resonance-gap](paper/sections/resonance_gap.tex#L23) [lem:resonance-vacancy](paper/sections/resonance_gap.tex#L55) [lem:resonance-hole-weight](paper/sections/resonance_gap.tex#L158) [eq:resonance-zero-cost](paper/sections/resonance_gap.tex#L320) [eq:resonance-threshold](paper/sections/resonance_gap.tex#L33) [app:response-scale](paper/appendices/resonance.tex#L153) Single-vacancy coefficient and threshold, including the previously omitted zero-bond diagonal terms. / 单空位系数及阈值，补计遗漏的零键对角项。 |
 | 282 | 联合全部场响应及有限多个非零场曲线 | Derivation in manuscript / 已收入推导 | [thm:response-independence](paper/sections/resonance_independence.tex#L10) [thm:response-curves](paper/sections/resonance_independence.tex#L83) [cor:response-real](paper/sections/resonance_independence.tex#L131) Joint algebraic independence of all responses and derivatives at several field substitutions with independent couplings. / 耦合独立变化时全部响应及多种场代换下各阶导数的联合代数独立性。 |
-| 283 | 保留一般场变量的前两层极点 | Pending treatment / 待整理 |   |
-| 284 | 一般外场方向系数的反演和重建 | Pending treatment / 待整理 |   |
-| 285 | 用低温最高面积带补入重建所需的部分数据 | Pending treatment / 待整理 |   |
+| 283 | 保留一般场变量的前两层极点 | Derivation in manuscript / 已收入推导 | [thm:polar-second](paper/sections/polar_second.tex#L60) [eq:polar-end](paper/sections/polar_second.tex#L25) [eq:polar-local](paper/sections/polar_second.tex#L40) [eq:polar-vector](paper/sections/polar_second.tex#L202) [eq:polar-time](paper/sections/polar_second.tex#L304) [app:polar](paper/appendices/polar.tex#L1) First two Laurent coefficients as particle returns with a local insertion and both end-vacancy terms. / 用粒子回返、局部插入与两端空位项给出前两层 Laurent 系数。 |
+| 284 | 一般外场方向系数的反演和重建 | Derivation in manuscript / 已收入推导 | [prop:polar-inverse](paper/sections/polar_rebuild.tex#L32) [eq:polar-reversal](paper/sections/polar_rebuild.tex#L105) [eq:polar-gap](paper/sections/polar_rebuild.tex#L139) [thm:polar-input](paper/sections/polar_rebuild.tex#L170) [prop:polar-ratio](paper/sections/polar_rebuild.tex#L228) [app:polar](paper/appendices/polar.tex#L1) Vacuum-branch inversion, sufficient data per field power, asymptotic count, conditional low-temperature bounds and rectangle reconstruction. / 真空支反演、逐场次充分输入、渐近计数、低温条件界及矩形重建。 |
+| 285 | 用低温最高面积带补入重建所需的部分数据 | Derivation in manuscript / 已收入推导 | [thm:polar-area](paper/sections/polar_area.tex#L21) [eq:polar-area](paper/sections/polar_area.tex#L25) [app:polar](paper/appendices/polar.tex#L1) Finite coefficient transform, explicit area range, 38 supplied inputs through order twelve and its asymptotic limitation. / 有限系数变换、显式面积范围、十二阶内可补入的 38 项及渐近限制。 |
 
 ## 286–298　One-sided data and temperature expansions · 单侧数据与温度展开
 

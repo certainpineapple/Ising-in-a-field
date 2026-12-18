@@ -1243,6 +1243,39 @@
     ],
     "scope": "Joint algebraic independence of all responses and derivatives at several field substitutions with independent couplings. / 耦合独立变化时全部响应及多种场代换下各阶导数的联合代数独立性。"
   },
+  "283": {
+    "state": "integrated",
+    "targets": [
+      "thm:polar-second",
+      "eq:polar-end",
+      "eq:polar-local",
+      "eq:polar-vector",
+      "eq:polar-time",
+      "app:polar"
+    ],
+    "scope": "First two Laurent coefficients as particle returns with a local insertion and both end-vacancy terms. / 用粒子回返、局部插入与两端空位项给出前两层 Laurent 系数。"
+  },
+  "284": {
+    "state": "integrated",
+    "targets": [
+      "prop:polar-inverse",
+      "eq:polar-reversal",
+      "eq:polar-gap",
+      "thm:polar-input",
+      "prop:polar-ratio",
+      "app:polar"
+    ],
+    "scope": "Vacuum-branch inversion, sufficient data per field power, asymptotic count, conditional low-temperature bounds and rectangle reconstruction. / 真空支反演、逐场次充分输入、渐近计数、低温条件界及矩形重建。"
+  },
+  "285": {
+    "state": "integrated",
+    "targets": [
+      "thm:polar-area",
+      "eq:polar-area",
+      "app:polar"
+    ],
+    "scope": "Finite coefficient transform, explicit area range, 38 supplied inputs through order twelve and its asymptotic limitation. / 有限系数变换、显式面积范围、十二阶内可补入的 38 项及渐近限制。"
+  },
   "299": {
     "state": "integrated",
     "targets": [

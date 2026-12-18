@@ -1,0 +1,416 @@
+\section{\bi{Two Laurent coefficients with the full loop field}{保留完整环场变量的两个 Laurent 系数}}\label{sec:polar-second}
+
+\bi{Return to the loop variables in \eqref{eq:loop-physical}.
+Keep $w=c^2$ as an indeterminate and $F_b=[s^b]\mathcal L$.
+For a primitive $q$th root $\rho$, $q\ge3$, write}
+{回到式\eqref{eq:loop-physical}的环变量。保留不定元 $w=c^2$，记 $F_b=[s^b]\mathcal L$。对本原 $q$ 次单位根 $\rho$、$q\ge3$，写}
+\[
+\begin{gathered}
+ \delta=1-r^q,\qquad p=q-1,\quad b=2p+d,\qquad
+ u_k=\frac{\rho^k}{1-\rho^k},\quad l_k=1+2u_k\quad(1\le k<q),\\
+ v=\frac{\rho-1}{\rho+1},\qquad
+ t=u_1-\sum_{k=1}^{q-1}\frac{k}{q}l_k,\qquad
+ A=\frac{(1-\rho)^q}{q^2},\qquad R=A c^{q-2}.
+\end{gathered}
+\]
+\bi{Use the translation classes of $q$ particles on
+$\Z$. Let $e$ be the basis vector of a consecutive block
+and $e_a$ that of $\{0,\ldots,q\}\setminus\{a\}$,
+$1\le a<q$. The matrix $B$ moves one particle to an
+adjacent vacant site with weight one or stays with
+weight $w$ times the number of adjacent pairs. Count
+all moves, including multiplicities upon translation.
+Define the vector}
+{采用 $\Z$ 上 $q$ 个粒子的平移类。令 $e$ 为连续块的基向量，$e_a$ 为 $\{0,\ldots,q\}\setminus\{a\}$ 的基向量，$1\le a<q$。矩阵 $B$ 以权一将一个粒子移到相邻空行，或以 $w$ 乘相邻对数为权停留。平移后重合的各步分别计数。定义向量}
+\begin{equation}\label{eq:polar-end}
+\begin{aligned}
+ D_*={}&\left(\frac{2(q-2)}v+w(q u_1-t)\right)e
+     +\left(t-u_1+\frac{l_2}{2}\right)(e_1+e_{q-1})\\
+ &+\sum_{a=2}^{q-2}\frac{1-\rho^2}
+          {(1-\rho^{a+1})(1-\rho^{1-a})}e_a .
+\end{aligned}
+\end{equation}
+
+\bi{To define a second operator take $M$ rows with open
+ends, $C=X+c(I-Z)/2$ in the Pauli notation,
+$V_i=C_i C_{i+1}$, and let $\Pi_k$ project onto $k$
+particles, zero if unattainable. On this strip $B$ is
+$\Pi_q(\sum_i V_i)\Pi_q$. Set}
+{为定义第二个算符，先取开边的 $M$ 行，使用 Pauli 记号 $C=X+c(I-Z)/2$，令 $V_i=C_i C_{i+1}$，$\Pi_k$ 为 $k$ 粒子投影，不可能的粒子数取零。在条带上 $B$ 为 $\Pi_q(\sum_i V_i)\Pi_q$。置}
+\begin{equation}\label{eq:polar-local}
+\begin{aligned}
+ K={}&\Pi_q\left(-\frac12\sum_i V_i^2
+ +\sum_{|i-j|\le1}\sum_{\Delta=\pm1,\pm2}
+ \frac{1+\rho^\Delta}{2(1-\rho^\Delta)}
+ V_i\Pi_{q+\Delta}V_j\right)\Pi_q\\
+ &-(M-1)u_2 I .
+\end{aligned}
+\end{equation}
+\bi{Distribute $-u_2 I$ to each coincident bond pair.
+On an empty neighborhood the coincident term gives
+$-1/2+(1/2+u_2)-u_2=0$, and distinct intersecting
+bonds cannot restore the initial particle count there.
+The change in particle number is local. Thus the same
+rule acts on the line and descends to translation
+classes. The matrices are symmetric under transpose,
+by reversing each move or ordered pair of bonds and
+translating the new starting configuration back.}
+{将 $-u_2 I$ 分给每个重合键对。在空邻域上，重合项给出 $-1/2+(1/2+u_2)-u_2=0$，不同的相交键无法在此恢复原粒子数。粒子数变化由局部决定，故同一规则可用于无限直线，再按平移取商。反向走每一步或倒转有序键对，再将新起点平移回去，可见矩阵关于转置对称。}
+
+\begin{theorem}\label{thm:polar-second}
+\bi{For $d\ge0$ the leading coefficient is
+$[\delta^{-d-1}]F_{2p+d}=R^2e^\top B^d e$.
+For $d\ge1$ the next one is}
+{当 $d\ge0$ 时最高阶系数为 $[\delta^{-d-1}]F_{2p+d}=R^2e^\top B^d e$。当 $d\ge1$ 时下一阶为}
+\begin{equation}\label{eq:polar-second}
+\begin{aligned}
+ {}[\delta^{-d}]F_{2p+d}=R^2\bigg(
+ &2D_*^\top B^{d-1}e-\frac{d+1}{2}e^\top B^d e\\
+ &+\sum_{i=0}^{d-2}e^\top B^i K B^{d-2-i} e\bigg).
+\end{aligned}
+\end{equation}
+\bi{These are coefficients in the coordinate $\delta$.
+A nonlinear change to $r-\rho$ mixes the two orders.}
+{系数以 $\delta$ 为局部坐标。非线性换到 $r-\rho$ 会混合这两阶。}
+\end{theorem}
+
+\subsection{\bi{Elimination through one additional order}{消元多保留一阶}}
+\bi{We prove the theorem in stages. Use \eqref{eq:spin-diagonal}
+on the strip, writing $H_1=\sum_i V_i$ and
+$H_2=\sum_{i<j} V_i V_j$. At $r=\rho$ the retained
+space of particle numbers divisible by $q$ has diagonal
+one. The first-order generator of the orthogonal change
+of basis has no entries within that space. In a column
+from it to a discarded state of $k$ particles its entry
+is the first perturbation of the symmetric transfer
+divided by $1-\rho^k$, by the first-order eigenvector
+equation. At second order, projecting the intertwining
+equation $S U=U S'$ back to the retained space cancels
+the second-order change of basis since the diagonal
+there is scalar. Thus the $qq$ part at second order is}
+{分步证明定理。在条带上用式\eqref{eq:spin-diagonal}，记 $H_1=\sum_i V_i$、$H_2=\sum_{i<j} V_i V_j$。在 $r=\rho$，粒子数可被 $q$ 整除的保留空间上对角元为一。正交换基的一阶生成元在该空间内部没有条目。对于从此空间出发到被消去的 $k$ 粒子态的列，由一阶特征向量方程，其条目为对称转移矩阵的一阶扰动除以 $1-\rho^k$。在二阶把交织方程 $S U=U S'$ 投回保留空间，因该处对角矩阵为标量，二阶换基项抵消。故二阶 $qq$ 块为}
+\[
+ \Pi_q\left(H_2+
+ \sum_{\Delta=\pm1,\pm2}\frac{\rho^\Delta}{1-\rho^\Delta}
+ H_1\Pi_{q+\Delta}H_1\right)\Pi_q .
+\]
+\bi{The two square roots at the intermediate state
+supply $\rho^\Delta$. A single bond changes the particle
+number by at most two. Thus the first-order retained
+matrix out of the $q$ layer is just $B$. Subtract $B^2/2$
+to take the logarithm and use
+$2H_2=H_1^2-\sum_i V_i^2$. The coefficient of a pair
+through change $\Delta\ne0$ becomes
+$(1+\rho^\Delta)/(2(1-\rho^\Delta))$. For disjoint
+bonds the two orders have opposite changes and equal
+matrix products between fixed configurations, so they
+cancel. At the vacuum only a pair created and removed
+on the same bond contributes, giving $(M-1)u_2$.
+Subtracting this value gives \eqref{eq:polar-local}.}
+{中间态的两个平方根给出 $\rho^\Delta$。单键至多改变两个粒子，故从 $q$ 层出发的一阶保留矩阵只有 $B$。取对数减去 $B^2/2$，再用 $2H_2=H_1^2-\sum_i V_i^2$。中间变化为 $\Delta\ne0$ 的一对键的系数变为 $(1+\rho^\Delta)/(2(1-\rho^\Delta))$。对不相交的键，两种顺序的中间变化相反，而固定组态之间的矩阵乘积相等，故抵消。在真空处只有在同一键上产生再消去一对粒子才有贡献，得 $(M-1)u_2$。减去此值得式\eqref{eq:polar-local}。}
+
+\bi{Write $W_{q0}=s^p U(r)+s^{p+1}V(r)+O(s^{p+2})$,
+using $U$ locally for a column. Indeed every word
+changing the count by $k\ge q$ needs at least $k-1$
+bonds by connected support. The retained first-order
+$qq$ entry of $W$ is $B$ for all nearby $r$, since
+the linear generator has no such entries. The vacuum
+entry at first order is zero. Put $\alpha=S'_{00}$,
+take $s=\delta y$, and for the moment let $e$ sum
+all consecutive blocks in the strip. We have
+$U(\rho)=R e$ by Lemma~\ref{lem:loop-amplitude},
+or by the leading vector calculation below. With primes
+denoting $\partial_\delta$ at zero set}
+{写 $W_{q0}=s^p U(r)+s^{p+1}V(r)+O(s^{p+2})$，此处 $U$ 局部改指一列。事实上，改变 $k\ge q$ 个粒子的字因支撑连通至少需要 $k-1$ 条键。由于线性生成元没有保留空间内的条目，附近所有 $r$ 上 $W$ 的一阶 $qq$ 块均为 $B$。真空一阶条目为零。置 $\alpha=S'_{00}$，取 $s=\delta y$，暂令 $e$ 为条带内所有连续块之和。由引理\ref{lem:loop-amplitude}或下文的向量首项计算，$U(\rho)=R e$。用撇号表示在零点取 $\partial_\delta$，记}
+\begin{equation}\label{eq:polar-Y}
+ Y_*=V(\rho)+B U' .
+\end{equation}
+\bi{We will show that in the bulk $Y_*=R D_*$.
+Expansion of the exponential in \eqref{eq:spin-diagonal}
+gives, up to a common sign on the column,}
+{下文将证明在体内 $Y_*=R D_*$。展开式\eqref{eq:spin-diagonal}中的指数，略去列的共同符号，得}
+\[
+\begin{aligned}
+ \alpha I-S'_{qq}
+ &=\delta\{I-yB+\delta[yB-y^2(K+B^2/2)]+O(\delta^2)\},\\
+ S'_{q0}
+ &=s^p\sqrt{1-\delta}\{U(r)+s(V(r)+B U(r)/2)+O(s^2)\}.
+\end{aligned}
+\]
+\bi{The expansion is coefficientwise in $y$. The
+inverse on each nonvacuum retained layer costs at most
+one power of $\delta$, since
+$1-r^{kq}=k\delta+O(\delta^2)$ and positive orders in
+$s$ supply at least that power. An extra change of
+layer costs at least $p$ powers before this division.
+Leaving $q$ for a higher layer and coming back therefore
+loses at least $2(p-1)\ge2$ orders. An end going straight
+to a higher layer in the exponential costs at least
+$2p$, by a single word or by multiple changes. Such a
+route either has two such ends or must change back
+once, also losing at least two orders.}
+{展开按 $y$ 逐系数理解。每个非真空保留层上的逆至多耗掉一次 $\delta$，因为 $1-r^{kq}=k\delta+O(\delta^2)$，且 $s$ 正次项至少补回一次。增加一次换层在除法前至少用 $p$ 阶，故从 $q$ 层到更高层再回来至少损失 $2(p-1)\ge2$ 阶。指数中直接到高层的端点无论由单个字还是多次换层给出，均至少用 $2p$ 阶。这种路径或者有两个这样的端点，或者必须再换层一次，也至少损失两阶。}
+
+\bi{The vacuum eigenvalue differs from $\alpha=1+O(\delta^2)$
+by $O(\delta^{2p-1})$ by the same count in the Schur
+complement. Replacing it by $\alpha$ in the inverse
+has relative cost $2p-2$. Taking the logarithm of the
+eigenvalue changes neither required order of the
+excursion term. The regular $\log\alpha$ contributes
+no negative powers at fixed $s$ degree. Divide the
+excursion by $s^{2p}/\delta$ and write $Q=(I-yB)^{-1}$.
+The constant term is $U^\top Q U$ with $U=U(\rho)$.
+The linear term in $\delta$ is}
+{在 Schur 补中作同样计数，真空特征值与 $\alpha=1+O(\delta^2)$ 相差 $O(\delta^{2p-1})$。在逆中用 $\alpha$ 替换特征值，相对损失 $2p-2$ 阶。特征值取对数也不改变往返项所需的两阶。固定 $s$ 次数时正则项 $\log\alpha$ 不贡献负次。将往返项除以 $s^{2p}/\delta$，写 $Q=(I-yB)^{-1}$。常数项为 $U^\top Q U$，其中 $U=U(\rho)$。关于 $\delta$ 的一次项为}
+\[
+ 2(U'+yV)^\top Q U-\tfrac12 U^\top(I+Q^2)U
+        +y^2 U^\top Q K Q U .
+\]
+\bi{Indeed the terms involving $B$ alone combine as
+$-Q+yBQ-yBQ^2+y^2 B^2Q^2/2=-(I+Q^2)/2$.
+At $y^d$, $d\ge1$, the first term gives
+$2Y_*^\top B^{d-1}U$, and $[y^d]Q^2=(d+1)B^d$.
+At fixed degree only a bounded distance from each
+starting block is visited. After division by $M$ and
+passage to the limit, finitely many positions at the
+ends have zero weight and every interior starting
+pattern has density one. This proves both formulas
+conditional on the stated bulk value of $Y_*$.}
+{事实上只含 $B$ 的项合并成 $-Q+yBQ-yBQ^2+y^2 B^2Q^2/2=-(I+Q^2)/2$。取 $y^d$、$d\ge1$，第一项给 $2Y_*^\top B^{d-1}U$，且 $[y^d]Q^2=(d+1)B^d$。固定次数时只访问起始块附近有界距离。除以 $M$ 后取极限，端部有限多个位置权重趋零，每种体内起始形状的平移密度为一。因此只需验证上述 $Y_*$ 的体内值，即得两式。}
+
+\subsection{\bi{Recovering the end from the original transfer}{从原转移矩阵恢复端点}}
+\bi{Let $f$ be the right eigenvector of $D V_M$ on the
+vacuum branch with vacuum component one and set
+$Z_*=[s^{p+1}\delta^{-1}]\Pi_q f$. At degree $p$ the
+residue in $f$ equals $U(\rho)$ because restoring the
+orthogonal basis change is regular, and multiplying by
+$D^{1/2}$ cancels the sign of the column. At degree $p+1$
+the first-order change of basis has zero block on the
+retained space. All discarded components before undoing
+that change are zero. The vacuum normalization has zero
+first-order correction. Thus the singular part at this
+degree comes from}
+{令 $f$ 为 $D V_M$ 的真空支右特征向量，真空分量为一，置 $Z_*=[s^{p+1}\delta^{-1}]\Pi_q f$。在 $p$ 阶，$f$ 的留数等于 $U(\rho)$，因为恢复正交换基是正则的，乘 $D^{1/2}$ 又抵消列的符号。在 $p+1$ 阶，一阶换基在保留空间内部为零，撤回换基之前被消去的所有分量均为零。真空归一化没有一阶修正。因此此阶奇异部分来自}
+\[
+ \frac{1-\delta}{\delta}
+ \left(V(r)+\left(\frac12+\frac{1-\delta}{\delta}\right) B U(r)\right).
+\]
+\bi{Here the two terms multiplying $B$ come from
+the exponential on the column and the first correction
+to the inverse. Taking the simple coefficient gives}
+{乘 $B$ 的两项分别来自列上的指数和逆的首次修正。取简单极点项得}
+\begin{equation}\label{eq:polar-vector}
+ Y_*=Z_*+\tfrac32 B U(\rho).
+\end{equation}
+
+\bi{Give the vertical bonds independent labels. If the
+used bonds have disconnected support, $f$ factors over
+the components. A pole requires at least $p$ distinct
+bonds in one component by Lemma~\ref{lem:loop-divisor}.
+With only $p+1$ uses, a second nonempty component would
+receive just one bond. The first component at degree
+$p$ has a singular part only at $q$ occupied sites,
+and one bond on the vacuum creates two more. A component
+with empty output contributes its normalized constant
+one. Hence a singular term of interest uses a connected
+set of $q$ or $q+1$ rows. In the longer case both extreme
+rows are touched once and must be occupied. The output
+has a single internal vacancy, and all bonds occur once.
+In the shorter case it is a consecutive block.}
+{给每条竖键加独立标号。如果所用键的支撑不连通，$f$ 按分量分解。由引理\ref{lem:loop-divisor}，极点要求某一分量上至少有 $p$ 条不同键。总共只使用 $p+1$ 次，若有第二个非空分量，只能分到一条键。第一分量在 $p$ 阶的奇异部分只出现在占据 $q$ 行时，而单键作用在真空上又增加两个粒子。输出为空的分量只贡献归一化常数一。故所求奇异项用到连通的 $q$ 或 $q+1$ 行。较长时两端各只碰一次，必被占据，输出有一个内部空位，且每键用一次。较短时输出为连续块。}
+
+\bi{At degree $q$ the $2q$ touched factors must
+include at least $q$ flips for the occupied rows and
+two more for a touched vacant row. All other touches
+can contribute at most one $c$ each. These bounds also
+hold in products from normalization, by counting all
+touches. The powers of $c$ have the parity of $q$.
+By Lemma~\ref{lem:spin-diagonal}, the zero-field
+quadratic restriction and \eqref{eq:spin-cost} with
+$d=1$, a power $\ell\le q-4$ in $W_{q0}$ needs at
+least $1+2(q-2)-\ell>q$ bonds. Thus the consecutive
+block in $Y_*$ has only powers $q-2,q$ and a vacancy
+only power $q-2$. The same holds for $Z_*$ by
+\eqref{eq:polar-vector}.}
+{在 $q$ 阶，触及的 $2q$ 个因子中至少要有 $q$ 次翻转用于占据行，若碰到最后为空的行还需再翻转两次。其余每次至多贡献一个 $c$。把所有触及次数相加，这些界对归一化产生的乘积也成立。$c$ 次数与 $q$ 同奇偶。由引理\ref{lem:spin-diagonal}、零场二次元限制及式\eqref{eq:spin-cost}取 $d=1$，$W_{q0}$ 中的幂次 $\ell\le q-4$ 至少需要 $1+2(q-2)-\ell>q$ 条键。故 $Y_*$ 的连续块只含 $q-2,q$ 两次幂，有空位时只含 $q-2$ 次幂。由式\eqref{eq:polar-vector}，$Z_*$ 也如此。}
+
+\paragraph{\bi{The lower power on a consecutive block.}{连续块上的低次幂。}}
+\bi{Take $d=1$ and the coefficient of $c^{2q-4}$
+in the linear correction before evaluating $Y_*$.
+No single swap links consecutive blocks, and a stay
+supplies an extra $c^2$. The result per site is
+$2A[c^{q-2}](Y_*)_e$. To compute it independently,
+rotate to the physical variables as in
+Section~\ref{sec:spin-odd}. The linear coefficient
+of the physical field is $\gamma(r)+s/(1+s)$ with
+$\gamma(r)=(r-1)/(2(r+1))$. At $c=0$ the physical
+edge variables are $r,s$. Their corrections are even
+in $c$, with a factor $s$ for the vertical variable.
+For $j=q-2$ the physical response is regular at
+$b=2q-1$ by Theorem~\ref{thm:resonance-gap}.
+Lower field orders have first index at least $2q$
+when allowed, so their coupling derivatives here
+are regular too. The only pole comes from the term
+linear in $s$ of the field factor multiplying the
+response at $b=2q-2$. Its constant factor
+$\gamma(\rho)^{2q-4}$ times the physical residue
+equals $A^2$ by the leading loop formula. Hence}
+{取 $d=1$，在尚未代入 $Y_*$ 的一次修正中取 $c^{2q-4}$ 系数。单次交换无法连接连续块，停留则多给 $c^2$，故每格结果为 $2A[c^{q-2}](Y_*)_e$。为另算此项，按第\ref{sec:spin-odd}节旋转到物理变量。物理场的一次系数为 $\gamma(r)+s/(1+s)$，其中 $\gamma(r)=(r-1)/(2(r+1))$。在 $c=0$ 处物理边变量为 $r,s$，其修正关于 $c$ 为偶，竖向变量的修正含因子 $s$。对 $j=q-2$，由定理\ref{thm:resonance-gap}，物理响应在 $b=2q-1$ 正则。更低的场次数若允许，首次指标至少是 $2q$，故它们的耦合导数在此也正则。唯一的极点来自场因子中关于 $s$ 的一次项乘 $b=2q-2$ 的响应。由环首项公式，场的常数因子 $\gamma(\rho)^{2q-4}$ 乘物理留数等于 $A^2$。所以}
+\[
+ 2A[c^{q-2}](Y_*)_e=\frac{2(q-2)}{\gamma(\rho)}A^2
+                   =\frac{4(q-2)}v A^2 .
+\]
+
+\paragraph{\bi{The upper power on a consecutive block.}{连续块上的高次幂。}}
+\bi{At $s^q c^q$ each row flips exactly once. No
+nonconstant vacuum factor in the normalization can
+occur since it would use at least two extra flips.
+Start at $|r|<1$ and iterate columns as in
+Lemma~\ref{lem:loop-amplitude}. For each row bound
+the time back to its first flip by $m_i\ge0$.
+The identity $r^l=(1-r)\sum_{m\ge l}r^m$ inserts
+these bounds. A bond with bounds $M,N$ can be used
+at any subset of the $1+\min(M,N)$ column times,
+once per column. The earliest use on each row flips
+and all later ones stay. Mark each use by $x$ and
+put $T=1+x$. Omitting any bond separates the rows
+into chains of length less than $q$. Even choices
+leaving an untouched row can therefore be added
+without changing the singular part. Indeed at fixed
+$x$ degree on a shorter chain, partition the $m_i$
+by weak ordering and sum successive gaps with polynomial
+weights. The geometric ratios are $r^k$ with $k<q$.
+The singular part in question is consequently that
+of $[x^q]$ in}
+{在 $s^q c^q$ 处每行恰翻一次。归一化中不可能出现非常数真空因子，因为它至少多用两次翻转。从 $|r|<1$ 出发，按引理\ref{lem:loop-amplitude}迭代列。以 $m_i\ge0$ 限制每行从输出往回数到首次翻转的时间。用恒等式 $r^l=(1-r)\sum_{m\ge l}r^m$ 引入这些上界。上界为 $M,N$ 的键可在 $1+\min(M,N)$ 个列时刻中任选子集使用，每列至多一次。每行的最早一次触及给翻转，以后均停留。用 $x$ 标记每次使用，置 $T=1+x$。少用任一键都会将各行分成长度小于 $q$ 的链，故连留下某行未碰的选择也可加入而不改变奇异部分。事实上在短链上取固定的 $x$ 次数，按 $m_i$ 的弱序分组，再对相继间距带多项式权求和，几何比均为 $k<q$ 的 $r^k$。因此所需奇异部分等于下式中 $[x^q]$ 的奇异部分}
+\[
+ r^q(1-r)^q\sum_{m_i\ge0}r^{\sum_i m_i}
+ \prod_{i=1}^{q-1}T^{1+\min(m_i,m_{i+1})}.
+\]
+\bi{The output $D$ gives the first $r^q$. Split a link
+into $T^{1+m_{i+1}}$ and a remainder supported on
+$m_i<m_{i+1}$. Again a split chain is regular.
+For the remaining strict ordering sum $m_1$ with
+ratio $r^q T^{q-1}$. Each gap $h\ge1$ with $k$
+rows to its right gives}
+{输出列的 $D$ 给最前面的 $r^q$。将相邻因子拆成 $T^{1+m_{i+1}}$ 和只在 $m_i<m_{i+1}$ 时非零的余项。切断的链仍正则。对剩下的严格递增排列，以比值 $r^q T^{q-1}$ 对 $m_1$ 求和。右侧有 $k$ 行的每个间距 $h\ge1$ 给出}
+\[
+ \sum_{h\ge1}(r^k T^{k-1})^h(1-T^h)
+ =\frac{-x r^k T^{k-1}}{(1-r^k T^{k-1})(1-r^k T^k)} .
+\]
+\bi{Thus the generating expression, modulo regular
+coefficients, is}
+{故在忽略正则系数后，生成式为}
+\begin{equation}\label{eq:polar-time}
+ \frac{r^q x^{q-1}\mathcal A(r,T)}{1-r^q T^{q-1}},
+ \qquad
+ \mathcal A(r,T)=(1-r)^q T^{q-1}
+ \prod_{k=1}^{q-1}
+ \frac{-r^k T^{k-1}}{(1-r^k T^{k-1})(1-r^k T^k)} .
+\end{equation}
+\bi{All transformations yield rational functions at
+fixed degree and thus continue to $\rho$.
+At $(\rho,1)$, $\mathcal A=A$ by
+$\prod_{k<q,\,k\ge1}(1-\rho^k)=q$.
+Using $\partial_\delta r=-\rho/q$ there gives}
+{这些变换在固定次数下均给有理函数，故可延拓到 $\rho$。在 $(\rho,1)$，由 $\prod_{k<q,\,k\ge1}(1-\rho^k)=q$ 得 $\mathcal A=A$。在该点用 $\partial_\delta r=-\rho/q$ 得}
+\[
+ \partial_\delta\log\mathcal A=t,\qquad
+ \partial_T\log\mathcal A
+ =\frac{q-1}{2}+\sum_{k=1}^{q-1}(k-\tfrac12)l_k .
+\]
+\bi{Extracting $x^q$ gives
+$r^q\mathcal A_T(r,1)/\delta+(q-1)r^{2q}\mathcal A(r,1)/\delta^2$.
+The simple coefficient is
+$\mathcal A_T(\rho,1)+(q-1)A(t-2)$.
+Add $3(q-1)A/2$ from \eqref{eq:polar-vector} and use
+$l_{q-k}=-l_k$ to obtain $[c^q](Y_*)_e=A(q u_1-t)$.}
+{取 $x^q$ 得 $r^q\mathcal A_T(r,1)/\delta+(q-1)r^{2q}\mathcal A(r,1)/\delta^2$。简单极点系数为 $\mathcal A_T(\rho,1)+(q-1)A(t-2)$。加上式\eqref{eq:polar-vector}给出的 $3(q-1)A/2$，再用 $l_{q-k}=-l_k$，得到 $[c^q](Y_*)_e=A(q u_1-t)$。}
+
+\subsection{\bi{A vacancy and the end correction}{空位与端部修正}}
+\bi{Let the missing row leave $a$ occupied rows on
+the left and $q-a$ on the right. All bonds occur once,
+so a nonempty vacuum normalization term is impossible
+by its extreme row. The missing row is touched at
+two times $i,j$, flips twice, and contributes
+$r^{|i-j|}$, also valid for coincident times. Thus
+the link between the two nearest occupied rows, with
+bounds $M,N$, replaces $1+\min(M,N)$ by}
+{令空位左、右各有 $a$、$q-a$ 个占据行。每条键恰用一次，由端行可知不可能有非空真空归一化项。空位行在两个时刻 $i,j$ 被碰到，翻转两次，贡献 $r^{|i-j|}$，时刻重合时也成立。因此空位两旁最近的占据行若上界为 $M,N$，它们之间的因子由 $1+\min(M,N)$ 改为}
+\[
+\begin{aligned}
+ J(M,N)&=\sum_{i=0}^M\sum_{j=0}^N r^{|i-j|}\\
+ &=\frac{1+r}{1-r}(1+\min(M,N))
+  -B_0(1+r^{|M-N|}-r^{M+1}-r^{N+1}),\qquad B_0=\frac r{(1-r)^2}.
+\end{aligned}
+\]
+\bi{Indeed for $M\le N$ sum
+$(1+r-r^{i+1}-r^{N-i+1})/(1-r)$ over $i=0,\ldots,M$,
+and use symmetry. The remaining links have their
+old factors and the overall multiplier is
+$c^{q-2}r^q(1-r)^q$. Put}
+{事实上，$M\le N$ 时只需对 $i=0,\ldots,M$ 求和 $(1+r-r^{i+1}-r^{N-i+1})/(1-r)$，再用对称性。其余各键沿用原来的因子，总乘子为 $c^{q-2}r^q(1-r)^q$。置}
+\[
+ U_k(r)=\frac{r^k}{1-r^k},\qquad
+ f_k(r)=-\frac{r^k}{(1-r^k)^2},\qquad
+ P_a=(1-r)^q\prod_{k=1}^{a-1} f_k\prod_{k=1}^{q-a-1} f_k .
+\]
+\bi{The first summand of $J$ uses
+\eqref{eq:polar-time} at the squarefree degree $q-1$.
+The constant inside the parentheses separates both
+chains and is regular. For $r^{|M-N|}$ split each link
+away from the vacancy into a function of the outer
+bound alone and the negative of the positive increase
+towards that bound, as in Lemma~\ref{lem:loop-amplitude}.
+Each uncut gap with $k$ rows outside contributes
+$-\sum_{h\ge1}h r^{kh}=f_k$. This gives the two
+products in $P_a$. Splitting into equal and strictly
+ordered bounds on the two sides leaves}
+{对 $J$ 的第一项用式\eqref{eq:polar-time}的无重复键次数 $q-1$。括号中的常数将两链分离，给正则项。对 $r^{|M-N|}$，如引理\ref{lem:loop-amplitude}，沿空位向外将每个相邻因子拆成只依赖外侧上界的函数和向外增量正部的负值。每个未切开的间距，若外侧有 $k$ 行，贡献 $-\sum_{h\ge1}h r^{kh}=f_k$。这就得到 $P_a$ 中的两个乘积。再将两侧上界按相等和严格大小关系分组，余下}
+\[
+ \sum_{M,N\ge0} r^{aM+(q-a)N+|M-N|}
+    =\frac{1+U_{a+1}(r)+U_{q-a+1}(r)}{\delta}.
+\]
+\bi{If either chain was cut, the two positive lengths
+touching the vacancy sum to less than $q$. Their sum
+and each length plus one are then strictly below $q$,
+so these terms are regular. For $2\le a\le q-2$ the
+terms $r^{M+1},r^{N+1}$ are also regular, since each
+affects only one chain with at most $q-2$ rows.
+Consequently the vacancy coefficient in $Z_*$ divided
+by $c^{q-2}$ is}
+{若任一侧被切开，连接空位的两侧正长度之和小于 $q$，其和与各长度加一都严格小于 $q$，故相应项正则。当 $2\le a\le q-2$ 时，$r^{M+1},r^{N+1}$ 各只影响一条至多 $q-2$ 行的链，也正则。于是 $Z_*$ 中该空位系数除以 $c^{q-2}$ 等于}
+\[
+ l_1 A-B_0(\rho)P_a(\rho)(1+u_{a+1}+u_{q-a+1})=A L_a .
+\]
+\bi{Reflection gives $P_a(\rho)=A/f_a(\rho)$. We have
+$1+u_{a+1}+u_{q-a+1}=L_a$ by \eqref{eq:resonance-mark}.
+Direct multiplication gives $(1+B_0(\rho)/f_a(\rho))L_a=l_1$.
+There is no one-step arrival from $e$ at these sites.}
+{这里由反射有 $P_a(\rho)=A/f_a(\rho)$，由式\eqref{eq:resonance-mark}有 $1+u_{a+1}+u_{q-a+1}=L_a$，直接相乘得 $(1+B_0(\rho)/f_a(\rho))L_a=l_1$。从 $e$ 出发一步走不到这些位置。}
+
+\bi{For $a=1$ the right chain has $q-1$ rows.
+The factor $r^{N+1}$ raises its total exponent to $q$.
+With the other side independent it gives the extra
+multiplier $r\sum_{M\ge0} r^M=U_1$, while the sum
+over $N$ gives $1/\delta$. All cuts are regular
+as before. Omitting $c^{q-2}$, the full polar part
+comes from}
+{当 $a=1$ 时右链有 $q-1$ 行，因子 $r^{N+1}$ 将其总指数提高到 $q$。另一侧独立求和给出额外乘子 $r\sum_{M\ge0} r^M=U_1$，而对 $N$ 求和给出 $1/\delta$。与上文一样，切开后的项均正则。略去 $c^{q-2}$ 后，全部极点部分来自}
+\[
+ \frac{r^q}{\delta}\left(
+ \frac{1+r}{1-r}\mathcal A(r,1)
+ -B_0P_1(1+U_2+U_q)+B_0P_1 U_1\right).
+\]
+\bi{Use $1+U_q=1/\delta$ and
+$-B_0P_1=\mathcal A(r,1) f_1/f_{q-1}$.
+The latter has value $A$ and logarithmic
+$\delta$ derivative $t-l_1$ at zero, since
+$\partial_\delta\log f_k=-k l_k/q$ there.
+The simple coefficient divided by $A$ is therefore
+$l_1+u_2-u_1+t-l_1-1$. Exactly one move reaches
+$e_1$ from $e$, so \eqref{eq:polar-vector} adds
+$3/2$, giving $t-u_1+l_2/2$. Reflection treats $a=q-1$.
+This proves \eqref{eq:polar-end} and completes
+Theorem~\ref{thm:polar-second}.}
+{利用 $1+U_q=1/\delta$ 和 $-B_0P_1=\mathcal A(r,1) f_1/f_{q-1}$。后式在零点的值为 $A$，关于 $\delta$ 的对数导数为 $t-l_1$，因为此处 $\partial_\delta\log f_k=-k l_k/q$。故简单极点系数除以 $A$ 得 $l_1+u_2-u_1+t-l_1-1$。从 $e$ 到 $e_1$ 恰有一种单步移动，故式\eqref{eq:polar-vector}加上 $3/2$，得到 $t-u_1+l_2/2$。反射给出 $a=q-1$ 的情形。式\eqref{eq:polar-end}和定理\ref{thm:polar-second}至此得证。}

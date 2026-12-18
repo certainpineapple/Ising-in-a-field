@@ -1,0 +1,137 @@
+\section{\bi{Two routes to the order-twelve loop table}{十二阶环表的两种算法}}\label{app:polar}
+
+\bi{Here all modular computations use the prime 65521.
+Regenerate \texttt{data/polar12mod.json} with
+\texttt{polar\_second.py} using the eigenvalue
+interpolation of Appendix~\ref{app:loop}. The stored
+arrays give nonzero entries of $\mathcal N_b$ as
+$(r\text{ degree},w\text{ degree},\text{residue})$
+for $2\le b\le12$. The entire reduction of the
+integer table through order nine agrees.}
+{这里模运算均取素数 65521。程序 \texttt{polar\_second.py} 用附录\ref{app:loop}的特征值插值法重新生成 \texttt{data/polar12mod.json}。所存数组对 $2\le b\le12$ 以三元组 $({r\text{ 次数}},{w\text{ 次数}},\text{剩余类})$ 给出 $\mathcal N_b$ 的非零项。九阶以内的整数表取模后全部相同。}
+
+\bi{For each $3\le q\le7$ use
+$\rho=17^{65520 k/q}$ for $1\le k\le q/2$ coprime
+to $q$, and take $c=1,\ldots,11$. Write
+$e=E_b(q)>0$, $J=(1-r^q)/\mathcal C_q$ and
+$D'=\mathcal D_b/\mathcal C_q^e$.
+The first two values in Theorem~\ref{thm:polar-second}
+are the value of $\mathcal N_b J^e/(bD')$ and, for
+$e>1$, its derivative under $-r\partial_r/q$ at
+$\rho$. This operator agrees with $\partial_\delta$
+at the evaluation point. The second calculation uses
+normalized occupied sets with smallest row zero.
+At each application of $K$ act on the union of two
+intersecting bonds, discard changes in total occupation,
+and sum after translating back. For a local bond,
+flip both bits with weight one, flip either bit with
+weight $c$ if the other is occupied, or keep two
+occupied bits with weight $c^2$. These are all entries
+of $C_i C_{i+1}$. The first change in occupation gives
+$\Delta$ in \eqref{eq:polar-local}, with the separate
+square term on coincident bonds. We obtained 352
+leading and 264 next-order agreements.}
+{对每个 $3\le q\le7$，取 $\rho=17^{65520 k/q}$，其中 $1\le k\le q/2$ 且 $k$ 与 $q$ 互素，再取 $c=1,\ldots,11$。写 $e=E_b(q)>0$、$J=(1-r^q)/\mathcal C_q$、$D'=\mathcal D_b/\mathcal C_q^e$。定理\ref{thm:polar-second}中的两个值为 $\mathcal N_b J^e/(bD')$ 在 $\rho$ 处的值，及 $e>1$ 时它经 $-r\partial_r/q$ 作用后在该处的值。该算符在取值点等于 $\partial_\delta$。另一边使用最小行为零的标准化占据集。每次应用 $K$ 时只在两条相交键的并上作用，丢弃最终总占据数发生改变的项，平移回标准位置后求和。局域键以权一翻转两位，若另一位被占据则可以权 $c$ 翻转一位，或以权 $c^2$ 保持两个占据位不变。这就是 $C_i C_{i+1}$ 的全部条目。第一次占据数变化给式\eqref{eq:polar-local}中的 $\Delta$，重合键另有平方项。共 352 个最高阶、264 个次高阶比较一致。}
+
+\bi{The following counts use \texttt{polar\_counts.py}.
+The columns after $b$ give the baseline $H_b$, the
+count after just the first two orders at $q\ge3$,
+the input \eqref{eq:polar-input}, its part covered by
+Theorem~\ref{thm:polar-area}, and the remainder.
+For the second count replace $E_b(q)$ by
+$(E_b(q)-2)_+$ in $H_b$.}
+{下表用 \texttt{polar\_counts.py} 计算。$b$ 后各列依次为基准 $H_b$、只加入 $q\ge3$ 两层极点条件的计数、式\eqref{eq:polar-input}的输入数、其中定理\ref{thm:polar-area}能给出的个数及剩余数。第二种计数将 $H_b$ 中的 $E_b(q)$ 换为 $(E_b(q)-2)_+$。}
+\begin{center}
+\begin{tabular}{r*{5}{r}}
+\toprule
+$b$ & $H_b$ & \bi{Two orders}{两层} & $\sum_j k_{b,j}$ & \bi{Area}{面积} & \bi{Left}{剩余}\\
+\midrule
+2,3&0&0&0&0&0\\
+4&3&0&0&0&0\\
+5&8&0&0&0&0\\
+6&20&5&1&1&0\\
+7&36&12&6&2&4\\
+8&70&28&15&4&11\\
+9&112&48&29&5&24\\
+10&171&90&52&7&45\\
+11&240&140&84&8&76\\
+12&352&209&130&11&119\\
+\midrule
+$\sum$&1012&532&317&38&279\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{The default in \texttt{polar\_rebuild.py} generates
+the 317 numbers from open rectangles. For
+$c=0,\ldots,10$ retain the incoming horizontal bits
+and a polynomial in $r,s$ to degrees $30,12$.
+Start and end with empty bits. In each column apply
+the vertical gates $I+sC_iC_{i+1}$, and between
+columns multiply by $r$ for each occupied bit.
+Within a gate the largest absolute row sum including
+the identity is $1+(1+c)^2\le122$. Reducing after
+at most six gates keeps entries below
+$65521\cdot122^6<2^{60}$. For the empty output
+$P$ we have $[s^0]P=1$. Compute $s\partial_s\log P$
+by multiplying by $P$ and solving from low to high
+degree. Divide by the vertical degree. Difference the
+logarithms between widths 31 and 30 and heights
+12 and 11. The proof of \eqref{eq:loop-height} in
+both directions leaves one placement of every connected
+shape. Interpolation at the eleven distinct $c^2$ values
+then suffices by \eqref{eq:loop-support}.}
+{程序 \texttt{polar\_rebuild.py} 默认从开边矩形生成这 317 个数。对 $c=0,\ldots,10$，保留传入横边的位及 $r,s$ 次数分别至 $30,12$ 的多项式。从空位出发并以空位结束。每列作用竖向门 $I+sC_iC_{i+1}$，列间每个占据位乘一个 $r$。单门含恒等项的最大绝对行和为 $1+(1+c)^2\le122$。至多六个门后取模使各项小于 $65521\cdot122^6<2^{60}$。对空输出 $P$ 有 $[s^0]P=1$。将 $s\partial_s\log P$ 乘 $P$，从低到高逐次求解，再除以竖向次数。在取对数后对宽度 31 和 30、高度 12 和 11 作差。对两个方向应用式\eqref{eq:loop-height}的证明使每个连通形状只留一个平移。由式\eqref{eq:loop-support}，用十一个互异的 $c^2$ 值插值即足够。}
+
+\bi{The reconstruction receives only the selected
+entries. To evaluate \eqref{eq:polar-reversal}, use
+$u=i^2$ for $2\le i\le12$, and consecutive $z$ values
+from two, skipping zeros of the last denominator
+$\mathcal D_{12}$ or of any $1+uz,u+z$. Use
+$1+\deg\mathcal D_{12}$ points. Solve \eqref{eq:polar-map}
+with the constant Jacobian at each degree and subtract
+each recovered row from the remaining transformed
+series. Interpolate in $z$ and $w=(i-1/i)^2$.
+The known low coefficients of $F_b$ determine the
+low end of $N$ by convolution, and reversal determines
+the other end. For the middle coefficients take all
+primitive roots, put $r=\rho(1+x)$ and expand
+$\delta^e N/(b\mathcal D_b)$ after cancelling $x^e$.
+Match coefficients of degrees $0,\ldots,e-E_q^*-1$
+using the prescribed values in powers of
+$\delta=1-(1+x)^q$. For odd $b-j$ include the vanishing
+of the numerator at $-1$. Elimination also checks all
+surplus equations, degree bounds and the final reversal.}
+{重建器只接收选出的条目。计算式\eqref{eq:polar-reversal}时取 $u=i^2$，$2\le i\le12$，从二开始连续选 $z$，跳过末行分母 $\mathcal D_{12}$ 或任一 $1+uz,u+z$ 的零点，共用 $1+\deg\mathcal D_{12}$ 个点。逐次用同一个常数 Jacobi 矩阵求解式\eqref{eq:polar-map}，每恢复一行即从变换后的剩余级数中减去该行。对 $z$ 和 $w=(i-1/i)^2$ 插值。$F_b$ 的已知低次经卷积给出 $N$ 的低端，反演确定另一端。对中间未知系数取全部本原根，置 $r=\rho(1+x)$，在约去 $x^e$ 后展开 $\delta^e N/(b\mathcal D_b)$。将指定值按 $\delta=1-(1+x)^q$ 展开，匹配 $0,\ldots,e-E_q^*-1$ 各次。若 $b-j$ 为奇数，加上分子在 $-1$ 处消失的条件。消元还检查全部多余方程、次数界及最终反演。}
+
+\bi{All 3102 numerator entries including zeros agreed
+with the independently interpolated table. The option
+\texttt{--from-table} instead extracts its inputs
+from that table. The separate \texttt{polar\_area.py}
+comparison uses 279 entries extracted from the table,
+adds 38 computed by \eqref{eq:polar-area}, and again
+recovers all entries. It checks 174 exact coefficients
+against the integer rows through order nine, taking
+$0\le a\le16$ where the area criterion holds. The
+largest required rectangle in the first computation
+is unchanged by removing the 38 entries.}
+{与独立插值的表比较，含零在内的 3102 个分子条目全部一致。选项 \texttt{--from-table} 则从该表本身抽取输入。单独的 \texttt{polar\_area.py} 比较从表中抽取 279 项，加上式\eqref{eq:polar-area}计算的 38 项，同样恢复全部条目。对九阶以内的整数行，在 $0\le a\le16$ 且面积判据适用处核对了 174 个精确系数。去掉 38 项后，第一种计算所需的最大矩形不变。}
+
+\bi{Finally the conditional dimension bounds from
+\texttt{polar\_filter.py} use \eqref{eq:spin-dimension}.
+The rows below give respectively the bounds before the
+new Laurent data, after imposing them, and after also
+supplying the second and fourth field responses.}
+{最后，\texttt{polar\_filter.py} 用式\eqref{eq:spin-dimension}给出条件维数上界。下表各行分别为加入新 Laurent 数据前、加入后、再给二阶和四阶场响应后的界。}
+\begin{center}
+\small
+\begin{tabular}{l*{7}{r}}
+\toprule
+$b$&6&7&8&9&10&11&12\\
+\midrule
+\bi{Earlier}{原界}&16&94&394&1119&2780&5960&12257\\
+\bi{Two orders}{两层}&11&85&374&1087&2727&5881&12137\\
+$+\chi_2,\chi_4$&7&79&362&1074&2705&5858&12105\\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -8,7 +8,7 @@ have different scopes. Manuscript proofs are candidates for independent review.
 
 Use Python 3.10 or later. Run these commands from the repository root. The TeX build uses
 XeLaTeX and BibTeX with the LaTeX base, AMS packages, booktabs, geometry, graphicx, xcolor,
-fontspec and hyperref. Install TeX Gyre Termes and Heros plus Noto Serif CJK SC and Noto Sans
+alphalph, fontspec and hyperref. Install TeX Gyre Termes and Heros plus Noto Serif CJK SC and Noto Sans
 CJK SC, or the Windows fallbacks Times New Roman, Arial, SimSun, SimHei and Microsoft YaHei.
 
 ~~~sh
@@ -1019,6 +1019,28 @@ of height and weight parameters in the same field. Of those 55 values,
 the truncation rules, the root choices and the difference between the
 bulk and strip tests.
 
+### Reconstructing the full loop-field polynomial
+
+~~~sh
+python scripts/polar_second.py --build
+python scripts/polar_rebuild.py
+python scripts/polar_counts.py
+python scripts/polar_filter.py
+python scripts/polar_area.py
+~~~
+
+The first command reproduced [the table modulo 65521](data/polar12mod.json)
+byte for byte from the vacuum eigenvalue. It checked the integer data through
+order nine, 352 leading and 264 next-order pole values. The second computed
+317 inputs independently from open rectangles as large as 31 by 12, then
+reconstructed all 3102 numerator entries including zeros. Its optional
+`--from-table` mode reuses the reference data. The counts program verifies
+the sufficient input counts, the enclosure for their asymptotic ratio and
+seven rows of conditional dimension bounds. The area comparison matches
+174 exact coefficients, supplies 38 of the 317 inputs and uses the table
+for the remaining 279. The [proof and finite protocol](paper/appendices/polar.tex)
+specify the interpolation and the modular checks. These commands need NumPy.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1195,6 +1217,11 @@ A separate checkout of `38f6aa2` passed the two builds, concordance,
 All 293 English and 282 Chinese pages rendered identically.
 Both editions had 1013 common labels and 65 references.
 
+A separate checkout of `11c7e87` passed the two builds, concordance,
+regeneration of all 55 fractions and the gap and finite-strip checks.
+All 303 English and 290 Chinese pages rendered identically.
+The editions had 1033 common labels and 65 references.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1211,7 +1238,7 @@ mathematical correctness of a proof.
 
 ## 中文说明
 
-先用 XeLaTeX 和 BibTeX 编译，再比较两版的全部标签与文献编号。算术核验使用 Python 标准库，可在不编译的情况下运行。矩形直接枚举覆盖四阶，启用与关闭间隙分解时的三组有理数比较覆盖九阶。另在 Y = 9/25 处精确复算到十三阶，并在模 1000003 下复算到十七阶。两张表之间的多项式恒等式已检验至四十六阶。该项测试把压强表作为输入，不能由此推出已经从晶格独立复算了四十六阶。
+先用 XeLaTeX 和 BibTeX 编译，再比较两版的全部标签与文献编号。前两项算术核验使用 Python 标准库，可在不编译的情况下运行。矩形直接枚举覆盖四阶，启用与关闭间隙分解时的三组有理数比较覆盖九阶。另在 Y = 9/25 处精确复算到十三阶，并在模 1000003 下复算到十七阶。两张表之间的多项式恒等式已检验至四十六阶。该项测试把压强表作为输入，不能由此推出已经从晶格独立复算了四十六阶。
 
 角矩阵程序另需 NumPy。对边长一至八的角，核对了切割的边缘分布和 510 个主元余数。两组参数下分别对 12 张拼合图作构型枚举，核对带根分子与配分函数。非均匀矩形使用全部 65,536 个构型复算。另在模 1000003 下用双向扫描检验到 23 阶。独立检出版本 `406d8c6` 后，重跑对照表、编号、活度、台阶边界、角矩阵、七份条带和十二份局部证书核验，均已通过。两版 PDF 重新编译所得文件与仓库文件字节不同，以长边 980 像素逐页渲染比较一致。
 
@@ -1368,5 +1395,9 @@ mathematical correctness of a proof.
 独立检出 `38f6aa2` 后通过双语编译、对照表、30 组分段检验、40 组独立赋权检验和 63 个环振幅比较。英文 293 页、中文 282 页逐页渲染一致，共有 1013 个标签及 65 条文献。
 
 十阶场导数以内的方向响应由两次矩形计算重建到横向 48 阶。两次所得 55 个分式相同，与低阶表重叠的 22 行整数交叉相乘一致。51 组首项未约分，模 65521 的 116 个最高阶值和两表合并后六组的八个下一阶值均一致。另在 15 组参数下直接算有限条带，126 个最高阶值和 55 个下一阶值相符，后者有 35 个非零。见[复算附录](paper/appendices/resonance.tex)。
+
+独立检出 `11c7e87` 后通过双语编译、对照表、55 个分式重建、空位及有限条带核验。英文 303 页、中文 290 页逐页渲染一致，共有 1033 个标签及 65 条文献。
+
+完整环场部分使用 NumPy。从真空特征值生成的[模 65521 表](data/polar12mod.json)逐字节相同。九阶内整数表取模一致，352 个最高阶及 264 个下一阶值相符。最大 31 乘 12 的开边矩形独立给出 317 项输入，重建的 3102 个分子条目含零项全部一致。快速选项 `--from-table` 从目标表提取输入。另核验了输入数、渐近比值区间、七行条件维数界及 174 个精确系数。面积公式提供其中 38 项输入，此项检验的其余 279 项取自表。见[复算附录](paper/appendices/polar.tex)。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
