@@ -1,0 +1,112 @@
+\section{\bi{A bond with mixed exterior spins}{混合边界下的单键}}\label{se51:1}
+\bi{Let $e=ij$, $X_e=\sigma_i\sigma_j$, $e_K=p'_0(K)/2$. Take a complete square box $Q_r$ about $i$ of radius $r$ in the sup norm, $|K-K_c|\le a/r$ with $a$ small. Its internal bonds all have weight parameter $K$. Exterior spins may be fixed in arbitrary patterns, deleted or averaged, provided the conditional law inside has these nearest-neighbour weights. With boundary $\tau$ and interior field $h$, for $0\le h r^{15/8}\le M$ we have}
+{记 $X_e=\sigma_i\sigma_j$，$e_K=\frac12\partial_K p(K,0)$。用 $Q_r$ 代表围绕 $i$ 的方形半径 $r$ 的格点盒。设 $K$ 在 $K_c$ 的 $a/r$ 邻域，$a$ 是足够小的固定数，允许 $K=K_c$。盒中无缺点，内部键均为 $K$。盒外可指定任意正负自旋，亦可自由删除，或再对外部的条件分布取平均。只要求指定外部后，盒内仍为这些最近邻权重。给定外部条件 $\tau$，记 $\mathbb E_{\tau,h}$ 为内部统一场 $h$ 时的期望。若 $0\le h r^{15/8}\le M$，有}
+\begin{equation}\label{e51:1}
+|\mathbb E_{\tau,0}X_e-e_K|\le C/r,\qquad
+ |\mathbb E_{\tau,h}X_e-\mathbb E_{\tau,0}X_e|
+       \le C_M h r^{7/8}.
+\end{equation}
+\bi{Use the same exterior condition or mixing distribution in both terms of the second estimate. Thus $|\mathbb E_{\tau,h}X_e-e_K|\le C_M/r$ for arbitrary exterior mixtures. With $r=R$ and $|K-K_c|\le a/R$,}
+{第二式比较时，两边必须固定同一外部条件，若外部随机则对同一外部分布作平均。由此 $|\mathbb E_{\tau,h}X_e-e_K|\le C_M/r$，此条对任意外部分布成立。记 $R=\lceil H^{-8/15}\rceil$。取 $r=R$，在 $|K-K_c|\le a/R$ 得}
+\begin{equation}\label{e51:2}
+\boxed{\qquad 0\le \partial_K p(K,H)-\partial_K p(K,0)\le C H^{8/15} .\qquad}
+\end{equation}
+\bi{The lower bound is GKS and differentiability follows from Theorem~\ref{sc:disk}. At $K_c$ the zero-field derivative is $\sqrt2$. The constants can depend on fixed $M$ except in the zero-field estimate.}
+{下界由 GKS。正场可微性也可用定理\ref{sc:disk}。$K=K_c$ 的零场导数为 $\sqrt2$。上述常数可随固定的 $M$ 改变，第一式在 $h=0$ 时不依赖 $M$。}
+
+\section{\bi{Covariance with any boundary spin function}{任意外圈自旋函数与中心键的协方差}}\label{se51:2}
+\bi{Take the free zero-field reference box $Q_{4b}$ with $b=\lfloor r/5\rfloor$. For any function $f$ of spins on $\partial Q_b$ with $|f|\le1$, use FK-Ising edges $\omega$ with parameter $p_{\rm FK}$. Given spins, open equal-spin edges independently with this probability. Given edges, assign independent fair signs to the components. Hence}
+{本节仅用\textbf{零场自由盒}作参考模型。取 $Q_{4b}$，其中 $b$ 与 $r/5$ 同阶，令 $f$ 为 $\partial Q_b$ 的任意自旋函数，$|f|\le1$。以 $\omega$ 表示此盒零场 FK-Ising 边，开边参数 $p_{\rm FK}=1-e^{-2K}$。给定自旋后，只在自旋相同的键上以此参数独立开边。给定边后，每个连通分量取一个独立公平符号。因此}
+\[
+\operatorname{Cov}(X_e,f)=\frac{2}{p_{\rm FK}}\operatorname{Cov}(\omega_e,F),
+ \qquad F(\omega)=\mathbb E[f\mid\omega].
+\]
+\bi{The function $F$ depends only on the partition of $\partial Q_b$ induced by connections in the entire box.}
+{$F$ 只依赖 $\partial Q_b$ 上各顶点由\textbf{全盒}开边连通所形成的划分。}
+
+\bi{Adapt the argument of \cite[Lemmas 5.5--5.6]{FengThermal}. Lemma 5.6 is stated for increasing internal boundary partition events. We need bounded functions and allow paths outside the inner box. Reveal every edge except edges internal to $Q_s$, with sigma field $\mathcal G_s$, and put $F_s=\mathbb E[F\mid\mathcal G_s]$. Starting at a dyadic scale of order $b/8$, halve successively. By the domain Markov property and wiring monotonicity,}
+{将 \cite[引理 5.5、5.6]{FengThermal} 的证明用于这样的 $F$。该文引理 5.6 陈述的是递增的内部边界划分事件。这里说明任意有界函数、允许通过盒外圈连通时所需的修改。令 $\mathcal G_s$ 揭示除 $Q_s$ 内部键以外的所有键，$F_s=\mathbb E[F\mid\mathcal G_s]$。从 $s$ 约为 $b/8$ 的二次幂出发向内逐次减半。由 FK 空间马尔可夫性及接线单调性，}
+\[
+\left|\mathbb E[\omega_e\mid\mathcal G_s]-\mathbb E\omega_e\right|
+ \le C/s .
+\]
+\bi{Indeed the difference is bounded by the wired minus free opening probability at radius $s$ by \cite[Lemma 2.6]{FengThermal}. For mixing and the four-arm estimate see \cite[Theorem 1.6]{DCMscale} and \cite[Theorem 5.1]{FengThermal}. We use for some $\alpha>0$}
+{因为可用半径 $s$ 盒的全接线与自由边界开率差 $\Delta_{p_{\rm FK}}(s)$ 夹住，见 \cite[引理 2.6]{FengThermal}。所需混合率及四臂输入分别来自 \cite[定理 1.6]{DCMscale} 和 \cite[定理 5.1]{FengThermal}。用到的具体四臂结论是存在 $\alpha>0$，使}
+\[
+\Pr(\bi{\text{four alternating arms between radii }}{\text{在半径 }}2s\bi{\text{ and }}{\text{ 和 }} b\bi{\text{}}{\text{ 之间有交替四臂}})
+ \le C(s/b)^{1+\alpha}.
+\]
+\bi{As in \cite[proof of Lemma 5.6, Step 2]{FengThermal}, first shrink the outer radius to a small fixed fraction of $b$, then compare with the plane by ratio mixing. If the inner radius already exceeds this fraction increase $C$. No exact arm exponent enters.}
+{如 \cite[引理 5.6 证明第 2 步]{FengThermal}，可将外半径先缩到 $b$ 的一个固定小比例，靠比值混合与无限面比较，若内半径已经超过这一比例则增大 $C$。不需要四臂的精确指数。}
+
+\bi{If the partition could still change given $\mathcal G_{2s}$, setting all remaining edges open and all closed gives distinct partitions since these are the coarsest and finest possibilities. Deleting internal edges thus leaves two distinct open clusters each reaching both $\partial Q_{2s}$ and $\partial Q_b$. Their disjoint annular crossings are separated on both sides by dual arms. Paths outside $Q_b$ can merge clusters but cannot undo an existing identification. No monotonicity of $F$ is needed. Off this four-arm event $F_s-F_{2s}=0$. By measurability of the increment,}
+{如果在已知 $\mathcal G_{2s}$ 后 $\partial Q_b$ 的划分还可能改变，把剩下的边全部打开与全部关闭必给出不同划分。全闭对应最细的可能划分，全开对应最粗的可能划分。于是去掉内盒内部边后，至少两个不同的开簇既到达 $\partial Q_{2s}$ 又到达 $\partial Q_b$。它们在方环内也分离，由平面对偶有两条分隔它们的对偶臂。这正是交替四臂。通过 $Q_b$ 以外的路径只能进一步合并这些簇，不能使已经相同的划分重新分开。这一步不需要 $F$ 单调。故除了上述事件，$F_s-F_{2s}=0$。因为增量对 $\mathcal G_s$ 可测，}
+\[
+|\operatorname{Cov}(\omega_e,F_s-F_{2s})|
+ \le (2C/s)\,C(s/b)^{1+\alpha}.
+\]
+\bi{The outermost term costs $O(1/b)$. The last step from radius one to full revelation is controlled by the four-arm probability from a fixed scale. Dyadic summation yields}
+{最外项为 $O(1/b)$。从半径一到全部揭示时的最后一项同样由从固定尺度到 $b$ 的四臂概率控制。对二次幂求和即得}
+\begin{equation}\label{e51:3}
+\sup_{|f|\le1}|\operatorname{Cov}(X_e,f)|\le C/b .
+\end{equation}
+\bi{In $Q_r$ at zero internal field the law on $\partial Q_b$ has uniformly bounded density relative to the free law on $Q_{4b}$. Indeed \eqref{e49:2} with a buffered blocking circuit compares all external conditions, including free or mixed boundaries. The plane marginal satisfies the same bound. Given the boundary spins the internal laws coincide. Apply \eqref{e51:3} to the difference of the two densities divided by its sup bound. This proves the first part of \eqref{e51:1}, with bounded radii absorbed in the constant.}
+{在 $Q_r$ 的零内场系统中，$\partial Q_b$ 的自旋边缘相对于 $Q_{4b}$ 的零场自由边缘有一致有界的密度。取 $b=\lfloor r/5\rfloor$，由\eqref{e49:2}在 $Q_{4b}$ 内比较各个外边界，利用缓冲方环的 RSW，并对自由边界使用同样夹逼。外部条件即使混合正负也适用。相对于同一参考，零场无限面边缘的密度亦有此界。\textbf{给定 $\partial Q_b$ 后，内部条件律完全相同}，于是取两个密度之差作 \eqref{e51:3} 中的函数，按其模上界归一化，证明 \eqref{e51:1} 的零场部分。小半径以常数处理。}
+
+
+\section{\bi{Adding the field from outside in}{真实磁场由外向内加入}}\label{se51:3}
+\bi{Add $h$ one dyadic annulus at a time, starting outside. When adding the field to $A_s=Q_s\setminus Q_{\lfloor s/2\rfloor}$, the entire box $Q_s$ still has zero internal field. Condition outside it. Before the tilt, the total spin $M_s$ of $A_s$ satisfies}
+{把 $Q_r$ 从外向内分为二进方环，逐层把场从零提高到 $h$。处理半径 $s$ 的外层 $A_s=Q_s\setminus Q_{\lfloor s/2\rfloor}$ 时，更靠里的整个方盒尚无外场。先给定 $Q_s$ 外自旋。在开场前，$A_s$ 的磁化和 $M_s$ 满足}
+\[
+\mathbb E \exp(\lambda |M_s|/s^{15/8})\le C_\lambda
+\]
+\bi{uniformly for fixed $\lambda$ by the plus/minus and GHS estimates of Section~\ref{se50:3} with annulus indicator weights. Mixtures over exterior spins preserve the bound. The tilt is $W=e^{hM_s}/\mathbb E e^{hM_s}$. Jensen and $|e^x-1|\le |x|e^{|x|}$ give}
+{对每个固定 $\lambda$ 一致成立。这正是第\ref{se50:3}节的正负边界夹逼和 GHS 估计，非负点权取方环指示即可。即使外层自旋并未给定，条件混合也保持该界。加入本层场对概率的倾斜为 $W=e^{hM_s}/\mathbb E e^{hM_s}$。由 Jensen 和 $|e^x-1|\le |x|e^{|x|}$，}
+\[
+\mathbb E |W-1|\le C_M h s^{15/8}.
+\]
+\bi{Taking the expectation on the full original box includes changes in all outer layers. Given everything outside the inner box the conditional central energy is unchanged by this tilt and differs from $e_K$ by at most $C/s$ by the first part of \eqref{e51:1}. Thus this annulus costs at most $C_M h s^{7/8}$. For the innermost fixed box use $O(h)$. Dyadic summation proves the second part of \eqref{e51:1}.}
+{这里在原有整个盒内取期望，因而也包括更外各层的分布变化。给定内盒以外的自旋，本次倾斜前后中心能量的条件期望相同，由 \eqref{e51:1} 已证的零内场部分，它与 $e_K$ 的距离至多 $C/s$。因此该层造成的中心能量变化至多 $C_M h s^{7/8}$。最内固定大小的盒直接用 $O(h)$。按二次幂求和得到 \eqref{e51:1} 的第二式。}
+
+\section{\bi{Removing half a logarithm}{将复温度半径中的对数降到一次}}\label{se51:4}
+\bi{For a retained square of side $r$ in Section~\ref{se50:3.1}, let $Y_Q=\sum b_e(X_e-e_K)$ over its assigned bonds with real $|b_e|\le1$. Write $L=\log(2\ell)$. At $r\ge2$ use the full buffer of width $2r$. Conditioning on the exterior gives by \eqref{e51:1}}
+{令 $r$ 表示第\ref{se50:3.1}节中一个保留方形的边长，$Y_Q=\sum b_e(X_e-e_K)$ 是指派给它的键的任意实系数和，$|b_e|\le1$。记 $L=\log(2\ell)$。按该节的划分，每个 $r\ge2$ 的方形外可留 $2r$ 的完整缓冲。给定缓冲以外的一切自旋后，由 \eqref{e51:1} 有}
+\[
+|\mathbb E Y_Q|\le Cr.
+\]
+\bi{Apply boxes of radius comparable to $r$ around individual bonds. Constants may depend on the fixed bound on $H\ell^{15/8}$. Reduce $a_0$ as needed. By \eqref{e50:6} and Section~\ref{se50:3}, the same conditioning gives $\mathbb E e^{c|Y_Q|/(r\sqrt L)}\le C$. Taking absolute values on the quadratic remainder of the exponential gives}
+{在每条键周围取半径可与 $r$ 比较的盒即可。常数允许依赖 $H\ell^{15/8}$ 的固定上界，调整定理\ref{sc:screen}的 $a_0$ 使 $\ell$ 尺度适用 \eqref{e51:1}。另一方面，\eqref{e50:6} 及第\ref{se50:3}节对同一条件给出 $\mathbb E e^{c |Y_Q|/(r\sqrt L)}\le C$。将指数的二阶余项取绝对值得}
+\begin{equation}\label{e51:4}
+\mathbb E e^{tY_Q}\le
+ \exp(C|t|r+C t^2r^2 L),\qquad |t|\le c/(r\sqrt L).
+\end{equation}
+\bi{At $r=1$ use boundedness.}
+{最小格 $r=1$ 可直接用有界性。}
+
+\bi{At each scale colour by the two square indices modulo eight. Buffers of a given colour are nonadjacent. Given the exterior of those buffers the sums are independent. For unit squares condition on all other spins so their neighbours are fixed. There are at most $C\ell/r$ squares per colour. Multiply \eqref{e51:4} and average to obtain for each scale-colour group $G=(r,i)$}
+{在每个尺度把保留方形按方格坐标模八分色。同色缓冲盒两两不相邻。给定这些缓冲盒外的全部自旋后，各方形的和相互独立。对 $r=1$，同色位置的相邻点在条件外部中固定，同样可分离。每种颜色的方形总数至多 $C\ell/r$。故乘 \eqref{e51:4} 再平均，任一尺度颜色组 $G=(r,i)$ 的总和满足}
+\[
+\log\mathbb E e^{tY_G}\le C\ell |t|+C\ell r L t^2 ,
+ \qquad |t|\le c/(r\sqrt L).
+\]
+\bi{For nonempty groups take H\"older weights $w_G$ proportional to $\sqrt{r/\ell}$ summing to one. Since the colour count is fixed the geometric sum is bounded, hence $w_G\ge c'\sqrt{r/\ell}$. For $|t|\le c''/(\ell L)$ one has $|t|/w_G\le c/(r\sqrt L)$. H\"older's inequality gives}
+{只计非空组。取 Hölder 权 $w_G$ 正比于 $\sqrt{r/\ell}$，总和为一。由于颜色数固定，几何和有界，$w_G\ge c'\sqrt{r/\ell}$。令 $|t|\le c''/(\ell L)$，则 $|t|/w_G\le c/(r\sqrt L)$。广义 Hölder 给出}
+\[
+\log\mathbb E e^{t\sum_G Y_G}
+ \le C\ell |t|\,\#\{G\}
+      + C\ell L t^2 \sum_G r/w_G
+ \le C\ell L|t|+ C\ell^2 L t^2 .
+\]
+\bi{Here $\#\{G\}=O(L)$ and $\sum_G r/w_G\le C\ell$. Use both signs, real and imaginary parts and convexity to conclude for arbitrary complex $|b_e|\le1$}
+{最后用了 $\#\{G\}=O(L)$ 和 $\sum_G r/w_G\le C\ell$。取正负号、再拆成实部和虚部，用指数凸性组合，得到整块对于任意 $|b_e|\le1$ 复数权的估计}
+\begin{equation}\label{e51:5}
+\mathbb E\exp\left(\frac{c|\sum b_e(X_e-e_K)|}{\ell\log(2\ell)}\right)\le C .
+\end{equation}
+\bi{The estimates are uniform over exterior pins, including bonds from a free to a pinned site. The induction of Section~\ref{se50:4} now applies with thermal radius}
+{所有估计对外部钉点一致，包括从自由点指向已固定点的键。故第\ref{se50:4}节的归纳原样适用，复温度半径可取}
+\begin{equation}\label{e51:6}
+\boxed{\quad \frac{c}{R\log(2R)} \asymp
+       \frac{H^{8/15}}{\log(1/H)} . \quad}
+\end{equation}
+\bi{Thus Theorem~\ref{sc:disk} and its coefficient bounds hold with every $L_R^{3/2}$ replaced by $L_R$. The real-axis estimate \eqref{e51:2} saves the remaining logarithm for the first derivative.}
+{因此定理\ref{sc:disk}及其系数界里的 $L_R^{3/2}$ 均可改为 $L_R$。实轴上的一阶估计 \eqref{e51:2} 还省去了最后一个对数。}

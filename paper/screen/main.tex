@@ -1,0 +1,23 @@
+\newcommand{\shortTitle}{\bi{Block comparison and complex bonds}{整块比较与复键扰动}}
+\input{preamble}
+
+\title{\bi{Block boundary comparison and complex bond perturbations near the planar Ising critical point}{二维 Ising 临界点附近的整块边界比较与复键扰动}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{At weak field $H>0$, put $R=\lceil H^{-8/15}\rceil$. For $\lvert K-K_c\rvert\le a/R$ a block of side comparable to $R$ can be made insensitive, in pointwise probability ratios, to boundary data one block away. The estimate permits arbitrary pinning of whole blocks. We deduce nonvanishing for independent complex perturbations of order $1/(R\log(2R))$ in the bonds and $R^{-15/8}$ in the fields on these domains. A four-arm estimate gives an $O(1/r)$ bound on the influence of a mixed boundary at distance $r$ on a central bond.}{弱场 $H>0$ 时记 $R=\lceil H^{-8/15}\rceil$。当 $\lvert K-K_c\rvert\le a/R$，选取边长与 $R$ 同阶的方块，可使每个构型在相隔一块的不同边界下的概率比任意接近一。估计允许其他整块按任意正负构型固定。在这些区域内，各键与各点场可分别独立作量级为 $1/(R\log(2R))$ 和 $R^{-15/8}$ 的复扰动，配分函数保持非零。由四臂估计还得到距离 $r$ 的混合边界对中心键的影响至多为 $O(1/r)$。}
+\end{abstract}
+\tableofcontents
+\bi{Ott \cite[Corollary 1.4]{Ott} proves joint analyticity at nonzero field. Borgnia, Chung and Shapiro \cite{BCS} study complex fields above the critical temperature. We ask how much complex bond perturbation is allowed at the magnetic length on both sides of criticality. Whole-block comparison will also give a local energy estimate for arbitrary boundary signs.}
+{Ott \cite[推论 1.4]{Ott} 证明了非零实场附近的联合解析性。Borgnia、Chung 和 Shapiro \cite{BCS} 研究高温侧的复外场。这里研究临界点两侧磁场长度上可允许的复键扰动，再由整块比较得到适用于任意边界符号的局部能量界。}
+
+\input{screen/block}
+\input{screen/disk}
+\input{screen/local}
+\input{screen/trial}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

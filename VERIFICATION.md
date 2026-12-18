@@ -74,6 +74,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | quadratic | 28 | 7 |
 | threshold | 32 | 3 |
 | hankel | 46 | 5 |
+| screen | 48 | 13 |
 
 ## Further checks by paper
 
@@ -455,6 +456,14 @@ python -B scripts/pressure_detector.py
 python -B scripts/detector_verify.py
 ~~~
 
+### Block comparison and complex bonds
+
+The six tests include component deletion under 32 field sign patterns, a reconstruction with a crossing bond and fixed spins, torus derivatives and numerical cylinder checks. The finite checks test identities. The uniform scale and the four-arm argument require the proofs.
+
+~~~sh
+python -B -m unittest discover -s scripts -p test_thermal_checks.py -v
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -487,6 +496,7 @@ python -B scripts/detector_verify.py
 - [非零场的正二次型区间](output/pdf/quadratic-zh.pdf)　复算六组全宽、弱场未通过例、正交多项式的驻点、次数选择及反场符号。
 - [圆柱压强的移动阈值](output/pdf/threshold-zh.pdf)　局部列与五层展开分别求一次系数。复算四阶消极点、96 组单周期系数、鞍点位移和两份圆柱表。
 - [圆柱压强的行列式估计](output/pdf/hankel-zh.pdf)　检查三组短长度符号、十个有限方程根区间和二十组行列式首项。末表共用同一窗口，根区间只针对有限方程。
+- [整块比较与复键扰动](output/pdf/screen-zh.pdf)　六项测试含 32 种外场符号的连通分量恒等式、有固定点和跨界键的复权重建、环面导数与有限周长核对。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

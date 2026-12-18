@@ -1,0 +1,242 @@
+\section{\bi{Whole blocks at the magnetic length}{磁场尺度上的整块估计}}\label{se49:1}
+\bi{On the square lattice take nearest-neighbour weights $\exp(K\sigma_x\sigma_y)$ and site weights $\exp(H\sigma_x)$ with $\sigma_x=\pm1$. Put}
+{在正方格取最近邻权 $\exp(K\sigma_x\sigma_y)$，点权 $\exp(H\sigma_x)$，$\sigma_x=\pm1$。设}
+\[
+K_c=\tfrac12\log(1+\sqrt2),\qquad H>0,\qquad R=\lceil H^{-8/15}\rceil .
+\]
+\bi{Tile by squares of side $\ell$, retaining any finite family of complete blocks. Other blocks may be deleted or pinned in arbitrary sitewise patterns. Pinned neighbours contribute real fields. Drop constants between pinned sites. The same operations are allowed on a block torus with at least five blocks per direction. For a free block $T$, let $U$ be the free sites in $T$ and its eight neighbours, and $S$ the free sites in the next ring of sixteen blocks. Set}
+{按边长 $\ell$ 的正方块平铺。保留任意有限批完整方块。其余各块可自由删除，也可按任意逐点正负构型钉住。固定点对自由邻点贡献实场，固定点之间的常数略去。也可用每方向至少五块的完整周期盒再作同样处理。取任意尚未钉住的中心块 $T$，令 $U$ 为它及八个相邻块里的全部自由点，$S$ 为向外再一层十六块里的自由点。记}
+\[
+p_\tau(a)=\Pr(\sigma_T=a\mid\sigma_S=\tau).
+\]
+\begin{theorem}\label{sc:screen}
+\bi{For any $\epsilon>0$ choose a sufficiently large fixed integer $A$ and sufficiently small $a_0,H_0>0$. Then}
+{给任意 $\epsilon>0$，可选固定整数 $A$ 足够大及 $a_0,H_0>0$ 足够小，使}
+\begin{equation}\label{e49:1}
+0<H<H_0,\qquad |K-K_c|\le a_0/R,\qquad
+ \ell=2^{\lceil\log_2(AR)\rceil}
+ \quad\Longrightarrow\quad
+ \sup_{\tau,\tau',a}\frac{p_\tau(a)}{p_{\tau'}(a)}\le 1+\epsilon .
+\end{equation}
+\bi{The constants are independent of pin values, the block count and distance to the boundary. We will use $\epsilon=1/255$. Spin reversal covers a uniform negative field. Uniformity of the field within free blocks matters since arbitrary additional fields could cancel it.}
+{常数与钉住的自旋、块数及边界距离无关。取 $\epsilon=1/255$ 即满足复归纳的条件。负的统一场可翻转所有自旋。外场在自由块内保持均匀。若内部每一点都有额外任意实场，完全抵消 $H$ 即可看出下述论证不再适用。}
+
+\end{theorem}
+\bi{A block has $\ell^2$ sites and some configurations have exponentially small probability. Single-site decay alone does not give the required ratios. We start with a clean annulus and then condition on separated squares in the perforated case.}
+{需要的不是单点截断关联的衰减。中心有 $\ell^2$ 个自旋，极端构型的概率本身可指数小。证明先处理两层边界之间没有预先钉点的方环，再在有孔的方环里条件化少量相互隔开的方块。}
+
+\section{\bi{Four constrained sums and zero-field inputs}{四个实配分和与零场输入}}\label{se49:2}
+\bi{We use positive association and the lattice condition \cite{FKG}, the Griffiths inequalities (GKS) \cite{KS} and the GHS inequality \cite{GHS74}. For ferromagnetic bonds the first holds with arbitrary real fields. For nonnegative fields the spin-product expectations and their bond and field derivatives are nonnegative by GKS, and the derivative of a spin covariance in any field is nonpositive by GHS.}
+{我们使用正关联和格条件 \cite{FKG}、Griffiths 不等式（GKS）\cite{KS} 及 GHS 不等式 \cite{GHS74}。铁磁键下第一项允许任意实场。非负场下，自旋乘积的均值及其对键和场的一阶导数由 GKS 非负，自旋协方差对任一场的一阶导数由 GHS 非正。}
+\bi{For two disjoint nonempty terminal sets $T,S$ constrain the spins of each to be constant, $s,t=\pm1$. Denote the four partition sums by $Z_{st}$ and write}
+{对两个不交的非空终端集 $T,S$，分别令它们的自旋全同，记四个配分和为 $Z_{st}$，$s,t=\pm1$。写}
+\[
+\mathcal R=\frac{Z_{++}Z_{--}}{Z_{+-}Z_{-+}},\qquad
+ Q=\frac{\mathcal R-1}{\mathcal R+1}.
+\]
+\bi{After contraction the marginal weights are $C\exp(Dst+us+vt)$ with $D\ge0$ and $\mathcal R=e^{4D}$. Marginalization preserves the FKG lattice condition. Thus $p_+(a)/p_-(a)$ has its extrema at the two uniform patterns and their ratio is $\mathcal R$. For $\tau\le\tau'$ the likelihood ratio $p_{\tau'}(a)/p_\tau(a)$ also increases in $a$, with extremal quotient at most $\mathcal R$ by factoring the comparison from minus to plus. In particular}
+{各自收缩后两端边缘权可写成 $C\exp(Dst+us+vt)$，$D\ge0$，$\mathcal R=e^{4D}$。由实铁磁 FKG 格条件及其在求边缘分布时的保持性，$\max_a p_+(a)/p_-(a)$ 在全正中心取得，最小值在全负中心取得，二者之比即 $\mathcal R$。更一般地，对 $\tau\le\tau'$，$p_{\tau'}(a)/p_\tau(a)$ 的最大最小值之比不超过 $\mathcal R$。实际上对任意两个 $\tau,\tau'$，通过共同的全正外圈作比较都有}
+\[
+\mathcal R^{-1}\le p_\tau(+)/p_+(+)\le1,\qquad
+ \mathcal R^{-1}\le p_\tau(a)/p_+(a)\le\mathcal R .
+\]
+\bi{Comparison through the common plus boundary shows that $\mathcal R\le\sqrt{1+\epsilon}$ suffices. An empty outer ring is trivial.}
+{所以证明 $\mathcal R\le\sqrt{1+\epsilon}$ 已足够。外圈为空时 \eqref{e49:1} 自动成立。}
+
+\bi{Subtracting $u,v$ from the contracted fields gives covariance $\tanh D$. By \cite[Corollary 1.3]{DSS} it is at most the zero-field two-point function $q$ on the contracted graph. By the Edwards--Sokal coupling this is the zero-field FK-Ising connection probability with each terminal wired separately. Hence}
+{将两个收缩点上的场分别减去 $u,v$ 后，协方差为 $\tanh D$。由 \cite[推论 1.3]{DSS}，它不超过同一收缩图的零场两点函数 $q$。由 Edwards–Sokal 耦合，$q$ 等于两个分别接线的终端集在零场 FK-Ising 模型中联通的概率。故}
+\begin{equation}\label{e49:2}
+1\le\mathcal R\le ((1+q)/(1-q))^2 .
+\end{equation}
+\bi{Compare \cite[Lemma 4.2]{BCS}. Real fields of either sign are allowed. After conditioning on the outer ring, factors exterior to the relevant edges cancel in the cross ratio.}
+{这一步也见 \cite[引理 4.2]{BCS}。实场任意变号均可。只涉及条件在外圈后的问题时，可删掉不接触内区的其他边和点，终端之外的因子在交比中抵消。}
+
+
+\subsection{\bi{Choice of scales}{尺度约定}}\label{se49:2.1}
+\bi{Choose $A$ and all aspect ratios first. Then reduce $a_0$ until the zero-field characteristic length $L$ is at least $1000\ell$, with $L=\infty$ at $K_c$. For $p_{\rm FK}=1-e^{-2K}$ the conventions of \cite[Eqs.~(6)--(7)]{FengThermal} give $L\ge c_L/|p_{\rm FK}-p_c|$ on both sides. Since $|p_{\rm FK}-p_c|\le2|K-K_c|$ and $\ell\le2AR$, $a_0\le c_L/(4000A)$ suffices. Constants in the following estimates are independent of $A$ for fixed aspect ratios.}
+{以下先指定 $A$ 和几何中的固定长宽比，再将 $a_0$ 调小到使零场 FK 的特征长度 $L$ 至少为 $1000\ell$。在 $K_c$ 本身 $L=\infty$。采用 $p_{\rm FK}=1-e^{-2K}$，由 \cite[式 (6)、(7)]{FengThermal}，在临界点两侧均有 $L\ge c_L/|p_{\rm FK}-p_c|$。由于 $|p_{\rm FK}-p_c|\le2|K-K_c|$ 且 $\ell\le2AR$，取 $a_0\le c_L/(4000 A)$ 就足够。下列零场估计的常数与 $A$ 无关，固定长宽比的常数可依赖该比值。}
+
+\bi{We use three facts.}
+{以下使用三件事实。}
+
+\bi{For buffered rectangles of fixed aspect ratio the Russo--Seymour--Welsh (RSW) crossing bounds \cite[Theorem 2.1]{DCMscale} are uniform in boundary wirings. With FKG they give a positive lower bound on a dual blocking circuit. Keeping a proportional buffer permits conditional use. This gives $q\le1-c$ in \eqref{e49:2} for nested boundaries with a proportional gap.}
+{带缓冲区的固定长宽比矩形有一致的零场 FK 横越概率上下界，任意边界接线皆可。Russo--Seymour--Welsh（RSW）界 \cite[定理 2.1]{DCMscale}及 FKG 给出环内阻断径向连接的对偶回路概率下界。每个环留出固定比例的缓冲即可在给定其他区域后使用。这也使两个相隔固定比例厚度的整圈在 \eqref{e49:2} 中满足 $q\le1-c$。}
+
+\bi{Write $P_r$ for the central magnetization with plus boundary in a zero-field square of radius $r$. For $1\le r\le20\ell$, $P_r\le C r^{-1/8}$. The infinite-volume zero-field two-point function satisfies $G(x,y)\asymp d^{-1/4}$ for $d=\|x-y\|_\infty$ between one and $20\ell$. Use one-arm stability \cite[Theorem 1.4]{DCMscale} and critical plus magnetization \cite[Theorem 1.2]{CHI}. The full-plane one-arm probability is bounded above by the wired probability. Conversely, on an outermost open circuit in an annulus the interior has wired boundary, giving an arm to the circuit with probability at least the plus magnetization for a larger radius. RSW extends by a fixed factor. For the two-point lower bound require both arms to distance $5d$ and a common open circuit around both points at smaller radius, and use FKG. For the upper bound condition outside two separated boxes of radius $\lfloor d/4\rfloor$ and bound both conditional means by plus magnetizations.}
+{记 $P_r$ 为半径 $r$ 正方盒中心零场正边界磁化。对 $1\le r\le20\ell$ 有 $P_r\le C r^{-1/8}$。无限面零场两点函数 $G(x,y)$ 满足 $c d^{-1/4}\le G(x,y)\le C d^{-1/4}$，$d=\|x-y\|_\infty$，$1\le d\le20\ell$。这里用单臂稳定性 \cite[定理 1.4]{DCMscale}和临界正边界一点函数 \cite[定理 1.2]{CHI}。单臂连至距离 $r$ 的无限面概率与正边界概率同阶。一个方向用单调性，反向在方环内取最外层开回路，其内为接线边界，到达回路的条件概率至少是到达更远正边界的概率。用一次固定比例的 RSW 延长，或对半径 $2r$ 作此比较即可。两点下界用两端各自连至距离 $5d$ 和围绕两端的公共开回路，三者由 FKG 相乘。上界可给定两个不相邻半径 $\lfloor d/4\rfloor$ 盒的外部，条件均值模都不超过正边界磁化。}
+
+\bi{For a complete free box $Q_R(x)$ of radius $R$ and $\|v\|_\infty\le R/4$,}
+{若 $Q_R(x)$ 是完整自由小盒，$\|v\|_\infty\le R/4$，则}
+\[
+G_{Q_R(x)}^{\rm f}(x,x+v)\ge G(x,x+v)-C R^{-1/4}.
+\]
+\bi{Condition on exterior spins. By \cite[Corollary 1.3]{DSS} the covariance inside is at most the free zero-field correlation. The product of conditional means has absolute value at most $C R^{-1/4}$. Average to conclude.}
+{  给定盒外自旋，盒内两点协方差由 \cite[推论 1.3]{DSS} 上界为自由零场相关，两个均值之积模至多 $C R^{-1/4}$，再取平均即可。}
+
+\bi{Constants $c,C$ may change. Fixed rounding errors are absorbed for large $R$.}
+{下文 $c,C$ 表示可变化的正数。所需的 $R$ 充分大，恒定的取整误差可以吸收到常数中。}
+
+\section{\bi{Two replicas in a clean annulus}{无内部钉点时的双副本分解}}\label{se49:3}
+\bi{Let $W$ be a complete square annulus of thickness $d$ between a core $T$ and a surrounding boundary $S$. Keep fixed ratios of inner side length, thickness and outer side length and take $d/R$ large. Retain only edges within $W$ and from $W$ to the terminals. Contract the terminals preserving multiplicities. Terminal fields cancel in $\mathcal R$.}
+{先考虑一个方形核心 $T$ 和包住它的一圈 $S$。中间 $W$ 是完整的方环，内边长、环厚和外边长的比例固定，设厚度为 $d$，$d/R$ 可取充分大。只需保留 $T,S$ 各自面向 $W$ 的边及 $W$ 内的边。收缩 $T,S$ 时保留重数。终端点场在 $\mathcal R$ 中抵消。}
+
+\bi{Take independent replicas $\sigma,\sigma'$ conditioned to disagree at each terminal. Denote the disagreement set by $D$ and its complement by $E$. Bonds across the partition cancel. On $D$ the coupling is $2K$ and the field zero. On $E$ they are $2K,2h$ for original field $h$ on $W$. The unnormalized weights and total are}
+{取两份独立副本 $\sigma,\sigma'$，条件为它们在两个终端分别相反。把取值相反的点集记为 $D$，其余为 $E$。两终端都在 $D$。跨越 $D,E$ 的键能相消，$D$ 内是耦合 $2K$ 的零场模型，$E$ 内是 $2K$ 及场 $2h$，其中 $h$ 是 $W$ 上的原场。$D$ 的非归一化权和总和为}
+\[
+w_h(D)=Z_{D,2K}(0) Z_{E,2K}(2h),\qquad
+ B(h)=\sum_D w_h(D)=2(Z_{++}Z_{--}+Z_{+-}Z_{-+}).
+\]
+\bi{Partition functions use spin sums. Sample zero-field FK edges on $D$. The probability of terminal connection is $Q$ since it equals the conditional mean of the product of the two first-replica terminal spins.}
+{这里配分和都用自旋求和，不除以构型数。在 $D$ 上另取零场 FK 边。$Q$ 正是两终端属于同一 FK 分量的概率，因为它等于第一份副本中两个终端自旋乘积的条件均值。}
+
+
+\bi{For $h'\ge h\ge0$ coordinatewise, $Q(h')\le Q(h)$. Indeed $w_h$ satisfies the FKG lattice condition on $D$. The log partition function on induced subgraphs is supermodular. Add a vertex first in isolation, then its incident bonds. Enlarging the old set increases each old bond increment by GKS and all additional bond increments are nonnegative. Complementation preserves supermodularity. The ratio $w_{h'}/w_h$ decreases in $D$ since the field derivative integrated on the segment increases with $E$ by GKS. Conditional connection increases with $D$ by the same inequality. Apply FKG to this increasing function and the decreasing density ratio. This argument only uses nonnegative fields.}
+{\textbf{非负场下的单调性。} 若 $h'\ge h\ge0$ 逐项成立，则 $Q(h')\le Q(h)$。对固定非负场，$D\mapsto w_h(D)$ 满足 FKG 格条件。理由是诱导子图的 $\log Z$ 为超模函数。添加一个顶点，先加孤立点再逐条加与旧顶点的键。旧集合扩大时，旧连边的增量由 GKS 不减，多加的键增量由 GKS 非负。对补集取值保持超模性。且 $w_{h'}(D)/w_h(D)$ 随 $D$ 递减，沿非负场线段对 $\log Z_E$ 积分，其导数由 GKS 随 $E$ 递增。给定 $D$ 的连接概率也由 GKS 随 $D$ 递增。对递增函数和递减密度比用 FKG 即得结论。此处不在混合正负的边界场上调用单调性。}
+
+\bi{The component deletion in \cite[Lemma 1, Eqs.~(8)--(11)]{CJN-E} restores the two partition functions on the complement. We use this for contracted terminals and quantify the field response lost by a spanning component. Put $B_{\rm c}(h)=B(h)Q(h)$. Then}
+{\textbf{固定一整个连接分量。} 双副本中删去差异分量、在补图上恢复两份配分和的做法有直接先例，见 \cite[引理 1 及式 (8)--(11)]{CJN-E}。这里用于两个收缩终端，再估计贯穿分量造成的场响应损失。记 $B_{\rm c}(h)=B(h)Q(h)$。有}
+\begin{equation}\label{e49:3}
+B_{\rm c}(h)=\sum_{C\supset\{T,S\}} b_C\,Z_{W\setminus C,K}(h)^2,
+ \qquad b_C\ge0 .
+\end{equation}
+\bi{Here $C$ is a connected set in a parity expansion. Ordinary closed FK edges would leave an unwanted factor $e^{-2K}$. For the spin sum on $D$ with terminal insertion expand}
+{这里 $C$ 是下面奇偶展开中的连通集。通常的 FK 闭边会留下 $e^{-2K}$，不便于删去分量。对带终端乘积的 $D$ 上的自旋和，改用}
+\[
+e^{2K_e\sigma_x\sigma_y}
+ =1+(\cosh(2K_e)-1)+\sinh(2K_e)\sigma_x\sigma_y .
+\]
+\bi{Label the terms empty, even and odd. The last two count as selected. Spin summation requires odd-edge sources exactly at the two terminals, so both belong to one selected component $C$. Fixing it and all its internal labels gives $2^{|C|}$ times the product of selected weights. Every edge leaving $C$ contributes one regardless of the other endpoint. Summing outside with no sources restores two independent copies on the complement. Group by $C$ to obtain \eqref{e49:3}. The two expansions evaluate the same quantity without requiring equality in law of their components.}
+{三项分别标成空、偶、奇，后两者都算选中。求和要求奇边子图的奇度集恰是两端，故两端属于同一选中边分量 $C$。固定 $C$ 及其内部标签，系数为 $2^{|C|}$ 乘所有选中系数的积。所有从 $C$ 出去的边都给一，和另一端在 $D$ 还是 $E$ 无关。外面不再有源，重求和正好给原模型删去 $C$ 后的两份独立副本。按 $C$ 归并即得 \eqref{e49:3}。式 \eqref{e49:3} 与单调性证明用的 FK 展开各自对同一个量求值，不要求两种分量有相同分布。}
+
+\section{\bi{Loss of field response along a crossing}{连通集必定损失的场响应}}\label{se49:4}
+\bi{Let $I\subset W$ be the band at square distance $[d/4,3d/4]$ from the core. By Section~\ref{se49:3} it suffices to bound $Q(h)$ at $h=H\mathbf1_I$. For any $s,t$,}
+{取 $I\subset W$ 为到核心的方形距离在 $[d/4,3d/4]$ 内的中带。用第\ref{se49:3}节的单调性，只需对 $h=H\mathbf1_I$ 上界 $Q(h)$。对任何 $s,t$，有}
+\begin{equation}\label{e49:4}
+\frac{Z_{st}(h)}{Z_{st}(0)}
+ \ \ge\ c\,\frac{Z_W(h)}{Z_W(0)} .
+\end{equation}
+\bi{The right side uses $W$ alone with free boundary. At zero field compare $I$ to the union of the two terminals using \eqref{e49:2}. Dual circuits in both gaps simultaneously have probability bounded below and block every connection. Thus the law on $I$ under any $s,t$ dominates a fixed multiple of the plus-boundary law pointwise. This permits opposite signs, since contraction of the terminal group is used only in the extremal cross ratio. For the increasing function $e^{H\sum_I\sigma_x}$, the plus expectation dominates the free one. This proves \eqref{e49:4} and $B(h)/B(0)\ge c^2[Z_W(h)/Z_W(0)]^2$.}
+{此处右边没有终端，$W$ 自由边界。确实，在零场把 $I$ 看成第一组，把两终端合为第二组做 \eqref{e49:2} 的比较。两条空带中分别有固定正概率的对偶回路，两者同时出现即阻断连接。故任意 $s,t$ 下 $I$ 的分布逐项至少为全正边界分布的常数倍。这里允许 $s,t$ 异号，因为极端比较前只在求交比时才把第二组收缩成一点。对 $e^{H\sum_I\sigma_x}$ 取期望，正边界的期望由单调性至少为自由边界的值。这证明 \eqref{e49:4}，从而 $B(h)/B(0)\ge c^2[Z_W(h)/Z_W(0)]^2$。}
+
+\bi{For each $C$ in \eqref{e49:3} we claim}
+{对 \eqref{e49:3} 的每个 $C$，下面证明}
+\begin{equation}\label{e49:5}
+\log\frac{Z_W(h)}{Z_W(0)}
+ -\log\frac{Z_{W\setminus C}(h)}{Z_{W\setminus C}(0)}
+ \ \ge\ c\, d/R .
+\end{equation}
+\bi{In both models impose $u\mathbf1_I$, $0\le u\le H$. Let $m_x,m_x^{-C}$ be the magnetizations with deleted spins counted as zero. The left side is $\int_0^H\sum_{x\in I}(m_x-m_x^{-C})\,du$ with every difference nonnegative by GKS.}
+{向两个模型都施加 $u\mathbf1_I$，$0\le u\le H$。用 $m_x,m_x^{-C}$ 表示两者单点磁化，删掉的点按零计。左边是 $\int_0^H\sum_{x\in I}(m_x-m_x^{-C})\,du$，每个差都由 GKS 非负。}
+
+
+\subsection{\bi{Projection count}{取投影计数}}\label{se49:4.1}
+\bi{Follow a simple path in $C$ from the core to the outer boundary. Take the portion $\gamma$ from the last visit to distance $2d/5$ before the first visit to distance $3d/5$. It uses ordinary grid edges in $W$. Its displacement $b$ has $\|b\|_\infty\ge d/6$ and it lies at least $d/10$ from the complement of $I$ for large $d$. Take $d/R$ large.}
+{沿 $C$ 中连接两端的简单路径，从首次接触 $S$ 往回看，在距离 $[2d/5,3d/5]$ 的带内截取一段 $\gamma$，两端到核心距离分别为带的内、外半径。具体取首次到外半径和此前最后一次到内半径。它在 $W$ 的普通格边上行走。端点位移 $b$ 满足 $\|b\|_\infty\ge d/6$，整段到中带外的距离至少 $d/10$。下文令 $d/R$ 足够大。}
+
+\bi{For a small fixed $\delta>0$ independent of $R$, at least $c(\delta R)^2$ integral vectors $v$ satisfy}
+{取一个与 $R$ 无关的小常数 $\delta>0$。有至少 $c(\delta R)^2$ 个整数向量 $v$ 同时满足}
+\[
+\delta R/2\le\|v\|_\infty\le\delta R,\qquad
+ |[b,v]|\ge d\|v\|_\infty/10,\qquad
+ [b,v]=b_1v_2-b_2v_1 .
+\]
+\bi{Use a narrow cone perpendicular to the axis with the larger component of $b$. For each such $v$ at least $c d\|v\|_\infty$ distinct starts give pairs $(x,x+v)$ with $Q_R(x)\subset I$ disconnected within $Q_R(x)$ upon deletion of $C$, including deletion of either endpoint.}
+{例如沿 $b$ 的绝对值较大坐标的垂线取窄锥。固定这样一个 $v$，可找到至少 $c d\|v\|_\infty$ 对不同起点的 $(x,x+v)$，使 $Q_R(x)\subset I$，且删去 $C$ 后两个点无法在 $Q_R(x)$ 中连接，包括端点已删的情形。}
+
+\bi{Use the projection count of \cite[Lemma 5.2]{IsingPaths}. Project $z$ to $[z,v]$. Each lattice line parallel to $v$ has $\gcd(|v_1|,|v_2|)$ cosets modulo $\mathbb Z v$, also the spacing of the line projections. Discard margins $3R\|v\|_1$ at both ends of the projected interval of length $|[b,v]|$. At least $c d\|v\|_\infty$ cosets remain. Translate each line and its coset points by a generic arbitrarily small amount. It crosses $\gamma$ an odd number of times. Choose a coset segment with an odd count, with original endpoints $x,x+v$. Its proximity to $\gamma$ gives $Q_R(x)\subset I$. Any connecting grid path after deletion avoids $\gamma$. Close it with the two tiny endpoint segments and the translated segment. The projection margins put both ends of $\gamma$ outside its convex hull, forcing even intersection parity, a contradiction.}
+{使用 \cite[引理 5.2]{IsingPaths} 的投影计数，将 $z$ 投影到 $[z,v]$。每条格直线有 $\gcd(|v_1|,|v_2|)$ 个模 $\mathbb Z v$ 的陪集，投影间距也是这个数。在端点投影之间的两头各舍去 $3R\|v\|_1$ 的区间，仍有至少 $c d\|v\|_\infty$ 个陪集。将每条这样的直线及其陪集点作通用微小平移，使横截交点都在相邻陪集点之间。总交数为奇数，取交数为奇数的一段，平移前两端为 $x,x+v$。因为这段接触 $\gamma$ 的任意小邻域，$Q_R(x)\subset I$。若删点后有盒内连接，原格路径与 $\gamma$ 无交点。把该路径、端点的两个微小平移段及平移线段拼成闭折线，$\gamma$ 两端因投影间距位于闭折线凸包外，交数必为偶数，矛盾。几何证明只需投影与平面交数，未用一般张量谱定理作黑箱。}
+
+\subsection{\bi{Response from each projection}{每个投影贡献的下界}}\label{se49:4.2}
+\bi{Group the pairs by $x$ with endpoint sets $Y_x$. Different displacements give distinct endpoints. Both $x$ and each endpoint have full boxes of radius $R/2$. Replace more distant spins by plus boundary and integrate GHS from zero to $u$ to obtain}
+{把所有选出的点对按 $x$ 分组，终点集记为 $Y_x$。不同位移不会给出相同终点。$x$ 及各终点周围均有半径 $R/2$ 的完整方盒。用正边界代替更远自旋，再用 GHS 沿 $0$ 到 $u$ 积分，得}
+\[
+m_z\le C R^{-1/8}+C H R^{7/4}\le C' R^{-1/8}
+ \qquad (z=x\bi{\text{ or }}{\text{ 或 }}z\in Y_x).
+\]
+\bi{The zero-field susceptibility in the box is bounded by Section~\ref{se49:2}. By GKS the original spin product dominates the free zero-field product on $Q_R(x)$. Thus}
+{这里的零场盒协方差总和由第\ref{se49:2}节的两点上界控制。原图的两点函数由 GKS 至少为 $Q_R(x)$ 的自由零场两点函数，故}
+\[
+\operatorname{Cov}_{u}( \sigma_x,\sigma_{x+v})
+ \ge c\|v\|_\infty^{-1/4}-C R^{-1/4}.
+\]
+\bi{On the deleted graph every nonnegative-field covariance is at most the free zero-field two-point function by GHS. If both endpoints survive, conditioning outside $Q_R(x)$ leaves them in independent components. Bound each conditional mean in modulus by plus boundary, then restore the missing sites and edges by GKS, giving at most $C R^{-1/8}$. Thus the covariance there is bounded by $C R^{-1/4}$. For sufficiently small $\delta$ the covariance difference is at least $c R^{-1/4}$.}
+{在删点图上，任意非负场的协方差由 GHS 至多是该图的自由零场两点函数。若两点皆保留，给定 $Q_R(x)$ 外的自旋，它们处于两个不同的内部分量，条件独立。各自的条件均值绝对值由全正外边界控制，再由 GKS 补足缺失点和边，至多 $C R^{-1/8}$。故删点协方差至多 $C R^{-1/4}$。先选 $\delta$ 足够小，原协方差下界减去删点上界至少为 $c R^{-1/4}$。}
+
+\bi{In both graphs simultaneously lower the fields on $Y_x$ from $u$ to zero, keeping the other fields fixed. GHS can only increase the original covariances and the deleted graph retains its upper bound. At the end GKS still orders the magnetizations. Hence}
+{在两张图上分别把 $Y_x$ 处的场从 $u$ 同步降至零，其他场不变。GHS 保证原图在降场过程中协方差只增，删点图始终满足上界。终点全关后原图磁化仍由 GKS 不低于删点图，故}
+\[
+m_x-m_x^{-C}\ge c\,u\,|Y_x| R^{-1/4}.
+\]
+\bi{If $x$ was deleted, set its magnetization and derivatives there to zero. The pair count $\sum_x|Y_x|\ge c d R^3$ gives after integration $c H^2 d R^{11/4}\ge c'd/R$, proving \eqref{e49:5}.}
+{若 $x$ 已删除，右侧推导中删点图磁化及其导数都取零。由所选点对的总数 $\sum_x |Y_x|\ge c d R^3$，积分得 $cH^2 d R^{11/4}\ge c'd/R$，即 \eqref{e49:5}。}
+
+\bi{Equations \eqref{e49:3}--\eqref{e49:5} and $Q(0)\le1$ give in a clean annulus}
+{由 \eqref{e49:3}–\eqref{e49:5} 及 $Q(0)\le1$ 得到无内部钉点时的结论}
+\begin{equation}\label{e49:6}
+\boxed{\qquad Q(H)\le C\exp(-c\, d/R).\qquad}
+\end{equation}
+\bi{Entire terminals were contracted. Constants may depend on the core-to-thickness ratio. By the likelihood comparison preceding \eqref{e49:2}, probabilities of each core configuration under any two exterior conditions have ratio in $[\exp(-\varepsilon_d),\exp(\varepsilon_d)]$, $\varepsilon_d\le C'e^{-cd/R}$. Probability mixtures over more distant exterior conditions preserve this conclusion.}
+{注意所有端点都按全块收缩，常数可依赖固定的核心边长与环厚之比。经 \eqref{e49:2} 前的 FKG 比较，核心的条件分布对任意两种外部自旋的逐项比都在 $[\exp(-\varepsilon_d),\exp(\varepsilon_d)]$ 内，$\varepsilon_d\le C' e^{-c d/R}$。即使外部有更远的任意实权系统，只要条件分布是这些边界分布的概率混合，同一结论成立。}
+
+
+\section{\bi{Arbitrary pinned blocks}{边界中有任意钉住的整块}}\label{se49:5}
+\bi{Under each of the four uniform assignments of $T,S$ consider the eight blocks around $T$. In every free one take the concentric square of side $\ell-2g$, $g=\lfloor\delta_1\ell\rfloor$, with $0<\delta_1<1/20$ fixed. Let $D_0$ be their union. Expose their configurations successively. Each square retains a clean annulus of thickness $g-O(1)$ in its own block. Given all spins outside that block, apply \eqref{e49:6}. Missing neighbours contribute zero boundary field between the complete minus and plus fields, so the likelihood comparison still applies. Previously fixed squares lie outside this annulus. Averaging over unexposed exterior spins preserves the bound. Thus for any configuration $a$, the four $\pi_{st}(a)=\Pr(D_0=a\mid s,t)$ have pairwise ratios in}
+{给定 $S,T$ 的四种全同赋值，取各自的实概率。在 $T$ 周围八块中，每个还自由的块都取一个边长 $\ell-2g$ 的同心方形，$g=\lfloor\delta_1\ell\rfloor$，$0<\delta_1<1/20$ 固定。这些方形的并记为 $D_0$。每次指定一个方形的完整构型，逐个处理方形。由于每个方形与自己原块的边界间仍有完整的厚度 $g-O(1)$ 的方环，给定此块外的所有自旋后，可在此块内用 \eqref{e49:6}。若外面有缺失点，它们贡献零边界场，仍夹在完整全负和全正边界场之间，适用同一 FKG 似然比比较。此前指定过的其他方形不会落在该方环内。对其余未给定的外部自旋求概率平均仍有同一比值界。故对任意完整指定 $a$，四种条件概率 $\pi_{st}(a)=\Pr(D_0=a\mid s,t)$ 的任意两项之比都在}
+\[
+[e^{-8\varepsilon_g},e^{8\varepsilon_g}],
+ \qquad \varepsilon_g\le C(\delta_1)e^{-c(\delta_1)g/R}
+\]
+\bi{Let $\mathcal R_a$ be the cross ratio after fixing $D_0=a$. From $\mathcal R_a=\mathcal R\,\pi_{++}(a)\pi_{--}(a)/(\pi_{+-}(a)\pi_{-+}(a))$,}
+{内。令 $\mathcal R_a$ 为进一步固定 $D_0=a$ 后的交比。由 $\mathcal R_a=\mathcal R\,\pi_{++}(a)\pi_{--}(a)/(\pi_{+-}(a)\pi_{-+}(a))$，}
+\begin{equation}\label{e49:7}
+\log\mathcal R\le \log\mathcal R_a+16\varepsilon_g .
+\end{equation}
+\bi{Now only narrow channels remain. Delete all fixed sites, incorporating them as fields, and apply \eqref{e49:2}. In the resulting zero-field graph any connecting path must pass one of eight gaps. Indeed the square of radius $\ell$ about the centre of $T$ passes through the centres of the eight surrounding blocks in order, with corners at the corner-block centres up to rounding. Segments more than $g+2$ from a block edge have been deleted. Pinned or missing blocks are impassable. Hence a path must meet a box of radius $2g+4$ around one of the eight seam intersections.}
+{固定 $D_0$ 后只剩若干窄通道。在自由图上用 \eqref{e49:2}，已经指定的点一律删除并将其作用放入实场。计算此时的零场 $q_a$ 时，连接两终端的格路径必须经过八个小缝隙之一。确切地说，以 $T$ 的中心为原点，取方形 $\|\cdot\|_\infty=\ell$ 的格点近似。它按顺序穿过相邻八块的中心，几何转角位于四个角块的中心。位于每个块中且离块边大于 $g+2$ 的那段都已删除。先前钉死或完全缺失的块更不能通过。因此路径必经过围绕这条方形与八条块间接缝交点之一、半径 $2g+4$ 的小方盒。}
+
+\bi{Restore ordinary sites and edges in the zero-field FK graph, wiring only $T$ and $S$ separately. Monotonicity increases the probability of reaching radius $\ell/5$ from each small box. No terminal lies within this radius. Each separated annulus of fixed ratio has a uniformly positive conditional probability of a blocking dual circuit. Iterating over $c\log(\ell/(g+2))$ annuli and summing over eight boxes gives}
+{在零场 FK 图中恢复缺失的普通点和边，仅保留 $T$ 和 $S$ 各自接线。随机簇单调性保证上述小方盒连至半径 $\ell/5$ 的概率不会下降。半径 $\ell/5$ 内没有终端，同心分离的每个固定比方环都有一致正概率出现对偶阻断回路，给定其他环后仍成立。对 $c\log(\ell/(g+2))$ 个方环依次应用，再对八处求和，得到}
+\begin{equation}\label{e49:8}
+q_a\le C ((g+2)/\ell)^\alpha,\qquad \alpha>0.
+\end{equation}
+\bi{The restored graph is used only for the short arm probabilities. Its long paths need not pass the gaps.}
+{只把恢复后的图用于估计每一处短程连出概率，没有假定恢复后的长路径还必须经过缝隙。}
+
+\bi{First take $\delta_1$ so \eqref{e49:8} and \eqref{e49:2} give $\log\mathcal R_a\le\tfrac14\log(1+\epsilon)$. Next take $A$ large so the remainder of \eqref{e49:7} is equally small, then $a_0$ small for RSW on all required scales, then $H_0$ small to handle rounding. This proves \eqref{e49:1}. On the torus only edges touching $U$ matter. Their adjacency is planar in this local region, and the rest give constants.}
+{先取 $\delta_1$ 使 \eqref{e49:8} 代入 \eqref{e49:2} 后 $\log\mathcal R_a\le\tfrac14\log(1+\epsilon)$，再取 $A$ 足够大使 \eqref{e49:7} 余项也小于此数，随后取 $a_0$ 使全部尺度处于 RSW 适用范围，再缩小 $H_0$ 处理取整。这证明 \eqref{e49:1}。周期盒情况下，只需保留接触 $U$ 的键，局部邻接关系与平面相同。其余键在比较条件分布时均为常数。}
+
+\subsection{\bi{Iteration to larger distances}{迭代到任意距离}}\label{se49:5.1}
+\bi{Fix $\epsilon=1/255$. Compare systems with the same free and fixed blocks differing only in some fixed values. Write $D_n$ for the supremum of total variation distances of a target block marginal when differences are at block sup distance at least $n$. Allow all finite graphs and common pins. Total variation is half the sum of absolute differences.}
+{将 $\epsilon$ 固定为 $1/255$。比较相同自由块、同一批已指定块而只有一部分指定自旋取值不同的两个系统。记 $D_n$ 为发生差异的块与目标自由块的块指标距离至少为 $n$ 时，目标边缘分布总变差距离的上确界，所有有限图及公共钉点都允许。总变差距离取绝对值和的一半。}
+
+\bi{For $n\ge3$ the conditional target kernel given the outer ring is common. Couple outer blocks sequentially. Conditional on all previous matches, fix those common blocks. The next conditional distance is at most $D_{n-2}$. The joint distance is thus at most $16D_{n-2}$. By \eqref{e49:1} the target kernel has total variation diameter at most $\epsilon$ and each output probability has maximum at most $1+\epsilon$ times its minimum. Hence}
+{若 $n\ge3$，给定十六块外圈后，两张图在目标处的条件核完全相同。顺序耦合外圈各块的构型，在前面的构型相同时将它们共同钉死，下一块取值的条件分布距离至多 $D_{n-2}$。故外圈联合距离至多 $16D_{n-2}$。由 \eqref{e49:1} 目标核的总变差直径至多 $\epsilon$，且每个输出构型的最大概率不超过最小概率的 $1+\epsilon$ 倍。于是}
+\[
+D_n\le16\epsilon D_{n-2},\qquad
+ \left|\frac{\Pr_1(\sigma_T=a)}{\Pr_2(\sigma_T=a)}-1\right|\le16\epsilon D_{n-2}.
+\]
+\bi{Start with $D_1,D_2\le1$. One can average over arbitrary laws on the first layer of a distant exterior. Specifying $k$ target blocks successively with identical new pins bounds the absolute log ratio of each joint pattern by $Ck e^{-cn}$ for $n\ge3$. For an $m$ by $m$ union separated by $m$ blocks the bound is $Cm^2e^{-cm}\le C'e^{-c'm}$. This needs no RSW at scale $m\ell$.}
+{用 $D_1,D_2\le1$ 起步。这也适用于任意远处外部系统，把远处第一层固定取值的结果再按任意两种概率分布平均。对 $k$ 个目标块依次指定，每次增加相同的钉点，可得整组任一构型概率比的对数绝对值至多 $C k e^{-cn}$，$n\ge3$。特别在每边 $m$ 个基本块的大块上，若差异在距离 $m$ 块以外，则 $C m^2 e^{-cm}\le C'e^{-c'm}$。无需在 $m\ell$ 尺度重新要求近临界 RSW。}
+
+
+\section{\bi{A comparison for signed real fields}{一个独立的实场推论}}\label{se49:6}
+\bi{The expansion of Section~\ref{se49:3} also yields on any finite ferromagnetic graph}
+{第\ref{se49:3}节的展开还给出任意有限铁磁图上逐项的夹逼}
+\begin{equation}\label{e49:9}
+\operatorname{Cov}_{|h|}(\sigma_i,\sigma_j)
+ \le\operatorname{Cov}_{h}(\sigma_i,\sigma_j)
+ \le\operatorname{Cov}_{0}(\sigma_i,\sigma_j),\qquad h\in\mathbb R^V.
+\end{equation}
+\bi{The upper inequality is \cite[Corollary 1.3]{DSS}. For distinct sites the two-replica computation gives $\operatorname{Cov}_h=2\sum_{C\ni i,j} b_C[Z_{G-C}(h)/Z_G(h)]^2$, since $2(Z_{++}Z_{--}-Z_{+-}Z_{-+})=Z_G(h)^2\operatorname{Cov}_h/2$. For coincident sites compare absolute means. For every $C$,}
+{右侧为 \cite[推论 1.3]{DSS}。左侧可以在两份副本中写成$\operatorname{Cov}_h=2\sum_{C\ni i,j} b_C [Z_{G-C}(h)/Z_G(h)]^2$，因为 $2(Z_{++}Z_{--}-Z_{+-}Z_{-+})=Z_G(h)^2\operatorname{Cov}_h/2$。当 $i=j$ 直接比较均值模。对任意 $C$ 有}
+\[
+Z_G(h)/Z_{G-C}(h)\le Z_G(|h|)/Z_{G-C}(|h|).
+\]
+\bi{Restore $C$ first as isolated sites, with identical increment. Add each incident bond from zero. Its log derivative is bounded by the two-point function at absolute fields. Indeed take one spin copy $\sigma$ at $|h|$ and another $\sigma'$ at $h$. Given their agreement and disagreement sets the first copy sees fields $|h|+h$ and $|h|-h$ with doubled couplings inside each set. Thus $\langle\sigma_i\sigma_j-\sigma'_i\sigma'_j\rangle\ge0$ since the conditional difference is zero or twice the product of two nonnegative means. The same construction bounds single means. If $h$ is supported on a distant boundary with $|h|\le h^+$, write $m_i^+=\langle\sigma_i\rangle_{h^+}$. GHS and GKS give}
+{先把 $C$ 作为孤立点加回，这一增量相同。再逐个把接触 $C$ 的铁磁键从零加回，每条键的对数导数由绝对场下的两点函数上界。为证明该比较，取一份绝对场自旋 $\sigma$ 及一份原场自旋 $\sigma'$，在给定两者相同和相反的区域后，第一份副本在两区域分别有非负场 $|h|+h$ 及 $|h|-h$，且区内为双倍耦合。于是 $\langle\sigma_i\sigma_j-\sigma'_i\sigma'_j\rangle\ge0$，因为条件下该差的期望要么为零，要么为两个非负均值的两倍乘积。单点亦同。若 $h$ 只在远边界且 $\lvert h\rvert\le h^+$，取 $m_i^+=\langle\sigma_i\rangle_{h^+}$，GHS 和 GKS 给出}
+\[
+-2m_i^+m_j^+\le \langle\sigma_i\sigma_j\rangle_h-
+ \langle\sigma_i\sigma_j\rangle_0\le m_i^+m_j^+ .
+\]
+\bi{Also $Q(|h|)\le Q(h)\le Q(0)$. For the first inequality the ratio \[w_h(D)/w_{|h|}(D)=Z_{E,2K}(2h)/Z_{E,2K}(2|h|)\] increases in $D$ by the vertex comparison. Apply FKG under $|h|$ to this ratio and the conditional connection probability. For the second inequality use \eqref{e49:2} and $Q=\tanh(2D_{\rm eff})$ with $\tanh D_{\rm eff}=q$ at zero field.}
+{同样还有 $Q(|h|)\le Q(h)\le Q(0)$。左边可在第\ref{se49:3}节的 $D$ 分布上比较。由刚证的增点不等式，密度比 $w_h(D)/w_{|h|}(D)=Z_{E,2K}(2h)/Z_{E,2K}(2|h|)$ 随 $D$ 递增。以正场 $|h|$ 的权重为基准用 FKG，给定 $D$ 的连接概率亦递增，得到左边。右边来自 \eqref{e49:2}，因为 $Q=\tanh(2D_{\rm eff})$，其中 $D_{\rm eff}$ 是第\ref{se49:2}节的有效耦合，零场时 $\tanh D_{\rm eff}=q$。}
