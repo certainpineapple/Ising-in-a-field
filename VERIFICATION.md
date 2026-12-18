@@ -1259,6 +1259,25 @@ the magnitude of the negative derivative at zero lies between 0.000165
 and 0.000166. The [appendix](paper/appendices/dyadic.tex) explains both
 the truncation and the outward rounding.
 
+## Sublattice scores and the partition function probe
+
+```sh
+python scripts/decimation_check.py
+python scripts/test_pressure_probe.py
+```
+
+The first command checked the rational bounds in the
+[three-point test](paper/sections/decimation.tex). The upper bound on
+curvature at absolute rank sum 1/2 was below 10.994. The lower bound on
+the zero-field second difference was 0.000201552525. The resulting
+lower bound on the maximum error exceeded 0.000003413.
+All three [probe tests](scripts/test_pressure_probe.py) passed.
+They check dimensions on a 16-site torus, enumerate all 8192 sign
+and angle cells of a three-site chain and compare the free-block
+acceptance and a reflected likelihood ratio on the 16-site torus.
+These are floating-point comparisons. No finite-copy spectral
+optimization was performed.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1492,6 +1511,11 @@ ordered-moment tests and the order-20 computation. The editions agreed
 on 1251 labels and 81 references. All 381 English and 366 Chinese page
 renderings matched.
 
+A separate checkout of `703af31` passed the concordance, both builds,
+all five doubling tests, the interval checks and both width-nine
+commands. The two editions agreed on 1268 labels and 83 references.
+All 387 English and 371 Chinese pages matched the archived renderings.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1709,5 +1733,9 @@ mathematical correctness of a proof.
 独立检出 `d9f28bd` 后，对照表、双语编译、九项测试和多场证书通过。两组各 15 行均复现，HiGHS 1.16.1 与 NumPy 1.26.4 重算的四份搜索数据经 JSON 规范化后相同。两版 1238 个标签、79 条文献相符。英文 377 页和中文 361 页逐页渲染相同。
 
 独立检出 `eb844f0` 后，对照表、双语编译、有序矩四项测试及二十阶计算通过。两版 1251 个标签、81 条文献相符。英文 381 页和中文 366 页逐页渲染相同。
+
+[子格三点检验](paper/sections/decimation.tex)的有理核算通过。绝对秩和为 1/2 时曲率上界小于 10.994，零场二阶差分下界为 0.000201552525，三点最大误差下界超过 0.000003413。[探测程序](scripts/test_pressure_probe.py)三项浮点核对通过，包括 16 点环面的尺寸、三点链全部 8192 种符号及角度区域、16 点环面上的分块接受率和镜像似然比。没有数值优化有限拷贝谱值。
+
+独立检出 `703af31` 后，对照表、双语编译、倍温五项测试、区间核验和两条宽度九的命令通过。两版 1268 个标签、83 条文献相符。英文 387 页和中文 371 页逐页渲染相同。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

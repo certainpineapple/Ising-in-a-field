@@ -33,6 +33,26 @@
     ],
     "scope": "A dyadic identity for homogeneous scores on a fixed geometry, controlled signed limits, two Ising counterexamples and an integrated derivative bound. / 固定几何的齐次评分及受控有符号极限的倍温恒等式、两种 Ising 反例与导数积分误差界。"
   },
+  "4": {
+    "state": "integrated",
+    "targets": [
+      "sec:decimation",
+      "lem:basis-curvature",
+      "thm:decimation",
+      "eq:disk-pressure"
+    ],
+    "scope": "Separated local scores, a three-point weak-field obstruction and lower bounds on absolute rank density. / 分离局部评分的曲率界、弱场三点障碍和绝对秩密度下界。"
+  },
+  "5": {
+    "state": "integrated",
+    "targets": [
+      "prop:global-probe",
+      "thm:probe-block",
+      "prop:probe-difference",
+      "cor:probe-copies"
+    ],
+    "scope": "Partition function from one column score, optimal product rejection, finite differences and copy bounds for specified readings. / 单列评分读取配分函数、最优乘积拒绝采样、有限差分与指定读数的拷贝数界。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

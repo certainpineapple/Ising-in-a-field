@@ -233,6 +233,13 @@ vanishing Fourier coefficients explicitly, using the
 [Ott, Corollary 1.4](https://arxiv.org/pdf/1905.12928#page=5)
 supplies local analyticity of the pressure.
 
+For [sublattice summation](paper/sections/decimation.tex) we derive the
+zero-field double integral directly from the [series](paper/sections/weak.tex).
+The [column probe](paper/sections/pressure_probe.tex) uses the
+[determinant sectors and finite-copy estimate](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6871-L6929).
+The acceptance bound uses reflection of a single block and a likelihood
+ratio under that reflected law.
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -253,6 +260,8 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 十进制输入和输出所依赖的 Python 舍入说明见上方链接。
 
 [外幂评分定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6916-L6929)给出[倍温检验](paper/sections/scored_exterior.tex)的期望最大值公式。正态尺度混合可参见 Andrews 与 Mallows。共同尺度的构造和傅里叶系数消失的推导见正文，所用特殊函数恒等式见上列 DLMF 条目。压强局部解析性用 Ott 推论 1.4。
+
+[子格求和](paper/sections/decimation.tex)所用零场二重积分在文中由[级数](paper/sections/weak.tex)推出。[单列探测](paper/sections/pressure_probe.tex)使用[扇区定义和有限拷贝估计](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6871-L6929)。接受率界由反射单块后的似然比给出。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

@@ -140,6 +140,12 @@ obstructions. The project does not claim a closed-form solution of the general f
   to have a prescribed value. At equal coupling and field the Ising curve
   fails this test. The [two certificates](output/checks/dyadic.json) treat
   spin weights and high-temperature edge weights separately.
+- [After summing one sublattice](paper/sections/decimation.tex), the
+  curvature of a basis maximum bounds how well fixed positions can fit
+  the pressure near criticality. With variable positions the
+  [score of a single column](paper/sections/pressure_probe.tex)
+  recovers a finite partition function. The same calculation quantifies
+  the small signal even under the best independent block proposal.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -341,6 +347,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 即使额外给出固定辅助场处的有限阶导数，也可确定指定测度类中两种区间宽度的渐近阶。
 
 [外幂上的齐次评分](paper/sections/scored_exterior.tex)要求一系列倍温差之和取指定值。耦合与场相等时，Ising 曲线不满足这个条件。[两份符号证书](output/checks/dyadic.json)分别检验自旋权重与高温展开的边权重。
+
+[消去一个子格后](paper/sections/decimation.tex)，最优基期望的曲率限制了固定位置对临界点附近压强的拟合精度。允许位置随参数变动时，[单列评分](paper/sections/pressure_probe.tex)可以读出有限配分函数。文中也算出最优独立分块提议下的信号大小。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

@@ -1,0 +1,239 @@
+\section{\bi{Reading the partition function from a column score}{由一列的评分读取配分函数}}\label{sec:pressure-probe}
+\bi{Let $K,h\ge0$ be finite. The field of the other sign follows by
+spin reversal. Write $q=e^{-2K}$ and $X=e^{-2h}$. On a simple square
+torus with $N$ sites, mark each bond independently with probability
+$1-q$ and each site independently with probability $1-X$. A marked
+bond requires equal spins and a marked site requires a plus spin.
+If $k$ is the number of components of the marked bond graph that
+contain no marked site, including isolated unmarked sites, then}
+{设 $K,h\ge0$ 有限，另一场方向可用自旋翻转处理。记 $q=e^{-2K}$、$X=e^{-2h}$。在 $N$ 个格点的简单正方环面上，各键以概率 $1-q$、各点以概率 $1-X$ 独立作标记。标记键要求两端同号，标记点要求正自旋。若 $k$ 为标记键图中不含标记点的连通分量数，含未标记孤立点，则}
+\[
+ \E 2^k=e^{-N(2K+h)}Z_N .
+\]
+\bi{Indeed for each mark pattern there are $2^k$ legal assignments.
+Summing instead by assignment gives a factor $q$ for each
+disagreement and $X$ for each minus spin. The nullity of the
+linear equality and pinning constraints is $k$. The exponential
+of this nullity can be read by adding independent fair spin signs
+to the random experiment.}
+{每个标记图有 $2^k$ 个合法赋值。按赋值求和时每条异号键给一个因子 $q$，每个负自旋给一个因子 $X$。相等及钉扎约束的齐次线性系统零度为 $k$。加入独立公平的自旋符号即可读取该零度对应的指数权。}
+
+\begin{proposition}\label{prop:global-probe}
+\bi{There is a real matrix with $28N+1$ rows and $38N+1$ columns,
+placed in $\R^{7N}$, such that the limiting value $F(t)$ of the
+scored exterior power, with just one column scored $t$, satisfies}
+{存在一个 $28N+1$ 行、$38N+1$ 列的实矩阵，列的位置取在 $\R^{7N}$ 中。只对一列赋评分 $t$，相应带评分外幂的极限值 $F(t)$ 满足}
+\begin{equation}\label{eq:probe-derivative}
+ P:=F'(0)=2^{-N}e^{-N(2K+h)}Z_N .
+\end{equation}
+\bi{Here the positions vary with $K,h$.}
+{这里位置随 $K,h$ 改变。}
+\end{proposition}
+\begin{proof}
+\bi{Use the signs of $N$ separate coordinates of $G$ in
+Lemma~\ref{lem:exterior-scale} as spins. Give each of the $2N$
+bonds and $N$ sites a separate orthogonal coordinate plane.
+In that plane choose two unit vectors at angle $\pi q$ for a
+bond or $\pi X$ for a site. Mark the constraint when both
+projections have the same sign. The uniform angle lies in
+two disagreement sectors of total length twice the angle
+between the vectors. This gives the required independent
+marks. Multiplication by $L>0$ preserves all signs.}
+{用引理\ref{lem:exterior-scale}中 $G$ 的 $N$ 个不同坐标的符号作自旋。给 $2N$ 条键及 $N$ 个点各分配一个独立正交坐标平面。平面内取两单位向量，键的夹角为 $\pi q$，点的夹角为 $\pi X$。两个投影同号时标记相应约束。均匀角落入的两块异号扇区总长为向量夹角的两倍，故标记独立且概率正确。乘以 $L>0$ 保持全部符号。}
+
+\bi{Construct paths with common ends $a,b$ and disjoint interiors.
+Each edge tests one strict positive projection using a unit
+position, reversed to test a negative sign. A violated bond
+has two choices of common mark sign and two orders of opposite
+spins. For each of the four choices put its four tests on a
+path of length four. A violated site has two choices of mark
+sign and a negative spin, giving two paths of length three.
+Every appearance of a spin uses the same coordinate. Add a
+direct probe edge $ab$ at the origin with score $t$. All other
+scores vanish. The matrix is the oriented incidence matrix with
+one row removed. There are $8N$ paths of length four and $2N$
+of length three, giving the stated counts.}
+{构造端点同为 $a,b$、内部互不相交的路径。每条边用单位位置检验一次投影严格为正，检验负号时取相反位置。键违规有两种标记同号选择及两种自旋异号排列。对四种选择各用一条长四的路径放置四项检验。点违规有两种标记同号选择且自旋为负，给出两条长三的路径。同一自旋每次出现都用同一坐标。加一条位置为原点、评分为 $t$ 的直连探测边 $ab$，其余评分均为零。矩阵为删去一行的有向关联矩阵。长四路径 $8N$ 条，长三路径 $2N$ 条，计数即得所述尺寸。}
+
+\bi{A cycle gives a dependence and leaf elimination proves independence
+on forests. Thus the column bases are the spanning trees. The
+scored exterior power theorem \cite[Appendix B]{ATG} identifies
+$F(t)$ with the expected maximum tree weight. By the prefix
+argument in Lemma~\ref{lem:basis-curvature}, the probe is selected
+when edges above $t$ leave $a,b$ disconnected. Equality of any
+ordinary weight with fixed $t$ is a null event. Hence all maximizing
+trees agree about the probe, even with other ties. The derivative
+of the maximum is then its inclusion indicator. Difference
+quotients are bounded by one. At $t=0$ the positive edges connect
+the terminals exactly upon a violation. Averaging proves
+\eqref{eq:probe-derivative}.}
+{回路给出线性相关，逐次去叶证明森林上线性无关，故列基恰为生成树。由带评分外幂定理\cite[附录 B]{ATG}，$F(t)$ 为最大树权的期望。用引理\ref{lem:basis-curvature}的前缀论证，权大于 $t$ 的边未连通 $a,b$ 时才选入探测边。任一普通边的权等于固定 $t$ 的概率为零，故即便有其他并列，所有最优树对探测边也取相同决定。最大值的导数为入选指示量，差商绝对值不超过一。在 $t=0$ 时，正权边连通两端恰对应出现违规。平均即证式\eqref{eq:probe-derivative}。}
+\end{proof}
+
+\subsection{\bi{Best independent block proposal}{最优独立分块提议}}
+\bi{Tile a torus of side at least four by $\ell\times\ell$ blocks,
+with an even number along each axis. There are $B=N/\ell^2$
+blocks and $S=2N/\ell$ bonds across seams. Let $\nu$ and $Z_\ell^{\rm f}$
+be the free block Gibbs law and partition function and $\pi$ the
+full Gibbs law. A proposal is one sample from a product $Q=\prod_b Q_b$
+of arbitrary block laws. A rule may reject it or accept it unchanged.
+The required conditional law upon acceptance is $\pi$.}
+{边长至少为四的环面按 $\ell\times\ell$ 方块平铺，每轴块数为偶数。块数 $B=N/\ell^2$，接缝键数 $S=2N/\ell$。记自由块 Gibbs 分布和配分函数为 $\nu,Z_\ell^{\rm f}$，全系统分布为 $\pi$。一次提议从任意块分布之积 $Q=\prod_b Q_b$ 抽取一个样本。允许拒绝或原样接受，要求给定接受时分布为 $\pi$。}
+
+\begin{theorem}\label{thm:probe-block}
+\bi{The maximum acceptance probability and its bounds are}
+{最大接受率及其界为}
+\begin{equation}\label{eq:probe-block}
+ e^{-2KS}\le A_\ell=\frac{Z_N}{e^{KS}(Z_\ell^{\rm f})^B}
+ \le\left(1-\frac{1-q}{2\cosh^2(h+3K)}\right)^S .
+\end{equation}
+\bi{The unique optimal proposal has all marginals $\nu$.
+Equivalently $\min_Q\log\max_s(\pi(s)/Q(s))=-\log A_\ell$.}
+{唯一最优提议的每个边缘分布均为 $\nu$。等价地，$\min_Q\log\max_s(\pi(s)/Q(s))=-\log A_\ell$。}
+\end{theorem}
+\begin{proof}
+\bi{For a proposed configuration $s$, acceptance with probability
+$A$ overall requires $A\pi(s)\le Q(s)$. With full support this
+suffices by accepting with probability $A\pi(s)/Q(s)$.
+A missing configuration forces $A=0$. For $\nu^{\otimes B}$
+accept with probability $q$ per seam disagreement, independently.
+Multiplication of weights gives the middle expression of
+\eqref{eq:probe-block}. At $\ell=1$ this uses independent field
+spins and $Z_1^{\rm f}=2\cosh h$.}
+{总接受率为 $A$ 时逐构型必须满足 $A\pi(s)\le Q(s)$。若有全支撑，按 $A\pi(s)/Q(s)$ 接受也说明条件充分。缺失构型迫使 $A=0$。对 $\nu^{\otimes B}$，每处接缝异号按概率 $q$ 独立通过。相乘即得式\eqref{eq:probe-block}中项。$\ell=1$ 对应独立场自旋，$Z_1^{\rm f}=2\cosh h$。}
+
+\bi{Draw a single block from $\nu$ and reflect it alternately in
+the two directions to fill the torus. Even block counts ensure
+matching outer seams. The resulting law $R$ has every marginal
+$\nu$ by reflection invariance and all seam endpoints agree. Thus}
+{只从 $\nu$ 抽一个块，沿两个方向逐块交替镜像铺满环面。偶数块保证外接缝也匹配。由反射对称性，所得分布 $R$ 的各块边缘分布均为 $\nu$，并且所有接缝键同号。于是}
+\[
+ -\log A\ge \E_R\log\frac{\pi(s)}{Q(s)}
+ =-\log A_\ell+\sum_b\sum_x\nu(x)\log\frac{\nu(x)}{Q_b(x)} .
+\]
+\bi{Each inner sum is nonnegative by strict concavity of the
+logarithm, vanishing only at equality of the two laws. This
+proves optimality and uniqueness.}
+{由对数严格凹性，各内和非负且仅在两分布相同时为零。这证明最优性及唯一性。}
+
+\bi{Insert the seam bonds one at a time. Each ratio of normalized
+weights after summing is $1-(1-q)\Pr(s_i\ne s_j)$ under the
+previous Gibbs law. Before insertion the two spins, given all
+others, are independent, with conditional means bounded in
+modulus by $\tanh(h+3K)$. The disagreement probability is at least
+$\sech^2(h+3K)/2$. Multiply the resulting upper bounds and the
+trivial lower bounds $q$.}
+{逐条加回接缝键。每步求和后的归一化权比为前一 Gibbs 分布下的 $1-(1-q)\Pr(s_i\ne s_j)$。加键前给定其余自旋，两端条件独立，条件均值绝对值不超过 $\tanh(h+3K)$。异号概率至少为 $\sech^2(h+3K)/2$。逐步相乘此上界和显然的下界 $q$ 即可。}
+\end{proof}
+
+\bi{The construction also realizes $A_\ell$ as a score derivative.
+Partition the independent uniform angle of each block into sectors
+of probabilities $\nu(s)$. Split any sector longer than a semicircle.
+Two half-plane tests suffice for each resulting sector up to null
+boundaries. For each seam bond, enumerate the pairs of sectors
+giving disagreeing spins, and join their tests with the two
+mark tests for either common sign on a violation path.
+The number of columns is linear in $N$ for fixed $\ell$,
+with cost exponential in $\ell^2$ in this enumeration.}
+{也可把 $A_\ell$ 实现为评分导数。把各块独立均匀角按概率 $\nu(s)$ 划分扇区，超过半圆的再细分。忽略零测边界后，每个小扇区只需两个半平面检验。对各接缝键枚举给出异号自旋的扇区对，把对应检验与两种同号标记各自的两个检验串成违规路径。固定 $\ell$ 时列数随 $N$ 线性增长，此枚举对 $\ell^2$ 有指数代价。}
+
+\subsection{\bi{Two values at finite separation}{有限间距的两次取值}}
+\begin{proposition}\label{prop:probe-difference}
+\bi{For the original spin probe let $u=\min(q,X)/(7N)$ and
+$D=(F(0)-F(-u))/u$. Then}
+{对最初的自旋探测构造，置 $u=\min(q,X)/(7N)$、$D=(F(0)-F(-u))/u$。则}
+\begin{align}
+ P/2&\le F'(t)\le P\qquad(-u\le t\le0),\label{eq:probe-slope}\\
+ 0&\le N^{-1}\log Z_N-(2K+h+\log2+N^{-1}\log D)\le N^{-1}\log2 .\notag
+\end{align}
+\bi{For every $v>0$ one also has}
+{任意 $v>0$ 还满足}
+\[
+ 0\le F(0)-F(-v)\le (2+\pi)(\log2)P .
+\]
+\end{proposition}
+\begin{proof}
+\bi{Write $r=\min(q,X)$. Given the spins, success at zero imposes
+on each violated spin constraint the condition of an unmarked plane,
+of probability at least $r$. It leaves other planes unrestricted.
+Only the angular coordinates are affected. Spin magnitudes,
+plane radii and $L$ keep their laws and are independent of these
+restrictions. For any unit direction $x$ used on a path, conditioning
+on its spin sign leaves the absolute projection unchanged. For a
+plane direction, retaining its permitted angles costs at most
+a factor $1/r$ in probability. Hence}
+{写 $r=\min(q,X)$。给定自旋，零评分下成功要求每个未被自旋满足的约束所在平面不作标记，概率至少为 $r$。其余平面不受限制。条件只影响角度，自旋坐标绝对值、平面半径及 $L$ 的分布不变，与这些限制独立。对路径上的单位方向 $x$，若属自旋坐标，固定符号不影响投影绝对值。若属平面，保留允许角度使概率至多放大 $1/r$ 倍。故}
+\[
+ \Pr(|x\cdot Z|\le u\mid s,\ \text{success at }0)
+ \le \tanh(u/2)/r\le u/(2r).
+\]
+\bi{Up to reversal at most $7N$ directions occur, so at least
+half the successes have all absolute projections above $u$.
+There the selected status persists. Monotonicity of inclusion
+in $t$ proves \eqref{eq:probe-slope}, and averaging followed by
+\eqref{eq:probe-derivative} gives the logarithmic interval.}
+{忽略反号后至多 $7N$ 种方向，故至少一半成功样本的全部投影绝对值大于 $u$，其入选状态保持。由入选关于 $t$ 单调即得式\eqref{eq:probe-slope}，取平均再用式\eqref{eq:probe-derivative}即得对数区间。}
+
+\bi{Let $T$ be the maximum over ordinary paths of their minimum
+weight. Inclusion means $t>T$ up to ties. Integrating the
+indicator gives $F(0)-F(-v)=\E\min(v,(-T)_+)$. Only $T<0$
+contributes. Use any one site path to bound $(-T)_+$ by
+$L(|G_i|+R)$ with $R$ the radius of its plane. Success depends
+only on signs and angles. The absolute normal mean is
+$\sqrt{2/\pi}$, and integrating the two-dimensional radial density
+$r e^{-r^2/2}$ gives $\E R=\sqrt{\pi/2}$. Integrating the logistic
+tail gives $\E|Z_i|=2\log2$, hence $\E L=\sqrt{2\pi}\log2$.
+Multiplying by the success probability gives the claim.}
+{记 $T$ 为各普通路径上最小边权的最大值。略去并列，入选等价于 $t>T$。积分指示量得 $F(0)-F(-v)=\E\min(v,(-T)_+)$，只有 $T<0$ 有贡献。固定任一格点的路径，可用 $L(|G_i|+R)$ 控制 $(-T)_+$，其中 $R$ 是该平面半径。成功只依赖符号及角度。正态绝对值均值为 $\sqrt{2/\pi}$，积分二维径向密度 $r e^{-r^2/2}$ 得 $\E R=\sqrt{\pi/2}$。积分逻辑斯蒂尾概率得 $\E|Z_i|=2\log2$，故 $\E L=\sqrt{2\pi}\log2$。再乘成功概率即得结论。}
+\end{proof}
+
+\bi{For example $P=A_1((1+X)/2)^N$, so even an arbitrarily long
+difference remains exponentially small at fixed $K>0$ and finite
+$h$. This matters when each of the two values can only be
+bounded separately.}
+{例如 $P=A_1((1+X)/2)^N$，故固定 $K>0$ 和有限 $h$ 时，任意长间距的差仍呈指数小。分别估计两次取值时需计入这一尺度。}
+
+\subsection{\bi{Resolution at a finite number of copies}{有限拷贝的分辨率}}
+\bi{For clarity we specify the sector variable of \cite[Appendix B]{ATG}.
+For $s$ columns $v_i$ of rank $r$ use coordinates in their span.
+For $n$ colors, the entry indexed by subsets $S_i\subseteq\{1,\ldots,n\}$
+is the determinant of the columns $v_i\otimes e_j$ for $j\in S_i$,
+in lexicographic order, zero unless there are $rn$ columns. Fix
+the degrees $k_i=|S_i|$ to obtain a sector $T_n(k)$. For positions
+$x_i$ write $\mathcal H$ for the ordinary spectral value in bits
+on a whole Euclidean flat. In natural units the theorem states,
+for probe index $a_*$,}
+{为明确有限读数，写出文献\cite[附录 B]{ATG}中的扇区变量。秩为 $r$ 的 $s$ 列 $v_i$ 在其张成空间取坐标。对 $n$ 种颜色，以下标子集 $S_i\subseteq\{1,\ldots,n\}$ 标记的张量元是按字典序排列的 $v_i\otimes e_j$、$j\in S_i$ 所成行列式，列数非 $rn$ 时取零。固定次数 $k_i=|S_i|$ 得扇区 $T_n(k)$。列位置为 $x_i$，以 $\mathcal H$ 表示整个欧氏平坦空间上的普通谱值，单位为比特。探测列指标为 $a_*$ 时，该定理用自然对数单位表为}
+\[
+ M_n(t)=\max_{k:T_n(k)\ne0}
+ \big\{(\log2)\mathcal H(T_n(k);x)+tk_{a_*}\big\},\qquad
+ 0\le nF(t)-M_n(t)\le s\Delta_x\log(n+1).
+\]
+\bi{Here $\Delta_x$ is the mean width of the positions normalized
+to one for a unit segment. In particular $M_n/n$ is convex and
+piecewise affine. The degree fraction of any maximizing sector,
+and either one-sided derivative, belong to
+$\{0,1/n,\ldots,1\}$.}
+{其中 $\Delta_x$ 是位置集合的平均宽度，按单位线段宽度为一归一化。特别地，$M_n/n$ 分段仿射且凸。任一最优扇区的次数占比及任一单侧导数均在 $\{0,1/n,\ldots,1\}$ 中。}
+
+\begin{corollary}\label{cor:probe-copies}
+\bi{For the block probe, relative error less than one from such
+a reading requires $n>1/(2A_\ell)$. Absolute error at most
+$\epsilon$ in the pressure per site inferred from its logarithm
+requires $n\ge e^{-N\epsilon}/A_\ell$. For the original probe,
+if both secants of $M_n/n$ on the two halves of $[-u,0]$ are
+between half and twice the respective secant slopes of $F$,
+then $n\ge1/(2P)$.}
+{对分块探测，此类读数达到小于一的相对误差必须有 $n>1/(2A_\ell)$。用其对数推得每点压强，若绝对误差至多 $\epsilon$，必须有 $n\ge e^{-N\epsilon}/A_\ell$。对最初的探测，若 $M_n/n$ 在 $[-u,0]$ 左右两半段上的割线斜率均介于 $F$ 对应斜率的一半和两倍之间，必须有 $n\ge1/(2P)$。}
+\end{corollary}
+\begin{proof}
+\bi{The block reading must be positive, hence at least $1/n$,
+and respectively less than $2A_\ell$ or at most $A_\ell e^{N\epsilon}$.
+For the last assertion, \eqref{eq:probe-slope} forces a positive
+left secant. At least one linear piece on that half has slope
+at least $1/n$. Convexity forces the right secant slope to be
+at least as large, yet at most $2P$. This last argument uses
+both intervals. One secant alone can straddle a breakpoint
+arbitrarily close to an endpoint.}
+{分块读数必须为正，故至少为 $1/n$，又分别小于 $2A_\ell$ 或不超过 $A_\ell e^{N\epsilon}$。对末项，由式\eqref{eq:probe-slope}左段割线斜率为正，故其中至少一段线性斜率达到 $1/n$。由凸性，右段割线斜率至少同样大，又至多为 $2P$。此论证用到两个区间。单条割线可能跨过任意接近端点的折点。}
+\end{proof}
