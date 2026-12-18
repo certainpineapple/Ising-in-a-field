@@ -1,0 +1,59 @@
+\section{\bi{Cancellation on five tori}{五张环面上的抵消}}\label{sec:five}
+\subsection{\bi{Subgroups of rank one}{秩一子群}}
+\bi{For $(v,w)\in W$ the tests for $R_j,D_j$ are respectively $w=0$ and $w-v=0$ modulo $j$. The five coefficients of $J_m$ sum to one. For $W=\Z(v,w)\ne0$ a simple cycle realizes a nonzero multiple, so $m(|v|+|w|)\le n$. Through $n=3m$ the following list suffices. Entries are acceptance fractions after averaging over rotations and reflections of the displacement assignment, which preserve the weight.}
+{对 $(v,w)\in W$，$R_j,D_j$ 的检验分别为模 $j$ 下 $w=0$ 和 $w-v=0$。$J_m$ 的五个系数之和为一。对 $W=\Z(v,w)\ne0$，有简单圈实现非零倍数，故 $m(|v|+|w|)\le n$。至 $n=3m$ 只需下表。表内通过比例取位移赋值旋转和反射后的平均，这些变换保持权重。}
+\[
+\begin{array}{c|ccccc|c}
+ (|v|,|w|)&D_4&D_2&D_3&R_2&R_4&J_m\\\hline
+ (1,0)&0&0&0&1/2&1/2&0\\
+ (1,1)&1/2&1&1/2&0&0&0\\
+ (2,0)&0&1&0&1&1/2&0\\
+ (2,1)&0&0&1/2&1/2&0&0\\
+ (3,0)&0&0&1&1/2&1/2&-2
+\end{array}
+\]
+\bi{Setting the first four weighted sums to zero and the sum of coefficients to one gives \eqref{eq:forms} uniquely within these five columns. Indeed for $R_2$ coefficient $c$, the first, third, fourth and second rows force $-c,-c/2,-c,2c$ on $R_4,D_2,D_3,D_4$, and $c/2=1$. In the last row $n=3m$ is forced. A straight cycle uses all labels. A chord would split it into two shorter cycles in this same subgroup, hence both zero. The four directed choices give $-4a^{3m}/(3m)$ in $[X^{3m}](J_m-p)$.}
+{要求前四行的加权和为零且系数和为一，在这五列中唯一给出式\eqref{eq:forms}。事实上若 $R_2$ 系数为 $c$，第一、三、四、二行依次给出 $R_4,D_2,D_3,D_4$ 的系数 $-c,-c/2,-c,2c$，且 $c/2=1$。最后一行要求 $n=3m$。直圈用尽标号，若有弦则切出的两个短圈属于同一子群，故位移都为零。四个有向选择在 $[X^{3m}](J_m-p)$ 中贡献 $-4a^{3m}/(3m)$。}
+
+\subsection{\bi{Minimal supports of rank two}{秩二的最小支撑}}
+\bi{Retain a tree and two edges giving independent fundamental cycles, then prune leaves. With $k$ surviving vertices the core has $k+1$ edges. Since the sum of excess degrees over two is two, suppressing vertices of degree two gives two loops at one vertex, two loops joined by a path, or three paths between two vertices (a theta graph). In the last case write the lifted displacements of the three arcs as $b,b-v,b-w$ with $v,w$ independent periods. The sum of their lengths is at least the sum of the two coordinate spans of $0,v,w$, by minimizing the sum of Manhattan distances at coordinate medians. The same bound follows from the two loop lengths in the other cases.}
+{保留一棵树和给出独立基本圈的两条边，再逐次去叶。余下 $k$ 个点时核有 $k+1$ 条边。各点度数减二之和为二，压缩二度点后只能有两圈共点、两圈以路相连或两点间三弧相连的 $\theta$ 图。最后一种情形下三弧提升位移写成 $b,b-v,b-w$，其中 $v,w$ 为两个独立周期。三段总长至少为 $0,v,w$ 的两个坐标跨度之和，因为曼哈顿距离之和在逐坐标中位数处最小。其余情形由两圈长度也得此界。}
+\bi{In units of $m$ the sum is at least five for $R_4$ and at least four for $D_3,D_4$. Indeed, in a $1$ by $2$ box up to transposition, each of the two values of the shorter coordinate permits only one value of the other when their difference modulo $j\ge3$ is fixed. For $R_2,D_2$ the minimum is three. In a unit square each parity condition permits at most two points. In a $1$ by $2$ box, $R_2$ gives three corners and $D_2$ gives the ends of one long side and the midpoint of the other. Hence $k\ge3m-1$ and through $n=3m$ only $2R_2-D_2$ matters. The same lower bound holds for distinct physical positions. Merging coincidences and deleting loops and duplicate edges sends cycles to closed walks with unchanged displacement.}
+{以 $m$ 为单位，跨度和在 $R_4$ 至少为五，在 $D_3,D_4$ 至少为四。事实上，在允许转置的 $1$ 乘 $2$ 盒内，当坐标差模 $j\ge3$ 固定时，短边坐标的两个值各至多配一个另一坐标。$R_2,D_2$ 的最小值为三。单位方格内每种奇偶检验都至多允许两点。在 $1$ 乘 $2$ 的盒内，$R_2$ 给出三个角，$D_2$ 给出一条长边的两端与对边中点。故 $k\ge3m-1$，至 $n=3m$ 只需考虑 $2R_2-D_2$。不同物理位置数也满足这个下界。合并重合点并删去自环和重边，原圈变为位移不变的闭游走。}
+\bi{At $n=3m-1$ all inequalities are equalities. In $R_2$ the median is a corner of the triangle, so a theta would require a zero-length arc. We get a cross of straight cycles of lengths $m,2m$. In $D_2$ each loop costs at least $2m$, so only a theta is possible. The points $(0,0),(m,m),(m,-m)$ have median $(m,0)$. The three straight arcs form a full axial cycle of length $2m$ with a perpendicular shortcut of length $m$ between antipodes. Neither support admits extra edges. On the cross only the center joins the two axes. On the diagonal torus take the long cycle at $x=0$ modulo $m$ and the shortcut at $y=0$, $0\le x\le m$. Only its first and last internal points are adjacent to the long cycle, by the edges already used. These descriptions use $m\ge3$.}
+{当 $n=3m-1$ 时所有不等式取等。$R_2$ 的中位数是三角形的一个角，$\theta$ 图便须有一条零长度弧。所得十字由长 $m,2m$ 的直圈组成。$D_2$ 的每个圈至少长 $2m$，只能出现 $\theta$ 图。三点 $(0,0),(m,m),(m,-m)$ 的中位数为 $(m,0)$。三条直弧组成长 $2m$ 的整轴圈，另有长 $m$ 的垂直短弧连接对径点。两者都没有其它邻边。十字的两个方向仅经中心相连。斜环面上取长圈在 $x=0\bmod m$，短弧为 $y=0$，$0\le x\le m$。仅首尾内点与长圈相邻，且相应边均已用过。这里用了 $m\ge3$。}
+\bi{Per site the cross occurs once. The shortcut has four choices of direction starting from a given endpoint, with each graph counted at both ends. Thus the respective counts are $1,2$ with common bond factor $u^{3m}$. They cancel.}
+{每个格点作十字中心给出一幅。给定短弧端点有四个方向，每幅在两端各数一次。因此每点分别有 $1,2$ 幅，共同键因子为 $u^{3m}$，正好抵消。}
+\subsection{\bi{One extra label}{增加一个标号}}
+\bi{Set $n=3m$ and omit $Y^{2n}$. Counts below are per lattice site. With a repeated position we have the minimal support with one vertex of degree $l$ duplicated. Each incident bond must go to one or both copies. If any goes to both, toggling the zero step between the copies preserves connectivity and winding, since there is a two-step path of zero displacement. Such terms cancel. Otherwise the zero step is compulsory by the edge count for rank two. Assigning bonds freely and dividing by $2!$ gives $-2^{l-1}u^n$. Summing $2^{l-1}$ gives $6m+4$ on the cross (one vertex of degree four) and $6m+2$ on the theta (two vertices of degree three). The net contribution to $2R_2-D_2$ is $-4u^n$.}
+{令 $n=3m$，略去 $Y^{2n}$。计数均按格点归一。若位置有重复，必在最小支撑上把一个度数为 $l$ 的点复制一次。每条入射键必须接到一份或两份。若有一条接到两份，则有长二的零位移路径，两份间的零步边可增删而不改变连通性和绕行，贡献抵消。否则由秩二所需的边数，零步边必选。自由分配各键并除以 $2!$ 得 $-2^{l-1}u^n$。十字有一个四度点，$2^{l-1}$ 之和为 $6m+4$。三弧图有两个三度点，和为 $6m+2$。在 $2R_2-D_2$ 中净贡献为 $-4u^n$。}
+
+\bi{Now take distinct positions and $n+1$ edges. A leaf attaches to a minimal support in $4(n-1)-2n=6m-4$ ways per support, giving zero in combination. Without leaves two disjoint winding loops of independent classes are impossible, as their intersection number on a torus is their nonzero determinant in a period basis. Two loops at a vertex are too long in $D_2$. In $R_2$ the shortest independent pair needs $3m$ steps and any pair with larger sum of norms needs at least $4m$. An extra single step violates parity for the shortest pair.}
+{现在取不同位置和 $n+1$ 条边。若有叶子，每幅最小支撑有 $4(n-1)-2n=6m-4$ 种接法，组合后为零。无叶时不可能有同调类独立的两个不交圈，它们在环面上的交数是周期基底下非零的行列式。共点两圈在 $D_2$ 过长。在 $R_2$ 中最短独立对需 $3m$ 步，范数和更大的对至少要 $4m$ 步。最短对仅增加一步与位移奇偶性矛盾。}
+\bi{For a theta the span sum is still $3m$, a multiple of $m$. Each arc must be shortest since any detour costs at least two. A displacement of the junction from the median costs one per step within the coordinate range and three per step beyond. Thus it moves one step inside the box. Mark the opposite end and lift it three ways. For each marked site there are four orientations of the unordered triple up to common period translation (missing corner or choice of the midpoint side). Divide by two for the two markings.}
+{三弧图的跨度和是 $m$ 的倍数，仍为 $3m$。每条弧都必须取最短路，因为绕路至少增加两步。交点偏离中位数在坐标范围内每步增加一，越出后每步增加三。故只在盒内走一步。标记另一端并取它的三个提升。每个标记点有四种无序三点组的取向，以共同周期平移为等价，分别由缺角或中点所在边决定。两端重复计数再除以二。}
+\bi{For $R_2$ use $(0,0),(m,0),(0,2m)$. From $(1,0)$ the two short arms make a full horizontal cycle. The third inserts one lateral step among $2m$ upward steps, excluding both ends where an edge would be reused. From $(0,1)$ there are likewise $m-1$ insertions. This gives $N_R=2(2m-1+m-1)=6m-4$.}
+{在 $R_2$ 取 $(0,0),(m,0),(0,2m)$。从 $(1,0)$ 出发，两短臂组成整横圈，第三臂在 $2m$ 个向上步中插入一个侧步，去掉会重复边的两端。从 $(0,1)$ 出发同理有 $m-1$ 种。得 $N_R=2(2m-1+m-1)=6m-4$。}
+\bi{For $D_2$ use the triple above. From $(m,\pm1)$ there are $m-1$ insertions each. From $(m-1,0)$ one arm runs left. The others each insert one right step after $i,j\in\{0,\ldots,m\}$ vertical steps in opposite directions. Exclude $(0,0),(m,m)$ which reuse an edge. The two vertical arms stay in columns $m-1,m$ and their interiors have opposite heights. Equal locations after projection in those columns require equal columns and heights equal modulo $2m$. Thus overlap can only arise at the two joins just tested. Along the horizontal arm an internal point in columns $1,\ldots,m-2$ cannot project to either vertical arm. Hence}
+{在 $D_2$ 取前述三点组。从 $(m,\pm1)$ 出发各有 $m-1$ 种。从 $(m-1,0)$ 出发，一臂向左，另两臂沿相反竖向各走 $i,j\in\{0,\ldots,m\}$ 步后插入一个右步。去掉重用一条边的 $(0,0),(m,m)$。两条竖臂仅占第 $m-1,m$ 列，内部高度一正一负。投影后重合要求同列且高度模 $2m$ 相同，因此只可能在刚检查的两个接合处重叠。横臂内点位于第 $1,\ldots,m-2$ 列，不与竖臂重合。故}
+\[
+ N_D=2[2(m-1)+(m+1)^2-2]=2m^2+8m-6,\qquad
+ 2N_R-N_D=-2(m-1)^2 .
+\]
+
+\subsection{\bi{All additional adjacencies}{全部额外邻接}}
+\bi{Every larger edge set contains a spanning graph just counted, by retaining a tree and two independent edges. We show there is at most one additional adjacency, and that its presence gives a minimal support plus one corner.}
+{边集更大时，保留生成树和两条独立边即可得到刚数过的生成子图。下面证明额外邻接至多一条，且存在时支撑为最小支撑加一个角点。}
+\begin{enumerate}
+\item
+\bi{For a leaf inspect the neighbors of the minimal support. On the cross only the four inner corners have two neighbors. On the diagonal torus with vertical long cycle and horizontal shortcut as above these are $(1,\pm1),(m-1,\pm1)$. Indeed away from the two columns beside the long cycle there is at most the bond to the shortcut, and in those columns there is only one bond to the cycle.}
+{叶子情形检查最小支撑外的点。十字只有四个内角处有两个邻点。斜环面仍取竖直长圈与水平短弧，四处为 $(1,\pm1),(m-1,\pm1)$。长圈两侧列以外至多有一键接短弧，两侧列内每点也只有一键接长圈。}
+\item
+\bi{For a full cycle with a one-step offset on the returning arc, use distance along the arc's main direction. The two parallel segments have interior intervals $[1,k]$ and $[k,l-1]$, $l=m$ or $2m$, meeting in coordinate only at the offset $k$. The seam at $0,l$ is on the full cycle. Only $k=1$ or $k=l-1$ permits another bond back to that cycle. The cases are disjoint and moving the offset onto the cycle restores the minimal graph.}
+{若为整圈加一条带侧步的回弧，沿回弧主方向取坐标。两条平行段的内部区间为 $[1,k]$ 和 $[k,l-1]$，其中 $l=m$ 或 $2m$。仅在侧步 $k$ 处坐标重合。接缝 $0,l$ 位于整圈上。仅当 $k=1$ 或 $k=l-1$ 时能多接一键回到整圈。两者互斥，将侧步移至整圈便恢复最小图。}
+\item
+\bi{For the two vertical arms with indices $i,j$, a horizontal neighbor in the two columns occurs only at a right step. Missing vertical adjacencies can only cross height zero or $m$ modulo $2m$. At zero one arm must turn immediately and the other after one step, giving $\{i,j\}=\{0,1\}$. At $m$ the reversed condition is $\{i,j\}=\{m-1,m\}$. These complete a vertical cycle at column $m$ or $m-1$, respectively. The horizontal segment at zero exhausts the other adjacencies there, with its left endpoint represented at height $m$ in column $m$. Again the two cases are disjoint.}
+{对指标为 $i,j$ 的两竖臂，两列间横邻接仅在右步处发生。漏计的竖向邻接只能跨越模 $2m$ 的高度零或 $m$。在零处须一臂立即转，另一臂走一步转，给出 $\{i,j\}=\{0,1\}$。在 $m$ 处反过来有 $\{i,j\}=\{m-1,m\}$。补边分别在第 $m,m-1$ 列形成整竖圈。高零的水平段已用尽其余相邻边，其左端也可用第 $m$ 列高度 $m$ 的点表示。两个情形仍互斥。}
+\end{enumerate}
+\bi{No such enlarged support contains two minimal ones. Replacing a cycle of a cross or the shortcut on a fixed long cycle changes at least $m-1$ sites. Parallel distinct long cycles are disjoint. For perpendicular long cycles their two intersections and the two shortcut interiors give at most $2+2(m-1)=2m$ common points, short by at least two. Thus exactly four supports per minimal graph have an extra edge. Each has just one graph with $n+2$ edges, the induced graph. These cancel. The repeated position term, the difference $2N_R-N_D$ times $u^{n+1}$ and the rank-one term, with $Y^{2n}u^n=a^n$, give precisely the last coefficient in Theorem~\ref{thm:wind}.}
+{扩大的支撑不可能含两个最小支撑。更换十字的一个圈或固定长圈上的短弧至少变动 $m-1$ 个点。不同平行长圈不交。长圈垂直时由两交点和两短弧内点，共有点至多 $2+2(m-1)=2m$，至少差两点。因此每幅最小图恰有四个支撑可多一条边，每个支撑上只有诱导图有 $n+2$ 条边。这些项抵消。将重合点项、$(2N_R-N_D)u^{n+1}$ 及秩一项合并，使用 $Y^{2n}u^n=a^n$，即得定理\ref{thm:wind}最后一行的系数。}
