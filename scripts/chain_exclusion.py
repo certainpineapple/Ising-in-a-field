@@ -1,8 +1,7 @@
 """Obstruction to a positive average over one-dimensional Ising magnetizations."""
 
 from fractions import Fraction as F
-from pressure_inverse import load_table, evalpoly, times, add
-from matching_moments import power
+from polynomials import series_table, evalpoly, times, add
 from math import comb, lcm, factorial, gcd
 
 
@@ -22,17 +21,34 @@ def det(A):
     return A[-1][-1]
 
 
-def exclusion(d=6, B=None):
+def moment_rows(table):
+    """Return binom(2j,j)*ell_j/eta**j in the variable v=1/Y-1."""
+    rows = []
+    for j in range(len(table)):
+        num = [comb(2*j, j)]
+        for k in range(1, j+1):
+            num = add(num, table[k], -2*comb(2*j, j+k))
+        if len(num) > 2*j+1:
+            raise ArithmeticError("degree of the pressure polynomial")
+        # Multiply num(1/(1+v)) by (1+v)**(2*j).
+        transformed = [sum(c*comb(2*j-i, k) for i,c in enumerate(num))
+                       for k in range(2*j+1)]
+        if any(transformed[:j]):
+            raise ArithmeticError("failed division by v**j")
+        rows.append(transformed[j:])
+    return rows
+
+
+def exclusion(d=6):
     n = 2 * d - 2
-    B = (load_table() if B is None else B)[: n + 1]
-    if len(B) != n + 1:
+    rows = moment_rows(series_table()[:n+1])
+    if len(rows) != n + 1:
         raise ValueError("degree")
     h = lcm(*(comb(2 * i, i) for i in range(n + 1)))
     vals = []
     N = d * (d - 1)
     for v in range(N + 1):
-        a = [1] + [evalpoly(r, v) for r in B[1:]]
-        b = [power(a, 2 * j, j)[j] * (h // comb(2 * j, j)) for j in range(n + 1)]
+        b = [evalpoly(row, v)*(h // comb(2*j, j)) for j,row in enumerate(rows)]
         vals.append(det([b[i : i + d] for i in range(d)]))
     P = []
     c = [1]
@@ -70,13 +86,13 @@ def shifted(P, h):
     return R
 
 
-def proof(d, B=None, *, polynomial=None):
+def proof(d, *, polynomial=None):
     h, count, lo, hi = {
         7: (F(0), 6, "0.74990109613660", "0.74990109613662"),
         16: (F(0), 78, "0.58945005287502", "0.58945005287503"),
         24: (F(3, 2), 56, "0.57081267132657", "0.57081267132659"),
     }[d]
-    P = exclusion(d, B) if polynomial is None else polynomial
+    P = exclusion(d) if polynomial is None else polynomial
     R = shifted(P, h)
     signs = [int(x > 0) for x in R if x]
     if (
@@ -93,21 +109,3 @@ def proof(d, B=None, *, polynomial=None):
     ):
         raise ArithmeticError("root bracket")
     return lo, hi
-
-
-if __name__ == "__main__":
-    from argparse import ArgumentParser
-    from intervals import decimal
-
-    p = ArgumentParser(description=__doc__)
-    p.add_argument("--full", action="store_true")
-    a = p.parse_args()
-    for d in [7, 16, 24] if a.full else [7, 16]:
-        l, h = proof(d)
-        print(
-            d,
-            "critical value for this minor between",
-            decimal(l, 14, False),
-            decimal(h, 14, True),
-            flush=True,
-        )

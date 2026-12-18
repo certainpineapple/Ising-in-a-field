@@ -1,0 +1,32 @@
+\subsection{\bi{Locating the first periodic zero}{定位周期首零}}
+\begin{proof}[\bi{Proof of Theorem~\ref{th:torus}}{定理\ref{th:torus}的证明}]
+\bi{Keep $\beta$ fixed and suppress it in $A=A_\beta$. Set}
+{暂固定 $\beta$ 并简记 $A=A_\beta$。取}
+\[
+ \mu_N=N^{-2}\sum_\nu x_\nu\delta_{x_\nu},\qquad
+ a_N=\max_\nu x_\nu=\rper^{-2}.
+\]
+\bi{The common zero-free disk gives a uniform support interval $[0,M]$, and the total masses $q_{1,n}$ are uniformly bounded. By \eqref{eq:moments} and polynomial approximation these measures converge weakly to a measure $\mu$ on this interval with $\int x^j\dd\mu=q_{j+1}$. Its right endpoint is $A$ by \eqref{eq:order}. Indeed, retain any fixed neighborhood of the right endpoint for a lower bound on moment roots, and use total mass times the endpoint power for the upper bound.}
+{共用无零圆盘给出统一的支撑区间 $[0,M]$，总质量 $q_{1,n}$ 一致有界。由式\eqref{eq:moments}和多项式逼近，测度弱收敛到该区间上的 $\mu$，满足 $\int x^j\dd\mu=q_{j+1}$。由式\eqref{eq:order}，支撑右端为 $A$。事实上对矩的逐阶开根极限，下界可保留端点任意固定邻域内的质量，上界用总质量乘端点幂次。}
+
+\bi{Fix $j\ge2$ in the range of \eqref{eq:order}. Then $q_{j,n}\le a_N^{j-1}q_{1,n}$ and $q_{j,n}$ is bounded below uniformly for $N$ large. Consequently $a_N\ge c>0$ and the atom at $a_N$ has mass at least $c/N^2$. For a polynomial $P(x)=\sum b_jx^j$ write $\|P\|_w=\sum |b_j|C_0^j$, increasing $C_0$ to at least one. By \eqref{eq:moments},}
+{固定式\eqref{eq:order}范围内的一个 $j\ge2$。有 $q_{j,n}\le a_N^{j-1}q_{1,n}$，大 $N$ 时 $q_{j,n}$ 一致有正下界。因此 $a_N\ge c>0$，且 $a_N$ 处原子的质量至少为 $c/N^2$。对多项式 $P(x)=\sum b_jx^j$ 记 $\|P\|_w=\sum |b_j|C_0^j$，必要时增大 $C_0$ 至一。由式\eqref{eq:moments}有}
+\begin{equation}\label{eq:poly-error}
+ \left|\int P\dd(\mu_N-\mu)\right|\le C e^{-cN}\|P\|_w .
+\end{equation}
+\bi{Fix $B>2M+1$, put $u_a(x)=1+(x-a)/B$, $0\le a\le M$, and write $T_k$ for Chebyshev polynomials of the first kind. Submultiplicativity and $T_{k+1}=2uT_k-T_{k-1}$ give $\|T_k(u_a)\|_w\le C_1^{k+1}$ uniformly in $a$. The same estimate, with a larger base, holds for convex combinations through degree $k$ and powers up to eight. For $k\le\gamma N$ with sufficiently small fixed $\gamma>0$, the resulting comparison errors are at most $Ce^{-c'N}$, also between $\mu_N$ and $\mu_{2N}$ by the triangle inequality.}
+{固定 $B>2M+1$，令 $u_a(x)=1+(x-a)/B$，$0\le a\le M$，以 $T_k$ 记第一类 Chebyshev 多项式。由次乘性及 $T_{k+1}=2uT_k-T_{k-1}$，关于 $a$ 一致有 $\|T_k(u_a)\|_w\le C_1^{k+1}$。对次数不超过 $k$ 的这些多项式作凸组合并取至多八次幂，增大底数后仍有同类估计。取充分小的固定 $\gamma>0$，当 $k\le\gamma N$ 时比较误差至多为 $Ce^{-c'N}$。由三角不等式，比较 $\mu_N$ 与 $\mu_{2N}$ 时亦然。}
+
+\bi{Take $a=\min(a_N,a_{2N})$ and $k=\lfloor\gamma N\rfloor$. The integral of $T_k(u_a)^2$ against the measure with smaller endpoint is bounded by its mass. On the other side the rightmost atom contributes at least}
+{取 $a=\min(a_N,a_{2N})$、$k=\lfloor\gamma N\rfloor$。对端点较小的测度，$T_k(u_a)^2$ 的积分至多为其总质量。另一测度的最右原子至少贡献}
+\[
+ cN^{-2}\exp(c k\sqrt{|a_N-a_{2N}|}),
+\]
+\bi{since $T_k(1+t)=\cosh(k\operatorname{arcosh}(1+t))$ and $\operatorname{arcosh}(1+t)\ge c\sqrt t$ on the bounded range. Thus $|a_N-a_{2N}|\le C(\log N/N)^2$. If $a_N>A$, the same comparison with $\mu$ at $a=A$ bounds $a_N-A$. Conversely weak convergence gives $\liminf a_N\ge A$ at fixed $\beta$. Summing the successive differences along $N,2N,4N,\ldots$ now gives}
+{这里使用 $T_k(1+t)=\cosh(k\operatorname{arcosh}(1+t))$ 及有界非负区间上的 $\operatorname{arcosh}(1+t)\ge c\sqrt t$。故 $|a_N-a_{2N}|\le C(\log N/N)^2$。若 $a_N>A$，取 $a=A$ 与 $\mu$ 同样比较可控制 $a_N-A$。反向由弱收敛，固定 $\beta$ 时 $\liminf a_N\ge A$。沿 $N,2N,4N,\ldots$ 求相邻差之和得}
+\begin{equation}\label{eq:endpoint}
+ |a_N-A|\le C(\log N/N)^2 ,
+\end{equation}
+\bi{because $\sum_{j\ge0}4^{-j}(1+j)^2<\infty$. The constants are uniform in $\beta$. Apply the logarithm on the common compact positive interval and use $a_N/A=(L_\beta/\Lper)^2$.}
+{因为 $\sum_{j\ge0}4^{-j}(1+j)^2<\infty$。常数关于 $\beta$ 一致。在公共正紧区间上取对数并用 $a_N/A=(L_\beta/\Lper)^2$ 即得。}
+\end{proof}

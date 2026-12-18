@@ -34,17 +34,15 @@
 \IfFontExistsTF{TeX Gyre Termes}{\newfontfamily\LatinNames{TeX Gyre Termes}}{\newfontfamily\LatinNames{Times New Roman}}
 \setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{2em}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 \widowpenalty=9000
 \clubpenalty=9000
 \raggedbottom
 \usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=pine,urlcolor=pine,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={\bi{The square-lattice Ising model in a field}{二维有场正方晶格 Ising 模型}},pdfauthor={certainpineapple}}
+\hypersetup{pdftitle={\shortTitle},pdfauthor={certainpineapple}}
 \urlstyle{same}
 \makeatletter
-% Allow space for three-digit sections and two-letter appendices.
-\patchcmd{\l@section}{1.5em}{2.35em}{}{\PackageWarning{paper}{Check contents number width}}
-\def\ps@running{\def\@oddhead{\normalfont\small\color{ink}\bi{The square-lattice Ising model in a field}{二维有场正方晶格 Ising 模型}\hfil\thepage}%
+\def\ps@running{\def\@oddhead{\normalfont\small\color{ink}\shortTitle\hfil\thepage}%
  \let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{running}

@@ -1,0 +1,64 @@
+\section{\bi{Analytic estimates and fixed-order convergence}{解析估计与固定阶收敛}}\label{sec:scaling}
+\bi{Take $K=\beta$, $m=m_\beta$, $\ell=\lceil A/m\rceil$ as in Theorem~\ref{thm:field-blocks}, increasing $A$ if necessary so that $A>4$. Then $A\le m\ell\le A+1$ and $\rho=\rho_\beta(\ell)\le1/1024$.}
+{取定理\ref{thm:field-blocks}中的 $K=\beta$、$m=m_\beta$ 和 $\ell=\lceil A/m\rceil$，必要时增大 $A$ 使 $A>4$。此时 $A\le m\ell\le A+1$，$\rho=\rho_\beta(\ell)\le1/1024$。}
+\subsection{\bi{Boundary influence and the size of a block average}{边界影响与块平均的量级}}
+\bi{Tile the plane by $\ell$-squares. In finite unions of blocks with common real fields let $D_j$ be the supremum of the total variation distance on one target block when two exterior spin assignments differ only at block distance at least $j$ in the maximum norm. Allow common pins of whole blocks. For $j\ge3$ expose the free blocks in the shell at distance two, maximally coupling the two laws at each step as long as the histories agree. Each agreement adds common pins. A first discrepancy has probability at most $16D_{j-2}$ by a union bound. On agreement the target laws coincide. Otherwise both dominate $(1-4\rho)p_*$ by Lemma~\ref{lem:block-compare}, since the nearer prescribed spins coincide. Hence}
+{用边长 $\ell$ 的方块平铺平面。在有限块并上取相同的实场。两种外部指定构型仅在距目标至少 $j$ 块处不同，以块指标的最大范数计距离。令 $D_j$ 为目标块分布总变差距离的上确界，允许共同钉住整块。当 $j\ge3$ 时，依次揭示距离为二的外圈自由块。只要此前历史相同就做最大耦合，每次相同等于增加共同钉点。由并集界，出现首次差异的概率至多为 $16D_{j-2}$。若全同则目标分布一致。否则因较近的指定自旋相同，两目标分布由引理\ref{lem:block-compare}都支配 $(1-4\rho)p_*$。故}
+\begin{equation}\label{eq:couple}
+ D_1,D_2\le1,\qquad D_j\le64\rho D_{j-2}\quad(j\ge3),\qquad D_j\le C e^{-cj}.
+\end{equation}
+\bi{For finitely many target blocks repeat the coupling conditional on each previous match. The errors add. Averaging over exterior configurations compares any two systems sharing the same interior square and incident bonds. In particular real finite-volume local laws have a unique infinite-volume limit.}
+{对固定个数的目标块，在此前各块匹配的条件下重复耦合，误差相加。对外部构型取平均即可比较内方盒及接触它的键相同的两系统。特别地，实场有限体积局部分布有唯一无限体积极限。}
+
+\bi{On a complete block $B$ let $Y_B(a)=m^{15/8}\sum_{x\in B}a_x\sigma_x$, $|a_x|\le M$, and $Y_B=Y_B(1)$. Conditional on any exterior $\xi$, at zero internal field the absolute mean is at most $C M$ by comparison with plus and minus boundaries and \eqref{eq:block-mass} applied to the block. With arbitrary real internal fields, the covariance bound in Proposition~\ref{prop:block-test} gives variance at most $C M^2$ by summing absolute weights. These estimates for a square of side $\ell$ follow by the same unit-square scaling used for side $3\ell$. Integrating the tilted variance twice gives}
+{在完整块 $B$ 上令 $Y_B(a)=m^{15/8}\sum_{x\in B}a_x\sigma_x$，其中 $|a_x|\le M$，记 $Y_B=Y_B(1)$。给定任意外部构型 $\xi$，内部零场时由正负边界比较及式\eqref{eq:block-mass}知均值绝对值至多为 $C M$。内部任意实场时，由命题\ref{prop:block-test}证明中的协方差上界，对权重取绝对值求和得方差至多为 $C M^2$。对边长 $\ell$ 与 $3\ell$ 均可按相同方法缩至单位方盒。对倾斜后的方差积分两次得}
+\begin{equation}\label{eq:exp}
+ \E_0[e^{tY_B(a)}\mid\xi]\le \exp(CM|t|+CM^2t^2),\qquad t\in\R .
+\end{equation}
+\bi{After tilting by $e^{\beta yY_B}$ the conditional mean of $Y_B(a)$ stays bounded for bounded real $y$ and fixed $M$. Apply Cauchy--Schwarz in the numerator and Jensen's inequality in the denominator.}
+{用 $e^{\beta yY_B}$ 倾斜后，实数 $y$ 有界且 $M$ 固定时 $Y_B(a)$ 的条件均值仍一致有界，分子用 Cauchy--Schwarz 不等式，分母用 Jensen 不等式即可。}
+
+\subsection{\bi{Exponential accuracy in a complex disk}{复盘上的指数误差}}
+\begin{proof}[\bi{Proof of Proposition~\ref{prop:analytic}}{命题\ref{prop:analytic}的证明}]
+\bi{Under physical field $m^{15/8}y$ at real $y$, translation invariance gives}
+{实数 $y$ 处，取物理场 $m^{15/8}y$。由平移不变性，}
+\[
+ \Fper'(y)=\frac{\beta}{(m\ell)^2}\E_{\beta,n,y}Y_B,\qquad
+ F_\beta'(y)=\frac{\beta}{(m\ell)^2}\E_{\beta,y}Y_B .
+\]
+\bi{For the plane take the local limit of the torus identity and integrate in $y$. Convergence of the local means is uniform on compact real intervals at fixed $\beta$ by \eqref{eq:couple}. Embed a square of radius $\lfloor n/(4\ell)\rfloor$ blocks in both geometries for large $N$. Replace $Y_B$ by its conditional mean on its neighbors. By \eqref{eq:exp} this is the same uniformly bounded function of eight blocks. Using \eqref{eq:couple}, $n/\ell\asymp N$ and integration from zero yields}
+{平面公式由环面公式取局部极限并对 $y$ 积分得到。由式\eqref{eq:couple}，固定 $\beta$ 时局部均值在紧实区间上一致收敛。对充分大的 $N$，在两种几何中嵌入半径为 $\lfloor n/(4\ell)\rfloor$ 块的方阵。用给定邻块的条件均值替换 $Y_B$。由式\eqref{eq:exp}，它是八个邻块上的同一个一致有界函数。利用式\eqref{eq:couple}及 $n/\ell\asymp N$，从零积分得到}
+\[
+ |\Fper'(y)|+|F_\beta'(y)|\le C,\qquad
+ |\Fper(y)-F_\beta(y)|\le Ce^{-cN}.
+\]
+\bi{Theorem~\ref{thm:field-blocks} and its torus version give a common disk of analyticity of $\Fper$, since $\eta_x=\beta m^{15/8}\Im z$ and $n\ge5\ell$. The triangle inequality gives $\Re\Fper(z)\le\Fper(\Re z)$. Because $\Fper(0)=0$, Borel--Carath\'eodory bounds the modulus on a smaller disk. Normal families and uniqueness on a real interval give an analytic $F_\beta$ with the same bound.}
+{定理\ref{thm:field-blocks}及其环面版本给出 $\Fper$ 的公共解析圆盘，因为 $\eta_x=\beta m^{15/8}\Im z$ 且 $n\ge5\ell$。三角不等式给出 $\Re\Fper(z)\le\Fper(\Re z)$。由 $\Fper(0)=0$ 及 Borel--Carath\'eodory 定理，在较小圆盘上模一致有界。正规族及实区间上的唯一性给出同样有界的解析函数 $F_\beta$。}
+
+\bi{Choose $R$ inside that disk and slit $|z|<R$ along $[R/3,2R/3]$. The subharmonic function $\log|\Fper-F_\beta|$ has upper bounds $\log C-cN$ on the slit and $\log C$ on the circle. The harmonic measure of the slit has a positive minimum on $|z|\le R/6$ by positivity and compactness. The two-constants theorem proves \eqref{eq:analytic} with $r_0=R/6$ and a smaller exponent.}
+{在该盘内取半径 $R$，沿 $[R/3,2R/3]$ 切开 $|z|<R$。次调和函数 $\log|\Fper-F_\beta|$ 在裂缝上的上界为 $\log C-cN$，外圆周上的上界为 $\log C$。裂缝的调和测度由正性与紧性在 $|z|\le R/6$ 上有正下界。两常数定理给出式\eqref{eq:analytic}，其中 $r_0=R/6$，指数常数相应减小。}
+\end{proof}
+
+\subsection{\bi{Using only compactly supported spin moments}{只使用紧支撑自旋矩}}
+\begin{proof}[\bi{Proof of Proposition~\ref{prop:scaling}}{命题\ref{prop:scaling}的证明}]
+\bi{For $f\in C_c^\infty(\R^2)$ put $S_\beta(f)=m^{15/8}\sum_x f(mx)\sigma_x$. Its fixed joint moments at zero field converge by Palmer and Tracy \cite[Sections 4--5, (5.16)]{PT}. We detail the change of convention. For $u=\sinh(2\beta)$ their mesh and high-temperature normalization are}
+{对 $f\in C_c^\infty(\R^2)$ 令 $S_\beta(f)=m^{15/8}\sum_x f(mx)\sigma_x$。由 Palmer 与 Tracy \cite[第 4--5 节及式 (5.16)]{PT}，其零场各固定阶联合矩收敛。具体换算如下。令 $u=\sinh(2\beta)$，该文的网距与高温归一化为}
+\[
+ \delta=\sqrt{2(u+u^{-1}-2)}=2\sinh(m/2),\qquad M_*=(1-u^4)^{1/8}.
+\]
+\bi{Indeed $\cosh m=u+u^{-1}-1$. In $\delta^2 M_*^{-1}\sum_x f(\delta x)\sigma_x$ replace $f$ by $f(m\,\cdot\,/\delta)$ and multiply by $m^{15/8}M_*/\delta^2\to(2\sqrt2)^{1/8}$. As $m/\delta\to1$, the error in the test function is bounded by a vanishing constant times a smooth nonnegative compactly supported envelope. Expand even moments and use the nonnegativity of spin products in expectation to bound their errors by the corresponding envelope moments. H\"older gives the joint assertion.}
+{事实上 $\cosh m=u+u^{-1}-1$。在 $\delta^2 M_*^{-1}\sum_x f(\delta x)\sigma_x$ 中将 $f$ 换成 $f(m\,\cdot\,/\delta)$，再乘 $m^{15/8}M_*/\delta^2\to(2\sqrt2)^{1/8}$。因 $m/\delta\to1$，测试函数之差被趋零常数乘一个光滑非负紧支撑包络控制。展开偶矩，利用自旋乘积期望非负，以包络对应的矩控制误差。再由 H\"older 不等式得到联合结论。}
+
+\bi{Choose $f\ge0$ supported in $(-1,1)^2$ with integral one, $b_\beta=m^2\sum_xf(mx)\to1$. Center a block about this support. Choose smooth $0\le g_R\le1$ equal to one on $[-R,R]^2$ and zero outside $[-2R,2R]^2$. With plane zero-field expectation define}
+{取 $f\ge0$ 支撑于 $(-1,1)^2$ 且积分为一，令 $b_\beta=m^2\sum_xf(mx)\to1$。平移中心块以包含此支撑。取光滑函数 $0\le g_R\le1$，在 $[-R,R]^2$ 上恒为一，在 $[-2R,2R]^2$ 外为零。用全平面零场期望定义}
+\[
+ H_{\beta,R}(y)=\frac{\beta}{b_\beta}
+ \frac{\E_\beta[S_\beta(f)\exp(\beta y S_\beta(g_R))]}
+ {\E_\beta[\exp(\beta y S_\beta(g_R))]} .
+\]
+\bi{At fixed $R$ a bounded number of blocks covers the two supports. By \eqref{eq:exp} and H\"older's inequality their sums admit uniform exponential moments at any fixed parameter of either sign. Thus both series converge term by term with tails controlled by the exponential series at a larger parameter. The denominator is at least one by symmetry.}
+{固定 $R$ 后有限个块一致覆盖两支撑。由式\eqref{eq:exp}与 H\"older 不等式，两种和在任意固定正负参数下的指数矩一致有界。故两级数逐项收敛，尾项由更大参数的指数级数控制。分母由对称性至少为一。}
+
+\bi{In the full uniform field the expectation of $\beta S_\beta(f)/b_\beta$ is $F_\beta'(y)$ by translation invariance. The two fields agree on at least $cR$ block layers for large $R$. Replacing the center observable by its bounded conditional mean as above and applying \eqref{eq:couple} gives $|H_{\beta,R}(y)-F_\beta'(y)|\le Ce^{-cR}$ uniformly on compact real intervals. Fix $R$, let $\beta\uparrow\beta_c$, then send $R$ to infinity. The Cauchy criterion gives convergence of $F_\beta'(y)$. Integrating with the uniform real bound and applying Proposition~\ref{prop:analytic} and the identity theorem proves local uniform convergence.}
+{在全空间均匀场下，由平移不变性，$\beta S_\beta(f)/b_\beta$ 的期望为 $F_\beta'(y)$。当 $R$ 足够大，两种场在至少 $cR$ 层块上相同。如前用有界条件均值替换中心观测量，应用式\eqref{eq:couple}得 $|H_{\beta,R}(y)-F_\beta'(y)|\le Ce^{-cR}$，在紧实区间上一致成立。固定 $R$ 令 $\beta\uparrow\beta_c$，再令 $R$ 趋于无穷，Cauchy 判据给出 $F_\beta'(y)$ 收敛。由实轴上一致界积分，再用命题\ref{prop:analytic}及恒等定理即得局部一致收敛。}
+\end{proof}

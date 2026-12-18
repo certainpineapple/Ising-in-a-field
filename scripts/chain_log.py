@@ -2,7 +2,7 @@
 
 from fractions import Fraction as F
 from math import comb
-from pressure_inverse import add, times, evalpoly, series_table
+from polynomials import add, times, evalpoly, series_table
 from intervals import ln_bounds
 from inverse_zero import log_integral_factor
 

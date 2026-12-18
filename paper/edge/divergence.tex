@@ -1,0 +1,71 @@
+\section{\bi{Magnetization on the imaginary axis}{虚轴上的磁化}}
+\begin{theorem}\label{th:edge-divergence}
+\bi{Let $\mathcal M(t)=-\ii F_\beta'(\ii t)$, $r=r_\beta$, or take $F$ and $r_*$ in their place. There are $c,\epsilon_0>0$ uniform for $\beta$ sufficiently close to $\beta_c$ from below such that}
+{取 $\mathcal M(t)=-\ii F_\beta'(\ii t)$、$r=r_\beta$，也可将二者中的函数和半径分别换为 $F$ 和 $r_*$。存在 $c,\epsilon_0>0$，在 $\beta$ 从下方充分接近 $\beta_c$ 时一致地有}
+\[
+ \mathcal M'(t)\ge\frac{c}{r-t},\qquad
+ \mathcal M(t)\ge c\log\frac{\epsilon_0}{r-t}
+ \qquad (0<r-t<\epsilon_0).
+\]
+\end{theorem}
+\bi{This is a lower bound on the approach to the edge. The argument requires no density of the zeros and does not determine the edge exponent studied in \cite{FZ,XZ}.}
+{这是趋近边缘时的发散下界。论证不需要零点密度的存在性，未确定文献\cite{FZ,XZ}研究的边缘指数。}
+
+\begin{proof}
+\bi{Use the measures and constants of the proof of Theorem~\ref{th:torus}. Summing the Taylor series for $0<t<r$ gives}
+{使用定理\ref{th:torus}证明中的测度与常数。对 $0<t<r$ 将 Taylor 级数求和得到}
+\[
+ \mathcal M(t)=2t\int\frac{\dd\mu(x)}{1-xt^2},\qquad
+ \mathcal M'(t)=2\int\frac{1+xt^2}{(1-xt^2)^2}\dd\mu(x).
+\]
+\bi{We show that $H_N$ below is bounded away from zero. Write $v_+=\max(v,0)$ and set}
+{下证 $H_N$ 一致有正下界。记 $v_+=\max(v,0)$，令}
+\[
+ H_N=N^2\int\frac{\dd\mu(x)}{(1+N^2(A-x))^2},
+ \quad D_N=N^2(A-a_N)_+,\quad
+ \Delta_N=N^2(a_{2N}-a_N)_+ .
+\]
+\bi{Consider $P_k(u)=((1+2\sum_{j=1}^k T_j(u))/(2k+1))^4$. Uniformly for $0\le x,a\le M$ we have}
+{取 $P_k(u)=((1+2\sum_{j=1}^k T_j(u))/(2k+1))^4$。对 $0\le x,a\le M$ 一致有}
+\begin{equation}\label{eq:kernel}
+ \begin{aligned}
+ 0\le P_k(u_a(x))&\le C(1+(k+1)^2(a-x))^{-2} &&(x\le a),\\
+ P_k(u_a(x))&\ge c &&(0\le a-x\le c_2/(k+1)^2),\\
+ P_k(u_a(x))&\ge c\exp(c k\sqrt{x-a}) &&(x\ge a).
+ \end{aligned}
+\end{equation}
+\bi{For $u=\cos\theta\le1$ the numerator equals $\sin((k+1/2)\theta)/\sin(\theta/2)$. Use $\sin^2(\theta/2)=(a-x)/(2B)$ and the trivial bound $2k+1$. For the second line choose $c_2$ so that $j\theta\le\pi/3$ for $j\le k$. For $x\ge a$ keep the hyperbolic cosines with $j\ge k/2$. The case $k=0$ follows by adjusting constants. Equation~\eqref{eq:poly-error} applies to both $P_k$ and $P_k^2$ at $k\le\gamma N$.}
+{当 $u=\cos\theta\le1$ 时，分子等于 $\sin((k+1/2)\theta)/\sin(\theta/2)$。用 $\sin^2(\theta/2)=(a-x)/(2B)$ 及平凡上界 $2k+1$ 即得第一行。第二行选 $c_2$ 使 $j\le k$ 时 $j\theta\le\pi/3$。当 $x\ge a$ 时仅保留 $j\ge k/2$ 的双曲余弦。调整常数即可包含 $k=0$。在 $k\le\gamma N$ 时式\eqref{eq:poly-error}适用于 $P_k$ 和 $P_k^2$。}
+
+\bi{Suppose $a_N<A$. For $w\ge0$ take $a=A$ and $k=\lfloor\gamma' N/\sqrt{1+N^2w}\rfloor$, where $0<\gamma'\le\gamma$ and $4(\gamma')^2\le c_2$. If $k\ge1$ then $(k+1)^2w\le4(\gamma')^2$ and the kernel is bounded below on $[A-w,A]\cap[0,M]$. Otherwise it is one. Since $(k+1)^2\ge(\gamma')^2 N^2/(1+N^2w)$, integrating the upper bound against $\mu$ and transferring it to $\mu_N$ gives}
+{设 $a_N<A$。对 $w\ge0$ 取 $a=A$、$k=\lfloor\gamma' N/\sqrt{1+N^2w}\rfloor$，其中 $0<\gamma'\le\gamma$ 且 $4(\gamma')^2\le c_2$。若 $k\ge1$，则 $(k+1)^2w\le4(\gamma')^2$，核在 $[A-w,A]\cap[0,M]$ 上有正下界。否则核恒为一。因 $(k+1)^2\ge(\gamma')^2 N^2/(1+N^2w)$，对 $\mu$ 积分上界再传至 $\mu_N$ 得到}
+\begin{equation}\label{eq:intervalmass}
+ \mu_N([A-w,A])\le C N^{-2}(1+N^2 w)^2(H_N+e^{-cN}).
+\end{equation}
+\bi{Throughout, a polynomial factor in an exponentially small error is absorbed by decreasing $c$. Now take $k=\lfloor\gamma N\rfloor$ and $Q(x)=P_k(u_{a_N}(x))^2$. Split $N^2(a_N-x)$ into $[0,1]$ and $(2^{j-1},2^j]$ for $j\ge1$. The kernel $Q$ is bounded by $C(1+2^j)^{-4}$ on each piece, including $j=0$. Apply \eqref{eq:intervalmass} with $N^2w=D_N+2^j$. Since $\sum_{j\ge0}(1+D_N+2^j)^2/(1+2^j)^4\le C(1+D_N)^2$,}
+{以下指数小误差中的多项式因子都通过减小 $c$ 吸收。现取 $k=\lfloor\gamma N\rfloor$、$Q(x)=P_k(u_{a_N}(x))^2$。将 $N^2(a_N-x)$ 分成 $[0,1]$ 和 $j\ge1$ 的 $(2^{j-1},2^j]$。各段上 $Q$ 至多为 $C(1+2^j)^{-4}$，首段按 $j=0$ 计。在式\eqref{eq:intervalmass}中取 $N^2w=D_N+2^j$。因为 $\sum_{j\ge0}(1+D_N+2^j)^2/(1+2^j)^4\le C(1+D_N)^2$，有}
+\[
+ \int Q\dd\mu_N\le C N^{-2}(1+D_N)^2(H_N+e^{-cN}).
+\]
+\bi{For $\Delta_N>0$ transfer this bound to $\mu_{2N}$ by \eqref{eq:poly-error} and retain its rightmost atom. For $\Delta_N=0$ retain the atom of $\mu_N$ itself. By \eqref{eq:kernel} both cases give}
+{当 $\Delta_N>0$ 时，由式\eqref{eq:poly-error}将上界传至 $\mu_{2N}$，保留其最右原子。当 $\Delta_N=0$ 时保留 $\mu_N$ 自身的最右原子。式\eqref{eq:kernel}对两种情形都给出}
+\[
+ \exp(c\sqrt{\Delta_N})\le C(1+D_N)^2(H_N+e^{-cN})\qquad(a_N<A).
+\]
+
+\bi{It suffices to treat $H_N\le1$. For $N_i=2^iN$ we have $H_{N_i}\le4^i$. Whenever $D_{N_i}>0$ the last bound implies $\Delta_{N_i}\le C(1+i^2+\log^2(1+D_{N_i}))$. Use $D_{N_i}\le D_{N_{i+1}}/4+\Delta_{N_i}$ and $\log^2(1+v)\le\eta v+C_\eta$ with sufficiently small $\eta$. Thus}
+{只需处理 $H_N\le1$。令 $N_i=2^iN$，则 $H_{N_i}\le4^i$。当 $D_{N_i}>0$ 时，由上式得 $\Delta_{N_i}\le C(1+i^2+\log^2(1+D_{N_i}))$。利用 $D_{N_i}\le D_{N_{i+1}}/4+\Delta_{N_i}$，并对充分小的 $\eta$ 用 $\log^2(1+v)\le\eta v+C_\eta$，得到}
+\[
+ D_{N_i}\le\tfrac12D_{N_{i+1}}+C'(1+i^2).
+\]
+\bi{This holds trivially at $D_{N_i}=0$. By \eqref{eq:endpoint}, $2^{-i}D_{N_i}\to0$. Iteration gives $D_N\le C_3$ uniformly. Take $k=\lfloor\gamma''N\rfloor$ with $0<\gamma''\le\gamma$ and $4(\gamma'')^2 C_3\le c_2$. Now $P_k(u_A(a_N))\ge c$ whichever endpoint is larger. Consequently}
+{当 $D_{N_i}=0$ 时该式自动成立。由式\eqref{eq:endpoint}，$2^{-i}D_{N_i}\to0$。迭代得到一致界 $D_N\le C_3$。取 $k=\lfloor\gamma''N\rfloor$，其中 $0<\gamma''\le\gamma$ 且 $4(\gamma'')^2 C_3\le c_2$。无论哪一端点较大，均有 $P_k(u_A(a_N))\ge c$。因此}
+\[
+ cN^{-2}\le\int P_k(u_A)\dd\mu_N\le C N^{-2}H_N+Ce^{-c'N}.
+\]
+\bi{This gives the uniform positive lower bound. For small $\epsilon>0$ choose $n$ with $nm\asymp\epsilon^{-1/2}$. Replacing $N^{-2}$ by a comparable number changes the integrand by a bounded factor, so $\epsilon\int(A-x+\epsilon)^{-2}\dd\mu\ge c$. Set $\epsilon=t^{-2}-A\asymp r-t$. The derivative formula gives the first claim, and integration from $r-\epsilon_0$ using nonnegativity gives the second.}
+{这就给出一致正下界。对小 $\epsilon>0$，选 $n$ 使 $nm\asymp\epsilon^{-1/2}$。将 $N^{-2}$ 换成可比的数，核只变化有界倍数，故 $\epsilon\int(A-x+\epsilon)^{-2}\dd\mu\ge c$。取 $\epsilon=t^{-2}-A\asymp r-t$，代入导数公式即得第一式。由非负性，从 $r-\epsilon_0$ 积分得第二式。}
+
+\bi{Finally the fixed moments give weak convergence as $\beta\uparrow\beta_c$ on $[0,M]$, and Theorem~\ref{th:limit} gives $A\to r_*^{-2}$. At fixed $\epsilon$ use the continuous kernel with $(A-x)_+$ in place of $A-x$ to pass to the limit. The limiting measure gives the same Taylor expansion for $F'$ inside $|z|<r_*$, proving the assertions there.}
+{最后固定阶矩给出 $\beta\uparrow\beta_c$ 时 $[0,M]$ 上的弱收敛，定理\ref{th:limit}给出 $A\to r_*^{-2}$。固定 $\epsilon$ 时将核中的 $A-x$ 换成 $(A-x)_+$，由连续性取极限。极限测度在 $|z|<r_*$ 内给出 $F'$ 的同一 Taylor 展开，结论随即成立。}
+\end{proof}

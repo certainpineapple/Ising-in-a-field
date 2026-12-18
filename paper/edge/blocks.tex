@@ -1,0 +1,265 @@
+\section{\bi{Independent complex fields on a real background}{实背景上的独立复场}}\label{sec:field-blocks}
+\bi{Set $K_c=\beta_c$. Let $V$ be the vertex set of a finite graph, $J_e\ge0$ and $g,\eta\in\R^V$.
+We use the full partition function}
+{取 $K_c=\beta_c$，设 $V$ 为有限图的顶点集，$J_e\ge0$，$g,\eta\in\R^V$。本节使用完整配分函数}
+\[
+ Z(J;g+\ii\eta)=\sum_{\sigma}
+ \exp\left(\sum_{xy}J_{xy}\sigma_x\sigma_y+
+            \sum_x(g_x+\ii\eta_x)\sigma_x\right).
+\]
+\bi{A pinned vertex can be removed at the cost of a nonzero factor
+and a real shift at its neighbors. The question is how large a
+perturbation $\eta$ is possible uniformly over all $g$, including
+fields of both signs. On the square lattice at coupling $K<K_c$ set}
+{固定一个顶点的自旋后可以删去它，只需乘上非零因子并平移邻点实场。我们要对所有 $g$ 一致控制容许的 $\eta$，包括正负交错的实场。在耦合 $K<K_c$ 的正方晶格上记}
+\[
+ m_K=-\lim_{n\to\infty}n^{-1}\log
+       \langle\sigma_0\sigma_{(n,0)}\rangle_{K,0}
+     =-2K-\log\tanh K .
+\]
+\bi{This is the axial inverse correlation length in the infinite plane
+\cite[(1.4)--(1.5)]{BCS}.}
+{这是无限平面的轴向逆关联长度\cite[式 (1.4)--(1.5)]{BCS}。}
+
+\begin{theorem}\label{thm:field-blocks}
+\bi{There are $K_0<K_c$ and $c>0$ such that for $K_0<K<K_c$, every
+finite subgraph of the square lattice with $0\le J_e\le K$ satisfies}
+{存在 $K_0<K_c$ 和 $c>0$，使得当 $K_0<K<K_c$ 时，对正方晶格上每个 $0\le J_e\le K$ 的有限子图均有}
+\begin{equation}\label{eq:block-strip}
+ \|\eta\|_\infty\le c m_K^{15/8}
+ \quad\Longrightarrow\quad Z(J;g+\ii\eta)\ne0
+ \qquad(g\in\R^V).
+\end{equation}
+\end{theorem}
+\bi{For the free squares of Borgnia, Chung and Shapiro \cite{BCS},
+take $g_x=K(\xi_x+\Re H)$ and $\eta_x=K\Im H$.
+Then the infimum over squares of the modulus of a zero in $H$ is
+at least $(c/K_c)m_K^{15/8}$ for every fixed real configuration $\xi$.
+This gives the implication requested in their Conjecture 1.2.
+Their Theorem 1.1 with $\xi=0$ rules out a smaller power uniformly.
+We will use their separately contracted correlation, the comparison
+in their Lemma 4.2 and the zero-field input in their Lemma 5.2.}
+{对 Borgnia、Chung 与 Shapiro \cite{BCS} 中的自由方盒，令 $g_x=K(\xi_x+\Re H)$、$\eta_x=K\Im H$。于是对每个给定的实构型 $\xi$，在全部方盒中对 $H$ 零点的模取下确界，所得值至少为 $(c/K_c)m_K^{15/8}$。这给出该文猜想 1.2 所要求的下界。该文定理 1.1 在 $\xi=0$ 时排除了统一减小幂次的可能。下面使用该文分别收缩两个集合得到的关联、引理 4.2 的比较以及引理 5.2 的零场估计。}
+
+\subsection{\bi{Reconstruction from one pinned block}{从一个钉住的块重建}}
+\bi{Use a family of blocks covering the sites. Different target blocks may overlap. For a nonempty free block $T$ choose
+a neighborhood $U\supset T$ and a shell $S\subset V\setminus U$ of at
+most $s$ pairwise disjoint blocks separating $U$ from the remaining sites. In these
+sets retain only free sites. All probabilities and expectations until
+normalization refer to the real field $g$. Write}
+{取一族覆盖格点的块，不同目标块可相交。对非空自由块 $T$ 选取邻域 $U\supset T$ 和由至多 $s$ 个互不相交的块组成的外圈 $S\subset V\setminus U$，使 $S$ 隔开 $U$ 与其余格点。这些集合中都只保留自由点。归一化前以下概率与期望均取实场 $g$。记}
+\begin{align*}
+ \Phi_A&=\sum_{x\in A}\eta_x\sigma_x,\qquad
+ p_\tau(a)=\Pr(\sigma_T=a\mid\sigma_S=\tau),\qquad p_*=p_{+},\\
+ d_\tau(a)&=\E(\ind_{\sigma_T=a}e^{\ii\Phi_U}\mid\sigma_S=\tau),
+ \qquad r_\tau=p_*(a_0)/p_\tau(a_0),
+\end{align*}
+\bi{where $a_0$ is all plus on $T$. Let $\rho$ bound the zero-field
+correlation between the two vertices formed by identifying $T$ and
+$S$ separately in the graph of edges touching $U$. Loops can be dropped
+and parallel edges are counted. For $S=\varnothing$ set $\rho=0$.}
+{其中 $a_0$ 为 $T$ 上全正构型。只保留接触 $U$ 的边，将 $T$ 和 $S$ 分别收缩为一点，记两个收缩点的零场关联上界为 $\rho$。自环可以舍去，重边按重数计。当 $S=\varnothing$ 时取 $\rho=0$。}
+
+\begin{lemma}\label{lem:block-compare}
+\bi{If $4\rho<1$, then}{若 $4\rho<1$，则}
+\[
+ 1\le r_\tau\le(1-4\rho)^{-1},\qquad
+ r_\tau p_\tau\ge p_*\ \bi{\text{entrywise}}{\text{（逐项）}},\qquad
+ \|r_\tau p_\tau-p_*\|_1=r_\tau-1 .
+\]
+\end{lemma}
+\begin{proof}
+\bi{For two configurations differing by one increase on $T$, the ratio
+of their probabilities (higher over lower) is a conditional plus odds
+given the other spins of $T$. By ferromagnetic monotonicity at real fields
+\cite{FKG} these odds increase with $\tau$. Thus $p_\tau(a)/p_*(a)$ is
+minimized at $a_0$. Also $p_-(a_0)\le p_\tau(a_0)\le p_*(a_0)$.
+It remains to compare all-plus and all-minus shells.}
+{若 $T$ 上两个构型仅相差一次从负到正的翻转，较高构型与较低构型的概率比就是给定其余 $T$ 自旋后该点正负的条件概率比。由实铁磁单调性\cite{FKG}，此比随 $\tau$ 增大。因此 $p_\tau(a)/p_*(a)$ 在 $a_0$ 处最小。又有 $p_-(a_0)\le p_\tau(a_0)\le p_*(a_0)$。只需比较全正与全负外圈。}
+
+\bi{See also the finite comparison in \cite{OAI}. We detail the argument of \cite[Lemma 4.2]{BCS} for this graph.
+Conditional on $S$, edges not touching $U$ play no role. Marginalize
+the contracted real system onto its two vertices, with weights
+proportional to $\exp(J'st+us+vt)$, $s,t=\pm1$.
+The cross ratio is}
+{另见\cite{OAI}中的有限图比较。对这里的图写出\cite[引理 4.2]{BCS}的论证。给定 $S$ 后，所有不接触 $U$ 的边均可舍去。在收缩后的实系统中取两个端点的边缘，其权正比于 $\exp(J'st+us+vt)$，$s,t=\pm1$。交比为}
+\[
+ e^{4J'}=\frac{p_+(a_0)p_-(-a_0)}{p_-(a_0)p_+(-a_0)}
+          \ge\frac{p_+(a_0)}{p_-(a_0)}\ge1 .
+\]
+\bi{Subtract $u,v$ from the respective applied fields. The resulting
+covariance is $\tanh J'$, bounded by $\rho$ by Ding, Song and Sun
+\cite[Corollary 1.3]{DSS}. Thus $e^{-4J'}\ge
+((1-\rho)/(1+\rho))^2\ge1-4\rho$. Summing the componentwise
+difference proves the norm identity. For an empty shell it is immediate.}
+{将相应端点外场分别减去 $u,v$。此时协方差为 $\tanh J'$，由 Ding、Song 与 Sun \cite[推论 1.3]{DSS} 得其不超过 $\rho$。故 $e^{-4J'}\ge((1-\rho)/(1+\rho))^2\ge1-4\rho$。逐项差求和即得范数恒等式。外圈为空时结论直接成立。}
+\end{proof}
+
+\begin{lemma}\label{lem:block-induct}
+\bi{Consider a family closed under pinning, arbitrary real field
+shifts and setting selected imaginary fields to zero.
+Suppose at every nonempty center the preceding comparison applies
+and some $\lambda\in\R$, independent of $\tau$, satisfies
+$\|d_\tau-e^{\ii\lambda}p_\tau\|_1\le\epsilon$. If a common $B>1$ satisfies}
+{考虑对固定自旋、任意实场平移以及将部分虚场置零均封闭的系统族。假设每个非空中心都适用以上比较，并有与 $\tau$ 无关的实数 $\lambda$ 使 $\|d_\tau-e^{\ii\lambda}p_\tau\|_1\le\epsilon$。若存在公共常数 $B>1$ 满足}
+\begin{equation}\label{eq:block-small}
+ e_*:=B^s\,\frac{\epsilon+4\rho}{1-4\rho}
+       \le\frac{B-1}{B+1}
+\end{equation}
+\bi{at each center, then $Z\ne0$ and every normalized complex block
+marginal has $\ell^1$ norm at most $B$.}
+{于每个中心，则 $Z\ne0$，且每块归一化复边缘的 $\ell^1$ 范数至多为 $B$。}
+\end{lemma}
+\begin{proof}
+\bi{Induct on the number of free sites. With none there
+is one nonzero term. Pin $T$ to $a_0$ and keep only the phase on
+$E=V\setminus U$. The induction hypothesis gives}
+{对自由点数归纳。零点时仅有一个非零项。将 $T$ 钉在 $a_0$，只保留 $E=V\setminus U$ 的相位。由归纳假设，}
+\[
+ C=\E(\ind_{\sigma_T=a_0}e^{\ii\Phi_E})\ne0,\qquad
+ \nu(\tau)=\frac{\E(\ind_{\sigma_T=a_0,\,\sigma_S=\tau}
+                              e^{\ii\Phi_E})}{C},\qquad
+ \sum_\tau\nu(\tau)=1.
+\]
+\bi{Indeed $C$ is the pinned partition function with the indicated
+phases divided by the original real partition function, including
+the real factor from pinning. Condition successively on the blocks of
+$S$. Each denominator remains nonzero by induction, with $T$ still
+pinned. Multiply the successive complex conditionals and sum their
+absolute values from last to first to obtain $\|\nu\|_1\le B^s$.}
+{这里 $C$ 是保留所述相位的钉点配分函数（包括钉点的实因子）除以原来的实配分函数。依次给定 $S$ 的各块，因 $T$ 始终钉住，每一步的分母由归纳假设知非零。将逐步的复条件权相乘，再从末块向前求绝对值之和，得到 $\|\nu\|_1\le B^s$。}
+
+\bi{Introduce the unnormalized full vector
+$W(a)=\E(\ind_{\sigma_T=a}e^{\ii\Phi_V})$. The exact reconstruction is}
+{令完整系统的未归一化向量为 $W(a)=\E(\ind_{\sigma_T=a}e^{\ii\Phi_V})$。精确重建式为}
+\begin{equation}\label{eq:block-reconstruct}
+ D(a):=\sum_\tau\nu(\tau)r_\tau d_\tau(a)=\frac{p_*(a_0)}C W(a).
+\end{equation}
+\bi{In fact, with $f_\tau=\Pr(\sigma_S=\tau)
+\E(e^{\ii\Phi_E}\mid\sigma_S=\tau)$, the separation by $S$ gives
+$C\nu(\tau)=f_\tau p_\tau(a_0)$ and $W(a)=\sum_\tau f_\tau d_\tau(a)$.
+The shell phase occurs once in $f_\tau$. This calculation requires
+no division by the full complex partition function. By
+Lemma~\ref{lem:block-compare},}
+{事实上，记 $f_\tau=\Pr(\sigma_S=\tau)\E(e^{\ii\Phi_E}\mid\sigma_S=\tau)$。由于 $S$ 将内外隔开，有 $C\nu(\tau)=f_\tau p_\tau(a_0)$ 及 $W(a)=\sum_\tau f_\tau d_\tau(a)$。外圈相位在 $f_\tau$ 中恰出现一次。计算过程中无需除以完整复配分函数。由引理\ref{lem:block-compare}，}
+\[
+ \|r_\tau d_\tau-e^{\ii\lambda}p_*\|_1
+ \le r_\tau\epsilon+r_\tau-1
+ \le(\epsilon+4\rho)/(1-4\rho).
+\]
+\bi{Consequently $\|D-e^{\ii\lambda}p_*\|_1\le e_*$ and
+$|\sum_a D(a)|\ge1-e_*>0$. By \eqref{eq:block-reconstruct} the
+partition function is nonzero. The norm after normalization is
+at most $(1+e_*)/(1-e_*)\le B$. This works for each center. Pinning a nonempty center strictly reduces the free site count even for overlapping choices of centers.}
+{因此 $\|D-e^{\ii\lambda}p_*\|_1\le e_*$，$|\sum_aD(a)|\ge1-e_*>0$。由式\eqref{eq:block-reconstruct}知配分函数非零。归一化后范数至多为 $(1+e_*)/(1-e_*)\le B$。这对每个中心均成立。即使备选中心相交，钉住一个非空中心也使自由点数严格减少。}
+\end{proof}
+
+\subsection{\bi{Three finite zero-field tests}{三个有限零场量}}
+\bi{Use every translate of $\ell\times\ell$ blocks. Put the center at
+$[0,\ell)^2$, let $Q=[-\ell,2\ell)^2$, and take as full shell
+$[-2\ell,3\ell)^2\setminus Q$. Intersect with the lattice and with
+free sites to get $T,U,S$, respectively. Let $\rho_K(\ell)$ be the
+correlation in the full five-by-five array of blocks at uniform
+coupling $K$ and zero field, contracting center and shell separately.
+This is $q_K(\ell)$ of \cite[Section 4]{BCS}. On the full square $Q$ set}
+{使用 $\ell\times\ell$ 方块的一切平移。中心取 $[0,\ell)^2$，取 $Q=[-\ell,2\ell)^2$，完整外圈为 $[-2\ell,3\ell)^2\setminus Q$。分别与晶格及自由点相交得到 $T,U,S$。用完整的五乘五块阵列，在均匀耦合 $K$、零场下分别收缩中心块和外圈，记所得关联为 $\rho_K(\ell)$。这就是\cite[第 4 节]{BCS}的 $q_K(\ell)$。在完整方盒 $Q$ 上令}
+\[
+ V_\ell=\Big\langle\Big(\sum_{x\in Q}\sigma_x\Big)^2
+                   \Big\rangle^{\rm free}_{K,0},\qquad
+ P_\ell=\sum_{x\in Q}\langle\sigma_x\rangle^+_{K,0},
+\]
+\bi{where the plus pins lie immediately outside $Q$.}
+{正边界自旋固定在紧邻 $Q$ 的外侧。}
+
+\begin{proposition}\label{prop:block-test}
+\bi{For planar subgraphs as above, or subgraphs of tori whose two
+periods are each at least $5\ell$, the conditions}
+{对上述平面子图，或两个周期均至少为 $5\ell$ 的环面子图，条件}
+\begin{equation}\label{eq:block-tests}
+ \rho_K(\ell)\le 1/1024,\qquad
+ \|\eta\|_\infty(\sqrt{V_\ell}+P_\ell)\le1/256
+\end{equation}
+\bi{ensure nonvanishing and a bound $17/16$ on each normalized
+block marginal norm. The second condition can be replaced at each
+center by}
+{保证配分函数非零，且每一块的归一化边缘范数至多为 $17/16$。第二个条件可在每个中心换成}
+\[
+ \left(\sum_{x,y\in Q}|\eta_x\eta_y|
+              \langle\sigma_x\sigma_y\rangle^{\rm free}_{K,0}\right)^{1/2}
+ +\sum_{x\in Q}|\eta_x|\langle\sigma_x\rangle^+_{K,0}\le1/256
+\]
+\bi{with missing entries set to zero.}{其中缺失位置的分量置零。}
+\end{proposition}
+\begin{proof}
+\bi{Increasing the couplings to $K$, restoring missing vertices and edges
+and completing the identifications raise the zero-field comparison by
+GKS \cite{KS}. An identification is the limit of a ferromagnetic bond tending to
+infinity. On a torus all edges touching $U$ still have their planar
+geometry. Extra edges within the shell are immaterial once it is fixed.
+Thus Lemma~\ref{lem:block-compare} applies with $\rho=\rho_K(\ell)$.}
+{由 GKS \cite{KS}，提高耦合到 $K$、补足缺点缺边和完成收缩均使零场比较量不减。收缩可用铁磁键强度趋于无穷实现。在环面上接触 $U$ 的边仍具有平面几何，固定外圈后圈内多余边无影响。故引理\ref{lem:block-compare}可取 $\rho=\rho_K(\ell)$。}
+
+\bi{Given $\tau$, the field in $U$ is
+$g_x+\sum_{y\in S}J_{xy}\tau_y$. By FKG the conditional covariances
+are nonnegative. By \cite[Corollary 1.3]{DSS} they are bounded above
+by the zero-field correlations in $U$, hence by the free correlations
+in $Q$ at $K$. Therefore the first term in the local condition bounds
+$\sqrt{\Var(\Phi_U\mid\tau)}$, even for signed $\eta$.}
+{给定 $\tau$ 后，$U$ 内场为 $g_x+\sum_{y\in S}J_{xy}\tau_y$。由 FKG，条件协方差非负。由\cite[推论 1.3]{DSS}，它们至多为 $U$ 内的零场关联，进而不超过 $Q$ 内耦合取 $K$ 的自由关联。因此即便 $\eta$ 变号，局部条件的第一项也控制 $\sqrt{\Var(\Phi_U\mid\tau)}$。}
+
+\bi{Put $h_x=\sum_{y\in S}J_{xy}$ and let $b_x$ be the midpoint of
+the means at $g+h$ and $g-h$ on $U$. These means bracket every
+conditional mean. By \cite[Theorem 1.1]{DSS} their half-difference is at
+most the mean at $h$ alone. This nonnegative field comes exclusively
+from neighbors outside $Q$. Internal pins contribute to $g$. GKS
+allows completion to the full plus box, so}
+{令 $h_x=\sum_{y\in S}J_{xy}$，取 $U$ 中实场 $g+h$ 和 $g-h$ 下均值的中点 $b_x$。所有条件均值均介于这两个均值之间。由\cite[定理 1.1]{DSS}，其半差至多为单取 $h$ 时的均值。该非负场只来自 $Q$ 外邻点，内部钉点已计入 $g$。由 GKS 可以补成完整正边界方盒，故}
+\[
+ |\E(\sigma_x\mid\tau)-b_x|\le\langle\sigma_x\rangle^+_{K,0}.
+\]
+\bi{With $\lambda=\sum_{x\in U}\eta_x b_x$ we obtain}
+{取 $\lambda=\sum_{x\in U}\eta_x b_x$ 得}
+\[
+ \|d_\tau-e^{\ii\lambda}p_\tau\|_1
+ \le \E(|e^{\ii\Phi_U}-e^{\ii\lambda}|\mid\tau)
+ \le \sqrt{\Var(\Phi_U\mid\tau)}+|\E(\Phi_U\mid\tau)-\lambda|.
+\]
+\bi{The first inequality sums over the entire center before estimating
+the fluctuations. Both versions give $\epsilon\le1/256$ and survive
+pinning or removal of phases. With $s=16$ and $B=17/16$,
+$e_*\le(17/16)^{16}(2/255)<1/33$ in \eqref{eq:block-small}.}
+{第一个不等式先对整个中心块求和再估计波动。两种条件都给出 $\epsilon\le1/256$，固定自旋或去掉部分相位后仍成立。取 $s=16$、$B=17/16$，式\eqref{eq:block-small}中有 $e_*\le(17/16)^{16}(2/255)<1/33$。}
+\end{proof}
+
+\subsection{\bi{Near the critical point}{临界点附近}}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:field-blocks}}{定理\ref{thm:field-blocks}的证明}]
+\bi{By \cite[Lemma 5.2, (5.4)]{BCS} there are positive
+$C_1,c_1$ such that for $A\ge1$ and $K$ sufficiently close to $K_c$
+from below,}
+{由\cite[引理 5.2，式 (5.4)]{BCS}，存在正常数 $C_1,c_1$，使 $A\ge1$ 且 $K$ 从下方充分接近 $K_c$ 时有}
+\[
+ \rho_K(\lceil A/m_K\rceil)\le C_1 e^{-c_1 A}.
+\]
+\bi{The estimate involves only a zero-field system. Next, for all
+$K\le K_c$ we have}
+{这个估计只涉及零场系统。其次，对所有 $K\le K_c$ 均有}
+\begin{equation}\label{eq:block-mass}
+ \sqrt{V_\ell}+P_\ell\le C_2\ell^{15/8}.
+\end{equation}
+\bi{By GKS it suffices to take $K_c$. Camia, Garban and Newman
+\cite[Proposition 3.5]{CGN} bound the exponential moments at $1,-1$
+of the total spin times the mesh to the power $15/8$ on a unit square,
+for both boundary conditions. The inequalities $|u|+u^2\le
+C(e^u+e^{-u})$ give \eqref{eq:block-mass} by scaling the square to
+unit size. If the convention includes a fixed rim, add a plus rim
+outside $Q$. Its deterministic contribution is $O(\ell)$. A free
+second moment is also bounded by the corresponding plus second moment.}
+{由 GKS 只须取 $K_c$。Camia、Garban 与 Newman \cite[命题 3.5]{CGN} 对两种边界都控制单位方盒内总自旋乘以网格间距的 $15/8$ 次幂后在 $1,-1$ 处的指数矩。由 $|u|+u^2\le C(e^u+e^{-u})$，将方盒缩到单位大小即得式\eqref{eq:block-mass}。若约定包含固定的外圈，则在 $Q$ 外加一圈正自旋，其确定性贡献为 $O(\ell)$。自由边界二阶矩也不超过相应的正边界二阶矩。}
+
+\bi{Fix $A$ making $C_1e^{-c_1A}<1/1024$. Then
+$\ell=\lceil A/m_K\rceil\le(A+1)/m_K$ once $m_K\le1$.
+Taking $c=1/(256 C_2(A+1)^{15/8})$ gives \eqref{eq:block-tests},
+proving \eqref{eq:block-strip} and the same assertion on the tori
+of Proposition~\ref{prop:block-test} with this choice of $\ell$.}
+{固定 $A$ 使 $C_1e^{-c_1A}<1/1024$。一旦 $m_K\le1$，即有 $\ell=\lceil A/m_K\rceil\le(A+1)/m_K$。取 $c=1/(256 C_2(A+1)^{15/8})$ 即满足式\eqref{eq:block-tests}，故得式\eqref{eq:block-strip}。同样适用于按此 $\ell$ 所取的命题\ref{prop:block-test}中的环面。}
+\end{proof}

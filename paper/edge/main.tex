@@ -1,0 +1,66 @@
+\newcommand{\shortTitle}{\bi{The first Lee--Yang zero near criticality}{临界附近的首个 Lee--Yang 零点}}
+\input{preamble}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Lper}{L^{\mathrm{per}}_{\beta,n}}
+\newcommand{\rper}{r_{\beta,n}}
+\newcommand{\Fper}{F_{\beta,n}}
+\title{\bi{The first Lee--Yang zero on a square torus\\ near criticality}{临界附近正方环面上的首个 Lee--Yang 零点}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the roles of the project initiator and AI systems.}{AI 参与研究及撰稿。项目发起人与 AI 系统的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{How large a periodic square recovers the edge defined by free squares?
+For the square-lattice Ising ferromagnet above the critical temperature, let $N$ be the torus side in units of the zero-field correlation length. We bound the logarithmic error of its first Lee--Yang zero by $C(\log N/N)^2$ uniformly near criticality. A reconstruction of complex marginals gives a zero-free strip in arbitrary real backgrounds. It yields exponential accuracy for the scaled periodic pressure on a small disk. Positive power sums then control the first zero, and the zero-field spin scaling limit gives the normalized edge amplitude as a limit of moments. A second polynomial estimate yields at least logarithmic divergence of the magnetization on approach to the imaginary edge.}
+{用多大的周期方盒可以逼近自由方盒定义的边缘？在临界温度以上的正方晶格铁磁 Ising 模型中，以零场关联长度为单位记环面边长为 $N$。我们给出首个 Lee--Yang 零点对数误差的一致上界 $C(\log N/N)^2$。通过重建复边缘分布，我们在任意实场背景上得到无零带，进而在小圆盘上给出标度压强的指数精度估计。零点的正幂和控制首零，再结合零场自旋标度极限，可以用矩的极限表出归一化边缘振幅。另一多项式估计证明，沿虚轴趋近边缘时磁化的模至少按对数发散。}
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+
+\section{\bi{Two boundary conditions}{两种边界条件}}
+\bi{Use unit nearest-neighbor couplings, inverse temperature $0<\beta<\beta_c=\frac12\log(1+\sqrt2)$, and physical field $h$. On a finite graph $G=(V,E)$ write}
+{取单位最近邻耦合，逆温度 $0<\beta<\beta_c=\frac12\log(1+\sqrt2)$，物理外场为 $h$。对有限图 $G=(V,E)$ 记}
+\[
+ Z_{\beta,G}(h)=\sum_{\sigma\in\{-1,1\}^V}
+ \exp\left(\beta\sum_{\{x,y\}\in E}\sigma_x\sigma_y+
+       \beta h\sum_x\sigma_x\right),\quad
+ t_\beta(G)=\min\{t>0:Z_{\beta,G}(\ii t)=0\}.
+\]
+\bi{All zeros lie on the imaginary axis \cite{LeeYang}. With free squares $\Lambda_L=[-L,L]^2\cap\Z^2$ and square tori $\T_n=(\Z/n\Z)^2$, $n\ge3$, put}
+{全部零点都在虚轴上\cite{LeeYang}。记自由方盒为 $\Lambda_L=[-L,L]^2\cap\Z^2$，正方环面为 $\T_n=(\Z/n\Z)^2$，$n\ge3$。令}
+\[
+ L_\beta=\inf_{L=0,1,\ldots}t_\beta(\Lambda_L),\qquad
+ \Lper=t_\beta(\T_n),\qquad N=nm,\qquad
+ m=-2\beta-\log\tanh\beta.
+\]
+\bi{The axial inverse correlation length is $m=4(\beta_c-\beta)+O((\beta_c-\beta)^2)$ \cite[(1.4)--(1.5)]{BCS}.}
+{这里 $m$ 为零场轴向逆关联长度，$m=4(\beta_c-\beta)+O((\beta_c-\beta)^2)$ \cite[式 (1.4)--(1.5)]{BCS}。}
+\begin{theorem}\label{th:torus}
+\bi{There exist $\beta_0<\beta_c$, $N_0>1$ and $C<\infty$ such that for $\beta_0<\beta<\beta_c$ and every $n$ with $N\ge N_0$,}
+{存在 $\beta_0<\beta_c$、$N_0>1$ 与 $C<\infty$，使得 $\beta_0<\beta<\beta_c$ 且 $N\ge N_0$ 时，对每个 $n$ 有}
+\begin{equation}\label{eq:torus}
+ \left|\log\frac{\Lper}{L_\beta}\right|\le C\left(\frac{\log N}{N}\right)^2.
+\end{equation}
+\end{theorem}
+\begin{theorem}\label{th:limit}
+\bi{There is a number $r_*\in(0,\infty)$ such that}
+{存在 $r_*\in(0,\infty)$ 使得}
+\[
+ \lim_{\beta\uparrow\beta_c}\frac{L_\beta}{m^{15/8}}=r_*,
+ \qquad
+ \lim_{\substack{\beta\uparrow\beta_c\\nm\to\infty}}
+ \frac{\Lper}{m^{15/8}}=r_* .
+\]
+\end{theorem}
+\bi{Borgnia, Chung and Shapiro \cite[Theorem 1.1 and (1.10)]{BCS} proved the two-sided comparison $L_\beta\asymp m^{15/8}$ and asked about the limit of $L_\beta^{8/15}/m$. Zhang and Cui \cite{ZC} give the free-square limit and the same order of moment bounds as Lemma~\ref{lem:order}. They localize cumulants by applying the field in a window while keeping the surrounding plane. Both arguments compare orders $j$ and $2j$ at a volume cost of order $j^2$. We compare the two analytic pressures on a complex disk. The finite system then gives access to the actual periodic zero in \eqref{eq:torus}.}
+{Borgnia、Chung 与 Shapiro \cite[定理 1.1 及式 (1.10)]{BCS} 证明了双边同阶界 $L_\beta\asymp m^{15/8}$，并提出 $L_\beta^{8/15}/m$ 的极限问题。Zhang 与 Cui \cite{ZC} 给出了自由方盒极限及与引理\ref{lem:order}同阶的矩估计。他们保留周围平面，只在有限窗口内施场，以此局域化累积量。两种论证都比较 $j$ 阶与 $2j$ 阶，付出 $j^2$ 量级的体积因子。本文在复圆盘内比较两个解析压强，从而能对周期系统实际的首零给出式\eqref{eq:torus}。}
+
+\bi{For the arbitrary-background strip in Theorem~\ref{thm:field-blocks}, the free-square conclusion also appears in Douglas and Mghirbi \cite{DM}. Their expansion uses centered block magnetizations. We pin a block and reconstruct its entire complex marginal, a procedure that also works on tori. The field theory and numerical study of the edge include \cite{FZ,XZ,MHB}. We derive no numerical value of $r_*$, rate of convergence in temperature, or general formula for the pressure at nonzero field.}
+{对定理\ref{thm:field-blocks}中的任意实背景无零带，Douglas 与 Mghirbi \cite{DM} 也给出自由方盒上的结论。他们用中心化的块磁化展开。本文钉住一个块，再重建其整个复边缘分布，这一操作也适用于环面。边缘的场论与数值研究见\cite{FZ,XZ,MHB}。本文未给出 $r_*$ 的数值、随温度趋近时的收敛速率或一般非零场压强公式。}
+
+\input{edge/moments}
+\input{edge/blocks}
+\input{edge/scaling}
+\input{edge/divergence}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

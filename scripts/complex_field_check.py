@@ -128,5 +128,7 @@ def example(salt=0):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
     for k in (0, 1, 2):
         print("sites, centre states, shell states", example(k))

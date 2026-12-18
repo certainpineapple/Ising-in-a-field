@@ -1,0 +1,60 @@
+\section{\bi{Recovering a radius from positive moments}{用正矩恢复收敛半径}}
+\bi{Write $p_\beta(h)$ for the limiting log partition function per site, $p_{\beta,n}=n^{-2}\log Z_{\beta,\T_n}$. For real $h$ deleting one edge changes $\log Z$ by at most $\beta$. Tiling a large square with squares of side $k$ leaves a boundary fraction tending to zero and cuts at most $2/k$ edges per site. Thus the limsup and liminf differ by at most $4\beta/k$ for every $k$. Closing the two seams costs at most $2\beta/n$ per site. Define, continuing logarithms from zero,}
+{以 $p_\beta(h)$ 记每点对数配分函数的极限，取 $p_{\beta,n}=n^{-2}\log Z_{\beta,\T_n}$。实场下删一条边至多改变 $\log Z$ 一个 $\beta$。以边长 $k$ 的小方盒铺大方盒，剩余边界占比趋零，每点至多切断 $2/k$ 条边。因此上下极限之差对每个 $k$ 都至多为 $4\beta/k$。闭合两条接缝的每点代价至多为 $2\beta/n$。从零点处的实对数延拓，定义}
+\[
+ F_\beta(z)=\frac{p_\beta(m^{15/8}z)-p_\beta(0)}{m^2},\qquad
+ \Fper(z)=\frac{p_{\beta,n}(m^{15/8}z)-p_{\beta,n}(0)}{m^2}.
+\]
+\begin{proposition}\label{prop:analytic}
+\bi{For $\beta$ sufficiently close to $\beta_c$ from below and $N$ sufficiently large, both functions are holomorphic and uniformly bounded on a neighborhood of a fixed disk $|z|\le r_0$, with}
+{当 $\beta$ 从下方充分接近 $\beta_c$ 且 $N$ 充分大时，两函数在固定闭盘 $|z|\le r_0$ 的邻域内全纯且一致有界，并有}
+\begin{equation}\label{eq:analytic}
+ \sup_{|z|\le r_0}|\Fper(z)-F_\beta(z)|\le C e^{-cN}.
+\end{equation}
+\end{proposition}
+\begin{proposition}\label{prop:scaling}
+\bi{As $\beta\uparrow\beta_c$, $F_\beta$ converges locally uniformly near zero to an analytic function $F$.}
+{当 $\beta\uparrow\beta_c$ 时，$F_\beta$ 在原点附近局部一致收敛到解析函数 $F$。}
+\end{proposition}
+\bi{We prove these propositions in Section~\ref{sec:scaling}. Fixed-order convergence alone would allow a small mass beyond the limiting support to change the moment growth rate. The exponential error in \eqref{eq:analytic} will let the moment order grow. Put}
+{两命题在第\ref{sec:scaling}节证明。单靠逐阶收敛，仍可能有极小质量落在极限支集之外，改变矩的指数增长率。式\eqref{eq:analytic}的指数误差允许阶数增长。记}
+\[
+ \begin{gathered} r_\beta=L_\beta/m^{15/8},\quad \rper=\Lper/m^{15/8},\quad A_\beta=r_\beta^{-2},\\
+ q_j=(-1)^{j+1}j[z^{2j}]F_\beta,\quad
+ q_{j,n}=(-1)^{j+1}j[z^{2j}]\Fper .\end{gathered}
+\]
+\bi{By \cite[Theorem 1]{JN}, with the monotonicity proof corrected in \cite{CJN-E}, $r_\beta$ is the Taylor radius of $F_\beta$. By \cite[Theorem 1.1]{BCS}, $0<a_-\le A_\beta\le a_+<\infty$ uniformly. List the positive imaginary zeros $\ii t_\nu$ in the scaled $z$ plane of the torus, with multiplicities and all periodic copies on that half-axis. Put $x_\nu=t_\nu^{-2}$. The partition function is even and of exponential type. In its Hadamard product opposite zeros cancel the linear exponential factors. The remaining exponential prefactor is constant by evenness, and $\sum_\nu x_\nu<\infty$ by periodicity with finitely many zeros per period. Thus}
+{由\cite[定理 1]{JN}及其单调性证明的勘误\cite{CJN-E}，$r_\beta$ 为 $F_\beta$ 的 Taylor 半径。由\cite[定理 1.1]{BCS}，一致有 $0<a_-\le A_\beta\le a_+<\infty$。将环面在标度变量 $z$ 的正虚半轴上的零点列为 $\ii t_\nu$，包括重数和该半轴上全部周期像。令 $x_\nu=t_\nu^{-2}$。配分函数为指数型偶整函数，Hadamard 乘积中相反零点的一次指数因子抵消，剩下的指数前因子由偶性成为常数。每周期只有有限个零点，故 $\sum_\nu x_\nu<\infty$。于是}
+\[
+ \frac{Z_{\beta,\T_n}(m^{15/8}z)}{Z_{\beta,\T_n}(0)}
+ =\prod_\nu(1+x_\nu z^2).
+\]
+\bi{Expand the logarithm, keep diagonal terms in the square of the power sum, and apply Cauchy's estimate to \eqref{eq:analytic}, absorbing $j$ in $C_0^j$. This gives}
+{展开对数，对幂和的平方只保留对角项，并对式\eqref{eq:analytic}用 Cauchy 估计，将 $j$ 吸收入 $C_0^j$，得到}
+\begin{equation}\label{eq:moments}
+ q_{j,n}=N^{-2}\sum_\nu x_\nu^j,\quad
+ q_{2j,n}\le N^2q_{j,n}^2,\quad
+ |q_{j,n}-q_j|\le C_0^j e^{-cN}.
+\end{equation}
+\begin{lemma}\label{lem:order}
+\bi{For all $j$ above a fixed threshold, uniformly in $\beta$,}
+{对超过固定阈值的所有 $j$，关于 $\beta$ 一致地有}
+\begin{equation}\label{eq:order}
+ c_1 j^{-2}A_\beta^j\le q_j\le C_1 A_\beta^j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Fix $0<b<\min(1,a_-)$. Add a unit atom at $b$ to the measure in \eqref{eq:moments} before taking $n\to\infty$. Cauchy--Schwarz gives log-convexity of $Q_j=q_j+b^j>0$. The radius formula gives $\limsup Q_j^{1/j}=A_\beta$. The successive ratios increase, so taking geometric means shows they and the roots converge to $A_\beta$. Thus $Q_j\le Q_1 A_\beta^{j-1}$, with $Q_1$ uniformly bounded by Proposition~\ref{prop:analytic}.}
+{固定 $0<b<\min(1,a_-)$。在式\eqref{eq:moments}的测度中加上位于 $b$ 的单位原子，再令 $n\to\infty$。Cauchy--Schwarz 不等式给出 $Q_j=q_j+b^j>0$ 的对数凸性。半径公式给出 $\limsup Q_j^{1/j}=A_\beta$。相邻比单调递增，取几何平均可知相邻比和根序列 $Q_j^{1/j}$ 都趋于 $A_\beta$。故 $Q_j\le Q_1 A_\beta^{j-1}$，且由命题\ref{prop:analytic}知 $Q_1$ 一致有界。}
+
+\bi{Choose $n=\lceil Bj/m\rceil$. Since $Bj\le N\le Bj+m$, one sufficiently large $B$ bounds the two errors in the same torus at $j,2j$ by $b^j,b^{2j}$. Hence}
+{取 $n=\lceil Bj/m\rceil$。因 $Bj\le N\le Bj+m$，一次取充分大的 $B$ 即可在同一环面上把 $j,2j$ 两阶误差分别压至 $b^j,b^{2j}$。于是}
+\[
+ Q_{2j}\le N^2 q_{j,n}^2+2b^{2j}\le C_2 j^2 Q_j^2,\qquad
+ P_j=4C_2j^2Q_j,\qquad P_{2j}\le P_j^2 .
+\]
+\bi{Iteration gives $A_\beta=\lim_{k\to\infty}P_{2^kj}^{1/(2^kj)}\le P_j^{1/j}$. Subtracting $b^j$ yields the lower bound since $j^2(b/a_-)^j\to0$.}
+{迭代得 $A_\beta=\lim_{k\to\infty}P_{2^kj}^{1/(2^kj)}\le P_j^{1/j}$。因 $j^2(b/a_-)^j\to0$，减去 $b^j$ 即得下界。}
+\end{proof}
+\input{edge/endpoints}
+\input{edge/limit}

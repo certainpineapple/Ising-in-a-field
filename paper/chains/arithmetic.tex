@@ -1,0 +1,15 @@
+\section{\bi{Rounding and polynomial bounds}{舍入与多项式界}}\label{app:bernstein}
+\bi{For a polynomial $\sum_{j=0}^n a_j t^j$ on $[0,1]$ the coordinates in the basis $\binom ni t^i(1-t)^{n-i}$ are $b_i=\sum_{j\le i} a_j\binom ij/\binom nj$, by multiplying each monomial by $(t+(1-t))^{n-j}$. Their minimum and maximum enclose the polynomial. To halve the interval, replace adjacent entries by their averages until one remains. The successive leftmost entries, starting with $b_0$, are the left coordinates. Read the rightmost ones in reverse for the right coordinates. Indeed, evaluate the symmetric function of $n$ variables that is affine in each variable and has value $b_i$ at corners with $i$ ones. On the diagonal it gives the polynomial by interpolation at the corners. Setting one coordinate to $1/2$ averages the two corresponding corner values, proving the rule by iteration. General intervals first undergo an affine change.}
+{在 $[0,1]$ 上，对多项式 $\sum_{j=0}^n a_j t^j$ 的各项乘 $(t+(1-t))^{n-j}$，得到它在基 $\binom ni t^i(1-t)^{n-i}$ 下的坐标 $b_i=\sum_{j\le i}a_j\binom ij/\binom nj$。坐标的最小、最大值夹住多项式。区间二分时，不断对相邻项取平均至剩下一项。从 $b_0$ 开始依次取最左项得左半坐标，逆序取最右项得右半坐标。考虑对每个变量分别仿射的对称 $n$ 元函数，含 $i$ 个一的角点赋值为 $b_i$。由角点插值，对角线上正得原多项式。每固定一个变量为 $1/2$ 就将对应两个角点值平均，迭代即得规则。一般区间先作仿射变换。}
+
+\bi{To enclose $\log x$ invert $x<1$ and change the sign, then write $x=2^k u$ with $1\le u<2$. Round $u$ down on a grid of step $2^{-p-4}$ and add that step to the upper bound since $(\log u)'\le1$. With $t=(u-1)/(u+1)$ use $2\sum_{i\ge0}t^{2i+1}/(2i+1)$, bounding the tail from odd power $j$ by $2t^j/(j(1-t^2))$. Stop below $2^{-p-4}$, and for $\log 2$ below $2^{-p-4}/2^{\operatorname{bitlength}(k)}$ before multiplying by $k$.}
+{为包围 $\log x$，若 $x<1$ 先取倒数并反号，再写成 $x=2^k u$，$1\le u<2$。取步长 $2^{-p-4}$ 向下舍入 $u$，因 $(\log u)'\le1$，给上界加一步即可。令 $t=(u-1)/(u+1)$，使用 $2\sum_{i\ge0}t^{2i+1}/(2i+1)$，从奇次 $j$ 起的尾界为 $2t^j/(j(1-t^2))$。尾界低于 $2^{-p-4}$ 时停。对 $\log 2$ 先把容差再除以 $2^{\operatorname{bitlength}(k)}$，最后乘 $k$。}
+
+\bi{For $L$ in \eqref{eq:log-necessary}, bound the exponential using}
+{对于式\eqref{eq:log-necessary}中的 $L$，按下式包围指数}
+\begin{equation}\label{eq:onsager}
+ e^{L(Y)}=(1-Y^2)e^{-\sum_{k\ge1}a_k/(4k)},\qquad
+ a_0=1,\quad a_k=z(Y)\left(\frac{2k-1}{2k}\right)^2 a_{k-1}.
+\end{equation}
+\bi{Round the recursion and summands out on a binary grid of $p$ bits. Stop at the term limit or when the upper $a_k$ is below two grid steps. Since $\beta_k^2\le1/(3k+1)$ by induction using the recurrence, the remaining sum is at most $1/(12k)$. For $z<1$ also use the geometric bound $a_k z/(4(k+1)(1-z))$ with the upper endpoint. Round the sum out on the same grid and check it lies in $[0,1)$. For the exponential use alternating Taylor polynomials of degrees $2(\lfloor p/6\rfloor+2)-1$ at the upper endpoint and one less at the lower endpoint. Multiply by the prefactor and round out.}
+{递推值与各项在 $p$ 位二进制网格上向外舍入。达到项数上限或 $a_k$ 上界小于两个步长时停。递推式归纳给出 $\beta_k^2\le1/(3k+1)$，故尾和至多为 $1/(12k)$。当 $z<1$ 时还可用上端点计算几何界 $a_k z/(4(k+1)(1-z))$。把和向外舍入并检验落在 $[0,1)$ 内。负指数交错 Taylor 多项式在上端取 $2(\lfloor p/6\rfloor+2)-1$ 次，在下端少取一阶。乘前因子后向外舍入。}

@@ -8,7 +8,7 @@ from pathlib import Path
 import json
 from contour_tail import area_counts, CUTOFF, KIND, coarse, finite, search
 from chain_density import low_bound
-from pressure_inverse import series_table
+from polynomials import series_table
 
 
 def square_bound(r, n):
