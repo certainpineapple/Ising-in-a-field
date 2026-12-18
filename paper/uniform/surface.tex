@@ -1,0 +1,233 @@
+\section{\bi{The nearest complex zero with plus boundary}{全正边界下最近的复场零点}}\label{sec:surface}
+\bi{Fix $K>K_c$. Use a square of side $L$ with $L^2$ sites,
+plus exterior spins and uniform dimensionless field $h$. Write
+$R_L=\min\{|h|:Z_L(h)=0\}$. This minimum exists because after
+removing the all-plus exponential the partition function is a
+nonconstant polynomial in $e^{-2h}$ with constant one.}
+{固定 $K>K_c$。取含 $L^2$ 个点、边长 $L$ 的方盒，外部自旋固定为正，内部为均匀无量纲场 $h$。记 $R_L=\min\{|h|:Z_L(h)=0\}$。提出全正构型的指数因子后，配分函数是 $e^{-2h}$ 的非常数多项式且常数项为一，故最小值存在。}
+
+\begin{proposition}\label{prop:pin-scale}
+\bi{With $c$ as in \eqref{eq:pin-constants},}
+{取式\eqref{eq:pin-constants}中的 $c$，则}
+\[
+ \frac cL\le R_L\le\left(1+\frac2{M_0}\right)\frac{8K}{L M_0}.
+\]
+\end{proposition}
+\begin{proof}
+\bi{The lower bound follows from Theorem~\ref{thm:pin-disk}.
+On the disk without zeros choose the analytic logarithm with}
+{下界由定理\ref{thm:pin-disk}得到。在无零点圆盘内选取解析对数，使}
+\[
+ f(h)=L^{-2}\log(Z_L(h)/Z_L(0)),\qquad f(0)=0,\quad |h|<R_L.
+\]
+\bi{On $|h|=r<R_L$, $\Re f(h)\le r$ by
+$|\sum_i\sigma_i|\le L^2$. The nonnegative function
+$r-\Re f(re^{\ii\theta})$ has mean $r$. Bounding its Fourier
+coefficients by that mean gives $|[h^j]f|\le2r^{1-j}$ for $j\ge1$.}
+{当 $|h|=r<R_L$，由 $|\sum_i\sigma_i|\le L^2$ 得 $\Re f(h)\le r$。非负函数 $r-\Re f(re^{\ii\theta})$ 的平均为 $r$。以此平均控制其 Fourier 系数，得 $j\ge1$ 时 $|[h^j]f|\le2r^{1-j}$。}
+
+\bi{On the real line $f'(0)\ge M_0$ by plus boundary comparison,
+so $f(x)\ge M_0 x$ for $x>0$ by convexity. Reversing the interior
+spins changes the boundary term on $4L$ edges by at most $8KL$.
+Hence $f(-x)\ge f(x)-8K/L\ge0$ at $x=8K/(LM_0)$.
+If $r>x$, compare the linear term with the rest of the expansion
+at $-x$ to get $M_0 x\le2x^2/(r-x)$. Let $r\uparrow R_L$.
+The case $R_L\le x$ already satisfies the bound.}
+{实轴上由正边界比较有 $f'(0)\ge M_0$，故凸性给出 $x>0$ 时 $f(x)\ge M_0 x$。翻转内部自旋使 $4L$ 条边界键的贡献改变至多 $8KL$。于是取 $x=8K/(LM_0)$ 时，$f(-x)\ge f(x)-8K/L\ge0$。若 $r>x$，在 $-x$ 处把一次项与其余展开项比较得 $M_0 x\le2x^2/(r-x)$。令 $r\uparrow R_L$ 即可。若 $R_L\le x$，则上界已成立。}
+\end{proof}
+
+\subsection{\bi{The surface constant and limiting transform}{表面常数和极限变换}}
+\bi{Let $S=\sum_{i\in\Lambda}\sigma_i$ in the zero-field plus
+box, and define}
+{在零场正边界盒中令 $S=\sum_{i\in\Lambda}\sigma_i$，定义}
+\begin{equation}\label{eq:surface-G}
+ Y_L=\frac{S-\E S}{L},\qquad
+ G_L(w)=\E e^{wY_L}
+   =e^{-w\E S/L}\frac{Z_L(w/L)}{Z_L(0)},\qquad
+ \chi_+=\partial_h M(K,0+).
+\end{equation}
+\bi{Use the surface-energy convention of {\LatinNames Kotecký and Medveď}
+\cite[Proposition 2.1, Theorem 3.2 and equations (3.4), (3.9)]{KM}.
+Write $\tau_{\rm ax}$ for the axial tension and $w_{\rm W}$ for
+the minimum Wulff surface energy of unit area. These are in
+energy units with exchange one. Set}
+{使用 Koteck\'y 和 {\LatinNames Medveď} \cite[命题 2.1、定理 3.2 和式 (3.4)、(3.9)]{KM}的表面能约定。记 $\tau_{\rm ax}$ 为轴向表面张力，$w_{\rm W}$ 为单位面积的 Wulff 最小表面能。这里用交换常数为一时的能量单位。置}
+\begin{equation}\label{eq:surface-constant}
+ B_0=\frac{4\tau_{\rm ax}+w_{\rm W}}{4M_0},
+ \qquad b_*=K B_0.
+\end{equation}
+\bi{If dimensionless surface energies are used, $K$ has already
+been included in both. The reference takes minus boundary and field
+$B/L$ in energy units. Spin reversal gives $w=-KB$ in
+\eqref{eq:surface-G}. This sign determines which half-plane is
+selected by the plus boundary.}
+{若使用无量纲表面能，则两种能量中已经含有 $K$。所引文献取负边界，能量中的场为 $B/L$。翻转自旋后得到式\eqref{eq:surface-G}中的 $w=-KB$。这一符号决定正边界对应哪个半平面。}
+
+\begin{theorem}\label{thm:surface}
+\bi{On every compact subset of $\Re w>-b_*$ one has uniformly}
+{在 $\Re w>-b_*$ 的任意紧子集上一致有}
+\begin{equation}\label{eq:surface-limit}
+ G_L(w)\longrightarrow \exp(\chi_+w^2/2).
+\end{equation}
+\bi{Moreover $LR_L\to b_*$ and $Lh_L\to-b_*$ for every choice
+of a nearest zero $h_L$. For each such compact subset there are
+$\epsilon,d>0$ for which, with the even integer
+$N=2\lfloor\epsilon L/2\rfloor$ and zero-field cumulants $\kappa_j(S)$,}
+{此外，$LR_L\to b_*$，任取一个最近零点 $h_L$ 均有 $Lh_L\to-b_*$。对每个这样的紧子集存在 $\epsilon,d>0$，使得取偶数 $N=2\lfloor\epsilon L/2\rfloor$ 及零场累积量 $\kappa_j(S)$ 后，有}
+\begin{align}
+ G_L(w)&=\exp\left(\sum_{j=2}^{N}
+        \frac{\kappa_j(S)}{j!L^j}w^j\right)+O(e^{-dL}),\notag\\
+ m_{\Lambda,i}(w/L)&=\sum_{j=0}^{N}
+ \frac{m_{\Lambda,i}^{(j)}(0)}{j!}(w/L)^j+O(e^{-dL}).
+ \label{eq:surface-expansion}
+\end{align}
+\bi{The second error is uniform over all sites. At sites whose
+distance to the exterior is at least $\lambda L$, with fixed
+$\lambda>0$, one can replace the derivatives by those of
+$M(K,0+)$, allowing $\epsilon,d$ to depend on $\lambda$.}
+{第二个误差对所有点一致。若点到外界的距离至少为 $\lambda L$，$\lambda>0$ 固定，则可将各阶导数换成 $M(K,0+)$ 处的右导数，此时允许 $\epsilon,d$ 依赖 $\lambda$。}
+\end{theorem}
+
+\begin{proof}
+\textbf{\bi{Real input.}{实场输入。}}
+\bi{By \eqref{eq:pin-local} at orders zero and one, the mean
+and the field derivative at sites receding from the exterior
+converge uniformly to $M_0$ and $\chi_+$, respectively. A boundary
+strip of fixed thickness has vanishing area fraction, and
+Theorem~\ref{thm:pin-Gevrey} bounds both quantities there uniformly.
+Sum over the sites, first letting $L$ tend to infinity and then the
+strip thickness tend to infinity. This gives}
+{由式\eqref{eq:pin-local}的零、一阶结果，随点到外界距离趋于无穷，均值及其场导数一致趋于 $M_0$ 和 $\chi_+$。固定厚度边层的面积占比趋零，且定理\ref{thm:pin-Gevrey}给出边层内两者的一致界。对所有点求和，先令 $L$ 趋于无穷，再令边层厚度趋于无穷，得到}
+\[
+ \E S/L^2\to M_0,\qquad \operatorname{Var}(S)/L^2\to\chi_+ .
+\]
+\bi{For real $v=-KB$ the cited real-field theorem gives
+$L^{-1}\log(Z_L(v/L)/Z_L(0))\to K\psi(B)$ with $\psi(0)=0$
+and $\psi(B)=-M_0B$ for $B<B_0$. For $B>B_0$ the convex function
+$\psi$ is strictly above this line, since its derivative jumps up
+at $B_0$. Consequently}
+{对实数 $v=-KB$，所引实场定理给出 $L^{-1}\log(Z_L(v/L)/Z_L(0))\to K\psi(B)$，其中 $\psi(0)=0$，且 $B<B_0$ 时 $\psi(B)=-M_0B$。对 $B>B_0$，凸函数 $\psi$ 在该直线的严格上方，因为其导数在 $B_0$ 向上跳跃。因此}
+\begin{equation}\label{eq:surface-real}
+ \lim_{L\to\infty} L^{-1}\log G_L(v)=K(\psi(B)+M_0 B)
+ \begin{cases}
+  =0,&v>-b_*,\\
+  >0,&v<-b_* .
+ \end{cases}
+\end{equation}
+
+\paragraph{\bi{Bounds on a growing set of moments.}{随体积增加的矩阶数。}}
+\bi{Fix the compact set and choose $B_1\ge1$, $0<b<b_*$ so that
+$|w|\le B_1$ and $\Re w\ge-b$ there. Put $R=8B_1$. For $j\ge2$
+the $j$th derivative of $\log Z_L$ is the sum of the $(j-1)$st
+derivatives of the site means. Theorem~\ref{thm:pin-Gevrey} gives}
+{固定所述紧集，取 $B_1\ge1$，$0<b<b_*$，使其上 $|w|\le B_1$ 且 $\Re w\ge-b$。置 $R=8B_1$。对 $j\ge2$，$\log Z_L$ 的 $j$ 阶导数为各点磁化的 $j-1$ 阶导数之和。由定理\ref{thm:pin-Gevrey}得到}
+\[
+ \frac{|\kappa_j(S)| R^j}{j! L^j}
+ \le u_j:=D L^{2-j} A^{j-1}R^j\frac{(j-1)!}{j}.
+\]
+\bi{Take $\epsilon$ sufficiently small that $2NAR/L\le1/2$.
+Then $u_{j+1}/u_j=(AR/L)j^2/(j+1)\le1/2$ through $j=2N-1$.
+Thus $\sum_{j=2}^{2N}u_j\le2u_2$ and the sum from three on
+is $O_R(L^{-1})$. As formal series at zero, $G_L$ and the
+exponential of its cumulant polynomial through order $2N$ agree
+to that order. Replace the coefficients of the exponent by their
+absolute values. Its exponential at $R$ is at most $e^{2u_2}$.
+Each even coefficient therefore satisfies}
+{取足够小的 $\epsilon$，使得 $2NAR/L\le1/2$。于是直到 $j=2N-1$ 均有 $u_{j+1}/u_j=(AR/L)j^2/(j+1)\le1/2$。故 $\sum_{j=2}^{2N}u_j\le2u_2$，从三阶开始的和为 $O_R(L^{-1})$。在零点的形式级数中，$G_L$ 与取至 $2N$ 阶的累积量多项式的指数吻合到该阶。把指数内的系数换成绝对值，所得指数函数在 $R$ 处的值至多为 $e^{2u_2}$。因此各偶次系数满足}
+\begin{equation}\label{eq:surface-moments}
+ \frac{\E |Y_L|^{2j}}{(2j)!}\le e^{2u_2}R^{-2j}
+                     \qquad(0\le j\le N).
+\end{equation}
+\bi{This comparison at finite order requires analyticity of
+$\log G_L$ only near zero. In particular $R$ can exceed the
+modulus of a zero of $G_L$.}
+{这个有限阶比较只需要 $\log G_L$ 在零点附近解析。特别地，$R$ 可以超过 $G_L$ 的某个零点的模。}
+
+\paragraph{\bi{Controlling the exponential.}{指数函数的余项。}}
+\bi{Choose $b<b'<b_*$ and $\delta>0$ with
+$B_1\delta<\epsilon\log(8)/4$. On $Y_L>\delta L$ one has
+$|e^{wY_L}|\le e^{(B_1+1)Y_L-\delta L}$. On $Y_L<-\delta L$
+one has $|e^{wY_L}|\le e^{-b'Y_L-(b'-b)\delta L}$.
+By \eqref{eq:surface-real} at $B_1+1$ and $-b'$ the expectations
+of both bounds are exponentially small. This applies also to the
+probabilities, by taking $w=0$. Let $T_N(z)=\sum_{j=0}^N z^j/j!$.
+The triangle inequality in $L^2$ and \eqref{eq:surface-moments}
+give}
+{取 $b<b'<b_*$，且选 $\delta>0$ 满足 $B_1\delta<\epsilon\log(8)/4$。在 $Y_L>\delta L$ 上有 $|e^{wY_L}|\le e^{(B_1+1)Y_L-\delta L}$。在 $Y_L<-\delta L$ 上有 $|e^{wY_L}|\le e^{-b'Y_L-(b'-b)\delta L}$。将式\eqref{eq:surface-real}用于 $B_1+1$ 及 $-b'$，两项上界的期望均指数小。取 $w=0$ 即知两段的概率也指数小。令 $T_N(z)=\sum_{j=0}^N z^j/j!$。由 $L^2$ 三角不等式及式\eqref{eq:surface-moments}得到}
+\[
+ \|T_N(wY_L)\|_2
+ \le e^{u_2}\sum_{j=0}^N\frac{\sqrt{(2j)!}}{j!}(B_1/R)^j
+ \le e^{u_2}\sum_{j=0}^N(2B_1/R)^j .
+\]
+\bi{This is uniformly bounded, so Cauchy--Schwarz makes the
+contribution of the polynomial on both tails exponentially small.
+On $|Y_L|\le\delta L$ the exponential remainder through degree
+$N-1$ is bounded by $e^{B_1\delta L}|wY_L|^N/N!$. Because $N$
+is even, its expectation on that set is bounded by
+$e^{B_1\delta L+2u_2}(B_1/R)^N$ by \eqref{eq:surface-moments}.
+This is exponentially small, and the same bound controls the
+degree-$N$ term. All estimates persist with any insertion $V$ of
+modulus at most one. Hence for some $d>0$}
+{其值一致有界，故由 Cauchy--Schwarz 不等式，多项式在两段尾部的贡献也指数小。在 $|Y_L|\le\delta L$ 上，截到 $N-1$ 次的指数函数余项由 $e^{B_1\delta L}|wY_L|^N/N!$ 控制。因 $N$ 为偶数，式\eqref{eq:surface-moments}给出该集合上的期望上界 $e^{B_1\delta L+2u_2}(B_1/R)^N$。此量指数小，且同一个界也控制第 $N$ 次项。插入任意模至多为一的随机变量 $V$ 后，所有估计仍成立。因此存在 $d>0$ 使}
+\begin{equation}\label{eq:surface-insertion}
+ \E[V e^{wY_L}]=\E[V T_N(wY_L)]+O(e^{-dL}).
+\end{equation}
+
+\paragraph{\bi{Removing the truncation of the products.}{去掉乘积的次数截断。}}
+\bi{Call the exponential in \eqref{eq:surface-expansion} $E_N(w)$.
+Its Taylor polynomial through $N$ is $\E T_N(wY_L)$ by formal
+coefficient comparison. Its modulus on $|w|=R$ is at most
+$e^{2u_2}$, so its tail on the compact set is at most
+$e^{2u_2}8^{-N-1}/(1-1/8)$ by Cauchy's estimate. This proves the
+first expansion. The variance limit and $\sum_{j=3}^N u_j=O_R(1/L)$
+prove \eqref{eq:surface-limit}. In particular $|G_L|$ is bounded
+away from zero on the compact set for large $L$.}
+{称式\eqref{eq:surface-expansion}中第一行的指数函数为 $E_N(w)$。比较形式系数，它的 $N$ 次 Taylor 多项式为 $\E T_N(wY_L)$。它在 $|w|=R$ 上模至多为 $e^{2u_2}$，故由 Cauchy 估计，它在紧集上的尾项至多为 $e^{2u_2}8^{-N-1}/(1-1/8)$。第一行得证。方差极限及 $\sum_{j=3}^N u_j=O_R(1/L)$ 给出式\eqref{eq:surface-limit}。特别是当 $L$ 足够大时，$|G_L|$ 在紧集上一致远离零。}
+
+\bi{Let $P_{i,N}$ be the polynomial on the second line of
+\eqref{eq:surface-expansion}. At radius $R$ its $j$th term is
+bounded by $D j!(AR/L)^j$ by Theorem~\ref{thm:pin-Gevrey}.
+The sum is bounded by $2D$ by the same ratio test. With
+$V=\sigma_i$ the Taylor polynomial in \eqref{eq:surface-insertion}
+is the truncation through $N$ of $E_NP_{i,N}$ because
+$\E[\sigma_i e^{wY_L}]=G_L(w)m_{\Lambda,i}(w/L)$ near zero.
+Apply the preceding tail estimate to this product and divide
+by $G_L$, using the first expansion. This proves the second
+line uniformly in $i$.}
+{令 $P_{i,N}$ 表示式\eqref{eq:surface-expansion}第二行的多项式。由定理\ref{thm:pin-Gevrey}，在半径 $R$ 上第 $j$ 项至多为 $D j!(AR/L)^j$。同样的比值判别给出总和上界 $2D$。取 $V=\sigma_i$，式\eqref{eq:surface-insertion}中的 Taylor 多项式等于 $E_NP_{i,N}$ 截至 $N$ 次的结果，因为在零点附近 $\E[\sigma_i e^{wY_L}]=G_L(w)m_{\Lambda,i}(w/L)$。对该乘积使用上面的尾界，再利用第一行结果并除以 $G_L$，即得对 $i$ 一致的第二行。}
+
+\bi{For interior sites use \eqref{eq:pin-local}. After multiplication
+by $(B_1/L)^j$ each shell acquires the factor
+$(3B_1r/(cL))^j\le\exp(3B_1r\epsilon/c)$ by $\log u\le u$.
+Choose $\epsilon$ small enough from the outset that
+$3B_1\epsilon/c\le a/4$. The error is then at most}
+{内点使用式\eqref{eq:pin-local}。乘以 $(B_1/L)^j$ 后，每一圈都多出因子 $(3B_1r/(cL))^j$，由 $\log u\le u$ 知它至多为 $\exp(3B_1r\epsilon/c)$。一开始就取足够小的 $\epsilon$ 使 $3B_1\epsilon/c\le a/4$。于是误差至多为}
+\[
+ 16C(N+1)\sum_{r\ge\lambda L-1,\ r\ge1}r e^{-ar/4}=O(e^{-d'L})
+\]
+\bi{for some $d'>0$. Lower the exponent $d$ if necessary.}
+{其中 $d'>0$。必要时减小 $d$ 即可。}
+
+\paragraph{\bi{The first zeros.}{最近零点。}}
+\bi{Equation~\eqref{eq:surface-limit} on each closed disk of radius
+less than $b_*$ gives $\liminf LR_L\ge b_*$. Suppose a subsequence
+has no zeros of $G_L$ in $|w|<b_*+\eta$ for some $\eta>0$.
+On that disk take $g_L=L^{-1}\log G_L$ with $g_L(0)=0$.
+As $|Y_L|\le2L$ one has $\Re g_L\le2|w|$. The Fourier argument
+of Proposition~\ref{prop:pin-scale} gives
+$|[w^j]g_L|\le4r^{1-j}$ on every intermediate radius $r$.
+The resulting bounds on smaller disks give a locally uniformly
+convergent subsequence by Montel's theorem. Its limit vanishes
+on the positive real interval by \eqref{eq:surface-real} and hence
+throughout the disk. This contradicts that same equation on the
+real interval below $-b_*$. The chosen logarithm is real on the
+real diameter by continuity and positivity. Thus $LR_L\to b_*$.
+Every cluster point of a scaled nearest zero lies on this circle.
+All points on it except $-b_*$ have neighborhoods eventually free
+of zeros by \eqref{eq:surface-limit}. This proves the location.}
+{在每个半径小于 $b_*$ 的闭圆盘上使用式\eqref{eq:surface-limit}，得 $\liminf LR_L\ge b_*$。若存在 $\eta>0$ 及某子列使 $G_L$ 在 $|w|<b_*+\eta$ 内无零点，可在盘内取 $g_L=L^{-1}\log G_L$，$g_L(0)=0$。由 $|Y_L|\le2L$ 有 $\Re g_L\le2|w|$。对每个中间半径 $r$，命题\ref{prop:pin-scale}的 Fourier 论证给出 $|[w^j]g_L|\le4r^{1-j}$。在更小圆盘上由此有一致界，依 Montel 定理可取局部一致收敛子列。其极限由式\eqref{eq:surface-real}在正实区间为零，因而在整个盘内恒为零。这与同一式在 $-b_*$ 左侧实区间上的结论矛盾。由连续性及实轴正性，所取对数在实直径上为实值。因此 $LR_L\to b_*$。任一缩放最近零点的聚点在该圆周上，而由式\eqref{eq:surface-limit}知除 $-b_*$ 外圆周上每点附近最终都无零点。位置结论得证。}
+\end{proof}
+\bi{The expansion is uniform for bounded scaled fields in the
+stated half-plane. For fixed nonzero field, $w=Lh$ leaves
+every such compact set.}
+{展开对所述半平面内紧集上的缩放场一致。若固定非零场，$w=Lh$ 最终会离开每个这样的紧集。}

@@ -1,0 +1,36 @@
+\newcommand{\shortTitle}{\bi{Field approximations and plus-boundary zeros}{全场逼近与正边界零点}}
+\input{preamble}
+
+\title{\bi{Zeros with plus boundary and uniform real-field approximations for the square Ising model}{正方格 Ising 模型的正边界零点与全实场一致逼近}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{An explicit polydisk for independent site fields gives volume-independent Gevrey bounds away from criticality. In ordered squares the nearest zero times the side length tends to the negative surface transition field in dimensionless units. We obtain uniform relative convergence for susceptibility by filtering activity coefficients off criticality and matching spectral tails at criticality. We also bound variation in the coupling and recover the critical amplitude from a rational table. The two-parameter profile requires an additional scaling hypothesis.}{在非临界温度，独立格点场的显式无零多圆盘给出与体积无关的 Gevrey 界。在有序相的正方形中，最近零点乘以边长趋于无量纲表面转变场的相反数。非临界温度用活度滤波，临界温度用谱矩尾项匹配，得到磁化率对全实场的一致相对收敛。我们还估计耦合变化的影响，并从有理数表恢复临界振幅。双参数过渡函数的识别额外假定标度极限存在。}
+\end{abstract}
+\tableofcontents
+
+\bi{There are two distinct length scales in this problem. With plus boundary, a field of order the reciprocal side length can compensate a surface energy. For the infinite plane the aim is to control all real fields with the same finite input at a given temperature. The link is a bound on derivatives at zero that survives the thermodynamic limit. At the critical temperature we instead use the leading real-field power law.}
+{正边界下，边长倒数量级的场就能补偿表面能。在无限平面上，我们希望在给定温度用同一份有限输入控制全部实场。联系这两个问题的是能保留到热力学极限的零场导数界。临界点则用实轴上的主导幂律。}
+
+\input{activity}
+\input{uniform/data}
+\input{uniform/association}
+\input{uniform/clustering}
+\input{uniform/pinning}
+\input{uniform/surface}
+\input{uniform/cuts}
+\input{uniform/sweep}
+\input{uniform/field_filter}
+\input{uniform/spectral}
+\input{uniform/moment_limits}
+\input{uniform/critical_field}
+\input{uniform/thermal}
+\input{uniform/critical_table}
+\input{uniform/constants}
+\input{uniform/signs}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

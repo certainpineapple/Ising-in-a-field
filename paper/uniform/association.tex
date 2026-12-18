@@ -1,0 +1,200 @@
+\section{\bi{Real comparisons at zero and positive field}{零场和正场下的实变量比较}}
+\bi{We write $U(i,j)=\Cov(\sigma_i,\sigma_j)$, with a subscript for the domain when needed.}
+{记 $U(i,j)=\Cov(\sigma_i,\sigma_j)$，必要时以下标指定区域。}
+\subsection{\bi{Positive association and the sign of the third cumulant}{正关联与三阶累积量的符号}}
+\begin{lemma}\label{lem:association}
+\bi{In a finite ferromagnetic Ising system with arbitrary real
+fields, increasing real functions have nonnegative covariance.
+For nonnegative fields one further has}
+{在任意实场的有限铁磁 Ising 系统中，两个递增实函数的协方差非负。若各点外场均非负，另有}
+\begin{equation}\label{eq:ghs}
+ \partial_{h_k}\Cov(\sigma_i,\sigma_j)
+ =\E\big[(\sigma_i-\E\sigma_i)(\sigma_j-\E\sigma_j)
+             (\sigma_k-\E\sigma_k)\big]\le0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{We give the binary version of the FKG inequality
+\cite[Prop.~1]{FKG} and the duplicate-spin proof of the GHS
+inequality following \cite{GHS74}. A strictly positive weight
+$w$ on a Boolean cube satisfies the lattice condition if}
+{这里证明 FKG 不等式的二元情形\cite[命题1]{FKG}，并依照文献\cite{GHS74}用双副本方法证明 GHS 不等式。称布尔立方体上的严格正权重 $w$ 满足格条件，若}
+\[
+ w(x\vee y)w(x\wedge y)\ge w(x)w(y)
+\]
+\bi{for coordinatewise maximum and minimum. Under this condition
+prove association by induction. For one bit the covariance is
+the product of the two probabilities times the two increments.
+Condition on the last bit. Both conditional weights inherit
+the condition. The density ratio of the upper slice to the
+lower slice is increasing, by applying the condition to
+$(x,+)$ and $(y,-)$ for $x\le y$. By association on the lower
+slice, tilting by this ratio increases the mean of any increasing
+function of the other bits. Allowing the function itself to
+increase on the upper slice also increases its mean. Thus both
+conditional means are increasing functions of the last bit.
+The total covariance formula proves the induction. For the
+Ising weight each field factor has equality, and for each pair
+the only nontrivial comparison is $e^{2K_{ij}}\ge e^{-2K_{ij}}$.
+Products preserve the condition.}
+{其中并与交分别为逐坐标最大值和最小值。在此条件下归纳证明正关联。只有一位时，协方差等于两个概率与两个增量的乘积。给定最后一位，两个条件权重都继承格条件。对 $x\le y$ 将条件用于 $(x,+)$ 和 $(y,-)$，可知上层相对下层的密度比递增。由下层的正关联，以该比值重新加权会提高其余各位上任一递增函数的均值。若函数本身在上层也增大，均值更不会减小。故两个条件均值都是最后一位的递增函数。由全协方差公式完成归纳。对 Ising 权重，各场因子取等，每个二体因子唯一非平凡的比较是 $e^{2K_{ij}}\ge e^{-2K_{ij}}$。乘积保持此条件。}
+
+\bi{Assume now $h_i\ge0$. Every spin product has nonnegative
+expectation. Indeed expand each bond as
+$\cosh K_{ij}(1+\sigma_i\sigma_j\tanh K_{ij})$ and each
+field factor similarly. After summing over spins, only even
+powers remain and their coefficients are nonnegative.
+For two independent replicas $\sigma,\sigma'$ put
+$t_i=(\sigma_i+\sigma'_i)/2$, $s_i=(\sigma_i-\sigma'_i)/2$,
+and $A=\{i:t_i\ne0\}$. Conditional on $A$, the $t$ spins on
+$A$ and $s$ spins on its complement are independent systems
+with doubled pair couplings and fields $2h_i$ and zero,
+respectively. This follows by adding the two exponents.
+For any spin products $M,N$ their covariance is
+$\tfrac12\E[(M-M')(N-N')]$. Each difference vanishes unless
+its product uses an odd number of sites in $A^c$, in which
+case it is twice the unprimed product. Thus by the preceding
+positivity in each system, the covariance is nonnegative.
+Differentiation in any field or bond therefore shows that
+spin-product means increase weakly with every such parameter.}
+{现设 $h_i\ge0$。任一自旋乘积的期望非负。事实上将每条键展开为 $\cosh K_{ij}(1+\sigma_i\sigma_j\tanh K_{ij})$，各场因子也作类似展开，对自旋求和后只有偶次幂留下，且系数非负。对独立同分布的两个副本 $\sigma,\sigma'$，令 $t_i=(\sigma_i+\sigma'_i)/2$、$s_i=(\sigma_i-\sigma'_i)/2$，并取 $A=\{i:t_i\ne0\}$。给定 $A$ 后，$A$ 上的 $t$ 自旋与其补集上的 $s$ 自旋构成两个独立系统，二体耦合均加倍，各自的场为 $2h_i$ 和零。将两个指数相加即可看出。任意两个自旋乘积 $M,N$ 的协方差是 $\tfrac12\E[(M-M')(N-N')]$。每个差仅当相应乘积使用奇数个 $A^c$ 中的点时才非零，此时等于原乘积的两倍。因此由两个系统中刚证的期望非负性，协方差非负。对任一外场或键参数求导，便知自旋乘积的期望随这些参数单调不减。}
+
+\bi{The law of $A$ has weight $Z_{2h}(A) Z_0(A^c)$, where
+$Z$ uses the doubled couplings on the induced subgraph, with
+no exterior bonds. For either field each $Z(B)$ satisfies
+the lattice condition as a function of $B$. To see this, the
+increment of $\log Z$ on adding $i\notin B$ is}
+{集合 $A$ 的权重为 $Z_{2h}(A)Z_0(A^c)$，其中 $Z$ 只用诱导子图内的加倍耦合，无外部键。对这两种场，$Z(B)$ 作为集合函数均满足格条件。事实上，增加 $i\notin B$ 时 $\log Z$ 的增量为}
+\[
+ \log(2\cosh h_i')+
+ \int_0^1\sum_{j\in B}2K_{ij}
+       \E_{\lambda,B\cup\{i\}}(\sigma_i\sigma_j)\,\dd\lambda ,
+\]
+\bi{where $h_i'$ is the chosen field and $\lambda$ scales all
+incident bonds at $i$. Enlarging $B$ increases this increment,
+since new sites can first be adjoined independently and then
+all missing nonnegative couplings turned on. New terms are
+nonnegative. Summing the increment comparison for sites of
+$B_1\setminus B_2$ starting at $B_1\cap B_2$ and at $B_2$
+proves the lattice condition. Complementation interchanges
+meet and join. Thus the law of $A$ is associated.}
+{其中 $h_i'$ 表示所选的场，$\lambda$ 缩放所有接到 $i$ 的键。扩大 $B$ 不会减小此增量，因为可以先独立添加新点，再打开缺少的各条非负耦合。新增各项也非负。分别从 $B_1\cap B_2$ 与 $B_2$ 出发，依次加上 $B_1\setminus B_2$ 的各点并累加所得比较，即证格条件。取补交换并与交，因而 $A$ 的分布满足正关联。}
+
+\bi{Finally $U(i,j)=2\E(s_i s_j)$, so differentiating gives
+$4\Cov(s_i s_j,t_k)$. Conditional on $A$ the two variables
+are independent, with conditional means respectively decreasing
+and increasing in $A$. Indeed the first is zero when an endpoint
+is in $A$, otherwise a zero-field correlation on $A^c$.
+The second is zero outside $A$ and a nonnegative magnetization
+on $A$. Use the monotonicity just proved under adding sites.
+Association of $A$ gives the desired nonpositive covariance.
+Differentiating the original covariance directly gives the
+centered product in \eqref{eq:ghs}.}
+{最后 $U(i,j)=2\E(s_i s_j)$，所以求导得 $4\Cov(s_i s_j,t_k)$。给定 $A$ 时两变量独立，二者的条件均值分别随 $A$ 递减和递增。第一项在任一端点属于 $A$ 时为零，否则是 $A^c$ 上的零场关联。第二项在 $k$ 不属于 $A$ 时为零，否则是 $A$ 上的非负磁化。这里用了刚证明的添加格点时的单调性。由 $A$ 的正关联即得所需的非正协方差。对原协方差直接求导得到式\eqref{eq:ghs}中的中心化乘积。}
+\end{proof}
+\bi{First we obtain lower bounds on the true responses. On a finite
+torus write $m$ for the mean at a site. Translation invariance
+gives $m'=\sum_j\operatorname{Cov}(\sigma_0,\sigma_j)$.
+Each term is nonnegative by FKG \cite{FKG}, so $m'\ge1-m^2$.
+Differentiation again gives the sum over ordered $j,k$ of the joint
+cumulant of $\sigma_0,\sigma_j,\sigma_k$. At distinct sites this
+is nonpositive by GHS \cite{GHS74}. With two indices equal the
+cumulant is $-2m\operatorname{Cov}(\sigma_i,\sigma_j)$ by
+$\sigma_i^2=1$, where $i$ is the repeated site. The all-equal term
+is $-2m(1-m^2)$. Thus $-m''\ge2m(1-m^2)$. The conditional mean
+at a site is $\tanh(h+K\sum_{j\sim0}\sigma_j)\le\tanh(h+4K)$.}
+{先给出真实响应的下界。在有限环面上记单点平均为 $m$。由平移不变性，$m'=\sum_j\operatorname{Cov}(\sigma_0,\sigma_j)$。各项由 FKG 不等式\cite{FKG}非负，故 $m'\ge1-m^2$。再次求导得到 $\sigma_0,\sigma_j,\sigma_k$ 的联合累积量对有序 $j,k$ 的和。三点互异时由 GHS 不等式\cite{GHS74}知其非正。恰有两点相同时，由 $\sigma_i^2=1$ 可知该累积量为 $-2m\operatorname{Cov}(\sigma_i,\sigma_j)$，其中 $i$ 为重复点。三点全同时为 $-2m(1-m^2)$。故 $-m''\ge2m(1-m^2)$。单点条件平均为 $\tanh(h+K\sum_{j\sim0}\sigma_j)\le\tanh(h+4K)$。}
+
+\bi{Apply Proposition~\ref{prop:plane} and differentiate the locally uniform limit for $h>0$. This gives}
+{在 $h>0$ 时对命题\ref{prop:plane}中的局部一致极限求导，得到}
+\begin{align}
+ M&\ge M_0,\qquad -M''\ge2M(1-M^2),\notag\\
+ M'&\ge1-M^2\ge\sech^2(h+4K)
+       =\frac{4q^4X}{(1+q^4X)^2}\ge\frac{4q^4X}{(1+q^4)^2}.
+ \label{eq:cold-diagonal}
+\end{align}
+\bi{When $K<K_c$ we use $\chi$ at $h=0$ in the next proposition.}
+{当 $K<K_c$ 时，下一命题取零场的 $\chi$。}
+\subsection{\bi{Bounding the high-temperature endpoint in free squares}{自由边界方盒给出的高温端点界}}
+\bi{Write $\Lambda_L=[-L,L]^2\cap\Z^2$. For zero field and free
+boundary let $C_\Lambda(i,j)=\E_\Lambda(\sigma_i\sigma_j)$ and put}
+{令 $\Lambda_L=[-L,L]^2\cap\Z^2$。在零场自由边界下记 $C_\Lambda(i,j)=\E_\Lambda(\sigma_i\sigma_j)$，置}
+\begin{equation}\label{eq:free-square}
+ S_L=\sum_{x\in\Lambda_L}C_{\Lambda_L}(0,x),\qquad
+ B_L=\tanh K\!\!\sum_{\substack{i\in\Lambda_L,\ j\notin\Lambda_L\\i\sim j}}
+                  C_{\Lambda_L}(0,i).
+\end{equation}
+\begin{proposition}\label{prop:free-chi}
+\bi{If $0<K<K_c$, then $S_L\uparrow\chi$, $B_L\to0$ and}
+{若 $0<K<K_c$，则 $S_L\uparrow\chi$，$B_L\to0$，且}
+\begin{equation}\label{eq:finite-chi}
+ S_L\le\chi\le S_L/(1-B_L)\qquad(B_L<1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{First identify the infinite sum. By the spin-product inequalities
+proved in Lemma~\ref{lem:association}, increasing a free domain adds
+nonnegative couplings and increases both its one-point means at
+$h\ge0$ and its pair products at zero field. Thus $S_L$ increases.
+Write $m_L(h)$ for the central mean. For $h>0$ its increasing limit
+equals $M(K,h)$. Indeed the mean at any site of any free box is at
+most this limit by embedding that box in a large square centered
+at the site. Conversely, all sites at distance at least $L$ from the
+boundary have mean at least $m_L(h)$. The spatial average converges to
+$\partial_h p$ by convexity of the finite pressures and differentiability
+of the limit, by squeezing the derivative between the two secant slopes.
+Let the box size and then $L$ tend to infinity.}
+{先确定无限求和的值。由引理\ref{lem:association}证明中的自旋乘积不等式，扩大自由边界区域相当于增加非负耦合，使 $h\ge0$ 时的单点均值和零场时的两点乘积均值都不减。故 $S_L$ 递增。记中心点均值为 $m_L(h)$。当 $h>0$ 时其单调极限等于 $M(K,h)$。事实上，把任意自由边界方盒放入以所考察的点为中心的大方盒，可知该点的均值不超过此极限。反过来，与边界距离至少为 $L$ 的所有点的均值至少为 $m_L(h)$。有限体积压强凸，极限可微，用两条割线斜率夹住导数即知空间平均趋于 $\partial_h p$。先令方盒边长趋于无穷，再令 $L$ 趋于无穷即得所述等式。}
+
+\bi{Since $m_L(0)=0$ and $m_L'(0)=S_L$, the inequality $m_L(h)\le M(K,h)$
+implies $S_L\le\chi$ by the right derivative at zero. Conversely, GHS
+gives $m_L(h)\le hS_L$. First let $L\to\infty$ and then $h\downarrow0$
+after dividing by $h$. This gives $\chi\le\lim S_L$. Thus the limit
+is finite by analyticity \cite[Corollary 1.4]{Ott}. By monotone convergence it equals
+the sum over the plane of the limiting free correlations. These
+correlations are translation invariant by mutual inclusion of translated
+exhaustions. In particular $B_L$ is bounded by $4\tanh K$ times the
+sum over sites at distance at least $L$ in the maximum norm and tends
+to zero.}
+{由于 $m_L(0)=0$ 且 $m_L'(0)=S_L$，对 $m_L(h)\le M(K,h)$ 在零点取右导数得 $S_L\le\chi$。另一方面，GHS 给出 $m_L(h)\le hS_L$。除以 $h$ 后先令 $L\to\infty$，再令 $h\downarrow0$，得到 $\chi\le\lim S_L$。由解析性\cite[推论 1.4]{Ott}知此极限有限。单调收敛表明极限等于平面上自由关联极限之和。平移后的方盒序列可以彼此包含，故这些极限关联平移不变。特别地，$B_L$ 不超过最大范数距离至少为 $L$ 的点上关联之和乘以 $4\tanh K$，从而趋于零。}
+
+\bi{We prove a Simon--Lieb type inequality \cite{Simon,Lieb} including
+a term for points inside the cut. Put $t=\tanh K$, $\Lambda=\Lambda_L$
+and take a free box $\Omega$ containing $\Lambda$ and its neighbors.
+Expanding every edge factor as $\cosh K(1+t\sigma_i\sigma_j)$ and
+summing spins leaves sets of edges weighted by $t$ to the number of
+edges, with odd-degree vertices the sources of the spin product.
+Coincident sources cancel. Each correlation is the ratio of the source
+sum to the even sum.}
+{下面证明含切割内部点贡献的 Simon--Lieb 型不等式\cite{Simon,Lieb}。令 $t=\tanh K$，$\Lambda=\Lambda_L$，取包含 $\Lambda$ 及相邻点的自由方盒 $\Omega$。将每个键因子展开成 $\cosh K(1+t\sigma_i\sigma_j)$ 再对自旋求和，留下的边集以 $t$ 的边数次幂为权，奇度顶点正是自旋乘积的源点。重合的源点相消。关联等于含源和与偶图和之比。}
+
+\bi{For $x\ne0$, pair a red edge set in $\Omega$ with sources $0,x$
+with a blue even set in $\Lambda$. Their symmetric difference has odd
+vertices precisely $0,x$. In it fix a simple path from $0$ to $x$
+by a rule depending only on the symmetric difference. If the path
+stays inside $\Lambda$, exchange colors along the path. This is
+injective because the symmetric difference is unchanged and the same
+path can be recovered. The weights are unchanged and the sources pass
+to the blue graph. Otherwise let $(i,j)$ be the first exit edge.
+Exchange colors up to $i$ and remove the exit edge, which must be red.
+There remain sources $j,x$ in red and $0,i$ in blue. For fixed exit edge
+this map is injective. Reinsert that edge, recover the path from the
+symmetric difference, then undo the exchanges. The initial weight is
+$t$ times the image weight. Sum over exit edges and divide by the
+two even sums to get}
+{对 $x\ne0$，取 $\Omega$ 中以 $0,x$ 为源点的红边集，配以 $\Lambda$ 内的蓝色偶图。二者对称差的奇度顶点恰为 $0,x$。按只依赖于对称差的规则选取一条从 $0$ 到 $x$ 的简单路径。若路径完全在 $\Lambda$ 内，沿路径交换颜色。对称差不变，可恢复原路径，故此映射单射。权重不变，源点转到蓝图。否则记首次出界边为 $(i,j)$。沿路径换色到 $i$ 为止，再删去必为红色的出界边。红图剩下源点 $j,x$，蓝图剩下源点 $0,i$。给定出界边，此映射也为单射。将该边放回，由对称差找回路径，再反向换色即可。原权重为像的权重乘以 $t$。对出界边求和并除以两个偶图和，得到}
+\[
+ C_\Omega(0,x)\le\ind_{\{x\in\Lambda\}}C_\Lambda(0,x)+
+ t\!\!\sum_{\substack{i\in\Lambda,\ j\notin\Lambda\\i\sim j}}
+ C_\Lambda(0,i) C_\Omega(j,x).
+\]
+\bi{Read the first term as zero for $x\notin\Lambda$. For $x=0$
+it already equals one. Pass to the plane and sum over $x$.
+Translation invariance gives $\chi\le S_L+B_L\chi$, which proves
+\eqref{eq:finite-chi}. When $3t<1$ we can also remove a simple
+source path from a single graph. The residual graph is even, and
+given the path the map is injective. Bounding the number of paths
+of length $j\ge1$ by $4\cdot3^{j-1}$ and summing gives
+$\chi\le1+4t/(1-3t)$.}
+{当 $x\notin\Lambda$ 时第一项按零计。当 $x=0$ 时第一项已等于一。取平面极限并对 $x$ 求和，由平移不变性得 $\chi\le S_L+B_L\chi$，即式\eqref{eq:finite-chi}。若 $3t<1$，还可在单个图中删去一条连接源点的简单路径。剩余图为偶图，给定路径时映射单射。长度 $j\ge1$ 的路径数至多为 $4\cdot3^{j-1}$，求和得 $\chi\le1+4t/(1-3t)$。}
+\end{proof}

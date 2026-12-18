@@ -50,6 +50,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | axial | 52 | 14 |
 | sampling | 61 | 15 |
 | spectral | 81 | 15 |
+| uniform | 109 | 20 |
 
 ## Further checks by paper
 
@@ -118,6 +119,20 @@ python -B -m unittest discover -s scripts -p test_walks.py
 python -B -m unittest discover -s scripts -p test_spectrum.py
 ~~~
 
+### Plus boundaries and uniform approximation
+
+The cut test shows why a restriction on layer transitions is needed. Small rectangles check the corrected contraction. The two table conversions agree through degree 46 and the local recursion reconstructs 91 entries independently. Rational arithmetic checks three critical approximants. The noncritical order calculation gives sufficient orders only.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_cut.py"
+python -B -m unittest discover -s scripts -p "test_uniform.py"
+python -B scripts/local_table.py --n 6 --check
+python -B scripts/critical_signs.py
+python -B scripts/critical_series.py --modes 6 --field 0.01
+python -B scripts/field_filter.py --q 2/5
+python -B scripts/field_filter.py --q 3/5
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -126,6 +141,7 @@ python -B -m unittest discover -s scripts -p test_spectrum.py
 - [正交圆柱插值与固定温度矩](output/pdf/axial-zh.pdf)　13 项测试复核端点数据、传播模式、闭步计数及二十阶区间。1900 阶指通过不等式的充分阶数。
 - [随机外场与临界双层](output/pdf/sampling-zh.pdf)　八项测试覆盖随机位点、符号平均、双层与成对约束。含气体压强的严格界和依赖其闭式的条件估值分列。
 - [匹配根、反演多项式与谱矩](output/pdf/spectral-zh.pdf)　复算 46 阶反演表、23 阶整数主子式、路径证书与有向积分。外部二聚体数据仅核对至第 24 阶。
+- [正边界与全实场逼近](output/pdf/uniform-zh.pdf)　核验切口、双向收缩、临界近似式的响应符号和有理数表。充分阶数只作界的计算，双参数轮廓有额外前提。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

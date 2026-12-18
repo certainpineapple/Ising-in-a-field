@@ -1,0 +1,37 @@
+\section{\bi{From activity to spectral moments}{从活度到谱矩}}
+\bi{From here on $t=\tanh h$ and $x=1-t^2=4X/(1+X)^2$.
+Let $\mu$ be the limiting probability law of $C=\cos^2\theta$
+over the roots $e^{2\ii\theta}$ of the free-square activity polynomial,
+counted with multiplicities. Then}
+{以下 $t=\tanh h$、$x=1-t^2=4X/(1+X)^2$。把自由边界方格活度多项式的根记为
+$e^{2\ii\theta}$，按重数计。以 $\mu$ 表示 $C=\cos^2\theta$ 的极限概率分布。则}
+\begin{align}
+ a_n&=\int C^n\dd\mu=4^{-n}\left(\binom{2n}n-2\sum_{j=1}^n
+ \binom{2n}{n+j}d_j\right),\label{eq:trig-moments}\\
+ p&=2K+\log(2\cosh h)-\tfrac12\sum_{n\ge1}a_n x^n/n .\label{eq:quad-zero}
+\end{align}
+\bi{In fact $|1-Xe^{2\ii\theta}|^2=(1+X)^2(1-xC)$.
+The logarithm per spin thus gives the second formula for every
+subsequential limit with $h>0$. The first follows by expanding
+$\cos^{2n}\theta$ in harmonics, since the mean of $\cos(2j\theta)$
+tends to $-d_j$ by expanding the activity logarithm. Polynomial density
+gives uniqueness. In particular $\ell_n=a_n/\beta_n$ starts at one.}
+{事实上 $|1-Xe^{2\ii\theta}|^2=(1+X)^2(1-xC)$，故在 $h>0$ 时每点对数给出任意子列极限的第二式。
+展开活度对数知 $\cos(2j\theta)$ 的平均趋于 $-d_j$，再将 $\cos^{2n}\theta$ 展为谐波即得第一式。
+由多项式稠密性，极限唯一。特别地，$\ell_n=a_n/\beta_n$ 从一开始。}
+
+\bi{We use three coefficient inequalities proved in the companion
+paper \cite[Theorems 3.2, 4.1, 9.1]{PosLaw}. First, $\ell_n$ decreases
+to $M_0$ and $M=M_0+\sum_{m\ge1}(\ell_{m-1}-\ell_m)G_m(t)$, where
+$G_m(t)=t\sum_{j<m}\beta_j x^j$. Second, with $s=1-e^{-2K}$ we have}
+{使用配套论文\cite[定理 3.2、4.1、9.1]{PosLaw}证明的三组系数不等式。第一，$\ell_n$ 递减到 $M_0$，
+且 $M=M_0+\sum_{m\ge1}(\ell_{m-1}-\ell_m)G_m(t)$，其中 $G_m(t)=t\sum_{j<m}\beta_j x^j$。第二，令 $s=1-e^{-2K}$，有}
+\[
+ \ell_n=\sum_{r=0}^{4n}\binom{4n}r s^r(1-s)^{4n-r}\gamma_{n,r},\qquad
+ 0\le\gamma_{n,0}\le\cdots\le\gamma_{n,4n}\le1.
+\]
+\bi{The entries are rational. In particular $M$ is the mean of $\ell_N$ for
+$\Pr(N=n)=t\beta_n x^n$. Third, the expansion in $x$ of one minus the
+nearest-neighbor spin product mean has nonnegative coefficients.}
+{表项为有理数。特别地，当 $\Pr(N=n)=t\beta_n x^n$ 时，$M$ 是 $\ell_N$ 的期望。
+第三，一减去最近邻自旋乘积的均值后，所得函数的 $x$ 展开系数非负。}

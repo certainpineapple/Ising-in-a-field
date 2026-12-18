@@ -1,0 +1,139 @@
+\section{\bi{Corner minors and their leading terms}{角矩阵的子式及其首项}}\label{sec:cuts}
+\bi{A spatial cut can bound the rank of a tensor viewed as a matrix.
+The integration of cut bounds in \cite{ATG} motivates a related question
+for polynomial matrices. How much activity must a nonzero term of
+a minor use? Here we average over separating paths with uniform
+marginals on concentric layers. We then characterize equality by
+changing one site at a time.}
+{沿空间切口把张量展成矩阵，可以估计其秩。文献\cite{ATG}中对切割界取积分的思路引出一个多项式矩阵问题。一个子式中的非零项至少要使用多少次活度？这里对一族分隔路径取平均，使每层的边缘分布均匀。随后用逐点改变切口的方法刻画等号。}
+
+\subsection{\bi{An activity bound over any field}{任意底域上的活度界}}
+\bi{A corner occupies $[1,N]^2\cap\Z^2$. The rows and columns of
+$C_N$ are indexed by subsets $I,J\subseteq[1,N]$, specifying the
+occupied sites of the bottom row and left column, respectively.
+An inconsistency at $(1,1)$ gives zero. For consistent data sum over all
+interior bits. Each occupied site contributes its own indeterminate $x_v$.
+Allow additional factors in a field for each site and each nearest-neighbor
+edge, depending only on the bits it meets. Set}
+{角区域为 $[1,N]^2\cap\Z^2$。矩阵 $C_N$ 的行、列分别由底行和左列的占据点集 $I,J\subseteq[1,N]$ 标记。在 $(1,1)$ 不相容的元素取零。相容时对内部二元变量求和，每个占据点贡献独立变量 $x_v$。允许每点和每条最近邻键再乘以底域中的因子，仅依赖其接触的二元变量。令}
+\[
+ w_i=2i-1,\qquad e(I)=\sum_{i\in I}w_i,\qquad
+ E_{k,N}=\min_{|\mathcal F|=k}\sum_{I\in\mathcal F}e(I).
+\]
+\bi{Here $\mathcal F$ ranges over families of distinct subsets.
+Write $\mathfrak F_{k,N}$ for the minimizers and $E_k$ for the same
+minimum over finite subsets of all positive integers. For fixed $k$
+these minima and minimizers agree once $N$ is large, since only finitely
+many subsets have weight below any given threshold.}
+{其中 $\mathcal F$ 遍历由不同子集组成的族。记极小族全体为 $\mathfrak F_{k,N}$，再将取值范围扩大到正整数的全部有限子集，记相应极小值为 $E_k$。固定 $k$ 后，给定上界内只有有限多个子集，故 $N$ 充分大时两种极小值及极小族一致。}
+
+\begin{lemma}\label{lem:cut}
+\bi{Each monomial $\prod_v x_v^{m_v}$ with nonzero coefficient in a
+$k$-rowed minor of $C_N$ satisfies $\sum_v m_v\ge E_{k,N}$.
+At equality $m_v$ is constant on each layer $\max(v_1,v_2)=i$.}
+{若 $C_N$ 的某个 $k$ 阶子式含非零单项式 $\prod_v x_v^{m_v}$，则 $\sum_v m_v\ge E_{k,N}$。等号时 $m_v$ 在每一层 $\max(v_1,v_2)=i$ 上为常数。}
+\end{lemma}
+\begin{proof}
+\bi{Number the $w_i$ sites on layer $i$ by}
+{将第 $i$ 层的 $w_i$ 个点编号为}
+\[
+ v_i(a)=
+ \begin{cases}(i,a+1),&0\le a<i,\\
+ (2i-1-a,i),&i\le a\le 2i-2 .
+ \end{cases}
+\]
+\bi{Choose an index $a_i$ per layer and put $\delta_i=a_{i+1}-a_i$.
+We use only cuts satisfying}
+{各层选一个编号 $a_i$，记 $\delta_i=a_{i+1}-a_i$。只使用满足下列条件的切口}
+\[
+ 0\le\delta_i\le2,\qquad
+ a_i<i-1\ \Longrightarrow\ \delta_i\le1,\qquad
+ a_i>i-1\ \Longrightarrow\ \delta_i\ge1 .
+\]
+\bi{For a vertex of index $b$ on layer $i$ give it the signed
+offset $b-a_i$. A same-layer edge changes this by one.
+An outward edge either keeps $b$ and starts at $b\le i-1$,
+or increases $b$ by two and starts at $b\ge i-1$.
+In the first case, to pass from a positive to a negative offset
+would require $a_i=b-1<i-1$ and $\delta_i=2$.
+In the second, passing from negative to positive would require
+$a_i=b+1>i-1$ and $\delta_i=0$. Both are excluded. Thus the
+zero offsets separate the bottom from the left. The two extra
+conditions matter. With $N=3$ and $(a_1,a_2,a_3)=(0,2,2)$,
+the path $(2,1),(2,2),(2,3),(1,3)$ misses every selected site.}
+{给第 $i$ 层编号为 $b$ 的点赋偏移 $b-a_i$。同层键使偏移改变一。
+向外的键有两种。若编号不变，则起点 $b\le i-1$，偏移从正变负要求
+$a_i=b-1<i-1$ 且 $\delta_i=2$。若编号增加二，则起点 $b\ge i-1$，
+偏移从负变正要求 $a_i=b+1>i-1$ 且 $\delta_i=0$。两者均已排除，
+故偏移为零的点将底行与左列分开。附加条件确实有用。例如 $N=3$、
+$(a_1,a_2,a_3)=(0,2,2)$ 时，路径 $(2,1),(2,2),(2,3),(1,3)$ 避开了全部选点。}
+
+\bi{Given the bits on the cut, the sides
+factor. Use equality constraints at contacts with the bottom or left.
+Put the activity factors of the selected sites in a diagonal middle
+matrix. By Cauchy--Binet each contributing term uses $k$ distinct cut
+strings. The number of ones at position $i$ among the strings is
+$m_{v_i(a_i)}$. Consequently}
+{给定切口上的二元变量后两侧分解，与底行或左列相遇处加入相等约束。将切口各点的活度放入中间的对角矩阵。由 Cauchy--Binet 公式，每个有贡献的项必须使用 $k$ 个不同的切口位串。这些串在第 $i$ 位的一的个数恰为 $m_{v_i(a_i)}$。因此}
+\begin{equation}\label{eq:cut-cost}
+ \sum_{i=1}^N w_i m_{v_i(a_i)}\ge E_{k,N}.
+\end{equation}
+
+\bi{Start at $a_1=0$. At step $i$, use the conditional law of the second
+coordinate given the first in}
+{从 $a_1=0$ 出发。第 $i$ 步采用以下二元分布中给定第一坐标后第二坐标的条件分布}
+\[
+  (\lfloor w_i U\rfloor,\lfloor w_{i+1}U\rfloor),\qquad
+  U\ \bi{\text{uniform on }}{\text{均匀分布于 }} [0,1).
+\]
+\bi{Resample conditionally at every step. Since $w_{i+1}=w_i+2$,
+the increment is $\lfloor\{w_iU\}+2U\rfloor$ with braces denoting
+fractional part. If $a_i<i-1$ then $U<1/2$, so it is at most one.
+If $a_i>i-1$ then $U>1/2$, so it is at least one. Hence every draw
+satisfies the cut conditions. By induction each coordinate is uniform
+on its layer. The mean of the left side of \eqref{eq:cut-cost} is
+$\sum_v m_v$. At equality every cut of positive probability attains
+the minimum.}
+{每步按条件重新取样。因 $w_{i+1}=w_i+2$，增量等于
+$\lfloor\{w_iU\}+2U\rfloor$，其中花括号表示小数部分。
+当 $a_i<i-1$ 时 $U<1/2$，故增量至多为一。当 $a_i>i-1$ 时
+$U>1/2$，故增量至少为一。这样抽出的切口都满足所列条件。
+归纳可知每层的坐标均匀，故式\eqref{eq:cut-cost}左端期望等于
+$\sum_v m_v$。等号时，每条正概率切口都取得极小值。}
+
+\bi{To exploit equality, start with the bottom row. For
+$j=1,\ldots,N-1$ and, within that round, $i=N,N-1,\ldots,j+1$,
+move the site $(i,j)$ to $(i,j+1)$. This reaches the diagonal.
+Follow the reflected sequence in reverse order to the left column.
+Before the diagonal, each consecutive pair of indices is $(b,b)$
+or $(b,b+1)$ with $b\le i-1$ on layer $i$. Both have positive
+probability. The interval $[b/w_i,(b+1)/w_i)$ overlaps both
+corresponding intervals on layer $i+1$ in positive length, since
+$2b<w_i$. Reflection preserves the joint support by $U\mapsto1-U$.
+The Markov construction gives positive probability to every intermediate
+cut. Comparing consecutive equalities in \eqref{eq:cut-cost} equates
+the exponents before and after each single move. Each layer is traversed
+in full.}
+{为使用等号条件，从底行出发。依次取 $j=1,\ldots,N-1$，每轮内按 $i=N,N-1,\ldots,j+1$ 的次序把 $(i,j)$ 换到 $(i,j+1)$。到达对角线后，把反射所得序列倒序走到左列。到达对角线前，相邻层编号为 $(b,b)$ 或 $(b,b+1)$，其中第 $i$ 层满足 $b\le i-1$。两者概率均为正。因为 $2b<w_i$，区间 $[b/w_i,(b+1)/w_i)$ 与下一层对应的两个区间都有正长度的交集。由 $U\mapsto1-U$，反射保持联合分布的支撑。按条件转移的构造保证每条中间切口都有正概率。对相邻两条切口比较式\eqref{eq:cut-cost}的等式，就得到每次移动前后的指数相同。这样走遍了每一层。}
+\end{proof}
+
+\begin{lemma}\label{lem:odd-count}
+\[
+ E_k/k\ge 6(\log k)^2/\pi^2 .
+\]
+\end{lemma}
+\begin{proof}
+\bi{For $t>0$ apply Jensen's inequality to the $k$ lightest subsets,
+then include all subsets. The function $u\mapsto\log(1+e^{-u})$
+is convex, so its value at the midpoint of an interval is no larger
+than the interval average. Thus}
+{给定 $t>0$，先对权重最小的 $k$ 个子集用 Jensen 不等式，再纳入全部子集。函数 $u\mapsto\log(1+e^{-u})$ 为凸函数，区间中点的函数值不超过区间平均，故}
+\[
+ \log k-t E_k/k\le\sum_{i\ge1}\log(1+e^{-w_i t})
+ \le \frac1{2t}\int_0^\infty\log(1+e^{-u})\dd u=\frac{\pi^2}{24t}.
+\]
+\bi{Integrating the power series gives $\sum_{j\ge1}(-1)^{j-1}/j^2
+=\pi^2/12$ by the Basel sum. The integrated absolute values are summable.
+Maximize $(\log k)/t-\pi^2/(24t^2)$ over $1/t>0$. For $k=1$ take the limit.}
+{积分后得到 $\sum_{j\ge1}(-1)^{j-1}/j^2=\pi^2/12$，这里用了平方倒数和公式。各项绝对值的积分可和，故可逐项积分。对 $1/t>0$ 最大化 $(\log k)/t-\pi^2/(24t^2)$。当 $k=1$ 时取极限。}
+\end{proof}

@@ -1,0 +1,181 @@
+\section{\bi{Independent complex fields with plus boundary}{正边界下的独立复场}}\label{sec:pinning}
+\bi{Fix a noncritical $K>0$ and constants $a,C$ as in
+Theorem~\ref{thm:pin-clustering}. Choose an integer $r_0$ with}
+{固定非临界耦合 $K>0$，取定理\ref{thm:pin-clustering}中的 $a,C$。选择整数 $r_0$ 使}
+\begin{equation}\label{eq:pin-constants}
+ r_0\ge4/a,\qquad64Cr_0e^{-ar_0/2}\le1,\qquad
+ c=\frac1{64r_0},\quad A=\frac{24}{ac},\quad D=2+\frac{64C}{a^2}.
+\end{equation}
+\bi{The last three equalities define constants. Let $\Lambda$ be
+any nonempty finite subset of the plane, $n=|\Lambda|$, and fix
+all exterior spins to plus. Denote the partition function by
+$Z_\Lambda(H)$ and write $m_{\Lambda,i}=\partial_{H_i}\log Z_\Lambda$.
+The applied field $H_i$ excludes interactions with fixed neighbors.}
+{最后三个等式定义常数。取平面上任意非空有限点集 $\Lambda$，$n=|\Lambda|$，外部自旋全固定为正。记配分函数为 $Z_\Lambda(H)$，$m_{\Lambda,i}=\partial_{H_i}\log Z_\Lambda$。外加场 $H_i$ 不包括固定邻居贡献的相互作用。}
+
+\begin{theorem}\label{thm:pin-disk}
+\bi{For every nonnegative real vector $H$ and every complex
+vector $z$ with $\|z\|_\infty\le c/\sqrt n$,}
+{对任意非负实向量 $H$ 和满足 $\|z\|_\infty\le c/\sqrt n$ 的复向量 $z$，有}
+\[
+ Z_\Lambda(H+z)\ne0,\qquad
+ |m_{\Lambda,i}(H+z)|<2\quad(i\in\Lambda).
+\]
+\end{theorem}
+\begin{proof}
+\textbf{\bi{A numerator with positive coefficients.}{系数非负的分子。}}
+\bi{For $i\in\Omega\subseteq\Lambda$ restrict the field to
+$\Omega$ in the smaller partition function. Put}
+{取 $i\in\Omega\subseteq\Lambda$，在小区域使用场的限制。令}
+\[
+ E_i=(\partial_{H_i}Z_\Omega)Z_\Lambda
+                    -Z_\Omega(\partial_{H_i}Z_\Lambda).
+\]
+\bi{We show that $E_i$ is a sum of exponentials of linear forms
+in the fields with nonnegative coefficients. Extend the first
+configuration outside $\Omega$ by fixed plus spins, including
+interactions of two fixed spins as an overall positive constant.
+No fields are applied to these added spins. Group pairs of
+configurations by their set of disagreements and the common spins
+at all agreements. Within one group the field exponential is
+constant, since disagreements inside $\Omega$ have sum zero and
+outside $\Omega$ both spins are determined. Across an edge between
+the two sets the interaction terms cancel. On disagreements the
+first spins have coupling $2K$, zero applied field, and fixed
+positive spins at disagreements outside $\Omega$. The insertion
+is zero at agreement and twice the first spin at disagreement.
+Its average in this last ferromagnet is nonnegative by field
+monotonicity from zero. Removing the overall constant proves the
+claim, even if some disagreement components have no pinned site.}
+{先证 $E_i$ 是场的线性形式的指数函数的非负线性组合。把第一份构型在 $\Omega$ 外补成固定正自旋，两个固定自旋间的相互作用只给出整体正常数。补入的点不加场。按两份构型的分歧点集和一致点的共同自旋分组。每组的场指数相同，因为在 $\Omega$ 内的分歧点自旋和为零，在 $\Omega$ 外两份自旋均已确定。连接分歧点与一致点的键在两份中的相互作用抵消。分歧点上第一份自旋的耦合为 $2K$，外加场为零，且 $\Omega$ 外的分歧点在第一份中固定为正。插入项在一致点为零，在分歧点为第一份自旋的两倍。由从零场开始的场单调性，其在此铁磁系统中的平均非负。去掉整体常数即得结论，允许部分分歧分量上没有钉点。}
+
+\bi{Each linear form has coefficient one-norm at most
+$n+|\Omega|$. The triangle inequality therefore gives, for all
+real $H$ and complex $z$,}
+{每个线性形式的系数绝对值之和至多为 $n+|\Omega|$。由三角不等式，对任意实 $H$ 和复 $z$ 有}
+\begin{equation}\label{eq:pin-numerator}
+ |E_i(H+z)|\le e^{(n+|\Omega|)\|z\|_\infty} E_i(H).
+\end{equation}
+
+\paragraph{\bi{Real comparison.}{实场比较。}}
+\bi{Take $\Omega=\{j\in\Lambda:\|j-i\|_\infty<r\}$ for an
+integer $r\ge1$. Pin the sites of $\Lambda$ at distance $r$ one
+at a time to plus. The change in the mean of $\sigma_i$ on
+pinning $j$ is $U(i,j)/(1+m_j)$, by conditioning with the
+indicator $(1+\sigma_j)/2$. For $H\ge0$ the current $m_j$ is
+nonnegative and the current covariance is bounded by
+\eqref{eq:pin-real}. The last pin separates the interior. There
+are at most $8r$ sites on the shell, so}
+{整数 $r\ge1$ 时令 $\Omega=\{j\in\Lambda:\|j-i\|_\infty<r\}$。将 $\Lambda$ 内距离 $r$ 的点依次钉为正。用指示函数 $(1+\sigma_j)/2$ 取条件期望可知，每钉住一点 $j$，点 $i$ 的均值增加 $U(i,j)/(1+m_j)$。在 $H\ge0$ 时，当前的 $m_j$ 非负，当前协方差受式\eqref{eq:pin-real}控制。最后一次钉点后内外分离。这一圈上至多有 $8r$ 个点，故}
+\begin{equation}\label{eq:pin-difference}
+ 0\le m_{\Omega,i}(H)-m_{\Lambda,i}(H)\le8Cr e^{-ar}.
+\end{equation}
+
+\paragraph{\bi{Induction in the volume.}{按体积归纳。}}
+\bi{Put $s=\sqrt n$. If $s<8r_0$, the relative change of any
+configuration weight has modulus at most $e^{cs}-1<1/4$.
+The denominator has modulus at least $3Z_\Lambda(H)/4$
+and the numerator at most $5Z_\Lambda(H)/4$. Now let $s\ge8r_0$
+and suppose the result holds on all smaller sets. Follow
+$H+t z$ for real $0\le t\le1$ up to a first failure. Before failure,
+integrating the real part of the logarithmic derivative gives}
+{令 $s=\sqrt n$。若 $s<8r_0$，每个构型的权重相对变化的模至多为 $e^{cs}-1<1/4$。分母模至少为 $3Z_\Lambda(H)/4$，分子模至多为 $5Z_\Lambda(H)/4$。现设 $s\ge8r_0$，且对全部更小的点集结论都成立。沿实参数 $0\le t\le1$ 的线段 $H+t z$ 行进到首次失效时刻。在失效之前对对数导数的实部积分得}
+\begin{equation}\label{eq:pin-den}
+ |Z_\Lambda(H+t z)|\ge Z_\Lambda(H)e^{-2n\|z\|_\infty}.
+\end{equation}
+\bi{By continuity a first failure must therefore have
+$|m_{\Lambda,i}|=2$ for some $i$. With $r=\lfloor s/8\rfloor$
+form $\Omega$ at this site as above. Then $r\ge r_0$ and
+$|\Omega|\le(2r-1)^2\le n/16$. By induction
+$m_{\Omega,i}(H+t z)$ is analytic and bounded in modulus by two
+on $|t|\le4$ for complex $t$. At zero its modulus is at most one.
+Apply Schwarz's lemma on the radius-four disk to the difference
+from the central value divided by three. For $|t|\le1$ this gives
+$|m_{\Omega,i}(H+t z)|\le1+3/4$.}
+{由连续性，首次失效只能是某个点 $i$ 处 $|m_{\Lambda,i}|=2$。取 $r=\lfloor s/8\rfloor$，在此点按上法构造 $\Omega$。有 $r\ge r_0$ 且 $|\Omega|\le(2r-1)^2\le n/16$。由归纳假设，$m_{\Omega,i}(H+t z)$ 在复参数 $|t|\le4$ 上解析且模小于二。在零点其模不超过一。在半径四的圆盘上对减去中心值后再除以三的函数使用 Schwarz 引理。当 $|t|\le1$ 时得 $|m_{\Omega,i}(H+t z)|\le1+3/4$。}
+
+\bi{Apply \eqref{eq:pin-den} also to $\Omega$. Dividing
+\eqref{eq:pin-numerator} by the two lower bounds and using
+\eqref{eq:pin-difference}, up to and including the alleged first
+failure the modulus of the difference of the means is at most}
+{也对 $\Omega$ 应用式\eqref{eq:pin-den}。将式\eqref{eq:pin-numerator}除以两个分母下界并用式\eqref{eq:pin-difference}，直到假设的首次失效时刻并包括该时刻，两个均值之差的模至多为}
+\[
+ 8Cr\exp(-ar+3(n+|\Omega|)c/s)\le 8Cr e^{-ar/2}\le1/8 .
+\]
+\bi{Indeed $3(n+|\Omega|)c/s\le4cs\le64cr\le ar/2$
+by $s<8(r+1)$ and \eqref{eq:pin-constants}, and
+$r e^{-ar/2}$ decreases for $r\ge r_0$. Since $1+3/4+1/8<2$
+there can be no first failure. This works on every radial segment
+including its endpoint.}
+{事实上由 $s<8(r+1)$ 和式\eqref{eq:pin-constants}有 $3(n+|\Omega|)c/s\le4cs\le64cr\le ar/2$，且 $r e^{-ar/2}$ 在 $r\ge r_0$ 时递减。因为 $1+3/4+1/8<2$，首次失效不可能发生。对包括端点的每条径向线段论证均成立。}
+\end{proof}
+
+\begin{theorem}\label{thm:pin-Gevrey}
+\bi{With the same hypotheses, every direction $v\in\mathbb C^\Lambda$
+of norm $\|v\|_\infty\le1$ and integer $k\ge0$ satisfies}
+{在同样假设下，对任意 $\|v\|_\infty\le1$ 的复方向 $v\in\mathbb C^\Lambda$ 和整数 $k\ge0$，有}
+\begin{equation}\label{eq:pin-Gevrey}
+ \left|\left.\frac{\dd^k}{\dd t^k}m_{\Lambda,i}(H+tv)
+               \right|_{t=0}\right|\le D A^k(k!)^2 .
+\end{equation}
+\bi{The bound also holds for derivatives in $h$ of $M(K,h)$
+on $[0,\infty)$, and in $X$ of $\mathcal M(X)=M(K,-\tfrac12\log X)$
+on $[0,1]$, with $\mathcal M(0)=1$. Endpoint derivatives are
+one-sided. For uniform fields write $[h^j]$ for the right derivative
+of order $j$ at zero divided by $j!$. If $\Lambda$ contains the
+full radius-$R$ square about $i$, then}
+{同一上界也适用于 $M(K,h)$ 在 $[0,\infty)$ 上对 $h$ 的导数和 $\mathcal M(X)=M(K,-\tfrac12\log X)$ 在 $[0,1]$ 上对 $X$ 的导数，取 $\mathcal M(0)=1$。端点导数均取单侧。均匀场下记 $[h^j]$ 为零点 $j$ 阶右导数除以 $j!$。若 $\Lambda$ 包含以 $i$ 为中心的完整半径 $R$ 方盒，则}
+\begin{equation}\label{eq:pin-local}
+ |[h^j](m_{\Lambda,i}-M)|\le
+ 16C(3/c)^j\sum_{r>R} r^{j+1}e^{-ar/2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Intersect $\Lambda$ with the closed radius-$r$ square about
+$i$, calling the intersection $\Lambda_r$. Telescope the mean
+from $r=0$ with differences $D_r=m_{\Lambda_r,i}-m_{\Lambda_{r-1},i}$
+for $r\ge1$. For $|t|\le c/(3r)$ both means are analytic at $H+tv$
+by Theorem~\ref{thm:pin-disk}, since $2r+1\le3r$. The two volumes
+sum to at most $8r^2+2$. The comparison
+\eqref{eq:pin-numerator}--\eqref{eq:pin-den} gives}
+{将 $\Lambda$ 与以 $i$ 为中心的半径 $r$ 闭方盒相交，记交集为 $\Lambda_r$。从 $r=0$ 起将均值展开为相邻差的和，其中 $r\ge1$ 时 $D_r=m_{\Lambda_r,i}-m_{\Lambda_{r-1},i}$。当 $|t|\le c/(3r)$，因 $2r+1\le3r$，定理\ref{thm:pin-disk}给出两个均值在 $H+tv$ 处都解析。两个体积之和至多为 $8r^2+2$。由式\eqref{eq:pin-numerator}至式\eqref{eq:pin-den}的比较可得}
+\begin{equation}\label{eq:pin-shell}
+ |D_r(H+tv)|\le8Cr\exp\left(-ar+(8r^2+2)c/r\right)
+                \le8Cr e^{-ar/2}.
+\end{equation}
+\bi{The last inequality uses $10c\le a/2$. The center alone
+has modulus below two for $|t|\le c$. Cauchy's estimate applied to
+each term bounds the order-$k$ derivative divided by $k!$ by}
+{末步用 $10c\le a/2$。仅取中心点时在 $|t|\le c$ 上模小于二。逐项使用 Cauchy 估计，$k$ 阶导数除以 $k!$ 后的上界为}
+\begin{equation}\label{eq:pin-sum-der}
+ (3/c)^k\left(2+8C\sum_{r\ge1}r^{k+1}e^{-ar/2}\right)
+ \le(3/c)^k\left(2+8C e^{a/2}(k+1)!(2/a)^{k+2}\right).
+\end{equation}
+\bi{Integrate $u^{k+1}e^{-au/2}$ over $[r,r+1]$ for the last
+comparison, then integrate over the whole half-line. Since
+$e^{a/2}<2$ and $(k+1)!\le2^k k!$, the right side is at most
+$D(12/(ac))^k k!$. The shell series and each derivative series
+converge absolutely and uniformly for all real uniform fields
+$h\ge0$, including at zero. The infinite sum is the plus-state
+mean by Lemma~\ref{lem:pin-real}. The coefficients through radius
+$R$ agree term by term for any domain containing that square.
+Bounding both tails proves \eqref{eq:pin-local}, also valid at
+any nonnegative base field with the same derivative convention.}
+{末步对 $u^{k+1}e^{-au/2}$ 在 $[r,r+1]$ 上积分比较，再将积分放大到整个正半轴。由 $e^{a/2}<2$ 和 $(k+1)!\le2^k k!$，右侧至多为 $D(12/(ac))^k k!$。对所有均匀实场 $h\ge0$，包括零场，各圈的差和各阶导数级数都一致绝对收敛。由引理\ref{lem:pin-real}，无穷和等于正相磁化。若区域包含半径 $R$ 的方盒，则到这一半径的各项完全一致。分别控制两个尾和得到式\eqref{eq:pin-local}。在任意非负基准场处按同样约定取导数，此界仍成立。}
+
+\bi{For $1/2\le X\le1$ and $|u|\le c/(6r)$ the change of field
+is $-\frac12\log(1+u/X)$, of modulus at most $2|u|$ by the
+logarithm series. Apply the same argument to the composed
+finite functions, replacing $3/c$ by $6/c$ in
+\eqref{eq:pin-sum-der} and using radius $c/6$ for the center.
+This gives $A=24/(ac)$. For $0\le X\le1/2$ the expansion
+$\mathcal M(X)=1-2\sum_{j\ge1}d_j X^j$ with $|d_j|\le1$ from
+Proposition~\ref{prop:plane} bounds the modulus by seven on
+$|X|\le3/4$. Cauchy's estimate at radius $1/4$ suffices.}
+{当 $1/2\le X\le1$、$|u|\le c/(6r)$ 时，场的变化量为 $-\frac12\log(1+u/X)$。由对数级数知其模至多为 $2|u|$。对复合后的有限函数重复以上论证，将式\eqref{eq:pin-sum-der}中的 $3/c$ 换成 $6/c$，中心项用半径 $c/6$，即得 $A=24/(ac)$。对 $0\le X\le1/2$，由命题\ref{prop:plane}的展开 $\mathcal M(X)=1-2\sum_{j\ge1}d_j X^j$ 及 $|d_j|\le1$，在 $|X|\le3/4$ 上模至多为七。在半径 $1/4$ 上作 Cauchy 估计即可。}
+\end{proof}
+
+\bi{This is a Gevrey bound of order two. It permits divergence
+of the Taylor series at zero field. For the low-temperature
+nonanalyticity theorem of Isakov see \cite[Section 3.10.9]{FVbook}.}
+{这是二阶 Gevrey 上界，允许零场 Taylor 级数发散。关于 Isakov 的低温非解析性定理，见文献\cite[第 3.10.9 节]{FVbook}。}

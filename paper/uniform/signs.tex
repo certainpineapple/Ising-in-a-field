@@ -1,0 +1,106 @@
+\section{\bi{Sign certificate for the direct critical curve}{临界磁化曲线的符号证书}}\label{app:critical-field}
+\bi{Here are the rational interval calculations for
+Proposition~\ref{prop:critical-field-signs}. All three tests start
+from the pressure polynomials, so evaluation of the inverse series
+is available as a separate check.}
+{下面给出命题\ref{prop:critical-field-signs}的有理区间计算。三项检验均从压强多项式出发，另可用反演级数交叉核对。}
+
+\paragraph{\bi{Data intervals.}{输入区间。}}
+\bi{Apply Appendix~\ref{app:critical} at 175 bits to
+enclose $J_0=\exp(p_0-2K_c)$ and $\sqrt2\in[r,t_*]$.
+Compute $S=2\log(2/J_0)$ with the logarithm bounds at 160 bits.
+Evaluate \eqref{eq:trig-moments} exactly at $Y=3-2r$,
+and pad $a_j$ on each side by $16j^2(t_*-r)$. To justify this
+allowance, the polynomial $a_j(Y)$ has degree at most $2j$ by
+the pressure degree bound, and $0\le a_j\le1$ for $0\le Y\le1$
+by its moment representation and continuity.}
+{在附录\ref{app:critical}中取 175 位二进制精度，围住 $J_0=\exp(p_0-2K_c)$ 和 $\sqrt2\in[r,t_*]$。用 160 位二进制的对数界计算 $S=2\log(2/J_0)$。在 $Y=3-2r$ 精确计算式\eqref{eq:trig-moments}，将 $a_j$ 向两侧各扩大 $16j^2(t_*-r)$。这个误差量可由多项式的性质说明。压强次数界给出 $a_j(Y)$ 的次数至多为 $2j$，矩表示及连续性给出 $0\le Y\le1$ 上 $0\le a_j\le1$。}
+
+\bi{Indeed, a polynomial $P$ of degree at most $d\ge1$, bounded
+by one in absolute value on $[-1,1]$, satisfies $|P'(1)|\le d^2$.
+Interpolate at $u_i=\cos(i\pi/d)$ for $0\le i\le d$.
+The derivative at one of the $i$th Lagrange polynomial has
+sign $(-1)^i$. For $i>0$ this follows by removing the factor
+$u-1$ in the numerator, and for $i=0$ the derivative is
+$\sum_{i>0}(1-u_i)^{-1}$. The sum of the absolute derivatives
+is therefore $T_d'(1)=d^2$, since $T_d(\cos v)=\cos(dv)$
+interpolates the alternating signs. Reflection handles the
+left endpoint. At each point of $[0,1]$ choose the longer of the
+two adjacent subintervals ending there. Rescaling $2a_j-1$ from
+that interval of length $\ell\ge1/2$ gives
+$|a_j'|\le(2j)^2/\ell\le8j^2$. This proves the stated allowance,
+including the constant case $j=0$.}
+{事实上，若次数至多 $d\ge1$ 的多项式 $P$ 在 $[-1,1]$ 上绝对值至多为一，则 $|P'(1)|\le d^2$。在 $u_i=\cos(i\pi/d)$，$0\le i\le d$ 处作插值。第 $i$ 个拉格朗日基多项式在一处的导数符号为 $(-1)^i$。对 $i>0$，将分子中的 $u-1$ 因子去掉即可看出。对 $i=0$，导数为 $\sum_{i>0}(1-u_i)^{-1}$。故这些导数的绝对值之和为 $T_d'(1)=d^2$，因为 $T_d(\cos v)=\cos(dv)$ 插值了交替符号。左端点可由反射处理。在 $[0,1]$ 每一点，选它分出的两个子区间中较长者。将 $2a_j-1$ 从该长 $\ell\ge1/2$ 的区间缩放到标准区间，得到 $|a_j'|\le(2j)^2/\ell\le8j^2$。于是得到所取误差量，常数情形 $j=0$ 也成立。}
+
+\paragraph{\bi{Integral and linear system.}{积分与线性方程组。}}
+\bi{Put $v=(15/16)^{15}$, $x_*=1-v$ and $D=310$.
+Split \eqref{eq:critical-integral} at $x_*$, expanding the first
+piece at zero and the second in $1-y$. This gives}
+{置 $v=(15/16)^{15}$、$x_*=1-v$、$D=310$。在 $x_*$ 处分割式\eqref{eq:critical-integral}，前段在零点展开，后段按 $1-y$ 展开，得到}
+\begin{align*}
+ I_s(1)&=\sum_{j=1}^D\frac{c_j(s)x_*^j}{j}
+ +v^{1-s}\sum_{j=0}^{D-1}\frac{v^j}{j+1-s}
+ -\sum_{j=1}^D\frac{v^j}{j}+\delta,\\
+ |\delta|&\le\frac1D\left(\frac{x_*^{D+1}}v+\frac{2v^D}{x_*}\right).
+\end{align*}
+\bi{The three remainders are bounded by geometric tails, using
+$|c_j(s)|\le1$ for $|s|<1$, $D+1-s>D$ and $v^{1-s}<1$.
+All powers of $v$ here are rational since $15s$ is integral.}
+{因 $|s|<1$ 时 $|c_j(s)|\le1$，又有 $D+1-s>D$ 和 $v^{1-s}<1$，三项余量均可用几何尾和控制。由于 $15s$ 为整数，此处 $v$ 的幂均为有理数。}
+
+\bi{Round intervals outwards to multiples of $2^{-155}$ after
+initial enclosure and after subtraction, multiplication or
+division. In each alternating difference choose lower endpoints
+for positive terms and upper endpoints for negative terms for
+the lower bound, and reverse these choices for the upper bound.
+In \eqref{eq:critical-field-system} process rows in the displayed
+order. At step $i$ check that entry $(i,i)$ excludes zero, divide
+the entire pivot row by that interval and subtract its multiples
+from the other rows, using their column $i$ entries as multipliers.
+For division use the reciprocal interval with endpoints reversed.
+Induction on these interval operations encloses every entry of
+the exact elimination, proving nonsingularity when all pivots
+pass. For $0\le j<m$, check
+$(2j+1)\inf a_j>2(j+1)\sup a_{j+1}$. For the tail take}
+{作初始包围以及每次相减、相乘或相除后，均向外舍入到 $2^{-155}$ 的整数倍。求交替差分的下界时，正项取下端点、负项取上端点，上界反之。按式\eqref{eq:critical-field-system}列出的行序消元。第 $i$ 步检查第 $(i,i)$ 个区间不含零，将主元行整体除以该区间，再从其余行减去主元行的倍数，倍数取各行第 $i$ 列的元素。除法用两端点倒序取倒数。逐步归纳可知，精确消元的每个元素都被相应区间包围，故主元检验全部通过即可断定非奇异。对 $0\le j<m$，检查 $(2j+1)\inf a_j>2(j+1)\sup a_{j+1}$。对尾部则取}
+\[
+ b_k=(1-2s_0)\inf C_0-\sum_{i>0}|1-2s_i|
+                    \max\{|\inf C_i|,|\sup C_i|\}.
+\]
+\bi{The resulting bounds at $N=46$ are reproduced by
+\texttt{critical\_signs.py}. The middle columns enclose the
+amplitude of the approximant, $L_0=C_0$.}
+{由 \texttt{critical\_signs.py} 复算的 $N=46$ 界如下。中间两列围住近似式的振幅 $L_0=C_0$。}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $m$ & \bi{lower}{下界} $C_0$ & \bi{upper}{上界} $C_0$ & \bi{lower}{下界} $b_k$\\
+\midrule
+2&46&1.059181370670699830&1.059181370670699831&0.0689403862\\
+4&44&1.058980483400580898&1.058980483400580899&0.0676088792\\
+6&42&1.058986790146650486&1.058986790146650487&0.0671047412\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{\bi{Numerical comparison.}{数值比较。}}
+\bi{The separate evaluator \texttt{critical\_series.py} uses the
+inverse polynomials. Near $h=0$ it avoids subtracting two pressures
+by evaluating}
+{独立求值程序 \texttt{critical\_series.py} 使用反演多项式。在 $h=0$ 附近采用下式以免两个压强直接相减，}
+\[
+ 2(\widehat p-p_0)=-\log x+
+ \sum_i L_i\big(I_{s_i}(1)-I_{s_i}(x)\big)
+ +\sum_{j=1}^{m-1}P_j(1-x^j)/j .
+\]
+\bi{For $x\ge1/2$ the integral difference is
+$\log x+\sum_{j\ge0}(1-x)^{j+1-s}/(j+1-s)$ by the same substitution.
+For $k=6$ the amplitudes at $N=16,32,46$ are approximately
+$1.0589996335$, $1.0589887520$ and $1.0589867901$.
+At $N=46$ and $h=0.01$ we obtain $\widehat M\simeq0.7780372011$,
+$\widehat\chi\simeq5.0960166561$ and
+$\widehat p-p_0\simeq0.0072984202$. The lattice amplitude in
+\cite[Table~8]{CH} provides a numerical comparison.
+Neither the variation with $N$ nor the intervals in the table
+give a bound for the true amplitude $B$.}
+{当 $x\ge1/2$ 时，同一代换给出积分差 $\log x+\sum_{j\ge0}(1-x)^{j+1-s}/(j+1-s)$。取 $k=6$，$N=16,32,46$ 三阶的振幅近似为 $1.0589996335$、$1.0589887520$ 和 $1.0589867901$。当 $N=46$、$h=0.01$ 时，得到 $\widehat M\simeq0.7780372011$、$\widehat\chi\simeq5.0960166561$ 和 $\widehat p-p_0\simeq0.0072984202$。文献\cite[表~8]{CH}的晶格振幅可供数值对照。随 $N$ 的变化以及表中的区间都不能给出真实振幅 $B$ 的误差界。}

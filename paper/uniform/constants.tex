@@ -1,0 +1,44 @@
+\appendix
+\section{\bi{Enclosing the critical pressure}{临界压强的区间计算}}\label{app:critical}
+\bi{At $K_c$, $Y=3-2\sqrt2$ and $w=1$ in \eqref{eq:onsager}.
+To derive a rapidly convergent evaluation, write
+$\mathcal C=\int_0^1(-\log x)/(1+x^2)\dd x$.
+Integration by parts gives
+$\binom{2j}j/4^j=(2/\pi)\int_0^{\pi/2}\sin^{2j}u\dd u$.
+The series $\sum_{j\ge1}4^{-j}\binom{2j}j z^j/j$ equals
+$2\log(2/(1+\sqrt{1-z}))$ by differentiating and using the binomial
+series, then matching values at zero. Applying this to one binomial
+factor and integrating the other, by monotone convergence, gives}
+{在 $K_c$ 处，$Y=3-2\sqrt2$，式\eqref{eq:onsager}中 $w=1$。为快速求值，记 $\mathcal C=\int_0^1(-\log x)/(1+x^2)\dd x$。分部积分给出 $\binom{2j}j/4^j=(2/\pi)\int_0^{\pi/2}\sin^{2j}u\dd u$。级数 $\sum_{j\ge1}4^{-j}\binom{2j}j z^j/j$ 等于 $2\log(2/(1+\sqrt{1-z}))$，这是求导后使用二项级数并比较零点处的值得到的。对一个二项因子使用此式，对另一个积分，由单调收敛得}
+\[
+ \sum_{j\ge1}\frac{\binom{2j}j^2}{4j\,16^j}
+ =\frac1\pi\int_0^{\pi/2}\log\frac2{1+\cos u}\dd u
+ =-\frac4\pi\int_0^{\pi/4}\log\cos u\dd u
+ =\log 2-\frac{2\mathcal C}\pi .
+\]
+\bi{For the last equality, on $[0,\pi/4]$ the integral of
+$\log\cos u-\log\sin u$ is $\mathcal C$ by $x=\tan u$, while the
+integral of their sum is $-(\pi/2)\log2$ by the double-angle identity.
+Indeed $I=\int_0^{\pi/2}\log\sin u\dd u$ equals the integral of
+$\log\cos u$ there, so $2I=I-(\pi/2)\log2$. Hence}
+{最后一步中，在 $[0,\pi/4]$ 上以 $x=\tan u$ 代换，得 $\log\cos u-\log\sin u$ 的积分为 $\mathcal C$。两者之和的积分由倍角公式为 $-(\pi/2)\log2$。事实上 $I=\int_0^{\pi/2}\log\sin u\dd u$ 等于同区间上 $\log\cos u$ 的积分，故 $2I=I-(\pi/2)\log2$。因此}
+\begin{equation}\label{eq:critical-J}
+ J_0=(2-\sqrt2)\exp(2\mathcal C/\pi).
+\end{equation}
+
+\bi{To bound $\mathcal C$, expand $(1+x^2)^{-1}$ as a geometric
+series in $(1-x^2)/2$ with prefactor $1/2$. The integrated remainder
+after $n$ terms is at most $2^{-n}$ since $\int_0^1-\log x\dd x=1$.
+Starting with $c_j=1/(2j+1)^2=\int_0^1 x^{2j}(-\log x)\dd x$,
+replacing each row by $c_j-c_{j+1}$ inserts a factor $1-x^2$.
+Use the initial terms of these rows times $2^{-j-1}$ at step $j$.
+For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$, verified by applying
+the tangent addition formula to one quarter of this expression in
+$(0,\pi/2)$. Sum $2l$ alternating terms for the lower bound and one
+more for the upper. The program uses $n=185$, $l=31,16$ respectively
+and rounds outward to multiples of $2^{-175}$. The argument of the
+exponential is checked to lie in $(0,1)$. After degree $n$ its
+remainder is bounded by twice the next term by the ratio test. For
+$\sqrt2$ take the integer square root of $2^{351}$ divided by $2^{175}$
+and add one rounding unit for the upper endpoint.}
+{求 $\mathcal C$ 时，将 $(1+x^2)^{-1}$ 展成以 $(1-x^2)/2$ 为公比、首项为 $1/2$ 的等比级数。因 $\int_0^1-\log x\dd x=1$，取 $n$ 项后积分余项至多为 $2^{-n}$。从 $c_j=1/(2j+1)^2=\int_0^1 x^{2j}(-\log x)\dd x$ 开始，每次换成相邻差 $c_j-c_{j+1}$，即乘入一个 $1-x^2$ 因子。在第 $j$ 步取该行首项乘以 $2^{-j-1}$。对 $\pi$ 使用 $16\arctan(1/5)-4\arctan(1/239)$，对其四分之一在 $(0,\pi/2)$ 内用正切加法公式即可验证。取交错级数的 $2l$ 项为下界，多取一项为上界。程序取 $n=185$，两个反正切分别用 $l=31,16$，向外舍入到 $2^{-175}$ 的倍数。检查指数的自变量落在 $(0,1)$，到 $n$ 次后的余项由比值界不超过首个漏项的两倍。对 $\sqrt2$，取 $2^{351}$ 的整数平方根除以 $2^{175}$，上端再加一个舍入单位。}
