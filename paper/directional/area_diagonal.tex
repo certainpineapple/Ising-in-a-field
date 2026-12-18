@@ -1,0 +1,124 @@
+\section{\bi{The first correction after identifying the couplings}{合并耦合方向后的第一项修正}}\label{sec:area-diagonal}
+\bi{Use $m=2r+\epsilon$, $\epsilon\in\{0,1\}$, where $r$
+is an integer in this section. Set}
+{本节取 $m=2r+\epsilon$，$\epsilon\in\{0,1\}$，其中 $r$ 为整数。置}
+\begin{align}
+ S_m&=\lfloor m^2/4\rfloor,\qquad L_m(X)=[u^m]\Psi(X,u,u),\qquad
+ G_m(x)=x^{S_m} L_m(1/x),\notag\\
+ \Theta_\epsilon(x)&=\sum_{j\in\mathbb Z}x^{j(j+\epsilon)},\qquad
+ \mathcal A_\epsilon(x)=P(x)\Theta_\epsilon(x).
+ \label{eq:area-diag-def}
+\end{align}
+\bi{Here $x$ is the variable of the reversed polynomial.
+Indeed $\deg L_m\le S_m$ since $ab\le S_m$ for $a+b=m$.
+Luo and Tian \cite[eqs.~(29)--(34)]{LuoTian} obtain
+$G_{2r}\equiv\mathcal A_0\bmod x^r$. For weighted polygons at
+fixed perimeter, see Prellberg and Owczarek
+\cite[Corollary 2.3]{PrellbergOwczarek}. The logarithm of the
+partition polynomial includes multiple returns, which contribute
+to the last coefficient below.}
+{这里 $x$ 为倒序多项式的变量。因 $a+b=m$ 时 $ab\le S_m$，确有 $\deg L_m\le S_m$。Luo 与 Tian \cite[式 (29)--(34)]{LuoTian} 得到 $G_{2r}\equiv\mathcal A_0\bmod x^r$。固定周长的加权多边形问题见 Prellberg 与 Owczarek \cite[推论 2.3]{PrellbergOwczarek}。配分多项式的对数包含多次回返，它们对下式最后一个系数有贡献。}
+
+\begin{theorem}\label{thm:area-diag}
+\bi{For $m\ge4$ one has}
+{对 $m\ge4$ 有}
+\begin{align}
+ G_m(x)&\equiv\mathcal A_\epsilon(x)
+   -2x^r\left(m+1+\frac{4x}{1-x}\right)\mathcal A_{1-\epsilon}(x)
+   \notag\\
+ &\hspace{16mm}-(1+\epsilon)B(r,r+\epsilon)x^{m-2}
+           \pmod{x^{m-1}} .\label{eq:area-diag}
+\end{align}
+\bi{The subtracted multiple of $x^{m-2}$ is $9/2$ at $m=4$,
+$24$ at $m=5$ and $(1+\epsilon)(r+1)(r+1+\epsilon)$ for
+$m\ge6$. Directly $L_2=X$, $L_3=2X^2$.}
+{在 $x^{m-2}$ 处减去的系数，$m=4$ 时为 $9/2$，$m=5$ 时为 $24$，$m\ge6$ 时为 $(1+\epsilon)(r+1)(r+1+\epsilon)$。直接有 $L_2=X$、$L_3=2X^2$。}
+\end{theorem}
+\begin{proof}
+\bi{At degree $0\le k\le m-2$ sum
+\eqref{eq:area} with $a=r-j$, $b=r+\epsilon+j$,
+$L=k-j(j+\epsilon)$. All $L\ge0$ have $a,b\ge1$, since
+$ab=S_m-k+L>0$. Moreover}
+{对 $0\le k\le m-2$，在式\eqref{eq:area}中取 $a=r-j$、$b=r+\epsilon+j$、$L=k-j(j+\epsilon)$ 求和。所有 $L\ge0$ 的项均有 $a,b\ge1$，因为 $ab=S_m-k+L>0$。并且}
+\[
+ 2a-L\ge 2-\epsilon+j(j+\epsilon)-2j\ge1 .
+\]
+\bi{The last inequality follows by minimizing over integers,
+and replacing $j$ by $-j-\epsilon$ gives $2b-L\ge1$.
+If $a=1$ or $b=1$, only $L=0,1$ can be needed. For example
+$V_1=1$ and $V_b-P$ starts in degree at least $b$, so this
+formula gives the correct straight segments without a boundary
+term. In general}
+{末式由在整数上求最小值得到，以 $-j-\epsilon$ 替换 $j$ 得 $2b-L\ge1$。若 $a=1$ 或 $b=1$，只可能需要 $L=0,1$。例如 $V_1=1$，$V_b-P$ 从至少 $b$ 阶开始，故不加边界项即给出正确的直线段系数。一般地}
+\begin{align*}
+ V_a(x)&=P(x)(1-x^a)^{2a+2}\prod_{i>a}(1-x^i)^4\\
+ &\equiv P(x)\left[1-x^a\left(2a+2+\frac{4x}{1-x}\right)\right]
+ \pmod{x^{2a}} .
+\end{align*}
+\bi{Cross products of discarded powers have degree at least
+$2a$. The two directions give equal sums. In the $a$ correction
+the power is $r+j(j+\epsilon)-j$. For $\epsilon=0$ pair
+$j$ and $1-j$, and for $\epsilon=1$ pair $j$ and $-j$.
+The exponent stays fixed and the mean of $2a+2$ is $m+1$.
+The resulting series is $x^r\Theta_{1-\epsilon}(x)$, with an
+index reversal for $\epsilon=0$. These sums may extend to all
+integers. Indeed $j\ge r$ or $j\le-r-\epsilon$ puts the main
+exponent and both correction exponents at least $S_m>m-2$,
+as is seen by substitution at these endpoints and monotonicity
+outwards. Finally $L=m-2$ requires $k=m-2$ and
+$j(j+\epsilon)=0$. This occurs $1+\epsilon$ times, giving
+the stated multiple by \eqref{eq:area}.}
+{所略幂次的交叉乘积次数至少为 $2a$。两个方向给出相同的和。对 $a$ 的修正，其指数为 $r+j(j+\epsilon)-j$。当 $\epsilon=0$ 时将 $j$ 与 $1-j$ 配对，当 $\epsilon=1$ 时将 $j$ 与 $-j$ 配对。指数保持不变，$2a+2$ 的平均为 $m+1$。所得幂次和为 $x^r\Theta_{1-\epsilon}(x)$，其中 $\epsilon=0$ 时将指标反号。和可延至所有整数。事实上当 $j\ge r$ 或 $j\le-r-\epsilon$ 时，主项和两项修正的指数至少为 $S_m>m-2$，代入两端点再用向外单调性即可。最后 $L=m-2$ 要求 $k=m-2$ 且 $j(j+\epsilon)=0$。共出现 $1+\epsilon$ 次，由式\eqref{eq:area}给出所述倍数。}
+\end{proof}
+
+\bi{For $m=10$ the nine coefficients starting at area $25$ and
+ending at area $17$ are}
+{当 $m=10$ 时，从面积 $25$ 到面积 $17$ 的九个系数为}
+\[
+ 1,\ 6,\ 22,\ 68,\ 187,\ 426,\ 914,\ 1728,\ 2978.
+\]
+\bi{The sixth entry is $470-44$. The ninth includes the
+additional subtraction of $36$.}
+{第六项为 $470-44$，第九项包括额外扣除的 $36$。}
+
+\begin{corollary}\label{cor:area-asymptotic}
+\bi{Using the absolute cluster estimate of Luo and Tian
+\cite[eq.~(47)]{LuoTian}, for each fixed $0<|x|<1$ one has}
+{使用 Luo 与 Tian \cite[式 (47)]{LuoTian} 的绝对团权估计，对固定 $0<|x|<1$ 有}
+\begin{equation}\label{eq:area-asymptotic}
+ x^{-r}(G_m(x)-\mathcal A_\epsilon(x))
+ =-2\left(m+1+\frac{4x}{1-x}\right)\mathcal A_{1-\epsilon}(x)+o(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{For $0<R<1$ write $\|f\|_R=\sum_k|[x^k]f|R^k$.
+Use the cited estimate with area weight $q'=1/R>1$.
+In its notation the sums $D_m(q')$ and $E_m(q')$ count
+single droplets and the absolute weights of connected clusters
+of two or more droplets, modulo translations. These are the
+same log coefficients before cancellations. Indeed a finite
+minus set is a collection of connected components with disjoint,
+nonadjacent supports. The sum of their half-perimeters is
+$k_x+k_y$ and their total area is the $X$ degree. Expanding
+the hard-core partition sum into ordered tuples with a factor
+$1/l!$ and one factor $1-\ind_{\rm incompatible}$ per pair,
+then taking the log, retains exactly the connected graphs by
+the exponential formula. Thus by the triangle inequality}
+{对 $0<R<1$ 写 $\|f\|_R=\sum_k|[x^k]f|R^k$。在所引估计中取面积权 $q'=1/R>1$。沿用该文记号，$D_m(q')$ 计单团，$E_m(q')$ 计两个或更多团形成的连通簇的绝对权重，均按平移取等价类。它们对应于相消前的对数系数。事实上有限负点集是支撑互不相交也不相邻的连通分量的集合，各分量半周长之和为 $k_x+k_y$，总面积为 $X$ 次数。将硬核配分和展开成有序组，乘以 $1/l!$ 和每对之间的 $1-\ind_{\rm incompatible}$，再取对数，由指数公式恰留下连通图。因此由三角不等式}
+\[
+ \|G_m\|_R
+ \le (q')^{-S_m}\big(D_m(q')+E_m(q')\big)\le C_R .
+\]
+\bi{The cited bound applies to every $m\ge2$, so the absolute
+value step of \cite[eq.~(54)]{LuoTian} covers odd $m$ as well.
+The three terms on the right of \eqref{eq:area-diag} also have
+uniformly bounded norm, since $mR^r$ and $m^2R^{m-2}$ are bounded
+and the series converge absolutely. For $|x|\le\rho<R$ the
+difference between $G_m$ and these three full analytic terms
+is $O_R((\rho/R)^{m-1})$ because the first $m-1$ coefficients
+cancel. Take $\rho=|x|$ and $R>\sqrt\rho$ and divide by $x^r$.
+The last correction is then $O(m^2\rho^{m-2-r})=o(1)$.
+The physical range $X<1$ has $x=1/X>1$ and is outside this
+asymptotic statement.}
+{所引的上界适用于所有 $m\ge2$，故文献\cite[式 (54)]{LuoTian}中取绝对值的一步也适用于奇数 $m$。式\eqref{eq:area-diag}右侧三项的范数也一致有界，因为 $mR^r$ 和 $m^2R^{m-2}$ 有界且各级数绝对收敛。当 $|x|\le\rho<R$ 时，由于前 $m-1$ 个系数抵消，$G_m$ 与这三个完整解析项之差为 $O_R((\rho/R)^{m-1})$。取 $\rho=|x|$ 及 $R>\sqrt\rho$，再除以 $x^r$。此时最后的修正为 $O(m^2\rho^{m-2-r})=o(1)$。物理区间 $X<1$ 对应 $x=1/X>1$，不在此渐近结论范围内。}
+\end{proof}

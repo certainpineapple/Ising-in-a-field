@@ -1,0 +1,161 @@
+\section{\bi{Differential relations with independent couplings}{独立耦合变量的微分关系}}\label{sec:rod-independence}
+\bi{Write $D_v=v\partial_v$ for any variable $v$ and include
+the zeroth derivative. Algebraic independence of an infinite
+family means that every finite subfamily of distinct indexed
+entries is algebraically independent. The parameters that
+remain variable are essential to the conclusions.}
+{任意变量 $v$ 记 $D_v=v\partial_v$，并计入零阶导数。无穷族代数独立指任意有限组不同指标的元素代数独立。以下结论依赖于指定的变量保持独立。}
+
+\begin{lemma}\label{lem:rod-linearize}
+\bi{Let $B=\sum_{b\ge0}f_b y^b$ have coefficients rational
+in auxiliary variables $\mathbf x$. Let $T_\alpha$ be distinct
+monomials in their Euler derivatives. If a finite family
+$D_y^iT_\alpha B$ satisfies a nonzero polynomial relation over
+$\mathbb C(\mathbf x,y)$, then for all sufficiently large $b$}
+{设 $B=\sum_{b\ge0}f_b y^b$ 的系数是辅助变量 $\mathbf x$ 的有理函数，$T_\alpha$ 为这些变量的 Euler 导数的不同单项式。若有限族 $D_y^iT_\alpha B$ 在 $\mathbb C(\mathbf x,y)$ 上满足非零多项式关系，则对所有充分大的 $b$ 有}
+\begin{equation}\label{eq:rod-linearize}
+ \sum_\alpha q_\alpha(b,\mathbf x) T_\alpha f_b=R_b ,
+ \qquad q_\alpha\in\mathbb C[b,\mathbf x] .
+\end{equation}
+\bi{The $q_\alpha$ are not all zero. The rational function $R_b$
+is regular wherever all $f_j$, $j<b$, are regular.}
+{$q_\alpha$ 不全为零。有理函数 $R_b$ 在所有 $j<b$ 的 $f_j$ 都正则的地方正则。}
+\end{lemma}
+\begin{proof}
+\bi{Clear denominators and choose a relation $P$ of minimal
+total degree in the function variables. This degree is positive.
+In characteristic zero some partial derivative in those
+variables is a nonzero polynomial of smaller degree, hence its
+evaluation on the series is nonzero. Let $l$ be the smallest
+$y$ order of the evaluated partials $P_{i,\alpha}$. For $b>l$
+expand $P$ at the derivatives of $B_{<b}=\sum_{j<b}f_j y^j$.
+Each omitted derivative starts in degree at least $b$, so two
+omissions do not affect $[y^{b+l}]$. The evaluated partials
+through degree $l$ agree at $B_{<b}$ and $B$. Thus the linear
+terms at $b+l$ involve only $f_b$, with coefficients}
+{清分母后，在所有关系中选择关于函数变量总次数最低的 $P$。此次数为正。在零特征下，至少一个关于函数变量的偏导数为次数更低的非零多项式，故代入级数后非零。令 $l$ 为各已代入的偏导数 $P_{i,\alpha}$ 的最小 $y$ 阶数。对 $b>l$，在 $B_{<b}=\sum_{j<b}f_j y^j$ 的各导数处展开 $P$。每个省去的导数尾项都至少从 $b$ 阶起，故两份尾项不影响 $[y^{b+l}]$。代入 $B_{<b}$ 和 $B$ 的偏导数直到 $l$ 阶均相同。因此 $b+l$ 阶的线性项只涉及 $f_b$，其系数为}
+\[
+ \sum_i b^i[y^l]P_{i,\alpha}.
+\]
+\bi{Distinct powers of $b$ ensure these are not all zero.
+The right side is the negative coefficient of the relation
+evaluated on $B_{<b}$. Multiplying through by the fixed common
+denominator of the displayed coefficients proves the statement.}
+{$b$ 的不同幂次保证这些多项式不全为零。右侧是将 $B_{<b}$ 代入关系后相应系数的负值。乘以上述系数的固定公分母即得结论。}
+\end{proof}
+
+\begin{theorem}\label{thm:rod-independence}
+\bi{For $0<Z<1$ fixed, the series
+$\mathcal B=1+r+\sum_{b\ge1}\tau^b F_b(Zr,r)$ is differentially
+transcendental in $\tau$ over $\mathbb C(r,\tau)$.
+For the physical $\Psi$ in \eqref{eq:dir-def}, each row below
+gives an algebraically independent family, with all indices
+nonnegative. Each statement also holds with $M=1-2D_X\Psi$
+in place of $\Psi$.}
+{固定 $0<Z<1$，级数 $\mathcal B=1+r+\sum_{b\ge1}\tau^b F_b(Zr,r)$ 关于 $\tau$ 在 $\mathbb C(r,\tau)$ 上微分超越。对式\eqref{eq:dir-def}中的物理量 $\Psi$，下表各行分别给出一个代数独立族，指标取所有非负整数。将 $\Psi$ 换为 $M=1-2D_X\Psi$ 时各行也都成立。}
+\[
+\begin{array}{c|c|c}
+ \bi{Fixed}{固定量}&\bi{Family}{函数族}&\bi{Base field}{基域}\\ \hline
+ 0<Z<1&D_Y^i D_X^j\Psi&\mathbb C(X,Y)\\
+ 0<X<1&D_Y^i D_Z^j\Psi&\mathbb C(Y,Z)\\
+ \bi{None}{无}&D_Y^i D_X^j D_Z^k\Psi&\mathbb C(X,Y,Z)
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+\bi{Euler and ordinary derivatives of bounded order are related
+by an invertible triangular change over the rational base
+field. For $\mathcal B$ apply Lemma~\ref{lem:rod-linearize} with
+$y=\tau$ and only $T=1$. By Theorem~\ref{thm:rod-poles} the
+$b$ points $Zr^b=1$ are poles of the new coefficient and are
+regular for all earlier ones. The nonzero multiplier $q(b,r)$
+must vanish at every one. Its degree in $r$ is bounded and it
+is identically zero in $r$ for at most finitely many integer
+$b$, a contradiction.}
+{有限阶 Euler 导数与普通导数在有理基域上相差可逆三角变换。对 $\mathcal B$ 用引理\ref{lem:rod-linearize}，取 $y=\tau$ 且只取 $T=1$。由定理\ref{thm:rod-poles}，满足 $Zr^b=1$ 的 $b$ 个点都是新系数的极点，较早的系数在此均正则。非零乘子 $q(b,r)$ 必须在这些点全部消失。它关于 $r$ 的次数有界，且至多对有限多个整数 $b$ 作为 $r$ 的多项式恒为零，矛盾。}
+
+\bi{For $\Psi$ use $y=Y$ in the lemma. With $Z$ fixed,
+take the largest $j$ whose multiplier is nonzero. At each of
+the $b$ poles $ZX^b=1$, $D_X^j f_b$ has order $j+1$ since
+the pole is simple and $X\ne0$. Lower derivatives cannot supply
+that order. The same degree contradiction applies to the top
+multiplier. With $X$ fixed, the new pole is $Z=X^{-b}$.
+It is simple there, because \eqref{eq:rod-poles} gives a
+nonzero value $V_b(1/X)$ and no proper subset has
+$|A|/c(A)=b$. This evaluation uses the rational identity
+in $w$ established in that proof, so it extends to $w>1$.
+For every earlier order, $|A|/c(A)<b$, which ensures regularity.
+A highest $D_Z$ multiplier would have $q(b,X^{-b})=0$ for
+all large $b$. Divide by the largest exponential
+$X^{-b\deg_Z q}$. Its nonzero polynomial coefficient in $b$
+cannot decay exponentially as the remaining terms do.}
+{对 $\Psi$ 在引理中取 $y=Y$。固定 $Z$ 时，取乘子非零的最大 $j$。在 $ZX^b=1$ 的各个极点处，因极点为一阶且 $X\ne0$，$D_X^j f_b$ 有 $j+1$ 阶极点。较低阶导数无法产生该阶。最高阶乘子遇到同样的次数矛盾。固定 $X$ 时，新极点是 $Z=X^{-b}$。由式\eqref{eq:rod-poles}，$V_b(1/X)$ 非零，且没有真子集满足 $|A|/c(A)=b$，故为一阶极点。此处使用前述证明得到的关于 $w$ 的有理恒等式，故可延至 $w>1$。每个较低阶的 $|A|/c(A)<b$，保证正则性。最高 $D_Z$ 阶的乘子将满足对充分大的 $b$ 都有 $q(b,X^{-b})=0$。除以最大指数项 $X^{-b\deg_Z q}$，其非零多项式系数不可能像其余项一样指数衰减。}
+
+\bi{Now let all variables vary. The lemma gives an operator
+with coefficients to the left of the derivatives,
+$\sum_{j,k}q_{jk}(b,X,Z)D_X^jD_Z^k$, whose action on $f_b$
+is regular at a generic point of $ZX^b=1$. To separate normal
+and tangential differentiation take $v=ZX^b$, $w=1/X$.
+Then $D_Z=D_v$, $D_X=bD_v-D_w$. This invertible substitution
+among the commuting derivatives keeps coefficients on the left.
+Let $d$ be the highest power of $D_v$ after collection, with
+coefficient $\sum_i a_i(b,X,Z)D_w^i$, not all $a_i$ zero.
+Near the divisor, $f_b=V_b(w)/(1-v)$ plus a regular term.
+The coefficient of $(1-v)^{-d-1}$ divided by $d!$ gives}
+{三个变量均变化时，由引理得到算子 $\sum_{j,k}q_{jk}(b,X,Z)D_X^jD_Z^k$。系数写在导数左侧。该算子作用于 $f_b$ 的结果在 $ZX^b=1$ 的一般点正则。为分开法向和切向求导，取 $v=ZX^b$、$w=1/X$，则 $D_Z=D_v$、$D_X=bD_v-D_w$。这一可逆变换作用于互相交换的导数，系数仍在左侧。合并后设 $D_v$ 最高次数为 $d$，对应系数为 $\sum_i a_i(b,X,Z)D_w^i$，其中 $a_i$ 不全为零。在该曲面附近，$f_b$ 为 $V_b(w)/(1-v)$ 加上正则项。取 $(1-v)^{-d-1}$ 的系数并除以 $d!$ 得}
+\begin{equation}\label{eq:rod-tangential}
+ \sum_i a_i(b,1/w,w^b) D_w^i V_b(w)=0 .
+\end{equation}
+\bi{This is a rational identity for each sufficiently large $b$.
+Among all monomials of the $a_i$ take the lowest power $h$ of
+$Z$ and, at that power, the highest power $s$ of $b$. Divide
+\eqref{eq:rod-tangential} by $w^{bh}b^s$. On compact subsets
+of $0<|w|<1$ the higher $Z$ powers vanish exponentially.
+The remaining limiting coefficients are polynomials in $1/w$,
+at least one nonzero. The functions $V_b$ tend locally uniformly
+with every fixed derivative to}
+{对每个充分大的 $b$，这是有理恒等式。在所有 $a_i$ 的单项式中，取最低的 $Z$ 次数 $h$，并在此层取最高的 $b$ 次数 $s$。式\eqref{eq:rod-tangential}除以 $w^{bh}b^s$。在 $0<|w|<1$ 的紧子集上，更高的 $Z$ 幂指数消失。余下的极限系数为 $1/w$ 的多项式，至少一个非零。函数 $V_b$ 连同任意固定阶导数局部一致趋于}
+\begin{equation}\label{eq:four-product}
+ P(w)=\prod_{j\ge1}(1-w^j)^{-4}.
+\end{equation}
+\bi{Indeed $b|w|^b\to0$ uniformly on smaller closed disks,
+the product converges normally by the logarithmic series, and
+Cauchy's formula gives the derivative convergence. Thus $P$
+would satisfy a nontrivial rational linear differential equation.
+For a primitive $l$th root of unity $\xi$ and $\delta>0$,
+absolute convergence allows}
+{因为在较小闭盘上 $b|w|^b\to0$ 一致成立，由对数级数知乘积正规收敛，Cauchy 公式给出导数收敛。故 $P$ 将满足非平凡有理系数线性微分方程。对本原 $l$ 次单位根 $\xi$ 和 $\delta>0$，由绝对收敛可写}
+\[
+ \delta\log|P(\xi e^{-\delta})|
+ =4\Re\sum_{k\ge1}\frac{\delta}{k}
+       \frac{\xi^ke^{-k\delta}}{1-\xi^ke^{-k\delta}}
+ \ \longrightarrow\ 4\sum_{l\mid k}k^{-2}>0 .
+\]
+\bi{Each summand before the factor four has modulus at most
+$\delta/(k(e^{k\delta}-1))\le k^{-2}$. Dominated convergence
+therefore gives the limit. Every root of unity is singular,
+whereas away from the finitely many poles of its coefficients
+and zeros of its leading coefficient a linear differential
+equation continues its solutions analytically. This contradiction
+proves the third row.}
+{除去因子四后，每项的模至多为 $\delta/(k(e^{k\delta}-1))\le k^{-2}$。支配收敛给出极限。每个单位根都是奇点，而线性微分方程在系数的有限多个极点与首项系数的零点之外可将解解析延拓。矛盾，第三行得证。}
+
+\bi{When $X$ varies, replacing $\Psi$ by $1-2D_X\Psi$
+selects a subfamily up to an invertible affine change. At
+fixed $X$ the new coefficient $-2D_X f_b$ has a double pole
+in $Z$ at $X^{-b}$ since $D_X(ZX^b)=bZX^b$. The highest
+$D_Z$ argument still works, now at order $j+2$.
+Lemma~\ref{lem:directional-disk} supplies analytic continuation
+to $Y=0$ from the real open parameter range. A cleared relation
+on an open set would therefore give zero Taylor coefficients
+there, hence rational identities in the remaining free
+variables, exactly the relations just excluded.}
+{当 $X$ 变化时，将 $\Psi$ 换成 $1-2D_X\Psi$ 等于选取子族并施以可逆仿射变换。固定 $X$ 时，由 $D_X(ZX^b)=bZX^b$，新系数 $-2D_X f_b$ 在 $Z=X^{-b}$ 有二阶极点。最高 $D_Z$ 阶的论证仍然成立，极点阶数变成 $j+2$。引理\ref{lem:directional-disk}给出从实参数开区间至 $Y=0$ 的解析延拓。因此若开集上有清分母后的关系，到此处的 Taylor 系数必为零，从而给出关于其余自由变量的有理恒等式，已由上述证明排除。}
+\end{proof}
+
+\bi{These statements do not specialize automatically to $Y=Z$
+or to every numerical $r$. For a separate result about the
+isotropic model at fixed nonzero field see Luo and Tian
+\cite{LuoTian}. The differential exclusions leave room for
+difference equations and convergent summation.}
+{这些结论不能直接限制到 $Y=Z$ 或任意给定的数值 $r$ 上。固定非零外场时各向同性模型的另一项结论见 Luo 和 Tian \cite{LuoTian}。微分关系的排除仍允许差分方程与收敛求和。}

@@ -1,0 +1,160 @@
+\section{\bi{A second calculation of the inverse band}{反演系数区间的另一种计算}}\label{app:high-area}
+\bi{One can compute the correction in \eqref{eq:band-offset}
+directly from the inverse poles. We give the finite steps
+behind this independent comparison. Use $n,L$ as in
+\eqref{eq:band-def} and write $m'=n-b=a+d$. Define}
+{也可以直接由反演极点计算式\eqref{eq:band-offset}的修正。下面给出这一独立核对所依据的有限步骤。沿用式\eqref{eq:band-def}中的 $n,L$，写 $m'=n-b=a+d$。定义}
+\begin{align}
+ A(r,Z)&=(1-Zr^b)F_b(Zr,r),\qquad
+ Q(z,w)=w^{2-b}A(1/w,zw^{b-1}),\notag\\
+ Q(z,w)&=\frac{w-z}{(1-Z)^b}[\eta^b]
+           \{w/W+(1+\eta)W\},\qquad Z=zw^{b-1}.
+ \label{eq:band-Q}
+\end{align}
+\bi{The last line follows from \eqref{eq:rod-extract}. As in
+\eqref{eq:area-shear} every proper column contributes
+$z^{c(T)}w^{(b-1)c(T)-|T|}$, and $w-z$ cancels the denominator
+of the only possible full block. All other factors are units
+in the denominators at the origin. Thus $Q$ is regular and}
+{末式由式\eqref{eq:rod-extract}得到。同式\eqref{eq:area-shear}，每个真子集列贡献 $z^{c(T)}w^{(b-1)c(T)-|T|}$，而 $w-z$ 消去唯一可能的满列段的分母。分母中其他因子在原点均为单位。因此 $Q$ 正则且}
+\begin{equation}\label{eq:band-shear}
+ [r^j Z^i]A=[z^i w^{(b-1)i+2-b-j}]Q .
+\end{equation}
+
+\bi{To recover $H_{n,b}$ from $A$ sum
+$Z^{(m'-j)/b}[r^j]A$ over $0\le j\le m'$ congruent to $m'$
+modulo $b$. Extend to all nonnegative $j$ in that class.
+Equation \eqref{eq:band-shear} makes every coefficient finite,
+since $bi-j\ge i+b-2$ for a nonzero term. The result is the
+root average in \eqref{eq:rod-average}. Extracting
+$[u^a](1+u)^{m'}H_{n,b}(u/(1+u))$ would give $C_{a,b,d}$
+by \eqref{eq:rod-H}. For the extended sum a term of power
+$Z^{a-h}$ requires $k=L-bh$ in \eqref{eq:rod-average}.
+The remaining power of $1+u$ is $d-b+2+h$. Thus the extended
+answer is}
+{由 $A$ 恢复 $H_{n,b}$，须对 $0\le j\le m'$ 且模 $b$ 同余于 $m'$ 的 $j$ 求和 $Z^{(m'-j)/b}[r^j]A$。扩展到该剩余类全部非负 $j$。式\eqref{eq:band-shear}对非零项有 $bi-j\ge i+b-2$，故每个系数只含有限项。所得即式\eqref{eq:rod-average}中的根平均。由式\eqref{eq:rod-H}，从原和取 $[u^a](1+u)^{m'}H_{n,b}(u/(1+u))$ 会给出 $C_{a,b,d}$。对扩展后的和，幂为 $Z^{a-h}$ 的项在式\eqref{eq:rod-average}中要求 $k=L-bh$。此时 $1+u$ 的剩余指数为 $d-b+2+h$。故延长求和的结果为}
+\[
+ \sum_{h=0}^{\lfloor L/b\rfloor}
+ \binom{d-b+2+h}{h}P_{b,L-bh}=M_b(L,d),
+\]
+\bi{by the binomial expansion, including integer exponents of
+either sign. For an extra term $j=m'+\ell b$, $\ell\ge1$,
+write $i-\ell=a-h$ with $h\ge0$. The required $w$ exponent
+in \eqref{eq:band-shear} is $L-a+1-\ell-(b-1)h$.
+Thus for $L<a$ no term is extra. If $p=L-a\in[0,b-3]$
+only $h=0$ occurs, with coefficient one from the substitution,
+and}
+{这里用了二项式展开，整数指数可正可负。对多算项 $j=m'+\ell b$、$\ell\ge1$，写 $i-\ell=a-h$、$h\ge0$。式\eqref{eq:band-shear}所需的 $w$ 指数为 $L-a+1-\ell-(b-1)h$。故 $L<a$ 时没有多算项。若 $p=L-a\in[0,b-3]$，则只有 $h=0$，代换产生的系数为一，且}
+\begin{equation}\label{eq:band-correct}
+ C_{a,b,d}-M_b(L,d)=
+ -\sum_{\ell=1}^{p+1}[z^{a+\ell}w^{p+1-\ell}]Q .
+\end{equation}
+
+\subsection{\bi{Dependence on the strip width}{对条带宽度的依赖}}
+\bi{Fix $a,p$ with $a,b\ge p+3$ and $L=a+p$.
+Work modulo $w^{p+1}$. The factor $(1-Z)^{-b}$ in
+\eqref{eq:band-Q} equals one to this precision. On substituting
+the return expansion for $W$ and the eigenvalues recursively,
+a term using $k\ge2$ returns has total start count at most $b$
+and cannot have a full column. Its cost is at least
+$k(b-1)-b>p$ by the same column bound used in
+Theorem~\ref{thm:area}. This applies also to returns introduced
+by powers, inverse series and the eigenvalue quotient. Thus it
+suffices to keep the single-return term of $W-1$, equal to
+that of $1-W^{-1}$, which selects returns meeting the top row.}
+{固定 $a,p$ 且 $a,b\ge p+3$、$L=a+p$。按模 $w^{p+1}$ 计算。式\eqref{eq:band-Q}中的因子 $(1-Z)^{-b}$ 在此精度内为一。对 $W$ 和特征值递归代入回返展开后，含 $k\ge2$ 次回返的项的起点总数至多为 $b$，不能出现满列。由定理\ref{thm:area}所用的列次数界，该项次数至少为 $k(b-1)-b>p$。这也适用于由幂、倒数和特征值商引入的回返。因此只需保留 $W-1$ 的单次回返项，它与 $1-W^{-1}$ 的单次项相同，选出触及顶行的回返。}
+
+\bi{Use the interval pairs $(i_\nu,j_\nu)$ of
+\eqref{eq:area-start} and its nested sum $E$.
+A full block costs all $b$ starts, leaving the constant
+coefficient of $1+\eta-w$. Its term in $Q$ is $z(1-w)E^2$.
+For a sequence of $l$ proper intervals require $\min i_\nu=0$,
+$1\le i_\nu+j_\nu\le p+1$ and put}
+{使用式\eqref{eq:area-start}的区间数对 $(i_\nu,j_\nu)$ 和嵌套和 $E$。满列段用尽 $b$ 个起点，只能取 $1+\eta-w$ 的常数项。它在 $Q$ 中的贡献为 $z(1-w)E^2$。对 $l$ 个真区间组成的序列，要求 $\min i_\nu=0$、$1\le i_\nu+j_\nu\le p+1$，记}
+\[
+ k=\sum_\nu(i_\nu+j_\nu-1),\qquad V=l(b-1)-k .
+\]
+\bi{For $k\le p$, adjacent columns have combined missing count
+at most $p+2<b$ and overlap. Compute $e$ from
+\eqref{eq:area-start}. For $e\le b$ sum the following terms
+to form $D$,}
+{在 $k\le p$ 时相邻两列合计缺行数至多为 $p+2<b$，一定交叠。由式\eqref{eq:area-start}求 $e$。对 $e\le b$ 将下式各项求和得 $D$，}
+\begin{equation}\label{eq:band-path}
+ z^l w^k\left\{\binom{V-e+1}{b-e}-w\binom{V-e}{b-e}\right\}.
+\end{equation}
+\bi{The braces are $[\eta^b](1+\eta-w)\eta^e(1+\eta)^{V-e}$.
+This proves}
+{花括号即 $[\eta^b](1+\eta-w)\eta^e(1+\eta)^{V-e}$。这证明}
+\[
+ Q\equiv z(1-w)E^2+(w-z)D\pmod{w^{p+1}} .
+\]
+\bi{In \eqref{eq:band-correct} the first term is independent
+of $b$. The second telescopes to $[z^a w^p]D$.
+Here $l=a>p$, so some column misses only one row.
+Hence $e=b$ or $b-1$. For each fixed sequence $b-e$ is
+independent of $b$. The braces in \eqref{eq:band-path} equal
+$1-w$ for $e=b$, and are affine in $b$ with slope
+$(a-1)(1-w)$ for $e=b-1$.}
+{式\eqref{eq:band-correct}中第一项与 $b$ 无关。第二项相消得 $[z^a w^p]D$。这里 $l=a>p$，故至少一列只缺一行。因此 $e=b$ 或 $b-1$。对每个固定序列，$b-e$ 与 $b$ 无关。式\eqref{eq:band-path}的花括号在 $e=b$ 时为 $1-w$，在 $e=b-1$ 时为关于 $b$ 的一次式，斜率为 $(a-1)(1-w)$。}
+
+\bi{When $e=b-1$ the occupied rows are precisely the top
+$b-1$ rows. Indeed any longest column missing the top would
+force at least $b$ starts after counting the top hit. Every
+occupied row has one run. On either side of a longest column
+the two counts $i,j-1$ are nonnegative and nonincreasing
+towards that column, since a row cannot exit and reenter.
+The four sequences read from their respective ends give four
+partitions of total size $k$. Conversely pad each partition
+from its own end with zeros. Since $k<a$, the combined numbers
+of occupied positions of the four partitions are less than
+$a$, leaving a common zero column. As $k\le b-3$ all recovered
+intervals are nonempty. This is a bijection, with the same
+padded arrays for any choice of a longest column. The number
+of sequences is $P_k$. Thus the slope of the whole correction
+is $(a-1)U_p$.}
+{当 $e=b-1$ 时，所占行恰为顶部的 $b-1$ 行。因为任何缺顶行的最长列加上触顶的条件都会迫使起点数至少为 $b$。每一占用行只有一段。在最长列的任一侧，两个数 $i,j-1$ 非负且向着该列非增，因为一行退出后不能再进入。从各自一端读取四个序列，便得到总大小为 $k$ 的四个分拆。反过来，将每个分拆从各自一端排入并补零。由于 $k<a$，四个分拆的非零位置数合计小于 $a$，故留有共同的零列。又 $k\le b-3$，所有恢复的区间都非空。此对应为双射，任选最长列得到的补零数组都相同。序列数即 $P_k$。所以整个修正项的斜率为 $(a-1)U_p$。}
+
+\bi{To determine the constant take $b'>L$, changing $d$ so
+that $L$ stays fixed. Then $M_{b'}=U_L$. Interchange directions
+and use the already proved case $L<b'$ of the extended sum to
+get $C=M_a$. The difference $M_a-U_L$ in
+\eqref{eq:band-offset} has exactly this slope and agrees at
+$b'$, so agrees for all $b\ge p+3$. By taking $a\ge b$ or
+exchanging axes this recovers the full band.}
+{为确定常数项，取 $b'>L$ 并相应改变 $d$ 以保持 $L$ 不变。此时 $M_{b'}=U_L$。交换方向后用延长求和中已证的 $L<b'$ 情形，得 $C=M_a$。式\eqref{eq:band-offset}中的 $M_a-U_L$ 恰有上述斜率，且在 $b'$ 处相符，故对所有 $b\ge p+3$ 均相符。取 $a\ge b$ 或交换两轴便恢复整个区间。}
+
+\subsection{\bi{Independent counts}{独立计数}}
+\bi{At area at least $(a-1)(b-1)+2$ a contributing connected
+shape must have height $b$ or width $a$ because those are
+the largest allowed spans. If its height is $b$ each row
+consists of one interval. Adjacent rows must overlap and this
+condition suffices for connectedness. Adding a row increases
+the vertical run count by its length minus its overlap with
+the preceding row. A shape of width $w$ has $(c+1-w)_+$
+placements at strip capacity $c$. Subtracting the count at
+capacity $c-1$ counts each shape fitting in $c$ once.
+Use $c=a$ and then transpose and use $c=b-1$ to avoid
+double counting. This enumerates the weights in the proof of
+Theorem~\ref{thm:inverse-band} and the corresponding single
+shapes in Theorem~\ref{thm:area}. For the latter's boundary
+use \eqref{eq:dir-rectangle} directly, retaining all log
+terms.}
+{面积至少为 $(a-1)(b-1)+2$ 时，有贡献的连通形状必有高度 $b$ 或宽度 $a$，因为这是所允许的最大跨度。若高度为 $b$，则每行只有一个区间。相邻行必须交叠，此条件也足以保证连通性。增加一行时，竖直段数增加量为该行长度减去与上一行的交叠长度。宽度为 $w$ 的形状在容量为 $c$ 的条带中有 $(c+1-w)_+$ 种平移。减去容量为 $c-1$ 时的计数后，每个能放入 $c$ 的形状恰计一次。先用 $c=a$，再转置后用 $c=b-1$ 避免重复。这给出定理\ref{thm:inverse-band}证明中的权重及定理\ref{thm:area}相应的单团计数。后者的边界直接使用式\eqref{eq:dir-rectangle}，保留全部对数项。}
+
+\bi{The script \texttt{check\_high\_area.py} compares
+324 inverse entries for $2\le b\le a\le9$ by the two
+derivations and direct counting, and 792 pressure entries
+through $a=12$ by single shapes. Rectangle interpolation
+through area 11 checks 55 pressure entries, including 15 at
+$L=a+b-2$. The 274 diagonal comparisons for $3\le m\le24$
+include 90 within the stored pressure table, where the entry
+is the coefficient multiplied by its area. There are 76
+comparisons to the stored inverse table at orders 3 through 46.
+For $n=10000$ the top two terms are}
+{脚本 \texttt{check\_high\_area.py} 对 $2\le b\le a\le9$ 的 324 个反演系数比较两种推导和直接计数，并用单团形状核对至 $a=12$ 的 792 个压强系数。到面积 11 的矩形插值核对了 55 个压强系数，其中 15 个在 $L=a+b-2$ 的边界。对 $3\le m\le24$ 的 274 个合并方向的比较中，90 个在已存压强表内，该表的值为系数乘以面积。反演表第 3 到 46 阶共核对 76 项。对 $n=10000$，最高两项为}
+\[
+ 5v^{9800}+416675247712683556v^{9799}.
+\]
+\bi{Only the two diagonals in \eqref{eq:band-interval} were
+evaluated at this order.}
+{在这一阶只求了式\eqref{eq:band-interval}中的两条对角线。}

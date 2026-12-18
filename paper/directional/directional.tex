@@ -1,0 +1,204 @@
+\section{\bi{Separating the two coupling directions}{分开两个方向的耦合}}\label{sec:directional}
+\bi{We now let horizontal and vertical couplings vary independently.
+For $K_x,K_y,h>0$ use}
+{以下允许横纵耦合独立变化。对 $K_x,K_y,h>0$，取}
+\begin{equation}\label{eq:dir-def}
+ X=e^{-2h},\quad Y=e^{-4K_x},\quad Z=e^{-4K_y},\qquad
+ \Psi=\log J=p-K_x-K_y-h .
+\end{equation}
+\bi{With exterior spins fixed to plus, a minus set $S$ has weight
+$X^{|S|}Y^{k_x}Z^{k_y}$ after division by the all-plus weight.
+Here $k_x$ counts horizontal runs over all rows and $k_y$ vertical
+runs over all columns. Each run has two ends. On a torus use half
+the number of unlike bonds in each direction, including zero for a
+full cyclic row or column in its own direction. Locally in these
+sections define}
+{固定外部自旋为正，将全正权重除去后，负点集 $S$ 的权重为 $X^{|S|}Y^{k_x}Z^{k_y}$。其中 $k_x$ 统计各行的水平负点段数，$k_y$ 统计各列的竖直负点段数。每段有两个端点。环面上用各向异号键数的一半，整条环行或环列为负时在相应方向上计零。本组章节记}
+\begin{align}
+ \mathcal R&=X/J^2,\qquad \mathcal B=(1+X)/J,\notag\\
+ s&=(1-Y)Z\mathcal R,\quad \tau=Y(1-Z)\mathcal R,\quad
+ g=(1-Y)(1-Z)\mathcal R .\label{eq:dir-change}
+\end{align}
+\bi{Thus $\mathcal R$ is the square of the Laurent variable of
+Section~\ref{sec:inverse} when $K_x=K_y$. The symbol $\tau$
+distinguishes the second direction from $t=\tanh h$.}
+{在 $K_x=K_y$ 时，$\mathcal R$ 是第\ref{sec:inverse}节 Laurent 变量的平方。用 $\tau$ 表示第二个方向，以区别于 $t=\tanh h$。}
+
+\begin{theorem}\label{thm:directional}
+\bi{At the origin the inverse pressure relation is}
+{在原点，压强反演关系为}
+\begin{align}
+ \mathcal B&=1+\sum_{n\ge1}D_n(Y,Z)\mathcal R^n,\qquad
+ D_n(Y,Z)=\frac{[X^n](X-1)J^{2n-1}}{2n-1},\label{eq:dir-inverse}\\
+ \mathcal B&=1+s+\tau+g+
+  \sum_{a,b\ge1}\sum_{d=0}^{(a-1)(b-1)}
+       C_{a,b,d}\,s^a\tau^b g^d .\label{eq:dir-table}
+\end{align}
+\bi{The second line is grouped by $n=a+b+d$. Its coefficients
+are unique integers, symmetric in $a,b$. On the isotropic line
+\eqref{eq:B} becomes}
+{第二行按 $n=a+b+d$ 分组。系数是唯一确定的整数，关于 $a,b$ 对称。在各向同性线上，式\eqref{eq:B}化为}
+\begin{equation}\label{eq:dir-diag}
+ B_1(v)=2+v,\qquad B_n(v)=\sum_{a+b+d=n} C_{a,b,d}v^d
+ \quad(n\ge2).
+\end{equation}
+\bi{For fixed positive couplings the series grouped by $n$ is
+absolutely convergent at and below $\mathcal R_0=J(1)^{-2}$ on
+the positive axis. For $h>0$ the equation below has one root in
+$(0,\mathcal R_0)$. At the root and for $H\ne0$ we have}
+{固定正耦合，按 $n$ 分组后的级数在正轴上直到 $\mathcal R_0=J(1)^{-2}$ 都绝对收敛。对 $h>0$，下列方程在 $(0,\mathcal R_0)$ 中有唯一根。取该根，$H\ne0$ 时有}
+\begin{align}
+ \frac{\mathcal B}{\sqrt{\mathcal R}}&=2\cosh h,\qquad
+ p=K_x+K_y-\tfrac12\log\mathcal R,\notag\\
+ M&=\sgn(H)\frac{2\sqrt{\mathcal R}\sinh h}
+ {\mathcal B-2\mathcal R\,\partial_{\mathcal R}\mathcal B}.
+ \label{eq:dir-state}
+\end{align}
+\bi{The last denominator is positive.}
+{最后一个分母为正。}
+\end{theorem}
+
+\begin{proof}
+\bi{The proof of Proposition~\ref{prop:plane} applies with the
+two edge weights. Each edge satisfies the same real ferromagnetic
+disk condition, and the boundary change in the log partition
+function is bounded by the number of changed bonds times
+$2\max(K_x,K_y)$. Connected supports lift from a sufficiently
+large torus with their directions preserved. In \eqref{eq:rectangle}
+the anchor is the rightmost site in the top row of a support.
+Two anchored rectangles therefore recover $J$ through each
+degree, also as a formal series over $\mathbb Z[Y,Z]$ because
+the denominator has constant coefficient one. In
+$X=\mathcal R J(X)^2$ the coefficient at a positive order
+uses only lower orders on the right. Series inversion and
+multiplication by $1+X$ preserve this integrality.
+The residue calculation of \eqref{eq:lagrange} with
+$\sqrt{\mathcal R}$ in place of the Laurent variable, followed
+by multiplication by $\sqrt{\mathcal R}$, gives
+\eqref{eq:dir-inverse}.}
+{命题\ref{prop:plane}的证明适用于两种键权。各键都满足同一实铁磁圆盘条件，改变边界时对数配分函数之差由改动的键数乘 $2\max(K_x,K_y)$ 控制。连通支撑从充分大的环面提升时保持方向。式\eqref{eq:rectangle}选支撑顶行最右点为锚，故两个锚定矩形可逐阶恢复 $J$。由于分母常数项为一，这也给出 $\mathbb Z[Y,Z]$ 上的形式级数。在 $X=\mathcal R J(X)^2$ 中，正阶系数只需右侧较低阶。取单位级数倒数再乘 $1+X$ 保持整数性。用 $\sqrt{\mathcal R}$ 代替 Laurent 变量，照式\eqref{eq:lagrange}作留数计算，再乘 $\sqrt{\mathcal R}$，得式\eqref{eq:dir-inverse}。}
+
+\bi{Set $u=Y^{-1}-1$, $v=Z^{-1}-1$,
+$P_n(u,v)=(1+u)^n(1+v)^nD_n(Y,Z)$. For a nonempty configuration
+of size $j$ in either rectangle, its exponents $k,l$ of $Y,Z$
+satisfy $1\le k,l\le j$ and $kl\ge j$, since the numbers of
+occupied rows and columns are at most $k,l$. Products preserve
+these inequalities by $\sum k_i l_i\le(\sum k_i)(\sum l_i)$.
+So does expansion of the denominator as a geometric series.
+Thus for $n\ge2$ each monomial in $D_n$ has
+$1\le k,l\le n$ and $kl\ge n-1$. After expansion in $u,v$
+the exponents $i,j$ satisfy}
+{令 $u=Y^{-1}-1$、$v=Z^{-1}-1$、$P_n(u,v)=(1+u)^n(1+v)^nD_n(Y,Z)$。任一矩形中大小为 $j$ 的非空构型，其 $Y,Z$ 指数 $k,l$ 满足 $1\le k,l\le j$ 和 $kl\ge j$，因为所占行列数分别至多为 $k,l$。由 $\sum k_i l_i\le(\sum k_i)(\sum l_i)$，乘积保持这些不等式。将分母按几何级数展开也一样。因此 $n\ge2$ 时，$D_n$ 每个单项式均有 $1\le k,l\le n$、$kl\ge n-1$。按 $u,v$ 展开后指数 $i,j$ 满足}
+\begin{equation}\label{eq:dir-support}
+ i,j\le n-1,\qquad (n-i)(n-j)\ge n-1,\qquad i+j\ge n .
+\end{equation}
+\bi{To see the last restriction expand $\Psi$ around $Y=Z=1$
+on a torus. At this point the measure is a product with spin
+mean $(1-X)/(1+X)$. As in Proposition~\ref{prop:divisibility},
+at degrees $p,q$ in $\log Y,\log Z$ the log expectation is
+a sum of joint cumulants of $p$ horizontal and $q$ vertical
+variables $(1-\sigma_i\sigma_j)/4$, divided by $p!q!$ and the
+volume. A mixed cumulant on disjoint vertex components vanishes
+by factorization. Every product of moments in the cumulant is
+an even polynomial in the mean of degree at most $2(p+q)$,
+since each edge supplies either zero or two spins and pairs at
+one site cancel. For fixed $p+q$ the surviving edge tuples have
+bounded diameter and counts per site stabilize. At any fixed
+$X$ order the expansion also stabilizes polynomially in $Y,Z$,
+so both coefficient extractions agree.}
+{为证最后一个限制，在环面上将 $\Psi$ 在 $Y=Z=1$ 展开。此时为乘积测度，自旋均值为 $(1-X)/(1+X)$。同命题\ref{prop:divisibility}，在 $\log Y,\log Z$ 的 $p,q$ 阶，对数期望的系数由 $p$ 个水平和 $q$ 个竖直的 $(1-\sigma_i\sigma_j)/4$ 的联合累积量求和，除以 $p!q!$ 及体积得到。由独立因子分解，分属不相交顶点分量的混合累积量为零。累积量内每个矩的乘积都是均值的偶多项式，次数至多 $2(p+q)$，因为每条边给零个或两个自旋，同点成对相消。固定 $p+q$ 时，留下的边组直径有界，每点计数稳定。固定 $X$ 的任一次数时，展开系数关于 $Y,Z$ 也逐多项式稳定，故两种取系数次序相同。}
+
+\bi{Replacing the logarithms by series in $Y-1,Z-1$ preserves
+the bound $p+q$ on degree in $X/(1+X)^2$, because the square of
+the mean is $1-4X/(1+X)^2$. As $J(X,1,1)=1+X$, exponentiating
+$(2n-1)\Psi$ at total coupling order less than $n$ yields a
+combination of $X^j(1+X)^{2n-1-2j}$ with $j<n$. Its two
+central coefficients coincide. Their difference vanishes in
+\eqref{eq:dir-inverse}. Substitution of $u,v$ and multiplication
+by the unit factors of $P_n$ preserve this lower order bound.
+Now the map}
+{将对数换成 $Y-1,Z-1$ 的级数后，以 $X/(1+X)^2$ 计的次数上界仍为 $p+q$，因为均值平方为 $1-4X/(1+X)^2$。由于 $J(X,1,1)=1+X$，将 $(2n-1)\Psi$ 取指数，总耦合阶数小于 $n$ 的项均由 $j<n$ 的 $X^j(1+X)^{2n-1-2j}$ 线性组合而成。中央两项系数相等，在式\eqref{eq:dir-inverse}中相减为零。改用 $u,v$ 并乘 $P_n$ 中的单位因子保持最低总阶。现在映射}
+\[
+ a=n-j,\quad b=n-i,\quad d=i+j-n,\qquad
+ (YZ\mathcal R)^n u^i v^j=s^a\tau^b g^d
+\]
+\bi{is a bijection onto the stated indices, since $ab\ge n-1$
+is precisely $d\le(a-1)(b-1)$. Interchanging axes gives symmetry.
+The remaining case $D_1=1-YZ$ gives $s+\tau+g$ after multiplication
+by $\mathcal R$. Setting $Y=Z$ gives \eqref{eq:dir-diag}.}
+{恰好与所列指标一一对应，因为 $ab\ge n-1$ 等价于 $d\le(a-1)(b-1)$。交换两轴给出对称性。余下的 $D_1=1-YZ$ 乘以 $\mathcal R$ 给出 $s+\tau+g$。取 $Y=Z$ 得式\eqref{eq:dir-diag}。}
+
+\bi{For the endpoint, the conditional field from the neighbors
+has modulus at most $2K_x+2K_y$. Hence \eqref{eq:angle} holds
+with $4K$ replaced by this number. The Cauchy integral of
+Theorem~\ref{thm:inverse} gives, for $m=2n-1$,}
+{在端点问题中，邻点贡献的条件场绝对值至多为 $2K_x+2K_y$。故式\eqref{eq:angle}中以该值替换 $4K$ 后仍成立。定理\ref{thm:inverse}的 Cauchy 积分给出，令 $m=2n-1$，}
+\[
+ |D_n(Y,Z)|\,\mathcal R_0^{m/2}
+ \le\frac{16\cosh^2(2K_x+2K_y)}{\pi m(m+4)} .
+\]
+\bi{This proves the asserted absolute convergence. Unit-circle
+zeros give $M\ge\tanh h$ for $H=h>0$ as in that theorem.
+Thus $\partial_h\log\mathcal R=-2M<0$ takes the physical root
+monotonically from $\mathcal R_0$ to zero as $h$ increases.
+Analyticity extends the local identity to this range, with the
+endpoint by continuity. Differentiate and use spin flip to get
+\eqref{eq:dir-state} and the sign of its denominator.}
+{这证明所述绝对收敛性。由单位圆零点，正场 $H=h>0$ 时同该定理有 $M\ge\tanh h$。故 $\partial_h\log\mathcal R=-2M<0$，随 $h$ 增大，物理根由 $\mathcal R_0$ 单调降至零。解析性将局部恒等式延至此范围，端点由连续性得到。求导并用自旋翻转得式\eqref{eq:dir-state}及其分母符号。}
+\end{proof}
+
+\subsection{\bi{Two finite calculations}{两种有限计算}}\label{sec:dir-calculation}
+\bi{Put $w=XYZ$, $A=1+u$, $B=1+v$. A minus site now has
+weight $w$. Each adjacent pair of minus sites removes one run
+start, hence contributes $A$ horizontally or $B$ vertically.
+Let $L_{i,j}$ be the logarithm of the normalized partition
+polynomial in an $i$ by $j$ rectangle with this weighting, zero
+for a nonpositive side. Write $\nabla_i f(i)=f(i)-f(i-1)$.}
+{取 $w=XYZ$、$A=1+u$、$B=1+v$。每个负点的权为 $w$。每对相邻负点减少一个段起点，故水平方向乘 $A$，竖直方向乘 $B$。以 $L_{i,j}$ 表示按此赋权的 $i$ 乘 $j$ 矩形的归一化配分多项式的对数，任一边长非正时置零。记 $\nabla_i f(i)=f(i)-f(i-1)$。}
+
+\begin{proposition}\label{prop:dir-rectangle}
+\bi{The coefficient of order $k$ obeys}
+{第 $k$ 阶系数满足}
+\begin{equation}\label{eq:dir-rectangle}
+ [w^k]\Psi=\sum_{l=0}^3(-1)^l\binom3l
+    \sum_{i+j=k+1-l,\ i,j\ge1}[w^k]L_{i,j}.
+\end{equation}
+\bi{The same $P_n(u,v)$ as in the preceding proof can also be
+computed with maximum retained bond dimension
+$\exp(\pi\sqrt{k_*/12})$ as an upper bound, where
+$k_*=\lceil(n+1)/2\rceil$.}
+{上一证明中的 $P_n(u,v)$ 也能用保留键维数至多为 $\exp(\pi\sqrt{k_*/12})$ 的方法计算，这里 $k_*=\lceil(n+1)/2\rceil$。}
+\end{proposition}
+\begin{proof}
+\bi{By Lemma~\ref{lem:clusters}, a term with minimal bounding
+box $c$ by $d$ occurs with multiplicity
+$(i-c+1)_+(j-d+1)_+$. A spanning tree of its support uses
+at least $c-1$ edges horizontally and $d-1$ vertically, hence
+$c+d\le k+1$. Applying $\nabla_i^2\nabla_j^2$ to its multiplicity
+leaves exactly the indicator of $(i,j)=(c,d)$. Sum these
+differences over $i+j\le k+1$. At distance $l$ from that diagonal
+the multiplier is $\sum_{a=0}^{l}(-1)^a\binom4a$, equal to
+$(-1)^l\binom3l$ for $l\le3$ and zero later. This proves
+\eqref{eq:dir-rectangle}. Compute $e_k=k[w^k]\Psi$ by logarithmic
+differentiation of each rectangle. For $m=2n-1$ take $c_0=1$ and}
+{由引理\ref{lem:clusters}，最小外接矩形为 $c$ 乘 $d$ 的项出现 $(i-c+1)_+(j-d+1)_+$ 次。支撑的生成树至少含 $c-1$ 条横边和 $d-1$ 条纵边，故 $c+d\le k+1$。对重数施以 $\nabla_i^2\nabla_j^2$，仅在 $(i,j)=(c,d)$ 时为一。在 $i+j\le k+1$ 内将这些差分求和。离该对角线 $l$ 层的乘子为 $\sum_{a=0}^{l}(-1)^a\binom4a$，在 $l\le3$ 时等于 $(-1)^l\binom3l$，以后为零。这证明式\eqref{eq:dir-rectangle}。对每个矩形求对数导数，算出 $e_k=k[w^k]\Psi$。对 $m=2n-1$ 取 $c_0=1$，再取}
+\[
+ c_i=\frac mi\sum_{k=1}^i e_k c_{i-k},\qquad
+ P_n(u,v)=\frac{AB c_{n-1}-c_n}{m}.
+\]
+\bi{Indeed the recurrence gives $[w^i]\exp(m\Psi)$, and
+$X=ABw$ in \eqref{eq:dir-inverse}. The divisions are exact
+over the integers for integral $u,v$, by the integrality already
+proved. Alternatively apply Theorem~\ref{thm:sweep} to the two
+pinned rectangles with site factors one off the pins and edge
+factors $A,B$. That theorem allows arbitrary edge factors.
+The corrected contraction \eqref{eq:correct} has precision
+$2k_*\ge n+1$. Divide and raise to the indicated power, using
+a prime larger than $2n$ for modular evaluation. The cost in
+field operations is bounded by a polynomial in $n$ times the
+cube of the stated dimension. Interpolation at $0,\ldots,n$
+in each argument suffices by \eqref{eq:dir-support} and the
+linear case. Thus interpolation increases only the polynomial
+factor.}
+{递推给出 $[w^i]\exp(m\Psi)$，而式\eqref{eq:dir-inverse}中有 $X=ABw$。由已证整数性，对整数 $u,v$，上述除法均整除。另一种方法对两个钉扎矩形用定理\ref{thm:sweep}，未钉扎的点因子取一，边因子为 $A,B$。该定理允许任意边因子。修正收缩式\eqref{eq:correct}的精度为 $2k_*\ge n+1$。相除后取相应幂，模计算可用大于 $2n$ 的素数。底域运算次数由 $n$ 的多项式乘上述维数的三次方控制。由式\eqref{eq:dir-support}和一次情形，对每个变量在 $0,\ldots,n$ 插值足够，故插值只增加多项式因子。}
+\end{proof}

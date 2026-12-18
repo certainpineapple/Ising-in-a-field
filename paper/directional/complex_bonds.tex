@@ -1,0 +1,129 @@
+\section{\bi{Analytic continuation from a frozen direction}{从一个方向冻结的极限作解析延拓}}\label{sec:complex-bonds}
+\bi{The formal calculation in Section~\ref{sec:rods} has two
+analytic uses. One keeps $X$ fixed. The other keeps $r$ fixed
+and inverts the equation of state. We first obtain a common
+domain from the edge factors.}
+{第\ref{sec:rods}节的形式计算有两种解析用途。一种固定 $X$，另一种固定 $r$，再反解状态方程。先从边因子得到共同的定义域。}
+
+\begin{lemma}\label{lem:directional-disk}
+\bi{Let $0<R_x,R_y\le1$, and allow complex $Y,Z$ with}
+{设 $0<R_x,R_y\le1$，允许 $Y,Z$ 为复数并满足}
+\[
+ |Y|+|1-Y|\le(R_x+R_x^{-1})/2,\qquad
+ |Z|+|1-Z|\le(R_y+R_y^{-1})/2 .
+\]
+\bi{For an even torus with $V$ sites its normalized polynomial
+$P_V(\xi)$ has no zeros for $|\xi|<R_x R_y$. On this disk the
+logarithm per site taken from $\xi=0$ converges locally uniformly
+to $\Psi(\xi,Y,Z)$, analytically in all variables in the interior.
+In particular $\Psi(\xi,0,Z)=0$ there. For real $0<Z<1$ all the
+coefficient identities of Lemma~\ref{lem:rod-strip} extend at
+fixed $Y$ order to $|\xi|<1$.}
+{偶边长环面有 $V$ 个点，其归一化多项式 $P_V(\xi)$ 在 $|\xi|<R_xR_y$ 无零点。从 $\xi=0$ 取分支的每点对数在此盘局部一致趋于 $\Psi(\xi,Y,Z)$，在定义域内部关于所有变量解析。特别地 $\Psi(\xi,0,Z)=0$。对实数 $0<Z<1$，引理\ref{lem:rod-strip}固定 $Y$ 阶的各系数恒等式延至 $|\xi|<1$。}
+\end{lemma}
+\begin{proof}
+\bi{For one horizontal bond introduce independent leg variables
+$a,b$ and the matrix}
+{对一条水平键引入独立腿变量 $a,b$ 及矩阵}
+\[
+ O=\sqrt{R_x}
+ \begin{pmatrix}\sqrt Y&\sqrt{1-Y}\\-\sqrt{1-Y}&\sqrt Y\end{pmatrix},
+ \quad
+ \det(I+\operatorname{diag}(a,b)O)
+ =1+\sqrt{R_x}\sqrt Y(a+b)+R_x ab .
+\]
+\bi{For $A=|Y|+|1-Y|$ the trace and determinant of $O^*O$
+are $2R_x A$ and $R_x^2$. Its largest eigenvalue is
+$R_x(A+\sqrt{A^2-1})\le1$ by the hypothesis. Hence for
+$|a|,|b|<1$ the matrix added to the identity has norm less
+than one. Use the same construction vertically with $R_y,Z$,
+choosing a common square root in each direction. Products are
+nonvanishing in the open unit polydisk.}
+{置 $A=|Y|+|1-Y|$。$O^*O$ 的迹和行列式为 $2R_x A$ 和 $R_x^2$。由假设，其最大特征值 $R_x(A+\sqrt{A^2-1})\le1$。因此在 $|a|,|b|<1$ 时，加到单位矩阵的矩阵范数小于一。竖直方向对 $R_y,Z$ 同样处理，每个方向选择共同的平方根。乘积在开单位多圆盘中无零点。}
+
+\bi{At a vertex contract two legs by
+$A_0+B_0a+C_0b+D_0ab\mapsto A_0+D_0z$. Fix all other variables
+in their disks. The diagonal $a=b$ gives a polynomial nonzero in
+the disk, so $A_0\ne0$ and $|D_0|\le|A_0|$ by the product of its
+roots if it is quadratic, trivially otherwise. This proves the
+same property after contraction. Iterating forces all four legs
+of a site to be chosen together or all omitted. Each chosen
+site acquires $R_xR_y$ from its four incident ends, and each
+unlike bond contributes the square root of its directional
+parameter. The counts of unlike bonds in each direction are
+even. Putting $z=\xi/(R_xR_y)$ gives $P_V(\xi)$ and proves
+the zero exclusion.}
+{在一个顶点将两条腿收缩为 $A_0+B_0a+C_0b+D_0ab\mapsto A_0+D_0z$。其余变量固定在各自圆盘内。取 $a=b$，所得多项式在盘内无零点，故 $A_0\ne0$，若为二次则由根的乘积得 $|D_0|\le|A_0|$，否则显然。这证明收缩后性质不变。反复执行，迫使每点四条腿一同选中或全不选。每个选中点从所接四个端点获得 $R_xR_y$，每条异号键给出相应方向参数的平方根。每个方向的异号键数均为偶数。置 $z=\xi/(R_xR_y)$ 即得 $P_V(\xi)$ 和无零点结论。}
+
+\bi{Factoring over the $V$ roots gives
+$|[\xi^n]V^{-1}\log P_V|\le(R_xR_y)^{-n}/n$. Connected
+supports stabilize the coefficients polynomially in $Y,Z$.
+The geometric majorant gives the stated normal convergence.
+At $Y=0$ a nonempty configuration needs a full horizontal
+row, excluded at fixed degree and large size. For fixed
+$|\xi|<1$ choose $R_x,R_y<1$ with $R_x R_y>|\xi|$. Both
+conditions are then strict at all $Y,Z\in[0,1]$, giving
+complex neighborhoods, including at zero. The strip eigenvalue
+at $Y=0$ is simple throughout $|\xi|<1$, since each nonempty
+diagonal entry has modulus less than one. Its Taylor coefficients
+in $Y$ are analytic there. The identity theorem applied to each
+coefficient gives the last claim.}
+{由 $V$ 个根的分解有 $|[\xi^n]V^{-1}\log P_V|\le(R_xR_y)^{-n}/n$。连通支撑使系数按 $Y,Z$ 的多项式稳定，几何上界给出所述局部一致收敛。取 $Y=0$ 时，非空构型必须占据一整行，固定次数且尺寸充分大时不可能。固定 $|\xi|<1$，可选 $R_x,R_y<1$ 使 $R_xR_y>|\xi|$。此时在所有 $Y,Z\in[0,1]$ 两个条件均为严格不等式，故包括零点在内均存在复邻域。条带在 $Y=0$ 时的特征值一在 $|\xi|<1$ 内保持单重，因为非空对角元的模都小于一。其 $Y$ 展开系数在此盘内解析，逐系数用恒等定理得最后结论。}
+\end{proof}
+
+\bi{Return to real $0<X,Y,Z<1$. Choose $X<x_0<1$,
+$0<\beta<2$ with $\sin(\pi\beta/4)\le(1-x_0)/(1+x_0)$.
+Use the following coordinate and target point, with
+$\operatorname{artanh}$ taken from zero,}
+{回到实数 $0<X,Y,Z<1$。选 $X<x_0<1$、$0<\beta<2$ 使 $\sin(\pi\beta/4)\le(1-x_0)/(1+x_0)$。取下列坐标和目标点，其中 $\operatorname{artanh}$ 从零取分支，}
+\begin{align}
+ u&=\beta\operatorname{artanh}\sqrt\zeta,\qquad
+ \eta(\zeta)=\sinh^2u,\qquad Y(\zeta)=\tanh^2u,\notag\\
+ \zeta_*&=\tanh^2\left(\frac{\operatorname{artanh}\sqrt Y}{\beta}\right),
+ \quad Y(\zeta_*)=Y,\quad \eta_*=\eta(\zeta_*) .
+ \label{eq:rod-map}
+\end{align}
+\bi{The quotient $(1+\sqrt\zeta)/(1-\sqrt\zeta)$ lies in the
+right half-plane for $|\zeta|<1$, so $|\Im u|<\pi\beta/4$.
+Evenness removes the square-root ambiguity and $\cosh u\ne0$.
+By direct evaluation}
+{当 $|\zeta|<1$ 时，$(1+\sqrt\zeta)/(1-\sqrt\zeta)$ 在右半平面内，故 $|\Im u|<\pi\beta/4$。偶性消除平方根的多值性，且 $\cosh u\ne0$。直接计算得}
+\[
+ |Y(\zeta)|+|1-Y(\zeta)|
+ =\frac{1+|\eta(\zeta)|}{|1+\eta(\zeta)|}
+ =\frac{\cosh^2\Re u+\sin^2\Im u}{\cosh^2\Re u-\sin^2\Im u}
+ <\frac{x_0+x_0^{-1}}2 .
+\]
+\bi{Lemma~\ref{lem:directional-disk} applies with $R_x=x_0,R_y=1$.}
+{由此可在引理\ref{lem:directional-disk}中取 $R_x=x_0,R_y=1$。}
+
+\begin{theorem}\label{thm:rod-direct}
+\bi{At fixed $X$ expand $\Psi,M,\chi$ through order $N$ in
+$\zeta$ about zero, evaluate at $\zeta_*$ and add the exact
+$K_x+K_y+h$ to the first quantity. With $v=X/x_0$ and
+$G_N=\zeta_*^{N+1}/(1-\zeta_*)$ the errors satisfy}
+{固定 $X$，将 $\Psi,M,\chi$ 在 $\zeta=0$ 展开到 $N$ 阶，在 $\zeta_*$ 求值并在第一项上加回精确的 $K_x+K_y+h$。记 $v=X/x_0$、$G_N=\zeta_*^{N+1}/(1-\zeta_*)$，误差满足}
+\begin{equation}\label{eq:rod-direct}
+ |p-p_N|\le vG_N,\qquad |M-M_N|\le2vG_N,\qquad
+ |\chi-\chi_N|\le\frac{4v}{1-v}G_N .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Write $D_\xi=\xi\partial_\xi$. On the bidisk $|\xi|<x_0$,
+$|\zeta|<1$, the finite magnetization is the average over roots
+$\alpha$ of $(\alpha+\xi)/(\alpha-\xi)$, each with positive real
+part. Its limit $M=1-2D_\xi\Psi$ has nonnegative real part and
+equals one at $\zeta=0$, hence has positive real part. On the
+circle of radius $s<1$ in $\zeta$, the mean of $\Re M$ is one.
+Its $j$th Fourier coefficient for $j\ge1$ is
+$s^j[\zeta^j]M/2$, with absolute value at most one. Let $s\uparrow1$.
+Since $[\zeta^j]M$ vanishes at $\xi=0$, Schwarz's lemma gives
+$|[\zeta^j]M|\le2|\xi|/x_0$. Integrate $-[\zeta^j]M/(2\xi)$
+from zero to $X$ to get $|[\zeta^j]\Psi|\le v$.
+Cauchy's derivative estimate at $X$ with radii increasing to
+$x_0-X$ and bound two gives
+$|[\zeta^j]\chi|=|[\zeta^j](-2D_\xi M)|\le4v/(1-v)$.
+Sum the geometric tails. Field derivatives here hold $x_0,\beta$
+and $\zeta$ fixed.}
+{写 $D_\xi=\xi\partial_\xi$。在双圆盘 $|\xi|<x_0$、$|\zeta|<1$ 内，有限体积磁化为各根 $\alpha$ 对应的 $(\alpha+\xi)/(\alpha-\xi)$ 的平均，每项实部均为正。极限 $M=1-2D_\xi\Psi$ 实部非负，在 $\zeta=0$ 等于一，故实部为正。在 $\zeta$ 平面半径 $s<1$ 的圆上，$\Re M$ 的平均为一。其第 $j\ge1$ 个 Fourier 系数为 $s^j[\zeta^j]M/2$，绝对值至多为一。令 $s\uparrow1$。因 $[\zeta^j]M$ 在 $\xi=0$ 消失，Schwarz 引理给 $|[\zeta^j]M|\le2|\xi|/x_0$。将 $-[\zeta^j]M/(2\xi)$ 从零积分到 $X$ 得 $|[\zeta^j]\Psi|\le v$。在 $X$ 处以趋于 $x_0-X$ 的半径用 Cauchy 导数估计，取上界二，得 $|[\zeta^j]\chi|=|[\zeta^j](-2D_\xi M)|\le4v/(1-v)$。几何求尾即得结论。此处对场求导时固定 $x_0,\beta$ 及 $\zeta$。}
+\end{proof}
