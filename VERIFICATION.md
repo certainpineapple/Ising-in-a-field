@@ -1,9 +1,9 @@
 # Verification and reproduction
 
-Run commands from the repository root using Python 3.10 or newer. The matrix checks use NumPy. Python 3.12.10 and NumPy 1.26.4 were used for the runs below. Leave Python assertions enabled.
+Run commands from the repository root using Python 3.10 or newer. Some manuscript checks also use mpmath and SymPy. The checks below used Python 3.12.10, NumPy 1.26.4, mpmath 1.3.0 and SymPy 1.14.0. Leave Python assertions enabled.
 
 ```sh
-python -m pip install numpy
+python -m pip install numpy mpmath sympy
 python -B scripts/verify.py
 python -B scripts/verify.py --strips both
 ```
@@ -29,7 +29,7 @@ These computations test selected identities. The thermodynamic limits, different
 
 ## Rebuilding the papers
 
-Use XeLaTeX and BibTeX with the packages listed in [the preamble](paper/preamble.tex). The fonts are TeX Gyre Termes and Heros and Noto Serif and Sans CJK SC, with Windows font fallbacks. Run the full build or select one of `matrices`, `edge`, `chains`, `mixed`.
+Use XeLaTeX and BibTeX with the packages listed in [the preamble](paper/preamble.tex). The fonts are TeX Gyre Termes and Heros and Noto Serif and Sans CJK SC, with Windows font fallbacks. Run the full build or pass the name of any article directory under `paper`.
 
 ```sh
 python -B scripts/build.py
@@ -78,6 +78,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | heat | 42 | 11 |
 | crossover | 48 | 10 |
 | disk | 38 | 7 |
+| fisher | 44 | 11 |
 
 ## Further checks by paper
 
@@ -491,6 +492,14 @@ Check all 45 two-variable coefficients up to total degree eight, the conditional
 python -B scripts/subtraction_checks.py
 ~~~
 
+### Fisher zeros and periodic errors
+
+Compare spin enumeration with cyclic row transfer for sides 3 and 4. Isolate all polynomial roots for $e^{-2H}=1$ and $1/2$ and enclose the nearest distances in Table 1. NumPy gives starting points. Rational inequalities certify the disks and logarithm branches. For sides 3 to 6 check the log coefficients through the first winding term against the plane table. These computations test finite formulas. The uniform constants in the critical-window estimates come from the proofs.
+
+~~~sh
+python -B scripts/fisher_checks.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -527,7 +536,8 @@ python -B scripts/subtraction_checks.py
 - [比热截断和混合响应](output/pdf/heat-zh.pdf)　复算三个有限周长的两张表。固定周长后先取零场与先取平面极限不同。
 - [高阶热响应与双变量标度极限](output/pdf/crossover-zh.pdf)　对照五元组树分层、差分恒等式和零场背景的两侧数值积分。
 - [二次项相减和无零圆盘](output/pdf/disk-zh.pdf)　精确复算配对系数、带缓冲的条件平均重组和归纳常数。
+- [Fisher 零点与有限尺寸误差](output/pdf/fisher-zh.pdf)　逐态计数与逐行转移交叉核对，严格包围四组最近零点距离。对边长 3 至 6 核对强场展开到首个绕行项。
 
-在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
+在仓库根目录执行上方命令。全套复算需安装 NumPy、mpmath 和 SymPy。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 
 `build.py` 生成全部中英文 PDF 并核对编号与参考文献。上表按论文列出核对结果。有限枚举无法验证热力学极限、微分代数独立性或变分最优误差，这些结论需要直接审阅证明。

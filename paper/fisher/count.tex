@@ -1,0 +1,170 @@
+\section{\bi{Zero counts and the nearest zero}{零点计数与最近距离}}\label{se59:1}
+\bi{Let $Z_n(K,H)$ be the square-lattice Ising partition function on an $n\times n$ torus ($n\ge3$), with weights $\exp(K\sum_{e=ij}\sigma_i\sigma_j+H\sum_v\sigma_v)$ for nearest-neighbour bonds and spins $\pm1$. Put $p_n=n^{-2}\log Z_n$ and write $p$ for the thermodynamic pressure. Fix real dimensionless $H$ and take complex $K$. Let $N_n(r,H)$ count zeros with multiplicity in $|K-K_c|\le r$ about $K_c=\tfrac12\log(1+\sqrt2)$ and let $\rho_n(H)$ be the nearest distance.}
+{正方格最近邻 Ising 模型在 $n\times n$ 环面上（$n\ge3$）取 $\sigma_i=\pm1$，权重为 $\exp(K\sum_{e=ij}\sigma_i\sigma_j+H\sum_v\sigma_v)$。记配分函数为 $Z_n(K,H)$，$p_n=n^{-2}\log Z_n$，$p$ 是热力学极限压强。固定无量纲实场 $H$，取复变量 $K$。以 $K_c=\tfrac12\log(1+\sqrt2)$ 为中心，$N_n(r,H)$ 表示 $|K-K_c|\le r$ 内计入重数的零点数，$\rho_n(H)$ 为最近零点距离。}
+\begin{theorem}\label{fs:count}
+\bi{There exist constants $c,C,B,r_0>0$ independent of $n,H$ such that, with $\lambda=\max(n^{-1},|H|^{8/15})$,}
+{存在与 $n,H$ 无关的 $c,C,B,r_0>0$，令 $\lambda=\max(n^{-1},|H|^{8/15})$，则}
+\begin{equation}\label{e59:1}
+\boxed{\qquad c n^2 r^2\le N_n(r,H)\le C n^2 r^2
+       \quad (B\lambda\le r\le r_0).\qquad}
+\end{equation}
+\bi{For sufficiently small $\lambda$ one also has}
+{当 $\lambda$ 充分小时，还成立}
+\begin{equation}\label{e59:2}
+\boxed{\quad c\lambda\le\rho_n(H)\le C\lambda .\quad}
+\end{equation}
+\end{theorem}
+\bi{Constants may change from line to line. For small $|H|$ and large $n|H|^{8/15}$ the nearest zero is at distance comparable with $|H|^{8/15}$. For any sufficiently large fixed $B$, a disk of radius $B|H|^{8/15}$ contains order $n^2|H|^{16/15}$ zeros once $|H|$ is sufficiently small. Lu and Wu \cite{LuWuF} obtained the limiting density at zero field. Matveev and Shrock \cite[Section 4.1]{MSF} discuss the motion and angle of an arc endpoint in a nonzero field. The disk counts here require no hypothesis on the shape of the locus. They do not identify the radius of convergence of the infinite-volume pressure.}
+{下文常数可随行改变。当 $|H|$ 充分小且 $n|H|^{8/15}$ 足够大时，最近零点距离与 $|H|^{8/15}$ 同阶，取其充分大的固定倍数为半径，盘内有 $n^2 |H|^{16/15}$ 量级的零点。Lu 和 Wu \cite{LuWuF} 求出了零场下的极限零点密度。Matveev 和 Shrock \cite[第 4.1 小节]{MSF} 讨论了非零场下弧端点的移动及其角度。这里的圆盘计数无须假定零点轨迹的形状，也不能据此确定无限体积压强的收敛半径。}
+\section{\bi{A modulus bound on the whole disk}{不预设非零性的全盘模上界}}\label{se59:2}
+\bi{For $0<s<s_0$, $ns\ge1$ and $|H|\le s^{15/8}$,}
+{若 $0<s<s_0$，$ns\ge 1$，$|H|\le s^{15/8}$，则}
+\begin{equation}\label{e59:3}
+\log\left|\frac{Z_n(K_c+u,H)}{Z_n(K_c,0)}\right|
+ \le n^2\Re\left(\sqrt2\,u+\frac4\pi u^2\log(1/s)\right)+C n^2s^2
+       \qquad(|u|\le s).
+\end{equation}
+\bi{At zeros the left side is minus infinity. Retaining $-(\Im u)^2$ in $\Re(u^2)$ is what prevents an extra logarithm in the upper count.}
+{零点处左边为负无穷。与用实部取代 $u$ 的三角不等式相比，右边的 $\Re(u^2)$ 包含 $-(\Im u)^2$。这是后面零点数上界不多出对数的关键。}
+
+\bi{Choose $\delta_0$ with $C'\delta_0<1/2$ in \cite[Eq.~(4.2)]{IsingDisk}. Take $R=\lfloor c_0/s\rfloor$ with $c_0$ so small that $R|u|,R^{15/8}|H|\le\delta_0$ and $n\ge10R$. Reduce $s_0$ so that $R$ is large. Divide each axis into integer intervals of lengths in $[R,2R]$. Use the critical zero-field torus as background. It has no external pins, so all local buffers are available.}
+{按 \cite[式 (4.2)]{IsingDisk} 选取 $\delta_0$ 使 $C'\delta_0<1/2$。取 $R=\lfloor c_0/s\rfloor$，其中 $c_0$ 足够小，使 $R|u|,R^{15/8}|H|\le\delta_0$ 且 $n\ge10R$。再缩小 $s_0$ 以确保 $R$ 足够大。将每个坐标轴分成长度在 $[R,2R]$ 内的整数段。取临界零场环面为背景，整个环面没有外部固定点，局部估计所需的缓冲区域均完整保留。}
+\bi{For $e=ij$ write $X_e=\sigma_i\sigma_j$. Define $L_{ef}$ as the covariance of $X_e,X_f$ on a critical zero-field torus of side $16R$, using the same orientations and the shortest displacement of the bases. Orient bonds in the positive directions and use their initial points as bases. Set $L_{ef}=0$ for base sup distance at least $R$. With $\mathbb E_c$ the zero-field critical expectation on the original torus, put}
+{对键 $e=ij$ 记 $X_e=\sigma_i\sigma_j$。将键沿坐标正向定向，以起点为基点。按两键方向和基点的最短位移，在边长 $16R$ 的临界零场环面上（$n\ge3$）取 $X_e,X_f$ 的协方差 $L_{ef}$。若两基点的最大坐标距离至少为 $R$，则令 $L_{ef}=0$。用 $\mathbb E_c$ 表示原环面上的临界零场期望，置}
+\[
+ \mathcal A(\mathbf1)=\mathbb E_c\exp\left[
+ u\sum_e(X_e-1/\sqrt2)+H\sum_v\sigma_v-\frac{u^2}2\sum_{e,f}L_{ef}\right].
+\]
+\bi{The normalized insertion weights $u/R$ and $H/R^{1/8}$ have modulus at most $\delta_0/R^2$. Mark each insertion by its block. By \cite[Eqs.~(4.1)--(4.2)]{IsingDisk}, the coefficient for any occupancy vector $(k_B)$ is bounded by $(C'\delta_0)^{\sum_B k_B}$. Summing independently over occupancies gives}
+{归一化插入权 $u/R$ 和 $H/R^{1/8}$ 的模均不超过 $\delta_0/R^2$。每次插入按所在块作标记。由 \cite[式 (4.1)--(4.2)]{IsingDisk}，各块插入次数为 $(k_B)$ 的系数的模至多为 $(C'\delta_0)^{\sum_B k_B}$。对各块的插入次数独立求和得到}
+\[
+|\mathcal A(\mathbf1)|\le(1-C'\delta_0)^{-n_{\rm b}}
+                        \le \exp(C n^2/R^2),
+\]
+\bi{Here $n_{\rm b}$ counts blocks. There are two bonds per site. By the covariance sum in \cite[Section 9]{IsingDisk}, $\sum_{e,f}L_{ef}/(2n^2)=(4/\pi)\log R+O(1)$. Thus $\log R=\log(1/s)+O(1)$ gives \eqref{e59:3} without invoking nonvanishing.}
+{其中 $n_{\rm b}$ 是块数。每点有两条正向键，由 \cite[第 9 节]{IsingDisk} 的协方差求和式，$\sum_{e,f}L_{ef}/(2n^2)=(4/\pi)\log R+O(1)$。代入 $\log R=\log(1/s)+O(1)$ 即得 \eqref{e59:3}，没有使用无零性。}
+
+\bi{For $r\ge\lambda$, $2r<s_0$ apply \eqref{e59:3} at $s=2r$. Divide $Z_n(K_c+u,H)$ by $Z_n(K_c,H)$ and remove the indicated exponential. Since $Z_n(K_c,H)\ge Z_n(K_c,0)$ by spin reversal and convexity, the resulting entire function equals one at zero and has log modulus at most $Cn^2r^2$ within $2r$. Jensen's formula assigns at least $\log 2$ to every zero within $r$. This gives the upper bound in \eqref{e59:1}.}
+{令 $r\ge\lambda$ 且 $2r<s_0$。应用 \eqref{e59:3} 于 $s=2r$，除以 $Z_n(K_c,H)$ 并扣掉上式中的整函数指数。因 $Z_n(K_c,H)\ge Z_n(K_c,0)$，得到一个在原点取值一的整函数，半径 $2r$ 内对数模至多 $Cn^2 r^2$，零点只平移了 $-K_c$。由 Jensen 公式，每个半径 $r$ 以内的零点至少贡献 $\log 2$，故得到 \eqref{e59:1} 的上界。}
+
+\section{\bi{The nonquadratic real-axis term}{实轴上的非二次项}}\label{se59:3}
+\subsection{\bi{Zero-field volume error}{零场的体积误差}}\label{se59:3.1}
+\bi{Uniformly for real $K$ near $K_c$,}
+{对 $K_c$ 附近的实 $K$ 一致有}
+\begin{equation}\label{e59:4}
+|p_n(K,0)-p_0(K)|\le C/n^2,\qquad
+ p_0(K)=p(K,0).
+\end{equation}
+\bi{Use the four signed products in \cite[Section 3]{IsingHeat}. Put $\mu=\tfrac12\log\sinh(2K)$ and}
+{采用 \cite[第 3 节]{IsingHeat} 的四个带符号乘积。置 $\mu=\tfrac12\log\sinh(2K)$，并令}
+\[
+\omega(t)=\operatorname{arsinh}\sqrt{\sin^2 t+2\sinh^2\mu}.
+\]
+\bi{The exact formula is}
+{精确公式为}
+\[
+ Z_n(K,0)=\tfrac12(\sqrt2 e^\mu)^{n^2}
+ \big(P_{1/2,1/2}+P_{0,1/2}+P_{1/2,0}+P_{0,0}\big).
+\]
+\bi{For $t_j=\pi(j+a)/n$ and $a,b\in\{0,1/2\}$, the products are positive except for $P_{00}$, which has the sign of $\mu$ by continuation of its zero mode. Equations (3)--(5) of \cite{IIH} give}
+{令 $t_j=\pi(j+a)/n$，其中 $a,b\in\{0,1/2\}$。除 $P_{00}$ 随零模延拓而取 $\mu$ 的符号外，其余三个乘积为正。由 \cite[式 (3)--(5)]{IIH} 得}
+\[
+\log|P_{ab}|=n\sum_{j=0}^{n-1}\omega(t_j)+
+      \sum_{j=0}^{n-1}\log|1-e^{-2n\omega(t_j)+2\pi i b}|.
+\]
+\bi{The second sum is bounded above uniformly by $\omega(t)\ge c\min(t,\pi-t)$ on $[0,\pi]$ and $\log(1+x)\le x$. It is nonnegative when $b=1/2$. The $\pi$-periodic $\omega$ has derivative of uniformly bounded variation. On $(0,\pi/2)$ it is}
+{第二项总有常数上界，因为 $\omega(t)\ge c\min(t,\pi-t)$ 于 $[0,\pi]$，且 $\log(1+x)\le x$。当 $b=1/2$ 时它非负。$\omega$ 周期为 $\pi$，其导数具有一致有界的总变差。在 $(0,\pi/2)$ 内导数为}
+\[
+\cos t\ \frac{\sin t}{\sqrt{\sin^2t+2\sinh^2\mu}}\,
+ \frac{1}{\sqrt{1+\sin^2t+2\sinh^2\mu}},
+\]
+\bi{Each factor is monotone and bounded by one. Reflect and include any endpoint jumps. Integration by parts twice gives Fourier coefficients $O(j^{-2})$. Averaging on a shifted periodic grid retains only multiples of $n$. Thus}
+{各因子单调且不超过一，反射并计入周期端点跳跃即可。两次分部积分给出 Fourier 系数 $O(j^{-2})$，在带任意平移的 $n$ 点周期网格上平均只保留频率为 $n$ 的倍数的项。因此}
+\[
+n\sum_{j=0}^{n-1}\omega(t_j)=\frac{n^2}{\pi}\int_0^\pi\omega(t)\,dt+O(1).
+\]
+\bi{Only $P_{00}$ may be negative and $|P_{00}|\le P_{0,1/2}$ by comparing hyperbolic sines and cosines. The sum lies between $P_{1/2,1/2}$ and the sum of moduli, hence between positive constants times the common exponential. Include the prefactor, divide its logarithm and the common term by $n^2$ and take the limit to identify $p_0(K)$. This proves \eqref{e59:4}.}
+{唯一可带负号的 $P_{00}$ 的模不超过 $P_{0,1/2}$，由同一行的 $\sinh$ 与 $\cosh$ 比较即得。因此四乘积之和至少为 $P_{1/2,1/2}$，并至多为各模之和。提出公共指数后，上下均有严格正常数界。把公共项加上原精确式的前置因子，除以 $n^2$ 再取极限识别 $p_0(K)$，证明 \eqref{e59:4}。}
+
+\subsection{\bi{Weak-field error}{弱场误差}}\label{se59:3.2}
+\bi{Take small $s>0$, large $ns$, $|H|\le s^{15/8}$ and $1/2\le t\le1$. At $K=K_c+st$, $|h|\le|H|$, use spin reversal and increase the boundary of a box of radius $r=\lfloor c_1/s\rfloor$ to plus. For small $c_1$ the Griffiths--Hurst--Sherman (GHS) inequality \cite{GHS74} and \cite[Eq.~(7.1)]{IsingCrossover} give $|\partial_h p_n|\le C(r^{-1/8}+|h|r^{7/4})\le C's^{1/8}$. Integrating from zero and applying \eqref{e59:4} gives}
+{取 $s>0$ 小、$ns$ 充分大、$|H|\le s^{15/8}$、$1/2\le t\le1$。当 $K=K_c+st$、$|h|\le|H|$ 时，利用自旋翻转后将半径 $r=\lfloor c_1/s\rfloor$ 的局部盒边界增至全正。取 $c_1$ 充分小，由 Griffiths--Hurst--Sherman（GHS）不等式 \cite{GHS74} 和 \cite[式 (7.1)]{IsingCrossover}，$|\partial_h p_n|\le C(r^{-1/8}+|h|r^{7/4})\le C's^{1/8}$。从零场积分并代入 \eqref{e59:4} 得到}
+\begin{equation}\label{e59:5}
+|p_n(K,H)-p_0(K)|\le C(n^{-2}+|H|s^{1/8}).
+\end{equation}
+\bi{By \cite[Eq.~(9.1)]{IsingCrossover}, with $c_\square=2(1+\log2)/\pi-1$,}
+{由 \cite[式 (9.1)]{IsingCrossover}，记 $c_\square=2(1+\log2)/\pi-1$，}
+\[
+\frac{p_0(K_c+st)-p_0(K_c)-\sqrt2\,st}{s^2}
+   =\frac4\pi t^2\log(1/s)+c_\square t^2
+                   +\frac4\pi t^2\log(1/t)+o(1).
+\]
+\bi{The remainder is uniform on that interval. Choose a smooth nonzero $\phi\ge0$ compactly supported in $(1/2,1)$ and put $\psi=\phi'''$. Integration by parts three times eliminates all terms of degree at most two and gives}
+{余项在上述实区间一致。选一个非负非零光滑函数 $\phi$，支撑紧含于 $(1/2,1)$，置 $\psi=\phi'''$。以它为权函数积分，分部积分三次便消去任意二次及以下的多项式，且}
+\[
+\frac4\pi\int \psi(t)t^2\log(1/t)\,dt
+                 =\frac8\pi\int\frac{\phi(t)}t\,dt=:b>0.
+\]
+\bi{Fix $A$ sufficiently large. For $s\ge A\lambda$, the right side of \eqref{e59:5} divided by $s^2$ is at most $C(A^{-2}+A^{-15/8})$. Thus for sufficiently small $s$,}
+{选固定 $A$ 充分大，当 $s\ge A\lambda$ 时，\eqref{e59:5} 除以 $s^2$ 的误差至多 $C(A^{-2}+A^{-15/8})$。故当 $s$ 再充分小时，}
+\begin{equation}\label{e59:6}
+\int\psi(t)\frac{p_n(K_c+st,H)}{s^2}\,dt\ge b/2 .
+\end{equation}
+\section{\bi{Contribution of each complex zero}{每个复零点所能贡献的量}}\label{se59:4}
+\bi{Take a large $D>3$ and $s$ with $2Ds<s_0$, and define}
+{取大常数 $D>3$，先使 $2Ds<s_0$。定义}
+\[
+F(z)=\frac{Z_n(K_c+sz,H)}{Z_n(K_c,H)}
+   \exp\left(-n^2\left[\sqrt2\,sz+
+                   \frac4\pi s^2 z^2\log(1/(2Ds))\right]\right).
+\]
+\bi{On $|z|\le2D$, \eqref{e59:3} gives $\log|F|\le Cn^2D^2s^2$. We have $F(0)=1$ and by \eqref{e59:6},}
+{在 $|z|\le2D$ 上，\eqref{e59:3} 给出 $\log|F|\le C n^2 D^2s^2$。有 $F(0)=1$，且 \eqref{e59:6} 给出}
+\[
+\int\psi(t)\log|F(t)|\,dt\ge b n^2s^2/2.
+\]
+\bi{Remove all zeros within $D$, with multiplicities, by setting}
+{枚举 $|z|\le D$ 内的全部零点 $\alpha$，取}
+\[
+F_1(z)=F(z)\Big/\prod_{|\alpha|\le D}(1-z/\alpha).
+\]
+\bi{This is entire after filling removable singularities. On $|z|=2D$ every denominator factor has modulus at least one, so $F_1$ obeys the same upper bound on the full disk. In a neighbourhood of $|z|\le D$ there is an analytic $f=\log F_1$, $f(0)=0$. Carathéodory's estimate for coefficients from a real-part bound yields}
+{按重数消除可去奇点后它是整函数。在 $|z|=2D$ 上，每个分母的模至少一，故 $F_1$ 在整个大盘仍有同一模上界。由小盘无零性，$f=\log F_1$ 在 $|z|\le D$ 的邻域有 $f(0)=0$ 的解析分支。由实部上界的 Carathéodory 系数估计，}
+\[
+|[z^j]f|\le 2 C n^2 s^2 D^{2-j},\qquad j\ge1 .
+\]
+\bi{Thus $|\int\psi(t)\Re f(t)\,dt|\le C_\psi n^2s^2/D$ after the first three terms cancel. Choose $D$ to make this less than $bn^2s^2/4$. Uniformly in $\alpha\ne0$,}
+{因此 $\left|\int\psi(t)\Re f(t)\,dt\right|\le C_\psi n^2 s^2/D$，选择 $D$ 使其小于 $b n^2s^2/4$。另有与 $\alpha\ne0$ 无关的常数}
+\[
+\left|\int\psi(t)\log|1-t/\alpha|\,dt\right|\le C'_\psi .
+\]
+\bi{For $|\alpha|>2$ this is immediate. Otherwise remove the constant $-\log|\alpha|$. The positive part of $\log|t-\alpha|$ is bounded, its negative part integrates against the majorant $\log^+(1/|t-\Re\alpha|)$. Hence}
+{当 $|\alpha|>2$ 时直接有界，否则先消去常数 $-\log|\alpha|$，$\log|t-\alpha|$ 的正部有界，负部以上界 $\log^+(1/|t-\Re\alpha|)$ 的实区间积分控制。合起来得到}
+\[
+N_n(Ds,H)\, C'_\psi\ge b n^2s^2/4 .
+\]
+\bi{Set $r=Ds$, $B=DA$ and reduce $r_0$ for the lower bound in \eqref{e59:1}. At $r=B\lambda$ it is strictly positive, giving the upper bound in \eqref{e59:2}. }
+{令 $r=Ds$，取 $B=DA$，必要时再减小 $r_0$，便得 \eqref{e59:1} 的下界。尤其取 $r=B\lambda$ 时右侧严格为正，得到 \eqref{e59:2} 的上界。}
+
+\section{\bi{A zero-free inner disk at arbitrary side lengths}{全体边长的无零小圆盘}}\label{se59:5}
+\subsection{\bi{Removing the divisibility condition}{大盒分块长度不整除时}}\label{se59:5.1}
+\bi{Let $H>0$, $R=\lceil H^{-8/15}\rceil$ and $n\ge C_*R$. To extend \cite[Theorem 5.1]{IsingDisk} to these $n$, divide each axis into $m=\lfloor n/\ell\rfloor$ intervals of lengths $\lfloor n/m\rfloor$ or $\lceil n/m\rceil$, with $\ell$ from \cite[Theorem 1.1]{IsingScreen}. Choose $C_*$ so $m\ge5$. Side lengths are in $[\ell,2\ell]$. The counting and resummation use only this comparability, the nine-block cover and the buffer. We check the geometry in \cite[Section 5]{IsingScreen}.}
+{先取 $H>0$，$R=\lceil H^{-8/15}\rceil$，$n\ge C_*R$。为使 \cite[定理 5.1]{IsingDisk} 适用于任意这样的 $n$，将每一个坐标轴分成 $m=\lfloor n/\ell\rfloor$ 段，段长为 $\lfloor n/m\rfloor$ 或 $\lceil n/m\rceil$，其中 $\ell$ 为 \cite[定理 1.1]{IsingScreen} 的基本长度。取 $C_*$ 足够大使 $m\ge5$。各边长在 $[\ell,2\ell]$ 内。\cite[第 4、6--8 节]{IsingDisk} 的计数与求和只用到边长可比、九块覆盖及完整缓冲，只需核对 \cite[第 5 小节]{IsingScreen} 的几何。}
+
+\bi{In each free neighbouring rectangle leave a complete annulus of width $g=\lfloor\delta_1\ell\rfloor$ around its inner rectangle. The argument of \cite[Sections 3--4]{IsingScreen} applies: sup distance to the inner rectangle changes by at most one per step. Between the two intermediate levels the endpoints remain at least $g/6$ apart and the segment stays at least $g/10$ from the exterior of the middle band. Thus the projection count and deletion comparison persist. Both circuit constructions use aspect ratios bounded solely in terms of $\delta_1$. Reduce the near-critical constant in advance for lengths up to twice as large.}
+{用两组坐标分段的直积矩形取代正方块。每个自由邻块取距本块四边各 $g=\lfloor\delta_1\ell\rfloor$ 的内矩形，外面保留宽 $g$ 的完整矩形环。\cite[第 3--4 节]{IsingScreen} 的论证仍适用于完整矩形环。具体而言，内外距离用到内矩形的最大坐标距离，沿相邻格步仍至多改变一。路径在两个中间等距层之间的端点位移仍至少为 $g/6$，到中带外的距离至少为 $g/10$，投影计数与删点比较不变。其中两处阻断回路所用的矩形长宽比现在有只依赖 $\delta_1$ 的固定上界。所有长度至多为原长度的两倍，预先将近临界常数 $a_0$ 缩小即可。}
+
+\bi{After pinning the inner rectangles, follow the rectangular line through centres of the eight surrounding blocks, turning at the four corner centres. Product subdivisions align the row and column midlines. Only channels of radius $2g+O(1)$ about the eight seams remain, at least $\ell/2-O(1)$ from either terminal. Thus \cite[Eq.~(5.2)]{IsingScreen} still holds, with bounded rounding shifts. Choose $\delta_1$ small then $\ell/R$ large for the same $1/255$ likelihood error. The induction of \cite[Sections 6--8]{IsingDisk} is independent of dyadic lengths. This gives $\rho_n(H)\ge c/R$ for $n\ge C_*R$.}
+{指定这些内矩形之后，用通过周围八个矩形中心、在角块中心转弯的闭矩形折线取代原截线。每段在块内沿其行或列中线，已指定部分之外仍只有八个接缝附近半径 $2g+O(1)$ 的通道。距两终端的距离均至少 $\ell/2-O(1)$，所以 \cite[式 (5.2)]{IsingScreen} 原样成立。所有取整只带来有界格距差。于是 $1/255$ 的似然比误差仍可通过先选 $\delta_1$、再选 $\ell/R$ 的固定大下界得到。\cite[第 6--8 节]{IsingDisk} 的归纳不涉及边长是否二的幂，故对 $n\ge C_* R$ 有 $\rho_n(H)\ge c/R$。}
+
+\bi{More generally the same argument retains both perturbation radii of \cite[Theorem 5.1]{IsingDisk} and the normalized logarithm estimate there. Indeed the number of blocks is at most $n^2/\ell^2$, and the covariance subtraction uses translation invariance of the full torus, independently of the partition. We use this extension below.}
+{同一论证还保留了 \cite[定理 5.1]{IsingDisk} 中两个扰动半径及归一化对数估计。块数至多为 $n^2/\ell^2$，协方差扣项利用的是整张环面的平移对称性，与如何分块无关。下文要用到这个推广。}
+\subsection{\bi{Tori of bounded size in magnetic units}{有限尺寸主导时}}\label{se59:5.2}
+\bi{For $n<C_*R$ or $H=0$, $n\lambda\le C_{**}$. Set $s=\lambda$ and, for $|z|\le1$, let}
+{还剩 $n<C_*R$ 或 $H=0$。在这些情形 $n\lambda\le C_{**}$，令 $s=\lambda$。对 $|z|\le 1$，令}
+\[
+Q(z)=\frac{Z_n(K_c+sz,H)}{Z_n(K_c,H)}
+   \exp\left(-n^2\left[\sqrt2\,sz+\frac4\pi s^2z^2\log(1/s)\right]\right).
+\]
+\bi{By \eqref{e59:3}, $|Q|\le\exp(CC_{**}^2)=M$ with $Q(0)=1$. Cauchy's estimate gives $|Q(z)-1|\le M|z|/(1-|z|)$, excluding zeros for $|z|\le1/(2M+2)$. This includes scale $1/n$ at zero field. Together with Section~\ref{se59:5.1} and spin reversal this proves \eqref{e59:2}.}
+{由 \eqref{e59:3} 有 $|Q(z)|\le\exp(C C_{**}^2)=M$ 且 $Q(0)=1$。Cauchy 估计给 $|Q(z)-1|\le M |z|/(1-|z|)$，故 $|z|\le1/(2M+2)$ 无零点。这一证明也覆盖 $H=0$ 时的 $1/n$ 尺度。与第\ref{se59:5.1}节合并即得 \eqref{e59:2}。负场由自旋翻转。}

@@ -1,0 +1,23 @@
+\newcommand{\shortTitle}{\bi{Fisher zeros and finite-size errors}{Fisher 零点与有限尺寸误差}}
+\input{preamble}
+
+\title{\bi{Fisher zeros and finite-size errors in the square-lattice Ising model in a field}{正方晶格有场 Ising 模型的 Fisher 零点与有限尺寸误差}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{On a square torus of side $n$ in a real field $H$, the distance from the critical coupling to the nearest Fisher zero is comparable to $\lambda=\max(n^{-1},\lvert H\rvert^{8/15})$ for small $\lambda$. Disks of radii $B\lambda\le r\le r_0$ contain order $n^2r^2$ zeros. For $H>0$ throughout each fixed thermal window $\lvert K-K_c\rvert\le XH^{8/15}$, the pressure error is $O(H^{16/15}e^{-cnH^{8/15}})$ when $nH^{8/15}$ is bounded away from zero. We also give bounds for derivatives and an explicit estimate at every ferromagnetic coupling.}{在边长 $n$ 的正方环面上固定实场 $H$。当 $\lambda=\max(n^{-1},\lvert H\rvert^{8/15})$ 充分小时，最近 Fisher 零点到临界耦合的距离与 $\lambda$ 同阶，半径 $B\lambda\le r\le r_0$ 的圆盘内有 $n^2r^2$ 量级的零点。当 $H>0$ 且 $nH^{8/15}$ 有严格正下界时，在每个固定窗口 $\lvert K-K_c\rvert\le XH^{8/15}$ 内，压强误差为 $O(H^{16/15}e^{-cnH^{8/15}})$。本文还给出导数误差界及适用于任意铁磁耦合的显式估计。}
+\end{abstract}
+\tableofcontents
+\bi{We compare the distance of the nearest complex-temperature zero with the width of the analytic region around real temperature. The common inputs are the block comparison of \cite{IsingScreen} and the subtracted exponential estimate of \cite{IsingDisk}. The explicit bound in Proposition~\ref{fs:explicit} is independent of these estimates.}{本文比较最近复温度零点的距离和实温度附近解析域的宽度。两者都用到 \cite{IsingScreen} 的整块比较和 \cite{IsingDisk} 扣除二次项后的指数矩估计。命题\ref{fs:explicit} 的显式界独立于这两项估计。}
+\input{fisher/count}
+\input{fisher/distances}
+\input{fisher/scale}
+\input{fisher/error}
+\input{fisher/continuation}
+\input{fisher/transfer}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

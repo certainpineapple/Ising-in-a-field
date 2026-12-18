@@ -42,6 +42,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [Magnetic cutoff of the specific heat](output/pdf/heat-en.pdf) [Mangazeev et al.](https://arxiv.org/abs/1002.4234) give the scaling prediction. The subtraction uses [critical mixed correlations](https://arxiv.org/abs/2103.10263), [torus correlations](https://arxiv.org/abs/2104.01084) and [Salas](https://arxiv.org/abs/cond-mat/0009054).
 - [Thermal responses and crossover pressure](output/pdf/crossover-en.pdf) Use the integrated two-phase zero-field moments in [Palmer and Tracy](https://www.math.ucdavis.edu/~tracy/selectedPapers/1980s/CV18.pdf) and compare [Park](https://arxiv.org/abs/2211.13468). The scaling conventions are related to [Mangazeev et al.](https://arxiv.org/abs/1002.4234).
 - [A zero-free disk at the magnetic scale](output/pdf/disk-en.pdf) Compare [Ott](https://arxiv.org/abs/1905.12928) on local analyticity, [Junnila, Saksman and Webb](https://arxiv.org/abs/1806.02118) on nearest-neighbour moments, and [Fonseca and Zamolodchikov](https://arxiv.org/abs/hep-th/0112167) on the scaling expansion.
+- [Fisher zeros and periodic errors](output/pdf/fisher-en.pdf) For zero-field densities see [Lu and Wu](https://arxiv.org/abs/cond-mat/0001409). [Matveev and Shrock, Section 4.1](https://arxiv.org/pdf/cond-mat/9507120#page=12) discuss arc endpoints. The explicit all-temperature estimate uses Lee–Yang and a connected expansion, related to [Liu, Sinclair and Srivastava, Section 3.4](https://arxiv.org/abs/1704.06493).
 
 ## 引用说明
 
