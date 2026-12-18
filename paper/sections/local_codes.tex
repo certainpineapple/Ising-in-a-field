@@ -1,0 +1,423 @@
+\section{\bi{A local probability from two binary codes}{从两个二元码读取局部概率}}\label{sec:local-code}
+\bi{The small probability in \eqref{eq:probe-derivative} is the
+success probability for a whole configuration. For a single
+root spin we use two events on the same bits. Their normalization
+stays bounded below as the observation region grows. There is
+still a cost in the size of the codes and in evaluating their
+individual spectral values.}
+{式\eqref{eq:probe-derivative}的小概率来自整套构型的成功条件。对单个根自旋，下面在同一组比特上构造两个事件。随观察区域扩大，其归一化因子保持正下界。码的规模及各谱值的计算仍有代价。}
+
+\subsection{\bi{Duplicating the probe coordinate}{复制探测坐标}}
+\bi{Let $C$ be the row space of a binary matrix with column set
+$E$, including a distinguished column $p$ placed at the origin.
+All other positions belong to $\R^d$, $d\ge1$. Give the tensor
+$T_C=\sum_{c\in C}\bigotimes_{i\in E}|c_i\rangle$ a standard
+two-element basis at every input and group inputs at the same
+point. Tensor coefficients may be complex. The code and column
+ranks are over $\mathbb F_2$. Duplicate $p$ at $e_{d+1}$ to obtain
+$\widehat C$, retaining $p$ at zero. Use the ordinary spectral
+value $\mathcal H$ in bits on a whole Euclidean flat and set}
+{设 $C$ 为二元矩阵的行空间，列集 $E$ 中有一列 $p$ 置于原点。其余位置在 $\R^d$，$d\ge1$。张量 $T_C=\sum_{c\in C}\bigotimes_{i\in E}|c_i\rangle$ 的每个输入取二元标准基，同位置的输入归在一起。张量系数可取复数。码和列秩在 $\mathbb F_2$ 上计算。在 $e_{d+1}$ 处加一份 $p$ 得 $\widehat C$，原列仍在零点。取整个欧氏平坦空间上以比特为单位的普通谱值 $\mathcal H$，置}
+\[
+ \Gamma(C)=1+\mathcal H(T_C)-\mathcal H(T_{\widehat C}).
+\]
+\begin{lemma}\label{lem:copy-column}
+\bi{For a standard Gaussian $g$ in $\R^d$ let $S_t$ be the ordinary
+columns with positions satisfying $x_i\cdot g>t$. Write
+$\bar\Phi$ for the standard normal upper tail. Then}
+{对 $\R^d$ 中标准高斯向量 $g$，令 $S_t$ 为位置满足 $x_i\cdot g>t$ 的普通列。记标准正态上尾为 $\bar\Phi$。则}
+\begin{equation}\label{eq:copy-column}
+ \Gamma(C)=\sqrt{2\pi}\int_0^\infty\bar\Phi(t)
+ \Pr\{p\in\operatorname{span}S_t\}\dd t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Write $r(A)$ for the binary column rank. The projection
+of $C$ on $A$ has size $2^{r(A)}$. For the cut $A\mid A^c$,
+two nonempty rows of the tensor flattening have identical or
+disjoint supports, since each is a coset of the codewords
+supported in $A^c$. Rows agree exactly when their difference
+extends by zeros to a codeword on $A$. Dividing the projected
+size by $2^{r(E)-r(A^c)}$ gives the flattening rank. Thus the
+Gaussian cut formula \cite[Appendix A]{ATG} reads}
+{以 $r(A)$ 表示二元列秩。$C$ 在 $A$ 上的投影大小为 $2^{r(A)}$。沿 $A\mid A^c$ 展平张量，非空行支撑是支撑在 $A^c$ 的码字群的陪集，因而相同或不交。两行相同当且仅当行指标之差补零后是支撑在 $A$ 上的码字。投影大小除以 $2^{r(E)-r(A^c)}$ 即得展平秩。故高斯切割公式\cite[附录 A]{ATG}给出}
+\[
+ \mathcal H(T_C)=\frac{\sqrt{2\pi}}2\E\int_{\R}
+ \left[r(A_t)+r(A_t^c)-r(E)\right]\dd t,\qquad
+ A_t=\{i\in E:x_i\cdot g>t\}.
+\]
+\bi{For last Gaussian coordinate $y>0$ only cuts $0<t<y$
+separate the copies. The total rank is unchanged, the lower
+side already contains $p$, and the upper rank increases by
+one just when $p$ is outside the span of $S_t$. For $y<0$
+reverse both projections and threshold. The two signs have
+equal expected contributions by symmetry, since cut rank is
+symmetric. Finally $\sqrt{2\pi}\int_0^\infty\bar\Phi(t)\dd t
+=\sqrt{2\pi}\E y_+=1$. Subtracting the gain from one yields
+\eqref{eq:copy-column}.}
+{末坐标 $y>0$ 时，只有 $0<t<y$ 的切割分开两份。总秩不变，下侧已有 $p$，上侧恰在 $p$ 不属于 $S_t$ 的张成空间时秩增一。若 $y<0$，反转投影和阈值。由切割秩对称，两种符号的平均贡献相同。最后 $\sqrt{2\pi}\int_0^\infty\bar\Phi(t)\dd t=\sqrt{2\pi}\E y_+=1$。用一减去增量即得式\eqref{eq:copy-column}。}
+\end{proof}
+
+\begin{proposition}\label{prop:code-formula}
+\bi{Every Boolean formula $A$ on $d\ge1$ independent fair bits
+has a binary incidence code $C_A$ with}
+{对 $d\ge1$ 个独立公平比特上的任意布尔公式 $A$，存在二元关联码 $C_A$，满足}
+\begin{equation}\label{eq:code-factor}
+ \Gamma(C_A)=D_d\Pr(A),\qquad
+ D_d=\sqrt{2\pi}\int_0^\infty\bar\Phi(t)[2\bar\Phi(t/d)]^d\dd t,
+ \quad \tfrac12\le D_d\le1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{Use a two-terminal graph. A literal has one edge at
+$\pm d e_j$ with sign given by its polarity. Push negations to
+literals. Put conjunctions in series and disjunctions in parallel,
+identifying only the stipulated terminals. Use the same axis at
+every occurrence of a bit. Constants may be written as a bit
+combined with its negation. In series with the formula put $d$
+additional sections, each a parallel pair at $d e_j,-d e_j$.
+The probe joins the outer terminals. Use the binary incidence
+matrix with one row removed. A path sums to its endpoint
+column. Conversely the indicator of a component separating the
+terminals and avoiding the deleted row annihilates all active edges
+and detects the probe. Thus the span event is connectivity.}
+{使用双端图。一个文字用一条位于 $\pm d e_j$ 的边，符号按正负文字选取。把否定推至文字。合取串联，析取并联，只合并规定的端点。每个比特每次出现共用同一轴。常量可用某比特与其否定组合。在公式图之外再串联 $d$ 段，每段由 $d e_j,-d e_j$ 处的一对并联边构成。探测边连接最外两端。取删去一行的二元关联矩阵。路径求和给出端点列。反之，若两端分离，取不含所删行的一个端点分量，其指示向量消去全部激活边而检测到探测列。因此张成条件等价于连通。}
+
+\bi{At $t>0$ all extra sections pass precisely when
+$d|g_j|>t$ for every $j$. Conditional on this event one literal
+per bit is available, and the signs remain independent and fair.
+Connectivity has conditional probability $\Pr(A)$. This proves
+the identity after integration. Without the extra sections both
+literals of a bit might be absent. Dropping the bracket gives
+the upper bound. For the loss from one use the union bound}
+{当 $t>0$，附加段全部连通恰要求每个 $j$ 有 $d|g_j|>t$。给定此事件，每比特恰有一个可用文字，符号仍独立公平。连通的条件概率为 $\Pr(A)$，积分即得等式。缺少附加段时某比特的两个文字可能同时缺失。去掉方括号即得上界。对相对一的损失用并集界}
+\[
+ 1-[2\bar\Phi(t/d)]^d\le d\Pr(|g_1|\le t/d)
+ \le\sqrt{2/\pi}\,t,\qquad
+ \int_0^\infty t\bar\Phi(t)\dd t=\tfrac12\E(y_+^2)=\tfrac14 .
+\]
+\bi{The loss is at most $1/2$. For $s$ columns each spectral value
+is $O(sd\sqrt{\log(s+1)})$. The integrand of the cut formula is
+bounded by $s$ and the range of thresholds by twice the maximum
+absolute projection. For the latter take the exponential moment
+of the maximum, bounded by $2s e^{\lambda^2d^2/2}$ for $\lambda>0$,
+take logarithms and minimize after dividing by $\lambda$.}
+{损失至多 $1/2$。对 $s$ 列，每个谱值至多为 $O(sd\sqrt{\log(s+1)})$。切割公式被积量至多 $s$，有效阈值区间长至多为最大投影绝对值的两倍。后者的指数矩对 $\lambda>0$ 至多为 $2s e^{\lambda^2d^2/2}$，取对数除以 $\lambda$ 再优化即得。}
+\end{proof}
+
+\bi{Thus an exact procedure for arbitrary such spectral differences
+also counts satisfying assignments, by taking a ratio against a
+tautology on the same bits and multiplying by $2^d$. We will need
+a common normalization for two different formulas. For $M$ independent
+coins of rational probabilities $a_i/b_i$, take independent
+uniform integers $Y_i$ of $n_i$ bits. For a power-of-two denominator
+take $2^{n_i}=b_i$. Otherwise use the least $n_i$ with
+$2^{n_i}\ge4Mb_i$. Set $k_i=\lfloor2^{n_i}/b_i\rfloor$.
+Require $Y_i<k_i b_i$ for validity and $Y_i<k_i a_i$ for heads.
+All coins are valid with probability $V\ge3/4$ by the union bound.
+Conditional on validity they have exactly the desired product law.
+Each comparison has length $O(n_i+1)$ by testing the leading bit,
+then the suffix only in the equal case. Use identical bits and
+validity conditions for both events. A dummy bit suffices if the
+coins are all deterministic.}
+{因而若能精确计算任意这类谱差，就可与相同比特上的恒真式取比，再乘 $2^d$，数出满足公式的赋值数。下面两个不同公式要共用归一化。设有 $M$ 枚概率为有理数 $a_i/b_i$ 的独立硬币，分别取独立均匀的 $n_i$ 位整数 $Y_i$。若分母为二的幂取 $2^{n_i}=b_i$，否则取满足 $2^{n_i}\ge4Mb_i$ 的最小 $n_i$。置 $k_i=\lfloor2^{n_i}/b_i\rfloor$。要求 $Y_i<k_i b_i$ 为有效，$Y_i<k_i a_i$ 为正面。并集界给出全部有效的概率 $V\ge3/4$。给定全部有效，恰为目标乘积分布。每个比较先看最高位，仅相同时比较余位，长度 $O(n_i+1)$。两事件使用完全相同的比特和有效条件。若硬币全确定，加一个辅助比特即可。}
+
+\subsection{\bi{Recursive sampling with a common success event}{共用成功事件的递归抽样}}
+\bi{Take $K,h>0$, $q=e^{-2K}$ and $X=e^{-2h}$. For an integer
+$R\ge0$ let $B_R=[-R,R]^2\cap\Z^2$ and let $D_R$ consist of
+the sites in $B_R$ with $(y,x)\ge(0,0)$ in lexicographic order.
+For $D_R$ pin all earlier neighbors to plus. In either region $U$
+the remaining exterior is free or pinned plus. Denote by $b_v$
+the number of pinned neighbors. Throughout the recursion keep
+these original counts. For any subset $B\subseteq U$ use}
+{取 $K,h>0$，$q=e^{-2K}$、$X=e^{-2h}$。对整数 $R\ge0$，令 $B_R=[-R,R]^2\cap\Z^2$，$D_R$ 为其中按字典序满足 $(y,x)\ge(0,0)$ 的点。对 $D_R$ 固定所有更早的外邻点为正。两种区域 $U$ 的其余外部均可选自由或全正边界。以 $b_v$ 记固定为正的邻居数，整个递归中保留原来的计数。对任意 $B\subseteq U$ 置}
+\begin{equation}\label{eq:local-code-weight}
+ w_B(s)=\prod_{v\in B}(Xq^{b_v})^{\ind_{\{s_v=-1\}}}
+ \prod_{\langle i,j\rangle\subseteq B}q^{\ind_{\{s_i\ne s_j\}}},\qquad
+ W_B=\sum_s w_B(s).
+\end{equation}
+\bi{Temporarily cut bonds do not enter $b_v$. Write $a_U$ for the
+probability that $s_0=-1$ under $w_U/W_U$.}
+{暂时切开的键不计入 $b_v$。记 $w_U/W_U$ 下 $s_0=-1$ 的概率为 $a_U$。}
+
+\begin{theorem}\label{thm:code-reading}
+\bi{For rational $q,X\in(0,1)$ there are codes $C_S,C_J$ specified
+by the region, the pins and the two activities, with}
+{对有理数 $q,X\in(0,1)$，只用区域、钉扎条件及两个活度即可指定码 $C_S,C_J$，满足}
+\begin{equation}\label{eq:code-reading}
+ \Gamma(C_S)\ge\frac{21}{64},\qquad
+ \frac{\Gamma(C_J)}{\Gamma(C_S)}=a_U
+ \ge\frac{Xq^4}{1+Xq^4}.
+\end{equation}
+\bi{If $b$ is the total input bit length of the activities,
+the number of columns is at most $\exp(O(R+1))(R+1+b)$.
+Absolute errors of at most $\epsilon\le21/128$ on each $\Gamma$
+give ratio error at most $256\epsilon/21$.}
+{若两活度输入总位长为 $b$，列数至多为 $\exp(O(R+1))(R+1+b)$。每个 $\Gamma$ 的绝对误差至多为 $\epsilon\le21/128$ 时，比值误差至多为 $256\epsilon/21$。}
+\end{theorem}
+\begin{proof}
+\bi{Use recursive rejection sampling in the sense of
+\cite{ArratiaDeSalvo}. For each $B$ construct success and
+success-with-minus flags at all sites with success probability
+at least $7/8$ and conditional law $w_B/W_B$. A singleton always
+succeeds. Choose minus with probability
+$Xq^{b_v}/(1+Xq^{b_v})$. Otherwise cut the bounding rectangle
+across the middle in both coordinates, ignoring empty parts.
+Call the nonempty children $B_i$ and the number of severed bonds $e$.
+In one trial draw independent child outputs. Require all successes.
+On each severed bond require equal spins or an independent
+coin of probability $q$ to be heads. All random variables,
+even those ignored on failure, are defined in advance.}
+{采用概率分治抽样\cite{ArratiaDeSalvo}。对每个 $B$，构造成功标志及各点的成功且为负标志，要求成功率至少 $7/8$，成功时条件分布为 $w_B/W_B$。单点必成功，按概率 $Xq^{b_v}/(1+Xq^{b_v})$ 取负。否则沿两坐标中线切开包围矩形，略去空块。记非空子块为 $B_i$，切断键数为 $e$。一次尝试中独立抽取各子块输出，要求全部成功。对每条切断键，要求两端同号或独立的概率 $q$ 硬币为正面。即使失败时忽略的随机变量也全部预先定义。}
+
+\bi{Conditional on child success, the joint probability of $s$
+and acceptance is $w_B(s)/\prod_i W_{B_i}$. To bound its sum,
+restore the missing bonds one at a time. Each step has mean factor
+$1-(1-q)\Pr(s_u\ne s_v)$. All fields are at least $h$ and all
+couplings are nonnegative, so GKS gives
+$\E s_us_v\ge\E s_u\E s_v\ge\tanh^2h$. For completeness, nonnegative
+spin products in expectation follow by expanding every exponential
+in powers of its interaction and summing spins independently.
+For the covariance of products $s_A,s_B$ use two independent
+copies $s,t$. Twice the covariance is the expectation of
+$(s_A-t_A)(s_B-t_B)$. In variables $(s_i+t_i)/2,(s_i-t_i)/2$
+the differences of products have nonnegative coefficients
+(only odd numbers of difference variables remain). The sums of
+the interaction monomials in the two exponents have nonnegative
+coefficients as well (even numbers remain). Under the independent
+uniform base law each pair of new variables is uniform on the
+four signed coordinate vectors. Every monomial has nonnegative
+mean. Expanding proves the covariance inequality. Differentiating
+an expectation in a coupling gives such a covariance, so removing
+all bonds bounds a spin mean below by $\tanh h$.}
+{给定子块全成功，输出 $s$ 且接受的联合概率为 $w_B(s)/\prod_i W_{B_i}$。为控制其和，逐条加回切断键。每步平均因子为 $1-(1-q)\Pr(s_u\ne s_v)$。各场至少为 $h$，各耦合非负，故 GKS 给出 $\E s_us_v\ge\E s_u\E s_v\ge\tanh^2h$。这里简证所用不等式。将每个指数按相互作用展开，再独立求和自旋，即得自旋乘积均值非负。对乘积 $s_A,s_B$ 的协方差取两个独立副本 $s,t$。协方差的两倍是 $(s_A-t_A)(s_B-t_B)$ 的期望。改用变量 $(s_i+t_i)/2,(s_i-t_i)/2$，乘积的差有非负系数，只余奇数个差变量的项。两指数中相应相互作用单项式之和也有非负系数，只余偶数个差变量的项。独立均匀底测度下每对新变量均匀分布于四个带符号坐标向量上，每个单项式均值非负，展开即得协方差不等式。对耦合求导期望得到这类协方差，故去掉全部键可得单点均值下界 $\tanh h$。}
+
+\bi{Every restored bond therefore costs at most a factor
+$\beta^{-1}$ in reciprocal acceptance probability, where}
+{故每条加回的键使接受率倒数至多乘 $\beta^{-1}$，其中}
+\[
+ \beta=1-(1-q)\frac{2X}{(1+X)^2}\ge\tfrac12,\qquad
+ L_e=\left\lceil \tfrac{21}5\beta^{-e}\right\rceil .
+\]
+\bi{One trial succeeds with probability at least
+$(7/8)^4\beta^e>\beta^e/2$. Take the first success out of $L_e$
+independent trials. The probability of no success is at most
+$\exp(-21/10)<1/8$ (the first seven terms of the exponential
+series at $21/10$ already exceed eight). The first successful
+output has the one-trial conditional law since the preceding
+failures are independent of it. The larger cap $5\cdot2^e$
+also works. This proves the induction.}
+{一次成功率至少为 $(7/8)^4\beta^e>\beta^e/2$。在 $L_e$ 次独立尝试中取首个成功者。全部失败概率至多为 $\exp(-21/10)<1/8$，在 $21/10$ 处指数级数的前七项和已超过八。由于此前失败与本次尝试独立，首个成功输出保留单次成功条件分布。取更大次数 $5\cdot2^e$ 也成立。归纳完成。}
+
+\bi{Use formulas, counting repeated subexpressions separately.
+Two priority lists with flags $(S_i,J_i)$ combine to
+$(S_1\lor S_2,J_1\lor(\neg S_1\land J_2))$ at a given site.
+Thus a balanced tree over $L_e$ trials multiplies the formula
+length by at most a constant times $L_e^2$, since each level
+uses at most three subformulas per output. One trial needs
+$O(1+e)$ child flags per output. For longest side $l$, $e\le2l$
+and the next side is at most $\lceil l/2\rceil$. The sum of
+these lengths down any branch is $O(R+1)$, so multiplying the
+bounds gives $\exp(O(R+1))$. The number $M$ of distinct coins
+obeys the same upper bound, using new coins for independent
+attempts and the same identifier whenever a flag is reused.
+Every coin denominator has $O(1+b)$ bits. The comparisons and
+validity conditions above thus cost $O(R+1+b)$ per occurrence.
+This proves the column bound including the extra parallel pairs.}
+{按公式计数，重复子表达式分别展开。两个有优先次序的列表在指定点的标志 $(S_i,J_i)$ 合并为 $(S_1\lor S_2,J_1\lor(\neg S_1\land J_2))$。在 $L_e$ 次尝试上构造平衡树，每层每个输出至多调用三个子公式，故长度放大至多为常数乘 $L_e^2$。一次尝试每个输出需要 $O(1+e)$ 个子块标志。最长边为 $l$ 时，$e\le2l$，下一层边长至多 $\lceil l/2\rceil$。沿任一分支这些长度之和为 $O(R+1)$，故逐层相乘得 $\exp(O(R+1))$。独立尝试使用新硬币，重复标志复用原标识，不同硬币数 $M$ 也满足此上界。各硬币分母的位长为 $O(1+b)$。上述比较及有效条件每处代价为 $O(R+1+b)$，连同附加并联对即得列数界。}
+
+\bi{Take $S$ for success on $U$ and $J$ for success with a minus
+root. Adjoin the common validity condition to both. By
+\eqref{eq:code-factor}, $\Gamma(C_S)=D_d V\Pr(S)\ge(1/2)(3/4)(7/8)$
+and $\Gamma(C_J)=a_U\Gamma(C_S)$. Conditioning on all neighbors,
+the local field is at most $h+4K$, giving the lower bound for
+$a_U$. Perturbing the two values gives error at most
+$(1+a_U)\epsilon/(\Gamma(C_S)-\epsilon)$, as claimed.}
+{取 $S$ 为 $U$ 上成功，$J$ 为成功且根为负。两者均附加同一有效条件。由式\eqref{eq:code-factor}，$\Gamma(C_S)=D_d V\Pr(S)\ge(1/2)(3/4)(7/8)$ 且 $\Gamma(C_J)=a_U\Gamma(C_S)$。给定全部邻居，局部场至多为 $h+4K$，得到 $a_U$ 的下界。扰动两值后误差至多为 $(1+a_U)\epsilon/(\Gamma(C_S)-\epsilon)$，即得所述界。}
+\end{proof}
+
+\subsection{\bi{Boundary errors for the two observables}{两个观测量的边界误差}}
+\begin{theorem}\label{thm:code-boundary}
+\bi{For real $K,h>0$ put}
+{对实数 $K,h>0$ 置}
+\[
+ p_R=2K+h-\log(1-a_{D_R}),\qquad m_R=1-2a_{B_R}.
+\]
+\bi{Superscripts specify the remote boundary. The following
+intervals are nested with increasing $R$.}
+{上标指远边界。下列区间随 $R$ 增大而嵌套。}
+\begin{align}
+ p_R^+&\le p(K,h)\le p_R^{\rm f},&
+ p_R^{\rm f}-p_R^+&\le 2q^2 X^{R+1},\label{eq:local-code-p}\\
+ m_R^{\rm f}&\le M(K,h)\le m_R^+,&
+ m_R^+-m_R^{\rm f}&\le 4X^{R+1}.\label{eq:local-code-m}
+\end{align}
+\bi{For the error of the plus estimate alone each exponent $R+1$
+can be replaced by $R+2$.}
+{只估计全正一侧与极限之差时，两个指数 $R+1$ 均可改为 $R+2$。}
+\end{theorem}
+\begin{proof}
+\bi{Adding free spins and bonds increases means by GKS. Pinning
+a site plus is the limit of increasing its field. Enlarging a
+plus region releases pins and decreases the means. For $D_R$
+retain all earlier pins in both comparisons. These operations
+give the asserted nesting since minus probability decreases as
+the mean increases. To identify the limits, take large free
+squares. For magnetization the spatially averaged spin mean
+converges to $M$ by convexity and differentiability of the
+limiting pressure \eqref{eq:pressure}. Indeed the finite derivative
+lies between the two field secants at every fixed step. Pass to
+the limit and then shrink the step. All sites further than $R+1$
+from the boundary have their means between the two local bounds.}
+{由 GKS，增添自由自旋和键提高均值。钉正一个点是其场增至无穷的极限。扩大全正区域会释放钉点，降低均值。对 $D_R$，两侧比较均保留全部更早的钉点。均值增大时负自旋概率减小，由此得到嵌套性。为确定极限，取大的自由方盒。由凸性和极限压强\eqref{eq:pressure}的可微性，空间平均自旋均值趋于 $M$。事实上，固定场步长时有限导数位于左右割线之间，先取极限再令步长趋零即可。距边界超过 $R+1$ 的各点均值都夹在两个局部界之间。}
+
+\bi{For pressure, use the sequential conditioning of \cite{GK}.
+Divide the all-plus weight by the probability of that configuration.
+Factor the probability in lexicographic order into conditional
+probabilities of a plus given all earlier spins plus. For an
+interior point, translate it to zero. The conditional probability
+lies between $1-a_{D_R}^{\rm f}$ and $1-a_{D_R}^+$ by deleting
+later vertices or pinning them. The logarithmic contribution
+at any site is between zero and $\log2$ by nonnegative means.
+The boundary fraction vanishes at fixed $R$. The all-plus
+log weight per site tends to $2K+h$, giving the pressure bounds.}
+{对压强用文献\cite{GK}的逐点条件化。全正权重除以其概率即为配分函数。按字典序把该概率分解为给定更早自旋全正时当前点为正的条件概率之积。把内点平移至零。删除或钉正较远的后续点，条件概率便夹在 $1-a_{D_R}^{\rm f}$ 和 $1-a_{D_R}^+$ 之间。各点负对数贡献由均值非负得介于零与 $\log2$ 之间。固定 $R$，边界占比趋零，全正对数权重除以体积趋于 $2K+h$，给出压强界。}
+
+\bi{Set $r=a_U/(1-a_U)$ and regard $X$ as complex. Expose the
+root activity as $w$ in the normalized polynomial $A+wB$, absorbing
+all pins into site activities. By Lemma~\ref{lem:disk}, $A\ne0$
+and $|B/A|\le1$ for the other activities inside the open disk.
+Hence $r(X)=q^{b_0}X B/A$ is analytic there with modulus at most
+$q^{b_*}|X|$, where $b_*=2$ for $D_R$ and zero for $B_R$.}
+{令 $r=a_U/(1-a_U)$，将 $X$ 复化。把所有钉扎吸收到点活度中，在归一化多项式 $A+wB$ 中单列根活度 $w$。由引理\ref{lem:disk}，其余活度在开单位圆盘内时 $A\ne0$ 且 $|B/A|\le1$。故 $r(X)=q^{b_0}X B/A$ 在盘内解析，模至多为 $q^{b_*}|X|$，其中对 $D_R$ 取 $b_*=2$，对 $B_R$ 取零。}
+
+\bi{The logarithmic derivative $w\partial_w\log(A+wB)$ gives $a_U$.
+Every contributing monomial contains the root and has connected
+support by the factorization in Lemma~\ref{lem:clusters}. On
+changing the distant pins a changed term must reach distance at
+least $R$, hence has degree at least $R+1$. Passing from $a_U$ to
+$r$ preserves this order since $a_U(0)=0$. Apply Schwarz's lemma
+$R+1$ times to the difference divided by $2q^{b_*}$ to get}
+{对数导数 $w\partial_w\log(A+wB)$ 给出 $a_U$。由引理\ref{lem:clusters}的因式分解，每个有贡献的单项式都包含根且有连通支撑。改变远处钉扎时，变化项必须达到至少 $R$ 的距离，故次数至少 $R+1$。由于 $a_U(0)=0$，由 $a_U$ 换成 $r$ 保持该阶数。差除以 $2q^{b_*}$，连续使用 $R+1$ 次 Schwarz 引理即得}
+\[
+ |r^+(X)-r^{\rm f}(X)|\le2q^{b_*}|X|^{R+1}.
+\]
+\bi{On the real nonnegative axis $\log(1+r)$ and $(1-r)/(1+r)$
+have derivative in modulus at most one and two respectively.
+This proves both widths and thus convergence. Comparing two
+nested plus regions, setting all added activities to zero
+exactly restores the smaller polynomial including its pins.
+A changed monomial must contain an added vertex at distance at
+least $R+1$. This gives one more power before taking the larger
+region to infinity.}
+{在非负实轴上，$\log(1+r)$ 与 $(1-r)/(1+r)$ 的导数绝对值分别至多为一和二。这证明两项宽度界及收敛。比较两个嵌套全正区域时，把新增点的活度设零恰好恢复小区域多项式，含原钉扎。变化项必须包含距离至少为 $R+1$ 的新增点，故可在大区域趋于无穷前多得一次幂。}
+\end{proof}
+
+\bi{For real inputs take rational endpoints
+$q_-\le q\le q_+$ and $X_-\le X\le X_+$ in $(0,1)$.
+By GKS, $a_U$ increases with either activity. Evaluate each lower
+pressure bound at both smaller activities and each upper bound
+at the larger ones, retaining the target background $2K+h$.
+Reverse the activities for magnetization. If the endpoint spans
+in physical variables are $\Delta K,\Delta h$, an unnormalized
+Boltzmann log weight changes by at most $B=|U|(4\Delta K+\Delta h)$
+since each site sees at most four bonds. Normalizing gives
+probability ratios in $[e^{-2B},e^{2B}]$. The total variation
+is at most $(e^{2B}-1)/2$ by summing the absolute differences
+and dividing by two. Both observable functions have derivative
+in $a$ bounded by two on $[0,1/2]$, so the two endpoints together
+add at most $2(e^{2B}-1)$ to a width. At fixed positive $K,h$,
+spans at most $X^{R+1}/(2R+1)^2$ suffice and require
+$O_{K,h}(R+1)$ binary places since the log derivatives are bounded
+locally in the two activities. Negative fields reverse the
+magnetization and preserve pressure. The physical free energy per
+site is $-k_{\rm B}T p$.}
+{实数输入取 $(0,1)$ 中的有理端点 $q_-\le q\le q_+$、$X_-\le X\le X_+$。由 GKS，$a_U$ 随两个活度分别不减。压强下界用两个较小活度，上界用两个较大活度，背景 $2K+h$ 始终按目标参数计算。磁化取相反端点。若物理参数跨度为 $\Delta K,\Delta h$，每个格点最多涉及四条键，故未归一化的玻尔兹曼对数权重改变量至多为 $B=|U|(4\Delta K+\Delta h)$。归一化后概率比落在 $[e^{-2B},e^{2B}]$。绝对差求和后除二得总变差至多为 $(e^{2B}-1)/2$。两个观测量作为 $a$ 的函数在 $[0,1/2]$ 上导数绝对值均至多为二，故两端点合计额外增加的宽度至多为 $2(e^{2B}-1)$。固定正 $K,h$，取跨度至多为 $X^{R+1}/(2R+1)^2$ 即可。两个活度的对数导数局部有界，所需二进制位数为 $O_{K,h}(R+1)$。负场时磁化反号、压强不变。物理自由能每点为 $-k_{\rm B}T p$。}
+
+\subsection{\bi{Two limits on using common structure}{利用公共结构的两项限制}}
+\bi{Deleting ordinary columns can only shrink the span event in
+\eqref{eq:copy-column}. Applying a quotient map to every column
+can only enlarge it. Applying the same quotient to both codes
+does not order their ratio, even for nested events.}
+{删去普通列只会缩小式\eqref{eq:copy-column}的张成事件。把所有列同时取商只会扩大这个事件。然而对两个码使用同一商映射，纵使两事件嵌套，比值的变化方向仍不确定。}
+
+\begin{proposition}\label{prop:code-quotient}
+\bi{Two nested span events with ratio $2/3$ admit common quotients
+giving respectively $1$ and $1/2$, preserving nesting.}
+{一对比值为 $2/3$ 的嵌套张成事件，分别用两个公共商映射后比值可变为一和 $1/2$，且保持嵌套。}
+\end{proposition}
+\begin{proof}
+\bi{Use basis $e_1,e_2,e_3,u,v$ over $\mathbb F_2$, two bits $x,y$
+and positions $\pm2$ times their coordinate vectors as before.
+For each sign of $x$ supply columns $u,e_3$, and for each sign of
+$y$ supply $v$. A positive $x$ additionally supplies $e_1,e_2$
+and a positive $y$ supplies $e_1$. For $S,J$ use probes
+$e_1+u+v,e_2+u+v$ respectively. Both bits must be available
+for either probe, including after the quotients below. Given
+availability the events are $S=x\lor y$, $J=x$, reading positive
+as true. Modulo $e_1+e_2$ both become $x\lor y$. Modulo $e_1+e_3$
+the event $S$ becomes certain and $J=x$ remains. At every
+threshold the same availability factor cancels, so the ratios
+after integration are exactly the three stated numbers.}
+{在 $\mathbb F_2$ 上取基 $e_1,e_2,e_3,u,v$，使用两个比特 $x,y$，位置仍为对应坐标向量的 $\pm2$ 倍。$x$ 的每个符号均提供列 $u,e_3$，$y$ 的每个符号均提供 $v$。正 $x$ 另提供 $e_1,e_2$，正 $y$ 另提供 $e_1$。对 $S,J$ 分别用探测列 $e_1+u+v,e_2+u+v$。两个比特均可用是任一探测成功的必要条件，在下述商空间中也成立。给定可用且以正号为真，事件为 $S=x\lor y$、$J=x$。模去 $e_1+e_2$ 后两者都是 $x\lor y$。模去 $e_1+e_3$ 后 $S$ 必然发生，$J=x$ 不变。每个阈值都有相同的可用性因子，故积分后取比恰得所述三个数。}
+\end{proof}
+
+\begin{theorem}\label{thm:code-seam}
+\bi{Split an $\ell\times\ell$ square, $\ell\ge2$, along a vertical
+seam. Its target law $\pi$ has coupling $K>0$ and field $h\ge0$
+with free or prescribed exterior spins. Each of $M$ candidate
+configurations has a product law $Q_{j,L}Q_{j,R}$ across the seam.
+Allow any dependence between candidates. If a rule chooses one
+of them with probability $a$ and the whole chosen configuration
+then has law $\pi$, one must have}
+{将边长 $\ell\ge2$ 的正方形沿竖直接缝切开。目标分布 $\pi$ 的耦合为 $K>0$，场为 $h\ge0$，外部自旋自由或指定。$M$ 个候选构型各自在接缝两侧有乘积分布 $Q_{j,L}Q_{j,R}$。候选之间可任意相关。若某规则以概率 $a$ 选中其中一个，且给定选中时整个构型的分布为 $\pi$，则必须有}
+\[
+ M\ge\sqrt a\,\lambda^{-\lceil\ell/2\rceil},\qquad
+ \lambda=\sqrt{\frac{1+\sqrt{1-4\eta^2}}2}<1,\qquad
+ \eta=\frac{2\sinh K}{2e^K\cosh(2h+6K)+2e^{-K}}.
+\]
+\end{theorem}
+\begin{proof}
+\bi{The probability of selecting any particular configuration is
+bounded by the sum of its candidate probabilities. Taking square
+roots, multiplying by $\sqrt{\pi(s)}$ and summing gives}
+{选中任一指定构型的概率至多是它的各候选概率之和。开平方，乘 $\sqrt{\pi(s)}$ 后求和得}
+\[
+ \sqrt a\le\sum_j\sum_s\sqrt{\pi(s)Q_{j,L}(s_L)Q_{j,R}(s_R)}.
+\]
+\bi{Choose the seam bonds in alternate rows starting at the first.
+Condition on all spins except their endpoints. The target on
+these endpoints factors into $\lceil\ell/2\rceil$ independent
+pairs, since no two pairs are adjacent. A pair has entrywise
+square-root matrix}
+{从第一行起隔行选接缝键。给定这些键端点以外的所有自旋。目标条件分布分成 $\lceil\ell/2\rceil$ 个独立点对，因为不同点对之间不相邻。每个点对的概率矩阵逐元开平方得到}
+\[
+ A_{st}=e^{(Kst+us+vt)/2}/\sqrt{Z_2},\qquad
+ Z_2=2e^K\cosh(u+v)+2e^{-K}\cosh(u-v),\qquad |u|,|v|\le h+3K .
+\]
+\bi{Its Frobenius norm is one and its determinant is
+$2\sinh K/Z_2$. Separate convexity gives a maximum of $Z_2$
+at a corner of the field rectangle. Equal signs maximize the
+corner value as $e^K>e^{-K}$. The determinant is thus at least
+$\eta$, and the two squared singular values have sum one and
+product at least $\eta^2$. Hence the largest singular value
+is at most $\lambda$.}
+{其 Frobenius 范数为一，行列式为 $2\sinh K/Z_2$。逐变量凸性使 $Z_2$ 的最大值在场矩形某顶点取得。因 $e^K>e^{-K}$，同号顶点最大。因此行列式至少为 $\eta$，两个奇异值的平方之和为一、平方之积至少为 $\eta^2$，最大奇异值至多 $\lambda$。}
+
+\bi{Under the same conditioning each candidate remains independent
+between sides whenever its conditioning event has positive mass.
+Its two square-root vectors have norm one. Their overlap through
+the tensor product of the pair matrices is bounded by
+$\lambda^{\lceil\ell/2\rceil}$ by multiplicativity of the operator
+norm. Zero-mass conditions give zero contribution. For the
+remaining spins the overlap of the marginal square roots is at
+most one by Cauchy--Schwarz. Summing over candidates proves the
+bound.}
+{在同样条件下，对条件事件质量非零的每个候选，两侧仍独立。其两侧概率平方根向量的范数均为一，经过各点对矩阵张量积的重叠由算子范数乘法性知至多为 $\lambda^{\lceil\ell/2\rceil}$。零质量条件贡献为零。对余下自旋，边缘概率平方根的重叠由 Cauchy--Schwarz 不等式知至多为一。对候选求和即得。}
+\end{proof}
+
+\bi{The restriction concerns selection of a complete sample from
+candidates individually independent across the seam. It leaves
+open direct computation of a root probability and constructions
+with dependence across the seam within each candidate.}
+{此限制针对从各自跨缝独立的候选中选取完整样本。直接计算根概率、单个候选内部已有跨缝相关的构造均不在该限制内。}

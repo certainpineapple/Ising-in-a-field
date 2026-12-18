@@ -1278,6 +1278,34 @@ acceptance and a reflected likelihood ratio on the 16-site torus.
 These are floating-point comparisons. No finite-copy spectral
 optimization was performed.
 
+## Local binary codes
+
+```sh
+python scripts/test_finite_code.py
+python scripts/test_local_exterior.py
+python scripts/finite_code.py
+python scripts/evaluate_local.py --radius 0 1 2 3 4 5 6 --bracket
+python scripts/evaluate_local.py --radius 6
+python scripts/check_local_code.py
+```
+
+Eight code tests and six angular tests passed. The code tests include
+binary row reduction at 64 directions and displacements, enumeration
+of 4096 orthants on two sites and checks of both quotients. The
+two-site conditional probability was 17/178. The quadrature for the
+common factor requires mpmath. The angular tests use floating-point
+weights for the finite event and spin sums.
+
+The [machine-readable results](output/checks/local_code.json) store
+both interval endpoints, the exact local probability and the trial
+success and joint probability bounds for each boundary. The final
+command recomputes all 14 brackets by integer row sums, rational
+logarithms and directed binary powering. The other driver uses a
+directed decimal logarithm. Both produced the displayed intervals.
+The two large radius-six counts with plus boundaries, 292725120 and
+24632216210, count biased coins before expansion. Only the recursion
+was evaluated at this size.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1516,6 +1544,11 @@ all five doubling tests, the interval checks and both width-nine
 commands. The two editions agreed on 1268 labels and 83 references.
 All 387 English and 371 Chinese pages matched the archived renderings.
 
+A fresh clone of `2d35965` passed the concordance, both builds, the
+rational sublattice certificate and all three probe tests. The two
+editions agreed on 1282 labels and 83 references. All 392 English and
+376 Chinese pages matched the archived renderings.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1737,5 +1770,9 @@ mathematical correctness of a proof.
 [子格三点检验](paper/sections/decimation.tex)的有理核算通过。绝对秩和为 1/2 时曲率上界小于 10.994，零场二阶差分下界为 0.000201552525，三点最大误差下界超过 0.000003413。[探测程序](scripts/test_pressure_probe.py)三项浮点核对通过，包括 16 点环面的尺寸、三点链全部 8192 种符号及角度区域、16 点环面上的分块接受率和镜像似然比。没有数值优化有限拷贝谱值。
 
 独立检出 `703af31` 后，对照表、双语编译、倍温五项测试、区间核验和两条宽度九的命令通过。两版 1268 个标签、83 条文献相符。英文 387 页和中文 371 页逐页渲染相同。
+
+[局部二元码](paper/appendices/local_codes.tex)的八项码测试和六项角度测试通过。对 64 种方向和位移组合做二元消元，在两点图上穷举 4096 个象限，得到条件概率 17/178，两个取商算例也通过。公共因子的求积使用 mpmath，角度构造的有限概率对照使用浮点数。[数据文件](output/checks/local_code.json)包含 14 个区间及两侧各自的负自旋概率、成功率和联合概率包围。整数逐行求和搭配有理对数、二进制向外舍入，复现全部区间。用十进制对数向外取整也得到相同显示值。半径六全正边界下的 292725120 和 24632216210 是展开前的非均匀硬币数，由递归计算。
+
+独立检出 `2d35965` 后，对照表、双语编译、子格有理核验和三项探测测试通过。两版 1282 个标签、83 条文献相符。英文 392 页和中文 376 页逐页渲染相同。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
