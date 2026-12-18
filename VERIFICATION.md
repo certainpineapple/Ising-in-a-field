@@ -1083,6 +1083,22 @@ the comparison over all cutoffs. The program also evaluates 45 uniform
 truncation bounds by exact geometric moments. Only the displayed
 decimals are rounded.
 
+## Local phases and cyclic traces
+
+```sh
+python scripts/complex_field_check.py
+python scripts/cone_check.py
+```
+
+All three 14-spin enumerations passed entrywise real comparisons,
+reconstruction of 16 complex weights and both norm checks.
+The [finite tests](paper/appendices/cone.tex) include 36 rational
+comparisons of spin sums and matrix traces on one to four sheets.
+At coupling parameter 9/10 the transformed pressure and magnetization
+intervals passed exact comparisons with the printed endpoints, including
+the order-46 tails. The near-critical scale and the infinite-sheet
+argument are separate proofs.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1275,6 +1291,11 @@ and the full zero-field box comparisons for orders 1 through 5
 and 1 through 3 respectively. All 324 English and 311 Chinese pages
 rendered identically. Both editions had 1093 labels and 65 references.
 
+A fresh checkout of `0a5fe6a` passed both builds and the three
+temperature-end checks. Both editions agreed on 1112 labels and
+65 references. The rebuilt 332 English and 319 Chinese pages all
+rendered identically to the corresponding committed pages.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1460,5 +1481,9 @@ mathematical correctness of a proof.
 独立检出 `a52c9f1` 后通过双语编译、对照表及两种零场方盒恢复的全部列明算例。英文 324 页、中文 311 页逐页渲染一致，共有 1093 个标签及 65 条文献。
 
 [角矩阵两端核验](paper/appendices/reproducibility.tex)中，逐点扫描与直接枚举一致至边长四。边长 15 的低温切口核验了 450 条键的平均系数，两种高温切口的最大径向系数均为 26/27。模 101 的幂检查四组参数及边长一至七，低温原始矩阵与两种高温基底各 1016 次主元比较均相符。[复温度圆盘的有理界](paper/appendices/contours.tex)使用长度至 240 的整数游走数及其后的解析尾界，六个有理不等式全部通过。程序还以精确几何矩算出 45 个截断界，显示时才取小数近似。
+
+独立检出 `0a5fe6a` 后，双语编译和三项温度端点核验通过。两个版本的 1112 个标签、65 条参考文献相同。英文 332 页、中文 319 页逐页渲染与提交版本一致。
+
+[局部相位及循环拼接](paper/appendices/cone.tex)的三个 14 点枚举均通过实条件比较、16 个中心复权重的重建和两项范数检查。单片至四片共 36 个有理值的自旋和与矩阵迹相符。另以 46 阶系数和严格余项核对压强及磁化的十进制区间端点。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

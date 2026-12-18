@@ -19,6 +19,19 @@
     ],
     "scope": "The diagonal estimate, covariance sum and field envelope are included. Uniform interpolation widths still need the two-temperature construction. / 已收入对角估计、协方差和及磁化界。全域插值宽度待双温构造。"
   },
+  "48": {
+    "state": "integrated",
+    "targets": [
+      "thm:field-blocks",
+      "lem:block-compare",
+      "lem:block-induct",
+      "eq:block-reconstruct",
+      "prop:block-test",
+      "cor:block-response",
+      "app:cone"
+    ],
+    "scope": "Separate real-field comparison, phase reconstruction, the near-critical strip and response bounds in the plane and on specified tori. / 分列实场比较、相位重建、近临界无零带及平面和指定环面的响应界。"
+  },
   "120": {
     "state": "integrated",
     "targets": [
@@ -1368,6 +1381,26 @@
       "app:wall-analytic"
     ],
     "scope": "Complex temperature disk, opposite-boundary comparison and uniform real-field tails for all derivative orders. / 复温度圆盘、相反边界比较与全阶实场导数的一致余项。"
+  },
+  "295": {
+    "state": "integrated",
+    "targets": [
+      "thm:cone-gap",
+      "eq:cone-radial",
+      "eq:cone-width"
+    ],
+    "scope": "Free zero-field decay and a complex strip for arbitrary real backgrounds on cyclic covers with a single branch face. / 单分支面循环覆盖上的自由零场衰减和任意实背景复场无零带。"
+  },
+  "296": {
+    "state": "integrated",
+    "targets": [
+      "prop:cone-fast",
+      "thm:cone-spectrum",
+      "eq:cone-traces",
+      "cor:cone-eval",
+      "app:cone"
+    ],
+    "scope": "Explicit substitution, all-field high-temperature spectral tails, bulk limits and evaluation from field coefficients. / 显式代换、高温全实场谱尾和体极限及由场系数求值。"
   },
   "299": {
     "state": "integrated",

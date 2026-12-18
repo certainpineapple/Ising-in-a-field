@@ -155,7 +155,30 @@ and [Section VI](https://arxiv.org/pdf/hep-lat/0204007#page=16), square lattice
 with spin one half. The reference file and coefficient digests are described
 in [the verification guide](VERIFICATION.md#physical-response-tables).
 
+### Independent complex fields and cyclic gluing
+
+[Borgnia, Chung and Shapiro, Conjecture 1.2](https://arxiv.org/pdf/2609.25348v1#page=3)
+poses the near-critical gap question in a real background. We use their
+[conditional comparison](https://arxiv.org/pdf/2609.25348v1#page=7) and
+[zero-field block estimate](https://arxiv.org/pdf/2609.25348v1#page=12).
+The [block argument](paper/sections/field_blocks.tex) gives the phase
+reconstruction and its norm estimate. It uses
+[Ding, Song and Sun, Theorem 1.1 and Corollary 1.3](https://arxiv.org/pdf/2107.09243#page=2)
+at real fields. For critical fluctuations compare
+[Camia, Garban and Newman, Proposition 3.5](https://arxiv.org/pdf/1205.6610#page=26)
+and [Chelkak, Hongler and Izyurov, Theorem 1.2](https://arxiv.org/pdf/1202.2838#page=6).
+[Watanabe, Lemma 2.25](https://arxiv.org/pdf/2612.02542#page=14)
+uses a nonnegative real background and its own domain for the imaginary field.
+
+The [many-sheet argument](paper/sections/cone_gap.tex) uses
+[ordinary planar subcritical decay](https://arxiv.org/abs/1502.03050)
+and [random-cluster comparison and conditioning](https://arxiv.org/pdf/1111.0144#page=8).
+The single-branch-face geometry and the estimate in the sheet direction
+are treated in the manuscript.
+
 ## 中文说明
+
+[Borgnia、Chung 与 Shapiro 的猜想 1.2](https://arxiv.org/pdf/2609.25348v1#page=3)提出实背景下的近临界无零区问题。本文采用该文引理 4.2 和 5.2 的实条件比较和零场分块界，给出复相位重建与范数估计。实场比较还使用 Ding、Song 与 Sun 的定理 1.1 及推论 1.3。临界涨落可用 Camia、Garban 与 Newman 的命题 3.5，或由 Chelkak、Hongler 与 Izyurov 的定理 1.2 推出。Watanabe 的引理 2.25 取非负实背景，虚场有其指定范围。多片拼接部分先用普通平面亚临界衰减，再用随机簇比较及条件化处理单分支面上的片号方向。
 
 固定响应次数的多项式复杂度论证使用 Aizenman 与 Warzel 的平面行列式恒等式。复算程序使用整数奇偶计数，比较对象为 Butera 与 Comi 第四节与第六节中正方格自旋二分之一的两组展开。
 

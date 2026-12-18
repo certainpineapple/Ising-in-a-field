@@ -1,0 +1,232 @@
+\section{\bi{A strip uniform in the number of sheets}{与片数无关的无零带}}\label{sec:cone-gap}
+\bi{Use half-integer coordinates $(x_1,x_2)\in(\Z+1/2)^2$.
+Crossing the positive horizontal ray upwards increases a sheet index
+by one. Crossing downwards decreases it by one. Allow indices in
+$\Z/l\Z$ or $\Z$, giving the graphs $\mathcal G_l$ and
+$\mathcal G_\infty$. The projection has a single branch face.
+The integer radius $r(x)=\max(|x_1|,|x_2|)+1/2$ has $8r-4$ sites
+per sheet at level $r$ and one seam edge per level to the next sheet.
+Use graph distance $d$ before any deletion.}
+{取半整数坐标 $(x_1,x_2)\in(\Z+1/2)^2$。向上穿过正横轴射线时片号增加一，向下时减少一。片号分别取 $\Z/l\Z$ 或 $\Z$，得到图 $\mathcal G_l$ 和 $\mathcal G_\infty$。投影只有一个分支面。整数半径 $r(x)=\max(|x_1|,|x_2|)+1/2$ 的第 $r$ 层每片有 $8r-4$ 点及一条通向下一片的缝边。距离 $d$ 取删点删边之前的图距离。}
+
+\begin{theorem}\label{thm:cone-gap}
+\bi{Fix $0<K<K_c$. There exist an integer $D<\infty$ and $a>0$
+depending only on $K$ with the following properties on every finite
+subgraph of every $\mathcal G_l$, including $l=\infty$, with
+$0\le J_e\le K$. The free zero-field correlations obey}
+{固定 $0<K<K_c$。存在只依赖于 $K$ 的整数 $D<\infty$ 和 $a>0$，使得对任意 $\mathcal G_l$（包括 $l=\infty$）的任意有限子图及 $0\le J_e\le K$，均有以下性质。自由边界零场关联满足}
+\begin{equation}\label{eq:cone-decay}
+ C(x,y)=\langle\sigma_x\sigma_y\rangle_{J,0}
+              \le 2^{-\lfloor d(x,y)/D\rfloor}.
+\end{equation}
+\bi{At fields $g+\ii\eta$ with arbitrary real $g$ and
+$\|\eta\|_\infty\le a$, the partition function is nonzero and
+the two normalized weights at every single site have absolute sum
+at most two. This second conclusion allows any fixed spins.}
+{当外场为 $g+\ii\eta$，实背景 $g$ 任意且 $\|\eta\|_\infty\le a$ 时，配分函数非零，每个单点的两个归一化权重的模之和至多为二。第二项结论允许任意固定自旋。}
+\end{theorem}
+
+\subsection{\bi{Radial estimates}{径向估计}}
+\bi{For $x\in B$, $y\notin B$ put $t=\tanh K$. The exchange of
+two colors in Proposition~\ref{prop:free-chi} gives}
+{令 $x\in B$、$y\notin B$，记 $t=\tanh K$。命题\ref{prop:free-chi}中的双色交换给出}
+\begin{equation}\label{eq:cone-sl}
+ C(x,y)\le\sum_{uv\in\partial_e B} t C_B(x,u) C(v,y),
+ \qquad b_B(x)=\sum_{uv\in\partial_e B}t C_B(x,u).
+\end{equation}
+\bi{Here edges point out of $B$ and $C_B$ uses just the internal
+edges. The source path must exit. The exchange preserves each
+internal edge weight, and removal of the first exit costs
+$\tanh J_{uv}\le t$. This also works on a multigraph with each edge
+labeled. Deletions, including restricting $B$ by intersection with a
+subgraph, can only lower the sum of coefficients by GKS.}
+{这里边从 $B$ 内指向外，$C_B$ 只取内部边。源点路径必出界，换色保持每条内部边权，去掉第一条出界边产生因子 $\tanh J_{uv}\le t$。逐边标号后也适用于重图。由 GKS，删点删边以及将 $B$ 限制到与子图的交集都只会使系数和不增。}
+
+\bi{In the ordinary plane choose a centered square of half-side $R$
+with $b_B(x)<1/2$ at its center. This follows from
+Proposition~\ref{prop:free-chi}, or from planar exponential decay
+\cite{DCT}. Outside the core $A=\{r\le2R+3\}$ on all sheets, the
+same square together with all exit edges lifts from the plane at
+every center. It lies in a half-plane avoiding the branch face.}
+{在普通平面选半边长 $R$ 的方盒，使中心 $x$ 处 $b_B(x)<1/2$。这由命题\ref{prop:free-chi}或平面指数衰减\cite{DCT}得到。取全部片上的核心 $A=\{r\le2R+3\}$。核心外任意中心处，同一方盒及全部出边都可从平面提升，因为它们位于避开分支面的一个半平面内。}
+
+\bi{Use the free random-cluster measure with cluster weight two and
+edge parameters $1-e^{-2J_e}$. Recall the elementary coupling.
+Expand each factor as $e^{J_e}(e^{-2J_e}+
+(1-e^{-2J_e})\ind_{\sigma_u=\sigma_v})$. Given open edges from the
+second terms, each component gets an independent fair sign, so
+$C(x,y)=\Pr(x\leftrightarrow y)$. Conditioning on exterior edges
+identifies the boundary vertices they connect. We use FKG and
+monotonicity under these identifications \cite[Section 2]{DCGP}.
+These finite graph properties apply here because the open conditional
+probability for one edge is $p$ when its ends are already connected
+and $p/(2-p)$ otherwise, $p=1-e^{-2J_e}$. These odds are increasing
+in the other edges, giving the lattice condition and comparison
+by monotone single-edge updates.}
+{取自由随机簇测度，簇权为二，边参数为 $1-e^{-2J_e}$。将每条键因子写成 $e^{J_e}(e^{-2J_e}+(1-e^{-2J_e})\ind_{\sigma_u=\sigma_v})$。取第二项的边称为开边。给定开边，每个连通分量独立等概率取正负号，故 $C(x,y)=\Pr(x\leftrightarrow y)$。给定外部边等于将边界上经外部相连的点收缩。使用 FKG 和边界收缩单调性\cite[第 2 节]{DCGP}。这些有限图性质在此适用，因为对单条边，若两端已连通则条件开概率为 $p$，否则为 $p/(2-p)$，其中 $p=1-e^{-2J_e}$。条件开闭比随其他边增大，得到格条件，逐边单调更新即得比较。}
+
+\bi{Wire together the core sites present in a finite subgraph.
+The probability of reaching the core increases to at most the
+correlation with the wired vertex in this modified graph. As long
+as the current radius exceeds $2R+3+R+1$, the lifted cut has all its
+exit endpoints outside the core. Each use of \eqref{eq:cone-sl}
+reduces the radius by at most $R+1$ and contracts total weight by
+at least a factor two. Stop at the threshold and use the bound one.
+Thus for constants independent of the number of sheets and cutoffs,}
+{在有限子图中将存在的核心点全部接通。到达核心的概率由收缩图中到收缩点的关联控制。当半径超过 $2R+3+R+1$ 时，提升后的切割区域的所有出边终点均在核心外。每次使用式\eqref{eq:cone-sl}，半径至多减少 $R+1$，总权至少减半。达到阈值后用上界一。因此存在与片数及截断无关的常数使}
+\begin{equation}\label{eq:cone-radial}
+ \Pr(v\leftrightarrow A)\le C_0 e^{-c_0 r(v)} .
+\end{equation}
+\bi{With no core site this probability is zero.}
+{没有核心点时此概率为零。}
+
+\subsection{\bi{Blocking the seams}{阻断片间接缝}}
+\bi{Take the increasing free limit $\phi$ at uniform coupling $K$
+on $\mathcal G_\infty$. For any increasing cylinder event the
+probability is the supremum over finite volumes, independent of
+exhaustion. These events determine the consistent finite-dimensional
+laws and hence the limit. For a connection to a fixed vertex or to
+$A$, first restrict the path to any finite set and then exhaust.
+This gives a lower bound on the limiting finite-volume probabilities
+by the probability under $\phi$ of the unrestricted connection.
+The opposite bound holds by domination on each finite set, proving
+equality and passing \eqref{eq:cone-radial} to $\phi$.}
+{在 $\mathcal G_\infty$ 上取均匀耦合 $K$ 的自由递增极限 $\phi$。每个递增柱事件的概率是所有有限区域上的上确界，与耗尽顺序无关。这些事件确定相容的有限维分布及其极限。对连接到固定点或 $A$ 的事件，先将路径限制在任一有限集内，再令该集合耗尽。这说明有限体积概率的极限至少为 $\phi$ 下不受限的连通概率。反向界由每个有限集上的支配性得到，故二者相等，式\eqref{eq:cone-radial}也传到 $\phi$。}
+
+\bi{Call seam $j$ blocked when no open edge from sheet $j$ to
+$j+1$ belongs to a cluster meeting $A$. By summing
+\eqref{eq:cone-radial} over one endpoint at each radius $r\ge L$,
+choose $L$ so the probability of any such far edge is below $1/2$.
+Also close the first $L-1$ seam edges. The two requirements are
+decreasing events and each single edge has conditional probability
+at least $e^{-2K}$ to be closed. Hence}
+{若第 $j$ 片到第 $j+1$ 片的开边全都不属于接触 $A$ 的簇，就称第 $j$ 条缝被阻断。对 $r\ge L$ 每个半径的一个端点求和式\eqref{eq:cone-radial}，可取 $L$ 使远处存在这类开边的概率小于 $1/2$。再要求前 $L-1$ 条缝边全闭。两项要求均为递减事件，且每条边的条件闭概率至少为 $e^{-2K}$。因而}
+\[
+ \phi(\text{\bi{seam $j$ blocked}{第 $j$ 条缝被阻断}})
+                 \ge \tfrac12 e^{-2K(L-1)}>0 .
+\]
+\bi{FKG here follows by finite approximation of the forbidden
+connections. We next justify recurrence without independence.
+The shift by one sheet preserves $\phi$. For an increasing cylinder
+event $E$ inside an edge set $B$ and any cylinder event $F$ outside
+$B$, the conditional boundary dominates free boundaries. Thus}
+{这里对禁止的连接作有限逼近即可使用 FKG。下面无需独立性即可证明反复出现。平移一片保持 $\phi$ 不变。对边集 $B$ 内的递增柱事件 $E$ 和 $B$ 外任意柱事件 $F$，条件边界支配自由边界，故}
+\[
+ \phi(E\cap F)\ge \phi_B^{\rm free}(E)\phi(F).
+\]
+\bi{Indeed this holds before taking the limit. Applying it also to
+$F^c$ bounds the absolute covariance by
+$\phi(E)-\phi_B^{\rm free}(E)$, which vanishes on exhaustion.
+Any cylinder indicator is a linear combination of products of open
+edge indicators. Approximating arbitrary events in probability by
+cylinders and using shift invariance gives mixing for the sheet
+shift. In particular the event of infinitely many blocked seams in the
+positive direction has probability zero or one. If zero, the indicators
+along that direction tend to zero almost surely, contradicting their
+constant positive mean. The negative direction is identical.}
+{此不等式在取极限前已成立。对 $F^c$ 同样应用，得到协方差绝对值上界 $\phi(E)-\phi_B^{\rm free}(E)$，耗尽时趋于零。任意柱事件指标均为开边指标乘积的线性组合。用柱事件按概率逼近任意事件，再用平移不变性，得到片号平移的混合性。特别地，正向有无穷多条缝被阻断的事件概率为零或一。若为零，则沿正向各指标几乎必然趋于零，与其恒定正期望矛盾。负向相同。}
+
+\subsection{\bi{A finite list of cuts}{有限组切割区域}}
+\bi{Fix $x\in A$ on sheet zero. Its cluster cannot cross a blocked
+seam and hence visits a bounded range of sheets almost surely.
+Consequently the probability of a connection to either extreme
+sheet of $[-W,W]$ tends to zero as $W\to\infty$. On the two seams
+leaving that interval, the probability of a connection from $x$ to
+each inner endpoint is bounded also by \eqref{eq:cone-radial}.
+Summable domination over radius shows that the sum over both seams
+tends to zero. Choose $W$ with sum below $1/4$, simultaneously for the
+finitely many choices of $x$. Next cut off at $r\le L'$. There are
+at most $32(2W+1)L'$ radial exit edges, so their inner endpoints
+contribute less than $1/4$ in total for $L'$ sufficiently large.
+The free correlations in this finite region are bounded by those
+under $\phi$, giving $b_B(x)<1/2$.}
+{固定第零片的 $x\in A$。其簇无法穿过被阻断的缝，因而几乎必然只到达有界范围内的片。于是 $W\to\infty$ 时，连到 $[-W,W]$ 任一端片的概率趋于零。对离开这个片号区间的两条缝，从 $x$ 连到每条出边内端点的概率还受式\eqref{eq:cone-radial}控制。按半径用可和支配，两缝对应之和趋于零。先对有限多个 $x$ 同时取 $W$ 使此和小于 $1/4$。再截断到 $r\le L'$。径向出边数至多为 $32(2W+1)L'$，充分增大 $L'$ 可使这些内端点的贡献之和小于 $1/4$。有限区域内的自由关联以 $\phi$ 中的关联为上界，得到 $b_B(x)<1/2$。}
+
+\bi{For $l\ge2W+2$ the same cut has the same internal graph and
+exit counts. For the remaining finitely many $l$, keep all sheets
+and use only the radial cutoff, increasing it using
+\eqref{eq:cone-radial}. Include also the squares outside $A$.
+Choose $D$ so that every cut lies at ambient graph distance at most
+$D-1$ from its center and every exit endpoint at most $D$.
+Such a common choice exists by taking path lengths inside the
+finitely many templates. On the exterior squares use the ordinary
+paths in the square. Whenever $d(x,y)\ge D$, the first cut excludes
+$y$. After $j$ exits the remaining distance is at least $d(x,y)-jD$.
+Thus \eqref{eq:cone-sl} can be iterated $\lfloor d(x,y)/D\rfloor$
+times, proving \eqref{eq:cone-decay}. The constants can be found
+using only finite zero-field sums by searching first for $R$, then
+over pairs $(W,L')$ in increasing sum and finally over radii for the
+shorter periods. All acceptance tests are strict.}
+{当 $l\ge2W+2$ 时，同一切割的内部图和出边数不变。余下有限多种 $l$ 保留所有片，只截半径，按式\eqref{eq:cone-radial}增大截断即可。再加上核心外的方盒。选取 $D$，使每一类切割的所有内部点距中心的原图距离至多为 $D-1$，每个出边终点至多为 $D$。可取有限种区域内路径长度的公共上界，外部方盒取盒内普通路径。当 $d(x,y)\ge D$ 时，首次切割排除 $y$。出界 $j$ 次后剩余距离至少为 $d(x,y)-jD$。因此式\eqref{eq:cone-sl}可迭代 $\lfloor d(x,y)/D\rfloor$ 次，证明式\eqref{eq:cone-decay}。常数仅需有限零场求和即可搜索。先找 $R$，再按和递增枚举 $(W,L')$，最后为较短周期枚举半径。所有通过条件都是严格不等式。}
+
+\begin{proof}[\bi{Completion of Theorem~\ref{thm:cone-gap}}{定理\ref{thm:cone-gap}的最后一步}]
+\bi{A ball of radius $n$ has at most $s=(2n+1)^3$ vertices since
+both coordinates and a lift of the sheet number change by at most
+$n$. Choose $n\ge1$ and $a$ by}
+{半径 $n$ 的球至多有 $s=(2n+1)^3$ 个点，因为两个坐标及片号的一个提升各至多变化 $n$。选 $n\ge1$ 及 $a$ 使}
+\begin{equation}\label{eq:cone-width}
+ 2^{-\lfloor n/D\rfloor}\le\frac1{128s},\qquad
+ a=\frac1{128s^2}.
+\end{equation}
+\bi{Use singleton blocks and take $U,S$ at distances $<n,=n$
+from the center $x$. The correlation with the shell contracted to a
+vertex is at most $2^{-\lfloor n/D\rfloor}$. Indeed, until the last
+of these iterations all the cuts exclude the shell and have the
+same internal edges. At the last step count each exit to the wired
+vertex separately. Formally after $j$ exits the distance to the
+original shell is at least $n-jD$, so no identification intervenes
+earlier. This bounds $\rho$ in Lemma~\ref{lem:block-compare}.
+Use $\lambda=0$ and
+$\epsilon\le a|U|\le1/(128s)$ by $|e^{\ii t}-1|\le|t|$.
+For $B=1+1/s$, $B^s<3$, giving}
+{以单点为块，取距中心 $x$ 分别小于和等于 $n$ 的自由点为 $U,S$。将外圈收缩为一点后的关联至多为 $2^{-\lfloor n/D\rfloor}$。事实上，在这些迭代的最后一步之前，各切割都避开外圈且内部边不变。最后一步把通往收缩点的出边分开计数。具体地，出界 $j$ 次后距原外圈至少还有 $n-jD$，故此前不会遇到收缩。这控制了引理\ref{lem:block-compare}中的 $\rho$。取 $\lambda=0$，由 $|e^{\ii t}-1|\le|t|$ 得 $\epsilon\le a|U|\le1/(128s)$。取 $B=1+1/s$，$B^s<3$，故}
+\[
+ e_*<\frac{15}{128s-4}<\frac1{2s+1}=\frac{B-1}{B+1}.
+\]
+\bi{Lemma~\ref{lem:block-induct} proves nonvanishing and the norm
+bound $B\le2$. This proof uses a single branch face.}
+{引理\ref{lem:block-induct}即给出非零性及范数界 $B\le2$。论证使用了单个分支面这一条件。}
+\end{proof}
+
+\begin{proposition}\label{prop:cone-fast}
+\bi{On any finite simple graph of maximum degree four with $3t<1$,
+one can instead take a $\delta\in(0,\pi/4)$ with}
+{在任意最大度至多四的有限简单图上，若 $3t<1$，则也可选 $\delta\in(0,\pi/4)$ 使}
+\[
+ a=\delta-3\arctan(t\tan\delta)>0
+\]
+\bi{for the field conclusion.}{作为复场结论中的半宽。}
+\end{proposition}
+\begin{proof}
+\bi{The slope at zero is $1-3t>0$. For a root $v$ represent the
+ratio of plus and minus weights by $e^{2W_v}$. Delete $v$ and
+telescope shifts of its neighbors from $-J_{vw}$ to $+J_{vw}$,
+one at a time. Write $W_{w|v}$ for the effective field on $w$
+in the smaller graph with all other neighbors shifted as at that
+step, and $w$ itself unshifted. Summing the two possible spins at
+$w$ gives}
+{零点斜率为 $1-3t>0$。对根点 $v$ 将正负权重比写成 $e^{2W_v}$。删掉 $v$，依次将邻点的场平移从 $-J_{vw}$ 改到 $+J_{vw}$，连乘各步的比值。令 $W_{w|v}$ 为小图中邻点 $w$ 的有效场，其他邻点按该步平移，$w$ 本身暂不平移。将 $w$ 的两种自旋求和即得}
+\[
+ W_v=g_v+\ii\eta_v+
+ \sum_{w\sim v}\frac12\log
+ \frac{\cosh(W_{w|v}+J_{vw})}{\cosh(W_{w|v}-J_{vw})}.
+\]
+\bi{Use the branch continuous from zero coupling. The imaginary
+part of a summand is half the integral of $\Im\tanh(W+u)$ from
+$-J$ to $J$. For $|\Im W|\le\delta$ the integrand has constant
+sign and absolute value $|\sin(2\Im W)|/
+(\cosh(2\Re W+2u)+\cos(2\Im W))$. Its integral is largest in
+modulus for the centered interval. Evaluation at $\Re W=0$ bounds
+the summand by $\alpha=\arctan(t\tan\delta)$.}
+{取从零耦合连续延伸的分支。每项虚部为 $\Im\tanh(W+u)$ 从 $-J$ 到 $J$ 的积分的一半。当 $|\Im W|\le\delta$ 时被积函数不变号，绝对值为 $|\sin(2\Im W)|/(\cosh(2\Re W+2u)+\cos(2\Im W))$。居中区间上积分绝对值最大。代入 $\Re W=0$ 得单项虚部绝对值上界 $\alpha=\arctan(t\tan\delta)$。}
+
+\bi{Induct on graph size, including all real shifts. Each neighbor
+in the smaller graph has degree at most three. Thus its field has
+imaginary part of modulus at most $a+3\alpha=\delta$, starting with
+isolated vertices. For a degree-four root the bound is
+$\delta+\alpha<4\delta/3<\pi/3$. Both pinned sums are nonzero by
+induction, and $\cosh W_v\ne0$ makes their sum nonzero.
+The normalized absolute sum equals
+$\cosh(\Re W_v)/|\cosh W_v|\le1/\cos(\Im W_v)\le2$.}
+{对图的大小归纳，允许所有实平移。邻点在小图中的度至多为三，故从孤立点开始，有效场虚部绝对值至多为 $a+3\alpha=\delta$。四度根点的界为 $\delta+\alpha<4\delta/3<\pi/3$。两个钉点和由归纳假设非零，且 $\cosh W_v\ne0$ 保证二者之和非零。归一化后绝对值和为 $\cosh(\Re W_v)/|\cosh W_v|\le1/\cos(\Im W_v)\le2$。}
+\end{proof}
