@@ -57,7 +57,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | poles | 118 | 7 |
 | responses | 126 | 13 |
 | corners | 261 | 15 |
-| diagonal | 37 | 5 |
+| diagonal | 50 | 6 |
 
 ## Further checks by paper
 
@@ -230,7 +230,7 @@ python -B scripts/corner_root.py
 
 ### Diagonal strips and endpoint data
 
-The degree 46 correction with shortest length 21 can be compared with the separate length 22 calculation in the main verification script. The next two calculations verify the endpoint method at two rational temperatures. The saved integers in data/return46_half.json and data/return46_two_thirds.json are the coefficients multiplied by the corresponding denominator to twice the order. The determinant checks use a single prime. The last commands use rational intervals.
+The degree 46 correction with shortest length 21 can be compared with the separate length 22 calculation in the main verification script. The next two calculations verify the endpoint method at two rational temperatures. The saved integers in data/return46_half.json and data/return46_two_thirds.json are the coefficients multiplied by the corresponding denominator to twice the order. The determinant checks use a single prime. The last commands use rational intervals. The last two test suites include a direct Boolean expansion at every momentum in four small finite fields and an interval check of the cylinder calculation.
 
 ~~~sh
 python -B scripts/strip_defect.py 21 build/defect46.json --compare data/pressure46.json
@@ -243,6 +243,9 @@ python -B scripts/light_pencil.py 5 2 3 1/3 --Y2 2/5 --open
 python -B scripts/spectrum_products.py 10 1 3 1/4 1/3 --places 22
 python -B scripts/strip_real.py 2 13 1/4 1/12 --k 32 --bits 240
 python -B scripts/strip_real.py 5 10 2/3 1/12 --k 32 --bits 240
+python -B scripts/pressure_hankel.py 1 1/4 1/12 --compare data/pressure46.json --bits 142 --places 24
+python -B -m unittest discover -s scripts -p "test_strip_series.py"
+python -B -m unittest discover -s scripts -p "test_pair_transfer.py"
 ~~~
 
 ## 中文复算说明
@@ -260,7 +263,7 @@ python -B scripts/strip_real.py 5 10 2/3 1/12 --k 32 --bits 240
 - [两种展开的最简分母](output/pdf/poles-zh.pdf)　重建八阶及九阶整数表，核对主部、矩形收缩、场区间和两种坐标变换。
 - [磁响应的分圆极点](output/pdf/responses-zh.pdf)　重建环展开与场导数表，核对有符号振幅、首项消失后的次高阶及各向同性已知系数。
 - [角方程与边界概率](output/pdf/corners-zh.pdf)　第一个命令重建 47 阶压强和 23 阶边界表。其余命令核验小矩阵、区间和递推。无限维三次方程的分类依赖稠密值域，证明见正文。
-- [斜条带与端点数据](output/pdf/diagonal-zh.pdf)　最短长度 21 的修正法重建至 46 阶的全表。端点首返法在两种有理温度参数上分别比较 46 个系数。小行列式按素数取模，实场估计用有理区间。
+- [斜条带与端点数据](output/pdf/diagonal-zh.pdf)　最短长度 21 的修正法重建至 46 阶的全表。端点首返法在两种有理温度参数上分别比较 46 个系数。小行列式按素数取模，实场估计用有理区间。补充检验覆盖全正条带的偏差方向、双点间距矩阵及五个圆柱均值。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

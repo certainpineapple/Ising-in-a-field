@@ -1,0 +1,40 @@
+\section{\bi{Visibility of the second term at a plus boundary}{全正边界上的第二项}}\label{sec:visible}
+\begin{theorem}\label{thm:open}
+\bi{Under the hypotheses of Theorem~\ref{thm:twobands}, the open-strip increments satisfy}
+{在定理\ref{thm:twobands}的假设下，开条带增量满足}
+\begin{align}
+ P-h_l&=B_1(1-r)r^l+B_2(1-z)z^l+X^{2l+2}O(\theta^l),\label{eq:open2}\\
+ B_1&=Y^2X+O(X^2),\qquad
+ B_2=Y^4(1-w^{-2})\left(\frac w{w-1}+\frac c2\right)^2 X^2+O(X^3).\nonumber
+\end{align}
+\bi{The amplitudes are analytic near zero. Use the second term only for $Y<3/5$. In this case both amplitudes are positive for small real $X>0$.}
+{振幅在原点附近解析。仅在 $Y<3/5$ 时使用第二项，此时充分小的正实 $X$ 下两个振幅均为正。}
+\end{theorem}
+\begin{proof}
+\bi{Write $E_l=P-h_l$ and use \eqref{eq:stripdetail} at a common odd width as large as necessary for the finite set of orders in question. By the stabilization of $r_n$ we may replace $\rho=r_n$ by $r$ at these orders. Thus $G_l=E_l/(X(1-r)r^l)$ is regular at zero, $G_l(0)=Y^2$ and $G_{l+1}-G_l=O_l(X^{l+1})$. On a fixed small circle $G_l$ has modulus at most $C^l$ since $r/X$ is bounded below and $|f_l|\le C(l+1)$ by the disk lemma. Apply the maximum principle to $(G_{l+1}-G_l)/X^{l+1}$ and sum on a smaller disk. The limit $B_1/X$ satisfies $|G_l-B_1/X|\le C_1^l |X|^{l+1}$. Using $G_{l+1}$ for the next order shows that the first residual coefficient in \eqref{eq:stripdetail} is unchanged. Hence}
+{记 $E_l=P-h_l$，在所需有限阶数上取共同的充分大奇宽，使用式\eqref{eq:stripdetail}。由 $r_n$ 逐阶稳定，这些阶数上可把 $\rho=r_n$ 换成 $r$。于是 $G_l=E_l/(X(1-r)r^l)$ 在零点正则，$G_l(0)=Y^2$，$G_{l+1}-G_l=O_l(X^{l+1})$。在固定小圆上 $G_l$ 的模至多为 $C^l$，因为 $r/X$ 的模有正下界，且无零盘引理给 $|f_l|\le C(l+1)$。对 $(G_{l+1}-G_l)/X^{l+1}$ 用最大模原理，再在较小盘内求和。极限 $B_1/X$ 满足 $|G_l-B_1/X|\le C_1^l|X|^{l+1}$。使用 $G_{l+1}$ 比较下一阶，式\eqref{eq:stripdetail}中的首个余项系数不变。故}
+\[
+ R_l=\frac{E_l-B_1(1-r)r^l}{X^{2l+2}},\qquad R_l(0)=Y^4a^lD_l,\qquad
+ |R_l|\le C_2^l.
+\]
+
+\bi{Choose $4a<\theta_1<\theta_2<\theta_3<\theta$. When there is a second term use $b_\pm$ as before with $\theta_3 b_+/b_-<\theta$. Work first on $[\epsilon,x_0]$ with $x_0$ small and arbitrary $0<\epsilon<x_0$. Take odd $n\in[l^2,2l^2]$. For $J'=2\lceil C\log n\rceil$ sufficiently large, \eqref{eq:plusmom} bounds $\sum_i\omega_i |y_i|^{J'}\le1$ for the signed zero-momentum ratios $y_i$. Thus the contribution of all $|y_i|\le q'$ at length $j\ge J'$ is at most $(q')^{j-J'}$. The loss is polynomial in $n$ for $q'=\theta_1 X^2$ on this interval. The weights of the separated terms likewise grow at most polynomially by their positive lower bounds at fixed $\epsilon$.}
+{取 $4a<\theta_1<\theta_2<\theta_3<\theta$。存在第二项时如前取 $b_\pm$，满足 $\theta_3 b_+/b_-<\theta$。先在 $[\epsilon,x_0]$ 上工作，$x_0$ 充分小，$0<\epsilon<x_0$ 任意。取奇数 $n\in[l^2,2l^2]$。选充分大的 $J'=2\lceil C\log n\rceil$，由式\eqref{eq:plusmom}，带符号零动量比值 $y_i$ 满足 $\sum_i\omega_i |y_i|^{J'}\le1$。故所有 $|y_i|\le q'$ 的项在 $j\ge J'$ 时贡献至多 $(q')^{j-J'}$。取 $q'=\theta_1 X^2$，在此区间损失至多为 $n$ 的多项式。由固定 $\epsilon$ 下的正下界，分离项权重也至多按多项式增长。}
+
+\bi{For $j=l,l+1,2l$ expand the empty entry and its successor as in \eqref{eq:plusmom}, now retaining signs at odd lengths. The quadratic remainder from linearizing the logarithm is bounded by $C_\epsilon n^{C_\epsilon}(\theta_1 X^2)^j$ since $r_n^2\le\theta_1 X^2$ on shrinking $x_0$. The finite circumference changes the per-cell logarithm by at most $C(j+1)X^{2n}/(1-X)$ by \eqref{eq:strip-lift} and the disk bounds. Replacing the two ratios by their limits costs at most a polynomial times an exponentially small function of $n$, hence less than the allowed error on this interval. Setting $A_n,C_n$ equal to the respective spectral weights divided by $n$, we obtain simultaneously}
+{对 $j=l,l+1,2l$，如式\eqref{eq:plusmom}展开空行矩阵元及其后一项，奇数长度保留符号。缩小 $x_0$ 可使 $r_n^2\le\theta_1 X^2$，故对数线性化的二次余项至多 $C_\epsilon n^{C_\epsilon}(\theta_1 X^2)^j$。由式\eqref{eq:strip-lift}和盘内界，有限周长使每单元对数改变至多 $C(j+1)X^{2n}/(1-X)$。把两根换成极限至多损失关于 $n$ 指数小的量乘以多项式，在此区间可由所需误差吸收。取 $A_n,C_n$ 为相应谱权除以 $n$，同时得到}
+\[
+ E_j=A_n(1-r)r^j+C_n(1-z)z^j+O_\epsilon((\theta_2 X^2)^j).
+\]
+\bi{Compare at $j=2l$ with $R_{2l}$ to obtain $|A_n-B_1|\le C_\epsilon n^{C_\epsilon}(C_3 X)^{2l}$ since $r/X$ is bounded below and $z/X^2$ bounded above independently of $\epsilon$. At $j=l,l+1$, replacing $A_n$ by $B_1$ and dividing by $X^{2j+2}$ therefore costs at most $C_\epsilon n^{C_\epsilon}(C_4 X)^l$. Shrink $x_0$ independently of $\epsilon$ to absorb this. Thus}
+{在 $j=2l$ 与 $R_{2l}$ 比较，因 $r/X$ 的下界和 $z/X^2$ 的上界均与 $\epsilon$ 无关，得 $|A_n-B_1|\le C_\epsilon n^{C_\epsilon}(C_3 X)^{2l}$。在 $j=l,l+1$ 时，把 $A_n$ 换成 $B_1$ 再除以 $X^{2j+2}$ 的代价至多为 $C_\epsilon n^{C_\epsilon}(C_4 X)^l$。与 $\epsilon$ 无关地缩小 $x_0$ 即可吸收。故}
+\[
+ R_j=(C_n/X^2)(1-z)b^j+O_\epsilon(\theta_3^j),\qquad j=l,l+1.
+\]
+
+\bi{We use an elementary analytic observation. If analytic $f_l$ are bounded by $C^l$ on a fixed disk and by $C_\epsilon q^l$ on every $[\epsilon,x_0]$ inside its half-radius, then for every $q'>q>0$ they are $O((q')^l)$ in some disk about zero. Truncate the Taylor series at $\lceil Dl\rceil$ with $D$ fixed large enough to bound the tail by $O(q^l)$ on $|X|\le x_0$. Transform $[\epsilon,x_0]$ to $[-1,1]$ and expand the polynomial in Chebyshev polynomials. The cosine integral bounds each coefficient by twice its interval supremum. At transformed point $u$, the $k$th polynomial has modulus at most $v^k$, where $v$ is the larger root modulus of $\xi+\xi^{-1}=2u$. As $u\to-1$, $v\to1$. Choose $\epsilon$ and the disk radius so small that $qv^D<q'$ with a strict uniform margin. This absorbs the number of terms.}
+{用一个初等解析估计。若全纯函数 $f_l$ 在固定圆盘上模至多为 $C^l$，且在半径一半以内的每个区间 $[\epsilon,x_0]$ 上至多为 $C_\epsilon q^l$，则对任意 $q'>q>0$，它在原点某个圆盘内都是 $O((q')^l)$。将 Taylor 级数截至 $\lceil Dl\rceil$，取固定的充分大 $D$ 使 $|X|\le x_0$ 上的尾为 $O(q^l)$。将 $[\epsilon,x_0]$ 映至 $[-1,1]$，按 Chebyshev 多项式展开。由余弦积分知每个系数模至多为区间上确界的两倍。在变换后的点 $u$，第 $k$ 个多项式模至多为 $v^k$，其中 $v$ 为 $\xi+\xi^{-1}=2u$ 的较大根模。当 $u\to-1$ 时 $v\to1$。选足够小的 $\epsilon$ 和圆盘半径，使 $qv^D<q'$ 并留出一致正裕量，即可吸收项数因子。}
+
+\bi{Without a second term apply this to $R_l$ directly. Otherwise set $L_l=R_l/((1-z)b^l)$. The difference $L_{l+1}-L_l$ is $O_\epsilon((\theta_3/b_-)^l)$, and is exponentially bounded on a common disk by the bound for $R_l$. Apply the observation with $\theta_3/b_-<q'<\theta/b_+$. Then $L_l$ converges to an analytic $B_2/X^2$ with error $O((q')^l)$, proving \eqref{eq:open2}. At zero the limit is $\lim_l Y^4 a^l D_l/b_*^l$, the stated coefficient by the residue in \eqref{eq:walkgf}. This is strictly positive.}
+{无第二项时直接用于 $R_l$。否则置 $L_l=R_l/((1-z)b^l)$。差 $L_{l+1}-L_l$ 为 $O_\epsilon((\theta_3/b_-)^l)$，且由 $R_l$ 的界知它在共同盘内至多指数增长。取 $\theta_3/b_-<q'<\theta/b_+$ 应用上述估计，$L_l$ 以 $O((q')^l)$ 的误差收敛到解析的 $B_2/X^2$，证明式\eqref{eq:open2}。零点处的极限为 $\lim_l Y^4 a^l D_l/b_*^l$，由式\eqref{eq:walkgf}的留数得所述严格正的系数。}
+\end{proof}

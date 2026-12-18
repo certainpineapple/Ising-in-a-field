@@ -7,7 +7,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\bi{We compute the first possible error of an extrapolation from four open strips and the asymptotic location of its sign change. We then give two methods for computing pressure coefficients from additional endpoint data. When each endpoint has at most $r$ minus spins, transfer lengths $s$ and $s+1$ give a correction at order $(r+1)(s+1)$. For real nonzero field, exterior powers give a pressure bound for every period vector and an explicit finite-moment estimate.}{我们计算四条开条带外推的首次可能偏差及其变号点的渐近位置，再给出两种利用额外端点数据计算压强系数的方法。当两端各至多有 $r$ 个负自旋时，使用长度 $s$ 和 $s+1$ 的转移可以算出 $(r+1)(s+1)$ 阶修正。对非零实外场，外幂给出任意周期向量的压强界以及显式有限矩估计。}
+\bi{We compute the first possible error of an extrapolation from four open strips and the asymptotic location of its sign change. We then give two methods for computing pressure coefficients from additional endpoint data. When each endpoint has at most $r$ minus spins, transfer lengths $s$ and $s+1$ give a correction at order $(r+1)(s+1)$. For real nonzero field, exterior powers give a pressure bound for every period vector and an explicit finite-moment estimate. For fixed $Y<3/5$ and sufficiently strong field we identify a second exponential term for both a cylinder sum and plus-boundary strips.}{我们计算四条开条带外推的首次可能偏差及其变号点的渐近位置，再给出两种利用额外端点数据计算压强系数的方法。当两端各至多有 $r$ 个负自旋时，使用长度 $s$ 和 $s+1$ 的转移可以算出 $(r+1)(s+1)$ 阶修正。对非零实外场，外幂给出任意周期向量的压强界以及显式有限矩估计。对固定 $Y<3/5$ 和充分强的外场，我们确定圆柱压强和与全正边界条带的第二个指数项。}
 \end{abstract}
 \tableofcontents
 \section{\bi{Which boundary data are needed?}{需要哪些边界数据？}}
@@ -16,6 +16,9 @@
 
 \bi{If more endpoint data are available, one can work directly with first returns or with minors of two transfer powers. Theorems~\ref{thm:single-return} and~\ref{thm:pencil} give the two algorithms. In the second, the accumulated order of a minor is the sum of the occupied grades at each intermediate cut. We use the same accounting for the full analytic disk in Theorem~\ref{thm:products}. The finite-field calculations in Section~\ref{sec:diagchecks} check the algebra at selected parameters. The all-field estimates of Corollary~\ref{cor:one-period} and Theorem~\ref{thm:finitemom} use analytic bounds.}
 {若能获得更多端点数据，还可以直接使用首返或两个转移幂的子式。定理\ref{thm:single-return}与\ref{thm:pencil}给出两种算法。第二种算法中子式的累计次数由各中间切口处选取的占据等级相加得到。定理\ref{thm:products}把这个计数用于整个解析圆盘。第\ref{sec:diagchecks}节的有限域计算在选定参数处核对代数。推论\ref{cor:one-period}与定理\ref{thm:finitemom}对任意非零实外场的估计依赖解析界。}
+\bi{At fixed field a separate question is whether an isolated eigenvalue survives the limit in width and is visible at a specified boundary. Theorems~\ref{thm:rel}, \ref{thm:twobands} and~\ref{thm:open} answer this in the strong-field regime. The value $Y=3/5$ marks a separation threshold of the leading rescaled spectrum. We draw no conclusion about thermodynamic singularities there.}
+{固定外场时还要判断孤立本征值能否在宽度极限保留，指定边界能否看到该项。定理\ref{thm:rel}、\ref{thm:twobands}和\ref{thm:open}在强场区回答这一问题。$Y=3/5$ 是缩放后首阶谱的分离阈值，不据此判断热力学奇性。}
+
 \input{activity}
 \input{diagonal/strips}
 \input{diagonal/pairs}
@@ -23,6 +26,9 @@
 \input{diagonal/pencil}
 \input{diagonal/products}
 \input{diagonal/moments}
+\input{diagonal/relative}
+\input{diagonal/visibility}
+\input{diagonal/hankel}
 \input{diagonal/checks}
 \input{diagonal/integer}
 

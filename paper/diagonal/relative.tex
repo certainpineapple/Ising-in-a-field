@@ -1,0 +1,143 @@
+\section{\bi{The relative distance of two minus spins}{两个负自旋的相对距离}}\label{sec:relative}
+\bi{We now study the spectrum uniformly in odd circumference $n=2N+1\ge7$. For earlier strong-field spectral analysis see Khrapov \cite{Khrapov84}. Use the diagonal transfer \eqref{eq:diagT} with equal couplings. Write $Uf(x)=f(S^{-1}x)$ and let $U=e^{ik}$ in a fixed momentum space. For $-\pi<k<\pi$ put}
+{现在研究对奇周长 $n=2N+1\ge7$ 一致的谱估计。强场谱分析的相关工作见 Khrapov \cite{Khrapov84}。采用等耦合下的斜向转移\eqref{eq:diagT}。写 $Uf(x)=f(S^{-1}x)$，在指定动量空间取 $U=e^{ik}$。对 $-\pi<k<\pi$ 置}
+\[
+ \eta=e^{-\ii k/2},\quad s=\eta+\eta^{-1},\quad
+ \varepsilon=\eta^n=\pm1,\quad w=c(s-1/s),
+\]
+\[
+ c=Y^{-1}-1,\quad \alpha=Y(1-Y),\quad a=\alpha^2 .
+\]
+\bi{In this section $s$ parametrizes momentum. Denote by $x_i$ the excitation ratios multiplied by $\eta^{-1}$. They are real at positive $X$ since $L^*=LU$ in the symmetric weight convention of \eqref{eq:strip-L}.}
+{本节中 $s$ 参数化动量。把激发本征值比乘以 $\eta^{-1}$ 后记为 $x_i$。采用式\eqref{eq:strip-L}的对称权约定，有 $L^*=LU$，故正 $X$ 下 $x_i$ 为实数。}
+\begin{theorem}\label{thm:rel}
+\bi{Uniformly for $s\ge s_0>0$ there is a simple analytic $x_1=\alpha s X+O(X^2)$. The other $x_i$ are $O(X^2)$. At that scale the limiting matrix on pair distances is}
+{对 $s\ge s_0>0$ 一致地存在简单解析分支 $x_1=\alpha s X+O(X^2)$。其余 $x_i$ 为 $O(X^2)$。在后一尺度上，双点间距的极限矩阵为}
+\begin{equation}\label{eq:jacobi}
+ J_N=a(s I+S_N+S_N^\top+w e_1 e_1^\top+\varepsilon e_Ne_N^\top).
+\end{equation}
+\bi{As $n$ grows and $X$ tends to zero, $x_i/X^2$ for $i\ne1$ lie within any prescribed positive distance of $a[s-2,s+2]$ and, when $|w|>1$, the additional point $b_*(s)=a(s+w+w^{-1})$. In a sufficiently small fixed neighborhood of a separated point there is exactly one root. The assertion about that root is uniform when its distance to the interval has a positive lower bound. In particular at zero momentum the point lies above $4a$ exactly for $Y<3/5$.}
+{当 $n$ 增大且 $X$ 趋零时，$i\ne1$ 的 $x_i/X^2$ 在区间 $a[s-2,s+2]$ 及可能的附加点的任意给定正距离邻域内。附加点在 $|w|>1$ 时为 $b_*(s)=a(s+w+w^{-1})$。在与区间分开的点的充分小固定邻域内恰有一根。若该点到区间的距离有正下界，关于该根的断言一致成立。特别地，在零动量上恰当 $Y<3/5$ 时有高于 $4a$ 的分离点。}
+\end{theorem}
+
+\subsection{\bi{A norm independent of circumference}{与周长无关的范数}}
+\bi{Expand functions on a row in monomials $m_B(y)=\prod_{j\in B}y_j$ and sum absolute coefficients for the norm. Since $m_A m_B=m_{A\cup B}$ this is a normed algebra. For the positive right eigenvector $v$ put}
+{把行函数展开为单项式 $m_B(y)=\prod_{j\in B}y_j$，以系数绝对值之和为范数。由 $m_A m_B=m_{A\cup B}$ 得赋范代数。取正右本征向量 $v$，令}
+\[
+ (\mathcal K f)(x)=\sum_y T_{xy}v_y f(y)/(\lambda_n v_x).
+\]
+\bi{It preserves constants. Its columns extend analytically to $|X|<Y^2/2$, where}
+{它保持常数。各列在 $|X|<Y^2/2$ 内解析延拓，且有}
+\begin{align}
+ \|\mathcal K m_B\|&\le(2|X|Y^{-2})^{|B|},\label{eq:boolean}\\
+ \mathcal K m_B&=X^{|B|}Y^{2|B|}\prod_{j\in B}(1+cx_j)(1+cx_{j+1})+O(X^{|B|+1}).\nonumber
+\end{align}
+\bi{To see this, condition on the old row $x$ and use a finite future with plus exterior. On the remaining graph allow each edge to a deleted vertex to give either no reward or the factor $1+c$ for occupation, and retain the old-row variables. Delete a site and compute its occupancy odds by first paying $XY^2$ and all external incident factors. For each remaining neighbor successively multiply that neighbor's activity by $1+c$. Its partition ratio is $1+c p$ where $p$ is its occupancy probability just before that change. Each update uses one of the original incident edges exactly once.}
+{给定旧行 $x$，取外部全正的有限未来层。允许剩余图中连向已删点的每条边在占据时给出奖励因子 $1+c$ 或不给奖励，保留旧行变量。删去一点，计算其占据与空置之比时先付 $XY^2$ 及所有相邻外部因子。再依次把各剩余邻点的活度乘以 $1+c$。每次配分函数比为 $1+c p$，其中 $p$ 为该改变前的邻点占据概率。每次更新只使用原图的一条邻边一次。}
+
+\bi{Induct on the number of remaining vertices. With all smaller probabilities of norm at most one, each of at most four factors has norm at most $Y^{-1}$. The odds $R$ have norm at most $|X|Y^{-2}<1/2$. Thus $1+R$ is invertible by a geometric series, proving invertibility of the partition functions starting with the empty graph, and $\|R/(1+R)\|\le2|X|Y^{-2}$. Pin $B$ successively occupied and multiply conditional probabilities. The first-order factors have no within-row interaction, giving the displayed minimum degree term. At fixed width these bounded analytic functions converge on the real interval by Perron convergence. Normal families and uniqueness then give the analytic limit, including the norm bound and coefficients.}
+{按剩余顶点数归纳。若更小图的占据概率范数至多一，则至多四个因子各自的范数至多为 $Y^{-1}$。所得比值 $R$ 的范数至多 $|X|Y^{-2}<1/2$。故 $1+R$ 可用几何级数求逆，从空图出发逐步得到配分函数可逆，且 $\|R/(1+R)\|\le2|X|Y^{-2}$。依次固定 $B$ 中的点为占据并相乘条件概率。同行无相互作用，即得所示最低次项。固定宽度后，Perron 收敛保证这些有界解析函数在实区间上收敛。正规族和唯一性给出解析极限，并保留范数界及各系数。}
+
+\subsection{\bi{Elimination at fixed momentum}{固定动量下消元}}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:rel}}{定理\ref{thm:rel}的证明}]
+\bi{Quotient out constants and use orbit sums normalized in coefficient $\ell^1$. Distinct orbits have disjoint supports. With $t_d=\eta^d+\eta^{-d}$ use}
+{商掉常数，按系数 $\ell^1$ 归一化各轨道和。不同轨道支撑不交。令 $t_d=\eta^d+\eta^{-d}$，取}
+\[
+ g_*=\frac1n\sum_i\eta^{-2i} y_i,\qquad
+ g_d=\frac1n\sum_i\eta^{-2i-d}y_i y_{i+d},\qquad g_{N+1}=\varepsilon g_N .
+\]
+\bi{These have $U$ eigenvalue $\eta^{-2}$. For $B=\eta^{-1}\mathcal K$ on the quotient, divide each column by $X$ to its grade. At zero the single and pair outputs are}
+{其 $U$ 本征值为 $\eta^{-2}$。对商空间上的 $B=\eta^{-1}\mathcal K$，将各列除以其等级对应的 $X$ 次幂。零点的单点与双点输出为}
+\[
+\begin{array}{c|cc}
+ &g_*&\bi{pairs}{双点}\\\hline
+ g_* &\alpha s &(1-Y)^2g_1\\
+ g_1 &Y^4(cst_1+c^2)&a((2+c)sg_1+g_2)\\
+ g_d\ (d\ge2)&Y^4 cst_d&a(g_{d-1}+sg_d+g_{d+1}+t_dg_1)
+\end{array}
+\]
+\bi{For $d\ge2$ take one factor from each pair of predecessors in \eqref{eq:boolean} for the three distances, or both from the same pair for $t_d g_1$. For $d=1$ the shared factor becomes $(1+cx)^2=1+(2c+c^2)x$ on a bit. The single coefficients are the sum of the corresponding shifted phases.}
+{对 $d\ge2$，从式\eqref{eq:boolean}的两组前驱各取一个因子给三种距离，从同组取两个给 $t_d g_1$。当 $d=1$ 时，共同前驱在二元位上给 $(1+cx)^2=1+(2c+c^2)x$。单点系数来自相应平移相位的和。}
+
+\bi{By the column bounds and Cauchy estimates, $B/X=B_0+O_{\ell^1}(X)$ uniformly, with only the first column $(t,d_*)^\top$ nonzero, $t=\alpha s$, $d_*=(1-Y)^2 e_1$. Its resolvent is $\lambda^{-1}I+B_0/(\lambda(\lambda-t))$. On $|\lambda-t|=t/3$ this is uniformly bounded for $s\ge s_0$. A Neumann series and contour projection give the simple branch and its eigenvector $(1,u_*)^\top$, $u_*=d_*/t+O_{\ell^1}(X)$. In particular for any $\epsilon>0$ the same resolvent argument outside $|\lambda|<2\alpha+\epsilon$ gives a bound $(2\alpha+\epsilon)|X|$ for every excitation, including momenta close to $\pi$ without any lower bound on $s$.}
+{由列界和 Cauchy 估计，一致地有 $B/X=B_0+O_{\ell^1}(X)$，仅第一列 $(t,d_*)^\top$ 非零，其中 $t=\alpha s$，$d_*=(1-Y)^2 e_1$。其预解式为 $\lambda^{-1}I+B_0/(\lambda(\lambda-t))$。在 $|\lambda-t|=t/3$ 上，$s\ge s_0$ 时一致有界。由 Neumann 级数及围道投影得简单分支和本征向量 $(1,u_*)^\top$，$u_*=d_*/t+O_{\ell^1}(X)$。对任意 $\epsilon>0$，在 $|\lambda|\ge2\alpha+\epsilon$ 用同一预解式论证，所有激发模都至多为 $(2\alpha+\epsilon)|X|$，包括动量靠近 $\pi$ 的情形，此处无需 $s$ 的正下界。}
+
+\bi{Use this eigenvector in place of the first basis vector. The remaining block divided by $X^2$ is}
+{用该本征向量替换首基向量。余块除以 $X^2$ 后为}
+\[
+ X^{-2}(B_{22}-u_* B_{12})=
+ \begin{pmatrix}J_N&0\\ C_N&0\end{pmatrix}+O_{\ell^1}(X),\qquad
+ \sup_N\|C_N\|_1<\infty .
+\]
+\bi{Indeed subtract $(1-Y)^2g_1/(\alpha s)$ times the single output in the table. The $t_dg_1$ terms cancel for $d\ge2$ and the first diagonal becomes $a(s+c(s-1/s))$. Columns of grade at least three vanish at zero after this division. The lower left block need not vanish.}
+{在表中从双点输出减去单点系数乘 $(1-Y)^2g_1/(\alpha s)$。$d\ge2$ 的 $t_dg_1$ 项抵消，首对角元变成 $a(s+c(s-1/s))$。三级以上输入列除法后在原点为零，左下块则未必为零。}
+
+\bi{Delete the $aw$ term to get $J_0$ with spectrum in $I_s=a[s-2,s+2]$ by row sums. Outside $I_s$ write $\lambda/a=s+r+r^{-1}$ with $|r|<1$. The column $r^j/a$ for $j=1,\ldots,N$ solves $(\lambda-J_0)y=e_1$ except for a last entry of size $O(|r|^N)$. The self-adjoint inverse bound gives the first diagonal entry of the inverse as $r/a+O(|r|^N)$ uniformly on compact subsets. The determinant ratio for the rank-one change thus tends to $1-wr$. It has a limiting zero off the interval exactly when $|w|>1$, a simple zero at $b_*(s)$. The argument principle on a small surrounding circle gives one finite root there, with exponentially small displacement by the same estimate and simplicity. Elsewhere away from the interval and this point the limiting determinant ratio is bounded away from zero on compact sets.}
+{删去 $aw$ 项得 $J_0$，由行和界知谱在 $I_s=a[s-2,s+2]$ 内。在 $I_s$ 外写 $\lambda/a=s+r+r^{-1}$，$|r|<1$。列向量 $r^j/a$，$j=1,\ldots,N$，满足 $(\lambda-J_0)y=e_1$，仅末项有 $O(|r|^N)$ 的误差。用自伴逆的界得逆矩阵首对角元为 $r/a+O(|r|^N)$，在紧子集上一致成立。秩一改变的行列式比趋于 $1-wr$。此极限恰在 $|w|>1$ 时有区间外零点，即 $b_*(s)$ 处的单零点。对其周围的小圆用辐角原理得一个有限宽度根，由单性和同一误差估计知偏移指数小。在避开区间及该点的其他紧集上，极限行列式比的模有正下界。}
+
+\bi{For a contour at distance $\delta>0$ from the spectrum of $J_N$, conjugate by $D_{jj}=\exp(\gamma |j-i|)$. The change has row and column sums in absolute value at most $2a(e^\gamma-1)<\delta/2$ for small $\gamma>0$. The conjugated inverse then has Euclidean norm at most $2/\delta$. Undoing the conjugation bounds column $i$ entrywise by $(2/\delta)e^{-\gamma |j-i|}$, hence uniformly in $\ell^1$. Since $0\in I_s$, the block inverse including $C_N$ is also bounded there. The uniform perturbation by $O_{\ell^1}(X)$ preserves the ranks of the contour projections and excludes the remaining compact exterior. Large moduli are excluded by the norm bound. The isolated scaled root is holomorphic in a common disk and differs from $b_*(s)$ by $O(|X|)+O(e^{-\kappa N})$ for some $\kappa>0$. All comparisons use the actual momentum at that width. At $s=2$ the separation condition is $3c/2>1$.}
+{在距 $J_N$ 的谱至少 $\delta>0$ 的围道上，取 $D_{jj}=\exp(\gamma |j-i|)$ 作共轭。充分小的 $\gamma>0$ 下，改变量的绝对行和及列和至多 $2a(e^\gamma-1)<\delta/2$，故共轭后逆矩阵的欧氏算子范数至多 $2/\delta$。撤销共轭后第 $i$ 列逐元至多 $(2/\delta)e^{-\gamma |j-i|}$，故在 $\ell^1$ 中一致有界。因 $0\in I_s$，含 $C_N$ 的分块逆也在此有界。由一致的 $O_{\ell^1}(X)$ 扰动知围道投影秩不变，剩余外部紧集上仍无谱。更大模由范数界排除。孤立的缩放根在共同圆盘内全纯，与 $b_*(s)$ 相差 $O(|X|)+O(e^{-\kappa N})$，其中 $\kappa>0$。各式均取该宽度实际动量。$s=2$ 时分离条件为 $3c/2>1$。}
+\end{proof}
+
+\section{\bi{Two exponential terms in the sum over cylinders}{圆柱压强和中的两个指数项}}\label{sec:twobands}
+\bi{Write $C(v)=P_v-P$ and $F_l=l\sum_{h'\in\Z} C((l-h',h'))$. Put $w=3c/2$ and for $Y<3/5$ write $b_*=a(2+w+w^{-1})$.}
+{记 $C(v)=P_v-P$，$F_l=l\sum_{h'\in\Z} C((l-h',h'))$。取 $w=3c/2$，$Y<3/5$ 时写 $b_*=a(2+w+w^{-1})$。}
+\begin{theorem}\label{thm:twobands}
+\bi{There is a holomorphic germ $r=2\alpha X+O(X^2)$. For $Y<3/5$ there is also $z=X^2 b(X)$ with $b(0)=b_*$. For any $4a<\theta<b_*$ and sufficiently small $|X|$ one has}
+{存在全纯芽 $r=2\alpha X+O(X^2)$。若 $Y<3/5$，另有 $z=X^2 b(X)$，$b(0)=b_*$。对任意 $4a<\theta<b_*$ 及充分小的 $|X|$，}
+\begin{equation}\label{eq:twoexcess}
+ F_l=r^l+z^l+X^{2l}O(\theta^l),\qquad l\ge1.
+\end{equation}
+\bi{For $Y\ge3/5$ omit $z^l$ and take any $\theta>4a$. The bounds are uniform in a disk, so the normalized remainder has the same estimate for each fixed derivative in a smaller disk. For small real $X>0$ in the first case, $0<\theta X^2<z<r<1$.}
+{若 $Y\ge3/5$，则删去 $z^l$，取任意 $\theta>4a$。界在圆盘内一致，因此在较小盘内归一化余项的任意固定阶导数满足同一估计。第一种情形下对充分小的正实数 $X$，有 $0<\theta X^2<z<r<1$。}
+\end{theorem}
+\begin{proof}
+\bi{For two period subgroups with the same vectors of lattice length below $d$, the reduced pressures differ by at most}
+{若两个周期子群在格距小于 $d$ 的向量上相同，则约化压强之差的模至多为}
+\begin{equation}\label{eq:shortvec}
+ 2|X|^d/(d(1-|X|)).
+\end{equation}
+\bi{Here is a version of lifting which also applies to short loops. For the coefficient of order $m$ use $m$ labelled sites of weight $XY^2$ and divide by $m!$. At each site insert $1+c$ for every positive unit vector that is a period. Between labels $i,j$ insert a factor $1-\ind_{x_i=x_j}$ and factors $1+c\ind_{x_j-x_i=e}$ for all four unit directions, with equalities on the quotient. This counts all allowed occupations and edge multiplicities. Expanding and taking a log retains connected labelled graphs by the exponential formula. Fixing one site gives the per-site normalization. Assign positions along a tree, including zero steps for equalities. Every remaining constraint closes a cycle of length at most $m$. Thus the coefficients below $d$ agree and the disk bound gives \eqref{eq:shortvec}. Since $\|(l-h',h')\|_1=l+2\operatorname{dist}(h',[0,l])$, the series for $F_l$ converges locally normally, with bound $C_R(l+1)R^l$ on $|X|\le R<1$.}
+{给出兼容短自环的提升证明。对 $m$ 阶取 $m$ 个权为 $XY^2$ 的标号点，除以 $m!$。每点对成为周期的各正向单位向量乘 $1+c$。标号 $i,j$ 之间乘 $1-\ind_{x_i=x_j}$，并对四个单位方向各乘 $1+c\ind_{x_j-x_i=e}$，等式在商格中判断。这计入全部合法占据及键重数。展开取对数由指数公式留下连通标号图，固定一点给出每点归一化。沿树赋位置，等点约束取零步，每个剩余约束所闭合的回路长度至多为 $m$。故低于 $d$ 的系数相等，无零盘界给出式\eqref{eq:shortvec}。由于 $\|(l-h',h')\|_1=l+2\operatorname{dist}(h',[0,l])$，$F_l$ 的级数局部正规收敛，在 $|X|\le R<1$ 上有界于 $C_R(l+1)R^l$。}
+
+\bi{Let $z_i$ be the unrotated excitation ratios with momenta $k_i$. For odd $n$ and $|h'|<n/2$ use}
+{取未乘相位的激发比值 $z_i$ 及其动量 $k_i$。对奇数 $n$、$|h'|<n/2$ 置}
+\[
+ V_j(h')=\sum_i z_i^j e^{\ii k_i h'},\quad
+ L_j=n^{-1}\sum_{h'}\log(1+V_j(h')),\quad
+ T_j^0=\sum_{k_i=0}z_i^j .
+\]
+\bi{The logarithm is $nj(P_{n;j,h'}-P_{(n,-n)})$ by the twisted trace in Corollary~\ref{cor:one-period}. A period is $(mj-b,b)$ with $b=mh'-pn$. If $n\ge4j$, only $m=\pm1,\ p=0$ can contribute a nonzero vector of length below $2j$. Hence $L_j=F_j+O_{n,j}(X^{2j})$. Expanding the log to first order and averaging gives $T_j^0$ to the same precision. In the zero momentum sector only $r_n$, the single-site root of Theorem~\ref{thm:rel}, can start in degree one. Therefore}
+{由推论\ref{cor:one-period}中的平移迹，对数等于 $nj(P_{n;j,h'}-P_{(n,-n)})$。任一周期写作 $(mj-b,b)$，其中 $b=mh'-pn$。若 $n\ge4j$，仅 $m=\pm1,\ p=0$ 可给长度低于 $2j$ 的非零向量。于是 $L_j=F_j+O_{n,j}(X^{2j})$。对数展开取线性项再平均得同一精度的 $T_j^0$。零动量中只有定理\ref{thm:rel}的单点根 $r_n$ 可从一次开始。因此}
+\[
+ F_j=r_n^j+O_{n,j}(X^{2j}),\qquad n\ge4j .
+\]
+\bi{As $r_n/X$ has fixed nonzero constant term $2\alpha$, its coefficients below degree $j$ agree at all such widths. The uniform disk bound from Theorem~\ref{thm:rel} gives a holomorphic limit $r/X$ and on shrinking the disk gives $|r_n-r|\le C |X|(C|X|)^{\lfloor n/4\rfloor}$. In particular $F_j-r^j$ vanishes to order at least $2j$.}
+{因 $r_n/X$ 的常数项固定为非零的 $2\alpha$，所有这些宽度上其低于 $j$ 阶的系数相同。定理\ref{thm:rel}的一致盘界给出全纯极限 $r/X$，且缩盘后有 $|r_n-r|\le C|X|(C|X|)^{\lfloor n/4\rfloor}$。特别地 $F_j-r^j$ 至少从 $2j$ 阶开始。}
+
+\bi{We next bound long power sums without a factor exponential in the width. Put $x=|X|>0$, $J'=\lceil 2\log n\rceil$, and take $x$ small enough for $n x^{J'}\le1$. By Theorem~\ref{thm:products}, $\sum_i|z_i|^{J'}\le(1+x^{J'})^n-1\le 2n x^{J'}$. For the zero momentum sector remove both one and $r_n$. Since $|r_n|\ge\alpha x$ and it is the largest excitation there, the prefix products of the remaining moduli are at most $\alpha^{-1}$ times those of the list $x^{d_i}$ after grades zero and one are removed. Multiply just the first entry of this last list by $\alpha^{-1}$. The same positive-part integration as in Theorem~\ref{thm:products} gives}
+{下面估计长幂和，避免引入随宽度指数增长的因子。记 $x=|X|>0$，$J'=\lceil 2\log n\rceil$，取 $x$ 充分小使 $n x^{J'}\le1$。由定理\ref{thm:products}，$\sum_i|z_i|^{J'}\le(1+x^{J'})^n-1\le2n x^{J'}$。零动量中去掉一和 $r_n$。由于 $|r_n|\ge\alpha x$ 且它是该动量最大激发，余下各模的前缀乘积至多为去掉零、一级后 $x^{d_i}$ 的相应前缀乘积的 $\alpha^{-1}$ 倍。仅将后一个表的首项乘以 $\alpha^{-1}$。按定理\ref{thm:products}的正部积分证明得}
+\[
+ \sum_{k_i=0,\ z_i\ne r_n}|z_i|^{J'}
+ \le\alpha^{-J'}\sum_{d\ge2}\binom nd x^{dJ'}
+ \le C n^C x^{2J'} .
+\]
+\bi{Thus for $j\ge J'$ all excitations together have absolute $j$th power sum at most $C n^C((2\alpha+\epsilon)x)^j$, using the all-momentum estimate in the proof of Theorem~\ref{thm:rel}. Any subset of the remaining zero-momentum roots of modulus at most $\theta_1 x^2$ contributes at most $C n^C(\theta_1 x^2)^j$. All constants may depend on $Y,\epsilon,\theta_1$, with $\epsilon,\theta_1>0$.}
+{因此 $j\ge J'$ 时，用定理\ref{thm:rel}证明中的全动量界，所有激发绝对值的 $j$ 次幂和至多为 $C n^C((2\alpha+\epsilon)x)^j$。余下零动量根中模不超过 $\theta_1 x^2$ 的任意子集贡献至多为 $C n^C(\theta_1 x^2)^j$。常数可依赖于 $Y,\epsilon,\theta_1$，这里 $\epsilon,\theta_1>0$。}
+
+\bi{Use $24j\le n\le60j$ for large $j$. The quadratic log remainder gives $|T_j^0-L_j|\le C n^C((2\alpha+\epsilon)x)^{2j}$. For $L_j-F_j$ compare periods below length $3j$. If $|h'|<n/4$, then $|m|\le2$ forces $p=0$ for such periods, giving the original cylinder. Otherwise the original generator is too long and only $m=2$ up to sign can occur. There is at most one short $(2j-b,b)$ with $b=2h'\pm n$. Thus aside from $O(n^C x^{3j})$ by \eqref{eq:shortvec} and geometric summation of the omitted tails, the difference is a sum of at most $n$ terms $j C((2j-b,b))$. Since $|b|<3j$, the torus at length $2j$ and shift $b$ has the same periods below $4j$ as this cylinder. Hence}
+{大 $j$ 时取 $24j\le n\le60j$。对数二次余项给 $|T_j^0-L_j|\le C n^C((2\alpha+\epsilon)x)^{2j}$。为估计 $L_j-F_j$，比较长度小于 $3j$ 的周期。若 $|h'|<n/4$，这些周期满足 $|m|\le2$，从而 $p=0$，与原圆柱一致。其余情形原生成元太长，除整体符号外只可能有 $m=2$。此时至多有一个短的 $(2j-b,b)$，其中 $b=2h'\pm n$。因此由式\eqref{eq:shortvec}并对省略的尾项作几何求和，除 $O(n^C x^{3j})$ 外差值为至多 $n$ 项 $j C((2j-b,b))$ 之和。因 $|b|<3j$，长度 $2j$、平移 $b$ 的环面在 $4j$ 以下与该圆柱周期相同。故}
+\[
+ 2nj C((2j-b,b))=\log(1+V_{2j}(b))+O(n x^{4j}).
+\]
+\bi{The all-momentum bound applies again. Choose $4a<\theta_1<\theta_2<\theta$, $(2\alpha+\epsilon)^2<\theta_1$, then shrink the disk. Combining these estimates and the convergence of $r_n$ absorbs all polynomial factors. By Theorem~\ref{thm:rel} all secondary zero-momentum roots are bounded by $\theta_1 x^2$ except for $X^2 b_n(X)$ if $w>1$. Thus with $A_j=(F_j-r^j)/X^{2j}$,}
+{再次使用全动量界。取 $4a<\theta_1<\theta_2<\theta$、$(2\alpha+\epsilon)^2<\theta_1$，再缩小圆盘。合并各估计和 $r_n$ 的收敛界即可吸收多项式因子。由定理\ref{thm:rel}，除 $w>1$ 时的 $X^2 b_n(X)$ 外，次级零动量根模至多为 $\theta_1 x^2$。令 $A_j=(F_j-r^j)/X^{2j}$，得}
+\[
+ A_j=\begin{cases}
+ b_n(X)^j+O(\theta_2^j)& w>1,\\
+ O(\theta_2^j)&w\le1 .
+ \end{cases}
+\]
+\bi{The origin is removable by the coefficient comparison. Finitely many small $j$ only change the constant. For $w>1$ choose $b_-<b_*<b_+$ so close that $b_->\theta$ and $\theta_2 b_+/b_-<\theta$. For all large odd widths on a common smaller disk, $b_-\le |b_n|\le b_+$. The ratio $A_{j+1}/A_j$ differs from $b_n$ by $O((\theta_2/b_-)^j)$ whenever both indices use this width. The intervals of admissible widths for $j,j+1,j+2$ overlap, so consecutive ratios differ by the same bound. Summing geometrically gives a holomorphic limit $b$, with $b_n-b=O((\theta_2/b_-)^j)$ in that overlap and therefore $O(e^{-\kappa n})$ by $j=\lfloor n/30\rfloor$. In particular $b(0)=b_*$. Replacing $b_n^j$ by $b^j$ there costs $O(j b_+^{j-1}(\theta_2/b_-)^j)$, which is $O(\theta^j)$. The derivative statement follows by Cauchy's estimate.}
+{由逐阶比较知原点可去。有限多个小 $j$ 只改变常数。在 $w>1$ 时取充分接近的 $b_-<b_*<b_+$，使 $b_->\theta$ 且 $\theta_2 b_+/b_-<\theta$。在共同的较小盘内，充分大的奇宽上有 $b_-\le |b_n|\le b_+$。当相邻两指标均可使用该宽度时，$A_{j+1}/A_j$ 与 $b_n$ 相差 $O((\theta_2/b_-)^j)$。由于 $j,j+1,j+2$ 的可用宽度区间有交集，相邻比值之差有同一上界。对几何级数求和得全纯极限 $b$，且在交集内 $b_n-b=O((\theta_2/b_-)^j)$，取 $j=\lfloor n/30\rfloor$ 即为 $O(e^{-\kappa n})$。特别地 $b(0)=b_*$。在该交集内将 $b_n^j$ 换成 $b^j$ 的代价为 $O(j b_+^{j-1}(\theta_2/b_-)^j)$，即 $O(\theta^j)$。导数结论由 Cauchy 估计得到。}
+\end{proof}
