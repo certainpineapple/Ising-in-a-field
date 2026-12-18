@@ -1,0 +1,184 @@
+\section{\bi{One-sided derivatives from planar zero-field boxes}{用平面零场方盒求单侧导数}}\label{sec:zero-box}
+
+\bi{Take $Q_r=[-r,r]^2\cap\Z^2$ with all exterior spins
+fixed positive. Let $m_r(h)$ be the central magnetization
+and $W_r=\sum_{i\in Q_r}\sigma_i$. Use brackets with
+subscript $r,0$ for the zero-field expectation. The
+finite coefficient is}
+{取 $Q_r=[-r,r]^2\cap\Z^2$，盒外自旋全钉为正。记 $m_r(h)$ 为中心磁化，$W_r=\sum_{i\in Q_r}\sigma_i$。用下标 $r,0$ 表示零场平均。有限盒系数为}
+\begin{equation}\label{eq:zero-box-ratio}
+ D_{r,k}=[z^k]m_r(z)
+ =[z^k]\frac{\sum_{l=0}^k\langle\sigma_0 W_r^l\rangle_{r,0}z^l/l!}
+                  {\sum_{l=0}^k\langle W_r^l\rangle_{r,0}z^l/l!}.
+\end{equation}
+\bi{This follows by tilting by $e^{zW_r}$ and
+truncating the quotient at degree $k$.}
+{以 $e^{zW_r}$ 重新加权，对商截断到 $k$ 次即得。}
+
+\begin{theorem}\label{thm:zero-box}
+\bi{If $0<q\le1/256$, then for $h\ge0$, $r\ge1$,}
+{若 $0<q\le1/256$，则对 $h\ge0$、$r\ge1$，}
+\begin{equation}\label{eq:zero-box-disk}
+ \sup_{|z|\le1/(64r^2)}
+ |m_{r-1}(h+z)-m_r(h+z)|\le6(24q)^r .
+\end{equation}
+\bi{Consequently, for nonnegative integers $R,k$,}
+{因此对任意非负整数 $R,k$，}
+\begin{equation}\label{eq:zero-box}
+ |D_k(K)-D_{R,k}|
+ \le6\cdot64^k\sum_{r>R}r^{2k}(24q)^r
+ \le6\cdot64^k\sum_{r>R}r^{2k}8^{-r}.
+\end{equation}
+\bi{The last sum is $(x\partial_x)^{2k}(x^{R+1}/(1-x))$
+at $x=1/8$.}
+{末个和式为 $(x\partial_x)^{2k}(x^{R+1}/(1-x))$ 在 $x=1/8$ 处的值。}
+\end{theorem}
+\begin{proof}
+\bi{Take independent configurations in $Q_{r-1}$ and
+$Q_r$, extending the first by positive spins on the
+outer layer. Let $\mathcal A$ be the existence of a
+nearest-neighbor path from the center to that layer
+whose every site is negative in at least one copy.
+This decreasing event has probability at field $h\ge0$
+at most its zero-field probability. Indeed couple each
+copy at two fields by using identical random sites
+and uniform random numbers for conditional updates.
+The probability of a positive spin increases in the
+field and every neighbor. Order is preserved, and on
+a finite box the updates converge to the Gibbs law
+since each spin value has positive probability and
+self-loops are possible.}
+{独立抽取 $Q_{r-1}$ 与 $Q_r$ 中各一份构型，小盒在外层补正自旋。记 $\mathcal A$ 为从中心到外层存在一条最近邻路径，路径上每个点在至少一份中为负。这是递减事件，在场 $h\ge0$ 下的概率至多为其零场概率。事实上，对每份在两种场值下用同样的随机点和均匀随机数作条件更新。取正自旋的概率随外场和每个邻居增加，故保持序关系。有限盒中两个自旋值均有正条件概率且可原地不动，故更新收敛到 Gibbs 分布。}
+
+\bi{In either zero-field configuration fill the finite
+holes of each negative connected component, keeping
+only maximal filled components. To justify the geometry,
+the filled set is the complement of the infinite
+component outside the original set. It and its complement
+are connected. Each finite hole touches the original
+set and every exterior boundary edge has a negative
+endpoint inside and a positive endpoint outside.
+Other negative components either lie in a hole or are
+in the infinite component. In the latter case if the
+first is also exterior to the second their fillings
+are disjoint, since each hole is connected to its
+own component without meeting the other. Thus distinct
+maximal fillings in one copy are disjoint and cannot
+share a boundary edge.}
+{对每份零场构型，填平每个负连通块的有限孔洞，只保留极大的填充块。说明其几何性质如下。填充集是原块外部无穷分量的补集，它与补集各自连通。每个有限孔洞接触原块，每条外边界键的内端为负，外端为正。其他负块或者位于某孔洞中，或者位于无穷分量中。后一情形若第一块也在第二块外部，则两者填充集不交，因为每个孔洞可连到自身所属块而不碰到另一块。因此同一份中不同的极大填充块不交，也不共用边界键。}
+
+\bi{The boundary cut of a filling is minimal by the
+two connectedness assertions. Its dual is a simple
+circuit. Indeed each dual degree is even by counting
+sign changes around a face of the indicator. A simple
+cycle in this even graph already gives a cut by
+separation, so minimality leaves exactly that cycle.
+The argument may be made in a larger finite square.
+For any specified compatible collection of these
+outer circuits, flip every spin inside each. This is
+injective for the specified collection. Each crossed
+bond goes from disagreement to agreement, all others
+retain their products. Independence between the copies
+then bounds the joint probability by $q^D$ where $D$
+is the total length in both.}
+{由两侧连通，填充块的边界割极小，其对偶是简单回路。事实上，对填充集指标沿每个面计变号次数，得各对偶度数均为偶。此偶图中的一个简单环由平面分离性已给出一个割，故极小性要求恰为该环。论证也可在更大的有限正方形中完成。固定任意一组能同时出现的外回路，将各回路内部自旋全翻转。对此固定回路组，这是单射。每条穿过的键从异号变成同号，其余乘积不变。两份独立，故同时出现的概率至多为 $q^D$，其中 $D$ 为两份中回路的总长度。}
+
+\bi{On $\mathcal A$ the fillings contain a sequence
+without repetitions starting at one containing the
+center and ending at one touching the outer layer.
+Consecutive fillings intersect or are nearest neighbors.
+This follows by following the path and erasing loops
+in the resulting finite adjacency graph. A circuit
+of length $l\ge4$ encloses at most $l/2$ distinct
+coordinates along either axis, since each occupied
+line has at least two boundary crossings. Displacements
+inside the fillings and the single intervening steps
+therefore imply $D\ge r$. Each filling with its
+nearest neighbors occupies at most $(l/2+2)^2\le l^2$
+sites. A circuit enclosing a given point can be
+specified by the first crossing to its right, at
+most $l$ choices, and a nonbacktracking traversal
+starting upwards on that edge, at most $3^l$ choices.}
+{在 $\mathcal A$ 上，存在不重复的填充块序列，首块含中心，末块碰外层，相邻两块相交或最近邻接触。沿路径行走，在得到的有限邻接图中消去回路即得。长度 $l\ge4$ 的回路在每个坐标方向所包的不同坐标数至多为 $l/2$，因为每条占据线至少有两处边界交点。因此块内位移加上块间的单步位移给出 $D\ge r$。每个填充块连同其最近邻最多占 $(l/2+2)^2\le l^2$ 个点。指定一个要包住的点后，取向右首次相交的边，至多有 $l$ 种选择，再从该边向上作非回头遍历，至多有 $3^l$ 种。}
+
+\bi{For fixed ordered lengths choose the copy at
+each step and the next required point in the preceding
+enlarged filling. There are at most
+$\prod_i(2l_i^3 3^{l_i})\le12^D$ sequences, since
+$2l^3\le4^l$ at $l=4$ and the ratio decreases.
+There are at most $2^D$ compositions of $D$. Thus}
+{固定有序长度后，每步选择所属的副本，在前一个扩大的填充块中选择下一个必含点。序列数至多为 $\prod_i(2l_i^3 3^{l_i})\le12^D$，因为 $l=4$ 时 $2l^3\le4^l$ 且比值递减。$D$ 的有序组成至多有 $2^D$ 个。因此}
+\[
+ \Pr_h(\mathcal A)\le\Pr_0(\mathcal A)
+ \le\sum_{D\ge r}(24q)^D\le\tfrac87(24q)^r .
+\]
+
+\bi{Now express the difference at $h+z$ over a common
+denominator, using the real product law at $h$. Its
+numerator is}
+{再用 $h$ 处的实乘积测度，将 $h+z$ 处的差通分。分子为}
+\[
+ \mathbb E_h\!\left[(\sigma_0^{(1)}-\sigma_0^{(2)})
+          e^{z(W_{r-1}^{(1)}+W_r^{(2)})}\right].
+\]
+\bi{When the center disagrees and its disagreement
+component misses the outer layer, interchange the two
+copies on this component. This preserves the component
+and is an involution. Products inside are exchanged,
+and exterior neighbors agree across its boundary, so
+the sum of the two interaction energies is unchanged.
+The field sum is unchanged while the central difference
+reverses. Only disagreements reaching the outer layer
+can survive, all in $\mathcal A$. The number of free
+sites is $8r^2+2\le10r^2$. On the disk in
+\eqref{eq:zero-box-disk} the numerator therefore has
+modulus at most $2e^{10/64}\Pr_h(\mathcal A)$.
+Each denominator is a tilted expectation within
+$e^{10/64}-1<1/4$ of one. Dividing gives the claimed
+bound since $2e^{10/64}(8/7)(4/3)^2<6$.}
+{若中心分歧而其分歧连通块未碰外层，在该块内交换两份构型。此操作保持该块且为对合。内部乘积互换，跨边界的外侧邻居在两份中一致，所以两份相互作用能之和不变。场和不变而中心差反号。只有连到外层的分歧可留下，它们全在 $\mathcal A$ 中。自由点数为 $8r^2+2\le10r^2$。在式\eqref{eq:zero-box-disk}的圆盘中，分子模因此至多为 $2e^{10/64}\Pr_h(\mathcal A)$。分母的两个加权平均各距一不超过 $e^{10/64}-1<1/4$。因 $2e^{10/64}(8/7)(4/3)^2<6$，相除即得所述界。}
+
+\bi{Cauchy estimates and telescoping now give uniform
+convergence of every fixed derivative on $h\ge0$.
+For identification of the limit, enlarging a box
+reduces the plus-boundary expectation by conditioning
+on the added spins and applying the same monotone
+coupling. Every site in a large box has expectation
+at least the limit at the center, by comparison with
+larger centered boxes. At distance at least $R$ from
+the boundary it is at most $m_R(h)$ by restriction.
+Thus the mean over the large box tends to the central
+limit. For $h>0$ this mean tends to $\partial_h p$
+by Proposition~\ref{prop:plane} and analytic convergence.
+Passing to $h=0+$ gives \eqref{eq:zero-box}.}
+{用 Cauchy 估计并望远镜求和，得每个固定阶导数在 $h\ge0$ 上一致收敛。为识别极限，扩大盒子后对新增自旋作条件化，再用同一单调耦合，知全正边界期望降低。大盒中的每个点与以它为中心的更大方盒比较，期望至少为中心极限。离边界至少 $R$ 的点由限制到小盒可知期望至多为 $m_R(h)$。故大盒内平均值趋于中心极限。在 $h>0$ 时，由命题\ref{prop:plane}及解析收敛，该平均值趋于 $\partial_h p$。令 $h$ 趋于 $0+$ 即得式\eqref{eq:zero-box}。}
+\end{proof}
+
+\paragraph{\bi{Computing the moments without a field.}{无外场计算各矩。}}
+\bi{Expand $W_r^l$ over ordered site tuples and reduce
+repeated indices by $\sigma_i^2=1$. Join each missing
+neighbor bond to a common exterior vertex $g$, merging
+parallel bonds by addition of couplings. All boundary
+sites are on the exterior face, so this graph is planar.
+In the free zero-field law, conditioning on
+$\sigma_g=1$ multiplies the weight by $1+\sigma_g$.
+Spin reversal therefore leaves an even source set as
+it is and adds $g$ to an odd set. For an even resulting
+set $S$, take a path system $P$ with $\partial P=S$.
+Let $L(w)$ denote the even-subgraph polynomial for
+$w_e=\tanh K_e>0$. Symmetric difference with $P$ gives}
+{按有序点元组展开 $W_r^l$，重复指标用 $\sigma_i^2=1$ 约去。每条缺邻键都接至共同外点 $g$，平行键以耦合相加合并。所有边界点在外面上，故图仍平面。自由零场测度在 $\sigma_g=1$ 下条件化相当于将权乘 $1+\sigma_g$。整体反转对称性使偶源集不变，奇源集补入 $g$。对所得偶集 $S$，取满足 $\partial P=S$ 的路径系 $P$。记 $w_e=\tanh K_e>0$ 的偶图多项式为 $L(w)$。与 $P$ 作对称差给出}
+\[
+ \langle\sigma_S\rangle=\left(\prod_{e\in P}w_e\right)
+ \frac{L(w')}{L(w)},\qquad
+ w'_e=\begin{cases}1/w_e&e\in P,\\ w_e&e\notin P.\end{cases}
+\]
+\bi{Both polynomials are positive. The Kac--Ward
+identity \cite[Thm.~4.1]{AizenmanWarzel} evaluates
+their squares by determinants as in
+\eqref{eq:physical-source}, so the positive root
+applies also for inverted weights. Direct enumeration
+is another finite procedure. Both the box and the
+number of sources can grow with the derivative order
+and required accuracy.}
+{两个多项式均为正。Kac--Ward 恒等式\cite[定理 4.1]{AizenmanWarzel}如式\eqref{eq:physical-source}后的论证，用行列式求出其平方，故倒数权也可取正平方根。直接枚举也给出有限算法。方盒尺寸与源数都可随导数阶数和精度要求增长。}

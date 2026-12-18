@@ -1,0 +1,125 @@
+\section{\bi{One auxiliary temperature for all activity polynomials}{用一个辅助温度恢复全部活度多项式}}\label{sec:zero-single}
+
+\bi{The special temperature in this section combines
+an arithmetic separation property with the low-temperature
+bounds just proved. It is independent of the target
+order. Define}
+{本节选取的特殊温度同时利用算术分离性质和刚证明的低温界。它与目标阶数无关。定义}
+\begin{equation}\label{eq:zero-point}
+ b_0=18,\qquad b_{i+1}=b_i^2,\qquad
+ Y_*=\sum_{i\ge0}2^{-b_i},\qquad
+ q_*=\sqrt{Y_*},\qquad K_*=-\tfrac14\log Y_* .
+\end{equation}
+\bi{The tail after $b_i$ is less than $2^{1-b_i^2}$
+by comparison with all subsequent binary places.
+Thus $Y_*<2^{-17}$ and $q_*<1/256$.}
+{用其后的所有二进位作比较，$b_i$ 后的余项小于 $2^{1-b_i^2}$。故 $Y_*<2^{-17}$、$q_*<1/256$。}
+
+\begin{theorem}\label{thm:zero-single}
+\bi{For each $n$ the polynomial $d_n(Y)$ can be
+recovered exactly from a finite initial segment of the
+sequence $D_k(K_*)$ with finite absolute accuracies.
+These data can in turn be enclosed by finite planar
+zero-field calculations. Thus all positive couplings
+and all real nonzero fields are accessible by the
+convergent series and error bounds of
+Corollary~\ref{cor:activity}.}
+{对每个 $n$，可以由序列 $D_k(K_*)$ 的一个有限初段、以有限绝对精度精确恢复多项式 $d_n(Y)$。这些数据又可通过有限平面零场计算包围。因而可利用推论\ref{cor:activity}的收敛级数和误差界求任意正耦合、任意非零实场下的结果。}
+\end{theorem}
+\begin{proof}
+\bi{Let $D=2n$ and take the first $b=b_i\ge6n+5$.
+Write $B=2^b$ and $A=\sum_{j=0}^i2^{b-b_j}$, an odd
+integer. We first prove}
+{令 $D=2n$，取首个 $b=b_i\ge6n+5$，记 $B=2^b$、$A=\sum_{j=0}^i2^{b-b_j}$，后者为奇整数。先证}
+\begin{equation}\label{eq:zero-round}
+ B^D|d_n(Y_*)-d_n(A/B)|<1/8 .
+\end{equation}
+\bi{For a self-contained derivative estimate take any
+$y\in[0,1/2]$ and map $[y,1]$ affinely to $[-1,1]$.
+A polynomial of degree at most $D$ bounded by one
+there has derivative at the left endpoint of modulus
+at most $D^2$ in the rescaled coordinate. Indeed
+interpolate at $x_j=-\cos(j\pi/D)$, $0\le j\le D$.
+The cardinal derivatives at $-1$ alternate in sign.
+For $j=0$ the derivative is $\sum_{k>0}(-1-x_k)^{-1}<0$,
+and for $j>0$ the product formula has $D-1$ negative
+factors in the numerator and $D-j$ in the denominator.
+The sum of their absolute values is therefore attained
+by the alternating values of $\mathsf T_D$, whose
+endpoint derivative has modulus $D^2$ by the cosine
+formula. Rescaling gives $|d'_n(y)|\le4D^2$.
+Consequently the left side of \eqref{eq:zero-round}
+is below $4D^2 2^{bD+1-b^2}<1/8$, since
+$D\le(b-5)/3$ and $b\ge18$.}
+{为自足地估计导数，取任意 $y\in[0,1/2]$，将 $[y,1]$ 仿射映到 $[-1,1]$。在新坐标中，该区间上模不超过一、次数至多 $D$ 的多项式在左端点的导数模至多为 $D^2$。事实上取节点 $x_j=-\cos(j\pi/D)$、$0\le j\le D$ 插值。各插值基函数在 $-1$ 的导数符号交替。$j=0$ 时导数为 $\sum_{k>0}(-1-x_k)^{-1}<0$，而 $j>0$ 时乘积公式中分子有 $D-1$ 个负因子，分母有 $D-j$ 个负因子。因此导数绝对值之和由 $\mathsf T_D$ 的交替取值达到，而由余弦公式其端点导数模为 $D^2$。变回原变量得 $|d'_n(y)|\le4D^2$。从而式\eqref{eq:zero-round}左端小于 $4D^2 2^{bD+1-b^2}<1/8$，因为 $D\le(b-5)/3$、$b\ge18$。}
+
+\bi{Given $|\widetilde d-d_n(Y_*)|\le 2^{-bD-3}$,
+round $B^D\Re\widetilde d$ to the nearest integer.
+By \eqref{eq:zero-round} its distance from the integer}
+{给定 $|\widetilde d-d_n(Y_*)|\le 2^{-bD-3}$，对 $B^D\Re\widetilde d$ 取最近整数。由式\eqref{eq:zero-round}，它与下列整数}
+\begin{equation}\label{eq:zero-integer}
+ I=B^D d_n(A/B)=\sum_{j=0}^D c_{n,j} A^j B^{D-j},
+ \qquad c_{n,j}=[Y^j]d_n(Y)
+\end{equation}
+\bi{is below $1/4$. Starting at $j=D$ take the
+centered representative of $I(A^j)^{-1}\bmod B$.
+All lower terms are divisible by $B$ and
+$|c_{n,j}|<B/2$ by Lemma~\ref{lem:zero-height}, so
+the result equals $c_{n,j}$. Replace $I$ by
+$(I-c_{n,j}A^j)/B$ and repeat down to $j=0$.
+Here $b\le(6n+5)^2$ by minimality, also for $i=0$,
+so $bD=O(n^3)$ for this integer step.}
+{的距离小于四分之一。从 $j=D$ 开始，取 $I(A^j)^{-1}\bmod B$ 的居中代表。所有低次项均可被 $B$ 整除，由引理\ref{lem:zero-height}有 $|c_{n,j}|<B/2$，所以结果即为 $c_{n,j}$。将 $I$ 换成 $(I-c_{n,j}A^j)/B$ 并重复至 $j=0$。由最小性有 $b\le(6n+5)^2$，$i=0$ 也成立，故这一步整数处理有 $bD=O(n^3)$。}
+
+\bi{To obtain $\widetilde d$ use \eqref{eq:zero-fourier}
+with $P=bD+n+8$. Enclose each magnetization to
+$2^{-bD-n-6}$. Then the alias sum and amplified
+point errors total at most
+$1/(2^P-1)+2^{-bD-7}<2^{-bD-4}$.
+Allow another $2^{-bD-4}$ for finite arithmetic.
+For \eqref{eq:zero-decay} one can take
+$\bar q=1/32$, $E=17/15$, $\lambda=35/1024$ and}
+{为得到 $\widetilde d$，在式\eqref{eq:zero-fourier}取 $P=bD+n+8$，每个磁化值的绝对误差控制到 $2^{-bD-n-6}$。则混入的高次项与放大后的各点误差合计至多为 $1/(2^P-1)+2^{-bD-7}<2^{-bD-4}$。有限算术另留 $2^{-bD-4}$。在式\eqref{eq:zero-decay}中可取 $\bar q=1/32$、$E=17/15$、$\lambda=35/1024$ 和}
+\[
+ C=\frac{2E}{3}\frac{\sqrt{3\lambda}}{1-\sqrt{3\lambda}},\qquad
+ \sigma=\sqrt{\frac{32}{E}\log 8\,\log(1/(3\lambda))}.
+\]
+\bi{Indeed $\bar q/q_*\ge8$ in \eqref{eq:contour-rate}.
+Even the crude walk count $4\cdot3^{l-1}$ for $l\ge4$
+suffices in that proof. With $v=3\lambda$ the two
+required sums are at most
+$2v^4/(3(1-v))<3/32$ and
+$v^4(4-3v)/(24(1-v)^2)<1/17$ by geometric summation.
+Use \eqref{eq:zero-error} with its quadrature estimate,
+and compute each required derivative by
+Theorem~\ref{thm:zero-box}. Each operation can use
+successively narrower intervals for $Y_*$, since
+the finite box denominators are strictly positive
+and the tail in \eqref{eq:zero-point} is explicit.}
+{事实上式\eqref{eq:contour-rate}中 $\bar q/q_*\ge8$。该证明对 $l\ge4$ 甚至可用粗略的游走数界 $4\cdot3^{l-1}$。令 $v=3\lambda$，对几何级数求和得所需的两项分别至多为 $2v^4/(3(1-v))<3/32$ 及 $v^4(4-3v)/(24(1-v)^2)<1/17$。使用式\eqref{eq:zero-error}及其求积估计，所需各阶导数由定理\ref{thm:zero-box}计算。有限盒的分母严格为正，且式\eqref{eq:zero-point}的余项显式，故可以逐步缩小 $Y_*$ 的区间，达到各项运算所需精度。}
+
+\bi{Finally evaluate the recovered integer polynomials
+at the desired $Y$. For $X=e^{-2|H|}<1$ the error
+after $n_0$ terms in the pressure and magnetization
+is at most $X^{n_0+1}/((n_0+1)(1-X))$ and
+$2X^{n_0+1}/(1-X)$ respectively. This step uses
+the polynomial identities at the target temperature,
+so no continuation through a zero-field transition
+is required.}
+{最后在目标 $Y$ 处代入恢复的整数多项式。对 $X=e^{-2|H|}<1$，截取 $n_0$ 项后压强与磁化的误差分别至多为 $X^{n_0+1}/((n_0+1)(1-X))$ 和 $2X^{n_0+1}/(1-X)$。这一步使用目标温度处的多项式恒等式，无需跨过零场相变点作解析延拓。}
+\end{proof}
+
+\bi{The cost of obtaining these data can be large.
+The sample fields lie in a fixed compact subset of
+the right half-plane. For $m=bD+n$, a sufficiently
+large constant times $m$ for $L$ in \eqref{eq:zero-error}
+controls the exponential tail. Since
+$1-w(L)\asymp\exp(-\pi\sqrt L/(2R))$,
+taking the number of derivatives of order
+$\exp(O(\sqrt m))$ with a sufficiently large constant
+in the exponent makes $(N+1)(1-w(L))$ exceed any
+fixed multiple of $m$ and controls the first term.
+This is a sufficient order count. Generating the
+moments and providing the required precision are
+additional costs.}
+{生成这些数据的代价可能很高。采样场处于右半平面的固定紧子集中。令 $m=bD+n$，在式\eqref{eq:zero-error}中取 $L$ 为 $m$ 的足够大常数倍即可控制指数尾。因 $1-w(L)\asymp\exp(-\pi\sqrt L/(2R))$，若取导数个数为 $\exp(O(\sqrt m))$，指数中的常数足够大，就能使 $(N+1)(1-w(L))$ 超过 $m$ 的任意固定倍数，从而控制第一项。这只给出充分的阶数估计。生成各矩和达到指定精度还有额外代价。}

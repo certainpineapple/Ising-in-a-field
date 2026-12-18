@@ -18,6 +18,12 @@ exact evaluation of the remaining ratios.
 
 ## Corrections and scope
 
+- In 291 the ceiling in the size bound matters at N = 19, where the
+  integer is 39 and exceeds 22 + 4 log₂ N. The
+  [corrected estimate](paper/sections/zero_one.tex) uses 23 + 4 log₂ N.
+  The derivative order, temperature and requested input precision are
+  unchanged. The program tests the counterexample explicitly.
+
 - The vertex count in 281 omitted diagonal terms of positive field order
   with no vertical bonds. The [revised count](paper/sections/resonance_gap.tex)
   permits one such vertex at the next pole order. That case would have
@@ -52,6 +58,8 @@ exact evaluation of the remaining ratios.
 | 245 | [表格一致误差、单个临界列和两种最坏截断误差的量级](paper/sections/critical_table.tex) | 完整过渡函数和两个极值常数需实轴磁化的双参数局部一致极限。末节列明假设并证明相应推论。056 中的相关部分待核对。 |
 
 [连通分量估计](paper/sections/components.tex)只使用显式磁化包络及实轴临界渐近，不依赖两项条件性加强。该估计只控制舍去首次大分量的误差，保留项中的删点比仍按精确值计算。
+
+291 在估计大小时遗漏了向上取整的影响。N = 19 时实际值 39 超过 22 + 4 log₂ N。[修订证明](paper/sections/zero_one.tex)改用 23 + 4 log₂ N，导数阶数、温度和所需精度均不变。程序单独检查了反例。
 
 281 的顶点计数遗漏了场次数为正而不含竖键的对角项。[修订后的计数](paper/sections/resonance_gap.tex)允许下一阶出现一个这样的顶点。这时需要以不允许的奇数次交换连接两个连续块，故不贡献。系数公式和阈值均保留。
 

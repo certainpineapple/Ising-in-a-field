@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 117 |
+| Derivation in manuscript / 已收入推导 | 122 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 3 |
-| Superseded with explanation / 已修订 | 3 |
-| Pending treatment / 待整理 | 175 |
+| Superseded with explanation / 已修订 | 4 |
+| Pending treatment / 待整理 | 169 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -378,12 +378,12 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 286 | 低温正权积分确定了什么 | Pending treatment / 待整理 |   |
-| 287 | 从低温零场右导数到整个正实场的 Borel 求和 | Pending treatment / 待整理 |   |
-| 288 | 用零场平面图计算任意单侧响应 | Pending treatment / 待整理 |   |
-| 289 | 一处温度的零场右导数能否确定一般实场方程 | Pending treatment / 待整理 |   |
-| 290 | 用前 N² 个零场响应恢复前 N 个强场整系数多项式 | Pending treatment / 待整理 |   |
-| 291 | 一个高阶零场响应携带的整系数信息 | Pending treatment / 待整理 |   |
+| 286 | 低温正权积分确定了什么 | Derivation in manuscript / 已收入推导 | [lem:zero-height](paper/sections/zero_data.tex#L13) [prop:zero-ambiguity](paper/sections/zero_data.tex#L57) Ambiguity under finite field and endpoint constraints, including integer perturbations and explicit anchored examples. / 有限场数据及端点约束下的不唯一性，含整数扰动与显式端点匹配例子。 |
+| 287 | 从低温零场右导数到整个正实场的 Borel 求和 | Derivation in manuscript / 已收入推导 | [thm:zero-borel](paper/sections/zero_borel.tex#L25) [eq:zero-laplace](paper/sections/zero_borel.tex#L31) [prop:zero-error](paper/sections/zero_borel.tex#L95) [eq:zero-fourier](paper/sections/zero_borel.tex#L144) Borel recovery on the right half-plane with finite derivative, input, integration and Fourier errors. / 右半平面上的 Borel 恢复及导数截断、输入、求积与 Fourier 误差。 |
+| 288 | 用零场平面图计算任意单侧响应 | Derivation in manuscript / 已收入推导 | [eq:zero-box-ratio](paper/sections/zero_box.tex#L9) [thm:zero-box](paper/sections/zero_box.tex#L18) [eq:zero-box-disk](paper/sections/zero_box.tex#L21) [eq:zero-box](paper/sections/zero_box.tex#L27) Planar zero-field moment evaluation and the adjacent plus-box comparison at deep low temperature. / 零场平面图矩计算与深低温相邻全正边界盒的比较。 |
+| 289 | 一处温度的零场右导数能否确定一般实场方程 | Derivation in manuscript / 已收入推导 | [lem:zero-height](paper/sections/zero_data.tex#L13) [eq:zero-point](paper/sections/zero_single.tex#L8) [thm:zero-single](paper/sections/zero_single.tex#L18) [eq:zero-integer](paper/sections/zero_single.tex#L60) [app:zero](paper/appendices/zero.tex#L1) One fixed auxiliary coupling, finite precision per order, integer recovery and a separate decoding-only test. / 一个固定辅助耦合、逐阶有限精度、整数恢复与单列的解码测试。 |
+| 290 | 用前 N² 个零场响应恢复前 N 个强场整系数多项式 | Derivation in manuscript / 已收入推导 | [lem:zero-area](paper/sections/zero_moments.tex#L9) [thm:zero-moments](paper/sections/zero_moments.tex#L47) [eq:zero-moment-tail](paper/sections/zero_moments.tex#L105) [app:zero](paper/appendices/zero.tex#L1) Order-dependent coupling and a quadratic number of one-sided data, with plus-box and plane bounds. / 随目标阶数选取耦合，使用平方个单侧数据，含全正边界盒及无限平面误差界。 |
+| 291 | 一个高阶零场响应携带的整系数信息 | Superseded with explanation / 已修订 | [eq:zero-one-parameters](paper/sections/zero_one.tex#L7) [thm:zero-one](paper/sections/zero_one.tex#L23) [eq:zero-one-plane](paper/sections/zero_one.tex#L55) [eq:zero-one-size](paper/sections/zero_one.tex#L65) [app:zero](paper/appendices/zero.tex#L1) One high derivative at an order-dependent coupling. Corrected the ceiling estimate without changing the required precision. / 随目标阶数选取耦合的单个高阶导数。修正向上取整估计，精度要求不变。 |
 | 292 | 角矩阵在低温与强场联合展开中的全部首项 | Pending treatment / 待整理 |   |
 | 293 | 从高温端与强场端共用的角矩阵次数 | Pending treatment / 待整理 |   |
 | 294 | 复温度圆盘与包括零场端点的低温余项 | Pending treatment / 待整理 |   |

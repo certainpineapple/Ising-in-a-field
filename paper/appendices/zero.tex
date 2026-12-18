@@ -1,0 +1,107 @@
+\section{\bi{Integer calculations from plus-boundary moments}{从全正边界矩出发的整数计算}}\label{app:zero}
+\bi{The programs \texttt{zero\_recover.py} and
+\texttt{zero\_one.py} compute zero-field moments on
+the smallest box in Theorems~\ref{thm:zero-moments}
+and \ref{thm:zero-one}, respectively. We describe the
+integer precision and separate the comparisons using
+known inputs.}
+{程序 \texttt{zero\_recover.py} 和 \texttt{zero\_one.py} 分别在定理\ref{thm:zero-moments}和\ref{thm:zero-one}的最小方盒计算零场矩。以下说明整数精度并单列使用已知输入的比较。}
+
+\paragraph{\bi{Row summation.}{逐行求和。}}
+\bi{For $b$ even give an agreeing edge weight $2^{b/2}$
+and a disagreeing one weight one. This introduces the
+same factor for every configuration. Write a row of
+width $2R+1$ as a bit mask $s$ with one for a negative
+spin. Between rows apply the tensor product of matrices
+with diagonal $2^{b/2}$ and off-diagonal one, beginning
+at the all-plus mask. The population count of the
+exclusive or of $s$ and its one-bit left shift counts
+horizontal disagreements including both exterior edges.
+Include the final all-plus row as well. Multiply by
+$1+t$ for each negative spin. For the marked numerator
+require the center to be negative and omit just its
+$1+t$ factor. Therefore the two resulting polynomials
+$A(t),D(t)$ satisfy $A/D=P_R(1+t,Y)/(1+t)$. Truncation
+after any degree is valid since all operations have
+nonnegative degrees. The number of row masks is
+$2^{2N-1}$ at $R=N-1$.}
+{对偶数 $b$，同号键权取 $2^{b/2}$，异号键权取一。这只给每个构型增加相同因子。宽 $2R+1$ 的行写成位掩码 $s$，一表示负自旋。从全正掩码起，行间作用对角元为 $2^{b/2}$、非对角元为一的矩阵的张量积。对 $s$ 及其左移一位的结果作逐位异或，所得一的数目等于包括两端外边在内的横向异号键数。末端也计入外侧全正行。每个负点乘 $1+t$。对标记分子要求中心为负且仅略去中心的 $1+t$ 因子。故所得两个多项式 $A(t),D(t)$ 满足 $A/D=P_R(1+t,Y)/(1+t)$。各运算的次数均非负，可在任意次数截断。$R=N-1$ 时行掩码数为 $2^{2N-1}$。}
+
+\paragraph{\bi{Fixed-point division.}{定点除法。}}
+\bi{With $A_i,D_i$ the coefficients, $D_0>0$, use
+working precision $P$ and form}
+{设 $A_i,D_i$ 为各系数，$D_0>0$，用工作精度 $P$ 计算}
+\begin{equation}\label{eq:zero-fixed}
+ v_i=\left\lfloor
+ \frac{2^P A_i-\sum_{j=1}^i D_j v_{i-j}}{D_0}\right\rfloor.
+\end{equation}
+\bi{Since $D(1)/D_0\le2^V$ with $V=(2R+1)^2$,
+induction gives $|v_i-2^P[t^i](A/D)|\le(1+2^V)^i$.
+Indeed the next error is at most one plus $2^V$
+times the previous maximum. In
+Theorem~\ref{thm:zero-moments} use
+$P=2Nb+(V+1)M+M+8$ through $i=M-1$. Dividing by
+$2^P$ meets the required tolerance.}
+{因 $V=(2R+1)^2$ 时 $D(1)/D_0\le2^V$，归纳得到 $|v_i-2^P[t^i](A/D)|\le(1+2^V)^i$。事实上下一项误差至多为一加上此前最大误差乘 $2^V$。在定理\ref{thm:zero-moments}中取 $P=2Nb+(V+1)M+M+8$，算至 $i=M-1$。除以 $2^P$ 即达到所需精度。}
+
+\bi{For Theorem~\ref{thm:zero-one} keep $A,D$ through
+degree $V$ and take higher coefficients to be zero.
+Use \eqref{eq:zero-fixed} through $i=k$ at}
+{对定理\ref{thm:zero-one}，$A,D$ 保留至 $V$ 次，更高系数取零。在下列精度用式\eqref{eq:zero-fixed}算至 $i=k$}
+\[
+ P=2Nb+(V+2)k+(k+1)\lceil\log_2(k+1)\rceil+10 .
+\]
+\bi{For $X(X-1)^i$ the $k$th Euler derivative at
+one is $\sum_{j=0}^i(-1)^{i-j}\binom ij(j+1)^k$,
+the $i$th forward difference of $x^k$ at one, by
+expansion in powers of $X$. Terms with $i>k$
+vanish by order at one. The modulus for $i\le k$
+is at most $2^k(k+1)^k$. The total propagated error
+is at most $(k+1)2^k(k+1)^k 2^{(V+1)k-P}
+<2^{-2Nb-4}$. Only this final scaled number and its
+binary scale, with $N$, enter the recovery step.}
+{对 $X(X-1)^i$，按 $X$ 幂展开得在一处的 $k$ 阶 Euler 导数为 $\sum_{j=0}^i(-1)^{i-j}\binom ij(j+1)^k$，即 $x^k$ 从一开始的第 $i$ 阶向前差分。$i>k$ 的项在一处由消失阶数排除。$i\le k$ 时模至多为 $2^k(k+1)^k$。传播的总误差至多为 $(k+1)2^k(k+1)^k 2^{(V+1)k-P}<2^{-2Nb-4}$。恢复步骤只接收最终的定点数、其二进尺度及 $N$。}
+
+\bi{Both procedures read \texttt{data/pressure46.json}
+after recovery. The counts below include all coefficient
+positions $0$ through $2n$ for every $n\le N$.
+All agreed. The two tables use different couplings.}
+{两种程序都在恢复结束后才读取 \texttt{data/pressure46.json}。下列位置数对每个 $n\le N$ 计入从 $0$ 至 $2n$ 的全部系数位置，比较均一致。两张表的耦合不同。}
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & $2R+1$ & $M$ & $P$ & \bi{Positions}{位置数}\\
+\midrule
+1&1&1&227&3\\
+2&3&4&1252&8\\
+3&5&9&3779&15\\
+4&7&16&8600&24\\
+5&9&25&16603&35\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & $k$ & $b$ & $P$ & \bi{Positions}{位置数}\\
+\midrule
+1&48&554&1556&3\\
+2&432&5322&29947&8\\
+3&1548&18780&171525&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{Separately the first program tests the arithmetic
+in \eqref{eq:zero-integer} using all 46 known polynomials
+to generate inputs. At precision
+$2nb+15+\lfloor\log_2(2n)\rfloor+1$ bits, truncate
+\eqref{eq:zero-point} to the available binary places
+and evaluate by Horner's rule, rounding down after each
+multiplication. Compare the resulting dyadic value
+directly with the exact rational $d_n(A/B)$.
+After scaling by $B^{2n}$ every difference was below
+$1/32$ and all 46 polynomials were decoded. This test
+does not generate the derivatives at $K_*$ or perform
+the Borel integral.}
+{另由第一份程序用已知的全部 46 个多项式生成输入，检验式\eqref{eq:zero-integer}的算术。精度取 $2nb+15+\lfloor\log_2(2n)\rfloor+1$ 位，将式\eqref{eq:zero-point}截取到可用二进位，用 Horner 法计算，每次相乘后向下取整。将所得二进有理数直接与精确的 $d_n(A/B)$ 比较。乘 $B^{2n}$ 后所有差的模均小于 $1/32$，46 个多项式均解码成功。该项检验未生成 $K_*$ 处的导数，也未计算 Borel 积分。}

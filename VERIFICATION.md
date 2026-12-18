@@ -1041,6 +1041,25 @@ seven rows of conditional dimension bounds. The area comparison matches
 for the remaining 279. The [proof and finite protocol](paper/appendices/polar.tex)
 specify the interpolation and the modular checks. These commands need NumPy.
 
+### Recovering integer polynomials from zero-field inputs
+
+~~~sh
+python scripts/zero_recover.py --order 5
+python scripts/zero_one.py --order 3
+~~~
+
+The [integer protocol](paper/appendices/zero.tex) gives the full settings.
+Both scripts use the standard library and read the comparison table
+only after the box calculation and recovery. Orders 1 through 5 in
+the first method and 1 through 3 in the second all matched. At order
+5 the first used 25 moments of a 9 by 9 box to recover 35 coefficient
+positions. At order 3 the second used a derivative of order 1548 with
+171525 internal bits. A separate check used the 46 known polynomials
+to generate evaluations for the fixed-coupling integer decoder.
+That comparison covers decoding only. The plane error bounds and
+Borel formula are mathematical arguments in the manuscript.
+The finite checks include the size-bound counterexample at N = 19.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1222,6 +1241,12 @@ regeneration of all 55 fractions and the gap and finite-strip checks.
 All 303 English and 290 Chinese pages rendered identically.
 The editions had 1033 common labels and 65 references.
 
+A separate checkout of `9904289` passed the two builds, concordance,
+the old selection tests, both modular reconstructions, the area comparisons,
+the rational integral enclosure and the conditional dimension counts.
+All 313 English and 300 Chinese pages rendered identically.
+The editions had 1055 common labels and 65 references.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1399,5 +1424,9 @@ mathematical correctness of a proof.
 独立检出 `11c7e87` 后通过双语编译、对照表、55 个分式重建、空位及有限条带核验。英文 303 页、中文 290 页逐页渲染一致，共有 1033 个标签及 65 条文献。
 
 完整环场部分使用 NumPy。从真空特征值生成的[模 65521 表](data/polar12mod.json)逐字节相同。九阶内整数表取模一致，352 个最高阶及 264 个下一阶值相符。最大 31 乘 12 的开边矩形独立给出 317 项输入，重建的 3102 个分子条目含零项全部一致。快速选项 `--from-table` 从目标表提取输入。另核验了输入数、渐近比值区间、七行条件维数界及 174 个精确系数。面积公式提供其中 38 项输入，此项检验的其余 279 项取自表。见[复算附录](paper/appendices/polar.tex)。
+
+独立检出 `9904289` 后通过双语编译、对照表、原有选取规则测试、两种模重建、面积比较、有理积分包围及条件维数计数。英文 313 页、中文 300 页逐页渲染一致，共有 1055 个标签及 65 条文献。
+
+[零场输入整数计算](paper/appendices/zero.tex)只用标准库，两种方盒算法均在恢复结束后读取参考表。多响应法核验目标阶数 1 至 5，最高一组在 9 乘 9 方盒以 25 项输入恢复了 35 个系数位置。单响应法核验 1 至 3，最高一组使用 1548 阶导数，内部精度 171525 位。另用 46 个已知多项式生成测试输入，只验证固定辅助耦合的整数解码。无限平面误差与 Borel 积分由正文论证。程序还核对 N = 19 的取整反例。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

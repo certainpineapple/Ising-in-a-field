@@ -1276,6 +1276,66 @@
     ],
     "scope": "Finite coefficient transform, explicit area range, 38 supplied inputs through order twelve and its asymptotic limitation. / 有限系数变换、显式面积范围、十二阶内可补入的 38 项及渐近限制。"
   },
+  "286": {
+    "state": "integrated",
+    "targets": [
+      "lem:zero-height",
+      "prop:zero-ambiguity"
+    ],
+    "scope": "Ambiguity under finite field and endpoint constraints, including integer perturbations and explicit anchored examples. / 有限场数据及端点约束下的不唯一性，含整数扰动与显式端点匹配例子。"
+  },
+  "287": {
+    "state": "integrated",
+    "targets": [
+      "thm:zero-borel",
+      "eq:zero-laplace",
+      "prop:zero-error",
+      "eq:zero-fourier"
+    ],
+    "scope": "Borel recovery on the right half-plane with finite derivative, input, integration and Fourier errors. / 右半平面上的 Borel 恢复及导数截断、输入、求积与 Fourier 误差。"
+  },
+  "288": {
+    "state": "integrated",
+    "targets": [
+      "eq:zero-box-ratio",
+      "thm:zero-box",
+      "eq:zero-box-disk",
+      "eq:zero-box"
+    ],
+    "scope": "Planar zero-field moment evaluation and the adjacent plus-box comparison at deep low temperature. / 零场平面图矩计算与深低温相邻全正边界盒的比较。"
+  },
+  "289": {
+    "state": "integrated",
+    "targets": [
+      "lem:zero-height",
+      "eq:zero-point",
+      "thm:zero-single",
+      "eq:zero-integer",
+      "app:zero"
+    ],
+    "scope": "One fixed auxiliary coupling, finite precision per order, integer recovery and a separate decoding-only test. / 一个固定辅助耦合、逐阶有限精度、整数恢复与单列的解码测试。"
+  },
+  "290": {
+    "state": "integrated",
+    "targets": [
+      "lem:zero-area",
+      "thm:zero-moments",
+      "eq:zero-moment-tail",
+      "app:zero"
+    ],
+    "scope": "Order-dependent coupling and a quadratic number of one-sided data, with plus-box and plane bounds. / 随目标阶数选取耦合，使用平方个单侧数据，含全正边界盒及无限平面误差界。"
+  },
+  "291": {
+    "state": "corrected",
+    "targets": [
+      "eq:zero-one-parameters",
+      "thm:zero-one",
+      "eq:zero-one-plane",
+      "eq:zero-one-size",
+      "app:zero"
+    ],
+    "scope": "One high derivative at an order-dependent coupling. Corrected the ceiling estimate without changing the required precision. / 随目标阶数选取耦合的单个高阶导数。修正向上取整估计，精度要求不变。"
+  },
   "299": {
     "state": "integrated",
     "targets": [
