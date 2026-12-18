@@ -311,6 +311,21 @@ the [Frobenius cosine for shared labels](https://github.com/openai/math/blob/mai
 The limits use the critical magnetic amplitude from Camia, Jiang and
 Newman and the boundary comparison proved here.
 
+The [linear signs](paper/sections/shared_sign_codes.tex) use binary
+characters. For parity constraints in discrete integration see
+[Ermon, Gomes, Sabharwal and Selman](https://proceedings.mlr.press/v32/ermon14.html).
+For the [two-layer comparison](paper/sections/plasma.tex) see
+[Dubédat, Theorem 4](https://arxiv.org/pdf/1112.4399#page=23) on plane
+bosonization and [Junnila, Saksman and Webb, Theorems 1.5 and 1.6](https://arxiv.org/pdf/1806.02118#page=9)
+on bounded domains. We obtain the plane normalization from disk
+moments and a switching bound. The uniform boundary comparison uses
+[Duminil-Copin, Hongler and Nolin, Corollary 17](https://arxiv.org/pdf/0912.4253#page=24).
+The numerical estimates that use [Šamaj and Travěnec, equations (42), (45′) and (46)](https://arxiv.org/pdf/cond-mat/0004021#page=16)
+are conditional on their identification with the neutral square pressure.
+See [Bauerschmidt and Webb](https://arxiv.org/pdf/2010.07096#page=10)
+for discussion of infinite-volume inputs. The [pair correction](paper/sections/block_projection.tex)
+uses the critical lattice two-point normalization and GKS.
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -347,6 +362,8 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [圆柱衰减率](paper/sections/cylinder_mass.tex)使用[覆盖章节](paper/sections/covers.tex)中推导的 [Watanabe 二重覆盖展开](https://arxiv.org/pdf/2612.02542#page=31)。内部两点使用 [Ott 的弱混合定理](https://arxiv.org/pdf/1905.12928#page=5)。紧邻固定行的单点使用 Martinelli、Olivieri 和 Schonmann 的方形强混合定理，见 [Anand 和 Jerrum 定理 3.1](https://ems.press/content/serial-article-files/52210#page=8)。轴向渐近见 [Ott 定理 1.3 和第 4 节](https://arxiv.org/pdf/1810.06869#page=2)。场论和有限尺寸数值修正见 [Caselle 和 Hasenbusch](https://arxiv.org/abs/hep-th/0204088v2) 及 [Grinza 和 Rago](https://arxiv.org/abs/cond-mat/0210046v2)。
 
 [随机正场](paper/sections/dilution.tex)及[独立抽样](paper/sections/sparse_angle.tex)可对照 [Caravenna、Sun 和 Zygouras 的式 (3.34) 及定理 3.14](https://fcaraven.github.io/download/papers/csz-final-rev.pdf#page=25)中的零场最近距离界和随机场尺度极限。这里的标记分布包含硬钉正。夹角沿用[共享标签的 Frobenius 夹角](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2206-L2221)，极限使用 Camia、Jiang 和 Newman 给出的临界磁化振幅及本文证明的边界比较。
+
+[共享符号](paper/sections/shared_sign_codes.tex)的奇偶校验背景见 Ermon 等。[双层比较](paper/sections/plasma.tex)的平面玻色化及有界域结果分别参见 Dubédat 与 Junnila 等。这里用圆盘矩与切换估计确定平面归一化，用 Duminil-Copin、Hongler 和 Nolin 的推论 17 处理体积极限。[点对修正](paper/sections/block_projection.tex)用临界两点归一化和 GKS。套用 Šamaj 与 Travěnec 公式的估值取决于中性方盒压强的认同，无限体积输入的讨论见 Bauerschmidt 与 Webb。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

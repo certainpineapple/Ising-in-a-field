@@ -1,0 +1,194 @@
+\section{\bi{Sharing signs of the field across sites}{不同格点共用外场符号}}\label{sec:sign-codes}
+\bi{Use square boxes with free boundary, or square tori,
+$K,H>0$, $v=\tanh H$, and $N$ sites.
+With $C_G(S)=\langle\sigma_S\rangle_{G,0}$ set}
+{取自由边界正方盒或正方环面，$K,H>0$，$v=\tanh H$，点数为 $N$。记 $C_G(S)=\langle\sigma_S\rangle_{G,0}$，置}
+\[
+ w_S=v^{|S|}C_G(S),\quad D=\sum_S w_S,\quad
+ W=\sum_S w_S^2,
+\]
+\[
+ f=\lim_N N^{-1}\log D
+    =p(K,H)-p(K,0)-\log\cosh H.
+\]
+\bi{For $0<w<1$ define the normalized two-layer pressure}
+{对 $0<w<1$ 定义归一化双层压强}
+\begin{equation}\label{eq:bilayer-pressure}
+ g_K(w)=\lim_N\frac1N\log\sum_S w^{|S|}C_G(S)^2,
+ \qquad g=g_K(v^2)=\lim_N N^{-1}\log W.
+\end{equation}
+\bi{To see existence insert $\prod_x(1+w\sigma_x\tau_x)$
+in two independent zero-field copies. Its expansion gives the
+sum. With $J=\atanh w$ this is the partition function of the
+coupled layers divided by $Z_G(K,0)^2\cosh^N J$. The usual
+block comparison applies, since cutting a planar bond in
+each layer changes the log of each of the coupled and
+uncoupled partition functions by at most $2K$.}
+{为说明存在性，在两个独立零场副本中插入 $\prod_x(1+w\sigma_x\tau_x)$，展开即得此和。取 $J=\atanh w$，它等于层间耦合为 $J$ 的配分函数除以 $Z_G(K,0)^2\cosh^N J$。分块比较适用，因为在两层中各切一条对应的平面键，使耦合和未耦合配分函数的对数各改变至多 $2K$。}
+
+\bi{Let $A$ be a binary $r$ by $N$ matrix. For $b\in\mathbb F_2^r$
+take the local field to be $\eta_x H$ with
+$\eta_x=(-1)^{(A^{\mathsf T}b)_x}$. Put $U=2^r$.
+Average over the labels before taking the logarithm.
+Expanding in the spin products, each term carries character
+$(-1)^{b\cdot AS}$, where $S$ also denotes its incidence
+vector. Hence}
+{设 $A$ 为 $r$ 行 $N$ 列的二元矩阵。对 $b\in\mathbb F_2^r$，取局部场为 $\eta_x H$，其中 $\eta_x=(-1)^{(A^{\mathsf T}b)_x}$。置 $U=2^r$。先对标签平均再取对数。按自旋乘积展开后，各项带有特征标 $(-1)^{b\cdot AS}$，其中 $S$ 也表示它的指示向量。故}
+\begin{equation}\label{eq:code-character}
+ D_A=\frac{U^{-1}\sum_b Z_G(K,\eta H)}
+                 {Z_G(K,0)\cosh^N H}
+            =\sum_{AS=0}w_S .
+\end{equation}
+\bi{This remains true for deficient rank since the sum keeps
+all labels. For parity constraints in discrete integration
+see \cite{Ermon}. Here every kernel contains the empty set
+and the constrained sum has nonnegative terms.}
+{降秩时求和仍保留所有标签，故恒等式不变。离散积分中的奇偶校验约束见文献\cite{Ermon}。这里每个核均含空集，且约束和各项非负。}
+
+\begin{theorem}\label{thm:code-window}
+\bi{Let the entries of $A$ be independent fair bits.
+Use $\langle\cdot\rangle_A$ for expectation under the joint
+spin and label Boltzmann law and $m_x$ for the mean in the
+unmodified uniform field. Put $\lambda_N=D/(D+U-1)$.
+With probability at least $1-e^{-cN}$, simultaneously at all
+sites and with constants uniform in $r$, for large $N$,}
+{令 $A$ 各元为独立公平比特。以 $\langle\cdot\rangle_A$ 表示自旋和标签联合玻尔兹曼分布下的平均，$m_x$ 表示原均匀场中的均值。置 $\lambda_N=D/(D+U-1)$。对大 $N$，至少以 $1-e^{-cN}$ 的概率，对所有位置同时有下式，常数关于 $r$ 一致，}
+\begin{align}
+ \frac{U D_A}{D+U-1}&=1+O(e^{-cN}),\notag\\
+ \langle\sigma_x\rangle_A&=\lambda_N m_x+O(e^{-cN}),\notag\\
+ \langle\eta_x\sigma_x\rangle_A&=\lambda_N m_x+
+                         (1-\lambda_N)v+O(e^{-cN}).
+ \label{eq:code-window}
+\end{align}
+\bi{For any sequence with $r\log 2/N\to R$, almost surely}
+{当 $r\log 2/N\to R$ 时，几乎必然有}
+\begin{equation}\label{eq:code-pressure}
+ \lim_N\frac1N\log\left(U^{-1}\sum_b Z_G(K,\eta H)\right)
+       =p(K,0)+\log\cosh H+\max(f-R,0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{For each nonempty $S$ the inclusion indicator has mean
+$1/U$. Distinct nonzero binary vectors are linearly independent
+in pairs, so the indicators are pairwise independent. Thus
+for deterministic coefficients $c_S$, writing
+$X=U\sum_{AS=0}c_S$,}
+{每个非空 $S$ 的入选指示量均值为 $1/U$。不同的非零二元向量两两线性无关，故入选事件两两独立。对确定系数 $c_S$，写 $X=U\sum_{AS=0}c_S$，则}
+\begin{equation}\label{eq:code-variance}
+ \E X=\sum_S c_S+(U-1)c_\varnothing,\qquad
+ \Var X=(U-1)\sum_{S\ne\varnothing}c_S^2.
+\end{equation}
+\bi{For the three unnormalized observables the coefficient
+lists are respectively}
+{三个未归一化读数的系数列分别为}
+\[
+ w_S,\qquad
+ v^{|S|}C_G(S\triangle\{x\}),\qquad
+ v^{|S\triangle\{x\}|}C_G(S).
+\]
+\bi{The second insertion toggles the spin source.
+The third toggles both source and sign character, after
+which the set is renamed. Their empty coefficients are
+$1,0,v$ and their sums are $D,Dm_x,Dm_x$.
+Each squared norm is at most $v^{-2}W$ by toggling back.
+After division of $X$ by $D+U-1$, its variance is at most
+$v^{-2}W/(4D)$ by $(D+U-1)^2\ge4D(U-1)$.}
+{第二项插入使自旋源切换。第三项同时切换源与符号特征标，再将集合重新命名。三列的空集系数为 $1,0,v$，总和为 $D,Dm_x,Dm_x$。将集合切换回来可见各列范数平方至多为 $v^{-2}W$。由 $(D+U-1)^2\ge4D(U-1)$，将 $X$ 除以 $D+U-1$ 后方差至多为 $v^{-2}W/(4D)$。}
+
+\bi{To bound this ratio write $D(z)=\sum_S z^{|S|}C_G(S)$.
+Since $0\le C_G(S)\le1$, $W\le D(v^2)$. Omitting the field
+at $x$ only, denote its mean by $m_x^{(-x)}(z)$ when the
+other fields are $\atanh z$. Differentiating each factor
+and applying GKS to just one nearest neighbor gives}
+{为估计此比值，写 $D(z)=\sum_S z^{|S|}C_G(S)$。由 $0\le C_G(S)\le1$ 有 $W\le D(v^2)$。只去掉 $x$ 的场，其余场为 $\atanh z$ 时记该点均值为 $m_x^{(-x)}(z)$。逐个因子求导，并用 GKS 只保留一个近邻得}
+\[
+ \frac1N\partial_z\log D(z)=\frac1N\sum_x
+   \frac{m_x^{(-x)}(z)}{1+z m_x^{(-x)}(z)}
+     \ge\frac{z\tanh K}{1+z}.
+\]
+\bi{Integration shows that $W/D$ is exponentially small and}
+{积分说明 $W/D$ 指数小，并有}
+\begin{equation}\label{eq:code-gap}
+ f-g\ge(\tanh K)\int_{v^2}^v\frac z{1+z}\dd z>0 .
+\end{equation}
+\bi{Chebyshev's inequality at threshold $e^{-cN}$ with $c$
+less than one quarter of the displayed lower bound, followed
+by a union bound over $2N+1$ variables, gives simultaneous
+concentration. Divide by the concentrated first quantity to
+obtain \eqref{eq:code-window}. The failure probabilities are
+summable, so almost surely eventually
+$\log D_A=\log(D+U-1)-\log U+O(e^{-cN})$.
+Since $\max(D,U)\le D+U-1\le2\max(D,U)$, this proves
+\eqref{eq:code-pressure}.}
+{取 $c$ 小于上述下界的四分之一，在阈值 $e^{-cN}$ 处用 Chebyshev 不等式，再对 $2N+1$ 个变量取并集界，得到同时集中。除以集中的第一项即得式\eqref{eq:code-window}。失败概率可和，故几乎必然最终有 $\log D_A=\log(D+U-1)-\log U+O(e^{-cN})$。由 $\max(D,U)\le D+U-1\le2\max(D,U)$ 得式\eqref{eq:code-pressure}。}
+\end{proof}
+
+\bi{For any deterministic $A$, $UD_A\ge D$ from $b=0$ and
+$UD_A\ge U$ from the empty source. The random construction
+therefore attains the smallest possible limiting pressure
+among such linear choices. Without division by $U$ the limit
+is $\max\{p(K,H),p(K,0)+\log\cosh H+R\}$. Below $R=f$ the two
+means approach their finite-box uniform-field counterparts.
+Above it they approach zero and $v$ respectively. In the
+window $r\log2-\log D\to s$ the weight tends to $(1+e^s)^{-1}$.
+The centering uses the actual finite-box logarithm.}
+{任给确定矩阵 $A$，由 $b=0$ 得 $UD_A\ge D$，由空源得 $UD_A\ge U$。故随机构造达到此类线性方案可取的最小极限压强。若不除以 $U$，极限为 $\max\{p(K,H),p(K,0)+\log\cosh H+R\}$。当 $R<f$，两种均值都趋近于有限盒均匀场的均值。当 $R>f$，它们分别趋于零和 $v$。在 $r\log2-\log D\to s$ 的窗口内，权重趋于 $(1+e^s)^{-1}$。窗口定位使用实际的有限盒对数。}
+
+\subsection{\bi{Separating the empty source}{单独处理空源}}
+\begin{proposition}\label{prop:code-entropy}
+\bi{Set}
+{令}
+\[
+ \widehat D=1+U\!\sum_{\substack{AS=0\\S\ne\varnothing}}w_S,
+ \qquad \widehat Y_x=U\sum_{AS=0}v^{|S|}C_G(S\triangle\{x\}).
+\]
+\bi{They are nonnegative unbiased estimators of $D,Dm_x$.
+For $r\log2/N\to R>0$, the log relative variance divided by
+$N$ converges for both estimators to $R-R_2$, where}
+{它们是 $D,Dm_x$ 的非负无偏估计。若 $r\log2/N\to R>0$，两个估计的相对方差取对数除以 $N$ 均趋于 $R-R_2$，其中}
+\begin{align}
+ R_2&=2f-g\in(f,\log2],\notag\\
+ R_2&\ge\tfrac12\log(1+v^2\tanh K)
+           +(\tanh K)\int_{v^2}^v\frac z{1+z}\dd z .
+ \label{eq:code-entropy}
+\end{align}
+\end{proposition}
+\begin{proof}
+\bi{Take alternating edges of a path visiting every site
+once. Of these $\lfloor N/2\rfloor$ disjoint edges, any $k$
+give a distinct source set with correlation at least
+$(\tanh K)^k$ by GKS. Thus}
+{取一条遍历各点恰一次的路径，隔边选取 $\lfloor N/2\rfloor$ 条不交边。从中任取 $k$ 条得到互异的源集，关联由 GKS 至少为 $(\tanh K)^k$。故}
+\[
+ D\ge(1+v^2\tanh K)^{\lfloor N/2\rfloor},\qquad
+ W\ge(1+v^4\tanh^2 K)^{\lfloor N/2\rfloor}.
+\]
+\bi{In particular $g>0$. By \eqref{eq:code-variance} the
+means have the stated values and
+$\Var(\widehat D/D)=(U-1)(W-1)/D^2$. For the second estimator
+the empty coefficient vanishes, and its squared coefficient
+sum lies between $v^2 W$ and $v^{-2} W$ by changing variables
+$S\mapsto S\triangle\{x\}$. Also $v\le m_x\le1$.
+Taking logarithms proves both rates uniformly in $x$.
+Equation~\eqref{eq:code-gap} gives the strict inequality
+and the explicit lower bound. Finally $D^2\le2^N W$ by
+Cauchy--Schwarz.}
+{特别地 $g>0$。由式\eqref{eq:code-variance}得所列均值和 $\Var(\widehat D/D)=(U-1)(W-1)/D^2$。第二个估计的空集系数为零，作变量替换 $S\mapsto S\triangle\{x\}$，其系数平方和介于 $v^2W$ 与 $v^{-2}W$ 之间。又有 $v\le m_x\le1$。取对数即得两种速率，对 $x$ 一致。式\eqref{eq:code-gap}给出严格不等式及显式下界。最后由 Cauchy--Schwarz 不等式有 $D^2\le2^N W$。}
+\end{proof}
+
+\bi{In particular $R_2$ is the limiting order-two
+{\LatinNames Rényi} entropy per site of the source law $w_S/D$,
+since the sum of squared probabilities is $W/D^2$.
+Below this rate, Chebyshev and a union bound give exponentially
+small relative errors in all estimates with exponentially high
+probability. Taking ratios thus recovers the finite-box means
+with the same type of accuracy. Above this rate the variance
+diverges, which alone gives no typical error estimate.
+Enumerating the kernel requires $1+(2^N-1)/U$ sets on average
+by the inclusion probabilities. In a free box each correlation
+can be evaluated by the planar determinant in
+Section~\ref{sec:tilted-moments}. For a fixed rate strictly
+between zero and the explicit lower bound the expected count
+remains exponential in area, whereas a row transfer method
+on a square costs only exponentially in the side length.}
+{因此 $R_2$ 是源分布 $w_S/D$ 的每点二阶 {\LatinNames Rényi} 熵极限，因为概率平方和为 $W/D^2$。低于此速率时，Chebyshev 不等式和并集界保证除去指数小的概率，所有估计的相对误差均指数小。取比值得到同类精度的有限盒均值。超过此速率时方差发散，仅凭这一点无法确定典型误差。由入选概率，枚举核平均需要 $1+(2^N-1)/U$ 个集合。自由方盒中每个关联可用第\ref{sec:tilted-moments}节的平面行列式计算。当固定速率严格介于零和显式下界之间时，平均计数仍随面积指数增长。正方形上的行转移方法只需随边长指数增长的计算量。}

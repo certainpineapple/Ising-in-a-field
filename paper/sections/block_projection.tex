@@ -1,0 +1,237 @@
+\section{\bi{Strict improvement by pair constraints}{用点对约束严格改进振幅界}}\label{sec:block-projection}
+\bi{Retain $D,f,v$ from Section~\ref{sec:sign-codes}. On the
+subsets of a finite graph with $N$ vertices put}
+{沿用第\ref{sec:sign-codes}节的 $D,f,v$。在含 $N$ 个顶点的有限图的子集上置}
+\[
+ \mu(S)=v^{|S|}C_G(S)/D,\qquad
+ \nu(S)=z^{|S|}/(1+z)^N,\qquad z>0 .
+\]
+\bi{Sampling $S$ from $\nu$ and dividing its unnormalized
+source weight by $\nu(S)$ estimates $D$ without bias.
+The second moment divided by $D^2$ is the reciprocal squared
+cosine in \eqref{eq:gas-angle}. We bound its growth by
+retaining conditional inequalities on disjoint blocks.}
+{从 $\nu$ 抽取 $S$，将其未归一化的源权除以 $\nu(S)$，即得 $D$ 的无偏估计。二阶矩除以 $D^2$ 是式\eqref{eq:gas-angle}中夹角余弦平方的倒数。下文保留不交块上的条件不等式以估计其增长。}
+
+\begin{proposition}\label{prop:block-projection}
+\bi{On each of a collection of disjoint blocks $B$ take
+a real function $r_B$ of $S\cap B$ satisfying}
+{取若干不交块 $B$，在各块上取 $S\cap B$ 的实函数 $r_B$，满足}
+\[
+ \mathbb E_\mu[r_B\mid S\setminus B]\ge0\quad(\mu\text{-a.s.}),
+ \qquad \mathbb E_\nu r_B<0 .
+\]
+\bi{Then $d_B=(\mathbb E_\nu r_B)^2/\mathbb E_\nu r_B^2$
+belongs to $(0,1)$ and}
+{则 $d_B=(\mathbb E_\nu r_B)^2/\mathbb E_\nu r_B^2$ 属于 $(0,1)$，且}
+\begin{equation}\label{eq:block-loss}
+ \frac{(1+z)^N\sum_S(v^2/z)^{|S|} C_G(S)^2}{D^2}
+ =\sum_S\frac{\mu(S)^2}{\nu(S)}
+ \ge\prod_B(1-d_B)^{-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{The identity follows by substitution. A constant negative
+function would violate the conditional inequality, so strict
+Cauchy--Schwarz gives $d_B<1$ since $\nu$ has full support.
+For an exterior $O$ of positive $\mu$ probability let
+$h=\mu(\cdot\mid O)/\nu_B$ be its conditional density on $B$.
+In $L^2(\nu_B)$ take $u=1-r_B\mathbb E_\nu r_B/\mathbb E_\nu r_B^2$.
+Then $\|u\|^2=1-d_B$ and $\langle u,h\rangle\ge1$.
+Consequently $\|h\|^2\ge(1-d_B)^{-1}$. Sum first on $B$
+to write the middle sum as the sum of
+$\mu_{\rm out}(O)^2\|h\|^2/\nu_{\rm out}(O)$, with zero
+contribution from null exteriors. Marginalizing $B$ preserves
+each remaining conditional constraint by iterated expectation
+and preserves the product reference law. Iteration gives the
+claim since the residual density has mean one and squared
+norm at least one.}
+{直接代入得等式。常负函数违反条件不等式，且 $\nu$ 有全支撑，故严格 Cauchy--Schwarz 给出 $d_B<1$。固定有正 $\mu$ 概率的外部构型 $O$，令 $h=\mu(\cdot\mid O)/\nu_B$ 为块上条件密度。在 $L^2(\nu_B)$ 中取 $u=1-r_B\mathbb E_\nu r_B/\mathbb E_\nu r_B^2$，则 $\|u\|^2=1-d_B$ 且 $\langle u,h\rangle\ge1$，因此 $\|h\|^2\ge(1-d_B)^{-1}$。先在 $B$ 上求和，将中间的和写成 $\mu_{\rm out}(O)^2\|h\|^2/\nu_{\rm out}(O)$ 对外部的和，零概率外部贡献为零。消去 $B$ 后，由条件期望的塔式法则，其余条件约束保持，参照分布仍为乘积。迭代后剩余密度的均值为一，平方范数至少为一，结论得证。}
+\end{proof}
+
+\subsection{\bi{Pair insertion and the one-bond bound}{点对插入与单键界}}
+\bi{For $i,j\in B$, $i\ne j$, take}
+{对 $i,j\in B$ 且 $i\ne j$，置}
+\[
+ r_{ij}=\ind_{\{i,j\}\subseteq S}
+    - w_{ij}\ind_{S\cap\{i,j\}=\varnothing},
+ \qquad 0\le w_{ij}\le v^2 C_G(\{i,j\}).
+\]
+\bi{For each fixed configuration $O$ off that pair,
+$C_G(O\cup\{i,j\})\ge C_G(O)C_G(\{i,j\})$ by GKS.
+Multiplying by $v^{|O|+2}$ proves the conditional inequality
+for $r_{ij}$. Average over the remaining variables of $B$
+and take any $r_B=\sum_{i<j\in B} b_{ij}r_{ij}$ with
+$b_{ij}\ge0$. Pairs may intersect. Independence under $\nu$
+gives, for distinct $i,j,k$,}
+{对点对以外的每个固定构型 $O$，GKS 给出 $C_G(O\cup\{i,j\})\ge C_G(O)C_G(\{i,j\})$。乘以 $v^{|O|+2}$ 即得 $r_{ij}$ 的条件不等式。对 $B$ 中剩余变量平均，可取任意 $r_B=\sum_{i<j\in B} b_{ij}r_{ij}$，其中 $b_{ij}\ge0$。点对允许相交。由 $\nu$ 下的独立性，对互异的 $i,j,k$ 有}
+\begin{equation}\label{eq:block-pair}
+ \begin{aligned}
+ \kappa_B&=-\mathbb E_\nu r_B=\frac{\sum_{i<j}b_{ij}(w_{ij}-z^2)}{(1+z)^2},\\
+ \mathbb E_\nu r_{ij}^2&=\frac{z^2+w_{ij}^2}{(1+z)^2},\\
+ \operatorname{Cov}_\nu(r_{ij},r_{ik})
+    &=\frac{z(z+w_{ij})(z+w_{ik})}{(1+z)^4}.
+ \end{aligned}
+\end{equation}
+\bi{Indeed the two nonzero cases for a pair have probabilities
+$z^2/(1+z)^2$ and $1/(1+z)^2$. Given occupancy at $i$, the
+two terms sharing $i$ are independent. The respective changes
+in their means are $(z+w_{ij})/(1+z)$ and $(z+w_{ik})/(1+z)$,
+whose product times $z/(1+z)^2$ gives the covariance.
+Disjoint pairs have zero covariance. If $\kappa_B>0$, a block
+with variance $s_B^2$ therefore contributes
+$-\log(1-d_B)=\log(1+\kappa_B^2/s_B^2)$.}
+{一对上可能非零的两种情形分别有概率 $z^2/(1+z)^2$ 和 $1/(1+z)^2$。给定 $i$ 是否被占，两项条件独立。两项的条件均值分别变化 $(z+w_{ij})/(1+z)$ 和 $(z+w_{ik})/(1+z)$，相乘再乘 $z/(1+z)^2$ 得协方差。不交点对的协方差为零。若 $\kappa_B>0$，记方差为 $s_B^2$，每块贡献 $-\log(1-d_B)=\log(1+\kappa_B^2/s_B^2)$。}
+
+\begin{corollary}\label{cor:block-bond}
+\bi{On the isotropic square lattice, with $t_K=\tanh K$,}
+{对各向同性正方晶格，取 $t_K=\tanh K$，有}
+\begin{equation}\label{eq:block-bond}
+ \begin{aligned}
+ p(K,H)&\le \frac{p(2K,0)+\log(2\cosh 2H)}{2}
+                  +\tfrac14\log(1-d),\\
+ d&=\frac{(t_K-v^2)_+^2}{(1+v^2)^2(1+t_K^2)}.
+ \end{aligned}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{Tile even tori by dimers. By comparison with an isolated
+bond, $w_{ij}=v^2 t_K$ is allowed. For $z=v^2$, each block
+has $d_B=(w_{ij}-z^2)^2/[(1+z)^2(z^2+w_{ij}^2)]=d$ when
+$w_{ij}>z^2$. Otherwise omit the block. At the endpoint
+$v^2/z=1$, summing the squared correlations gives
+$2^N Z_G(2K,0)/Z_G(K,0)^2$, since the sum over $S$ of
+$\sigma_S\tau_S$ is $\prod_i(1+\sigma_i\tau_i)=2^N\ind_{\sigma=\tau}$.
+Substitute $D=Z_G(K,H)/(Z_G(K,0)\cosh^N H)$ in
+\eqref{eq:block-loss}. Use $(1+v^2)\cosh^2 H=\cosh 2H$
+and $N/2$ dimers, and take the pressure limit.}
+{用二聚体平铺偶边长环面。与单独一条键比较可取 $w_{ij}=v^2 t_K$。令 $z=v^2$，若 $w_{ij}>z^2$，则每块有 $d_B=(w_{ij}-z^2)^2/[(1+z)^2(z^2+w_{ij}^2)]=d$。否则略去此块。在端点 $v^2/z=1$，关联平方的和为 $2^N Z_G(2K,0)/Z_G(K,0)^2$，因为 $\sigma_S\tau_S$ 对 $S$ 求和为 $\prod_i(1+\sigma_i\tau_i)=2^N\ind_{\sigma=\tau}$。将 $D=Z_G(K,H)/(Z_G(K,0)\cosh^N H)$ 代入式\eqref{eq:block-loss}，利用 $(1+v^2)\cosh^2 H=\cosh 2H$ 及二聚体数 $N/2$，再取压强极限。}
+\end{proof}
+
+\bi{At $K=H=(\log 2)/2$ we have $d=9/250$. This lowers
+the right side from about $1.15353130$ to $1.14436530$.
+The strip interval near $1.07833912$ leaves considerable
+room for improvement. See Appendix~\ref{app:sign-codes}.}
+{在 $K=H=(\log 2)/2$ 时有 $d=9/250$，右端从约 $1.15353130$ 降至 $1.14436530$。与 $1.07833912$ 附近的条带区间相比，仍有较大的改进余地。见附录\ref{app:sign-codes}。}
+
+\subsection{\bi{Blocks at critical magnetic scale}{临界磁场尺度的分块}}
+\bi{For $c>0$, $R=(A/c^2)^4$ and $l\ge R$, use
+$B=[0,l]^2$ and define}
+{对 $c>0$、$R=(A/c^2)^4$ 和 $l\ge R$，取 $B=[0,l]^2$，定义}
+\begin{equation}\label{eq:block-integrals}
+ \begin{aligned}
+ I_s&=\frac{\pi l^2 R^{2-s}}{2-s}
+        -\frac{4l R^{3-s}}{3-s}+\frac{R^{4-s}}{4-s}\quad(0\le s<2),\\
+ J&=\frac{A^2}{c^2}I_{1/2}-2A I_{1/4}+c^2 I_0,\qquad
+ Q=\frac{A}{c^2}I_{1/4}-I_0,\qquad T=\pi R^2/7,\\
+ \mathcal D(c,l)&=\frac1{l^2}\log\left(1+\frac{J^2}{J+2c^3TQ}\right).
+ \end{aligned}
+\end{equation}
+\begin{theorem}\label{thm:block-critical}
+\bi{For all these parameters,}
+{对上述所有参数，}
+\begin{equation}\label{eq:block-critical}
+ \frac{15}8 B_*\le c+\Pi c^{-8/7}-\mathcal D(c,l),
+ \qquad \mathcal D(c,l)>0 .
+\end{equation}
+\bi{In particular $B_*<(8\Pi/7)^{7/15}$. With independent
+sampling at odds $z=c v^{16/15}$, the log relative second
+moment per site in the thermodynamic limit is bounded below
+by $(\mathcal D(c,l)+o(1))v^{16/15}$ as $v\downarrow0$.}
+{特别地，$B_*<(8\Pi/7)^{7/15}$。若按入选与未选的概率比 $z=c v^{16/15}$ 独立取样，热力学极限下相对二阶矩的对数除以点数在 $v\downarrow0$ 时至少为 $(\mathcal D(c,l)+o(1))v^{16/15}$。}
+\end{theorem}
+\begin{proof}
+\bi{At criticality put $\delta=v^{8/15}$, $\alpha=\delta^2$,
+$z=c\alpha$. Tile a torus of appropriate size by blocks of side
+$n=\lfloor l/\delta\rfloor$, with $v$ fixed and sufficiently
+small. In each block use every unordered pair once, with}
+{在临界点置 $\delta=v^{8/15}$、$\alpha=\delta^2$、$z=c\alpha$。固定充分小的 $v$，用边长 $n=\lfloor l/\delta\rfloor$ 的块平铺相应大小的环面。各块中每个无序点对使用一次，取}
+\[
+ w_{ij}=v^2 C_G(\{i,j\}),\qquad b_{ij}=b(\delta |i-j|),
+ \qquad b(r)=(A r^{-1/4}/c^2-1)_+ .
+\]
+\bi{Use Euclidean distance inside a block. Take the torus
+limit first. The zero-field measures converge locally to
+the plane law by uniqueness at $K_c$ (the plus and minus
+states agree by vanishing spontaneous magnetization and
+monotone comparison). This suffices for all finitely many
+pairs at fixed $v$. Now let $v\downarrow0$. For $r=\delta|i-j|$
+bounded away from zero, \eqref{eq:critical-spin-input} gives
+$w_{ij}/\alpha^2=A r^{-1/4}+o(1)$ uniformly, since
+$v^2=\delta^{15/4}$. For all pairs $w_{ij}/\alpha^2\le
+C r^{-1/4}$, and $w_{ij}/z\le v^2/z\to0$.}
+{块内用欧氏距离。先取环面极限。由 $K_c$ 处的唯一性，零场分布局部收敛到平面分布。这里自发磁化为零，由单调比较正负边界态相同。固定 $v$ 后块内点对有限，局部收敛已足够。再令 $v\downarrow0$。因 $v^2=\delta^{15/4}$，当 $r=\delta|i-j|$ 与零保持正距离时，由式\eqref{eq:critical-spin-input}一致有 $w_{ij}/\alpha^2=A r^{-1/4}+o(1)$。对所有点对有 $w_{ij}/\alpha^2\le C r^{-1/4}$，且 $w_{ij}/z\le v^2/z\to0$。}
+
+\bi{The displacement integral for a pair satisfies}
+{点对的相对位移积分满足}
+\[
+ \frac12\int_{B^2}\ind_{|x-y|\le R}|x-y|^{-s}\dd x\dd y
+   =\int_0^R(\pi l^2-4lr+r^2)r^{1-s}\dd r=I_s .
+\]
+\bi{Indeed the overlap area is $(l-|u_1|)(l-|u_2|)$
+at displacement $u$ in the disk. The angular integrals
+of $1$, $|\cos|+|\sin|$ and $|\cos\sin|$ are $2\pi,8,2$.
+Since $b$ vanishes beyond $R$, expansion of its first two
+powers gives}
+{事实上，圆盘内位移 $u$ 对应的重叠面积为 $(l-|u_1|)(l-|u_2|)$。对 $1$、$|\cos|+|\sin|$ 和 $|\cos\sin|$ 作角向积分分别得 $2\pi,8,2$。因 $b$ 在 $R$ 以外为零，展开其一次和二次幂得}
+\[
+ \tfrac12\int_{B^2}b(|x-y|)\dd x\dd y=Q,\qquad
+ \tfrac{c^2}2\int_{B^2}b(|x-y|)^2\dd x\dd y=J>0 .
+\]
+\bi{Both integrands are positive on a set of positive measure.
+Also $\int_{\R^2}b(|y|)\dd y=2\pi R^2(4/7-1/2)=T$.}
+{两个被积函数在正测度集上均为正。另有 $\int_{\R^2}b(|y|)\dd y=2\pi R^2(4/7-1/2)=T$。}
+
+\bi{Write $B_\delta$ for a lattice block after the volume
+limit. In \eqref{eq:block-pair} the limiting integrand for
+$\kappa_{B_\delta}$ is $b(r)(A r^{-1/4}-c^2)=c^2 b(r)^2$,
+with area factor $\alpha$ per site. For the variance of one
+pair, the second moment divided by $\alpha^2$ tends to $c^2$
+uniformly and the squared mean divided by $\alpha^2$ vanishes,
+by $w_{ij}/z=o(1)$. The covariance divided by $\alpha^3$
+tends uniformly to $c^3$. The cross terms use ordered triples
+$(i,j,k)$ with common endpoint $i$, counting the two orders
+of the other endpoints. Therefore}
+{以 $B_\delta$ 表示取体积极限后的一个格点块。式\eqref{eq:block-pair}中 $\kappa_{B_\delta}$ 的极限被积函数为 $b(r)(A r^{-1/4}-c^2)=c^2 b(r)^2$，每个点的面积因子为 $\alpha$。单对方差中，二阶矩除以 $\alpha^2$ 一致趋于 $c^2$，均值平方除以 $\alpha^2$ 趋零，这是因为 $w_{ij}/z=o(1)$。协方差除以 $\alpha^3$ 一致趋于 $c^3$。交叉项用共端点 $i$ 的有序三元组 $(i,j,k)$，将另外两点的两种次序都计入。因此}
+\begin{equation}\label{eq:block-limit}
+ \begin{aligned}
+ \kappa_{B_\delta}&\longrightarrow J,\\
+ s_{B_\delta}^2&\longrightarrow
+ J+c^3\int_B\left(\int_B b(|x-y|)\dd y\right)^2\dd x
+ \le J+2c^3TQ .
+ \end{aligned}
+\end{equation}
+\bi{For the last inequality bound one inner integral by $T$.
+For convergence, the annulus with lattice radii $k,k+1$
+contains at most $C(k+1)$ points by surrounding them with
+unit cells. Hence for $0\le s<2$ the sum of $\alpha r^{-s}$
+over $0<r\le\eta$ from any fixed site is at most
+$C_s\eta^{2-s}$. This handles the pair singularity with
+$s=1/2$, and each of the two separate displacement factors
+with $s=1/4$ for triples. Away from these collisions the
+integrands are bounded, and further coincidence diagonals
+have zero measure. Ordinary Riemann sums there and then
+$\eta\downarrow0$ prove \eqref{eq:block-limit}.}
+{末式用 $T$ 控制其中一个内积分。为说明收敛，用单位格元包围格点，得到格点半径 $k,k+1$ 之间的环带至多含 $C(k+1)$ 个点。故对 $0\le s<2$，从任一固定格点出发，$\alpha r^{-s}$ 在 $0<r\le\eta$ 上的和至多为 $C_s\eta^{2-s}$。对单对奇性用 $s=1/2$，三元组的两个独立位移因子各用 $s=1/4$。避开这些碰撞后被积函数有界，其他重合对角集为零测集。在该区域取通常 Riemann 和后再令 $\eta\downarrow0$，即得式\eqref{eq:block-limit}。}
+
+\bi{Thus for small fixed $v$ the mean constraint is strict
+for sufficiently large tori. Take logs in \eqref{eq:block-loss}
+and divide by the volume. As $z>v^2$ in this regime, the
+limiting left side is $\log(1+z)+g(v^2/z)-2f$. The right
+side becomes $n^{-2}\log(1+\kappa_{B_\delta}^2/s_{B_\delta}^2)$.
+Divide by $\alpha$ and let $v\downarrow0$. Since
+$n^2\alpha\to l^2$, the lower limit on the right is at
+least $\mathcal D(c,l)$, proving the sampling bound.
+The left side converges after division to
+$c+\Pi c^{-8/7}-(15/8)B_*$ as in \eqref{eq:gas-angle}.
+This proves \eqref{eq:block-critical}. Set $c=c_0$ and
+use $\mathcal D(c_0,l)>0$ to obtain strictness.}
+{因此对固定的充分小的 $v$，在充分大的环面上，$r_B$ 在 $\nu$ 下的均值严格为负。式\eqref{eq:block-loss}取对数并除以体积。此时 $z>v^2$，左端极限为 $\log(1+z)+g(v^2/z)-2f$。右端变为 $n^{-2}\log(1+\kappa_{B_\delta}^2/s_{B_\delta}^2)$。除以 $\alpha$，令 $v\downarrow0$。因 $n^2\alpha\to l^2$，右端下极限至少为 $\mathcal D(c,l)$，这就证明了抽样界。与式\eqref{eq:gas-angle}同理，左端相除后趋于 $c+\Pi c^{-8/7}-(15/8)B_*$，得到式\eqref{eq:block-critical}。取 $c=c_0$ 并用 $\mathcal D(c_0,l)>0$，即得严格不等号。}
+\end{proof}
+
+\bi{At $c=1.048$, $l=2.9$, the gain is approximately
+$0.00209592$. With the additional hypothesis
+\eqref{eq:gas-hypothesis}, the upper expression for $B_*$
+then evaluates to about $1.06051051$. Only the gain can be
+evaluated here independently of that hypothesis.}
+{取 $c=1.048$、$l=2.9$ 时，改进量约为 $0.00209592$。另加假设\eqref{eq:gas-hypothesis}，所得 $B_*$ 上界表达式约为 $1.06051051$。这里仅改进量的计算独立于该假设。}

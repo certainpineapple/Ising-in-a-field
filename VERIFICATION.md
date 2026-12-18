@@ -1411,6 +1411,35 @@ contains eight numerical plane rows. Their two constructions of
 the moments were compared at relative tolerance 1e-12 and the
 stored rows replayed at absolute tolerance 1e-11.
 
+## Shared signs, gas pressure and pair projection
+
+```sh
+python scripts/test_shared_sign_codes.py
+python scripts/test_block_projection.py
+python scripts/shared_sign_codes.py
+python scripts/block_projection.py
+python scripts/check_sign_codes.py
+```
+
+All four tests passed. With three coupling and field choices and one
+or two binary rows the first test compares the three means and
+variances with the formulas at relative tolerance 1e-11. Seven matrices
+per choice are also checked by direct sign summation at absolute
+tolerance 1e-11. A second test sums two independent spin layers.
+The remaining tests compare the block moments and conditional sums by
+enumeration and the radial integrals by quadrature to within 1e-24.
+
+The [integer calculation](paper/appendices/sign_codes.tex) includes all
+4096 two-row matrices on six sites. The three full arrays agree with
+the floating-point evaluation to absolute tolerance 1e-12. The
+[report](output/checks/sign_codes.json) also contains rational endpoints
+for the one-bond estimate and the width-ten strip comparison. It checks
+the quadrature results against the two intervals for the right sides.
+The separate numerical comparison displays 18 significant digits for
+the projection gain. Entries using the soliton mass require the
+[additional plasma hypothesis](DEPENDENCIES.md). The default command
+checks all stored fields for equality. Use `--write` to regenerate.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1674,6 +1703,11 @@ the two three-test suites, the three example programs and the
 plane kernel report. The 1404 labels and 98 references agreed.
 All 434 English and 417 Chinese page renderings matched.
 
+A separate clone at `8f81bae` passed both builds, the concordance,
+four dilution and sampling tests, both examples and the thinning report.
+Both editions shared 1425 labels and 99 references. The 442 English and
+424 Chinese pages rendered identically to the committed copies.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1915,5 +1949,9 @@ mathematical correctness of a proof.
 独立检出 `177bec1` 后，双语编译、对照表、两套各三项测试、三个示例程序及平面核报告复算通过。两版 1404 个标签、98 条文献相符。英文 434 页和中文 417 页逐页渲染一致。
 
 [稀释场的四项测试](paper/appendices/thinning.tex)通过。环面上用步长 1e-5 的中心差分比较四个偏导数，并检查 27 组参数的不等式。平面上核对三种温度和四种抽样概率设置，另对四个分散位置的 16 个子集枚举。[报告](output/checks/thinning.json)逐一比较三种强度下的精确磁化分数和压强区间。八组平面二阶矩用两种算法按 1e-12 相对容差比较，重算时对存档值按 1e-11 绝对容差比较。
+
+独立检出 `8f81bae` 后，双语编译、对照表、稀释与抽样的四项测试、两份示例和稀释报告复算通过。两版 1425 个标签、99 条文献相符。英文 442 页和中文 424 页逐页渲染一致。
+
+[共享符号与分块投影](paper/appendices/sign_codes.tex)的四项测试通过。三组参数分别取一行和两行矩阵，用 1e-11 相对容差比较均值和方差，每种设置另取七个矩阵直接求和，用 1e-11 绝对容差比较。其余测试核对双层求和、块内条件约束与径向积分。[复算报告](output/checks/sign_codes.json)按整数枚举六点上的 4096 个两行矩阵，三个数组与浮点计算的差均在 1e-12 内。单键上界和宽十条带用有理区间，孤子质量相关数值依赖[另加的假设](DEPENDENCIES.md)。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

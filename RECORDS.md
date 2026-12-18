@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 155 |
+| Derivation in manuscript / 已收入推导 | 158 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 137 |
+| Pending treatment / 待整理 | 134 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -41,9 +41,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 016 | 一般实外场下圆柱压强和磁化误差的衰减率 | Derivation in manuscript / 已收入推导 | [thm:cylinder-mass](paper/sections/cylinder_mass.tex#L18) [lem:cylinder-aspect](paper/sections/cylinder_mass.tex#L113) [lem:cylinder-slow](paper/sections/cylinder_mass.tex#L182) [lem:cylinder-deletion](paper/sections/cylinder_mass.tex#L320) [eq:cylinder-F](paper/sections/cylinder_mass.tex#L432) Fixed-field exponential rates on cylinders, three-width ratio, semiconcavity and bounds by the one-sided mass derivatives. / 固定场下的圆柱指数率、三宽比值、半凹性与质量单侧导数界。 |
 | 017 | 把均匀外场集中到随机格点的代价 | Derivation in manuscript / 已收入推导 | [thm:dilution](paper/sections/dilution.tex#L37) [lem:pin-derivatives](paper/sections/dilution.tex#L67) [lem:pin-fluctuation](paper/sections/dilution.tex#L169) [eq:pin-tilt](paper/sections/dilution.tex#L264) Independent thinning with soft or hard positive marks, quenched comparison and the leading critical losses uniform in mark strength. / 独立随机软场或硬钉正的淬火比较和关于强度一致的临界损失首项。 |
 | 018 | 临界弱场中独立保留位置的最优夹角 | Derivation in manuscript / 已收入推导 | [thm:sparse-angle](paper/sections/sparse_angle.tex#L38) [eq:sparse-orthogonal](paper/sections/sparse_angle.tex#L82) [lem:sparse-nearest](paper/sections/sparse_angle.tex#L99) [eq:sparse-typical](paper/sections/sparse_angle.tex#L110) Optimal limiting squared cosine at a sparse independent budget, common fluctuation, ratio limit and obstruction at fixed field. / 独立稀疏抽样的最优极限余弦平方、共同涨落、比值极限和固定场限制。 |
-| 019 | 共享外场符号后的压强转折与方差界 | Pending treatment / 待整理 |   |
-| 020 | 双层临界压强与中性库仑气体给出的磁化振幅界 | Pending treatment / 待整理 |   |
-| 021 | 成对插入的局部约束使压强的夹角界严格收紧 | Pending treatment / 待整理 |   |
+| 019 | 共享外场符号后的压强转折与方差界 | Derivation in manuscript / 已收入推导 | [eq:bilayer-pressure](paper/sections/shared_sign_codes.tex#L16) [thm:code-window](paper/sections/shared_sign_codes.tex#L48) [eq:code-variance](paper/sections/shared_sign_codes.tex#L77) [prop:code-entropy](paper/sections/shared_sign_codes.tex#L138) [app:sign-codes](paper/appendices/sign_codes.tex#L1) Linear field signs, the finite-volume crossover, and a second-moment threshold after removing the empty source. / 线性共享场符号、有限体积转折窗口及单列空源后的二阶矩阈值。 |
+| 020 | 双层临界压强与中性库仑气体给出的磁化振幅界 | Derivation in manuscript / 已收入推导 | [thm:plasma](paper/sections/plasma.tex#L21) [lem:plane-spin-limit](paper/sections/plasma.tex#L40) [lem:gas-box](paper/sections/plasma.tex#L107) [lem:gas-circuit](paper/sections/plasma.tex#L172) [cor:gas-overlap](paper/sections/plasma.tex#L326) [eq:gas-hypothesis](paper/sections/plasma.tex#L352) [app:sign-codes](paper/appendices/sign_codes.tex#L1) Neutral gas limit in thermodynamic order, amplitude inequality and a separate conditional plasma formula. / 热力学极限在先的中性气体极限、振幅不等式及另列的条件性等离子体公式。 |
+| 021 | 成对插入的局部约束使压强的夹角界严格收紧 | Derivation in manuscript / 已收入推导 | [prop:block-projection](paper/sections/block_projection.tex#L16) [cor:block-bond](paper/sections/block_projection.tex#L86) [thm:block-critical](paper/sections/block_projection.tex#L130) [eq:block-limit](paper/sections/block_projection.tex#L196) [app:sign-codes](paper/appendices/sign_codes.tex#L1) Conditional block projection, explicit dimer bound, strict critical improvement and its dependence on the gas pressure. / 条件分块投影、显式二聚体界、临界振幅界的严格改进及其对气体压强的依赖。 |
 | 022 | 用四层实旋转实现外场配分函数，逐条消去共享符号 | Pending treatment / 待整理 |   |
 | 023 | 均匀非零场压强的旋转积分与逐尺度修正 | Pending treatment / 待整理 |   |
 | 024 | 一般外场的独立链展开、局部最优性与首次绕行项 | Pending treatment / 待整理 |   |

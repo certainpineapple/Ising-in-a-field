@@ -179,6 +179,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   outputs and an optimal squared cosine at a sparse budget.
   The [finite checks](paper/appendices/thinning.tex) distinguish the
   torus average from local fields on the plane.
+- [Shared field signs](paper/sections/shared_sign_codes.tex) give one
+  threshold for the pressure and another for the relative variance.
+  The [neutral gas](paper/sections/plasma.tex) determines the weak
+  coupling limit of two critical layers. [Pair constraints](paper/sections/block_projection.tex)
+  strictly improve the resulting magnetic amplitude inequality.
+  The [calculation](paper/appendices/sign_codes.tex) separates the
+  conditional plasma estimate from rational lattice bounds.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -392,6 +399,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [零场平面核](paper/sections/plane_kernel.tex)给出有限方盒内局部加场的展开系数，[两个方向共用一个符号](paper/sections/sign_projection.tex)选出所需子式。均匀有场时，[圆柱比较](paper/sections/cylinder_mass.tex)将压强、磁化误差与轴向逆关联长度联系起来。[计算附录](paper/appendices/plane_kernel.tex)说明了数值迭代可见的自旋谱隙。
 
 [随机正场](paper/sections/dilution.tex)包括软场和硬钉正，临界比较给出逐个样本归一化后的损失首项。[独立抽样外场位置](paper/sections/sparse_angle.tex)给出临界尺度下两个输出的共同涨落及稀疏预算下的最优余弦平方。[有限核验](paper/appendices/thinning.tex)区分环面平均和全平面局部场。
+
+[共享外场符号](paper/sections/shared_sign_codes.tex)给出压强和相对方差的两个阈值。[中性气体](paper/sections/plasma.tex)确定临界双层的弱耦合极限。[点对约束](paper/sections/block_projection.tex)严格改进由此得到的磁化振幅不等式。[计算附录](paper/appendices/sign_codes.tex)将依赖场论公式的估值与晶格有理界分列。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

@@ -191,6 +191,41 @@
     ],
     "scope": "Optimal limiting squared cosine at a sparse independent budget, common fluctuation, ratio limit and obstruction at fixed field. / 独立稀疏抽样的最优极限余弦平方、共同涨落、比值极限和固定场限制。"
   },
+  "19": {
+    "state": "integrated",
+    "targets": [
+      "eq:bilayer-pressure",
+      "thm:code-window",
+      "eq:code-variance",
+      "prop:code-entropy",
+      "app:sign-codes"
+    ],
+    "scope": "Linear field signs, the finite-volume crossover, and a second-moment threshold after removing the empty source. / 线性共享场符号、有限体积转折窗口及单列空源后的二阶矩阈值。"
+  },
+  "20": {
+    "state": "integrated",
+    "targets": [
+      "thm:plasma",
+      "lem:plane-spin-limit",
+      "lem:gas-box",
+      "lem:gas-circuit",
+      "cor:gas-overlap",
+      "eq:gas-hypothesis",
+      "app:sign-codes"
+    ],
+    "scope": "Neutral gas limit in thermodynamic order, amplitude inequality and a separate conditional plasma formula. / 热力学极限在先的中性气体极限、振幅不等式及另列的条件性等离子体公式。"
+  },
+  "21": {
+    "state": "integrated",
+    "targets": [
+      "prop:block-projection",
+      "cor:block-bond",
+      "thm:block-critical",
+      "eq:block-limit",
+      "app:sign-codes"
+    ],
+    "scope": "Conditional block projection, explicit dimer bound, strict critical improvement and its dependence on the gas pressure. / 条件分块投影、显式二聚体界、临界振幅界的严格改进及其对气体压强的依赖。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

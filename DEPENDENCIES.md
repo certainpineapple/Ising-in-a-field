@@ -7,12 +7,13 @@ The mathematical inputs themselves are stated in the manuscript.
 
 | Source | What can be used now | What still needs a proof or a check |
 | --- | --- | --- |
+| 020, 021 | [Two-layer limit and overlap](paper/sections/plasma.tex), [strict amplitude inequality in terms of the neutral pressure](paper/sections/block_projection.tex) and [rational pressure example](paper/appendices/sign_codes.tex) | The mass and fugacity formulas must be justified for this neutral square, activity and pressure normalization to turn the numerical estimates near 1.06153 and 1.06051 into bounds. The [unconditional interval](paper/sections/amplitude_bounds.tex) is unchanged. |
 | 244 | [Explicit estimates with logarithmic factors](paper/sections/thermal.tex), including mixed derivatives and a uniform bound for dilution | Removing logarithms requires uniform conditional bond means, summable short-range differences of bond covariances and the lower logarithmic term in the zero-field torus specific heat. The final subsection proves the implication from these three estimates. Their derivations in 049, 051 and 052 remain under review. |
 | 245 | [Uniform table error, one critical column and the orders of the two worst truncation errors](paper/sections/critical_table.tex) | The full transition profile and the constants in the two maxima require the locally uniform real two-parameter magnetization limit. The last subsection states the hypothesis and proves its consequences. The relevant part of 056 remains under review. |
 
 The [component estimates](paper/sections/components.tex) use the explicit magnetic
-envelope and the real critical asymptotic. They do not use either conditional
-strengthening. The estimates bound omission of large first components, assuming
+envelope and the real critical asymptotic. They are independent of the conditional
+claims in this table. The estimates bound omission of large first components, assuming
 exact evaluation of the remaining ratios.
 
 ## Corrections and scope
@@ -52,10 +53,11 @@ exact evaluation of the remaining ratios.
 
 | 编号 | 已可使用的部分 | 尚需核对的输入及影响 |
 | --- | --- | --- |
+| 020、021 | [双层极限与重叠](paper/sections/plasma.tex)、[用中性气体压强表示的严格振幅不等式](paper/sections/block_projection.tex)及[有理压强示例](paper/appendices/sign_codes.tex) | 质量与活度公式对本文中性方盒、活度和压强归一化的适用性待证。约 1.06153 和 1.06051 的估值依赖此条件。[无条件区间](paper/sections/amplitude_bounds.tex)保持不变。 |
 | 244 | [含对数因子的显式估计](paper/sections/thermal.tex)，含混合导数及独立稀释的一致界 | 去掉对数需一致的条件键能均值界、近距离键能协方差差值的可求和估计和零场环面比热的对数下界。末节只证明从这三项条件到所述加强的推论。049、051、052 中的输入推导待核对。 |
 | 245 | [表格一致误差、单个临界列和两种最坏截断误差的量级](paper/sections/critical_table.tex) | 完整过渡函数和两个极值常数需实轴磁化的双参数局部一致极限。末节列明假设并证明相应推论。056 中的相关部分待核对。 |
 
-[连通分量估计](paper/sections/components.tex)只使用显式磁化包络及实轴临界渐近，不依赖两项条件性加强。该估计只控制舍去首次大分量的误差，保留项中的删点比仍按精确值计算。
+[连通分量估计](paper/sections/components.tex)只使用显式磁化包络及实轴临界渐近，不依赖表中所列条件性结论。该估计只控制舍去首次大分量的误差，保留项中的删点比仍按精确值计算。
 
 291 在估计大小时遗漏了向上取整的影响。N = 19 时实际值 39 超过 22 + 4 log₂ N。[修订证明](paper/sections/zero_one.tex)改用 23 + 4 log₂ N，导数阶数、温度和所需精度均不变。程序单独检查了反例。
 
