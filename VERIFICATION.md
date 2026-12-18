@@ -1175,6 +1175,53 @@ settings are given in the [proof chapter](paper/sections/four_anchors.tex).
 The uniform errors in the [next chapter](paper/sections/uniform_field.tex)
 are analytic estimates, with separate bounds for quadrature and truncation.
 
+## Pressure and magnetization at several fields
+
+Run from the repository root with assertions enabled. The following checks
+need only the Python standard library.
+
+~~~sh
+python -B scripts/anchor_table.py
+python -B scripts/fixed_field_comparison.py --rebuild
+python -B scripts/measure_certificate.py
+python -B scripts/measure_witness.py
+python -B scripts/moment_witness.py
+python -B scripts/test_measure_certificate.py
+python -B scripts/check_field_constraints.py
+~~~
+
+The first two commands regenerated both tables and checked equality of all
+entries with the [stored inputs](data/field_constraints). The pressure
+at zero and all 15 rows of each table agreed. The two sets of rectangles
+intersect at every auxiliary field. The signed kernel bounds and the four
+finite-sign witnesses passed. All nine unit tests passed. The [report](output/checks/field_constraints.json)
+gives exact rational offsets, lower bounds, width ratios and the
+outward endpoint data. The final command also checks the printed
+[table source](paper/appendices/field_rows.tex). Its `--write` option
+regenerates the report and that table.
+
+The [moment verifier](scripts/moment_witness.py) proposes a right inverse
+using 80-digit decimal elimination. It verifies the residual and the
+existence of positive corrected weights by rational inequalities. The
+23 exact equations and all-field sign test are explained in the
+[proof](paper/sections/moment_witness.tex). The signs took 27, 17, 15
+and 28 final intervals for the four measures. The comparison constrains
+the specified class of measures. Realization as a spin law is not assumed.
+
+Optional numerical comparisons were also run.
+
+~~~sh
+python -B scripts/moment_witness.py --numpy
+python -B scripts/check_field_constraints.py --numpy
+python -B scripts/reproduce_field_search.py
+~~~
+
+The NumPy pseudoinverse gives the same displayed bounds. Using NumPy
+1.26.4 and HiGHS 1.16.1 via highspy reproduced both multiplier files
+and both witness files after JSON serialization. Other solver builds
+can propose different candidates. The stored data checks and the
+continuous inequalities are independent of LP optimality.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1391,6 +1438,11 @@ and the six pairs of width bounds. The concordance and the 1199 labels
 and 77 references passed. The 362 English and 348 Chinese pages rendered
 identically to the committed versions.
 
+A separate checkout of `c8a7be0` passed the concordance, compilation,
+four-mass tests and width examples. Both editions had 1215 matching
+labels and 78 matching references. All 368 English and 353 Chinese
+pages rendered identically to the published files.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1596,5 +1648,9 @@ mathematical correctness of a proof.
 另行检出 `7f4c572` 后，双语编译、对照表、1199 个标签及 77 条文献比对、两端温度展开命令和六组宽度上界检验均通过。英文 362 页、中文 348 页逐页渲染与提交版本一致。
 
 四个边界原子的三项测试通过。用有理数核对分解和端点比，以独立的 52 项求和包围虚场递推值。十阶的四组计算见[证明章节](paper/sections/four_anchors.tex)。[全域误差](paper/sections/uniform_field.tex)为解析估计，已分别处理求积与截断。
+
+独立检出 `c8a7be0` 后，对照表、编译、四点测试与区间算例通过。两版 1215 个标签及 78 条文献相符，英文 368 页、中文 353 页逐页渲染与提交版相同。
+
+跨场计算的两个输入表均从头重算，零场和各 15 行完全一致。九项测试通过。八组核不等式在连续支撑上核验。四份精确矩见证的凹性检验分别用了 27、17、15、28 个末段。默认核验只依赖 Python 标准库。可选的 NumPy 伪逆复现了相同区间，NumPy 1.26.4 和 HiGHS 1.16.1 的独立搜索复现了两份乘子和两份见证的 JSON 数据。[算术报告](output/checks/field_constraints.json)和[证明](paper/sections/moment_witness.tex)列出比较范围。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

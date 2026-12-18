@@ -60,6 +60,18 @@
     ],
     "scope": "Four exact masses on the spectral curve, pressure interpolation, fixed-temperature case and denominator restriction. / 谱曲线上的四个精确质量、压强插值、固定温度情形与分母限制。"
   },
+  "34": {
+    "state": "integrated",
+    "targets": [
+      "prop:measure-kernels",
+      "prop:measure-dual",
+      "thm:measure-example",
+      "prop:measure-finite",
+      "app:measure-table",
+      "app:measure-check"
+    ],
+    "scope": "Joint pressure and magnetization enclosures, auxiliary tables, continuous kernel certification and finite-sign relaxation. / 压强与磁化联合界、辅助表、连续核的核验和有限符号放宽。"
+  },
   "35": {
     "state": "integrated",
     "targets": [
@@ -73,6 +85,18 @@
       "eq:uniform-simple"
     ],
     "scope": "Ordered covariance estimate, bounds uniform in coupling and field, finite quadrature error and pointwise comparison. / 有序相协方差估计、耦合和场的一致误差界、有限求积误差与逐点比较。"
+  },
+  "36": {
+    "state": "integrated",
+    "targets": [
+      "def:moment-class",
+      "lem:moment-true",
+      "thm:moment-separation",
+      "lem:moment-correction",
+      "lem:moment-concave",
+      "app:measure-check"
+    ],
+    "scope": "Four positive measures satisfying the exact moments, both log constraints and global concavity. The width comparison applies to this information class. / 四份正测度满足精确矩、两个对数约束及全域凹性。宽度比较限于指定的信息类。"
   },
   "48": {
     "state": "integrated",

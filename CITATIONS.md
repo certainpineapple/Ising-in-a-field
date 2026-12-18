@@ -206,7 +206,19 @@ uses the ordered-phase covariance sum. For comparison,
 [Camia, Garban and Newman, Theorem 1.1](https://arxiv.org/pdf/1205.6612#page=2)
 bounds the magnetization at the critical coupling.
 
+For the [shared-measure bounds](paper/sections/shared_measure.tex) see
+[Baker](https://doi.org/10.1103/PhysRevLett.20.990) and the
+[discussion of the magnetization representation](https://www.math.utah.edu/~golden/resources/pubs/golden_cbt_1997.pdf#page=2).
+[Cho and Sun](https://arxiv.org/abs/2309.01016) impose probability bounds
+and Markov chain invariance in a hierarchy for the lattice Ising model.
+The [separation theorem](paper/sections/moment_witness.tex) here concerns
+a particular class of probability measures on the zero set. It does not
+bound what could follow from adding spin identities.
+
 ## 中文说明
+
+[跨场约束](paper/sections/shared_measure.tex)所用磁化表示的背景见 Baker 及上方链接。
+Cho 与 Sun 的方法施加概率界与马尔可夫链不变性。[宽度分离定理](paper/sections/moment_witness.tex)针对指定的零点测度约束，加入自旋恒等式后可推到何种精度仍未确定。
 
 [四点计算](paper/sections/four_anchors.tex)的虚场公式与排除正权链表示时相同。
 [全域逼近](paper/sections/uniform_field.tex)使用有序相协方差总和。

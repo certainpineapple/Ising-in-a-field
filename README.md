@@ -124,6 +124,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   values and the pressure at an imaginary field. The [uniform error proof](paper/sections/uniform_field.tex)
   controls the full interval widths even if both field and temperature
   vary with the truncation order.
+- [Constraints shared across fields](paper/sections/shared_measure.tex) give
+  intervals at K = 0.44 and h = 0.01. [Four measures](paper/sections/moment_witness.tex)
+  prove a lower bound on the width required by one specified set of
+  fixed-temperature data. The [input tables and witnesses](data/field_constraints),
+  [arithmetic proof](paper/appendices/field_data.tex) and
+  [comparison report](output/checks/field_constraints.json) make the distinction
+  between these two statements explicit.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -316,6 +323,10 @@ obstructions. The project does not claim a closed-form solution of the general f
 
 [四个边界原子](paper/sections/four_anchors.tex)同时使用两个零场温度及纯虚场的可解值。
 [一致截断界](paper/sections/uniform_field.tex)允许温度和外场随截断阶数一起变化。
+
+[跨场约束](paper/sections/shared_measure.tex)给出 K = 0.44、h = 0.01 的压强与磁化区间。
+[四份测度](paper/sections/moment_witness.tex)则证明，覆盖一组指定固定温度数据所容许的全部测度需要多宽的区间。
+详见[输入与见证](data/field_constraints)、[算术证明](paper/appendices/field_data.tex)和[对照报告](output/checks/field_constraints.json)。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 
