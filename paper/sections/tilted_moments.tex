@@ -1,0 +1,277 @@
+\section{\bi{Reconstruction from zero-field spin moments}{用零场自旋矩重建磁化与压强增量}}\label{sec:tilted-moments}
+\bi{Let $N=(2R+1)^2$, $S=\sum_{v\in Q_R}\sigma_v$, and take
+expectations at zero field in the free square. For a nonnegative
+integer $d$ define}
+{令 $N=(2R+1)^2$、$S=\sum_{v\in Q_R}\sigma_v$，在自由方盒零场下取期望。对非负整数 $d$ 定义}
+\[
+ Z_d(s)=\sum_{j=0}^d\frac{s^j}{j!}\langle S^j\rangle_0,\quad
+ Y_d(s)=\sum_{j=0}^d\frac{s^j}{j!}\langle\sigma_0 S^j\rangle_0,\quad
+ A_d(s)=\frac{Y_d(s)}{Z_d(s)} .
+\]
+\begin{theorem}\label{thm:tilted-moments}
+\bi{For $K,s>0$, choose any auxiliary integer radius $a\ge0$,
+$u=M_a(2s)$ and $\epsilon=2^{-d-1}\exp(Nsu)$.
+When $\epsilon<1$,}
+{给定 $K,s>0$，任取辅助整数半径 $a\ge0$，令 $u=M_a(2s)$ 和 $\epsilon=2^{-d-1}\exp(Nsu)$。若 $\epsilon<1$，则}
+\begin{equation}\label{eq:zero-truncation}
+ |M(K,s)-A_d(s)|\le P_R e^{-F_R(s)}
+                  +\frac{2u\epsilon}{1-\epsilon}.
+\end{equation}
+\bi{At $K_c$, for all sufficiently small $s>0$ and all $L\ge4$,
+$R=\lfloor Ls^{-8/15}\rfloor$ and a choice
+$d\le C(1+L^2)$ give error at most $Cs^{1/15}e^{-cL}$.
+Only correlations of order at most $d+1$ enter the ratio.}
+{在 $K_c$，对所有充分小的 $s>0$ 和所有 $L\ge4$，取 $R=\lfloor Ls^{-8/15}\rfloor$，可选 $d\le C(1+L^2)$ 使误差至多为 $Cs^{1/15}e^{-cL}$。该比值只用到至多 $d+1$ 点关联。}
+\end{theorem}
+\begin{proof}
+\bi{All coefficients are nonnegative by GKS, with repeated
+indices reduced using $\sigma_v^2=1$. Exponential tilting gives
+$A_\infty(s)=m_R^{\rm f}(s)$. At any field up to $2s$ every
+site mean in the free square is bounded by the plane mean
+at $2s$ by GKS, and then by $u$ by pinning and GHS as in
+Theorem~\ref{thm:screen}. Thus $a$ may exceed $R$.
+Integrate $\partial_s\log Z_\infty(s)=\langle S\rangle_s$
+from $s$ to $2s$. It follows that}
+{由 GKS 各系数非负，重复指标按 $\sigma_v^2=1$ 消去。指数加权得 $A_\infty(s)=m_R^{\rm f}(s)$。在不超过 $2s$ 的非负场下，由 GKS，自由方盒各点均值均以 $2s$ 场下的平面均值为上界。再如定理\ref{thm:screen}施加正边界并用 GHS 得上界 $u$，故 $a$ 可超过 $R$。从 $s$ 至 $2s$ 积分 $\partial_s\log Z_\infty(s)=\langle S\rangle_s$，得到}
+\begin{align*}
+ Z_\infty(s)-Z_d(s)&\le 2^{-d-1}Z_\infty(2s)
+                              \le \epsilon Z_\infty(s),\\
+ Y_\infty(s)-Y_d(s)&\le 2^{-d-1}Y_\infty(2s)
+                              \le u\epsilon Z_\infty(s).
+\end{align*}
+\bi{Subtract the ratios over the common denominator $Z_d(s)$
+by writing the numerator as
+$Y_\infty-Y_d-A_\infty(Z_\infty-Z_d)$.
+Since $Z_d\ge(1-\epsilon)Z_\infty$, the second error term follows.
+The first comes from \eqref{eq:screen}.
+At criticality take $a=\lfloor s^{-8/15}\rfloor$.
+By \eqref{eq:screen-PQ} one has $u\le Cs^{1/15}$, so $Nsu\le C'L^2$.
+Take the least $d\ge0$ with $(d+1)\log 2\ge Nsu+L$
+to make $\epsilon\le e^{-L}$. Bound the boundary contribution
+by \eqref{eq:screen-critical}. For any fixed $K,s>0$ one can
+also use $u=1$ and \eqref{eq:screen}, increasing $R$ first and
+then $d$ to attain any prescribed accuracy.}
+{两比值之差以 $Z_d(s)$ 为分母时，分子为 $Y_\infty-Y_d-A_\infty(Z_\infty-Z_d)$。由 $Z_d\ge(1-\epsilon)Z_\infty$ 得第二项误差。第一项来自式\eqref{eq:screen}。临界时取 $a=\lfloor s^{-8/15}\rfloor$，由式\eqref{eq:screen-PQ}得 $u\le Cs^{1/15}$，故 $Nsu\le C'L^2$。取满足 $(d+1)\log 2\ge Nsu+L$ 的最小非负整数 $d$，使 $\epsilon\le e^{-L}$。边界项由式\eqref{eq:screen-critical}控制。对任意固定 $K,s>0$ 亦可取 $u=1$ 并用式\eqref{eq:screen}，先增加 $R$ 再增加 $d$，达到任意给定精度。}
+\end{proof}
+
+\bi{For completeness let $w_e=\tanh K_e>0$ on a finite
+connected planar graph and $\mathcal L(w)=\sum_{\partial F=0}
+\prod_{e\in F}w_e$. For an even source set $D$ take a symmetric
+difference $P'$ of paths pairing its points. In the expansion
+of $\prod_e(1+w_e\sigma_i\sigma_j)$ spin summation keeps
+precisely the sets of boundary $D$ when $\sigma_D$ is inserted.
+These are $P'\triangle F$ with $\partial F=0$, so}
+{为完整起见，在有限连通平面图上令 $w_e=\tanh K_e>0$，$\mathcal L(w)=\sum_{\partial F=0}\prod_{e\in F}w_e$。给定偶数源集 $D$，将各点配对连接，取这些路径的对称差 $P'$。在 $\prod_e(1+w_e\sigma_i\sigma_j)$ 展开中，插入 $\sigma_D$ 后对自旋求和恰好保留边界为 $D$ 的边集。它们即 $\partial F=0$ 时的 $P'\triangle F$，故}
+\[
+ \langle\sigma_D\rangle_0=
+ \left(\prod_{e\in P'} w_e\right)\frac{\mathcal L(w')}{\mathcal L(w)},
+ \qquad
+ w'_e=\begin{cases}1/w_e&e\in P',\\w_e&e\notin P'.\end{cases}
+\]
+\bi{The planar Kac--Ward determinant gives $\mathcal L^2$
+by \cite[Theorem 4.1]{AizenmanWarzel}. Its polynomial identity
+extends to the reciprocal weights and the square root is positive.
+For $P_a$ connect the boundary spins through the outer face to
+one extra spin, merging parallel bonds by adding couplings.
+Its zero-field correlation with the center equals the plus mean
+by conditioning on the extra spin. The order bound leaves the
+sum over positions in $S^j$, which can require up to $N^j$
+ordered terms.}
+{平面 Kac--Ward 行列式由文献\cite[定理 4.1]{AizenmanWarzel}给出 $\mathcal L^2$，多项式恒等式可延伸至倒数权，取正平方根即可。计算 $P_a$ 时从外面将边界自旋连到同一额外自旋，平行键的耦合相加。给定额外自旋的符号可知，它与中心的零场关联就是正边界均值。阶数界仍留下 $S^j$ 中的位置求和，按有序组展开时有 $N^j$ 项。}
+
+\subsection{\bi{Pressure by positive quadrature}{用正权求积计算压强}}
+\begin{proposition}\label{prop:zero-pressure}
+\bi{For $j\ge1$ take the $j$-point Gauss--Legendre rule
+on each $[2^{-l}H,2^{1-l}H]$, $1\le l\le j$.
+Let $w_i,s_i$ be all weights and nodes, and $\widehat m_i$
+have errors at most $\eta_i$ relative to $M(K,s_i)$ in absolute
+value. Then}
+{对 $j\ge1$，在各区间 $[2^{-l}H,2^{1-l}H]$，$1\le l\le j$，采用 $j$ 点 Gauss--Legendre 求积。汇总各权重和节点记为 $w_i,s_i$，以 $\widehat m_i$ 近似 $M(K,s_i)$，绝对误差至多为 $\eta_i$。则}
+\begin{align}
+ &\left|p(K,H)-p(K,0)-\sum_i w_i\widehat m_i\right|\notag\\
+ &\hspace{9mm}\le H M(K,H)\big[2^{-j}+18(4/9)^j\big]
+                +\sum_i w_i\eta_i .\label{eq:zero-pressure}
+\end{align}
+\bi{At $K_c$, for sufficiently small $H>0$ and $L\ge4$,
+$j=\lceil L\rceil$ with Theorem~\ref{thm:tilted-moments} at
+each node gives error at most $C H^{16/15}e^{-cL}$.}
+{在 $K_c$，当 $H>0$ 充分小且 $L\ge4$ 时，取 $j=\lceil L\rceil$，在各节点应用定理\ref{thm:tilted-moments}，误差至多为 $C H^{16/15}e^{-cL}$。}
+\end{proposition}
+\begin{proof}
+\bi{On a finite torus let $m$ denote its mean. By
+Lemma~\ref{lem:disk} and spin reversal all roots $\zeta$
+in $X=e^{-2s}$ have modulus one. Logarithmic differentiation
+expresses $m$ as the average of $(\zeta+X)/(\zeta-X)$.
+Thus $m$ maps the right half-plane into itself. At the
+midpoint $x>0$ of a panel, apply Schwarz's lemma using the
+maps $(s-x)/(s+x)$ and $(m(s)-m(x))/(m(s)+m(x))$ to the disk.
+If $|s-x|\le x/2$ the first modulus is at most $1/3$, hence
+$|m(s)|\le2m(x)\le3m(H)$. The panel half-length is $x/3$.
+By Cauchy's bounds the Taylor tail from degree $2j$ on the
+panel has modulus at most $9m(H)(2/3)^{2j}$.}
+{在有限环面上记均值为 $m$。由引理\ref{lem:disk}及自旋翻转，变量 $X=e^{-2s}$ 的根 $\zeta$ 均在单位圆。对数求导将 $m$ 写成 $(\zeta+X)/(\zeta-X)$ 的平均，故 $m$ 将右半平面映到自身。以积分小区间的中点 $x>0$ 为基点，用 $(s-x)/(s+x)$ 和 $(m(s)-m(x))/(m(s)+m(x))$ 映入单位圆盘，再用 Schwarz 引理。当 $|s-x|\le x/2$ 时前者模至多为 $1/3$，故 $|m(s)|\le2m(x)\le3m(H)$。小区间半长为 $x/3$，由 Cauchy 估计，从 $2j$ 次起的 Taylor 余项在小区间上至多为 $9m(H)(2/3)^{2j}$。}
+
+\bi{The degree $j$ orthogonal polynomial has $j$ simple interior
+zeros since otherwise multiplying by the product of its sign-change
+factors contradicts orthogonality. Interpolate at the zeros and
+integrate. Division by the orthogonal polynomial shows exactness
+through degree $2j-1$. Applying this to each squared Lagrange
+basis polynomial gives positive weights, summing to panel length.
+Hence integration and quadrature each cost at most the tail
+bound times this length. The omitted interval costs at most
+$2^{-j}Hm(H)$ by monotonicity. Pass to the plane in the finite
+pressure difference and the finitely many means, and add the
+node errors. One may replace $M(K,H)$ by $M_a(H)$. The critical
+claim follows from the total weight at most $H$ and
+Proposition~\ref{prop:transverse-critical}. The zero-field
+baseline is given in \eqref{eq:onsager}.}
+{若 $j$ 次正交多项式没有 $j$ 个单内部零点，乘以其所有变号因子的乘积即与正交性矛盾。在零点插值后积分。由带余除法和正交性，求积对至多 $2j-1$ 次多项式精确。对各 Lagrange 基多项式的平方使用精确性得到正权，权重和为小区间长度。因此积分与求积各产生至多为余项界乘区间长的误差。由单调性，未覆盖区间误差至多为 $2^{-j}Hm(H)$。对有限压强差及有限个均值取平面极限，加入节点误差。可用 $M_a(H)$ 代替 $M(K,H)$。再由总权重至多为 $H$ 和命题\ref{prop:transverse-critical}即得临界结论。零场基准见式\eqref{eq:onsager}。}
+\end{proof}
+
+\subsection{\bi{A continuum integral for the critical amplitude}{临界振幅的连续积分}}
+\bi{Write $B_*=\gamma A_c$ as in Corollary~\ref{cor:transverse-amplitude}.
+Use $\mathcal C_0=1$, $\mathcal C_{2k+1}=0$, and for $2k$
+distinct points of the plane put}
+{按推论\ref{cor:transverse-amplitude}记 $B_*=\gamma A_c$。置 $\mathcal C_0=1$、$\mathcal C_{2k+1}=0$，对平面上 $2k$ 个互异点置}
+\begin{equation}\label{eq:moment-plane-spin}
+ \mathcal C_{2k}(x_1,\ldots,x_{2k})=
+ A^k\left(2^{-k}\!
+ \sum_{\substack{\epsilon_i=\pm1\\\sum_i\epsilon_i=0}}
+ \prod_{i<j}|x_i-x_j|^{\epsilon_i\epsilon_j/2}\right)^{1/2}.
+\end{equation}
+\bi{In the following integrals diagonals have zero measure.
+For $D=[-L,L]^2$ let}
+{下列积分中重合点集为零测集。对 $D=[-L,L]^2$，令}
+\begin{align}
+ Z(L)&=\sum_{j\ge0}\frac1{j!}
+ \int_{D^j}\mathcal C_j(x_1,\dots,x_j)\prod_i\dd^2x_i,\notag\\
+ Y(L)&=\sum_{j\ge0}\frac1{j!}
+ \int_{D^j}\mathcal C_{j+1}(0,x_1,\dots,x_j)\prod_i\dd^2x_i .
+ \label{eq:moment-continuum}
+\end{align}
+
+\begin{theorem}\label{thm:moment-continuum}
+\bi{The series converge for all $L>0$, $Y(L)/Z(L)$ increases
+weakly to $B_*$, and}
+{对所有 $L>0$，两级数收敛，$Y(L)/Z(L)$ 非降趋于 $B_*$，且}
+\begin{equation}\label{eq:moment-screen}
+ 0\le B_*-\frac{Y(L)}{Z(L)}\le P L^{-1/8} e^{-E_L}.
+\end{equation}
+\bi{For $L\ge4$ define}
+{对 $L\ge4$ 置}
+\[
+ U=\inf_{0<t\le1}\{Pt^{-1/8}+2Qt^{7/4}\},\qquad
+ \epsilon=2^{-d-1}\exp(4L^2U).
+\]
+\bi{If $\epsilon<1$, stopping both series after $j=d$ changes
+the ratio by at most $2U\epsilon/(1-\epsilon)$.}
+{若 $\epsilon<1$，两级数均保留至 $j=d$，所得比值变化至多为 $2U\epsilon/(1-\epsilon)$。}
+\end{theorem}
+\begin{proof}
+\bi{Use lattice spacing $\delta=H^{8/15}$ in a disk of radius
+$T>4L+4$ with plus boundary, bulk coupling $K_c$ and field
+$H=\delta^{15/8}$ only at the sites in $D$. Let $m_{D,T}^\delta$
+denote the origin mean. Set $R=\lfloor L/\delta\rfloor$,
+$a=\lfloor T/(2\delta)\rfloor$. The comparison at the start
+of Section~\ref{sec:screening} gives}
+{取格距 $\delta=H^{8/15}$，在半径 $T>4L+4$ 的圆盘上施加正边界，耦合为 $K_c$，只在 $D$ 内的格点加场 $H=\delta^{15/8}$。记原点均值为 $m_{D,T}^\delta$。置 $R=\lfloor L/\delta\rfloor$、$a=\lfloor T/(2\delta)\rfloor$。由第\ref{sec:screening}节开头的比较有}
+\begin{align}
+ M(K_c,H)-\Delta_R(H)\le m_R^{\rm f}(H)
+ &\le m_{D,T}^\delta\le m_R^+(H),\notag\\
+ m_{D,T}^\delta&\le M(K_c,H)+P_a .\label{eq:local-disk-bracket}
+\end{align}
+\bi{For the last inequality fill the disk with field $H$,
+pin the exterior of the square of radius $a$ about zero, and
+use $\Delta_a(H)\le P_a$. The square and its neighboring ring
+fit for small $\delta$.}
+{末式先将全盘加满场 $H$，再对以原点为中心、半径 $a$ 的方盒施加正边界，用 $\Delta_a(H)\le P_a$。当 $\delta$ 足够小时，方盒及外邻一圈均在盘内。}
+
+\bi{Expand the local field exponential in the zero-field disk.
+For the denominator a term of order $j$ is a lattice integral
+with cell volume $\delta^{2j}$ and correlation scaled by
+$\delta^{-j/8}$ since $H=\delta^2\delta^{-1/8}$.
+For the numerator of $\delta^{-1/8}m_{D,T}^\delta$ include
+one more scaled spin at zero. At fixed distinct interior points,
+\cite[Theorem 1.2 and (1.4)--(1.5)]{CHI} gives the limit of
+the product of $n$ scaled spins as}
+{在零场圆盘内展开局部场指数。因 $H=\delta^2\delta^{-1/8}$，分母第 $j$ 阶项是格元体积为 $\delta^{2j}$、关联乘以 $\delta^{-j/8}$ 的格点积分。对 $\delta^{-1/8}m_{D,T}^\delta$ 的分子再加入原点的一个缩放自旋。在固定互异内点，文献\cite[定理 1.2 及式 (1.4)--(1.5)]{CHI}给出 $n$ 个缩放自旋乘积期望的极限}
+\begin{align}
+ \mathcal D_{n,T}(\mathbf x)
+ &= A^{n/2}\prod_i\big[T(1-|x_i|^2/T^2)\big]^{-1/8}
+ \left(2^{-n/2}\sum_{\epsilon_i=\pm1}
+      \prod_{i<j} d_{ij}^{\,\epsilon_i\epsilon_j/2}\right)^{1/2},
+ \notag\\
+ d_{ij}&=\left|\frac{T(x_i-x_j)}{T^2-x_i\overline{x_j}}\right|.
+ \label{eq:disk-spin}
+\end{align}
+\bi{Indeed the map $z\mapsto\ii(T+z)/(T-z)$ gives the displayed
+ratios of distances to a point and its reflection, and conformal
+radius $T(1-|z|^2/T^2)$. The lattice factor was computed in
+\eqref{eq:screen-PQ}. In the square of this expression the
+power of $T$ for a sign choice is
+$-n/4-\sum_{i<j}\epsilon_i\epsilon_j/2=-(\sum_i\epsilon_i)^2/4$.
+Thus only neutral signs survive as $T\to\infty$, giving
+\eqref{eq:moment-plane-spin} and zero for odd orders.}
+{具体地，映射 $z\mapsto\ii(T+z)/(T-z)$ 给出到一点及其镜像的距离之比 $d_{ij}$，共形半径为 $T(1-|z|^2/T^2)$。晶格因子已在式\eqref{eq:screen-PQ}处算出。对上式平方后，各符号组合对应的 $T$ 的幂次是 $-n/4-\sum_{i<j}\epsilon_i\epsilon_j/2=-(\sum_i\epsilon_i)^2/4$。因此 $T\to\infty$ 时只保留符号和为零的项，得到式\eqref{eq:moment-plane-spin}，奇数阶为零。}
+
+\bi{We justify both limits under each fixed-order integral.
+Introduce the extra spin $g$ representing the boundary and
+include it for an odd number of insertions. For the resulting
+even set $S'$ choose $i\in S'$. In \eqref{eq:source-switch}
+with $\partial\eta=S'$ the component of $i$ contains another
+source. Summing the corresponding connectivity indicators
+therefore gives}
+{下面证明两个极限均可移入每个固定阶积分。引入代表边界的额外自旋 $g$，在插入奇数个自旋时补上它。在所得偶数集合 $S'$ 中取 $i\in S'$。式\eqref{eq:source-switch}中 $\partial\eta=S'$，故 $i$ 所在分量还含另一个源。将对应连通事件的指示函数相加即得}
+\[
+ \langle\sigma_{S'}\rangle
+ \le\sum_{k\in S'\setminus\{i\}}\langle\sigma_i\sigma_k\rangle
+              \langle\sigma_{S'\setminus\{i,k\}}\rangle .
+\]
+\bi{Iterate to bound by the sum over pairings. Pair repeated
+sites first. A pair with $g$ costs at most $C\delta^{1/8}$
+before scaling by an inscribed plus square of radius
+$\lfloor1/\delta\rfloor$. For two ordinary sites bound the
+product of means in the same way, and bound the covariance
+by $C_0$ by GHS then GKS. On extending the scaled values over
+their cells this yields a bound
+$C(1+|x_i-x_k|^{-1/4})$ per ordinary pair, uniformly in $T$.
+For separations less than $4\delta$ the bound follows directly
+from the unscaled bound one. For larger separations the cell
+centers are at distance at least half the separation.
+Each product is integrable since its pairs use disjoint
+variables and at most one variable is fixed at zero. The
+union of cells lies in $[-L-1,L+1]^2$ and converges almost
+everywhere to $D$ in indicator. Dominated convergence applies
+first in $\delta$ and then in $T$.}
+{迭代得到所有配对之和的上界，重合点先配对。用半径 $\lfloor1/\delta\rfloor$ 的内接正边界方盒，与 $g$ 配对的未缩放因子至多为 $C\delta^{1/8}$。两个普通点的均值乘积同样估计，协方差先用 GHS 再用 GKS 以 $C_0$ 控制。将缩放值延拓至相应格元，每对普通点有一致于 $T$ 的上界 $C(1+|x_i-x_k|^{-1/4})$。距离小于 $4\delta$ 时直接用未缩放上界一，距离较大时格元中心距至少为原距离的一半。每个乘积都可积，因为各对不共用变量，且至多一个变量固定在原点。格元并位于 $[-L-1,L+1]^2$ 内，其指示函数几乎处处趋于 $D$ 的指示函数。因此可依次对 $\delta$ 和 $T$ 用支配收敛。}
+
+\bi{For summation let $u_\delta$ be the maximum site mean
+in $D$ after doubling the local field. For each fixed $0<t\le1$
+a plus square of radius $\lfloor t/\delta\rfloor$ fits about
+each such site. Fill that square at field $2H$ and use
+\eqref{eq:screen-PQ}. This gives
+$\limsup_{\delta\downarrow0}\sup_{T>4L+4}\delta^{-1/8}u_\delta
+\le U$. Here the formula for $U$ also works for smaller $L$.
+The normalized denominator at field $2H$ is at most
+$\exp(2NHu_\delta)$ by integration from zero, and the scaled
+numerator is at most $\delta^{-1/8}u_\delta$ times this.
+As $NH\delta^{1/8}\to4L^2$, the tails at $H$ are uniformly
+bounded by constants depending on $L$ times $2^{-d-1}$ by
+positivity. Thus both series pass through the two limits.
+Every denominator is at least one. Repeating the ratio argument
+of Theorem~\ref{thm:tilted-moments} between $H$ and $2H$ with
+$\epsilon_\delta=2^{-d-1}e^{NHu_\delta}$ gives the claimed
+truncation estimate after scaling and passage to the limits.}
+{对级数求和，记局部场加倍后 $D$ 中最大单点均值为 $u_\delta$。固定任意 $0<t\le1$，在每个这样的点周围都可放下半径 $\lfloor t/\delta\rfloor$ 的正边界方盒。盒内加满场 $2H$ 并用式\eqref{eq:screen-PQ}，得 $\limsup_{\delta\downarrow0}\sup_{T>4L+4}\delta^{-1/8}u_\delta\le U$。此处 $U$ 的公式也适用于较小的 $L$。由零场积分，场为 $2H$ 时归一化分母至多为 $\exp(2NHu_\delta)$，缩放后的分子至多为此量乘 $\delta^{-1/8}u_\delta$。由于 $NH\delta^{1/8}\to4L^2$，由正性，场为 $H$ 的尾项一致受仅依赖 $L$ 的常数乘 $2^{-d-1}$ 控制，故两级数均可交换这两个极限。分母始终至少为一。在 $H$ 到 $2H$ 间重复定理\ref{thm:tilted-moments}的比值估计，取 $\epsilon_\delta=2^{-d-1}e^{NHu_\delta}$，缩放并取极限后即得所述截断界。}
+
+\bi{We have proved that the successive limits of
+$\delta^{-1/8}m_{D,T}^\delta$ give $Y(L)/Z(L)$. Multiply
+\eqref{eq:local-disk-bracket} by $\delta^{-1/8}$. The upper
+error from $P_a$ has limit superior at most $P(T/2)^{-1/8}$.
+Let $T\to\infty$ and apply \eqref{eq:critical-input} and
+\eqref{eq:screen-limit}. This proves \eqref{eq:moment-screen}.
+For two choices of $L$ use a common $T$ and compare by increasing
+the support of the field before either limit. The resulting
+monotonicity and the error bound prove convergence to $B_*$.}
+{以上证明了 $\delta^{-1/8}m_{D,T}^\delta$ 的依次极限为 $Y(L)/Z(L)$。将式\eqref{eq:local-disk-bracket}乘 $\delta^{-1/8}$，上界中来自 $P_a$ 的误差上极限至多为 $P(T/2)^{-1/8}$。令 $T\to\infty$，用式\eqref{eq:critical-input}及式\eqref{eq:screen-limit}得式\eqref{eq:moment-screen}。对两个 $L$ 选用共同的 $T$，在取极限前通过扩大场的支撑集进行比较。由此得到的单调性和误差界证明比值趋于 $B_*$。}
+\end{proof}

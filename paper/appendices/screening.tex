@@ -1,0 +1,82 @@
+\section{\bi{Finite spin sums and critical error estimates}{有限自旋求和与临界误差估计}}\label{app:screening}
+\bi{The checks in \texttt{screening.py} use $K=H=(\log2)/2$.
+For a rational $q=e^{-2K}=a/b$ in lowest terms multiply the
+normalized zero-field weights by $b^E$, with $E$ the number
+of bonds including those to fixed plus spins when applicable.
+An agreeing bond contributes $b$, a disagreeing one $a$.
+For each central sign $\pm$ let $h^\pm_i$ be the total of
+these integer weights with $i$ negative spins. Then for
+$z=e^{-2H}$ the center mean is}
+{程序 \texttt{screening.py} 的方盒算例取 $K=H=(\log2)/2$。设 $q=e^{-2K}=a/b$ 为既约有理数，归一化零场权重乘以 $b^E$，其中 $E$ 为键数，正边界时计入接至固定自旋的键。一致键贡献 $b$，相反键贡献 $a$。按中心符号 $\pm$ 和负自旋数 $i$ 分组，记各组整数权重和为 $h^\pm_i$。当 $z=e^{-2H}$，中心均值为}
+\[
+ \frac{\sum_i(h_i^+-h_i^-)z^i}{\sum_i(h_i^++h_i^-)z^i}.
+\]
+\bi{Scan by rows, keeping the last spin in each column.
+When the next spin replaces the spin above, combine the two
+old entries by $\left(\begin{smallmatrix}b&a\\a&b\end{smallmatrix}\right)$.
+On the first row sum the two entries for each new sign since
+there is no bond above. The occupied entries initially consist
+of one empty assignment with all unused bits zero.
+Multiply by the horizontal factor against the updated left
+neighbor, by the exterior factors, and by a formal variable
+for a new negative spin. Forbid the unwanted sign at the center.
+Inductively each partial assignment has exactly the weights
+of the bonds whose later site has been visited, including
+fixed neighbors upon visiting their site. The final sum over
+states gives the histogram polynomial. With $N$ sites every
+coefficient at every step is at most $2^N b^E$, so storing
+the polynomial in base $2^{N+1+\operatorname{bitlength}(b^E)}$
+produces no carries.}
+{逐行扫描，每列保存最后一个自旋。新自旋替换上方自旋时，用矩阵 $\left(\begin{smallmatrix}b&a\\a&b\end{smallmatrix}\right)$ 合并两个旧项。首行没有上方键，每个新符号都取两旧项之和。初始仅有一个空赋值，未用位全为零。乘以与已更新的左邻点之间的水平键因子、外部因子，新自旋为负时再乘一个形式变量。中心排除不需要的符号。归纳可知，每个部分赋值恰带有后访问端点已扫过的所有键的权重，固定外邻键在访问其内端点时计入。最后对状态求和得到分组多项式。每步各系数至多为 $2^Nb^E$，其中 $N$ 为点数，故以 $2^{N+1+\operatorname{bitlength}(b^E)}$ 为基数储存多项式不会进位。}
+
+\bi{For moments replace $z^i$ by $(N-2i)^k$ in the two sums
+before taking the quotient of the truncated series.
+In \texttt{check\_screening.py} enclose $H$ by using 100 odd
+terms of the series for $\atanh(1/3)$, with the geometric
+tail as in the amplitude certificate, and round outwards to
+multiples of $10^{-90}$. The two polynomials have nonnegative
+coefficients. A lower numerator and upper denominator bound
+the ratio below, and reversing endpoints bounds it above.
+The archive stores the two exact box means and integer
+intervals of unit $10^{-70}$ for the ratio and absolute error.
+The middle columns are rounded for readability.}
+{程序 \texttt{check\_screening.py} 在两个和式中以 $(N-2i)^k$ 替换 $z^i$ 求矩，再对截断级数取比值。用 $\atanh(1/3)$ 级数前 100 个奇次项，按振幅证书中的几何尾界夹住 $H$，向外取整至 $10^{-90}$ 的倍数。两个多项式系数非负，取分子下界和分母上界得到比值下界，交换端点得到上界。数据中记录两个方盒均值的精确分数，以及以 $10^{-70}$ 为单位的截断比值和绝对误差整数区间。下表中间两列按显示位数舍入。}
+\[
+\begin{array}{r r c c l}
+ R&d&A_d(H)&m_R^+(H)&|A_d(H)-m_R^{\rm f}(H)|\\\hline
+ 1&58&0.806133870607&0.908954874830&<3.2\,10^{-53}\\
+ 2&66&0.890207679654&0.902940616118&<8.2\,10^{-37}\\
+ 3&78&0.900181235752&0.901935917108&<5.6\,10^{-29}\\
+ 4&94&0.901521756723&0.901777949322&<6.3\,10^{-25}
+\end{array}
+\]
+\bi{At $R=4$ the two box means still differ by more than
+$0.00025$. The last column measures truncation within the
+free square only.}
+{当 $R=4$，两个方盒均值之差仍大于 $0.00025$。末列仅衡量同一自由方盒内的截断误差。}
+
+\bi{For the continuum error $P L^{-1/8}e^{-E_L}$ evaluate
+\eqref{eq:screen-E} with slope $q_0=Q$ or $q_0=C_+$.
+The minimizing $t$ is $L/4$ for
+$\lambda\le P(4/L)^{15/8}/(14q_0)$ and
+$(P/(14q_0\lambda))^{8/15}$ above this threshold by
+differentiation. Split there if the threshold is interior.
+The following values are numerical quadrature at 76 decimal
+digits of working precision, without directed error control.}
+{计算连续误差 $P L^{-1/8}e^{-E_L}$ 时，式\eqref{eq:screen-E}中的斜率分别取 $q_0=Q$ 和 $q_0=C_+$。由求导，当 $\lambda\le P(4/L)^{15/8}/(14q_0)$ 时最优 $t$ 为 $L/4$，超过该值则为 $(P/(14q_0\lambda))^{8/15}$。阈值位于区间内部时在此分段。下列数值采用 76 位十进制工作精度求积，未作定向误差控制。}
+\[
+\begin{array}{r c c}
+ L&q_0=Q&q_0=C_+\\\hline
+ 10^3&0.42058&0.42025\\
+ 10^5&0.23004&0.008776\\
+ 10^7&6.52\,10^{-5}&6.72\,10^{-686}
+\end{array}
+\]
+\bi{The required order bound in Theorem~\ref{thm:moment-continuum}
+grows quadratically in $L$. For example, at $L=10^5$ the
+sufficient condition $\epsilon<1$ alone requires
+$(d+1)\log2>4\cdot10^{10} U$, with $U\ge P$.
+A small value in the table therefore leaves a large integration
+problem. The interval in Theorem~\ref{thm:amplitude-bounds}
+uses separate one-dimensional estimates.}
+{定理\ref{thm:moment-continuum}中的充分阶数界随 $L$ 二次增长。例如 $L=10^5$ 时，仅要满足 $\epsilon<1$ 这一充分条件就需 $(d+1)\log2>4\cdot10^{10}U$，其中 $U\ge P$。因此即使表中数值很小，所需积分仍很庞大。定理\ref{thm:amplitude-bounds}的区间使用独立的一维估计。}

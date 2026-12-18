@@ -1,0 +1,372 @@
+\section{\bi{Transverse correlations and the change in inverse correlation length}{横向关联与逆关联长度的变化}}\label{sec:transverse}
+\bi{For fixed $K>0$ and field $s>0$ write $m_s=M(K,s)$,
+$U_s(v)=\Cov_s(\sigma_0,\sigma_v)$ on the plane and
+$[a,v]=a_1v_2-a_2v_1$. Use Euclidean length $|v|$ unless
+a norm is indicated. For $a\in\Z^2\setminus\{0\}$ put}
+{固定 $K>0$，场为 $s>0$。记 $m_s=M(K,s)$、$U_s(v)=\Cov_s(\sigma_0,\sigma_v)$ 为平面上的量，并置 $[a,v]=a_1v_2-a_2v_1$。未标明范数时 $|v|$ 指欧氏长度。对 $a\in\Z^2\setminus\{0\}$ 置}
+\[
+ \tau_a(s)=-\lim_{n\to\infty}\frac1n\log U_s(na),\qquad
+ T_s(a)=\sum_{v\in\Z^2}|[a,v]|U_s(v),\qquad
+ b_s=\frac{\tanh s}{1-m_s\tanh s}.
+\]
+\bi{The first limit is the norm of the displacement $a$ in
+\cite[Theorem 1.2]{OttOZ}. The comparison in
+Corollary~\ref{cor:pressure-decay} uses the pressure and a
+single bond parameter. Here we use a first absolute moment
+of covariances in the direction perpendicular to $a$.}
+{第一极限是文献\cite[定理 1.2]{OttOZ}中位移 $a$ 的范数。推论\ref{cor:pressure-decay}的比较用到压强和一个键参数。这里使用垂直于 $a$ 方向上的协方差一阶绝对矩。}
+
+\begin{theorem}\label{thm:transverse}
+\bi{For $0<h<H$,}
+{对 $0<h<H$，}
+\begin{equation}\label{eq:transverse}
+ \tau_a(H)-\tau_a(h)
+ \ge 2\|a\|_1[p(K,H)-p(K,h)]+2\int_h^H b_s T_s(a)\dd s .
+\end{equation}
+\bi{The integral is finite and strictly positive.}
+{该积分有限且严格为正。}
+\end{theorem}
+
+\subsection{\bi{Counting pairs across a lattice path}{跨过格路径的点对计数}}
+\bi{A binary label shared on a finite connected set $B$ has
+spectral value}
+{在有限连通集 $B$ 上共享同一二元标签，把各点放在直线坐标 $[x,v]$，谱值为}
+\[
+ W_v(B)=\max_{x\in B}[x,v]-\min_{x\in B}[x,v]
+\]
+\bi{when placed at coordinates $[x,v]$ on a line. This follows
+from the cut formula of Lemma~\ref{lem:copy-column}, since the
+length of the splitting interval is $|g_1| W_v(B)$.
+The next lemma relates this length to the cost of avoiding $B$.}
+{这由引理\ref{lem:copy-column}证明中的切割公式得到，因为分开标签的阈值区间长为 $|g_1| W_v(B)$。下面的引理把这个长度与避开 $B$ 的代价联系起来。}
+
+\begin{lemma}\label{lem:path-count}
+\bi{Write $d_v=\gcd(|v_1|,|v_2|)$ for $v\ne0$,
+$[t]_+=\max(t,0)$ and $Q_J(x)=x+([-J,J]^2\cap\Z^2)$ for a
+square of integer radius $J$ centered at a lattice point $x$,
+with $Q_J=Q_J(0)$.}
+{对 $v\ne0$ 记 $d_v=\gcd(|v_1|,|v_2|)$，并记 $[t]_+=\max(t,0)$。以格点 $x$ 为中心、整数 $J$ 为半径的方盒记为 $Q_J(x)=x+([-J,J]^2\cap\Z^2)$，$Q_J=Q_J(0)$。}
+\begin{enumerate}
+\item \bi{For $R\ge1$ there are at least
+$[W_v(B)-2R|v|-d_v]_+$ distinct $x\notin B$ such that
+$x+v\in B$ or the lattice distance after deleting $B$ between
+$x$ and $x+v$ is at least $R$.}
+{对 $R\ge1$，至少有 $[W_v(B)-2R|v|-d_v]_+$ 个不同的 $x\notin B$，其中 $x+v\in B$，或在删去 $B$ 的格图上 $x$ 与 $x+v$ 的距离至少为 $R$。}
+\item \bi{If a path in $B\cap Q_N$ goes from $0$ to $a$ and
+$\|v\|_\infty\le r\le J$, there are at least}
+{若 $B\cap Q_N$ 中有从 $0$ 到 $a$ 的路径且 $\|v\|_\infty\le r\le J$，则至少有}
+\[
+ k_v(a)=[\,|[a,v]|-2J\|v\|_1-d_v\,]_+
+\]
+\bi{pairs $(x,x+v)$ in $Q_{N+r}$ with distinct starts for this $v$
+such that at least one endpoint lies in $B$ or the endpoints
+are disconnected in $Q_J(x)-B$.}
+{组有向点对 $(x,x+v)$ 位于 $Q_{N+r}$ 内，对固定 $v$ 起点互异。每对至少一个端点在 $B$ 内，或两端在 $Q_J(x)-B$ 内不连通。}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\bi{Take a simple lattice path $\gamma$ joining the projection
+extrema in the first case, or the indicated endpoints inside
+$Q_N$ in the second. Lines parallel to $v$ through lattice points
+have levels $[x,v]\in d_v\Z$, every such level occurring by
+{\LatinNames Bézout}'s identity. On each line the lattice points form one
+progression with primitive step $v/d_v$ and hence $d_v$ cosets
+modulo $\Z v$. Retain levels strictly between the endpoint
+levels with margins exceeding $R|v|$ or $J\|v\|_1$ respectively.
+An open interval of length $l$ contains at least $l/d_v-1$
+multiples of $d_v$. This gives the asserted counts of cosets.}
+{第一种情形取连接投影极值的简单格路径 $\gamma$，第二种取所述 $Q_N$ 内连接指定端点的简单路径。过格点平行于 $v$ 的直线高度为 $[x,v]\in d_v\Z$，由 {\LatinNames Bézout} 等式每个这样的高度都可取到。每条直线上的格点组成步长 $v/d_v$ 的等差列，故模 $\Z v$ 有 $d_v$ 个陪集。只保留严格位于两端高度之间，且距两端均分别超过 $R|v|$ 或 $J\|v\|_1$ 的高度。长度为 $l$ 的开区间至少有 $l/d_v-1$ 个 $d_v$ 的倍数，故陪集数达到所述下界。}
+
+\bi{In the first case, if the coset meets $B$, use the predecessor
+of its first point in $B$ along $v$. In all other cases translate
+the line together with the coset by a sufficiently small generic
+vector. The line avoids vertices of $\gamma$, intersects its
+edges transversally and has no intersection at a translated
+coset point. Its two sides contain opposite ends of $\gamma$,
+so some segment between consecutive translated points crosses
+$\gamma$ an odd number of times. Denote its original endpoints
+by $x,x+v$. In the second case both belong to $Q_{N+r}$ since
+the segment meets $Q_N$ after a translation of size less than one
+and both endpoints were integral. If either lies in $B$ in this
+case the pair already qualifies.}
+{第一种情形若陪集碰到 $B$，就取沿 $v$ 方向第一个交点的前一格。在其余情形，把直线及陪集一起平移足够小的通用向量。平移后的直线避开 $\gamma$ 的顶点，交点均横截且不在平移后的陪集点上。$\gamma$ 两端分居直线两侧，故必有相邻平移点组成的线段与 $\gamma$ 相交奇数次。记原端点为 $x,x+v$。第二种情形下，平移量小于一且平移后的线段经过 $Q_N$ 所在方形，原端点为整数点，故均在 $Q_{N+r}$ 内。这种情形下若有端点属于 $B$，点对已满足条件。}
+
+\bi{Otherwise suppose an avoiding path of length less than $R$
+exists in the first case, or one inside $Q_J(x)$ in the second.
+Join it by the two short translation segments to the crossing
+segment, making a closed polygonal walk. The avoiding path is
+disjoint from $\gamma$ by the planar nearest-neighbor embedding,
+and the short joins also miss it. The walk stays strictly between
+the endpoint levels of $\gamma$. For a path of length below $R$
+the projection varies from the starting level by less than
+$R|v|$. In the square the variation is at most $J\|v\|_1$.
+The translation can be made smaller than the remaining slack.
+Both ends of $\gamma$ therefore lie outside the convex hull of
+the walk. Its winding numbers about them are zero. Each transverse
+crossing changes the winding number modulo two, contradicting
+odd parity. This argument allows self-intersections of the walk.
+Different cosets have different starts.}
+{否则，假设第一种情形存在长度小于 $R$ 的避让路径，或第二种在 $Q_J(x)$ 内存在避让路径。用平移产生的两小段把它与横截线段接成闭折线。由最近邻格图的平面嵌入，避让路径与 $\gamma$ 不交，两小段也可避开它。闭折线的投影严格位于 $\gamma$ 两端高度之间。长度小于 $R$ 时投影距初值小于 $R|v|$，在方盒内则至多为 $J\|v\|_1$，平移可小于余下间隙。因此 $\gamma$ 两端均在闭折线凸包外，绕数均为零。每次横截相交都使模二绕数改变，与奇数次相交矛盾。此论证允许闭折线自交。不同陪集给出的起点不同。}
+\end{proof}
+
+\subsection{\bi{Charging several displacements to the same starting site}{同一起点的多个位移如何合计}}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:transverse}}{定理\ref{thm:transverse}的证明}]
+\bi{On a finite graph in uniform field $s\ge0$ take two distinct
+vertices $i,j$. Use $w_B(s)$ from \eqref{eq:source-component} and
+set $m_x^{G-B}=0$ at removed sites. For each term of positive
+weight, field differentiation and \eqref{eq:four-weight} give}
+{在均匀场 $s\ge0$ 的有限图上取不同顶点 $i,j$，使用式\eqref{eq:source-component}的 $w_B(s)$，约定删去点的 $m_x^{G-B}=0$。对每个正权项，场微分及式\eqref{eq:four-weight}给出}
+\begin{align}
+ -\tfrac12\partial_s\log w_B(s)
+ &=\sum_{x\in B}m_x^G+\sum_{x\notin B}(m_x^G-m_x^{G-B}),\label{eq:transverse-cost}\\
+ \sum_{|B|\ge r}w_B(s)&\le \sech^{2r}s\, U_0^G(i,j)
+ \le \sech^{2r}s .\label{eq:transverse-tail}
+\end{align}
+\bi{Every difference in the first line is nonnegative by GKS.
+A connecting component contains at least the graph distance
+plus one vertices. Thus the second line gives a summable bound
+on covariances and their first spatial moments for fields bounded
+away from zero on the lattice, also after deleting vertices.
+For fixed $B$, $J(G-B)/J(G)$ is the expectation of the exponential
+of minus the field terms on $B$ and minus all bond interactions
+touching $B$. Indeed those spins then sum out with uniform
+normalization. It has an infinite-volume limit by local convergence
+at positive field. There are finitely many connected sets containing
+$i$ of each fixed size. The tail bound therefore passes
+$U_s^G(i,j)=\sum_B w_B(s)$ to the plane with the limiting weights.}
+{第一行每个差都由 GKS 非负。连接分量的顶点数至少为图距离加一。因此正场远离零时，第二行在格图上给出可求和的协方差界及一阶空间矩界，删点后亦成立。固定 $B$ 时，$J(G-B)/J(G)$ 是把 $B$ 上的场项和全部接触键项取负后再取指数的期望，因为相应自旋此时按均匀归一化求和消去。正场下局部收敛保证该比值有无限体积极限。固定大小且含 $i$ 的连通集只有有限多个，故尾界保证 $U_s^G(i,j)=\sum_B w_B(s)$ 可用极限权重传到全平面。}
+
+\bi{Take $i=0$, $j=na$ and any finite set $\mathcal V$ of
+nonzero displacements. Fix a positive integer $R$. Since
+$W_v(B)\ge n|[a,v]|$, choose for each $v\in\mathcal V$ exactly}
+{取 $i=0$、$j=na$，并取有限非零位移集 $\mathcal V$。固定正整数 $R$。由 $W_v(B)\ge n|[a,v]|$，对每个 $v\in\mathcal V$，按引理\ref{lem:path-count}第一项恰选}
+\[
+ N_v=\left\lceil[\,n|[a,v]|-2R|v|-d_v\,]_+\right\rceil
+\]
+\bi{pairs from the first part of Lemma~\ref{lem:path-count}.
+For fixed $B$ take $G$ a free box containing all pairs and $B$.
+Group pairs by start $x\notin B$. The corresponding endpoints
+$Y_x$ are distinct at each start and exclude $x$. For each $x$
+separately turn off the fields on $Y_x$. Let $D_x,D_x^{-B}$
+be the decreases of its mean before and after vertex deletion.
+After the field change the larger graph still has larger mean,
+by GKS. Hence}
+{组有向点对。对固定 $B$ 取包含全部点对和 $B$ 的自由方盒 $G$。按起点 $x\notin B$ 分组。每个起点的终点集 $Y_x$ 中各点互异且不含 $x$。对每个 $x$ 分别关闭 $Y_x$ 的场。记原图和删点图上起点均值的降幅为 $D_x,D_x^{-B}$。关场后较大图的均值由 GKS 仍较大。因此}
+\begin{align}
+ m_x^G-m_x^{G-B}&\ge D_x-D_x^{-B},\notag\\
+ D_x&\ge\sum_{y\in Y_x}\frac{\tanh s}{1-m_y^G\tanh s}\,U_s^G(x,y),\notag\\
+ D_x^{-B}&\le |Y_x|\epsilon_R,\qquad
+ \epsilon_R=\int_0^\infty\sech^{2(R+1)}u\dd u\longrightarrow0 .
+ \label{eq:transverse-off}
+\end{align}
+\bi{For the second line turn off one field at a time. With just
+one field removed the decrease follows by multiplying the density
+by $1-\sigma_y\tanh s$ and renormalizing. Earlier decreases of
+other fields can only increase this response by the sign of
+\eqref{eq:ghs} integrated over the changed field. For the third
+line lower all fields in $Y_x$ simultaneously on the deleted graph.
+At their current value $u$ every remaining field is at least $u$,
+so GHS bounds the derivative contributions by uniform-field
+covariances at $u$. Each is zero for a removed endpoint, otherwise
+bounded by \eqref{eq:transverse-tail} with $r=R+1$ by the chosen
+detour. Dominated convergence with majorant $\sech^2u$ proves
+the limit. The separate comparisons can be summed because the
+left sides are indexed once per start, even if endpoints of
+different groups coincide.}
+{第二行逐个关场。只关闭一个场时，密度乘 $1-\sigma_y\tanh s$ 后再归一化便得该降幅。若此前已降低其他场，由式\eqref{eq:ghs}的符号沿当前场积分，响应只会增大。第三行在删点图上同步降低 $Y_x$ 中的场。当前值为 $u$ 时其余场至少为 $u$，故由 GHS 以均匀场 $u$ 的协方差控制各项导数。终点被删时贡献为零，否则由所选绕行条件，使用式\eqref{eq:transverse-tail}中 $r=R+1$ 的界。以 $\sech^2u$ 为控制函数，支配收敛给出极限。各组即使有公共终点也可相加，因为左端每个起点只计一次。}
+
+\bi{Integrate \eqref{eq:transverse-cost} from $h$ to $H$,
+retaining $B$ and the grouped starts. Take the box limit for
+this fixed finite selection, using bounded convergence and
+$|B|\ge n\|a\|_1+1$. It gives}
+{将式\eqref{eq:transverse-cost}从 $h$ 积分至 $H$，保留 $B$ 及已分组的起点。对这组固定有限的选择先取方盒极限，用有界收敛及 $|B|\ge n\|a\|_1+1$ 得}
+\begin{align*}
+ \log\frac{w_B(h)}{w_B(H)}
+ &\ge 2(n\|a\|_1+1)[p(K,H)-p(K,h)]\\
+ &\quad +2\sum_{v\in\mathcal V}N_v\int_h^H
+                [b_s U_s(v)-\epsilon_R]\dd s .
+\end{align*}
+\bi{The lower bound is independent of $B$, so it holds with
+$U_h(na)/U_H(na)$ in the logarithm by exponentiation and summation.
+Divide by $n$ and let $n\to\infty$. Then $N_v/n\to|[a,v]|$.
+Let $R\to\infty$, then increase $\mathcal V$ to all nonzero
+displacements by monotone convergence. This proves
+\eqref{eq:transverse}. A nearest-neighbor displacement not
+parallel to $a$ gives a strictly positive term by
+\eqref{eq:spin-eps}. The argument only used increments of $\tau_a$.}
+{下界与 $B$ 无关，故取指数求和后可将对数内的比值换为 $U_h(na)/U_H(na)$。除以 $n$ 并令 $n\to\infty$，此时 $N_v/n\to|[a,v]|$。再令 $R\to\infty$，最后用单调收敛使 $\mathcal V$ 增至所有非零位移，得式\eqref{eq:transverse}。取与 $a$ 不平行的最近邻位移，由式\eqref{eq:spin-eps}得严格正项。论证只用 $\tau_a$ 的增量。}
+\end{proof}
+
+\subsection{\bi{Axial comparison and susceptibility}{轴向比较与磁化率}}
+\bi{Write $\tau_s=\tau_{e_1}(s)$ and $T_s=T_s(e_1)$ for the
+rest of the section.}
+{本节余下部分写 $\tau_s=\tau_{e_1}(s)$、$T_s=T_s(e_1)$。}
+\begin{lemma}\label{lem:axial-transverse}
+\bi{For $s>0$, $r=\|v\|_\infty$ and $0\le k\le r$,}
+{对 $s>0$、$r=\|v\|_\infty$、$0\le k\le r$，}
+\[
+ U_s(v)\le U_s(re_1)\le e^{-\tau_s(r-k)}U_s(ke_1),
+ \qquad \chi_s=\partial_s m_s=\sum_{v\in\Z^2}U_s(v).
+\]
+\end{lemma}
+\begin{proof}
+\bi{On a cylinder of circumference $W\ge3$ take the symmetric
+row transfer matrix and divide it by its Perron root to obtain
+$P$. Before normalization it is the congruence of the tensor
+power of $(e^{K\sigma\sigma'})_{\sigma,\sigma'=\pm1}$ by the
+positive diagonal square root of within-row weights, including
+fields. The two one-site eigenvalues $2\cosh K,2\sinh K$ are
+positive. Thus $P$ is positive definite and commutes with the
+orthogonal cyclic shift $S$. Write $\psi$ for its positive unit
+Perron vector and $f=(\sigma_0-m_{\rm cyl})\psi$ with diagonal
+spin multiplication. Taking the cylinder length to infinity
+in a transfer trace replaces the long power by $\psi\psi^*$
+since all other eigenvalues are less than one. Thus the covariance
+at $(r,j)$ is $\langle f,P^r S^j f\rangle$. Its absolute value
+is at most $\langle f,P^r f\rangle$ by Cauchy--Schwarz applied
+after $P^{r/2}$. These diagonal terms are moments of the
+nonnegative spectral measure of $f$ on $[0,1)$, hence log-convex
+by Cauchy--Schwarz.}
+{在周长 $W\ge3$ 的圆柱上，取对称行转移矩阵除以 Perron 根得 $P$。归一化前它由单点矩阵 $(e^{K\sigma\sigma'})_{\sigma,\sigma'=\pm1}$ 的张量幂，左右乘以含场行内权的正对角平方根得到。单点矩阵两个本征值 $2\cosh K,2\sinh K$ 均正。故 $P$ 正定，与正交循环平移 $S$ 对易。记 $\psi$ 为其正的单位 Perron 向量，取 $f=(\sigma_0-m_{\rm cyl})\psi$，自旋作对角乘法。令圆柱长度趋于无穷，因其余本征值均小于一，转移矩阵迹中的长幂趋于 $\psi\psi^*$。故位移 $(r,j)$ 的协方差为 $\langle f,P^r S^j f\rangle$。先作用 $P^{r/2}$ 再用 Cauchy--Schwarz 不等式，得其绝对值至多为 $\langle f,P^r f\rangle$。后者是 $f$ 在 $[0,1)$ 上非负谱测度的矩，故由 Cauchy--Schwarz 不等式知对数凸。}
+
+\bi{Pass to the plane at fixed displacements by local convergence
+as in Section~\ref{sec:bulk}. Symmetry gives the first comparison.
+The positive successive ratios of the axial sequence increase
+weakly, with limit equal to their limiting geometric mean
+$e^{-\tau_s}$. Multiplying the ratio bounds proves the second.
+For the susceptibility, integrate the finite torus derivative
+identity on a compact positive field interval and pass to the
+plane. The distance bound \eqref{eq:transverse-tail} gives a
+uniformly summable majorant on centered representatives of
+torus displacements, with the diagonal bounded by one.
+Local covariances are continuous in the positive field by the
+analytic local limit, so differentiating the integral proves
+the assertion.}
+{在固定位移下按第\ref{sec:bulk}节的局部收敛传至全平面。由对称性得第一项比较。轴向序列相邻两项的正比值非降，极限等于其几何平均的极限 $e^{-\tau_s}$。相乘得到第二项。对磁化率，在紧正场区间积分有限环面的导数恒等式，再取平面极限。用居中代表表示环面位移时，式\eqref{eq:transverse-tail}按距离给出一致可求和控制，对角项至多为一。由于局部解析极限使协方差在正场连续，对积分求导即证。}
+\end{proof}
+
+\begin{corollary}\label{cor:transverse-pressure}
+\bi{With $U_s(e_1)=p_K(K,s)/2-m_s^2$, one has for every $K,H>0$}
+{置 $U_s(e_1)=p_K(K,s)/2-m_s^2$，对任意 $K,H>0$ 有}
+\[
+ \log\frac{1-m_H^2}{U_H(e_1)}
+ \ge2[p(K,H)-p(K,0)]+4\int_0^H b_s U_s(e_1)\dd s .
+\]
+\end{corollary}
+\begin{proof}
+\bi{The left side bounds $\tau_H$ from above by
+Lemma~\ref{lem:axial-transverse} with $r=1,k=0$.
+In \eqref{eq:transverse} take $a=e_1$, keep $v=\pm e_2$ in
+$T_s$, use $\tau_h\ge0$ and let $h\downarrow0$.}
+{由引理\ref{lem:axial-transverse}取 $r=1,k=0$，左端是 $\tau_H$ 的上界。在式\eqref{eq:transverse}中取 $a=e_1$，$T_s$ 中只保留 $v=\pm e_2$，用 $\tau_h\ge0$ 再令 $h\downarrow0$。}
+\end{proof}
+
+\subsection{\bi{Critical field increments on the fixed lattice}{固定晶格上的临界场增量}}
+\bi{Now $K=K_c$. Use the zero-field asymptotic of
+\cite[Theorem 4.13]{CIM}, and $m_{0+}=0$ by \cite{Yang}. With
+nearest-neighbor distance one the full-plane correlation is}
+{以下取 $K=K_c$。用文献\cite[定理 4.13]{CIM}的零场渐近和文献\cite{Yang}的 $m_{0+}=0$。按最近邻距离一归一化，全平面关联为}
+\begin{equation}\label{eq:critical-spin-input}
+ C_0(v)\sim A|v|^{-1/4},\qquad
+ A=2^{5/24}\exp(3\zeta'(-1)) .
+\end{equation}
+\bi{The square lattice in the unit rhombus convention has spacing
+$\sqrt2$, so the cited two-point constant
+$2^{1/3}\exp(3\zeta'(-1))$ acquires a factor $2^{-1/8}$.
+We give a derivation of the orders below as a consequence
+of the comparison. For established exponential decay and the
+mass scale see \cite{CJNdecay,KRdecay,JKdecay}.}
+{单位菱形约定下正方晶格间距为 $\sqrt2$，故所引二点常数 $2^{1/3}\exp(3\zeta'(-1))$ 需乘 $2^{-1/8}$。下面由比较式推导各量的阶。已有的指数衰减和质量尺度结果见文献\cite{CJNdecay,KRdecay,JKdecay}。}
+
+\begin{proposition}\label{prop:transverse-critical}
+\bi{As $H\downarrow0$,}
+{当 $H\downarrow0$，}
+\[
+ m_H\asymp H^{1/15},\qquad
+ \chi_H\asymp H^{-14/15},\qquad \tau_H\asymp H^{8/15}.
+\]
+\bi{Moreover $\tau_H-\tau_h\ge c(H^{8/15}-h^{8/15})$ for all
+$0<h<H$ sufficiently small, with a common $c>0$.}
+{并且当 $0<h<H$ 充分小时，存在共同的 $c>0$ 使 $\tau_H-\tau_h\ge c(H^{8/15}-h^{8/15})$。}
+\end{proposition}
+\begin{proof}
+\bi{By GKS for products and GHS for covariances, starting in
+free boxes at zero field,}
+{从自由方盒的零场出发，对乘积用 GKS，对协方差用 GHS，得到}
+\begin{equation}\label{eq:critical-spin-sandwich}
+ [C_0(v)-m_H^2]_+\le U_H(v)\le C_0(v).
+\end{equation}
+\bi{Thus $\chi_H\to\infty$ by summing over any fixed box
+and then enlarging it. Constants $c,C$ below may vary.
+Using $k=\lfloor r/2\rfloor$ in the axial lemma and summing
+over square shells of $8r$ sites gives}
+{先对任意固定方盒求和再扩大盒子，得 $\chi_H\to\infty$。下文 $c,C$ 可逐处改变。轴向引理取 $k=\lfloor r/2\rfloor$，按含 $8r$ 个点的方壳求和得}
+\[
+ \chi_H\le 1+C\sum_{r\ge1} r^{3/4} e^{-\tau_Hr/2}
+            \le 1+C'\tau_H^{-7/4}.
+\]
+\bi{For the last step bound $r^{3/4}e^{-\tau_H r/4}$
+by a constant times $\tau_H^{-3/4}$ and sum a geometric series.
+By symmetry $T_H=\frac12\sum_v\|v\|_1 U_H(v)$. The covariance
+inside radius $R\ge1$ totals at most $CR^{7/4}$.
+Take $R=\lfloor c\chi_H^{4/7}\rfloor$ with $c$ sufficiently small.
+At least half the mass lies outside, giving $T_H\ge c'\chi_H^{11/7}$.
+Since $m_s\ge\tanh s$, $b_s\ge\sinh s\cosh s\ge s$.
+The function $T_s$ decreases weakly by GHS. Thus
+\eqref{eq:transverse} as $h\downarrow0$ gives}
+{末步以常数乘 $\tau_H^{-3/4}$ 控制 $r^{3/4}e^{-\tau_Hr/4}$，再求几何级数。由对称性 $T_H=\frac12\sum_v\|v\|_1 U_H(v)$。半径 $R\ge1$ 内的协方差总和至多为 $CR^{7/4}$。取 $R=\lfloor c\chi_H^{4/7}\rfloor$ 且 $c$ 充分小，外部至少保留一半质量，故 $T_H\ge c'\chi_H^{11/7}$。因 $m_s\ge\tanh s$，有 $b_s\ge\sinh s\cosh s\ge s$。由 GHS，$T_s$ 非增。故式\eqref{eq:transverse}令 $h\downarrow0$ 给出}
+\[
+ c H^2\chi_H^{11/7}\le H^2 T_H\le \tau_H\le C\chi_H^{-4/7}.
+\]
+\bi{Hence $\chi_H\le C H^{-14/15}$ and integration from zero
+gives $m_H\le C H^{1/15}$. Inside radius $c m_H^{-8}$ with small
+$c$, \eqref{eq:critical-spin-sandwich} retains at least half of
+$C_0(v)$ by \eqref{eq:critical-spin-input} and positivity at fixed
+distance. Summation gives $\chi_H\ge c' m_H^{-14}\ge c'' H^{-14/15}$.
+Integration and the displayed inequalities give the three orders.
+Finally $T_s\ge c s^{-22/15}$, and integrating $2sT_s$ between
+$h$ and $H$ gives the increment estimate.}
+{所以 $\chi_H\le C H^{-14/15}$，由零积分得 $m_H\le C H^{1/15}$。若 $c$ 足够小，由式\eqref{eq:critical-spin-input}和固定距离的正性，半径 $c m_H^{-8}$ 内式\eqref{eq:critical-spin-sandwich}至少保留 $C_0(v)$ 的一半。求和得 $\chi_H\ge c' m_H^{-14}\ge c'' H^{-14/15}$。再积分并用上列不等式即得三项阶数。最后 $T_s\ge c s^{-22/15}$，在 $h$ 到 $H$ 间积分 $2sT_s$ 即得增量估计。}
+\end{proof}
+
+\begin{corollary}\label{cor:transverse-amplitude}
+\bi{Let $B_*=\gamma A_c$ in \eqref{eq:critical-input} and
+$D=\int_{\|x\|_1\le2} A|x|^{-1/4}\dd^2x$. Then}
+{令 $B_*=\gamma A_c$，其中 $\gamma,A_c$ 见式\eqref{eq:critical-input}。再令 $D=\int_{\|x\|_1\le2} A|x|^{-1/4}\dd^2x$。则}
+\[
+ \liminf_{H\downarrow0}\inf_{0<h<H}
+ \frac{\tau_H-\tau_h}{H^{8/15}-h^{8/15}}
+ \ge\frac{15}4\,\frac7{11}D^{-4/7}
+      \left(\frac{B_*}{15}\right)^{11/7}.
+\]
+\end{corollary}
+\begin{proof}
+\bi{Write $r_v=\|v\|_1/2$. By \eqref{eq:critical-spin-sandwich},
+for $L>0$,}
+{记 $r_v=\|v\|_1/2$。由式\eqref{eq:critical-spin-sandwich}，对 $L>0$ 有}
+\[
+ T_H\ge L\chi_H-\sum_v[L-r_v]_+C_0(v).
+\]
+\bi{By Riemann summation
+$\sum_{r_v\le L} C_0(v)\sim DL^{7/4}$, since removing
+$|v|\le\epsilon L$ costs at most $C(1+(\epsilon L)^{7/4})$.
+Integrating in $L$ gives $(4D/11)L^{11/4}(1+o(1))$ for the
+subtraction. Take $L=(\chi_H/D)^{4/7}$. This yields
+$T_H\ge(7/11-o(1))D^{-4/7}\chi_H^{11/7}$.
+By GHS $\chi_H$ decreases weakly, so the secants of $m$ over
+$[H,\lambda H]$ and $[H/\lambda,H]$ bound it below and above.
+Apply \eqref{eq:critical-input} at fixed $\lambda>1$ and then
+let $\lambda\downarrow1$. The two secant coefficients converge
+to $B_*/15$, hence $\chi_H\sim(B_*/15)H^{-14/15}$.}
+{由格点 Riemann 和得 $\sum_{r_v\le L} C_0(v)\sim DL^{7/4}$，因为去掉 $|v|\le\epsilon L$ 只损失至多 $C(1+(\epsilon L)^{7/4})$。对 $L$ 积分得减项为 $(4D/11)L^{11/4}(1+o(1))$。取 $L=(\chi_H/D)^{4/7}$，则 $T_H\ge(7/11-o(1))D^{-4/7}\chi_H^{11/7}$。由 GHS，$\chi_H$ 非增，故可用 $m$ 在 $[H,\lambda H]$ 和 $[H/\lambda,H]$ 上的割线分别给下界和上界。固定 $\lambda>1$ 使用式\eqref{eq:critical-input}，再令 $\lambda\downarrow1$。两个割线系数趋于 $B_*/15$，故 $\chi_H\sim(B_*/15)H^{-14/15}$。}
+
+\bi{For every $\epsilon>0$, on a whole interval $0<s<H_0$
+we may therefore bound $s^{22/15}T_s$ below by
+$(7/11)D^{-4/7}(B_*/15)^{11/7}-\epsilon$.
+Use $b_s\ge s$ in \eqref{eq:transverse} and integrate from
+$h$ to $H<H_0$. The integral of $2s^{-7/15}$ gives the
+factor $15/4$ uniformly over the lower endpoint.
+Let $\epsilon\downarrow0$. No existence of a lattice
+mass amplitude is needed.}
+{因此对每个 $\epsilon>0$，在整个区间 $0<s<H_0$，可用 $(7/11)D^{-4/7}(B_*/15)^{11/7}-\epsilon$ 作 $s^{22/15}T_s$ 的下界。在式\eqref{eq:transverse}中用 $b_s\ge s$，从 $h$ 积分至 $H<H_0$。对 $2s^{-7/15}$ 积分得到与下端点无关的因子 $15/4$。再令 $\epsilon\downarrow0$ 即可。无需假设格点质量振幅存在。}
+\end{proof}

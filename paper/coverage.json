@@ -100,6 +100,48 @@
     ],
     "scope": "Two positive component corrections to the even-subgraph pressure and a fixed-magnetization estimate from two detours. / 偶度子图压强的两类正分量修正与固定磁化下两条绕行路径的估计。"
   },
+  "10": {
+    "state": "integrated",
+    "targets": [
+      "lem:path-count",
+      "thm:transverse",
+      "eq:transverse-off",
+      "lem:axial-transverse",
+      "cor:transverse-pressure",
+      "prop:transverse-critical",
+      "cor:transverse-amplitude"
+    ],
+    "scope": "Directional field increments from transverse covariance moments, axial comparison, critical orders, pressure condition and a uniform lower coefficient. / 横向协方差矩给出的方向增量、轴向比较、临界阶数、压强限制和一致的增量系数下界。"
+  },
+  "11": {
+    "state": "integrated",
+    "targets": [
+      "thm:screen",
+      "prop:screen-critical",
+      "thm:screen-limit"
+    ],
+    "scope": "Whole-ring boundary response with the original crossing bonds, critical two-field bound and explicit limiting exponent. / 原跨界键下的整圈边界响应、临界双场比较和显式极限指数。"
+  },
+  "12": {
+    "state": "integrated",
+    "targets": [
+      "thm:tilted-moments",
+      "prop:zero-pressure",
+      "thm:moment-continuum"
+    ],
+    "scope": "Finite spin-moment truncation, pressure quadrature and continuum ratio for the critical amplitude with two error bounds. / 有限自旋矩截断、压强求积及带两项误差界的临界振幅连续积分比值。"
+  },
+  "13": {
+    "state": "integrated",
+    "targets": [
+      "thm:amplitude-bounds",
+      "lem:screen-row",
+      "eq:amplitude-disk",
+      "cor:screen-disk",
+      "eq:amplitude-certificate"
+    ],
+    "scope": "Row and disk bounds on the critical magnetization amplitude with integer certificate and an improved boundary estimate. / 临界磁化振幅的行和下界与圆盘上界、整数证书及边界误差改进。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

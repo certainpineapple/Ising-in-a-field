@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 146 |
+| Derivation in manuscript / 已收入推导 | 150 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 146 |
+| Pending treatment / 待整理 | 142 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -27,10 +27,10 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 007 | 有场 Ising 的四点 Pfaffian 偏差与磁化方程 | Derivation in manuscript / 已收入推导 | [thm:four-spin](paper/sections/four_spin.tex#L23) [lem:source-switch](paper/sections/four_spin.tex#L54) [prop:cross-code](paper/sections/four_spin.tex#L86) [lem:component-field](paper/sections/four_spin.tex#L152) [cor:four-cavity](paper/sections/four_spin.tex#L284) [app:four-spin](paper/appendices/four_spin.tex#L1) The two-copy formula, four-point error bounds, separated field and coupling asymptotics and the effect on central observables. / 双副本公式、四点偏差界、分开的强场和弱耦合首项及对中心观测量的影响。 |
 | 008 | 正外场下最近邻协方差与压强的微分限制 | Derivation in manuscript / 已收入推导 | [thm:bond-response](paper/sections/bond_response.tex#L8) [eq:bond-response-delete](paper/sections/bond_response.tex#L31) [cor:bond-endpoints](paper/sections/bond_response.tex#L77) [cor:bond-mf](paper/sections/bond_response.tex#L123) [app:four-spin](paper/appendices/four_spin.tex#L1) Local field derivatives of pair covariances, six neighboring sites, integrated bounds from both endpoints and an explicit mean-field correction. / 点对协方差的局部场导数、六个外侧邻点、两端积分界及平均场修正。 |
 | 009 | 从 Bethe 值、偶度子图和两个局部分支得到压强下界 | Derivation in manuscript / 已收入推导 | [thm:branch-pressure](paper/sections/branched.tex#L33) [eq:branch-loop](paper/sections/branched.tex#L65) [eq:branch-even](paper/sections/branched.tex#L144) [thm:two-detours](paper/sections/branched.tex#L164) [app:four-spin](paper/appendices/four_spin.tex#L1) Two positive component corrections to the even-subgraph pressure and a fixed-magnetization estimate from two detours. / 偶度子图压强的两类正分量修正与固定磁化下两条绕行路径的估计。 |
-| 010 | 正外场增大时，横向关联怎样约束逆关联长度 | Pending treatment / 待整理 |   |
-| 011 | 用投影宽度控制磁化的有限区域误差 | Pending treatment / 待整理 |   |
-| 012 | 通过零场多点函数重建磁化与压强增量 | Pending treatment / 待整理 |   |
-| 013 | 临界磁化振幅的上下界 | Pending treatment / 待整理 |   |
+| 010 | 正外场增大时，横向关联怎样约束逆关联长度 | Derivation in manuscript / 已收入推导 | [lem:path-count](paper/sections/transverse.tex#L43) [thm:transverse](paper/sections/transverse.tex#L19) [eq:transverse-off](paper/sections/transverse.tex#L160) [lem:axial-transverse](paper/sections/transverse.tex#L204) [cor:transverse-pressure](paper/sections/transverse.tex#L248) [prop:transverse-critical](paper/sections/transverse.tex#L281) [cor:transverse-amplitude](paper/sections/transverse.tex#L332) Directional field increments from transverse covariance moments, axial comparison, critical orders, pressure condition and a uniform lower coefficient. / 横向协方差矩给出的方向增量、轴向比较、临界阶数、压强限制和一致的增量系数下界。 |
+| 011 | 用投影宽度控制磁化的有限区域误差 | Derivation in manuscript / 已收入推导 | [thm:screen](paper/sections/screening.tex#L45) [prop:screen-critical](paper/sections/screening.tex#L162) [thm:screen-limit](paper/sections/screening.tex#L217) Whole-ring boundary response with the original crossing bonds, critical two-field bound and explicit limiting exponent. / 原跨界键下的整圈边界响应、临界双场比较和显式极限指数。 |
+| 012 | 通过零场多点函数重建磁化与压强增量 | Derivation in manuscript / 已收入推导 | [thm:tilted-moments](paper/sections/tilted_moments.tex#L11) [prop:zero-pressure](paper/sections/tilted_moments.tex#L83) [thm:moment-continuum](paper/sections/tilted_moments.tex#L153) Finite spin-moment truncation, pressure quadrature and continuum ratio for the critical amplitude with two error bounds. / 有限自旋矩截断、压强求积及带两项误差界的临界振幅连续积分比值。 |
+| 013 | 临界磁化振幅的上下界 | Derivation in manuscript / 已收入推导 | [thm:amplitude-bounds](paper/sections/amplitude_bounds.tex#L7) [lem:screen-row](paper/sections/amplitude_bounds.tex#L25) [eq:amplitude-disk](paper/sections/amplitude_bounds.tex#L90) [cor:screen-disk](paper/sections/amplitude_bounds.tex#L110) [eq:amplitude-certificate](paper/sections/amplitude_bounds.tex#L137) Row and disk bounds on the critical magnetization amplitude with integer certificate and an improved boundary estimate. / 临界磁化振幅的行和下界与圆盘上界、整数证书及边界误差改进。 |
 | 014 | 从同一个全平面零场核提取所有局部加场系数 | Pending treatment / 待整理 |   |
 | 015 | 配套子式的共享符号投影 | Pending treatment / 待整理 |   |
 

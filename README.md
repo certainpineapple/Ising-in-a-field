@@ -157,6 +157,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   logarithmic field derivative using six neighboring spins. Two
   [improvements to the Bethe bound](paper/sections/branched.tex)
   have separate proofs and [finite checks](paper/appendices/four_spin.tex).
+- A [transverse covariance sum](paper/sections/transverse.tex) bounds the
+  change in inverse correlation length. Keeping the endpoints of a path
+  inside the box gives a [whole-boundary estimate](paper/sections/screening.tex).
+  This controls [zero-field moment reconstruction](paper/sections/tilted_moments.tex)
+  at fixed field and on the critical scale. Separate row and disk estimates
+  give [bounds for the critical magnetization amplitude](paper/sections/amplitude_bounds.tex)
+  with a [rational certificate](output/checks/screening.json).
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -364,6 +371,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [复制二元码的一列](paper/sections/local_codes.tex)把局部负自旋概率写成两个谱差之比，分母至少为 21/64。[算例](paper/appendices/local_codes.tex)分别给出小图枚举和[较大方盒](output/checks/local_code.json)的逐行求和。
 
 [同一面上的四点函数](paper/sections/four_spin.tex)给出把零场 Pfaffian 公式用于正场时的误差及其符号。[单键响应](paper/sections/bond_response.tex)利用六个邻点估计协方差的对数场导数。另有[两种 Bethe 压强下界改进](paper/sections/branched.tex)及[计算附录](paper/appendices/four_spin.tex)。
+
+[横向协方差和](paper/sections/transverse.tex)控制逆关联长度的增量。保留有限路径的端点可得[整圈边界的磁化差估计](paper/sections/screening.tex)，用于控制固定场及临界尺度上[零场自旋矩重建](paper/sections/tilted_moments.tex)的误差。单行关联和与正边界圆盘另给出[临界磁化振幅界](paper/sections/amplitude_bounds.tex)及[有理数证书](output/checks/screening.json)。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

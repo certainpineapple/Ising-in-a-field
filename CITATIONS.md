@@ -261,6 +261,26 @@ and [Watanabe and Fukumizu](https://arxiv.org/abs/0808.1155) for the loop
 series and [Ruozzi](https://arxiv.org/abs/1202.6035) for the general
 Bethe lower bound under log-supermodularity.
 
+The [transverse comparison](paper/sections/transverse.tex) uses the
+existence of the correlation length norm from [Ott, Theorem 1.2](https://arxiv.org/pdf/1810.06869#page=2).
+For the mass scale and decay of individual near-critical covariances
+see [Camia, Jiang and Newman](https://arxiv.org/abs/1707.02668v4),
+[Klausen and Raoufi](https://arxiv.org/abs/2105.13673v3), and
+[Jiang and Klausen](https://arxiv.org/abs/2512.07554v2).
+The [finite comparison](paper/sections/screening.tex) changes the whole
+boundary. Its zero-field inputs are [Chelkak, Izyurov and Mahfouf, Theorem 4.13](https://arxiv.org/pdf/2104.12858#page=36)
+and [Chelkak, Hongler and Izyurov, Theorem 1.2](https://arxiv.org/pdf/1202.2838v3#page=6).
+Equations (1.4) and (1.5) of the latter give the disk sign sum.
+
+[Camia, Jiang and Newman, Theorem 4](https://arxiv.org/pdf/1709.00582#page=4)
+supplies existence of the positive critical amplitude.
+[Caselle and Hasenbusch, Table 5](https://arxiv.org/pdf/hep-th/9911216#page=19)
+gives a field-theory prediction in lattice units for comparison only.
+The [enclosure](paper/sections/amplitude_bounds.tex) uses
+[NIST 25.2.9](https://dlmf.nist.gov/25.2.E9) for the Euler–Maclaurin
+remainder. For finite planar zero-field moments we use the
+[Kac–Ward identity, Theorem 4.1](https://arxiv.org/pdf/1709.06052#page=9).
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -287,6 +307,10 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [二元码探测](paper/sections/local_codes.tex)的输入是子群张量的高斯切割公式。概率分治方法见 [Arratia 与 DeSalvo](https://arxiv.org/abs/1110.3856v7)，逐点条件化见 [Gamarnik 与 Katz](https://arxiv.org/abs/0807.1551)。递归、比特有效性和半径误差均针对所用区域给出证明。[角度构造](paper/appendices/local_codes.tex)还用到[平均宽度的归一化](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L757-L765)。
 
 [四点偏差](paper/sections/four_spin.tex)与不交连接的关系见 [Aizenman 等人式 (1.7)](https://arxiv.org/pdf/1801.04960#page=5)。本文分离经过场顶点的分量及余图，估计其权重。[单键响应](paper/sections/bond_response.tex)中的端点项也来自 GHS，另给出六个外侧邻点的删键估计。[压强比较](paper/sections/branched.tex)使用 [Chertkov 和 Chernyak](https://arxiv.org/abs/cond-mat/0601487)、[Watanabe 和 Fukumizu](https://arxiv.org/abs/0808.1155) 的环展开。一般对数超模模型的 Bethe 下界见 [Ruozzi](https://arxiv.org/abs/1202.6035)。
+
+[横向协方差比较](paper/sections/transverse.tex)采用 [Ott 定理 1.2](https://arxiv.org/pdf/1810.06869#page=2) 的逆关联长度范数。临界附近的质量尺度和单对协方差衰减见 [Camia、Jiang 和 Newman](https://arxiv.org/abs/1707.02668v4)、[Klausen 和 Raoufi](https://arxiv.org/abs/2105.13673v3) 及 [Jiang 和 Klausen](https://arxiv.org/abs/2512.07554v2)。[有限方盒比较](paper/sections/screening.tex)同时改变整圈边界。零场渐近取自 [Chelkak、Izyurov 和 Mahfouf 定理 4.13](https://arxiv.org/pdf/2104.12858#page=36) 及 [Chelkak、Hongler 和 Izyurov 定理 1.2](https://arxiv.org/pdf/1202.2838v3#page=6)，圆盘的符号求和使用后者的式 (1.4) 和 (1.5)。
+
+临界振幅存在且为正由 [Camia、Jiang 和 Newman 定理 4](https://arxiv.org/pdf/1709.00582#page=4) 给出。[Caselle 和 Hasenbusch 表 5](https://arxiv.org/pdf/hep-th/9911216#page=19) 中晶格单位的场论预测仅供对照。[有理区间](paper/sections/amplitude_bounds.tex)采用 [NIST 25.2.9](https://dlmf.nist.gov/25.2.E9) 控制 Euler–Maclaurin 余项。平面零场有限矩计算使用 [Kac–Ward 恒等式定理 4.1](https://arxiv.org/pdf/1709.06052#page=9)。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

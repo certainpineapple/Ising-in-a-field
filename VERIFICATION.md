@@ -1333,6 +1333,30 @@ Only the width-seven strip endpoints have directed enclosures.
 The numerical ordering of the other values is specific to the
 tested parameters.
 
+## Boundary response, moments and critical amplitude
+
+```sh
+python scripts/test_screening.py
+python scripts/amplitude_bounds.py
+python scripts/screening.py
+python scripts/check_screening.py
+```
+
+Six tests passed, including lattice path disconnection, a graph with
+sites removed, finite box comparisons, continuum normalizations and
+pressure quadrature on a chain. The [report](output/checks/screening.json)
+uses 65536 panels for the two one-dimensional integrals. The [proof](paper/sections/amplitude_bounds.tex)
+details the rounding directions and exact comparisons of fifteenth powers.
+The replay checks the outward integers for both bounds and both sums.
+
+For radii 1 through 4 the [appendix](paper/appendices/screening.tex)
+describes integer histograms and rational propagation of an interval
+for half the logarithm of two. The replay checks both exact means and
+all four truncation intervals. These errors are relative to the finite
+free square. For 14 evaluations of the boundary estimate at two slopes
+the reported exponent and bound are numerical. The replay uses 76 decimal
+digits of working precision with a relative tolerance of 1e-18.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1581,6 +1605,11 @@ A separate clone at `9d3bd2a` passed the concordance, both builds, all
 1296 matching labels and 84 references. All 399 English and 383 Chinese
 page renderings matched.
 
+A separate clone at `65fe185` passed both builds, the concordance,
+seven tests, both example programs and the four-spin report replay.
+The 1327 labels and 86 references agreed. All 410 English and 393
+Chinese page renderings matched.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1810,5 +1839,9 @@ mathematical correctness of a proof.
 [四点和压强核验](paper/appendices/four_spin.tex)中，双副本四项测试和压强比较三项测试通过。[报告](output/checks/four_spin.json)精确比较 16 组级数、四行协方差响应、27 个三键路径乘积及九点环面上的环计数。行列式核验中零场指数取有理数一，保证负次幂仍是有理数。六组压强近似用 mpmath 十进制 42 位及 65 位工作精度比较，15 位有效数字与较高精度结果的相对误差小于 6e-15。归档近似值复算允许 1e-13 相对误差。只有宽度七条带端点使用定向包围，样例间的数值排序不外推。
 
 独立检出 `9d3bd2a` 后，对照表、双语编译、14 项局部测试及局部概率命令通过。两版 1296 个标签、84 条文献相符。英文 399 页和中文 383 页逐页渲染相同。
+
+独立检出 `65fe185` 后，双语编译、对照表、七项测试、两个示例程序及四点报告复算通过。两版 1327 个标签、86 条文献相符。英文 410 页和中文 393 页逐页渲染相同。
+
+[边界响应和临界振幅](paper/appendices/screening.tex)的六项测试通过，涵盖格路径分离、删点图、方盒比较、连续极限归一化和链上的压强求积。[报告](output/checks/screening.json)精确比较两个 65536 段有理和、[振幅证书](paper/sections/amplitude_bounds.tex)向外取整的整数端点、半径一至四的两种方盒均值及各截断区间。截断误差以同一自由方盒为基准。两种斜率的 14 组边界估计用 76 位十进制工作精度作数值求积，复算相对容差为 1e-18。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
