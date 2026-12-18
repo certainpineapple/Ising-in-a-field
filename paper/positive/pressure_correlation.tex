@@ -1,0 +1,181 @@
+\section{\bi{Pressure and two-point decay}{压强与两点关联衰减}}\label{sec:pressure-correlation}
+\bi{Continue to write $x=\sech^2 h$, $t=\tanh h$ and to compare
+Taylor coefficients in $x$ by $\succeq$. We first isolate the
+part of a vertex deletion that can be expressed in terms of the
+pressure. On a finite transitive graph with couplings preserved by
+a transitive group put $A_G=-|V|^{-1}\log P_G$.}
+{继续使用 $x=\sech^2 h$、$t=\tanh h$，用 $\succeq$ 比较关于 $x$ 的 Taylor 系数。先从删点比中分离出可用压强表示的部分。设有限图上有传递作用且耦合在该作用下不变，记 $A_G=-|V|^{-1}\log P_G$。}
+
+\begin{lemma}\label{lem:pressure-delete}
+\bi{For every vertex set $D$,
+$\log R_D^G\succeq |D|A_G\succeq0$. On a square torus with common
+coupling $K$ and side lengths at least three, let
+$c=q^4(q^{-1}-1)$ and let $\partial D$ consist of the crossing
+edges. Then}
+{对任意点集 $D$，有 $\log R_D^G\succeq |D|A_G\succeq0$。在两边长均至少为三、耦合为 $K$ 的正方格环面上，令 $c=q^4(q^{-1}-1)$，$\partial D$ 为跨出 $D$ 的边集，则}
+\begin{equation}\label{eq:pressure-delete}
+ 2\log R_D^G\succeq 2|D|A_G+\tfrac12 c|\partial D|x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Transitivity gives $2x A_G'=F_i^G-1\succeq0$, and}
+{由传递性有 $2x A_G'=F_i^G-1\succeq0$，且}
+\[
+ 2x\partial_x(\log R_D^G-|D|A_G)=
+ \sum_{j\notin D}(F_j^G-F_j^{G-D})\succeq0 .
+\]
+\bi{Indeed, reducing every coupling incident on $D$ to zero
+and discarding the isolated vertices gives $G-D$. Each difference
+is nonnegative coefficientwise by integrating \eqref{eq:replica-B}.
+All logarithms vanish at $x=0$. To sharpen the linear term, a
+single minus spin at $j$ has activity weight
+$X\prod_{e\ni j}q_e$. With $1/t=1+2X+O(X^2)$ and $X=x/4+O(x^2)$
+this gives $[x]F_j^G=(1-\prod_{e\ni j}q_e)/2$.
+If $j\notin D$ has $k_j$ neighbors in $D$, then the coefficient
+of its difference on the torus is
+$q^4(q^{-k_j}-1)/2\ge k_j c/2$. Sum over $j$ and use
+$\sum k_j=|\partial D|$.}
+{将接触 $D$ 的边耦合都降为零并去掉孤立点，得到 $G-D$。对式\eqref{eq:replica-B}积分知每个差逐项非负。所有对数在 $x=0$ 均为零。为改进一次项，注意只有 $j$ 点为负的构型权重为 $X\prod_{e\ni j}q_e$。用 $1/t=1+2X+O(X^2)$ 和 $X=x/4+O(x^2)$ 得 $[x]F_j^G=(1-\prod_{e\ni j}q_e)/2$。若 $j\notin D$ 有 $k_j$ 个邻点属于 $D$，则环面上该差的一次项为 $q^4(q^{-k_j}-1)/2\ge k_j c/2$。对 $j$ 求和并用 $\sum k_j=|\partial D|$ 即可。}
+\end{proof}
+
+\begin{theorem}\label{thm:pressure-correlation}
+\bi{On the plane take $K,h>0$, $v\in\mathbb Z^2$, $d=\|v\|_1$,
+$U_v=\langle\sigma_0\sigma_v\rangle-M^2$, and define}
+{在平面上取 $K,h>0$、$v\in\mathbb Z^2$、$d=\|v\|_1$、$U_v=\langle\sigma_0\sigma_v\rangle-M^2$，定义}
+\[
+ A=2K+\log(2\cosh h)-p,\qquad y=xe^{2A}=4e^{4K-2p},
+ \qquad \alpha=q^2(1-q^2).
+\]
+\bi{With $c$ as above, there is a function $W_v$ analytic in
+$|x|<1$ with $W_v\succeq0$ such that}
+{沿用上面的 $c$。存在 $|x|<1$ 内的解析函数 $W_v\succeq0$，使得}
+\begin{equation}\label{eq:pressure-correlation}
+ U_v=y^{d+1}e^{(d+2)cx}W_v(x),\qquad
+ W_v(0)=q^4\binom d{|v_1|}(\alpha/4)^d .
+\end{equation}
+\bi{In particular $U_0=1-M^2$, and for a unit vector $e$ along
+a lattice axis $U_e=\tfrac12\partial_Kp-M^2$.}
+{特别地 $U_0=1-M^2$，对沿坐标轴的单位向量 $e$ 有 $U_e=\tfrac12\partial_Kp-M^2$。}
+\end{theorem}
+\begin{proof}
+\bi{Fix a coefficient order $n$ and take a periodic square of
+side greater than $4(n+d+1)$. In \eqref{eq:replica-U} only
+connected sets $D$ of size at most $n$ containing both endpoints
+can contribute through that order. They lift uniquely from the
+origin, with the second endpoint at $v$, since every vertex
+can be reached within $n-1$ steps. Thus $|D|\ge d+1$.
+The numbers of occupied columns and rows are at least
+$|v_1|+1$ and $|v_2|+1$ by connectivity. Counting the two outer
+edges in each such line gives $|\partial D|\ge2(d+2)$.
+Consequently}
+{固定系数阶数 $n$，取边长大于 $4(n+d+1)$ 的周期方盒。在式\eqref{eq:replica-U}中，至此阶只有包含两端点且大小至多 $n$ 的连通集 $D$ 有贡献。因每个点在 $n-1$ 步内可达，这些集合从原点唯一提升到平面，另一端点为 $v$。故 $|D|\ge d+1$。连通性使占据列数和行数至少分别为 $|v_1|+1$、$|v_2|+1$。每行每列各计两条最外边，得 $|\partial D|\ge2(d+2)$。因此}
+\[
+ \frac{x^{|D|}(R_D^G)^2}{(xe^{2A_G})^{d+1}e^{(d+2)cx}}
+ =x^{|D|-d-1}\exp\!\left(2\log R_D^G-2(d+1)A_G-(d+2)cx\right)
+ \succeq0
+\]
+\bi{by Lemma~\ref{lem:pressure-delete}. All remaining factors
+in \eqref{eq:replica-W} are nonnegative. For order $n$ of the
+quotient one simply applies this argument through order $n+d+1$
+of the numerator, enlarging the torus accordingly.}
+{这里使用了引理\ref{lem:pressure-delete}。式\eqref{eq:replica-W}的其余因子非负。若需商的第 $n$ 阶，只需将上述论证用于分子的前 $n+d+1$ 阶，相应增大环面即可。}
+
+\bi{Only $|D|=d+1$ contributes to the constant. Such a set is
+a shortest path. Two nonconsecutive vertices on it cannot be
+adjacent, since that would shorten the path. Thus its induced
+graph is a chain, and the path can be recovered from the set.
+There are $\binom d{|v_1|}$ paths. Each touches $d$ internal and
+$2d+4$ external edges. In \eqref{eq:replica-T} all chain edges
+are necessary for connectivity, and parity at successive vertices
+forces the $\sinh(2K)$ choice on every edge. The resulting
+constant per path is $2^{-d}q^{3d+4}(\sinh(2K))^d=q^4(\alpha/4)^d$,
+also valid for a singleton.}
+{常数项只来自 $|D|=d+1$，这时集合恰为一条最短路。路上不连续的两点不能相邻，否则可缩短路径。因此诱导图为链，且由集合可恢复路径。这样的路径有 $\binom d{|v_1|}$ 条。每条接触 $d$ 条内部边和 $2d+4$ 条外部边。在式\eqref{eq:replica-T}中连通性要求每条链边都出现，沿链逐点施加奇偶条件迫使每条边都取 $\sinh(2K)$。每条路径的贡献为 $2^{-d}q^{3d+4}(\sinh(2K))^d=q^4(\alpha/4)^d$，单点情形也成立。}
+
+\bi{For the limit, two field derivatives of the log partition
+function select connected supports meeting both sites, by
+Lemma~\ref{lem:clusters}. In the activity expansion a derivative
+at a site just marks its multiplicity, with factor $-2$ per mark.
+This also works for repeated marks. Thus fixed coefficients
+stabilize, including after substitution of $X(x)$.
+On $|x|\le r<1$ the covariance is bounded by its value at $r$
+by coefficient positivity, hence by one by Cauchy--Schwarz.
+Convergence of the coefficients and the geometric tail bound
+from any larger radius below one give locally uniform convergence.
+Positive real fields have a unique Gibbs state, identifying the
+limit. Likewise $A_G$ converges to $A$ by the moment expansion.
+Removing the factor $x^{d+1}$ leaves an analytic quotient since
+the lower orders vanish and the exponential has no zero.
+Finally the two coordinate directions contribute equally to
+$\partial_Kp$ by square symmetry. The derivative is the bond mean
+per site by the pressure limit and differentiability at positive
+field \cite{Ott}.}
+{由引理\ref{lem:clusters}，配分函数对数的两次场导数只选出同时经过两点的连通支撑。在活度展开中，每次求导只需乘以该点的重数和因子 $-2$，重复标记也成立。因此固定阶系数稳定，代入 $X(x)$ 后仍然如此。在 $|x|\le r<1$ 上，由系数非负，协方差的模至多为在 $r$ 处的值，再由柯西不等式知至多为一。取介于 $r$ 与一之间的较大半径，可用几何尾界结合系数收敛得到局部一致收敛。正实场 Gibbs 态唯一，从而识别出极限。同理，由矩展开有 $A_G\to A$。低阶项消失且指数因子无零点，故除去 $x^{d+1}$ 后的商解析。最后，由正方格对称性，两个方向对 $\partial_Kp$ 的贡献相等。由压强极限及正场下的可微性\cite{Ott}，该导数等于每点的键自旋乘积和的期望。}
+\end{proof}
+
+\begin{corollary}\label{cor:pressure-decay}
+\bi{For $0<h_1<h_2$ use subscripts for evaluation at these fields.
+Then}
+{对 $0<h_1<h_2$，用下标表示在这两个外场处取值。则}
+\begin{align}
+ \frac{U_v(h_2)}{U_v(h_1)}
+ &\le e^{-2(d+1)(p_2-p_1)-(d+2)c(x_1-x_2)},\notag\\
+ -\partial_h\log U_v&\ge 2(d+1)M+2(d+2)cxt.\label{eq:pressure-decay}
+\end{align}
+\bi{For $v\ne0$, let $\tau_v=-\lim_{k\to\infty}k^{-1}\log U_{kv}$.
+As a function of $z=-\log x$ on the positive axis,
+$\tau_v-2dp+dc e^{-z}$ is nondecreasing and concave.
+Thus $\tau_v-2dp$ is strictly increasing and strictly concave,
+and}
+{对 $v\ne0$ 令 $\tau_v=-\lim_{k\to\infty}k^{-1}\log U_{kv}$。作为 $z=-\log x$ 在正轴上的函数，$\tau_v-2dp+dc e^{-z}$ 非降且凹。因此 $\tau_v-2dp$ 严格递增且严格凹，并有}
+\[
+ \tau_v(h_2)-\tau_v(h_1)\ge 2d(p_2-p_1)+dc(x_1-x_2).
+\]
+\end{corollary}
+\begin{proof}
+\bi{Since $W_v$ is positive and nondecreasing in $x$, taking
+a ratio and a logarithmic derivative of \eqref{eq:pressure-correlation}
+gives \eqref{eq:pressure-decay}. The existence and positivity
+of $\tau_v$ follow from \cite[Theorem 1.2]{OttOZ}. The function
+$\log W_{kv}(e^{-z})$ is nonincreasing and convex by H\"older's
+inequality applied to its positive series before taking the
+logarithm. Consequently}
+{由于 $W_v$ 为正且关于 $x$ 非降，对式\eqref{eq:pressure-correlation}取比值和对数导数即得式\eqref{eq:pressure-decay}。$\tau_v$ 的存在性和正性见\cite[定理 1.2]{OttOZ}。在取对数前对正项级数使用 H\"older 不等式，可知 $\log W_{kv}(e^{-z})$ 非增且凸。于是}
+\[
+ \tau_v-2dp+dc e^{-z}
+ =-d(\log4+4K)+\lim_{k\to\infty}\frac{-\log W_{kv}(e^{-z})}k
+\]
+\bi{has both claimed properties by pointwise limits. Subtracting
+$dc e^{-z}$ gives strictness. Also $p=2K+\log2+z/2-A(e^{-z})$
+is concave in $z$ by coefficient positivity of $A$. These conclusions
+use the variable $z$.}
+{由逐点极限保留所述两种性质。再减去 $dc e^{-z}$ 即得严格性。又由 $A$ 的系数非负，$p=2K+\log2+z/2-A(e^{-z})$ 关于 $z$ 也是凹函数。这些凹性结论使用的是变量 $z$。}
+\end{proof}
+
+\begin{corollary}\label{cor:pressure-chi}
+\bi{For $a=(\alpha/4)y e^{cx}$ one has $2a<1$ and}
+{令 $a=(\alpha/4)y e^{cx}$，则 $2a<1$，且}
+\[
+ \chi\succeq 1-M^2+q^4 y e^{2cx}\frac{4a}{(1-2a)(1-a)}
+ \succeq q^4y e^{2cx}\left(1+\frac{4a}{(1-2a)(1-a)}\right).
+\]
+\bi{The first bound agrees through degree two.}
+{第一个下界至二次项均取等。}
+\end{corollary}
+\begin{proof}
+\bi{The finite identity $\chi=\sum_v U_v$ passes to each
+coefficient because only distances below its order enter. It
+also holds for $0<x<1$ by summing nonnegative terms. Keep
+$U_0$ and retain only $W_v(0)$ for $d\ge1$. The number of
+shortest paths to all points at distance $d$ is $4(2^d-1)$,
+since the four quadrants give $4\cdot2^d$ and each of the four
+axial paths occurs twice. The series of lower bounds must
+converge at positive field because $\chi$ is finite. This forces
+$2a<1$. Summing the two geometric series gives the first
+inequality. Only $d=1$ contributes beyond the origin at degree
+two, and its leading coefficient is exact. Applying the same
+constant-term estimate to $U_0$ gives the second inequality.
+All comparisons are in powers of $x$, including the factors
+that contain $y$.}
+{有限图恒等式 $\chi=\sum_v U_v$ 可逐项取极限，因为只有小于该阶的距离出现。再对非负项求和即得 $0<x<1$ 上的等式。保留 $U_0$，对 $d\ge1$ 只留 $W_v(0)$。到距离 $d$ 各点的最短路共有 $4(2^d-1)$ 条，因为四个象限给出 $4\cdot2^d$，其中四条轴向路径各重复一次。正场下 $\chi$ 有限，故下界级数收敛，必有 $2a<1$。两个几何级数求和给出第一式。除原点外，二次项只有 $d=1$ 有贡献，且其首项系数准确。再对 $U_0$ 也只留常数因子，得到第二式。所有比较均按 $x$ 的幂次进行，含 $y$ 的因子也如此。}
+\end{proof}

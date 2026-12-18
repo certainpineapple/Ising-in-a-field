@@ -1,0 +1,153 @@
+\section{\bi{A rotation for the two corners of a path}
+{路径上两个角点的旋转}}\label{sec:junction-rotation}
+
+\bi{Keep the paths and the inactive state of
+\eqref{eq:brick-pair}. The two-variable path symbol in
+\eqref{eq:brick-path} suggests allowing its constant
+coefficient to vary as well. We shall use a two by two
+determinant, motivated by the Schwarz problem on the
+symmetrized bidisc \cite{AglerYoung}. For $0<q,z<1$ put}
+{保留式\eqref{eq:brick-pair}的路径和零激活态。式\eqref{eq:brick-path}的二变元路径符号提示也可让其常数项变化。受对称双圆盘上 Schwarz 问题\cite{AglerYoung}的启发，以下用二阶行列式实现。对 $0<q,z<1$ 置}
+\begin{equation}\label{eq:junction-factors}
+ f(t)=\frac{q+t}{1+qt},\quad A=zf(z),\quad R=Af(A),\quad
+ \lambda=\frac{R-qA}{R(1+qA)}.
+\end{equation}
+\bi{Since $q<f(t)<1$ for $0<t<1$ we have $0<\lambda<1$,
+$0<R<A<z$ and $R<A(2q+A)$. In this section $u$ denotes
+the new series variable. An extra uniform field will be
+denoted by $\eta$.}
+{当 $0<t<1$ 时 $q<f(t)<1$，故 $0<\lambda<1$、$0<R<A<z$ 且 $R<A(2q+A)$。本节用 $u$ 作新的级数变量，另加的均匀场记为 $\eta$。}
+
+\begin{theorem}\label{thm:junction-rotation}
+\bi{For $K,H>0$, $q=e^{-2K}$, $z=e^{-2H}$ the expansion
+defined below gives}
+{对 $K,H>0$、$q=e^{-2K}$、$z=e^{-2H}$，下文构造的展开给出}
+\begin{equation}\label{eq:junction-series}
+\begin{aligned}
+ p={}&2K+H+\tfrac18\log W_0(0)-\tfrac14\log(1+\lambda R)
+                  +\sum_{j\ge1}p_jR^j,\\
+ M={}&m_{\rm blk}+\sum_{j\ge1}m_jR^j,\qquad
+ |p_j|\le\frac1{2j},\quad |m_j|\le2m_{\rm blk}.
+\end{aligned}
+\end{equation}
+\bi{Here $W_0,m_{\rm blk}$ are those of the site or pair
+count. The absolute tail bounds in \eqref{eq:brick-series}
+hold with $\nu=1/2$ and the present $R$.}
+{这里 $W_0,m_{\rm blk}$ 采用逐点或成对法的值。式\eqref{eq:brick-series}的绝对余项界取 $\nu=1/2$ 和本节的 $R$ 仍成立。}
+\end{theorem}
+\begin{proof}
+\bi{Introduce the same independent negative-spin probes as
+in the proof of Theorem~\ref{thm:bricks}. For each path let}
+{采用定理\ref{thm:bricks}证明中的独立负自旋探针。对每条路径置}
+\[
+ X=x_C f(zx_a)/f(z),\quad Y=x_D f(zx_b)/f(z),\qquad
+ L=(1+qzx_a)(1+qzx_b).
+\]
+\bi{The physical path symbol is $L[1+qA(X+Y)+A^2XY]$,
+and $|X|,|Y|\le1$ for $|x_i|\le1$ by the calculation
+for \eqref{eq:brick-path}. Replace the bracket by}
+{物理路径符号为 $L[1+qA(X+Y)+A^2XY]$。由式\eqref{eq:brick-path}的计算，若 $|x_i|\le1$ 则 $|X|,|Y|\le1$。把方括号换为}
+\begin{equation}\label{eq:junction-det}
+\begin{aligned}
+ G_u&=1+\lambda u+(1-\lambda)u(X+Y)+u(\lambda+u)XY\\
+    &=\det\!\big(I+u\operatorname{diag}(1,X)
+                          O\operatorname{diag}(1,Y)O^\top\big),\\
+ O&=\begin{pmatrix}\sqrt\lambda&\sqrt{1-\lambda}\\
+                 -\sqrt{1-\lambda}&\sqrt\lambda\end{pmatrix}.
+\end{aligned}
+\end{equation}
+\bi{Indeed the product after $u$ has trace
+$\lambda+(1-\lambda)(X+Y)+\lambda XY$ and determinant $XY$.
+It has operator norm at most one, hence the determinant
+in \eqref{eq:junction-det} cannot vanish for $|u|<1$.
+Multiplication by $L$ clears each denominator and restores
+multiaffinity. The physical point follows from}
+{因为 $u$ 后的矩阵乘积的迹为 $\lambda+(1-\lambda)(X+Y)+\lambda XY$，行列式为 $XY$。其算子范数至多为一，故式\eqref{eq:junction-det}的行列式在 $|u|<1$ 无零点。乘回 $L$ 清去各分母并恢复多仿射性。物理点由下式确定}
+\[
+ (1-\lambda)R=qA(1+\lambda R),\qquad
+ R(\lambda+R)=A^2(1+\lambda R).
+\]
+\bi{The first equality defines $\lambda$. For the second
+use $1+\lambda R=(1+R)/(1+qA)$ and
+$R(1+qA)-qA=A^2$. Thus the physical symbol receives a
+factor $1+\lambda R$ on each of the $N/4$ paths.}
+{第一式就是 $\lambda$ 的定义。第二式用 $1+\lambda R=(1+R)/(1+qA)$ 和 $R(1+qA)-qA=A^2$ 得到。故在 $N/4$ 条路径上物理符号各多出一个因子 $1+\lambda R$。}
+
+\bi{Keep the internal ferromagnetic bonds unchanged. For
+fixed $|u|<1$, compactness enlarges the path probe radii
+above one. Applying Lemma~\ref{lem:midpoint-contract}
+at every site gives nonvanishing at and around unit probes.
+The resulting sum has degree at most $2(N/4)$ in $u$.
+Its value at zero fixes both corners positive on every path
+and gives $W_0(0)^{N/8}$. By the root and Fourier estimates
+in Theorem~\ref{thm:bricks} with disk radius one, the
+logarithm per site and its derivative in $\eta$ have
+positive-degree coefficients bounded as stated.}
+{保留内部铁磁键。固定 $|u|<1$，由紧性可将路径探针半径稍增至大于一。逐点应用引理\ref{lem:midpoint-contract}，在全一探针及其邻域内无零点。所得和关于 $u$ 的次数至多为 $2(N/4)$。零点处每条路径的两角点固定为正，得到 $W_0(0)^{N/8}$。在单位半径圆盘上使用定理\ref{thm:bricks}中的根分解和 Fourier 估计，得到每点对数及其对 $\eta$ 导数的正阶系数界。}
+
+\bi{For the coefficient construction retain the physical
+block tables of \eqref{eq:brick-pair} and multiply the
+receiving block by the indicated constant for each path.
+The columns below follow by comparing $G_u$ term by term
+with the physical bracket.}
+{计算系数时保留式\eqref{eq:brick-pair}的物理块权表，每条路径在叶端块乘以下列常数。把 $G_u$ 逐项与物理方括号比较即得各列。}
+\begin{equation}\label{eq:junction-states}
+\begin{array}{c|cccccc}
+ (C,D)&00&00&01&10&11&11\\
+ \bi{degree}{次数}&0&1&1&1&1&2\\
+ \bi{multiplier}{乘子}&1&\lambda&(1-\lambda)/(qA)&
+        (1-\lambda)/(qA)&\lambda/A^2&1/A^2
+\end{array}
+\end{equation}
+\bi{These multipliers are held fixed under the field
+derivative. Define $p_j,m_j$ by \eqref{eq:brick-difference}
+with these states, $u$ as series variable and $\eta$ as
+field. The unique inactive state and the same support spans
+give the identical connected-support proof. Passing to
+the limit and summing at $u=R$ proves \eqref{eq:junction-series}.
+The bound of Theorem~\ref{thm:sparse-cut} still applies,
+since replacing $3^r$ by $5^r$ in \eqref{eq:sparse-count}
+only changes its constant.}
+{对附加场求导时固定这些乘子。以此状态表、级数变量 $u$ 和场 $\eta$ 按式\eqref{eq:brick-difference}定义 $p_j,m_j$。零状态唯一且支撑跨度未变，故连通支撑论证原样适用。取极限并在 $u=R$ 求和，得式\eqref{eq:junction-series}。定理\ref{thm:sparse-cut}的上界仍成立，因为在式\eqref{eq:sparse-count}中将 $3^r$ 改为 $5^r$ 只改变常数。}
+\end{proof}
+
+\begin{proposition}\label{prop:junction-optimal}
+\bi{Fix this four-site path and all its probes. Suppose a
+multiaffine symbol depends analytically on a parameter in
+the unit disk, has no zero for probes in the open unit disks,
+pins $C$ positive at zero, and at $u_*$ is proportional with
+nonzero factor to the full physical symbol. Then $|u_*|\ge R$.
+Equality is attained in \eqref{eq:junction-det}.}
+{固定这条四点路径及其全部探针。设多仿射符号解析依赖于单位圆盘内的参数，在各探针的开单位圆盘内无零点，零参数时固定 $C$ 为正，且在 $u_*$ 处为完整物理符号的非零倍数。则 $|u_*|\ge R$，式\eqref{eq:junction-det}达到等号。}
+\end{proposition}
+\begin{proof}
+\bi{Set all probes except $x_C$ to a real $s\in(0,1)$.
+In $a(u)+b(u)x_C$ we have $a\ne0$, $|b/a|\le1$ and
+$b(0)=0$. Schwarz's lemma gives $|b(u_*)/a(u_*)|\le|u_*|$.
+As $s\uparrow1$ the physical ratio tends to
+$(qA+A^2)/(1+qA)=R$. The construction pins both corners
+and satisfies even closed probe stability.}
+{令 $x_C$ 外各探针等于实数 $s\in(0,1)$。所得 $a(u)+b(u)x_C$ 满足 $a\ne0$、$|b/a|\le1$ 和 $b(0)=0$。由 Schwarz 引理得 $|b(u_*)/a(u_*)|\le|u_*|$。令 $s\uparrow1$，物理比值趋于 $(qA+A^2)/(1+qA)=R$。上述构造固定两个角点，且探针在闭盘内仍无零点。}
+\end{proof}
+
+\bi{At $q=z=1/2$ we obtain $A=2/5,R=3/10,\lambda=5/18$.
+For comparison with the bond count, here $\rho_*>R$
+since $2x<4H/3$ and $e^{4H/3}=2^{2/3}<8/5$ imply
+$\sinh\mathcal B(x,x)<39/(40\sqrt3)<(1-R)/(2\sqrt R)$.
+For fixed $H$ and $K\downarrow0$ the bond factor
+tends to zero and $R$ tends to $z$. A different observation
+will allow much longer paths. Define}
+{当 $q=z=1/2$，得到 $A=2/5,R=3/10,\lambda=5/18$。与逐边法比较，该处 $\rho_*>R$，因为 $2x<4H/3$ 及 $e^{4H/3}=2^{2/3}<8/5$ 给出 $\sinh\mathcal B(x,x)<39/(40\sqrt3)<(1-R)/(2\sqrt R)$。固定 $H$ 令 $K\downarrow0$，逐边因子趋零，$R$ 趋于 $z$。下一个观察可以处理更长的路径。定义}
+\begin{equation}\label{eq:junction-transition}
+ B_u(s,t)=\lambda(1+u)\ind_{s=t}+(1-\lambda)u^t,\qquad
+ G_u=\sum_{s,t=0}^1 u^s X^s B_u(s,t)Y^t .
+\end{equation}
+\bi{Indeed the four coefficients reproduce \eqref{eq:junction-det}.
+For $u>0$, $B_u/(1+u)$ copies the parent with probability
+$\lambda$ and otherwise samples a fresh bit with weights
+$(1,u)$. Equivalently $\ind_{s=t}=\E\epsilon^{s+t}$ for a
+uniform random sign. This binary identity is the shared
+sign projection of \cite{ATG} and follows immediately from
+even and odd powers. The chain construction below uses the
+transition directly.}
+{四个系数恰还原式\eqref{eq:junction-det}。对 $u>0$，$B_u/(1+u)$ 以概率 $\lambda$ 复制父位，否则按权重 $(1,u)$ 独立抽样。等价地，均匀随机符号满足 $\ind_{s=t}=\E\epsilon^{s+t}$。这是文献\cite{ATG}的共享符号投影在二元情形的形式，由幂次的奇偶性直接得到。下文的链构造直接使用转移矩阵。}

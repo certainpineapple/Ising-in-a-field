@@ -1,0 +1,204 @@
+\section{\bi{A majority representation at every temperature}{所有温度下的多数规则表示}}\label{sec:majority}
+\bi{Write $\beta_n=4^{-n}\binom{2n}n$, $\ell_n=a_n/\beta_n$, and $M_0=M(K,0+)$. For positive integers $m$ put}
+{记 $\beta_n=4^{-n}\binom{2n}n$、$\ell_n=a_n/\beta_n$、$M_0=M(K,0+)$。对正整数 $m$ 定义}
+\begin{align}
+ G_m(t)&=t\sum_{j=0}^{m-1}\beta_j x^j,\qquad
+ G_\infty(t)=1,\notag\\
+ P_m(h)&=2K+\log(2\cosh h)-\frac12\sum_{j=1}^{m-1}
+                  \frac{\beta_j}{j}x^j,\qquad P_\infty(h)=2K+h .
+ \label{eq:majority-kernels}
+\end{align}
+
+\begin{lemma}\label{lem:majority-kernels}
+\bi{For $m<\infty$, $G_m$ is the expected sign of a majority
+of $2m-1$ independent spins with mean $t$. Also}
+{对有限 $m$，$G_m$ 是 $2m-1$ 个均值为 $t$ 的独立自旋按多数决定的符号的期望。并且}
+\begin{align}
+ G_m(t)&=(2m-1)\beta_{m-1}\int_0^t(1-v^2)^{m-1}\dd v
+         =I_{t^2}(1/2,m),\notag\\
+ G_{m+1}(t)-G_m(t)&=\beta_m t x^m,\qquad
+ \partial_h P_m=G_m(t).
+ \label{eq:majority-step}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{Here $I$ is the regularized incomplete beta function. Put
+$w=(1+t)/2$. Twice the binomial probability of at least $m$
+successes with parameter $w$, minus one, vanishes at $t=0$.
+On differentiation with respect to $t$ the factor two cancels.
+The derivatives in the binomial tail telescope, leaving}
+{这里 $I$ 为正则化不完全 beta 函数。令 $w=(1+t)/2$。成功概率为 $w$ 时，至少成功 $m$ 次的二项概率乘二再减一，在 $t=0$ 处为零。按 $t$ 求导时因子二消去，二项尾和的相邻导数项相消，仅余}
+\[
+ (2m-1)\binom{2m-2}{m-1}w^{m-1}(1-w)^{m-1}
+   =(2m-1)\beta_{m-1}x^{m-1}.
+\]
+\bi{The derivative of $G_m$ is the same by
+$2(j+1)\beta_{j+1}=(2j+1)\beta_j$. Use $G_m(0)=0$, $G_m(1)=1$
+and substitute $v^2$ in the integral. The other identities are
+immediate from \eqref{eq:majority-kernels}. For $t>0$ the binomial
+series gives $G_m\uparrow1$. The decreasing $P_m$ tend to $P_\infty$
+since the limiting derivative is one and the strong-field constant
+is $2K$. Indeed for $x<1$ the omitted correction to the leading term
+is bounded by $\sum_{j\ge1}x^j/(2j)$. At $x=1$ use
+$\beta_j=O(j^{-1/2})$ by Stirling's formula, so the series for
+pressure converges uniformly up to that endpoint.}
+{由 $2(j+1)\beta_{j+1}=(2j+1)\beta_j$，$G_m$ 的导数相同。再用 $G_m(0)=0$、$G_m(1)=1$，在积分中换元为 $v^2$ 即可。其余恒等式由式\eqref{eq:majority-kernels}直接得到。对 $t>0$，二项级数给出 $G_m\uparrow1$。递减的 $P_m$ 趋于 $P_\infty$，因为极限的导数为一，强场常数为 $2K$。事实上当 $x<1$ 时，首项以外的级数修正由 $\sum_{j\ge1}x^j/(2j)$ 控制。在 $x=1$ 处，由 Stirling 公式有 $\beta_j=O(j^{-1/2})$，故压强级数直到该端点都一致收敛。}
+\end{proof}
+
+\begin{theorem}\label{thm:majority}
+\bi{For every finite $K>0$ there is a unique probability $\pi_K$
+on $\{1,2,\ldots,\infty\}$ giving all three formulas for every
+$h>0$,}
+{对每个有限的 $K>0$，在 $\{1,2,\ldots,\infty\}$ 上存在唯一的概率分布 $\pi_K$，使以下三式对全部 $h>0$ 成立，}
+\begin{align}
+ M(K,h)&=\mathbb E_{\pi_K}G_m(t),\qquad
+ p(K,h)=\mathbb E_{\pi_K}P_m(h),\label{eq:majority}\\
+ \chi(K,h)&=\sum_{m=1}^\infty\pi_K(m)(2m-1)\beta_{m-1}x^m.
+ \label{eq:majority-chi}
+\end{align}
+\bi{The tails and masses are}
+{尾概率和质量为}
+\begin{align}
+ \Pr(m>n)&=\ell_n,\qquad \pi_K(m)=\ell_{m-1}-\ell_m\quad(m<\infty),
+ \label{eq:majority-masses}\\
+ \pi_K(\infty)&=M_0=\left(1-\sinh(2K)^{-4}\right)_+^{1/8},
+ \qquad \pi_K(1)=q^4.\notag
+\end{align}
+\bi{Every finite mass is positive and $\ell_n$ is strictly
+increasing in $K$ for every $n\ge1$. In particular the law increases
+in stochastic order. More precisely}
+{每个有限点的质量都为正，且对所有 $n\ge1$，$\ell_n$ 随 $K$ 严格增加。因此该分布按通常随机序增加。具体地，}
+\begin{equation}\label{eq:majority-lower}
+ \pi_K(m)\ge\frac{q^4}{(2m-1)\beta_{m-1}}
+          \frac{((1-q^4)/2)^{m-1}}{(m-1)!}\qquad(1\le m<\infty).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{First work on a finite graph. Write $a_{i,n}=[x^n]F_i^G$.
+Differentiating the common field at every site gives
+$\partial_t\langle\sigma_i\rangle=x^{-1}\sum_j U_{ij}$.
+On the other hand differentiating $t\sum_n a_{i,n}x^n$
+and using Theorem~\ref{thm:replicas} yields}
+{先在有限图上证明。记 $a_{i,n}=[x^n]F_i^G$。对所有格点的共同场求导，得 $\partial_t\langle\sigma_i\rangle=x^{-1}\sum_j U_{ij}$。另一方面，对 $t\sum_n a_{i,n}x^n$ 求导，并用定理\ref{thm:replicas}，得到}
+\begin{equation}\label{eq:majority-response}
+ (2n+1)a_{i,n}-2(n+1)a_{i,n+1}
+       =[x^{n+1}]\sum_j U_{ij}\ge0.
+\end{equation}
+\bi{Thus $a_{i,n}/\beta_n$ decreases weakly from one to zero,
+the limit following from radius greater than one. Taking successive
+differences gives a probability on finite $m$, possibly depending
+on $i$. Summing $G_m$ against this probability gives the site's
+magnetization by nonnegative summation.}
+{故 $a_{i,n}/\beta_n$ 从一单调不增地趋于零，极限由收敛半径大于一得到。取相邻差得到有限正整数上的概率分布，它可以依赖于 $i$。对该分布求 $G_m$ 的期望，交换非负项求和即得该点磁化。}
+
+\bi{On periodic squares the sites are equivalent.
+At each order these coefficients stabilize. Indeed, marking the
+activity at $i$ in the log partition function selects connected
+supports meeting $i$ by Lemma~\ref{lem:clusters}. A term of degree
+at most $n$ uses at most $n$ sites, so for large enough squares
+its entire neighborhood lifts to the plane. Division by $t$
+and substitution of $X=(x/4)(1+X)^2$ preserve this assertion.
+The limits are $a_n$ by \eqref{eq:quad-M}. Stabilization holds as
+an identity in the uniform coupling, hence also for its derivative.}
+{在周期方盒上各点等价。每一固定阶的系数最终稳定。事实上由引理\ref{lem:clusters}，在配分函数对数中标记点 $i$ 的活度，只选出与 $i$ 相遇的连通支撑。次数至多为 $n$ 的项最多用 $n$ 个点，在足够大的方盒上整个邻域都可提升到平面。除以 $t$ 和代入 $X=(x/4)(1+X)^2$ 均保持这一性质。由式\eqref{eq:quad-M}，极限是 $a_n$。这种稳定对均匀耦合是恒等式，故对其导数也成立。}
+
+\bi{Consequently $\ell_n$ decreases to a limit $\ell_\infty\ge0$.
+Give infinity that mass and finite points their successive
+differences. Tonelli's theorem and $G_\infty=t\sum_{n\ge0}\beta_n x^n$
+give the magnetization in \eqref{eq:majority}. As $h\downarrow0$
+each finite kernel tends to zero and all are bounded by one.
+Dominated convergence identifies $\ell_\infty$ with $M_0$, given
+by Yang's formula \cite{Yang}. Conversely the coefficient of $x^n$
+in $M/t$ fixes the tail probability times $\beta_n$, proving uniqueness.
+Apply the same summation to the subtracted series in $P_m$ and use
+\eqref{eq:quad-zero}. Differentiation on compact intervals in $h>0$
+is justified by a geometric bound times a polynomial in $m$,
+giving \eqref{eq:majority-chi}.}
+{所以 $\ell_n$ 单调趋于极限 $\ell_\infty\ge0$。把该质量赋给无穷点，将相邻差赋给各有限点。由 Tonelli 定理和 $G_\infty=t\sum_{n\ge0}\beta_n x^n$ 得式\eqref{eq:majority}的磁化式。当 $h\downarrow0$ 时，各有限核趋于零且所有核以一为界。支配收敛给出 $\ell_\infty=M_0$，其值由 Yang 公式\cite{Yang}确定。反向看，$M/t$ 的 $x^n$ 系数确定尾概率乘以 $\beta_n$，故分布唯一。对 $P_m$ 中减去的级数作同样求和，利用式\eqref{eq:quad-zero}得到压强。对 $h>0$ 的紧子区间，导数可用几何级数项乘以 $m$ 的多项式控制，逐项求导得到式\eqref{eq:majority-chi}。}
+
+\bi{For strictness fix a site $i$ and a neighbor $b$ on a sufficiently
+large periodic square. Put $R=R_{\{i\}}^G$. The singleton term in
+\eqref{eq:replica-U} and \eqref{eq:replica-B} gives}
+{为证严格性，在足够大的周期方盒上固定点 $i$ 及邻点 $b$，令 $R=R_{\{i\}}^G$。取式\eqref{eq:replica-U}和式\eqref{eq:replica-B}中的单点项，得}
+\[
+ U_{ii}\succeq xq^4 R^2,\qquad
+ B_{i;ib}\succeq xq^4 R^2 F_b^{G-\{i\}}\succeq xq^4R^2 .
+\]
+\bi{The one-site flip gives
+$\langle\sigma_i\rangle=1-2q^4X+O(X^2)$, hence
+$a_{i,1}=(1-q^4)/2$ and $\pi_K(1)=q^4$.
+In \eqref{eq:replica-log} the isolated site's new $F_i$ equals one.
+Keeping its contribution at order one and using nonnegativity at
+higher orders gives}
+{单点翻转给出 $\langle\sigma_i\rangle=1-2q^4X+O(X^2)$，故 $a_{i,1}=(1-q^4)/2$ 且 $\pi_K(1)=q^4$。式\eqref{eq:replica-log}中孤立点的新 $F_i$ 等于一。保留其一阶贡献并用高阶的非负性，得到}
+\[
+ 2\log R\succeq (1-q^4)x/2,\qquad
+ R^2\succeq\exp((1-q^4)x/2).
+\]
+\bi{The second comparison follows by expanding the exponential of
+the nonnegative difference. Use this in \eqref{eq:majority-response}
+with $n=m-1$. Its left side is $(2m-1)\beta_{m-1}\pi_K(m)$
+after stabilization. This proves \eqref{eq:majority-lower}.
+The same estimate on one bond derivative bounds
+$\partial_K a_n$ from below by $q^4((1-q^4)/2)^{n-1}/(n-1)!$,
+since all other bond derivatives are coefficientwise nonnegative.}
+{第二个比较由展开非负差的指数得到。代入式\eqref{eq:majority-response}并取 $n=m-1$。左边稳定后为 $(2m-1)\beta_{m-1}\pi_K(m)$，得式\eqref{eq:majority-lower}。对一条键的导数用同一估计即知 $\partial_K a_n$ 至少为 $q^4((1-q^4)/2)^{n-1}/(n-1)!$，因为其他各键的导数都逐项非负。}
+\end{proof}
+
+\bi{The independent spins occur only in the kernels. The weights depend on the two-dimensional model.}
+{独立自旋只出现在核函数中，权重依赖二维模型。}
+\begin{corollary}\label{cor:majority-sign}
+\bi{At every finite $K>0$, for $z=t^2$ and integers $k\ge0$,}
+{对任意有限 $K>0$，取 $z=t^2$，对各整数 $k\ge0$ 有}
+\begin{equation}
+ (-1)^k\partial_z^k\big(\chi\cosh^2 h\big)>0
+             \qquad(0<z<1).\label{eq:majority-sign}
+\end{equation}
+\bi{In particular $M$ is strictly concave in $t$ on $(0,1)$.}
+{特别地，$M$ 作为 $t$ 的函数在 $(0,1)$ 上严格凹。}
+\end{corollary}
+\begin{proof}
+\bi{Here $\chi\cosh^2h=\partial_t M$. Divide
+\eqref{eq:majority-chi} by $x$ and differentiate its series in
+$x=1-z$. Each coefficient is strictly positive. For concavity
+use $\partial_t=2t\partial_z$ on the resulting derivative.}
+{这里 $\chi\cosh^2h=\partial_t M$。用 $x$ 除式\eqref{eq:majority-chi}后，对所得 $x=1-z$ 的级数求导。每个系数都严格为正。再对所得一阶导数使用 $\partial_t=2t\partial_z$，即得凹性。}
+\end{proof}
+
+\begin{proposition}\label{prop:majority-tail}
+\bi{Knowing the first $N$ moments and $M_0$, retain the terms
+$m\le N$ and $m=\infty$ in \eqref{eq:majority}. The remaining
+magnetization lies between $(\ell_N-M_0)G_{N+1}(t)$ and
+$\ell_N-M_0$. The width is}
+{已知前 $N$ 阶矩与 $M_0$ 后，在式\eqref{eq:majority}中保留 $m\le N$ 与 $m=\infty$ 的项。剩余磁化介于 $(\ell_N-M_0)G_{N+1}(t)$ 和 $\ell_N-M_0$ 之间，区间宽度为}
+\[
+ (\ell_N-M_0)(1-G_{N+1}(t))
+ \le(\ell_N-M_0)\beta_{N+1}x^{N+1}/t .
+\]
+\bi{The remaining pressure is between $(\ell_N-M_0)P_\infty$
+and $(\ell_N-M_0)P_{N+1}$. For the direct truncation}
+{剩余压强介于 $(\ell_N-M_0)P_\infty$ 和 $(\ell_N-M_0)P_{N+1}$ 之间。对于直接截断式}
+\[
+ p_N=2K+\log(2\cosh h)-\frac12\sum_{n=1}^N a_n x^n/n
+\]
+\bi{and $\alpha=0$ or $M_0$, one has}
+{取 $\alpha=0$ 或 $M_0$，则}
+\begin{equation}\label{eq:majority-tail}
+ 0\le p_N-\frac{\alpha}2\sum_{n>N}\frac{\beta_n x^n}n-p
+ \le\frac{\ell_N-\alpha}2\sum_{n>N}\frac{\beta_n}n .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{The unassigned finite mass is $\ell_N-M_0$. Use monotonicity
+of both kernels in $m$. By the majority interpretation,
+$1-G_{N+1}$ is twice the probability of a negative majority among
+$2N+1$ trials. The series for the same difference is
+$t\sum_{j>N}\beta_j x^j$. Bound $\beta_j$ by $\beta_{N+1}$ and
+sum the geometric series. For pressure the middle expression in
+\eqref{eq:majority-tail} equals
+$\frac12\sum_{n>N}(\ell_n-\alpha)\beta_n x^n/n$.
+All coefficients are nonnegative and $\ell_n\le\ell_N$.
+Thus the maximum error occurs at zero field and can be checked
+using \eqref{eq:onsager}.}
+{未分配的有限质量为 $\ell_N-M_0$，利用两个核关于 $m$ 的单调性即可。按多数规则，$1-G_{N+1}$ 是 $2N+1$ 次试验中负号占多数的概率的两倍。该差也等于 $t\sum_{j>N}\beta_j x^j$。把 $\beta_j$ 放大到 $\beta_{N+1}$ 并对几何级数求和。对于压强，式\eqref{eq:majority-tail}中间的量等于 $\frac12\sum_{n>N}(\ell_n-\alpha)\beta_n x^n/n$。各项系数均非负且 $\ell_n\le\ell_N$。所以最大误差出现在零场，可以用式\eqref{eq:onsager}核对。}
+\end{proof}

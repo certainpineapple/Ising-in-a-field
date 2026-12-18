@@ -1,0 +1,37 @@
+\section{\bi{From graphs to the square lattice}{从有限图到正方格}}
+\bi{Take uniform nearest-neighbor coupling $K>0$ on $\Z^2$. We use $q=e^{-2K}$, $Y=q^2$, $X=e^{-2h}$, $t=\tanh h$, $x=1-t^2=4X/(1+X)^2$ and $h>0$. Write $p$ for the limiting log partition function per site, $M=\partial_h p$ and $\chi=\partial_h M$. The limit along squares exists by tiling. Indeed adding or removing a bond changes the logarithm by at most $K$. Tiling a large square by squares of side $L$ thus puts the limsup and liminf within $O(K/L)$ of the same free-square value, since the uncovered fraction tends to zero. Periodic seams cost $O(K/L)$ as well.}
+{正方格 $\Z^2$ 上最近邻耦合为 $K>0$。取 $q=e^{-2K}$、$Y=q^2$、$X=e^{-2h}$、$t=\tanh h$、$x=1-t^2=4X/(1+X)^2$，且 $h>0$。用 $p$ 表示每点配分函数对数的极限，记 $M=\partial_h p$、$\chi=\partial_h M$。每条键的增删使对数至多改变 $K$。把大方盒铺成边长 $L$ 的小方盒，未覆盖比例趋于零，故上下极限都在同一个自由小方盒数值的 $O(K/L)$ 范围内。令 $L$ 趋于无穷即知极限存在，周期接缝同样只产生 $O(K/L)$ 的改动。}
+
+\begin{lemma}\label{lem:clusters}
+\bi{Coefficients of fixed degree in $x$ for the local means divided by $t$, and for the pair covariances, stabilize as the marked neighborhood approaches the plane. On a square torus put $a_n=[x^n] F_0$ after stabilization. Then}
+{标记点附近的图趋于平面时，单点平均除以 $t$ 及两点协方差关于 $x$ 的各固定阶系数稳定。把正方环面上 $[x^n]F_0$ 的稳定值记为 $a_n$。则}
+\begin{align}
+ M/t&=\sum_{n\ge0}a_n x^n,\qquad a_0=1,\label{eq:quad-M}\\
+ p&=2K+\log(2\cosh h)-\tfrac12\sum_{n\ge1}a_n x^n/n.\label{eq:quad-zero}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{After division by the all-plus weight, give every minus site its own variable $X_i$. The weight of the minus set $S$ is $\prod_{i\in S}X_i\prod_{e\in\partial S}q_e$ with $\partial S$ the crossing edges. In the log of the sum, a monomial with disconnected support vanishes. Setting the other variables to zero makes the sum factor over support components. Differentiation in a site field acts on the log correction by $-2X_i\partial_{X_i}$, so only connected supports meeting every mark contribute. The degree bounds their size, and $X=(x/4)(1+X)^2$ preserves the degree filtration. On tori the coefficients of $F_i$ are bounded by one by the zero power sums in Corollary~\ref{cor:replica-powers}. Even for general finite neighborhoods one has $0\le F_i(r)\le(1-r)^{-1/2}$ and $0\le U_{ij}(r)\le 1$ for $0<r<1$ by the spin bounds and positivity. Nonnegative coefficients make these bounds valid in modulus on smaller disks. Stabilization therefore gives compact convergence with all derivatives inside the unit disk. Integrate the magnetic series with $\partial_h x=-2tx$ and use $p-2K-h\to0$ at saturation, uniformly by the independent upper bound on the minus-set sum.}
+{除以全正态权，给每个负点独立变量 $X_i$。负点集 $S$ 的权为 $\prod_{i\in S}X_i\prod_{e\in\partial S}q_e$，其中 $\partial S$ 为穿出键。和的对数中，支撑不连通的单项式系数为零，因为把其余变量置零后，和按支撑分量分解。单点场导数对对数修正作用为 $-2X_i\partial_{X_i}$，仅留下接触全部标记的连通支撑。次数限制支撑大小，代换 $X=(x/4)(1+X)^2$ 保持这一阶数限制。环面由推论\ref{cor:replica-powers}中零点幂和可知 $F_i$ 各阶系数不超过一。任意有限邻域也有 $0\le F_i(r)\le(1-r)^{-1/2}$、$0\le U_{ij}(r)\le1$，这里 $0<r<1$，使用自旋界及正性。系数非负使这些界控制较小圆盘上的模。逐阶稳定遂推出单位盘内函数及各阶导数的局部一致收敛。用 $\partial_h x=-2tx$ 积分，饱和端常数由 $p-2K-h\to0$ 确定，后者由负点集求和去掉所有键惩罚所得的独立上界保证。}
+\end{proof}
+
+\bi{For zero-field checks put $J_0=\exp(p(K,0)-2K)$.}
+{零场核验用 $J_0=\exp(p(K,0)-2K)$。}
+\bi{We use the zero-field solution in the series form of Onsager's
+equation (109c), reproduced in \cite[Eq.~(15)]{Vis}. In our normalization
+$2e^{-2K}\cosh(2K)=1+Y$ and $4\kappa=2\sinh(2K)/\cosh^2(2K)$ in that
+formula. Hence}
+{采用 Onsager 零场解式 (109c) 的级数形式，亦见文献\cite[式 (15)]{Vis}。本归一化给出 $2e^{-2K}\cosh(2K)=1+Y$，原式的参数满足 $4\kappa=2\sinh(2K)/\cosh^2(2K)$。于是}
+\begin{equation}\label{eq:onsager}
+ J_0=(1+Y)\exp\left(-\sum_{j\ge1}\binom{2j}{j}^{\!2}
+                   \frac{(w/16)^j}{4j}\right),\qquad
+ w=\frac{16Y(1-Y)^2}{(1+Y)^4}.
+\end{equation}
+\bi{Indeed $w=(4\kappa)^2\le1$ by $2u\le1+u^2$ for $u=\sinh(2K)$.
+For $b_j=16^{-j}\binom{2j}j^2$, one has $b_0=1$ and
+$b_{j+1}/b_j=(2j+1)^2/(2j+2)^2\le(3j+1)/(3j+4)$.
+Thus $b_j\le1/(3j+1)$ and the absolute tail of the exponent after $k\ge1$
+terms is bounded by $1/(12k)$ by integration. For $w<1$ it is also at
+most $b_kw^{k+1}/(4(k+1)(1-w))$. This proves convergence even at $w=1$
+and permits passage there by continuity.}
+{事实上取 $u=\sinh(2K)$，由 $2u\le1+u^2$ 得 $w=(4\kappa)^2\le1$。令 $b_j=16^{-j}\binom{2j}j^2$，有 $b_0=1$ 及 $b_{j+1}/b_j=(2j+1)^2/(2j+2)^2\le(3j+1)/(3j+4)$。所以 $b_j\le1/(3j+1)$，积分比较给出指数中第 $k\ge1$ 项之后的绝对尾界 $1/(12k)$。当 $w<1$ 时还可用 $b_kw^{k+1}/(4(k+1)(1-w))$。因此级数在 $w=1$ 也收敛，可由连续性取到该点。}

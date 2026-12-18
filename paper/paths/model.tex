@@ -1,0 +1,179 @@
+\section{\bi{Model and comparison tools}{模型及比较工具}}\label{sec:bulk}
+\bi{We use spins $\sigma_v=\pm1$ on $\Z^2$ with nearest-neighbor coupling $K>0$ and field $h\ge0$. Write $q=e^{-2K}$, $Y=q^2$, $X=e^{-2h}$, $Q_R=[-R,R]^2\cap\Z^2$, and $U(i,j)=\Cov(\sigma_i,\sigma_j)$. Our convention is}
+{在 $\Z^2$ 上取自旋 $\sigma_v=\pm1$，最近邻耦合 $K>0$，外场 $h\ge0$。记 $q=e^{-2K}$、$Y=q^2$、$X=e^{-2h}$、$Q_R=[-R,R]^2\cap\Z^2$、$U(i,j)=\Cov(\sigma_i,\sigma_j)$。约定}
+\begin{equation}\label{eq:pressure}
+ Z_V=\sum_\sigma\exp\Big(K\sum_{ij\in E(V)}\sigma_i\sigma_j+h\sum_{i\in V}\sigma_i\Big),
+ \quad p=\lim_{R\to\infty}\frac{\log Z_{Q_R}}{|Q_R|},
+ \quad M=\partial_h p .
+\end{equation}
+\bi{Use free boundaries unless specified. Each bond is counted once. Tiling with fixed squares and deleting seams at a cost of at most $K$ per bond proves existence and equality of the free and periodic limits as the tile size increases. For $h>0$ we use uniqueness, weak mixing and analyticity \cite{Ott}. Every local limit on growing tori or cylinders is thus the plane expectation, since subsequential limits satisfy the same local Gibbs specification. By convexity first derivatives of pressures converge at differentiability points by squeezing between secants. The right derivative defines $M$ at zero. The high-field estimate $0\le p-2K-h\le\log(1+X)$ follows by dropping the bond penalties on minus sets. We use the Griffiths--Kelly--Sherman (GKS) inequalities for nonnegative fields \cite{FVbook}.}
+{除非特别说明，边界自由。每条键计一次。用固定大小的方盒铺砌，每条接缝键的删除代价不超过 $K$，令小方盒增大便得自由及周期极限存在且相同。正场下使用唯一性、弱混合及解析性\cite{Ott}。环面或圆柱的周期增长时，每个局部子列极限满足相同的局部 Gibbs 条件，故给出平面期望。由凸性，在可微点用割线夹逼可得一阶导数收敛。零场用右导数定义 $M$。在负点集权重中去掉键惩罚给出 $0\le p-2K-h\le\log(1+X)$。对非负外场用 Griffiths--Kelly--Sherman (GKS) 不等式\cite{FVbook}。}
+\bi{Put $J_0=\exp(p(K,0)-2K)$.}{令 $J_0=\exp(p(K,0)-2K)$。}
+\bi{We use the zero-field solution in the series form of Onsager's
+equation (109c), reproduced in \cite[Eq.~(15)]{Vis}. In our normalization
+$2e^{-2K}\cosh(2K)=1+Y$ and $4\kappa=2\sinh(2K)/\cosh^2(2K)$ in that
+formula. Hence}
+{采用 Onsager 零场解式 (109c) 的级数形式，亦见文献\cite[式 (15)]{Vis}。本归一化给出 $2e^{-2K}\cosh(2K)=1+Y$，原式的参数满足 $4\kappa=2\sinh(2K)/\cosh^2(2K)$。于是}
+\begin{equation}\label{eq:onsager}
+ J_0=(1+Y)\exp\left(-\sum_{j\ge1}\binom{2j}{j}^{\!2}
+                   \frac{(w/16)^j}{4j}\right),\qquad
+ w=\frac{16Y(1-Y)^2}{(1+Y)^4}.
+\end{equation}
+\bi{Indeed $w=(4\kappa)^2\le1$ by $2u\le1+u^2$ for $u=\sinh(2K)$.
+For $b_j=16^{-j}\binom{2j}j^2$, one has $b_0=1$ and
+$b_{j+1}/b_j=(2j+1)^2/(2j+2)^2\le(3j+1)/(3j+4)$.
+Thus $b_j\le1/(3j+1)$ and the absolute tail of the exponent after $k\ge1$
+terms is bounded by $1/(12k)$ by integration. For $w<1$ it is also at
+most $b_kw^{k+1}/(4(k+1)(1-w))$. This proves convergence even at $w=1$
+and permits passage there by continuity.}
+{事实上取 $u=\sinh(2K)$，由 $2u\le1+u^2$ 得 $w=(4\kappa)^2\le1$。令 $b_j=16^{-j}\binom{2j}j^2$，有 $b_0=1$ 及 $b_{j+1}/b_j=(2j+1)^2/(2j+2)^2\le(3j+1)/(3j+4)$。所以 $b_j\le1/(3j+1)$，积分比较给出指数中第 $k\ge1$ 项之后的绝对尾界 $1/(12k)$。当 $w<1$ 时还可用 $b_kw^{k+1}/(4(k+1)(1-w))$。因此级数在 $w=1$ 也收敛，可由连续性取到该点。}
+\bi{We use the square-lattice critical coupling $K_c=\tfrac12\log(1+\sqrt2)$.
+In the random-cluster normalization the edge parameter is $1-e^{-2K}$
+and the cluster weight is two. The critical edge parameter
+$\sqrt2/(1+\sqrt2)$ gives the stated $K_c$ \cite[Theorem 1]{BD}.
+At $K=K_c$, the real-axis input we use is
+the magnetization theorem of Camia, Jiang and Newman
+\cite[Theorem 4]{CJN}. Put}
+{正方晶格临界耦合为 $K_c=\tfrac12\log(1+\sqrt2)$。在随机团簇模型中边参数为 $1-e^{-2K}$，团簇权重为二。临界边参数 $\sqrt2/(1+\sqrt2)$ 给出上述 $K_c$\cite[定理 1]{BD}。在 $K=K_c$ 处，实轴上采用 Camia、Jiang 和 Newman 的磁化定理\cite[定理 4]{CJN}。记}
+\begin{equation}\label{eq:critical-input}
+ \gamma=\frac{16}{15},\qquad \beta=\frac2\gamma=\frac{15}{8},\qquad
+ A_c=\frac1\gamma\lim_{h\downarrow0}h^{-1/15}M(K_c,h)\in(0,\infty).
+\end{equation}
+\subsection{\bi{Positive association and the sign of the third cumulant}{正关联与三阶累积量的符号}}
+\begin{lemma}\label{lem:association}
+\bi{In a finite ferromagnetic Ising system with arbitrary real
+fields, increasing real functions have nonnegative covariance.
+For nonnegative fields one further has}
+{在任意实场的有限铁磁 Ising 系统中，两个递增实函数的协方差非负。若各点外场均非负，另有}
+\begin{equation}\label{eq:ghs}
+ \partial_{h_k}\Cov(\sigma_i,\sigma_j)
+ =\E\big[(\sigma_i-\E\sigma_i)(\sigma_j-\E\sigma_j)
+             (\sigma_k-\E\sigma_k)\big]\le0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{We give the binary version of the FKG inequality
+\cite[Prop.~1]{FKG} and the duplicate-spin proof of the GHS
+inequality following \cite{GHS74}. A strictly positive weight
+$w$ on a Boolean cube satisfies the lattice condition if}
+{这里证明 FKG 不等式的二元情形\cite[命题1]{FKG}，并依照文献\cite{GHS74}用双副本方法证明 GHS 不等式。称布尔立方体上的严格正权重 $w$ 满足格条件，若}
+\[
+ w(x\vee y)w(x\wedge y)\ge w(x)w(y)
+\]
+\bi{for coordinatewise maximum and minimum. Under this condition
+prove association by induction. For one bit the covariance is
+the product of the two probabilities times the two increments.
+Condition on the last bit. Both conditional weights inherit
+the condition. The density ratio of the upper slice to the
+lower slice is increasing, by applying the condition to
+$(x,+)$ and $(y,-)$ for $x\le y$. By association on the lower
+slice, tilting by this ratio increases the mean of any increasing
+function of the other bits. Allowing the function itself to
+increase on the upper slice also increases its mean. Thus both
+conditional means are increasing functions of the last bit.
+The total covariance formula proves the induction. For the
+Ising weight each field factor has equality, and for each pair
+the only nontrivial comparison is $e^{2K_{ij}}\ge e^{-2K_{ij}}$.
+Products preserve the condition.}
+{其中并与交分别为逐坐标最大值和最小值。在此条件下归纳证明正关联。只有一位时，协方差等于两个概率与两个增量的乘积。给定最后一位，两个条件权重都继承格条件。对 $x\le y$ 将条件用于 $(x,+)$ 和 $(y,-)$，可知上层相对下层的密度比递增。由下层的正关联，以该比值重新加权会提高其余各位上任一递增函数的均值。若函数本身在上层也增大，均值更不会减小。故两个条件均值都是最后一位的递增函数。由全协方差公式完成归纳。对 Ising 权重，各场因子取等，每个二体因子唯一非平凡的比较是 $e^{2K_{ij}}\ge e^{-2K_{ij}}$。乘积保持此条件。}
+
+\bi{Assume now $h_i\ge0$. Every spin product has nonnegative
+expectation. Indeed expand each bond as
+$\cosh K_{ij}(1+\sigma_i\sigma_j\tanh K_{ij})$ and each
+field factor similarly. After summing over spins, only even
+powers remain and their coefficients are nonnegative.
+For two independent replicas $\sigma,\sigma'$ put
+$t_i=(\sigma_i+\sigma'_i)/2$, $s_i=(\sigma_i-\sigma'_i)/2$,
+and $A=\{i:t_i\ne0\}$. Conditional on $A$, the $t$ spins on
+$A$ and $s$ spins on its complement are independent systems
+with doubled pair couplings and fields $2h_i$ and zero,
+respectively. This follows by adding the two exponents.
+For any spin products $M,N$ their covariance is
+$\tfrac12\E[(M-M')(N-N')]$. Each difference vanishes unless
+its product uses an odd number of sites in $A^c$, in which
+case it is twice the unprimed product. Thus by the preceding
+positivity in each system, the covariance is nonnegative.
+Differentiation in any field or bond therefore shows that
+spin-product means increase weakly with every such parameter.}
+{现设 $h_i\ge0$。任一自旋乘积的期望非负。事实上将每条键展开为 $\cosh K_{ij}(1+\sigma_i\sigma_j\tanh K_{ij})$，各场因子也作类似展开，对自旋求和后只有偶次幂留下，且系数非负。对独立同分布的两个副本 $\sigma,\sigma'$，令 $t_i=(\sigma_i+\sigma'_i)/2$、$s_i=(\sigma_i-\sigma'_i)/2$，并取 $A=\{i:t_i\ne0\}$。给定 $A$ 后，$A$ 上的 $t$ 自旋与其补集上的 $s$ 自旋构成两个独立系统，二体耦合均加倍，各自的场为 $2h_i$ 和零。将两个指数相加即可看出。任意两个自旋乘积 $M,N$ 的协方差是 $\tfrac12\E[(M-M')(N-N')]$。每个差仅当相应乘积使用奇数个 $A^c$ 中的点时才非零，此时等于原乘积的两倍。因此由两个系统中刚证的期望非负性，协方差非负。对任一外场或键参数求导，便知自旋乘积的期望随这些参数单调不减。}
+
+\bi{The law of $A$ has weight $Z_{2h}(A) Z_0(A^c)$, where
+$Z$ uses the doubled couplings on the induced subgraph, with
+no exterior bonds. For either field each $Z(B)$ satisfies
+the lattice condition as a function of $B$. To see this, the
+increment of $\log Z$ on adding $i\notin B$ is}
+{集合 $A$ 的权重为 $Z_{2h}(A)Z_0(A^c)$，其中 $Z$ 只用诱导子图内的加倍耦合，无外部键。对这两种场，$Z(B)$ 作为集合函数均满足格条件。事实上，增加 $i\notin B$ 时 $\log Z$ 的增量为}
+\[
+ \log(2\cosh h_i')+
+ \int_0^1\sum_{j\in B}2K_{ij}
+       \E_{\lambda,B\cup\{i\}}(\sigma_i\sigma_j)\,\dd\lambda ,
+\]
+\bi{where $h_i'$ is the chosen field and $\lambda$ scales all
+incident bonds at $i$. Enlarging $B$ increases this increment,
+since new sites can first be adjoined independently and then
+all missing nonnegative couplings turned on. New terms are
+nonnegative. Summing the increment comparison for sites of
+$B_1\setminus B_2$ starting at $B_1\cap B_2$ and at $B_2$
+proves the lattice condition. Complementation interchanges
+meet and join. Thus the law of $A$ is associated.}
+{其中 $h_i'$ 表示所选的场，$\lambda$ 缩放所有接到 $i$ 的键。扩大 $B$ 不会减小此增量，因为可以先独立添加新点，再打开缺少的各条非负耦合。新增各项也非负。分别从 $B_1\cap B_2$ 与 $B_2$ 出发，依次加上 $B_1\setminus B_2$ 的各点并累加所得比较，即证格条件。取补交换并与交，因而 $A$ 的分布满足正关联。}
+
+\bi{Finally $U(i,j)=2\E(s_i s_j)$, so differentiating gives
+$4\Cov(s_i s_j,t_k)$. Conditional on $A$ the two variables
+are independent, with conditional means respectively decreasing
+and increasing in $A$. Indeed the first is zero when an endpoint
+is in $A$, otherwise a zero-field correlation on $A^c$.
+The second is zero outside $A$ and a nonnegative magnetization
+on $A$. Use the monotonicity just proved under adding sites.
+Association of $A$ gives the desired nonpositive covariance.
+Differentiating the original covariance directly gives the
+centered product in \eqref{eq:ghs}.}
+{最后 $U(i,j)=2\E(s_i s_j)$，所以求导得 $4\Cov(s_i s_j,t_k)$。给定 $A$ 时两变量独立，二者的条件均值分别随 $A$ 递减和递增。第一项在任一端点属于 $A$ 时为零，否则是 $A^c$ 上的零场关联。第二项在 $k$ 不属于 $A$ 时为零，否则是 $A$ 上的非负磁化。这里用了刚证明的添加格点时的单调性。由 $A$ 的正关联即得所需的非正协方差。对原协方差直接求导得到式\eqref{eq:ghs}中的中心化乘积。}
+\end{proof}
+
+\begin{lemma}\label{lem:spin-chain}
+\bi{For three distinct unpinned sites $i,k,j$, and for any
+adjacent unpinned pair $i',j'$ on the square lattice with the
+given uniform parameters and any additional plus pins,}
+{对三个互异且未固定的点 $i,k,j$，以及正方晶格中具有上述均匀参数并允许另加正固定点的任一对相邻自由点 $i',j'$，有}
+\begin{align}
+ U(i,j)&\ge\frac{U(i,k)U(k,j)}{\Var(\sigma_k)}
+            \ge U(i,k)U(k,j),\label{eq:spin-chain}\\
+ U(i',j')&\ge\epsilon:=
+ \frac{4(1-q^2)X^2 q^6}{(1+X^2q^6+2X q^4)^2}>0 .\label{eq:spin-eps}
+\end{align}
+\bi{In nonnegative fields, adding plus pins away from the
+two sites decreases their covariance weakly.}
+{在非负场下，在两个点以外增添正固定点不会增大这两点的协方差。}
+\end{lemma}
+\begin{proof}
+\bi{In finite volume, condition on $\sigma_k$. Conditional
+covariance is nonnegative by Lemma~\ref{lem:association},
+even if fixing a negative spin creates a negative field.
+Each conditional mean is affine in $\sigma_k$ with slope
+$U(i,k)/\Var(\sigma_k)$ or $U(j,k)/\Var(\sigma_k)$.
+The covariance of these two means gives the first bound,
+and $0<\Var(\sigma_k)\le1$ gives the second.}
+{在有限体积中按 $\sigma_k$ 条件化。即使固定负自旋产生负场，引理\ref{lem:association}仍给出条件协方差非负。两个条件均值均为 $\sigma_k$ 的仿射函数，斜率分别为 $U(i,k)/\Var(\sigma_k)$ 和 $U(j,k)/\Var(\sigma_k)$。两均值的协方差给出首个界，再用 $0<\Var(\sigma_k)\le1$ 得第二界。}
+
+\bi{For the adjacent pair condition on all other spins. Its
+fields $a,b'$ have modulus at most $h+3K$. The four weights
+give covariance $4(e^{2K}-e^{-2K})/Z^2$ by the determinant of
+the two-by-two probability table, where}
+{对相邻两点，给定其余全部自旋。两点的场 $a,b'$ 的绝对值至多为 $h+3K$。由二乘二概率表的行列式，四个权重给出协方差 $4(e^{2K}-e^{-2K})/Z^2$，其中}
+\[
+ Z=2e^K\cosh(a+b')+2e^{-K}\cosh(a-b')
+ \le2e^K\cosh(2h+6K)+2e^{-K}.
+\]
+\bi{Separate convexity gives the maximum at a corner, and
+the same-sign corners are larger. Substitution gives
+\eqref{eq:spin-eps}. Conditional means increase in the exterior
+spins since their field derivatives are nonnegative covariances.
+Thus their covariance adds a nonnegative term by association.
+Finally sending each added field to $+\infty$ in \eqref{eq:ghs}
+proves the comparison under pinning.}
+{分别对两个变量的凸性保证最大值在角点，同号角点的值更大。代入即得式\eqref{eq:spin-eps}。条件均值随外部自旋递增，因为对场的导数是非负协方差。由正关联，两均值的协方差只增加非负项。最后在式\eqref{eq:ghs}中将新增的场逐一送到 $+\infty$，得到固定自旋的比较。}
+
+\bi{The finite inequalities pass to the plane by local convergence.}
+{由局部收敛，有限体积上的这些不等式传到平面。}
+\end{proof}

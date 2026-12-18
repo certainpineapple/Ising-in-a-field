@@ -8,7 +8,7 @@ python -B scripts/verify.py
 python -B scripts/verify.py --strips both
 ```
 
-The first verification command replays the finite checks using the stored pressure polynomials. The second also reconstructs the input at degrees 36 and 46 with distinct strip widths. Use `--strips 36` or `--strips 46` for a single reconstruction. The degree-46 computation is the most expensive step. Generated comparison files go into a temporary directory.
+The first verification command replays the finite checks using the stored pressure polynomials. The second also reconstructs the input at degrees 36 and 46 with distinct strip widths. Use `--strips 36` or `--strips 46` for a single reconstruction. Additional manuscript checks have separate commands below. The degree-46 computation is the most expensive step. Generated comparison files go into a temporary directory.
 
 ## Computational proof in the chain paper
 
@@ -44,8 +44,44 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | edge | 27 | 15 |
 | chains | 67 | 8 |
 | mixed | 8 | 6 |
+| positive | 93 | 9 |
+| paths | 82 | 24 |
+| blocks | 80 | 18 |
+
+## Further checks by paper
+
+### Strong-field coefficients
+
+Compare 4,371 Bernstein coefficients through order 46, the local recursion and its integral form through order 5, 104 finite graph derivatives, and the two pairs of printed torus intervals.
+
+~~~sh
+python -B scripts/check_positive.py
+~~~
+
+### Paths and finite-size effects
+
+Five tests compare spin sums with component identities, shortest paths, the bond inequality and the Bethe loop weights. The optional cylinder power iteration is a floating-point illustration.
+
+~~~sh
+python -B scripts/check_paths.py
+~~~
+
+### Stable expansions and sparse cuts
+
+The 28 tests cover staggered rectangles, joint activations, degree accounting, rotations, chain normalizations and directional cylinder estimates. Run this command from the repository root.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_brick_series.py"
+python -B -m unittest discover -s scripts -p "test_junction*.py"
+python -B -m unittest discover -s scripts -p "test_markov_rows.py"
+python -B -m unittest discover -s scripts -p "test_directional_mass.py"
+~~~
 
 ## 中文复算说明
+
+- [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
+- [关联与有限尺寸](output/pdf/paths-zh.pdf)　五项测试核对四点偏差、最短路径、单键和环展开。有限宽度谱只能提供数值例子。
+- [稳定展开与稀疏切割](output/pdf/blocks-zh.pdf)　28 项测试覆盖分块、旋转、三色标签、链参数及方向界。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

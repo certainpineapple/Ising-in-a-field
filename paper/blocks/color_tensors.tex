@@ -1,0 +1,180 @@
+\section{\bi{Three colors and independent site probes}
+{三色划分与独立格点探测}}\label{sec:color-tensors}
+
+\bi{We now ask what the path rearrangement preserves when
+the output is an entire array of response coefficients.
+Fix $K,H>0$ and an $L$ by $L$ block torus with $6\mid L$,
+$L>0$. For each original site introduce an independent factor
+$x_i$ for its negative spin. The coefficient of
+$\prod_i x_i^{s_i}$ in the normalized partition polynomial is}
+{现在考察要求输出整张响应系数阵时，路径重排保留了哪些信息。固定 $K,H>0$，在 $L$ 乘 $L$ 的块环面上取 $6\mid L$、$L>0$。给每个原格点的负自旋引入独立因子 $x_i$。归一化配分多项式中 $\prod_i x_i^{s_i}$ 的系数为}
+\[
+  T(s)=z^{\sum_i s_i}\prod_{\langle i,j\rangle}V_{s_i s_j}.
+\]
+\bi{Knowledge of the polynomial on any open product of field
+intervals determines every entry, for example by interpolation
+at two distinct activities per site. The complete set of mixed
+derivatives at one point also suffices by multiaffinity.
+There are $2L^2$ paths. At pair degree $n=2L^2$ on this torus
+all terms are included, so setting $v=1$ recovers this array
+if the probes have been retained. The value with all probes
+set to one is a single contraction.}
+{已知任一组开场区间直积上的多项式即可确定每个元素，例如每点选两个不同活度插值。由于多仿射性，在一点知道包括零阶的全部混合导数也足够。路径共 $2L^2$ 条，该环面上成对计数取到 $n=2L^2$ 阶已包括所有项。若一直保留探测变量，令 $v=1$ 即得上述数组。把探测变量全置一只得到一个收缩值。}
+
+\begin{proposition}\label{prop:brick-colors}
+\bi{Group the sites in block $(i,j)$ with party
+$i+2j\bmod3$. By one invertible linear change at each party,
+$T$ is equivalent to a product $Y$ of $m=4L^2$ shared
+binary labels with $m/3$ on each pair of parties.}
+{将块 $(i,j)$ 中的格点归入第 $i+2j\bmod3$ 方。对每方各作一个可逆线性变换，$T$ 等价于 $m=4L^2$ 条共享二元标签的乘积 $Y$，每对参与方各有 $m/3$ 条。}
+\end{proposition}
+\begin{proof}
+\bi{For a path starting in a block of color $r$, the two
+corners have colors $r,r+1$ and the common leaf block
+has color $r+2$ for either row, modulo three. Divide out
+all site weights and all internal bonds by invertible
+diagonal maps within parties. All remaining indices occur
+on disjoint paths. On each leaf pair apply}
+{从颜色为 $r$ 的块出发，路径两角点颜色为 $r,r+1$，无论哪一行，两叶端的共同块颜色均为 $r+2$，颜色按模三计算。在各方内部用可逆对角映射除去所有点权和内键权。剩余指标分别属于互不相交的路径。在每对叶端上施加}
+\[
+ J^{-1}=\operatorname{diag}(1,q^{-1},q^{-1},1)
+                (V^{-1}\otimes V^{-1})
+\]
+\bi{from \eqref{eq:brick-junction}. The path tensor
+becomes $\ind_{a=C}\ind_{b=D}$. This uses two equalities
+per path. Translation by a column cycles the colors and
+preserves the paths, proving the counts. Group the labels
+on each pair into one index of size $d=2^{m/3}$.
+After ordering bases the tensor is}
+{见式\eqref{eq:brick-junction}。路径张量化为 $\ind_{a=C}\ind_{b=D}$，每条路径给出两个相等约束。平移一列循环置换颜色且保留路径，由此得到各对计数。将每对间的标签合成一个大小 $d=2^{m/3}$ 的指标，排列基后张量为}
+\begin{equation}\label{eq:brick-Y}
+ Y=\sum_{i,j,k=1}^d e_{ij}\otimes e_{jk}\otimes e_{ki}.
+\end{equation}
+\bi{This is the matrix multiplication tensor. Each party
+has dimension $2^{2m/3}$. There are $2^{2m}$ entries and
+exactly $2^m$ ones.}
+{这就是矩阵乘法张量。每方维数为 $2^{2m/3}$，总元素数 $2^{2m}$，其中恰有 $2^m$ 个一。}
+\end{proof}
+
+\subsection{\bi{Reallocating labels in a sum}{求和中各项重新分配标签}}
+
+\bi{Place the parties at the vertices of an equilateral
+triangle $S$ of side one. A shared label of size $d_e$ on a
+nonempty subset $S_e$ is $\sum_{j=1}^{d_e}\bigotimes_{i\in S_e}e_j$
+with trivial factors elsewhere. Tensor the labels together,
+grouping factors by party, then allow any linear map at
+each party. The cost of this construction of a summand is}
+{把三方放在边长为一的正三角形 $S$ 顶点。非空子集 $S_e$ 上大小为 $d_e$ 的共享标签为 $\sum_{j=1}^{d_e}\bigotimes_{i\in S_e}e_j$，其余位置附平凡因子。把各标签作张量积，按参与方归并因子，再允许每方任作线性映射。这样构造一个加项的代价为}
+\begin{equation}\label{eq:brick-cost}
+ w=\sum_e\Delta(S_e)\log_2 d_e ,
+\end{equation}
+\bi{where $\Delta$ is half the convex hull perimeter,
+equal to zero at one point, one on a pair and $3/2$ on
+all of $S$. Different summands may use different subsets,
+sizes and maps.}
+{其中 $\Delta$ 是凸包半周长，单点为零，两点为一，整个 $S$ 为 $3/2$。各加项可采用不同的子集、大小及映射。}
+
+\begin{theorem}\label{thm:brick-spectral}
+\bi{Let $X$ be a sum of $B$ such tensors, each constructed
+at cost at most $m-t$, $0\le t\le m$, in the format of
+\eqref{eq:brick-Y}. The following bounds use base two.}
+{设 $X$ 是 $B$ 个上述张量之和，每个构造的代价至多为 $m-t$，其中 $0\le t\le m$，格式同式\eqref{eq:brick-Y}。以下对数以二为底。}
+\begin{enumerate}
+\item \bi{If $X=Y$, then $\log_2 B\ge2t/3$. The same exact
+bound holds for $T$ in the original basis.}
+{若 $X=Y$，则 $\log_2 B\ge2t/3$。在原基中精确表示 $T$ 也满足此界。}
+\item \bi{If $\gamma=|\langle X,Y\rangle|/(\|X\|_F\|Y\|_F)>0$,
+then}
+{若 $\gamma=|\langle X,Y\rangle|/(\|X\|_F\|Y\|_F)>0$，则}
+\begin{equation}\label{eq:brick-cosine}
+ \log_2 B\ge 2t/3+\log_2\gamma^2 .
+\end{equation}
+\bi{For $\|X-Y\|_F\le\epsilon\|Y\|_F$, $0\le\epsilon<1$,
+one may replace $\gamma^2$ by $1-\epsilon^2$.}
+{当 $\|X-Y\|_F\le\epsilon\|Y\|_F$、$0\le\epsilon<1$，可将 $\gamma^2$ 换为 $1-\epsilon^2$。}
+\item \bi{Suppose $Y=X+G+E$, with entries of $X$ in
+$2^{-b}\Z$ and of $G$ in $2^s\Z$, for integers $b\ge0$,
+$s\ge1$. If}
+{设 $Y=X+G+E$，$X$ 和 $G$ 的元素分别属于 $2^{-b}\Z$ 和 $2^s\Z$，整数 $b\ge0$、$s\ge1$。若}
+\[
+ \delta=\log_2(1+3\|E\|_F/\|Y\|_F)+b/(b+s)<1,
+\]
+\bi{then}{则}
+\begin{equation}\label{eq:brick-two-errors}
+ \log_2 B\ge\frac23\left(t-
+        \frac{2m\delta+\tfrac32\log_2 3}{1-\delta}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\bi{We specify the external inputs. Use the planar spectral
+functional and two-error theorem of \cite{ATG}, over the
+complex numbers, also viewing real maps as complex maps.
+There exist compatible systems on the entire plane.
+On our triangle each functional has the form
+$\mathcal H=\tfrac32\log_2\varphi$. The nonnegative
+$\varphi$ is multiplicative on products, nonincreasing
+under local linear maps and additive on direct sums with
+separate blocks at every party. On a product of shared
+labels $\mathcal H$ is exactly \eqref{eq:brick-cost}.
+Write $\mathcal P$ for the supremum over all such systems
+on the plane. Thus $\mathcal P(Y)=m$.}
+{先列出外部输入。采用文献\cite{ATG}的平面谱泛函与双误差定理，在复数域上工作，实映射也可复化。全平面上存在相容的泛函系统。在本三角形上每个泛函均为 $\mathcal H=\tfrac32\log_2\varphi$。非负的 $\varphi$ 对张量积可乘，在局部线性映射下不增，对每方都分开分块的直和可加。在共享标签的乘积上 $\mathcal H$ 恰为式\eqref{eq:brick-cost}。记全平面上所有这类系统的上确界为 $\mathcal P$，故 $\mathcal P(Y)=m$。}
+
+\bi{For a sum of tensors $X_r$ the local maps which add
+corresponding coordinates of the disjoint blocks restrict
+their direct sum to their sum. Hence for every system}
+{对张量 $X_r$ 求和时，在各方将分离块的对应坐标相加，便把直和限制成普通和。故对每个系统有}
+\[
+ \varphi(X)\le\sum_{r=1}^B\varphi(X_r)
+       \le B\,2^{2(m-t)/3},\qquad
+ \mathcal P(X)\le m-t+\tfrac32\log_2 B.
+\]
+\bi{This proves the exact bound. The maps of
+Proposition~\ref{prop:brick-colors} can be composed with
+the local maps of every summand without changing its labels.
+For the second claim apply the shared-label correlation
+theorem of \cite{ATG}. Its modular spectral existence
+hypothesis in dimension two is supplied by the construction
+of the modular spectral plane in that work. With
+$\Delta(S)=3/2$ the theorem gives}
+{这证明了精确界。可将命题\ref{prop:brick-colors}的映射与每一项的各方映射复合，不必改变任何标签。第二项使用文献\cite{ATG}的共享标签相关性定理。该文构造的模谱平面保证了此定理所需的二维存在性假设。代入 $\Delta(S)=3/2$ 得}
+\[
+ m\le\mathcal P(X)+\tfrac32\log_2(\gamma^{-2}).
+\]
+\bi{Combining gives \eqref{eq:brick-cosine}.
+The squared distance of $Y$ from the line through $X$ is
+$(1-\gamma^2)\|Y\|_F^2\le\|Y-X\|_F^2$, giving the norm
+version. Finally the two-error theorem with diameter one
+and $2^{2m}$ total coordinates, including zeros, gives}
+{合并即得式\eqref{eq:brick-cosine}。$Y$ 到 $X$ 张成直线的距离平方为 $(1-\gamma^2)\|Y\|_F^2\le\|Y-X\|_F^2$，得到范数版本。最后，双误差定理中直径为一，含零元素的总坐标数为 $2^{2m}$，故}
+\[
+ (1-\delta)(m-\mathcal P(X))
+      \le2m\delta+\tfrac32\log_2 3 .
+\]
+\bi{Substitution of the same upper bound for $\mathcal P(X)$
+proves \eqref{eq:brick-two-errors}. All error and divisibility
+assumptions use the basis of $Y$. The changes from the
+physical tensor need not preserve norms or integer lattices.}
+{代入同一 $\mathcal P(X)$ 上界得式\eqref{eq:brick-two-errors}。误差和整除条件均用 $Y$ 所在的基衡量。从物理张量作的变换未必保范数或整数格。}
+\end{proof}
+
+\begin{example}\label{ex:brick-seams}
+\bi{Divide the block columns into consecutive halves. At
+each of the two interfaces, for every row there are two
+paths across the gap. Each has one corner on the same side
+as its leaf block and one across the gap. Thus exactly $4L$
+binary labels cross. Fix them and sum over their assignments.
+This realizes $Y$ with $2^{4L}$ summands of cost $m-4L$.
+With that same cost budget even arbitrary rearrangements
+among the parties require at least $2^{8L/3}$ summands.
+The lower bound remains $2^{\Omega(L)}$ at fixed positive
+cosine or in \eqref{eq:brick-two-errors} with $\delta=o(1/L)$,
+since $m=4L^2$. At full pair degree $n=2L^2$ this scales
+as $2^{\Omega(\sqrt n)}$. For one summand the exact bound
+also proves that $m$ is the minimal cost. These conclusions
+use the full coefficient array and a per-summand label
+budget. They impose no running-time lower bound in
+Theorem~\ref{thm:sparse-cut} for one uniform-field value.}
+{把块列分为连续的两半。两个界面上每行各有两条跨越间隙的路径。每条路径的一个角点与叶端块同侧，另一个在对面。故恰有 $4L$ 条二元标签跨越界面。固定它们再对所有赋值求和，可用 $2^{4L}$ 个代价为 $m-4L$ 的加项实现 $Y$。在相同的代价预算下，即使任意改变各方间的标签分配，也至少需要 $2^{8L/3}$ 项。固定正夹角余弦，或在式\eqref{eq:brick-two-errors}中令 $\delta=o(1/L)$，由于 $m=4L^2$，下界仍为 $2^{\Omega(L)}$。成对法全阶 $n=2L^2$ 下即为 $2^{\Omega(\sqrt n)}$。对单项，精确界也证明了 $m$ 是最小代价。这些结论要求保留整个系数阵，并限定每项的标签代价。它们对定理\ref{thm:sparse-cut}中一个均匀场数值的求值时间没有给出下界。}
+\end{example}

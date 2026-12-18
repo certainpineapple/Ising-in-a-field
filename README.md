@@ -1,6 +1,6 @@
 # The square-lattice Ising model in a field
 
-Four research manuscripts for independent review. Each paper contains its own assumptions, proofs, references and limitations. The Chinese and English editions share the same mathematics and numbering.
+Research manuscripts for independent review. Each paper contains its own assumptions, proofs, references and limitations. The Chinese and English editions share the same mathematics and numbering.
 
 | Question | Main result in the manuscript | Editions | Source |
 | --- | --- | --- | --- |
@@ -8,15 +8,18 @@ Four research manuscripts for independent review. Each paper contains its own as
 | How does the first periodic Lee–Yang zero approach the edge? | The logarithmic error is at most $C(\log N/N)^2$ near criticality, with $N$ the side in correlation lengths. | [English](output/pdf/edge-en.pdf) · [中文](output/pdf/edge-zh.pdf) | [TeX](paper/edge/main.tex) |
 | Can positive weights on one-dimensional chains reproduce the equation of state? | Yes for $0<e^{-2K}\le 1/4$. No for $0.56054\le e^{-2K}<1$. The intervening range remains open here. | [English](output/pdf/chains-en.pdf) · [中文](output/pdf/chains-zh.pdf) | [TeX](paper/chains/main.tex) |
 | Can a polynomial relate mixed derivatives of the pressure? | Algebraic independence on open sets at positive coupling and field, with separate hypotheses for restriction to a line. | [English](output/pdf/mixed-en.pdf) · [中文](output/pdf/mixed-zh.pdf) | [TeX](paper/mixed/main.tex) |
+| Which strong-field coefficients have a fixed sign? | Coefficientwise inequalities in $\operatorname{sech}^2 h$, a majority representation, and comparisons for double covers. | [English](output/pdf/positive-en.pdf) · [中文](output/pdf/positive-zh.pdf) | [TeX](paper/positive/main.tex) |
+| What controls the change of correlation length and the error on a cylinder? | A transverse moment bounds the change in inverse correlation length. At a fixed positive field the cylinder corrections have the axial exponential rate. | [English](output/pdf/paths-en.pdf) · [中文](output/pdf/paths-zh.pdf) | [TeX](paper/paths/main.tex) |
+| How much work is needed for a coefficient?  | A sparse cut algorithm uses $2^{O(\sqrt n)}$ operations through order $n$. The tensor lower bound concerns the full array of site probes. | [English](output/pdf/blocks-en.pdf) · [中文](output/pdf/blocks-zh.pdf) | [TeX](paper/blocks/main.tex) |
 
-The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The other papers use finite checks to test identities and normalizations.
+The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The verification guide describes the scope of the other calculations.
 
 The project was initiated and directed by [certainpineapple](https://github.com/certainpineapple). AI systems contributed to the proofs, computations, verification programs and writing. See [human and AI contributions](AI_CONTRIBUTIONS.md), [verification and reproduction](VERIFICATION.md) and [citations and related work](CITATIONS.md).
 
 ## 二维正方晶格有场 Ising 模型
 
-四篇研究稿分别讨论双矩阵变分误差、周期环面首零、正权链表示和压强混合导数。上表可直接打开中英文全文。每篇独立给出假设、证明、参考文献与适用范围。
+各篇按数学问题独立成文。上表可直接打开中英文全文。每篇独立给出假设、证明、参考文献与适用范围。
 
-双矩阵公式需要让矩阵维数趋于无穷。链表示只涉及压强与磁化，正权能否覆盖中间温区仍待确定。这里没有给出一般有场模型的闭式解。链表示的区间结论使用计算辅助证明，其他三篇的有限计算用于核对公式。各稿均待独立审阅。
+双矩阵公式需要让矩阵维数趋于无穷。链表示只涉及压强与磁化，正权能否覆盖中间温区仍待确定。这里没有给出一般有场模型的闭式解。链表示的区间结论使用计算辅助证明，其他计算的用途见核验说明。各稿均待独立审阅。
 
 [复算与编译说明](VERIFICATION.md) · [引用及文献关系](CITATIONS.md) · [人与 AI 的分工](AI_CONTRIBUTIONS.md)
