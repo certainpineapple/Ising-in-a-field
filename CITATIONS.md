@@ -302,6 +302,15 @@ For field theory and numerical finite-size corrections see
 [Caselle and Hasenbusch](https://arxiv.org/abs/hep-th/0204088v2)
 and [Grinza and Rago](https://arxiv.org/abs/cond-mat/0210046v2).
 
+For [random positive marks](paper/sections/dilution.tex) and
+[independently sampled fields](paper/sections/sparse_angle.tex) see
+[Caravenna, Sun and Zygouras, equation (3.34) and Theorem 3.14](https://fcaraven.github.io/download/papers/csz-final-rev.pdf#page=25)
+for a zero-field nearest-distance bound and the random-field scaling
+problem. Our mark law includes hard pins. The squared cosine follows
+the [Frobenius cosine for shared labels](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2206-L2221).
+The limits use the critical magnetic amplitude from Camia, Jiang and
+Newman and the boundary comparison proved here.
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -336,6 +345,8 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [平面核](paper/sections/plane_kernel.tex)使用 [Raoufi 定理 1](https://arxiv.org/pdf/1710.07608#page=3) 确定对称态。环面四个带符号扇区见 [Chelkak、Cimasoni 和 Kassel 定理 4.2 及推论 4.3](https://arxiv.org/pdf/1507.08242v3#page=39) 及 [Cimasoni 定义 1](https://arxiv.org/pdf/1004.3158v2#page=4)。[共享符号](paper/sections/sign_projection.tex)用到 [OpenAI 投影证明](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2215-L2221)中的消去方法。对角临界基准值见 [Wu 公式定理 A.3](https://arxiv.org/pdf/1904.09168v4#page=35)。
 
 [圆柱衰减率](paper/sections/cylinder_mass.tex)使用[覆盖章节](paper/sections/covers.tex)中推导的 [Watanabe 二重覆盖展开](https://arxiv.org/pdf/2612.02542#page=31)。内部两点使用 [Ott 的弱混合定理](https://arxiv.org/pdf/1905.12928#page=5)。紧邻固定行的单点使用 Martinelli、Olivieri 和 Schonmann 的方形强混合定理，见 [Anand 和 Jerrum 定理 3.1](https://ems.press/content/serial-article-files/52210#page=8)。轴向渐近见 [Ott 定理 1.3 和第 4 节](https://arxiv.org/pdf/1810.06869#page=2)。场论和有限尺寸数值修正见 [Caselle 和 Hasenbusch](https://arxiv.org/abs/hep-th/0204088v2) 及 [Grinza 和 Rago](https://arxiv.org/abs/cond-mat/0210046v2)。
+
+[随机正场](paper/sections/dilution.tex)及[独立抽样](paper/sections/sparse_angle.tex)可对照 [Caravenna、Sun 和 Zygouras 的式 (3.34) 及定理 3.14](https://fcaraven.github.io/download/papers/csz-final-rev.pdf#page=25)中的零场最近距离界和随机场尺度极限。这里的标记分布包含硬钉正。夹角沿用[共享标签的 Frobenius 夹角](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2206-L2221)，极限使用 Camia、Jiang 和 Newman 给出的临界磁化振幅及本文证明的边界比较。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 153 |
+| Derivation in manuscript / 已收入推导 | 155 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 139 |
+| Pending treatment / 待整理 | 137 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -39,8 +39,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
 | 016 | 一般实外场下圆柱压强和磁化误差的衰减率 | Derivation in manuscript / 已收入推导 | [thm:cylinder-mass](paper/sections/cylinder_mass.tex#L18) [lem:cylinder-aspect](paper/sections/cylinder_mass.tex#L113) [lem:cylinder-slow](paper/sections/cylinder_mass.tex#L182) [lem:cylinder-deletion](paper/sections/cylinder_mass.tex#L320) [eq:cylinder-F](paper/sections/cylinder_mass.tex#L432) Fixed-field exponential rates on cylinders, three-width ratio, semiconcavity and bounds by the one-sided mass derivatives. / 固定场下的圆柱指数率、三宽比值、半凹性与质量单侧导数界。 |
-| 017 | 把均匀外场集中到随机格点的代价 | Pending treatment / 待整理 |   |
-| 018 | 临界弱场中独立保留位置的最优夹角 | Pending treatment / 待整理 |   |
+| 017 | 把均匀外场集中到随机格点的代价 | Derivation in manuscript / 已收入推导 | [thm:dilution](paper/sections/dilution.tex#L37) [lem:pin-derivatives](paper/sections/dilution.tex#L67) [lem:pin-fluctuation](paper/sections/dilution.tex#L169) [eq:pin-tilt](paper/sections/dilution.tex#L264) Independent thinning with soft or hard positive marks, quenched comparison and the leading critical losses uniform in mark strength. / 独立随机软场或硬钉正的淬火比较和关于强度一致的临界损失首项。 |
+| 018 | 临界弱场中独立保留位置的最优夹角 | Derivation in manuscript / 已收入推导 | [thm:sparse-angle](paper/sections/sparse_angle.tex#L38) [eq:sparse-orthogonal](paper/sections/sparse_angle.tex#L82) [lem:sparse-nearest](paper/sections/sparse_angle.tex#L99) [eq:sparse-typical](paper/sections/sparse_angle.tex#L110) Optimal limiting squared cosine at a sparse independent budget, common fluctuation, ratio limit and obstruction at fixed field. / 独立稀疏抽样的最优极限余弦平方、共同涨落、比值极限和固定场限制。 |
 | 019 | 共享外场符号后的压强转折与方差界 | Pending treatment / 待整理 |   |
 | 020 | 双层临界压强与中性库仑气体给出的磁化振幅界 | Pending treatment / 待整理 |   |
 | 021 | 成对插入的局部约束使压强的夹角界严格收紧 | Pending treatment / 待整理 |   |

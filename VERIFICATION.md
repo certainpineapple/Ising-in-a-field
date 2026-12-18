@@ -1386,6 +1386,31 @@ gives the parameters and normalization. Replay tolerances are absolute,
 two statistics obtained from small pressure differences. None of
 these tolerances bounds the error in a thermodynamic limit.
 
+## Thinning a field
+
+```sh
+python scripts/test_random_pins.py
+python scripts/test_sparse_angle.py
+python scripts/random_pins.py
+python scripts/sparse_angle.py
+python scripts/check_thinning.py
+```
+
+Four tests passed. The torus tests compare four derivatives at three
+interior parameter pairs to centered differences of step 1e-5 and
+check the inequalities at 27 parameter triples. The plane tests use
+three temperatures and four choices of probabilities, including
+a nonuniform vector. A separate test enumerates all 16 subsets of
+four sites at two different retention probabilities.
+
+The [integer enumeration](paper/appendices/thinning.tex) crosses all
+512 spin configurations with all 512 mark sets at each of three
+strengths. The [archived report](output/checks/thinning.json) compares
+both magnetizations and both pressure intervals exactly. It also
+contains eight numerical plane rows. Their two constructions of
+the moments were compared at relative tolerance 1e-12 and the
+stored rows replayed at absolute tolerance 1e-11.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1644,6 +1669,11 @@ six screening tests, the amplitude and boundary programs and the
 certificate replay. The 1372 labels and 90 references agreed. All
 425 English and 407 Chinese page renderings matched.
 
+A separate clone at `177bec1` passed both builds, the concordance,
+the two three-test suites, the three example programs and the
+plane kernel report. The 1404 labels and 98 references agreed.
+All 434 English and 417 Chinese page renderings matched.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1881,5 +1911,9 @@ mathematical correctness of a proof.
 独立检出 `2745113` 后，双语编译、对照表、六项测试、振幅和边界程序及证书复算通过。两版 1372 个标签、90 条文献相符。英文 425 页和中文 407 页逐页渲染一致。
 
 [平面核与圆柱谱](paper/appendices/plane_kernel.tex)的两套测试在 NumPy 1.26.4 下各通过三项。九点路径上枚举全部 256 个子集，在另一个参数处逐一核对 256 个配对 Pfaffian 和两个符号平均。空路径另测。宽度六时，三个迭代结果与直接对角化的绝对差均小于 1e-11。[数值报告](output/checks/plane_kernel.json)包括九组傅里叶网格、六组符号平均、27 个圆柱谱及 23 组差分。复算绝对容差对前三类取 1e-10，对相减得到的两项统计量取 0.002。这些容差只用于核对有限计算。
+
+独立检出 `177bec1` 后，双语编译、对照表、两套各三项测试、三个示例程序及平面核报告复算通过。两版 1404 个标签、98 条文献相符。英文 434 页和中文 417 页逐页渲染一致。
+
+[稀释场的四项测试](paper/appendices/thinning.tex)通过。环面上用步长 1e-5 的中心差分比较四个偏导数，并检查 27 组参数的不等式。平面上核对三种温度和四种抽样概率设置，另对四个分散位置的 16 个子集枚举。[报告](output/checks/thinning.json)逐一比较三种强度下的精确磁化分数和压强区间。八组平面二阶矩用两种算法按 1e-12 相对容差比较，重算时对存档值按 1e-11 绝对容差比较。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

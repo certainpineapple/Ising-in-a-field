@@ -171,6 +171,26 @@
     ],
     "scope": "Fixed-field exponential rates on cylinders, three-width ratio, semiconcavity and bounds by the one-sided mass derivatives. / 固定场下的圆柱指数率、三宽比值、半凹性与质量单侧导数界。"
   },
+  "17": {
+    "state": "integrated",
+    "targets": [
+      "thm:dilution",
+      "lem:pin-derivatives",
+      "lem:pin-fluctuation",
+      "eq:pin-tilt"
+    ],
+    "scope": "Independent thinning with soft or hard positive marks, quenched comparison and the leading critical losses uniform in mark strength. / 独立随机软场或硬钉正的淬火比较和关于强度一致的临界损失首项。"
+  },
+  "18": {
+    "state": "integrated",
+    "targets": [
+      "thm:sparse-angle",
+      "eq:sparse-orthogonal",
+      "lem:sparse-nearest",
+      "eq:sparse-typical"
+    ],
+    "scope": "Optimal limiting squared cosine at a sparse independent budget, common fluctuation, ratio limit and obstruction at fixed field. / 独立稀疏抽样的最优极限余弦平方、共同涨落、比值极限和固定场限制。"
+  },
   "31": {
     "state": "integrated",
     "targets": [
