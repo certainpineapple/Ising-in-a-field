@@ -135,6 +135,11 @@ obstructions. The project does not claim a closed-form solution of the general f
   treats arbitrary orders for q at most 2/7. It gives sharp orders of the
   two widths for a specified measure class, even with finitely many extra
   field derivatives at fixed auxiliary points.
+- [Homogeneous scores on exterior powers](paper/sections/scored_exterior.tex)
+  force a sum of pressure differences over successive temperature doublings
+  to have a prescribed value. At equal coupling and field the Ising curve
+  fails this test. The [two certificates](output/checks/dyadic.json) treat
+  spin weights and high-temperature edge weights separately.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -334,6 +339,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 
 [低温矩的证明](paper/sections/ordered_moments.tex)处理 q 不超过 2/7 时的任意阶数。
 即使额外给出固定辅助场处的有限阶导数，也可确定指定测度类中两种区间宽度的渐近阶。
+
+[外幂上的齐次评分](paper/sections/scored_exterior.tex)要求一系列倍温差之和取指定值。耦合与场相等时，Ising 曲线不满足这个条件。[两份符号证书](output/checks/dyadic.json)分别检验自旋权重与高温展开的边权重。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

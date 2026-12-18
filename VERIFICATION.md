@@ -1240,6 +1240,25 @@ the temperature interpolant here. Its computed interval widths
 are below 4.62 × 10⁻²⁴ and 1.93 × 10⁻²³ for pressure and magnetization.
 See the [proof and endpoints](paper/sections/ordered_moments.tex).
 
+## Homogeneous scores and temperature doublings
+
+```sh
+python scripts/test_dyadic_witness.py
+python scripts/dyadic_witness.py --width 9 --bits 62
+python scripts/dyadic_witness.py --width 9 --bits 62 --dual
+python scripts/check_dyadic.py
+```
+
+All five tests passed. They include mpmath controls and a lower-precision
+sign check. The final command uses rational arithmetic and compares all
+100 enclosures at the two sets of 50 temperatures against the
+[stored intervals](output/checks/dyadic.json). With the tails included,
+the spin defect lies between 0.00096374 and 0.00096516, the edge defect
+between −0.00122828 and −0.00122698. For the separate weak-coupling test
+the magnitude of the negative derivative at zero lies between 0.000165
+and 0.000166. The [appendix](paper/appendices/dyadic.tex) explains both
+the truncation and the outward rounding.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1461,6 +1480,18 @@ four-mass tests and width examples. Both editions had 1215 matching
 labels and 78 matching references. All 368 English and 353 Chinese
 pages rendered identically to the published files.
 
+At `d9f28bd` a fresh clone passed both builds, the concordance, nine
+tests and the field certificates. The two sets of 15 rows were reproduced.
+The solver replay with HiGHS 1.16.1 and NumPy 1.26.4 matched all four
+candidate files after JSON normalization. The editions agreed on 1238
+labels and 79 references. All 377 English and 361 Chinese pages matched
+the committed renderings.
+
+A fresh clone of `eb844f0` passed the concordance, both builds, four
+ordered-moment tests and the order-20 computation. The editions agreed
+on 1251 labels and 81 references. All 381 English and 366 Chinese page
+renderings matched.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1672,5 +1703,11 @@ mathematical correctness of a proof.
 跨场计算的两个输入表均从头重算，零场和各 15 行完全一致。九项测试通过。八组核不等式在连续支撑上核验。四份精确矩见证的凹性检验分别用了 27、17、15、28 个末段。默认核验只依赖 Python 标准库。可选的 NumPy 伪逆复现了相同区间，NumPy 1.26.4 和 HiGHS 1.16.1 的独立搜索复现了两份乘子和两份见证的 JSON 数据。[算术报告](output/checks/field_constraints.json)和[证明](paper/sections/moment_witness.tex)列出比较范围。
 
 低温矩的四项测试通过。闭游走递推与直接计数至长度 24 一致，两项含尾上界为 0.09210447794 和 0.05785880593。五个充分阶数为 7、17、36、289 和 1900，增加两个辅助场后相应算例为 29。这些数字检验充分条件。本节直接计算的是 K = h = log 2 的二十阶插值，压强和磁化区间宽度分别小于 4.62 × 10⁻²⁴ 和 1.93 × 10⁻²³。
+
+[倍温偏差核验](paper/appendices/dyadic.tex)的五项测试通过，含 mpmath 数值对照及较低精度的符号核验。宽度九和八、精度参数 62 的有理核验复现[全部 100 个区间](output/checks/dyadic.json)。含尾项的自旋偏差介于 0.00096374 与 0.00096516 之间，边偏差介于 −0.00122828 与 −0.00122698 之间。另一组温度点在耦合为零处给出负导数，绝对值介于 0.000165 与 0.000166 之间。
+
+独立检出 `d9f28bd` 后，对照表、双语编译、九项测试和多场证书通过。两组各 15 行均复现，HiGHS 1.16.1 与 NumPy 1.26.4 重算的四份搜索数据经 JSON 规范化后相同。两版 1238 个标签、79 条文献相符。英文 377 页和中文 361 页逐页渲染相同。
+
+独立检出 `eb844f0` 后，对照表、双语编译、有序矩四项测试及二十阶计算通过。两版 1251 个标签、81 条文献相符。英文 381 页和中文 366 页逐页渲染相同。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

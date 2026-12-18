@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 139 |
+| Derivation in manuscript / 已收入推导 | 140 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 153 |
+| Pending treatment / 待整理 | 152 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -20,7 +20,7 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | --- | --- | --- | --- |
 | 001 | 二维有场 Ising 模型的带权码张量与条带压强界 | Derivation in manuscript / 已收入推导 | [thm:strip-gap](paper/sections/strip_gap.tex#L25) [eq:strip-sharp](paper/sections/strip_gap.tex#L35) [prop:weighted-code](paper/sections/strip_gap.tex#L145) [eq:entropy-gap](paper/sections/strip_gap.tex#L198) [eq:strip-derivative](paper/sections/strip_gap.tex#L232) [sec:strip-verify](paper/sections/strip_gap.tex#L253) Weighted code min-entropy, nested strip bounds, the first nonzero term and signed interpolation errors. / 带权码最小熵、条带嵌套界、首个非零项及带符号的插值误差。 |
 | 002 | 有场正方晶格 Ising 压强的混合导数能否满足代数关系 | Derivation in manuscript / 已收入推导 | [thm:mixed](paper/sections/mixed_derivatives.tex#L13) [lem:mixed-linear](paper/sections/mixed_derivatives.tex#L25) [eq:mixed-stable](paper/sections/mixed_derivatives.tex#L79) [eq:mixed-truncate](paper/sections/mixed_derivatives.tex#L92) Algebraic independence of isotropic mixed pressure derivatives from the growing area band and logarithmic monodromy. / 用增长的面积带与对数绕行证明各向同性压强混合导数的代数独立性。 |
-| 003 | 带评分的外幂能否给出二维有场 Ising 压强 | Pending treatment / 待整理 |   |
+| 003 | 带评分的外幂能否给出二维有场 Ising 压强 | Derivation in manuscript / 已收入推导 | [thm:exterior](paper/sections/scored_exterior.tex#L36) [lem:exterior-scale](paper/sections/scored_exterior.tex#L53) [thm:exterior-ising](paper/sections/scored_exterior.tex#L198) [cor:exterior-energy](paper/sections/scored_exterior.tex#L293) [prop:exterior-dual](paper/sections/scored_exterior.tex#L323) [app:dyadic](paper/appendices/dyadic.tex#L1) A dyadic identity for homogeneous scores on a fixed geometry, controlled signed limits, two Ising counterexamples and an integrated derivative bound. / 固定几何的齐次评分及受控有符号极限的倍温恒等式、两种 Ising 反例与导数积分误差界。 |
 | 004 | 消去一半自旋后，外幂能否处理相邻格点共享的约束 | Pending treatment / 待整理 |   |
 | 005 | 把有场配分函数放入外幂的一个导数 | Pending treatment / 待整理 |   |
 | 006 | 从单份二元码张量的谱值之差提取有场 Ising 的局部概率 | Pending treatment / 待整理 |   |

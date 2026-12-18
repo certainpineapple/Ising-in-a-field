@@ -221,6 +221,18 @@ give a general line density result. [Van Assche, Turchetti and Bessis](https://d
 studied orthogonal polynomials for the Lee–Yang measure numerically.
 The two-sided density bound here uses explicit closed-walk sums.
 
+The [scored exterior power theorem](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6916-L6929)
+gives the expected maximum used in [the temperature test](paper/sections/scored_exterior.tex).
+[Andrews and Mallows](https://doi.org/10.1111/j.2517-6161.1974.tb00989.x)
+discuss normal scale mixtures. We derive the common scale and the
+vanishing Fourier coefficients explicitly, using the
+[product for the hyperbolic sine](https://dlmf.nist.gov/4.36.E1),
+[beta integral](https://dlmf.nist.gov/5.12.E1),
+[reflection formula](https://dlmf.nist.gov/5.5.E3) and
+[nonvanishing of the gamma function](https://dlmf.nist.gov/5.2).
+[Ott, Corollary 1.4](https://arxiv.org/pdf/1905.12928#page=5)
+supplies local analyticity of the pressure.
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -239,6 +251,8 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 这里的曲线属于 Agler、Lykova 和 Young 所讨论的平坦测地线。
 [温度曲线一节](paper/sections/temperature_curve.tex)直接证明用到的极值和正性结论。
 十进制输入和输出所依赖的 Python 舍入说明见上方链接。
+
+[外幂评分定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6916-L6929)给出[倍温检验](paper/sections/scored_exterior.tex)的期望最大值公式。正态尺度混合可参见 Andrews 与 Mallows。共同尺度的构造和傅里叶系数消失的推导见正文，所用特殊函数恒等式见上列 DLMF 条目。压强局部解析性用 Ott 推论 1.4。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

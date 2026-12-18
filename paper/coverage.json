@@ -21,6 +21,18 @@
     ],
     "scope": "Algebraic independence of isotropic mixed pressure derivatives from the growing area band and logarithmic monodromy. / 用增长的面积带与对数绕行证明各向同性压强混合导数的代数独立性。"
   },
+  "3": {
+    "state": "integrated",
+    "targets": [
+      "thm:exterior",
+      "lem:exterior-scale",
+      "thm:exterior-ising",
+      "cor:exterior-energy",
+      "prop:exterior-dual",
+      "app:dyadic"
+    ],
+    "scope": "A dyadic identity for homogeneous scores on a fixed geometry, controlled signed limits, two Ising counterexamples and an integrated derivative bound. / 固定几何的齐次评分及受控有符号极限的倍温恒等式、两种 Ising 反例与导数积分误差界。"
+  },
   "31": {
     "state": "integrated",
     "targets": [
