@@ -199,7 +199,18 @@ extremal and positivity properties explicitly. For decimal inputs, see the
 rounding specifications for [exp](https://docs.python.org/3/library/decimal.html#decimal.Decimal.exp)
 and [ln](https://docs.python.org/3/library/decimal.html#decimal.Decimal.ln).
 
+The [four-mass calculation](paper/sections/four_anchors.tex) uses the same
+[imaginary-field formula, equation (2.23)](https://arxiv.org/pdf/hep-lat/9412105#page=6)
+as the chain exclusion. The [uniform approximation](paper/sections/uniform_field.tex)
+uses the ordered-phase covariance sum. For comparison,
+[Camia, Garban and Newman, Theorem 1.1](https://arxiv.org/pdf/1205.6612#page=2)
+bounds the magnetization at the critical coupling.
+
 ## 中文说明
+
+[四点计算](paper/sections/four_anchors.tex)的虚场公式与排除正权链表示时相同。
+[全域逼近](paper/sections/uniform_field.tex)使用有序相协方差总和。
+作为对照，Camia、Garban 和 Newman 的[定理 1.1](https://arxiv.org/pdf/1205.6612#page=2)给出临界耦合处的磁化界。
 
 Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展开的联系。
 算术张量几何中的共享符号平均启发了对两个特征值取平方的做法。

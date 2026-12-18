@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 133 |
+| Derivation in manuscript / 已收入推导 | 135 |
 | Subsumed by another argument / 已合并 | 1 |
-| Part of the argument / 部分收入 | 3 |
+| Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 158 |
+| Pending treatment / 待整理 | 157 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -60,9 +60,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | --- | --- | --- | --- |
 | 031 | 用同一组低温多项式同时展开冷端和热端 | Derivation in manuscript / 已收入推导 | [prop:recover-hot](paper/sections/temperature_curve.tex#L25) [lem:temperature-squares](paper/sections/temperature_curve.tex#L126) [thm:curve-positive](paper/sections/temperature_curve.tex#L193) [thm:temp-taylor](paper/sections/temperature_curve.tex#L335) [app:temperatures](paper/appendices/temperatures.tex#L1) [app:temperature-round](paper/appendices/temperatures.tex#L95) [app:temperature-examples](paper/appendices/temperatures.tex#L176) Conversion of three expansions, disk curve, Taylor tails and rational examples. / 三种展开的转换、圆盘曲线、Taylor 余项与有理算例。 |
 | 032 | 两个正实部函数、零场端点与有场压强区间 | Derivation in manuscript / 已收入推导 | [thm:curve-positive](paper/sections/temperature_curve.tex#L193) [thm:thermal-schur](paper/sections/thermal_schur.tex#L7) [prop:temp-atoms](paper/sections/thermal_schur.tex#L31) [lem:temp-schur](paper/sections/thermal_schur.tex#L71) [prop:temp-weak](paper/sections/thermal_schur.tex#L182) [app:temperature-round](paper/appendices/temperatures.tex#L95) [app:temperature-examples](paper/appendices/temperatures.tex#L176) Positive real parts, endpoint atoms, Schur ranges and weak-field comparisons. / 正实部、端点原子、Schur 范围与弱场比较。 |
-| 033 | 用零场和纯虚场的精确值限制真实外场压强 | Pending treatment / 待整理 |   |
+| 033 | 用零场和纯虚场的精确值限制真实外场压强 | Derivation in manuscript / 已收入推导 | [thm:four-anchors](paper/sections/four_anchors.tex#L23) [eq:four-pair](paper/sections/four_anchors.tex#L73) [eq:four-lower](paper/sections/four_anchors.tex#L28) [eq:four-width](paper/sections/four_anchors.tex#L34) [eq:four-series](paper/sections/four_anchors.tex#L139) [cor:four-fixed](paper/sections/four_anchors.tex#L220) [sec:four-check](paper/sections/four_anchors.tex#L261) Four exact masses on the spectral curve, pressure interpolation, fixed-temperature case and denominator restriction. / 谱曲线上的四个精确质量、压强插值、固定温度情形与分母限制。 |
 | 034 | 用同一 Lee–Yang 测度把多个外场的压强和磁化界传到弱场 | Pending treatment / 待整理 |   |
-| 035 | 从固定外场的收敛到全温度、全外场的一致收敛 | Part of the argument / 部分收入 | [eq:pin-fredholm](paper/sections/clustering.tex#L95) [eq:pin-diagonal](paper/sections/clustering.tex#L130) [eq:pin-sum](paper/sections/clustering.tex#L57) [cor:pin-envelope](paper/sections/clustering.tex#L189) The diagonal estimate, covariance sum and field envelope are included. Uniform interpolation widths still need the two-temperature construction. / 已收入对角估计、协方差和及磁化界。全域插值宽度待双温构造。 |
+| 035 | 从固定外场的收敛到全温度、全外场的一致收敛 | Derivation in manuscript / 已收入推导 | [eq:pin-fredholm](paper/sections/clustering.tex#L95) [eq:pin-diagonal](paper/sections/clustering.tex#L130) [eq:pin-sum](paper/sections/clustering.tex#L57) [cor:pin-envelope](paper/sections/clustering.tex#L189) [thm:uniform-field](paper/sections/uniform_field.tex#L17) [eq:uniform-M](paper/sections/uniform_field.tex#L26) [eq:uniform-p](paper/sections/uniform_field.tex#L31) [eq:uniform-simple](paper/sections/uniform_field.tex#L91) Ordered covariance estimate, bounds uniform in coupling and field, finite quadrature error and pointwise comparison. / 有序相协方差估计、耦合和场的一致误差界、有限求积误差与逐点比较。 |
 | 036 | 双端谱曲线提供了哪些固定温度数据没有的约束 | Pending treatment / 待整理 |   |
 | 037 | 有明确低温范围的 Lee–Yang 角密度界 | Pending treatment / 待整理 |   |
 | 038 | 低温下固定温度矩的精确误差阶与双端法的指数改进 | Pending treatment / 待整理 |   |

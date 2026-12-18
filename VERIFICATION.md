@@ -1159,6 +1159,22 @@ both signs of the interpolation parameter. The numerical root checks
 provide diagnostics. The proof of the disk statement uses a determinant
 and a zero-free region.
 
+## Four boundary masses
+
+```sh
+python -B scripts/test_four_anchors.py
+python -B scripts/four_anchors.py
+```
+
+Three tests passed. The four-point decomposition and the ratio tests
+use rational arithmetic. At Y = 1/2 an independent 52-term sum encloses
+the recurrence for the imaginary-field value. The order-ten example
+at b = −3/8, w = 99/100 gives full pressure widths about 0.049382,
+0.048036 and 0.048001. All four comparisons and the precision
+settings are given in the [proof chapter](paper/sections/four_anchors.tex).
+The uniform errors in the [next chapter](paper/sections/uniform_field.tex)
+are analytic estimates, with separate bounds for quadrature and truncation.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1370,6 +1386,11 @@ A separate checkout of `f0aca0d` passed the concordance, build, numbering
 and adjacent-strip commands. The 1160 labels and 74 references agreed.
 All 349 English and 335 Chinese pages rendered identically to the stored PDFs.
 
+A fresh clone of `7f4c572` reproduced the two-temperature commands
+and the six pairs of width bounds. The concordance and the 1199 labels
+and 77 references passed. The 362 English and 348 Chinese pages rendered
+identically to the committed versions.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1571,5 +1592,9 @@ mathematical correctness of a proof.
 在 `f0aca0d` 另行检出后，对照表、编译、编号、相邻条带各命令均通过。两版的 1160 个标签及 74 条文献一致，英文 349 页、中文 335 页逐页渲染与仓库版相同。
 
 两端温度展开的八项测试通过。环面和零点检查需要 NumPy。两种计数在至十二阶的六个截断上一致。二十阶的 625 个非零项可恢复含零项的 440 个活度系数和 210 个热端系数，与从压强表独立得到的数据全部一致。四组有理点上的十阶 Taylor 区间均严格包含条带区间。弱场例中宽 12 与 11 的条带压强界落在 0.93590759 与 0.93621370 之间。六组不等阶及等阶宽度界均通过有理数比较。数值求根仅作诊断，圆盘性质的证明见正文。
+
+另行检出 `7f4c572` 后，双语编译、对照表、1199 个标签及 77 条文献比对、两端温度展开命令和六组宽度上界检验均通过。英文 362 页、中文 348 页逐页渲染与提交版本一致。
+
+四个边界原子的三项测试通过。用有理数核对分解和端点比，以独立的 52 项求和包围虚场递推值。十阶的四组计算见[证明章节](paper/sections/four_anchors.tex)。[全域误差](paper/sections/uniform_field.tex)为解析估计，已分别处理求积与截断。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

@@ -120,6 +120,10 @@ obstructions. The project does not claim a closed-form solution of the general f
   zero-field information. [Unequal orders](paper/sections/paired_thermal.tex) give
   a bound on the physical cut spectra. The [numerical appendix](paper/appendices/temperatures.tex)
   compares the enclosures with adjacent strips.
+- [Four boundary masses](paper/sections/four_anchors.tex) use two zero-field
+  values and the pressure at an imaginary field. The [uniform error proof](paper/sections/uniform_field.tex)
+  controls the full interval widths even if both field and temperature
+  vary with the truncation order.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -309,6 +313,9 @@ obstructions. The project does not claim a closed-form solution of the general f
 [Schur 插值](paper/sections/thermal_schur.tex)利用两端系数给出压强和磁化区间，可加入零场信息。
 [两端不等阶插值](paper/sections/paired_thermal.tex)还给出了物理切割谱的上界。
 [计算附录](paper/appendices/temperatures.tex)给出与相邻条带的比较。
+
+[四个边界原子](paper/sections/four_anchors.tex)同时使用两个零场温度及纯虚场的可解值。
+[一致截断界](paper/sections/uniform_field.tex)允许温度和外场随截断阶数一起变化。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

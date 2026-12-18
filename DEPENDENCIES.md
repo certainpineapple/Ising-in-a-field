@@ -7,7 +7,6 @@ The mathematical inputs themselves are stated in the manuscript.
 
 | Source | What can be used now | What still needs a proof or a check |
 | --- | --- | --- |
-| 035 | [Ordered covariance sum and uniform magnetic envelope](paper/sections/clustering.tex) | The interpolation width argument needs the common temperature polynomials and positive-real-part construction in 031 and 032. No rate from that argument is used here. |
 | 244 | [Explicit estimates with logarithmic factors](paper/sections/thermal.tex), including mixed derivatives and a uniform bound for dilution | Removing logarithms requires uniform conditional bond means, summable short-range differences of bond covariances and the lower logarithmic term in the zero-field torus specific heat. The final subsection proves the implication from these three estimates. Their derivations in 049, 051 and 052 remain under review. |
 | 245 | [Uniform table error, one critical column and the orders of the two worst truncation errors](paper/sections/critical_table.tex) | The full transition profile and the constants in the two maxima require the locally uniform real two-parameter magnetization limit. The last subsection states the hypothesis and proves its consequences. The relevant part of 056 remains under review. |
 
@@ -53,7 +52,6 @@ exact evaluation of the remaining ratios.
 
 | 编号 | 已可使用的部分 | 尚需核对的输入及影响 |
 | --- | --- | --- |
-| 035 | [有序相协方差总和及磁化包络](paper/sections/clustering.tex) | 插值区间宽度还需核对 031、032 中两个温度端点共用的多项式及正实部构造。现稿未使用该路线的收敛率。 |
 | 244 | [含对数因子的显式估计](paper/sections/thermal.tex)，含混合导数及独立稀释的一致界 | 去掉对数需一致的条件键能均值界、近距离键能协方差差值的可求和估计和零场环面比热的对数下界。末节只证明从这三项条件到所述加强的推论。049、051、052 中的输入推导待核对。 |
 | 245 | [表格一致误差、单个临界列和两种最坏截断误差的量级](paper/sections/critical_table.tex) | 完整过渡函数和两个极值常数需实轴磁化的双参数局部一致极限。末节列明假设并证明相应推论。056 中的相关部分待核对。 |
 

@@ -47,15 +47,32 @@
     ],
     "scope": "Positive real parts, endpoint atoms, Schur ranges and weak-field comparisons. / 正实部、端点原子、Schur 范围与弱场比较。"
   },
+  "33": {
+    "state": "integrated",
+    "targets": [
+      "thm:four-anchors",
+      "eq:four-pair",
+      "eq:four-lower",
+      "eq:four-width",
+      "eq:four-series",
+      "cor:four-fixed",
+      "sec:four-check"
+    ],
+    "scope": "Four exact masses on the spectral curve, pressure interpolation, fixed-temperature case and denominator restriction. / 谱曲线上的四个精确质量、压强插值、固定温度情形与分母限制。"
+  },
   "35": {
-    "state": "partial",
+    "state": "integrated",
     "targets": [
       "eq:pin-fredholm",
       "eq:pin-diagonal",
       "eq:pin-sum",
-      "cor:pin-envelope"
+      "cor:pin-envelope",
+      "thm:uniform-field",
+      "eq:uniform-M",
+      "eq:uniform-p",
+      "eq:uniform-simple"
     ],
-    "scope": "The diagonal estimate, covariance sum and field envelope are included. Uniform interpolation widths still need the two-temperature construction. / 已收入对角估计、协方差和及磁化界。全域插值宽度待双温构造。"
+    "scope": "Ordered covariance estimate, bounds uniform in coupling and field, finite quadrature error and pointwise comparison. / 有序相协方差估计、耦合和场的一致误差界、有限求积误差与逐点比较。"
   },
   "48": {
     "state": "integrated",
