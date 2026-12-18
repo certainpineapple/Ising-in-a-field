@@ -1,0 +1,50 @@
+\section{\bi{Projection and the required accuracy}{投影与所需精度}}\label{sec:coeff}
+\bi{Set $c_{k,h}=1/[k!(k+h)!]$ for $k\ge0$, $c_{-1,h}=0$ and}
+{对 $k\ge0$ 记 $c_{k,h}=1/[k!(k+h)!]$，另取 $c_{-1,h}=0$，令}
+\[
+ b_{k,h}=\left(k+\frac{h(h+1)}2\right)c_{k,h}+(9-6/u)c_{k-1,h}.
+\]
+\begin{proposition}\label{prop:coeff}
+\bi{For $m$ large enough and $0\le k\le m/100$,}
+{对所有充分大的 $m$，$0\le k\le m/100$，有}
+\begin{equation}\label{eq:coeff}
+ \begin{aligned}
+ [w^k]C_{m,h}
+ &=m^{2k+h}c_{k,h}+m^{2k+h-1}b_{k,h}
+       +O\left(\frac{C^{k+1}m^{2k+h-2}}{k!}\right),\\
+ [w^k]\frac{L_D}{2B}
+ &=m^{2k}c_{k,0}+m^{2k-1}b_{k,0}
+       +O\left(\frac{C^{k+1}m^{2k-2}}{k!}\right),\\
+ \frac{L_R}B
+ &=1+\big[(12-6/u)m+O(1)\big]w+\sum_{k\ge2}r_{m,k}w^k,
+ \quad |r_{m,k}|\le C^{k+1}m^k/k!,\\
+ [w^0]\frac EB&=0,\qquad
+ \left|[w^k]\frac EB\right|\le C^{k+1}m^{k-1}/(k-1)!\quad(k\ge1).
+ \end{aligned}
+\end{equation}
+\bi{The cutoff applies also to the last two bounds. Constants may depend on $h$ and the compact coupling interval in $(0,\infty)$. They apply to the real-field series and its continuation in $X$. We must retain the exact factor $u$ on long paths and obtain a summable error beyond the two leading powers at each $k$.}
+{第三、四行的界也只到上述截止阶。$C$ 可随 $h$ 和 $K$ 的紧区间改变，紧区间包含在 $(0,\infty)$ 内。常数同样可用于实 $H$ 对应的幂级数和复 $X$ 的延拓。证明的要点是保持长路上的准确因子 $u$，以及在固定 $k$ 的首两项之外给出能随 $k$ 求和的误差。}
+\end{proposition}
+\bi{We prove the proposition in the next three sections. First, the link with the pressure combinations is}
+{下三节证明此命题。先说明它与压强组合的联系。}
+\begin{equation}\label{eq:proj}
+ L_D=2(g_{2m}-\widehat C_m),\qquad p-J_m=L_D-2L_R+4E+O(X^{4m-1}).
+\end{equation}
+\bi{The first identity follows from the three double covers of $D_2$, one square and two reflected copies of $D_4$. For the second we compare formal coefficients. In a box or on any torus here the reduced partition polynomial is the exponential generating sum over ordered site lists with weight $a$ per entry and pair factors $1+f$. The interaction $f$ is $-1$ at coincidence, $u$ at neighboring sites and zero otherwise. Expanding and partitioning by connected components leaves connected labeled graphs in the logarithm, with divisor $n!$ at order $n$. Fix the first site for pressure per site, using translation symmetry on a torus and taking the bulk limit for boxes. At fixed order all contributing graphs have bounded diameter. Assign to each oriented edge its displacement, zero or a unit step. A spanning tree determines all positions. The remaining equations hold exactly if every cycle sum belongs to the period lattice, or vanishes on the plane. For a graph accepted by $A$, a cycle image of dimension $0,1,2$ in $A/2A$ passes respectively $3,1,0$ linear tests and $1,0,0$ tests of membership in $2A$. Thus \eqref{eq:L} selects dimension two.}
+{$D_2$ 的三张双覆盖为正方形与一对互为反射的 $D_4$，给出第一式。第二式比较形式系数。在方盒或这里的环面上，约化配分多项式可写成有序点列的指数生成和，每个标号给 $a$，每对标号给 $1+f$。重合时 $f=-1$，相邻时 $f=u$，其余为零。展开后按连通分量划分，取对数便留下连通标号图，$n$ 阶除以 $n!$。每点压强固定第一个位置，环面上用平移对称，方盒取体极限，因为固定阶的图直径有界。为每条定向边选择零位移或单位步。生成树确定所有位置，其余方程成立当且仅当各闭路位移都属于周期格，平面上则要求全为零。对通过 $A$ 的图，闭路在 $A/2A$ 中张成的维数为 $0,1,2$ 时，分别通过 $3,1,0$ 个线性检验，属于 $2A$ 的指示数依次为 $1,0,0$。故式\eqref{eq:L}恰好选出二维情形。}
+\bi{All periods lie in $m\Z^2$. Rank zero cancels. At rank one a nonzero simple cycle realizes a multiple of the subgroup generator. For $n<4m-1$ its generator divided by $m$ has $\ell^1$ length at most three. The following acceptance fractions follow by averaging over lattice symmetries. For $(v,w)$ use $w-v=0$ or $w=0$ modulo $j$ for $D_j$ or $R_j$ respectively. Thus the rank-one part of $p-J_m$ equals that of $4E$.}
+{周期格均包含于 $m\Z^2$。秩零项相消。秩一时有简单圈实现生成向量的非零倍数。若 $n<4m-1$，则生成向量除以 $m$ 的 $\ell^1$ 长至多为三。对 $(v,w)$，检验 $D_j,R_j$ 时分别用模 $j$ 下 $w-v=0,w=0$。按晶格对称平均得到下表，故 $p-J_m$ 与 $4E$ 的秩一部分相同。}
+\[
+\begin{array}{c|ccccc|rr}
+ (|v|,|w|)&D_4&D_2&D_3&R_2&R_4&J_m&E\\\hline
+ (1,0)&0&0&0&1/2&1/2&0&0\\
+ (1,1)&1/2&1&1/2&0&0&0&0\\
+ (2,0)&0&1&0&1&1/2&0&0\\
+ (2,1)&0&0&1/2&1/2&0&0&0\\
+ (3,0)&0&0&1&1/2&1/2&-2&1/2
+\end{array}
+\]
+\bi{At rank two keep a tree and two edges with independent fundamental cycles, then prune leaves. The remaining graph has at most $n+1<4m$ edges. Its total excess degree over two is two, so it consists of two loops sharing a vertex or joined by a path, or three arcs between two vertices. In the latter case lift one end to three points $0,v,w$ after translation. Here $v,w$ are independent periods. The minimum possible length is bounded below by the sum of the two coordinate spans by taking coordinate medians. The same lower bound follows using the two loop displacements.}
+{秩二时留下生成树与给出两个独立基本圈的边，再剪去叶枝。余图有至多 $n+1<4m$ 条边，各点度数减二之和为二，故为两圈共点、两圈以路相连或两点间三弧。末一情形把一个端点的三个提升平移至 $0,v,w$，其中 $v,w$ 为独立周期。逐坐标取中位数可知长度下界为横纵跨度和。两圈情形用两圈位移亦得此界。}
+\bi{In units of $m$ the three points fit in a $1$ by $2$ rectangle up to transposition. For $R_4,P_{3,6},P_{6,6}$ one coordinate is constant. For $D_3,D_4$ either value of the short coordinate fixes the other. For $R_2$ only three corners work, for $D_2$ the ends of a long side and the opposite midpoint, by parity. Each admissible triangle has absolute determinant $2m^2$ in original units. This equals the period area, so the two periods generate the entire lattice and remain independent modulo two. This proves \eqref{eq:proj} and the minimum size $3m-1$ for the two remaining rank-two terms.}
+{以 $m$ 为单位，三点落在允许转置的 $1$ 乘 $2$ 矩形内。对 $R_4,P_{3,6},P_{6,6}$ 有一坐标固定。对 $D_3,D_4$，短边坐标的每个值均唯一确定另一坐标。由奇偶性，$R_2$ 只允许三个角，$D_2$ 只允许一条长边两端和对边中点。还原单位后每个容许三角形的行列式绝对值为 $2m^2$，恰等于基本面积，故两周期生成整个周期格，模二仍独立。这证明了式\eqref{eq:proj}，也给出两个秩二项的最小点数 $3m-1$。}

@@ -1,0 +1,78 @@
+\section{\bi{The joint limit}{联合极限}}\label{sec:joint}
+\bi{Give spins $\sigma_v=\pm1$ on the square lattice weight $\exp(K\sum_{vw}\sigma_v\sigma_w+H\sum_v\sigma_v)$, counting each nearest-neighbor bond once. Start with $K,H>0$. Put}
+{在正方格上给每个自旋 $\sigma_v=\pm1$，权重为 $\exp(K\sum_{vw}\sigma_v\sigma_w+H\sum_v\sigma_v)$，每条最近邻无向键计一次。先取 $K,H>0$。用}
+\[
+ Y=e^{-4K},\quad X=e^{-2H},\; u=Y^{-1}-1,\quad
+ a=Y^2X,\quad s=Y(1-Y),\; w=au=sX,\; z=m^2w .
+\]
+\bi{Dividing out the all-plus weight gives activity $a$ per negative spin and factor $1+u$ per bond between negative spins. Write $P=|V|^{-1}\log Z$ for pressure per site and $p$ for its planar limit. For complex $X$ we expand only the reduced pressure, subtracting $2K+H$ which cancels in differences.}
+{用全正构型权重除配分函数后，一组负自旋各给 $a$，每条两端都为负的键给 $1+u$。每点压强为 $P=|V|^{-1}\log Z$，平面极限为 $p$。在复 $X$ 下只展开减去 $2K+H$ 的约化压强，差分里的常数自动抵消。}
+\bi{Take plus boundary for boxes and use periodic boundary for lattice quotients. All bounds are uniform for $K$ in any compact subinterval of $(0,\infty)$. At fixed $z>0$ the field is $\log m+\tfrac12\log(s/z)$. Spin reversal at negative field preserves pressure and reverses both magnetization and the third cumulant.}
+{方盒用全正边界，格商用周期边界。以下界对 $(0,\infty)$ 内任一紧区间上的 $K$ 一致。固定 $z>0$ 时外场为 $\log m+\tfrac12\log(s/z)$。负场可整体翻转，压强不变，磁化和三阶累积量变号。}
+\bi{Take an integer $m\ge3$. Write $R_j,D_j$ for pressures with periods $m\langle(1,0),(0,j)\rangle$ and $m\langle(1,1),(0,j)\rangle$. For such a period lattice $A$, regard $A/2A$ as a binary plane. Write $P_A$ for base pressure and $P_{A,\lambda}$ for pressure on the double cover with periods restricted to the kernel of a nonzero linear form $\lambda$ on this plane. Put}
+{$m\ge3$ 为整数。记 $R_j,D_j$ 为周期格 $m\langle(1,0),(0,j)\rangle$ 和 $m\langle(1,1),(0,j)\rangle$ 的每点压强。对其中任一周期格 $A$，以 $A/2A$ 为二元二维空间。记 $P_A$ 为基环面压强，$P_{A,\lambda}$ 为周期格收紧到非零线性型 $\lambda$ 的核的双覆盖压强。定义}
+\begin{equation}\label{eq:L}
+ L_A=P_A-\sum_{\lambda\ne0}P_{A,\lambda}+2P_{2A}.
+\end{equation}
+\bi{Use $L_D,L_R$ for $D_2,R_2$ respectively. Let $P_{i,j}$ denote the ordinary rectangular pressure with sides $im,jm$, and $E=P_{3,6}-P_{6,6}$.}
+{$L_D,L_R$ 分别用 $D_2,R_2$ 的周期格。另用 $P_{i,j}$ 表示边长 $im,jm$ 的普通长方形环面压强，$E=P_{3,6}-P_{6,6}$。}
+\bi{On the plane fix a nonnegative integer $h$ and take the sites}
+{平面上取固定整数 $h\ge0$，三个位置为}
+\[
+ O=(0,0),\qquad U=(m,m),\qquad V=(m+h,-m).
+\]
+\bi{Write $T_{m,h}$ for their third spin cumulant, the expectation of the product of the three centered spins. The offset $h$ is distinct from the field $H$.}
+{用 $T_{m,h}$ 表示三个自旋的三阶累积量，即三个中心化自旋乘积的期望。$h$ 是位置偏移，外场始终写 $H$。记}
+\[
+ d=3m-1,\quad B=u w^d,\qquad C_{m,h}=\frac{-T_{m,h}}{8a\,w^{3m+h}},\qquad U_{m,h}=m^{-h}C_{m,h}.
+\]
+\bi{Use the following combinations of finite pressures and their exponentials.}
+{取以下有限压强及其指数的组合。}
+\begin{equation}\label{eq:finite}
+ \begin{aligned}
+ J_m&=4D_4-D_2-2D_3+2R_2-2R_4,\\
+ t_{2m}&=P_{2,2},\qquad g_{2m}=D_2(2m),\qquad N=2m^2,\\
+ \widehat C_m&=(2D_4+t_{2m}-D_2)/2,\\
+ \widehat{\mathcal R}_m
+ &=1-2e^{4N(D_4-D_2)}-e^{4N(t_{2m}-D_2)}+2e^{4N(g_{2m}-D_2)} .
+ \end{aligned}
+\end{equation}
+\bi{Here $D_2(2m)$ doubles both periods of $D_2$. With the same field at both widths define}
+{其中 $D_2(2m)$ 把 $D_2$ 的两个周期都加倍。在两种宽度下保持外场相同，定义}
+\[
+ F_m=\frac{p-J_m}{2B},\quad G_m=\frac{p-\widehat C_m}{B},\quad
+ A_m=\frac{\widehat{\mathcal R}_m}{16m^2B},\quad
+ Q_m=\frac{8m^2(J_{2m}-J_m)}{\widehat{\mathcal R}_m}.
+\]
+\bi{Define the entire function $\Phi_h$, its special case $I(z)=I_0(2\sqrt z)$ in modified Bessel notation \cite{DLMFb}, and a differential operator by}
+{记整函数 $\Phi_h$ 及其特例 $I(z)=I_0(2\sqrt z)$，后式采用修正贝塞尔函数的记号\cite{DLMFb}。同时定义微分算子}
+\[
+ \Phi_h(z)=\sum_{k=0}^\infty \frac{z^k}{k!(k+h)!},\quad I=\Phi_0,\quad
+ \theta=z\partial_z,\quad
+ \mathcal D_h=\theta+\tfrac12 h(h+1)+(9-6/u)z.
+\]
+\begin{theorem}\label{thm:limit}
+\bi{Uniformly on complex compact sets as $m\to\infty$, filling in removable singularities at zero,}
+{当 $m\to\infty$ 时，在复平面紧集上一致有下式，其中原点取去奇点值。}
+\begin{equation}\label{eq:BG}
+ \begin{aligned}
+ U_{m,h}&=\Phi_h+\mathcal D_h\Phi_h/m+O(m^{-2}),\\
+ G_m&= I+\mathcal D_0 I/m+O(|z|/m^2),\\
+ A_m&= I+\mathcal D_0 I/m+O(|z|/m^2),\\
+ F_m&= I-1+[\mathcal D_0 I-(12-6/u)z]/m+O(|z|/m^2).
+ \end{aligned}
+\end{equation}
+\bi{For $U_{m,0}$ the remainder is also $O(|z|/m^2)$. On compact sets avoiding the zeros of $I$,}
+{对 $U_{m,0}$ 余项也为 $O(|z|/m^2)$。在避开 $I$ 的零点的紧集上，}
+\begin{equation}\label{eq:BQ}
+ Q_m=1-\frac{1}{I}+\frac{\theta I-3zI}{m I^2}+O(|z|/m^2).
+\end{equation}
+\end{theorem}
+\bi{In particular $a^2 B=a w^{3m}$ gives two relations between finite data, the planar pressure and the planar cumulant.}
+{利用 $a^2 B=a w^{3m}$，可得两式，分别联系有限数据、平面压强与平面累积量。}
+\[
+ p-\widehat C_m=-T_{m,0}/(8a^2)+O(B|z|/m^2),\qquad
+ \widehat{\mathcal R}_m=-2m^2 T_{m,0}/a^2+O(B|z|).
+\]
+\bi{For $z>0$, $mT_{m,1}/T_{m,0}\to zI'/I$ since $\Phi_1=I'$. The leading term of $Q_m$ increases strictly from zero to one on the nonnegative axis, since $I(0)=1$, $I'>0$ and $I$ is unbounded there. After expressing the ratio in $z$, the first correction too is independent of $K$.}
+{对 $z>0$，由 $\Phi_1=I'$ 有 $mT_{m,1}/T_{m,0}\to zI'/I$。在非负实轴上 $I(0)=1$，$I'>0$ 且 $I$ 无界，故 $Q_m$ 的主项从零严格增至一。将比值写成 $z$ 的函数后，一次修正也与 $K$ 无关。}

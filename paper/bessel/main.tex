@@ -1,0 +1,27 @@
+\newcommand{\shortTitle}{\bi{A strong-field Bessel limit}{强场贝塞尔极限}}
+\input{preamble}
+
+\title{\bi{A Bessel limit for three spins and winding corrections in a strong field}{强场下三自旋关联与绕行修正的贝塞尔极限}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{When the activity is of order $m^{-2}$, a normalized three-spin cumulant with separation of order $m$ and two torus observables have the same modified Bessel limit and the same first correction. We count paths with controlled excess and bound repeated sites without losing an exponential factor along the paths. The resulting expansions give a finite trace ratio, a magnetic response and the displacement of complex zeros.}{当活度为 $m^{-2}$ 量级时，间距为 $m$ 量级的三自旋累积量与两个环面观测量经归一化后具有相同的修正贝塞尔极限和一次修正。我们按路径超过最短长度的步数计数，并控制重复点的贡献，保留长路径上的精确指数因子。由此得到有限迹比值、磁响应与复零点的位移。}
+\end{abstract}
+\tableofcontents
+
+\bi{Short loops can be canceled by combining periodic systems \cite{BC93,IsingWindings}. Tree length controls cumulant bounds at strong field \cite{DousseFeray}. In one dimension Joyce studied Bessel asymptotics for zeros of high-field coefficient polynomials \cite{Joyce90}. Here we vary the field along with two-dimensional separation and ask how many near-minimal paths survive in the full observable. The choice of common linear tests on cycles was motivated by \cite{ATG}. We prove the projection by counting those tests.}
+{通过周期系统的线性组合可以消去短绕行\cite{BC93,IsingWindings}，树长可用于控制强场下的累积量\cite{DousseFeray}。在一维，Joyce 研究了强场系数多项式零点的贝塞尔渐近式\cite{Joyce90}。这里让外场与二维间距一起变化，考察接近最短的路径对完整观测量的贡献。对闭路使用共同线性检验的选择受\cite{ATG}启发，本文以检验计数证明投影。}
+
+\input{bessel/forms}
+\input{bessel/proj}
+\input{bessel/repeat}
+\input{bessel/graph}
+\input{bessel/add}
+\input{bessel/limit}
+\input{bessel/check}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

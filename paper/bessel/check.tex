@@ -1,0 +1,40 @@
+\section{\bi{Finite checks and sharpness}{有限检验与余项精度}}\label{sec:checks}
+\bi{For $m\ge3$ the one-step counts of \cite[Section on cancellation on five tori]{IsingWindings} give the following exact version of the torus calculation. In $L_D/(2B)$ per minimal graph there are $m^2+4m-3$ longer theta graphs, $6m-4$ leaf edges, four corners allowing a second incident edge and repetition weight $-(6m+2)/u$. The cross also has four such corners. In $E$ the horizontal cycle has multiplicity $1/(3m)$ per site. Hence}
+{对 $m\ge3$，由\cite[五张环面的抵消一节]{IsingWindings}的逐一枚举得环面的精确一级计数。对 $L_D/(2B)$ 每幅最小图，伸长的三弧有 $m^2+4m-3$ 幅，单叶边有 $6m-4$ 条，四个角可加第二条边，重复点权为 $-(6m+2)/u$。十字同样有四个这样的角。对 $E$ 横圈每点有 $1/(3m)$ 个。故}
+\[
+ \begin{aligned}
+ [w]\big(L_D/(2B)\big)&=m^2+(10-6/u)m-7+4u-2/u,\\
+ [w](L_R/B)&=12m-8+4u-(6m+4)/u,\qquad [w](E/B)=1/(3mu).
+ \end{aligned}
+\]
+\bi{On the plane $C_{m,h}(0)=\binom{m+h}h$ and}
+{平面上有 $C_{m,h}(0)=\binom{m+h}h$，且}
+\[
+ [w]C_{m,0}=m^2+(10-6/u)m+4+2u-4/u.
+\]
+\bi{Indeed the minimal graph here is a single tree with fixed ends. There are $(m+1)^2-1$ first-class choices at order one, excluding only two immediate right steps, and $2m$ second-class choices after excluding overlap at the first step. There are $6m+4$ leaf choices counted by edge. A second edge from the leaf is possible at the upper or lower left corner of the branch point. In the first class only insertions at levels zero and one on opposite arms allow a chord. In the second only turning after one step on the horizontal arm does. Completing the chord produces the same two corner graphs, each giving $u$. Repeating the three degree-one ends has doubled weight, giving total repetition term $-(6m+4)/u$. Constant terms thus differ between torus and plane.}
+{具体地，最小图是端点固定的三叉树。第一类一阶有 $(m+1)^2-1$ 幅，只需禁两臂都从起点向右。第二类一阶有 $2m$ 幅，禁横臂首步与另一臂重合。单叶有 $6m+4$ 个位置，按所选的边计。出现额外边时，若从单叶开始，外点须取分支点左上或左下的角。若从第一类开始，只有一臂在零层、另一臂在第一层插步才有弦。补边后也得到上述最小图加一个角。若从第二类开始，只有横臂走一步便转弯才有弦，补边后仍为这两幅。两个角各给 $u$。最后三个一度端点的重复点权需加倍，合计 $-(6m+4)/u$。故环面与平面的常数项不同，两者只相符到 $1/m$ 阶。}
+\bi{Using \eqref{eq:proj} we obtain}
+{代入式\eqref{eq:proj}得}
+\[
+ \begin{aligned}
+ [z]F_m&=1-\frac2m+\frac{1+2/u}{m^2}+\frac{2}{3um^3},\\
+ [z]G_m&=1+\frac{10-6/u}m+\frac{-7+4u-2/u}{m^2},\\
+ [z]U_{m,0}&=1+\frac{10-6/u}m+\frac{4+2u-4/u}{m^2}.
+ \end{aligned}
+\]
+\bi{At $q=e^{-2K}=1/2$, hence $u=3$, $[z](U_{m,0}-G_m)=13/(3m^2)$. Cauchy's inequality rules out improving the uniform order of their difference on disks about zero.}
+{取 $q=e^{-2K}=1/2$，故 $u=3$，有 $[z](U_{m,0}-G_m)=13/(3m^2)$。由 Cauchy 不等式，两者之差在原点周围圆盘上的一致误差阶一般不能改进。}
+\bi{At this $q$ the second coefficients and a direct evaluation at $z=1$ are as follows. The last column gives a lower bound, with upper bound obtained by adding $10^{-10}$.}
+{在该 $q$ 下列出二阶系数与 $z=1$ 的直接代入值。末列为下界，加 $10^{-10}$ 得上界。}
+\[
+\begin{array}{c|rrr|r}
+ m&[z^2]F_m &[z^2]G_m &[z^2]U_{m,0} & Q_m(1)\\\hline
+ 3&10577/2916&37591/2916&1019/81&-0.0877625001\\
+ 4&1897/1152&13747/2304&1787/256&0.3284339497\\
+ 5&1636/1125&22921/5625&576/125&0.3881372822\\
+ \infty&1/4&1/4&1/4&0.5613237201
+\end{array}
+\]
+\bi{The script \path{bessel_check.py} uses ordinary and tilted transfer traces and a cylinder height difference for the plane series \cite{IsingWindings}. For $Q_m$ it bounds the finite logarithms by rational intervals and uses a partial Bessel sum with geometric tail for the limit. Independently \path{bessel_three.py} sums the eight occupation patterns in a plus box, divides by its partition function and forms the cumulant. For relative order $k$ enlarge the bounding rectangle by $k$ on each side. A connected support going further would have span sum exceeding $3m+h+k$. Integer polynomial packing and rational arithmetic suffice in both calculations.}
+{程序 \path{bessel_check.py} 用普通与斜向转移迹求环面，用圆柱高度差分求平面级数\cite{IsingWindings}。对 $Q_m$ 用有理区间包住有限对数，极限值用贝塞尔部分和与几何尾界。独立程序 \path{bessel_three.py} 在正边界方盒中对八种占据模式分别求和，除以配分函数后计算累积量。要求到相对阶 $k$，只须把外接矩形向各边扩 $k$ 层，若连通支撑走得更远则跨度和超过 $3m+h+k$。两种计算都用整数编码多项式与有理运算。}

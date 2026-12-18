@@ -1,0 +1,91 @@
+\section{\bi{Counting the underlying paths}{路径计数}}\label{sec:paths}
+\subsection{\bi{Excess and chords}{超长量与弦}}
+\bi{For a connected support $F$ passing the test choose a subgraph $F_0$ that by itself connects the marked sites or carries the required cycles. On the plane prune a spanning tree to the three marked sites. It gives three arcs from a branch point, allowing a zero arc. Use the preceding two-cycle pruning for $L_D,L_R$ and one sheet-changing simple cycle for $E$. Let $j$ be the excess of its edge count over the minimum and $p_0=l-|V(F_0)|$.}
+{给每个通过支撑检验的连通 $F$ 选一幅子图 $F_0$，使其能单独连接三个指定点，或承载所需回路。平面上取一棵树，再删去三个指定点以外的叶子，所得为从一个分支点到三个指定点的三条弧，允许一条长为零。$L_D,L_R$ 在物理图上用第\ref{sec:coeff}节的剪枝，$E$ 则取一条换层的简单圈。记 $j$ 为其边数超过下表最小值的部分，$p_0=l-|V(F_0)|$ 为其它物理点数。}
+\[
+\begin{array}{c|ccc}
+ &|E(F_0)|&|V(F_0)|& k\\\hline
+ C_{m,h}&3m+h+j&3m+h+1+j&j+p_0+r\\
+ L_D/B,\ L_R/B&3m+j&3m-1+j&j+p_0+r\\
+ E/B&3m+j&3m+j&1+j+p_0+r
+\end{array}
+\]
+\bi{The plane bound uses the coordinate spans. For $E$ the allowed excess permits only a single horizontal winding. For upper bounds we can count every choice. We will check uniqueness in the terms retained explicitly.}
+{平面下界用坐标跨度。对 $E$，超长预算只允许横绕一次。上界可多计，保留的显式项会分别检查唯一性。}
+\bi{\textbf{Extra edges.} The other lattice edges on these vertices are chords. There are at most $C_h(j+1)$. In each occupied row the horizontal edge count is the number of sites minus the number of noncircular runs, subtracting zero on a full cycle. The same applies to columns.}
+{\textbf{额外边。} 子图点集内的其它邻边称为弦。其数至多 $C_h(j+1)$。可以直接在格子上按横行、竖列计算。每个非空行内，水平诱导边数等于点数减去所占的非环形连通段数。整行占满时该行是圈，减零。列同理。}
+\begin{itemize}
+\item
+\bi{On the plane there are at least $2m+1$ rows and $m+h+1$ columns, giving at most $2(3m+h+1+j)-(3m+h+2)$ induced edges.}
+{平面至少有 $2m+1$ 行、$m+h+1$ 列。两方向相加后，诱导边数至多 $2(3m+h+1+j)-(3m+h+2)$。}
+\item
+\bi{On $R_2$ the two independent cycles visit every row and column. Only boundedly many cycles of length at least $m$ can be full rows or columns. The induced count is at most $2|V(F_0)|-3m+O(1)$. For $E$ use just the $3m$ occupied columns.}
+{$R_2$ 的两个独立回路保证每行、每列都被占到。整行或整列的数目至多常数，因为每个至少长 $m$。所以诱导边数至多 $2|V(F_0)|-3m+O(1)$。$E$ 上每列都被占到，仅用 $3m$ 列就足够。}
+\item
+\bi{For $D_2$ take lifts $(0,0),(m,\pm m)$ up to transposition. The length calculation below puts the vertical arms in $|x-m|\le3j$ and the horizontal one in $|y|\le3j$. There are $m$ rows and $m$ columns, all cycles of length $2m$. Every column is occupied by the path spanning $m$ horizontally. For $3j<y<m-3j$ the row contains one arm at height $y$ and one at $y-m$. At equal height their horizontal coordinates differ by $m+O(j)$, and all row sites lie in these two disjoint bands. Thus each such row has at least two runs. The total subtraction is at least $3m-O(j+1)$, using $j\le m/100$ for separation.}
+{$D_2$ 上把三点提升取为 $(0,0),(m,\pm m)$，必要时转置。两条近竖直的臂都在 $|x-m|\le 3j$ 内，横臂在 $|y|\le3j$ 内，这直接由下文的长度分解得到。斜环面有 $m$ 行和 $m$ 列，每行每列都是长 $2m$ 的圈。每列都被占到，因为从第一点到第二点的路横跨 $m$。对 $3j<y<m-3j$，水平行同时有一臂在高度 $y$ 的点和另一臂在 $y-m$ 的点。平移到同一高度后横坐标相差 $m+O(j)$，且该行的点全在这两段相离的带内。因此这种行至少给两段。合计须减去至少 $3m-O(j+1)$。这里 $j\le m/100$ 保证两带确实分开。}
+\end{itemize}
+\bi{This proves the chord bound. To add $p_0$ sites scan unqueried neighbors in fixed breadth-first order from $F_0$, asking for membership in $S$. Out of at most $4l$ questions exactly $p_0$ have a positive answer. Padding by zeros gives at most $\binom{4l}{p_0}$ choices. At most $4p_0$ new incident edges are optional. Multiplicities have $\binom{l+r-1}r$ choices. By \eqref{eq:rep}, removing the normalization in the table and the power $w^k$, the sum of absolute weights of all completions per subgraph is at most}
+{由此得到弦数界。补入 $p_0$ 个点时，从子图按固定顺序广度优先扫描尚未问过的邻点，记录该点是否属于 $S$。总问题数至多 $4l$，恰 $p_0$ 次回答是。末尾补零后至多 $\binom{4l}{p_0}$ 种。额外点上可选的边数至多 $4p_0$。分配重复次数有 $\binom{l+r-1}r$ 种。按\eqref{eq:rep}，除去本行的归一化幂和 $w^k$ 后，每幅子图全部补法的绝对贡献至多}
+\begin{equation}\label{eq:complete}
+ C_h^{k+1}\,\frac{m^{p_0+r}}{p_0!\,r!}.
+\end{equation}
+\bi{This includes chord choices. Since $a=w/u$, the remaining exponent of $u$ depends only on extra edges, added sites and repetitions. No factor exponential in $m$ is lost on the minimal graph. Torus counts are per site.}
+{这里已经包含弦的选择。事实上 $a=w/u$，所以剩余 $u$ 的幂只随多余边数、额外点数和重复次数变化。最小图上没有 $C^m$ 的代价。环面图数均按每点计数。}
+
+\subsection{\bi{The plane and the tilted torus}{平面与斜环面}}
+\bi{Treat the plane and $D_2$ together. For $D_2$ two loops would cost at least $4m$, leaving only a nondegenerate theta graph. Mark one trivalent end, use its lifts as the triangle vertices and translate so the lone vertex in its column is the origin. There are four orientations per marked site. Unmarking divides by two. After the two in $2B$, count one orientation with $h=0$. The plane has no such multiplicity. Write the other branch point as $(m-t,b)$ with destinations $O,U,V$. We have $|b|,|t|\le j$. Let $2v$ be the total excess over the shortest individual arm lengths. Coordinate summation gives}
+{同时处理平面三点与 $D_2$。$D_2$ 中两圈至少长 $4m$，只能是非退化三弧。标记一个三度端点，将其三个提升作为三角形的三个顶点，选择共同平移使单独一列的点在原点。每个标记点有四个朝向，去标记再除以二。除 $2B$ 中的二后，计数等同于固定一个朝向，取 $h=0$。平面三点没有这一重数。两种情况都把另一个分支点写为 $(m-t,b)$，目的地为 $O,U,V$。在所用长度预算下 $|b|\le j,\ |t|\le j$。三臂长度超过各自最短长度的总数为 $2v$，$v\ge0$。逐坐标求和给出}
+\begin{equation}\label{eq:delta}
+ j=\delta_h(t)+|b|+2v,\qquad
+ \delta_h(t)=
+ \begin{cases}
+ t & t\ge0,\\
+ -t & -h\le t<0,\\
+ -3t-2h & t<-h .
+ \end{cases}
+\end{equation}
+\bi{Indeed the horizontal sum is $(m-t)+|t|+|t+h|$, from which we subtract $m+h$. A point beyond the outer ranges would exceed the budget where the displayed distances cease to apply. In particular there is no zero arm in the planar case.}
+{这由横向三距离 $(m-t)+|t|+|t+h|$ 减去 $m+h$ 得到。若分支落在外侧更远，距离已经超过预算。特别是平面情形没有零长臂。}
+\bi{Taking left, up and down as the principal directions, the total number of other steps is at most}
+{依次指定向左、向上、向下为三臂的主方向。非主方向的步子总数至多}
+\[
+ |t|+|t+h|+|b|+2v\le 2j+h.
+\]
+\bi{Equality requires $t=j,\ b=v=0$. One below the maximum requires $t=j-1,\ b=\pm1,\ v=0$ with $j\ge1$. Indeed $t<0$ or $v>0$ costs at least two. There are at most $C_h^{j+1}$ choices for the branch point, lengths and division of excesses. At given lengths choose at most $D$ exceptional positions and directions in a word of length $3m+h+j$. The rest are fixed. For $0\le D\le 2j+h$ summing binomial coefficients bounds the count by $C_h^{j+1}m^D/D!$. A negative cutoff gives no words. Taking $D=2j+h-2$ and using $(2j+h-2)!\ge(j!)^2/C_h^{j+1}$ gives the error scale for all remaining classes,}
+{取满要求 $t=j,\ b=v=0$。少一步仅有 $j\ge1$ 且 $t=j-1,\ b=\pm1,\ v=0$，因为 $t<0$ 或 $v>0$ 都至少损失两步。选分支点、各臂长度与超长分配至多有 $C_h^{j+1}$ 种。长度固定后，在总长 $3m+h+j$ 的字里指定至多 $D$ 个例外位置及方向，其余字母确定。对 $0\le D\le 2j+h$，由二项式求和得上界 $C_h^{j+1}m^D/D!$，负上限则无走法。取 $D=2j+h-2$ 并用 $(2j+h-2)!\ge(j!)^2/C_h^{j+1}$，得到其余各类合计的误差尺度}
+\begin{equation}\label{eq:low}
+ C_h^{j+1}\frac{m^{2j+h-2}}{(j!)^2}.
+\end{equation}
+\bi{\textbf{First class.} Go straight left for $m-j$ steps. Insert $j$ and $j+h$ right steps into the two vertical arms of $m$ principal steps each. Before excluding contacts this gives}
+{\textbf{第一类。} 横臂沿负横轴直走 $m-j$ 步。另两臂各走 $m$ 个竖步，分别插入 $j$ 和 $j+h$ 个向右的步子。暂时允许相遇，计数为}
+\[
+ A_{j,h}=\binom{m+j}{j}\binom{m+j+h}{j+h}.
+\]
+\bi{Up to \eqref{eq:low} the graphs are simple and chordless. Monotonicity makes intrinsic and Manhattan distances agree along an arm. Vertical arms occupy opposite height ranges to the right of the branch point. The short arm goes left. On the plane check the common start. A repeated initial edge requires both arms to have horizontal steps at height zero. An extra adjacency requires an insertion at zero on one arm and an insertion within one level of the start on the other. With only one such arm, the other goes straight two levels, preventing any extra adjacency.}
+{除\eqref{eq:low}允许的误差外，这些走法都给简单且无弦的图。每臂单调，臂内两点间的曼哈顿距离等于沿臂距离。两竖臂的内部高度符号相反，短横臂从分支点向左，竖臂横坐标均不小于分支点。平面只需查共同起点。若两臂重用首边，二者均在高度零插入横步。若出现额外邻接，至少一臂在高度零，另一臂在离起点至多一层处插入横步。只一臂有靠近起点的横步时，另一臂先直行两层，不会形成额外邻边。}
+\bi{On the tilted torus also check the common end. The two vertical arms lie in a band of width $j$, so further contacts by projection require height difference $2m$ or $2m-1$. Reverse the arms and repeat the start test. Translated to heights $\pm m$, the short arm extends right from $x=m$ and still touches only at the end. For $a'$ insertions the fraction using a specified level is $a'/(m+a')$ by deleting one step. The two arms are independent, giving at most $C(j+h)^2 A_{j,h}/m^2$ exceptions, within \eqref{eq:low}. Extra chord choices cost only the exponential factor already allowed.}
+{斜环面另查共同终点。两竖臂在宽 $j$ 的带内，投影的额外接触只能来自高度差 $2m$ 或 $2m-1$。反向读两臂，和起点一样。短横臂平移到高度 $\pm m$ 后从 $x=m$ 向右伸出，仍只接触端点。对一条插入 $a'$ 步的臂，某个指定层至少有一步的比例为 $a'/(m+a')$，由删去该步可知。两臂的选择独立，因此上述例外总数至多 $C(j+h)^2 A_{j,h}/m^2$，符合\eqref{eq:low}。有弦时所有附加选择由上文的指数因子吸收。}
+\bi{\textbf{Second class.} For $j\ge1$ the horizontal arm has one vertical step. The two other arms take $j-1,j-1+h$ right steps. At given $b=\pm1$ the unrestricted count is}
+{\textbf{第二类。} $j\ge1$，横臂有一个竖步，两竖臂有 $j-1,j-1+h$ 个横步。给定 $b=\pm1$，暂不禁相遇的计数为}
+\[
+ (m-j+2)\binom{m-b+j-1}{j-1}
+              \binom{m+b+j-1+h}{j-1+h}.
+\]
+\bi{Removing insertions in the first or last three levels costs a fraction at most $C_h(j+1)/m$. The surviving arms are straight near the ends and monotone throughout. The horizontal arm stays on the left at heights between zero and $b$. The vertical arms lie on the right, above and below $b$. At the far end apply the same translation check as before. Contacts and chords therefore again cost at most \eqref{eq:low}.}
+{去掉任一插步在相应臂最初三层或末三层的走法，相对损失至多 $C_h(j+1)/m$。余下三臂在端点附近笔直，在中间各自单调。横臂始终在分支点左侧且高度在零与 $b$ 之间，两竖臂位于右侧并分别在 $b$ 上下。斜环面终点仍按前段平移检验。所以相遇或弦的总误差也符合\eqref{eq:low}。}
+\bi{Expand the products in $1/m$. For $\prod_{i=1}^a(1+i/m)$ the first correction is $a(a+1)/(2m)$ and the remaining terms are bounded by $C(a+1)^4 e^{a(a+1)/(2m)}/m^2$. Shifted factors use the sum of absolute values in the same estimate. Since $j\le m/100$ the exponential is absorbed into $C_h^{j+1}$. Adding both classes gives the normalized count without added or repeated sites,}
+{将乘积按 $1/m$ 展开。对 $\prod_{i=1}^a(1+i/m)$，一次项为 $a(a+1)/(2m)$，其余绝对值至多 $C(a+1)^4 e^{a(a+1)/(2m)}/m^2$。有固定平移的因子同样用绝对值和估计。因 $j\le m/100$，指数可吸入 $C_h^{j+1}$。合计这两类，得到无额外点、无重复时的归一化计数}
+\begin{equation}\label{eq:word}
+ \begin{aligned}
+ &m^{2j+h}c_{j,h}
+ +m^{2j+h-1}
+ \left[\frac{j(j+1)+(j+h)(j+h+1)}2c_{j,h}+2c_{j-1,h}\right]\\
+ &\hspace{18mm}+O\left(\frac{C_h^{j+1}m^{2j+h-2}}{(j!)^2}\right).
+ \end{aligned}
+\end{equation}
+\bi{A chordless simple triple determines the edge set. Its plane branch point is unique and its tilted graph has exactly two trivalent ends. Count all legal marked graphs before dividing by two, without choosing a preferred end.}
+{对简单无弦的三臂，边集本身唯一，平面分支点唯一，斜环面两个三度点给的标记重数恒为二。在对称平均时可先数所有带标记的合法图再除二，无需挑选某个端点作为唯一规范代表。}
+\subsection{\bi{Rectangular tori}{长方形环面}}
+\bi{On $R_2$ two loops must go once horizontally and vertically, since other independent pairs cost at least $4m$. Their intersection number is nonzero, forcing a common vertex. Orient them positively. There are at most $j$ steps outside the principal directions. For a theta graph use destinations $(0,0),(m,0),(0,2m)$ and start $(t,b)$. Then $j=\delta_0(t)+\delta_0(b)+2v$. The short arm of length $O(j)$ has at most $C^{j+1}$ choices. The two long arms have at most $|t|+|b|+2v\le j$ exceptional steps. Together these cases give at most $C^{j+1}m^j/j!$ graphs. On $E$ an oriented sheet-changing cycle with a marked start likewise has at most $j$ exceptional steps. Overcounting starts is harmless. With \eqref{eq:complete} the multinomial formula proves the last line of \eqref{eq:coeff} and the bound on $r_{m,k}$.}
+{$R_2$ 若为两圈，只能是横、纵各绕一次，因为其它独立位移对的长度和至少 $4m$。两圈不能不交，可用环面上两个周期的交数，或把横圈提升到无限圆柱，纵圈必须穿过它。因此只有共点两圈。各圈指定正向后，非主向步总数至多 $j$。若为三弧，三个终点可取 $(0,0),(m,0),(0,2m)$，分支点 $(t,b)$。此时 $j=\delta_0(t)+\delta_0(b)+2v$。短臂长为 $O(j)$，其全部走法至多 $C^{j+1}$。其余两臂的非主向步总数至多 $|t|+|b|+2v\le j$。故两种图合计至多 $C^{j+1}m^j/j!$。在 $E$ 上固定一根有向换层简单圈的起点后同样有至多 $j$ 个非主方向步子。每点上界允许多算起点。结合\eqref{eq:complete}和多项式定理即得\eqref{eq:coeff}的最后一行和 $r_{m,k}$ 的上界。}

@@ -1,0 +1,84 @@
+\section{\bi{Summing the series}{级数求和}}\label{sec:series}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:limit}}{定理\ref{thm:limit}的证明}]
+\bi{The small disk estimate of Section~\ref{sec:repeat} bounds the coefficients of the reduced pressures and the cumulant by $C^{n+1}$. After extracting degree $3m+h+1$ or $d$, respectively for the cumulant and pressure differences, the tail for $|z|\le L\le(\log m)^2$ satisfies}
+{第\ref{sec:repeat}节的小圆盘估计给出约化压强与累积量的系数界 $C^{n+1}$。累积量与压强差分别提去 $3m+h+1$ 阶与 $d$ 阶后，在 $|z|\le L\le(\log m)^2$ 上尾项有界于}
+\[
+ C_1^{m+1}\sum_{k>m/100}(C_2 L/m^2)^k\le e^{-c m\log m}.
+\]
+\bi{The added factorial tails of the infinite series for the two leading terms satisfy the same estimate. The shortest period for $g_{2m}$ has length $4m$, so $g_{2m}-p$ starts at order at least $4m$. The residual in \eqref{eq:proj} starts at $4m-1$ or higher. For $p-J_{2m}$ the leading terms of the two rank-two contributions cancel by \eqref{eq:coeff}, so its order is at least $6m$. All three are negligible after division by $B$.}
+{两项主式补回无穷级数时的阶乘尾也满足此界。$g_{2m}$ 的最短周期长 $4m$，故 $g_{2m}-p$ 至少从 $4m$ 阶开始。式\eqref{eq:proj}的余项至少从 $4m-1$ 阶开始。由式\eqref{eq:coeff}，$p-J_{2m}$ 的两个秩二首项抵消，故至少从 $6m$ 阶开始。三者除以 $B$ 后均可忽略。}
+\bi{For fixed $L$, putting $w=z/m^2$ and dividing $C_{m,h}$ by $m^h$ gives errors bounded term by term by $C^{k+1}|z|^k/(m^2k!)$. The main sums are exactly $\Phi_h$ and $\mathcal D_h\Phi_h/m$. Similarly}
+{固定 $L$，令 $w=z/m^2$，把 $C_{m,h}$ 再除以 $m^h$，逐项余量有界于 $C^{k+1}|z|^k/(m^2k!)$。主项和次项分别求和为 $\Phi_h$ 和 $\mathcal D_h\Phi_h/m$。同理，}
+\[
+ L_D/(2B)=I+\mathcal D_0 I/m+O(m^{-2}),\quad
+ L_R/B=1+(12-6/u)z/m+O(m^{-2}),\quad E/B=O(m^{-2}).
+\]
+\bi{Substitution in \eqref{eq:proj} gives $G_m,F_m$. Each pressure difference in the exponentials in \eqref{eq:finite} starts at order at least $2m$, the shortest period of $D_2$, and has modulus at most $C(C|w|)^{2m}$. Thus}
+{代入式\eqref{eq:proj}得 $G_m,F_m$。式\eqref{eq:finite}指数中的三个压强差至少从 $D_2$ 的最短周期长 $2m$ 对应的阶开始，模至多为 $C(C|w|)^{2m}$。因此}
+\[
+ \widehat{\mathcal R}_m=4N L_D+O\big(m^4(C|w|)^{4m}\big).
+\]
+\bi{Since $4N=8m^2$ this gives $A_m$. For $h=0$ the remainders vanish at zero, so Cauchy estimates on a larger disk give the factor $|z|$. Finally $Q_m$ divides $F_m$ up to the negligible tail by $A_m$. Expanding on compact sets where $I$ stays away from zero gives \eqref{eq:BQ}, using}
+{由 $4N=8m^2$ 得 $A_m$。对 $h=0$ 各余项在原点取零，用稍大的盘作 Cauchy 估计得到因子 $|z|$。最后 $Q_m$ 的归一化分子与 $F_m$ 只差极小尾项。除以 $A_m$，在 $I$ 远离零的紧集上展开，利用下式便得式\eqref{eq:BQ}。}
+\[
+ \mathcal D_0 I-(12-6/u)z I=\theta I-3z I.
+\]
+\end{proof}
+\subsection{\bi{Field derivatives}{外场导数}}
+\bi{Put $M=\partial_Hp$, $M_J=\partial_H J_m$, $f=I-1$, $g=\mathcal D_0 I-(12-6/u)z$. At fixed $m,K$, $\partial_H=-2\theta$ and $\partial_H B=-2dB$. Differentiating on smaller compact sets by holomorphy gives}
+{令 $M=\partial_Hp$，$M_J=\partial_H J_m$，$f=I-1$，$g=\mathcal D_0 I-(12-6/u)z$。固定 $m,K$ 时 $\partial_H=-2\theta$ 且 $\partial_H B=-2dB$。用全纯性在稍小紧集上求导得到}
+\[
+ \begin{aligned}
+ M&=M_J-4B\{d(f+g/m)+\theta(f+g/m)\}+O(B|z|/m),\\
+ \frac{M_J-M-2d(p-J_m)}{4B}&=\theta f+\theta g/m+O(|z|/m^2).
+ \end{aligned}
+\]
+\bi{On $0<z\le L$ we have $f\ge z$ and all corrections carry $z$. Thus $J_m<p$ and $M_J>M$ for all sufficiently large $m$. The proof gives no explicit starting width.}
+{在 $0<z\le L$ 上有 $f\ge z$，且各修正项均带 $z$。故充分大宽度下 $J_m<p$ 且 $M_J>M$。证明未给出明确的起始宽度。}
+
+\subsection{\bi{A growing real argument}{增长的实自变量}}
+\bi{As $z_m>0$ tends to zero, \eqref{eq:BQ} and Taylor expansion give $Q_m/z_m\to1$. At the other end suppose}
+{若 $z_m>0$ 且 $z_m\to0$，则 $Q_m/z_m\to1$，由式\eqref{eq:BQ}和原点 Taylor 展开直接得到。另一侧可以让 $z_m$ 随 $m$ 发散。若}
+\[
+ z_m\to\infty,\qquad z_m=o((\log m)^2).
+\]
+\bi{Then}
+{则}
+\begin{equation}\label{eq:large}
+ \begin{aligned}
+ p-J_m&\sim2B I(z_m),\qquad -T_{m,0}\sim8a^2 B I(z_m),\\
+ 1-Q_m&\sim I(z_m)^{-1}\sim\sqrt{4\pi\sqrt{z_m}}\,e^{-2\sqrt{z_m}}.
+ \end{aligned}
+\end{equation}
+\bi{Indeed retain both factorials in \eqref{eq:word} and \eqref{eq:total}. With $R=|z|$, errors without additions or repetitions are bounded by $m^{-2}\sum_j C_h^{j+1}R^j/(j!)^2$. With one, after subtracting the first correction the same bound has an extra factor at most $CR$, since all polynomial losses in $j$ were absorbed into the exponential constant. For $p_0+r\ge2$, their sum contributes a factor at most $CR^2 e^{CR/m}/m^2$ multiplying the two-factorial sum. The rectangular terms follow directly by summing their one-factorial bounds. Using $\sum_j y^j/(j!)^2\le e^{2\sqrt y}$, all errors in \eqref{eq:BG} are bounded for $R\le(\log m)^2$ by}
+{事实上保留式\eqref{eq:word}与式\eqref{eq:total}中的两个阶乘。记 $R=|z|$。没有新增点与重复点时，误差以 $m^{-2}\sum_j C_h^{j+1}R^j/(j!)^2$ 为界。只有一个时，提去一次修正后多出至多 $CR$ 的因子，因 $j$ 的多项式损失已吸入指数常数。对 $p_0+r\ge2$ 求和，在双阶乘和外贡献至多 $CR^2 e^{CR/m}/m^2$。长方形环面的项直接对单阶乘界求和。利用 $\sum_j y^j/(j!)^2\le e^{2\sqrt y}$，对 $R\le(\log m)^2$，式\eqref{eq:BG}各余项均有界于}
+\[
+ \frac{C(1+R)^2}{m^2}\exp(C\sqrt R+CR/m)+e^{-c m\log m}.
+\]
+\bi{This is $m^{-2+o(1)}$ along the sequence, while the main functions and first correction coefficients grow at most as $m^{o(1)}$. Subtract before dividing. Since $A_m-F_m=1+(12-6/u)z_m/m+o(1)$, the relative equivalences follow.}
+{沿上述序列，此界为 $m^{-2+o(1)}$，主函数与一次修正系数至多为 $m^{o(1)}$。先作差再相除，由 $A_m-F_m=1+(12-6/u)z_m/m+o(1)$ 得到相对等价关系。}
+\bi{To evaluate the last equivalent, take the constant Fourier coefficient of $e^{\sqrt z e^{it}}e^{\sqrt z e^{-it}}$. Thus $I(z)=\pi^{-1}\int_0^\pi e^{2\sqrt z\cos t}\dd t$. Remove $e^{2\sqrt z}$ and set $y=z^{1/4}t$. The integrand tends to $e^{-y^2}$, with domination from $1-\cos t\ge 2t^2/\pi^2$. This gives the stated constant. We still have $X\to0$. For fixed finite real field $z$ grows like $m^2$, outside this estimate.}
+{为求最后一个等价式，把 $e^{\sqrt z e^{it}}e^{\sqrt z e^{-it}}$ 展开再取常数项，有 $I(z)=\pi^{-1}\int_0^\pi e^{2\sqrt z\cos t}dt$。提出 $e^{2\sqrt z}$ 并令 $y=z^{1/4}t$，余下被积函数趋于 $e^{-y^2}$。用 $1-\cos t\ge 2t^2/\pi^2$ 作控制，得所需常数。这里仍有 $X\to0$。在固定有限实场 $z$ 以 $m^2$ 增大，(7) 无法覆盖。}
+
+\subsection{\bi{Complex zeros}{复零点}}
+\bi{Write $j_{h,\nu}$ for the $\nu$th positive zero of $J_h$ \cite{DLMFb}, and put $\zeta_{h,\nu}=-j_{h,\nu}^2/4$.}
+{以 $j_{h,\nu}$ 记普通贝塞尔函数 $J_h$ 的第 $\nu$ 个正零点\cite{DLMFb}，令 $\zeta_{h,\nu}=-j_{h,\nu}^2/4$。}
+\bi{For each fixed $\nu$, the normalized planar cumulant has a unique simple negative real zero near $\zeta_{h,\nu}$, with}
+{对每个固定 $\nu$，去掉原点因子的平面三点函数在 $\zeta_{h,\nu}$ 附近恰有一个简单实负零点，满足}
+\begin{equation}\label{eq:root}
+ z_{m,h,\nu}=\zeta_{h,\nu}(1-1/m)+O_{K,h,\nu}(m^{-2}).
+\end{equation}
+\bi{For $h=0$ each of $G_m,A_m$ has the same expansion, though the three roots need not agree for finite $m$. At this zero of $A_m$, $Q_m$ has a genuine pole. The activity is}
+{$h=0$ 时，$G_m$ 和 $A_m$ 各自也有同样的展开。三种有限 $m$ 的根不要求完全重合。在 $A_m$ 的这个零点，$Q_m$ 有真极点。对应的活度为}
+\[
+ X_{m,\nu}=-\frac{j_{0,\nu}^2}{4s m^2}\big(1-1/m+O_{K,\nu}(m^{-2})\big).
+\]
+\bi{Indeed $z\Phi_h''+(h+1)\Phi_h'=\Phi_h$ by the series. At a zero $\zeta$ take $f(t)=\Phi_h(t\zeta)$. Multiplying $(t^{h+1}f')'=\zeta t^hf$ by $\overline f$ and integrating by parts gives}
+{由级数有 $z\Phi_h''+(h+1)\Phi_h'=\Phi_h$。在零点 $\zeta$ 取 $f(t)=\Phi_h(t\zeta)$。将 $(t^{h+1}f')'=\zeta t^hf$ 乘 $\overline f$ 后分部积分得}
+\[
+ \zeta\int_0^1t^h |f|^2\dd t=-\int_0^1t^{h+1}|f'|^2\dd t.
+\]
+\bi{Since $f(0)=1/h!, f(1)=0$, this gives $\zeta<0$. Uniqueness for the ODE away from zero implies simplicity. The series gives $\Phi_h(-x^2/4)=(2/x)^h J_h(x)$ for $x>0$, identifying all roots.}
+{因 $f(0)=1/h!, f(1)=0$，必有 $\zeta<0$。非零点处的常微分方程唯一性保证根简单。由级数得 $x>0$ 时 $\Phi_h(-x^2/4)=(2/x)^h J_h(x)$，从而确定所有零点。}
+\bi{Apply Rouché's theorem on a small circle about a single such root using \eqref{eq:BG}. There is one simple root, real by conjugation. Compact sets avoiding the limiting roots are eventually root free. First the root is $\zeta+O(m^{-1})$ by simplicity. Substitution in \eqref{eq:BG} gives \eqref{eq:root} since $\mathcal D_h\Phi_h(\zeta)=\zeta\Phi'_h(\zeta)$. At the zero of $A_m$ the normalized numerator of $Q_m$ tends to $-1$, excluding cancellation. The finite ferromagnetic partition functions are zero free for $|X|<1$ \cite{LeeYang}. The poles arise from the four-copy difference and imply no thermodynamic singularity.}
+{在只含一个这样的根的小圆上应用 Rouché 定理和式\eqref{eq:BG}，得到唯一的简单根。实系数与复共轭保证它为实数。避开这些根的任意紧集最终无零。新根先由简单性得 $\zeta+O(m^{-1})$，在式\eqref{eq:BG}代回，因 $\mathcal D_h\Phi_h(\zeta)=\zeta\Phi'_h(\zeta)$ 得式\eqref{eq:root}。$A_m$ 的根处，$Q_m$ 的归一化分子趋于 $-1$，故不能约掉。有限环面的铁磁配分函数本身在 $|X|<1$ 无零\cite{LeeYang}。这里找到的极点来自四副本差，不能解释为 Lee–Yang 零点或真实热力学相变。}
