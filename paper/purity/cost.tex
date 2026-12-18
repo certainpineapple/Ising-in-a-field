@@ -1,0 +1,72 @@
+\section{\bi{The geometric cost of one connected component}{单个连通分量的几何代价}}\label{sec:cost}
+\bi{Fix $h,K>0$. We use the planar spin covariance $U(x)$, its inverse correlation length norm $\xi$ and the bound $U(x)\le e^{-\xi(x)}$ of \cite[Theorems 1.2 and 1.3]{OttOZ}. Analyticity off zero implies strict convexity of the unit ball. A flat part would force agreement with a linear functional on an open cone and then throughout the punctured plane. Write $\tau=\xi(1,0)$ and $\kappa=\xi(1,1)$. Reflection, exchange of coordinates and convexity give}
+{固定 $h,K>0$。使用平面自旋协方差 $U(x)$、逆关联长度范数 $\xi$ 与\cite[定理 1.2、1.3]{OttOZ}中的界 $U(x)\le e^{-\xi(x)}$。非零处解析性推出单位球严格凸。若有平段，范数在开锥内等于一个线性泛函，故在整个穿孔平面上也相等。记 $\tau=\xi(1,0)$，$\kappa=\xi(1,1)$。由反射、坐标互换及凸性得}
+\begin{equation}\label{eq:xi}
+ \tau<\kappa<2\tau,\qquad
+ \xi(v)\ge\max\{\tau\|v\|_\infty,(\kappa/2)\|v\|_1\}.
+\end{equation}
+\bi{To analyze a cover, return to the disagreement set $S$ of Proposition~\ref{prop:metric}. For $d_i=(\sigma_i-\sigma'_i)/2$ use inside $S$ the expansion}
+{为研究覆盖，回到命题\ref{prop:metric}中的分歧集 $S$。取 $d_i=(\sigma_i-\sigma'_i)/2$，在 $S$ 内作展开}
+\[
+ e^{2Kd_id_j}=1+A+B d_id_j,\quad A=\cosh(2K)-1,\quad B=\sinh(2K).
+\]
+\bi{Call the last two choices active and the last odd. Write $F$ for active edges and $\eta$ for odd edges. Summing signs requires $\partial\eta=\varnothing$, where $\partial$ records odd degrees. For a twist $\alpha$ the ratio $Z_\alpha/Z_G^2$ is $\E(-1)^{\alpha\cdot\eta}$. In this section $G$ denotes the underlying graph. A specified family of disjoint complete edge components $(F,\eta)$ on vertex set $V$ has probability}
+{后两种选择称为活动边，最后一种为奇边。用 $F$ 记活动边，$\eta$ 记奇边。对符号求和要求 $\partial\eta=\varnothing$，其中 $\partial$ 表示奇度点集。扭转 $\alpha$ 下比值 $Z_\alpha/Z_G^2$ 等于 $\E(-1)^{\alpha\cdot\eta}$。本节 $G$ 表示基图。指定顶点集为 $V$ 的一族互不相交的完整活动边分量 $(F,\eta)$，其出现概率为}
+\begin{equation}\label{eq:active}
+ W_G(F,\eta)=A^{|F\setminus\eta|} B^{|\eta|}D_G(V),\qquad
+ D_G(V)=2^{|V|}(Z_{G-V}/Z_G)^2 .
+\end{equation}
+\bi{Indeed all other bonds meeting $V$ have weight one, signs there sum freely, and the rest contributes two unconstrained replicas. Deleting vertices can only decrease the magnetizations on those left by GKS. The removed spins had means at least $\tanh(h/2)$ throughout $[h/2,h]$. Differentiating the logarithm gives}
+{事实上，与 $V$ 相接的其余键权均为一，$V$ 上符号自由求和，剩余图给出两个无限制副本。由 GKS 删点只使余点磁化不增。被删自旋原均值在 $[h/2,h]$ 上至少为 $\tanh(h/2)$。对数求导得}
+\begin{equation}\label{eq:size}
+ D_{G,h}(V)\le e^{-h\tanh(h/2)|V|}D_{G,h/2}(V).
+\end{equation}
+
+\subsection{\bi{Uniform locality after deletions}{删点后的统一局部性}}
+\bi{The logarithm of $Z_{G-v}/Z_G$ has uniformly bounded first two field derivatives on compact positive field intervals, even on graphs with arbitrary previous deletions. In addition, if two rooted graphs coincide in a radius $l$ ball in the lattice, their log ratios differ by $O(e^{-cl})$. To see this, factor out the all-plus weight, contributing $-h-K\deg(v)$. Pin $v$ by setting its activity to zero, then remove the resulting multiplier $q$ from each neighbor's activity. At each site a change from zero to an activity of modulus at most $r<1$ changes the log by at most $-\log(1-r)$ by Lemma~\ref{lem:disk}. At most nine such changes or reversals suffice. This gives the derivative bounds by Cauchy on a complex neighborhood. Each nonempty Taylor support is connected by the factorization proof of Lemma~\ref{lem:clusters}. Only supports meeting the altered star matter. The log differences after removing the local constant agree through degree $l-2$, so Cauchy on $X<r<1$ gives the exponential estimate. Thus on the plane $D(V)$ is unambiguously obtained by exhaustion.}
+{在任意删点图上，$\log(Z_{G-v}/Z_G)$ 在正场紧区间的一、二阶场导数均一致有界。若两个带根图在格距 $l$ 的球内一致，其对数比之差为 $O(e^{-cl})$。事实上，除去全正态权给出 $-h-K\deg(v)$。先把 $v$ 的活度置零固定为正，再去掉相邻点活度上由此产生的 $q$ 因子。由引理\ref{lem:disk}，将一点活度从零改到模不超过 $r<1$ 对对数的改变量至多为 $-\log(1-r)$。至多九次这样的改变或逆操作即可。由复邻域中的 Cauchy 估计得导数界。由引理\ref{lem:clusters}的分解证明，每个非空 Taylor 支撑均连通。只有触及改动星形的支撑有贡献。扣去局部常数后两处的对数差到 $l-2$ 阶相同，在 $X<r<1$ 上应用 Cauchy 估计得指数界。因此可用穷尽唯一确定平面的 $D(V)$。}
+
+\subsection{\bi{Cuts with sources}{带源的切口}}
+\bi{Allow $\partial\eta=A_0$ for a prescribed set of sites, retaining the weights \eqref{eq:active}. Prescribe roots, each incident to a listed edge. List precisely the complete components meeting these roots, containing all sources. The total weight is at most one. If the listed edges must connect $x$ to $y$, possibly with the help of one specified lattice path of length $l$, the sum is at most}
+{允许给定点集 $A_0$ 满足 $\partial\eta=A_0$，仍用式\eqref{eq:active}的权。给定根，各根均有列入的边与之相接。恰好列出接触这些根的完整分量，且覆盖全部源。总权至多为一。若还要求列出的边连接 $x,y$，允许用一条指定的长 $l$ 格路补足，则总权至多为}
+\begin{equation}\label{eq:connect}
+ e^{C l}\Cov_G(\sigma_x,\sigma_y)/2 .
+\end{equation}
+\bi{Indeed insert $\prod_{i\in A_0}d_i$. This forces membership in $S$ and changes the parity constraint. In $S$ split the unused edge weight $1=e^{-2K}+(B-A)$ and make the second choice open, along with all active edges. For a fixed open set $O$ the two parity choices on each open edge now have equal weight $B$ after dropping restrictions. The admissible binary subgraphs number $2^{|O|-|S|+k(O)}$ if each open component has even source count, zero otherwise, with $k$ including isolates. This is the dimension formula for the cycle space, translated by one solution. Thus restrictions cost at most the unrestricted sourceless weight with the same open event. Its law is precisely the mixed free FK law of Proposition~\ref{prop:metric}, and the connection probability is $\E d_xd_y=\Cov_G(\sigma_x,\sigma_y)/2$.}
+{事实上，插入 $\prod_{i\in A_0}d_i$，强制各源属于 $S$ 并改变奇偶约束。在 $S$ 内将未用边权拆为 $1=e^{-2K}+(B-A)$，使第二种选择与所有活动边均为开边。固定开边集 $O$，舍去限制后每条开边两种奇偶选择的总权各为 $B$。若每个开分量含偶数个源，则合法二元子图数为 $2^{|O|-|S|+k(O)}$，否则为零，$k$ 包括孤点。这是将圈空间按一个解平移后的维数公式。因此带限制的权至多为相同开边事件下无源无限制的权。其分布恰为命题\ref{prop:metric}中的混合自由 FK 分布，连通概率是 $\E d_xd_y=\Cov_G(\sigma_x,\sigma_y)/2$。}
+\bi{For $l>0$ the specified path is entirely open with probability at least $e^{-Cl}$, by prescribing opposite constant replica spins along it using bounded conditional energies and then using the conditional edge lower bounds. Positive association of this event and connectivity with the path supplied proves \eqref{eq:connect}. No path is needed at $l=0$. Exhaustion and positivity give the same bounds for finite candidates on the plane.}
+{当 $l>0$，指定路径全开的概率至少为 $e^{-Cl}$，因为可利用有界条件能量先令两份自旋沿路各为反号常值，再用条件开边概率下界。该事件与允许补路后的连通事件正关联，得到式\eqref{eq:connect}。$l=0$ 无需补路。穷尽与正性给平面上的有限候选以同一上界。}
+
+\subsection{\bi{A length bound for the sum over components}{分量总权的长度界}}
+\bi{Fix a full-rank period lattice $\Lambda\subset\Z^2$ and rescale $\Z^2/(m\Lambda)$ by $1/m$ into $\R^2/\Lambda$. On a rectifiable support $E$ integrate $\xi$ on unit tangents only once, irrespective of traversals, writing $\ell_\xi(E)=\int_E\xi(t_z)\dd\mathcal H^1(z)$.}
+{固定满秩周期格 $\Lambda\subset\Z^2$，将 $\Z^2/(m\Lambda)$ 缩小 $m$ 倍嵌入 $\R^2/\Lambda$。对可求长支撑 $E$，按单位切向量积分 $\xi$，每处仅计一次，不计经过次数，记 $\ell_\xi(E)=\int_E\xi(t_z)\dd\mathcal H^1(z)$。}
+\begin{lemma}\label{lem:cost}
+\bi{For any family of single complete components of \eqref{eq:active}, suppose for every fixed $B_0$ all subsequential Hausdorff limits with at most $B_0m$ vertices have $\ell_\xi(E)\ge b$. Then the expected number of family members is at most $\exp(-bm+o(m))$. If each limit satisfies a strict inequality, the exponent improves by a fixed positive amount.}
+{对式\eqref{eq:active}中任一单个完整分量的候选族，若对每个固定 $B_0$，点数至多为 $B_0m$ 的候选的任一 Hausdorff 子列极限都满足 $\ell_\xi(E)\ge b$，则该族出现的期望个数至多为 $\exp(-bm+o(m))$。若在每个极限处都严格大于 $b$，则指数可统一提高一个正数。}
+\end{lemma}
+\begin{proof}
+\bi{Choose $B_0$ large enough that \eqref{eq:size} and summation over $O(m^2)$ possible roots bound the larger components by $O(e^{-(b+1)m})$. Traversing each remaining component twice along each edge gives a curve on $[0,1]$ of Lipschitz constant at most $4B_0$. Uniform subsequential limits exist and their images are the Hausdorff limits. Fix one such image $E$ and a small $\epsilon>0$. For a point image the rooted bound suffices. Otherwise take finitely many positively separated closed disks centered on $E$, radii $r_i$ below a tenth of both the injectivity radius and the diameter of $E$, and tangent directions $t_i$, so that}
+{取充分大的 $B_0$，由式\eqref{eq:size}再对 $O(m^2)$ 种根求和，将更大分量控制在 $O(e^{-(b+1)m})$ 内。沿每条边走两次遍历剩余分量，在 $[0,1]$ 上得 Lipschitz 常数至多 $4B_0$ 的曲线。存在一致收敛的子列，极限曲线的像即 Hausdorff 极限。固定一个像 $E$ 及小量 $\epsilon>0$。若像为一点，定根界已足够。否则取有限个以 $E$ 上点为心且有正间距的闭圆盘，半径 $r_i$ 小于单射半径和 $E$ 直径的十分之一，并取切向 $t_i$ 使}
+\[
+ \sum_i2r_i\xi(t_i)\ge\ell_\xi(E)-\epsilon,\qquad
+ \sum_i r_i\le C_\xi(\ell_\xi(E)+1).
+\]
+\bi{Within twice each disk $E$ lies within $\epsilon r_i$ of the tangent line and the central diameter lies within $\epsilon r_i$ of $E$. Here are the measure details. At almost every point use density one and approximate tangency for rectifiable sets \cite[Section 4]{Mattila}, and differentiation of the measure weighted by $\xi(t_z)$. A point straying $\epsilon r$ from the line would, by connectedness and projection onto distance from that point, put at least $\epsilon r/2$ length outside a fixed narrow cone in a ball of radius $3r$. Conversely almost every image point has an interior preimage with nonzero derivative by the area formula. The first-order expansion there approximates the diameter. Taking arbitrarily small such radii, the Vitali covering theorem for $\mathcal H^1|_E$ gives disjoint disks. Local density and differentiation give the displayed sums after taking a finite subfamily and if needed shrinking slightly. All tolerances may first be made smaller. Fix the disks. The two proximity properties with $2\epsilon$ hold for every candidate in a sufficiently small Hausdorff neighborhood.}
+{在每个二倍半径的盘内，$E$ 到切线距离至多 $\epsilon r_i$，中心直径到 $E$ 的距离也至多 $\epsilon r_i$。具体地，几乎处处有可求长集的密度一及近似切线性质\cite[第 4 节]{Mattila}，且可对以 $\xi(t_z)$ 加权的测度求密度。若一点离线达 $\epsilon r$，由连通性并投影到与该点的距离，半径 $3r$ 球内固定窄锥外至少有 $\epsilon r/2$ 的长度，矛盾。反过来由面积公式，几乎每个像点都有导数非零的内部原像。该处一阶展开逼近直径。可取任意小的这种半径，故对 $\mathcal H^1|_E$ 用 Vitali 覆盖定理得到不交圆盘。由局部密度及微分性质取有限子族，必要时略缩半径，得到所示两式。所有容差均可先取得更小。固定圆盘后，在充分小的 Hausdorff 邻域内，所有候选都满足误差为 $2\epsilon$ 的上述两条贴近性质。}
+\bi{In lattice units write $R_i=mr_i$. Choose an integer radius in $[(1-6\epsilon)R_i,(1-4\epsilon)R_i]$ with only $O(\sqrt m)$ component vertices within distance $\lceil\sqrt m\rceil+2$ of its circle. Indeed each vertex is counted for $O(\sqrt m)$ of $\Omega(m)$ radii. Cut crossing edges, assigning boundary vertices to the inside. Record radii, cut edges, their parities and isolated endpoints. This needs $\exp(O(\sqrt m\log m))$ possibilities, and edge factors cost $\exp(O(\sqrt m))$. Every remaining piece in a disk or the common exterior meets a cut endpoint since the original graph is connected and meets both sides. The endpoints supply roots and the odd cut edges determine the sources modulo two. Isolated endpoints have no remaining odd degree. Remove them, at a bounded factor per endpoint by locality.}
+{在格点单位中写 $R_i=mr_i$。于 $[(1-6\epsilon)R_i,(1-4\epsilon)R_i]$ 选整数半径，使距圆周 $\lceil\sqrt m\rceil+2$ 内只有 $O(\sqrt m)$ 个分量顶点。因为每个顶点在 $\Omega(m)$ 个候选半径中只计入 $O(\sqrt m)$ 次。圆周顶点归盘内，切断跨界边。记录半径、切边、奇偶性和孤立端点，共有 $\exp(O(\sqrt m\log m))$ 种可能，边因子代价为 $\exp(O(\sqrt m))$。原图连通且接触每个盘的内外，故盘内或共同外部的每块都碰到切口端点。端点给根，奇切边按模二决定源。孤立端点没有剩余奇度，由局部性可以每个端点有界的因子将它们移去。}
+\bi{With $V_i$ the remaining vertices in each disk lifted to the plane and $V_0$ those outside,}
+{记 $V_i$ 为各盘剩余点集在平面的提升，$V_0$ 为外部点集，则}
+\[
+ D_{G_m}(V)\le e^{o(m)}D_{G_m}(V_0)\prod_i D_{\Z^2}(V_i).
+\]
+\bi{Use the same deletion order on both sides, restricted to the respective sets. Away from the recorded annuli the current graphs agree to radius $\lfloor\sqrt m/2\rfloor$, so the accumulated log error is $O(m e^{-c\sqrt m})$. Within them there are only $O(\sqrt m)$ bounded errors. After this comparison discard gluing and size restrictions. The exterior sum is at most one by the rooted bound.}
+{两边按同一顺序删点，右侧各取相应子序列。在上述圆环以外，当前图在半径 $\lfloor\sqrt m/2\rfloor$ 内相同，累计对数误差为 $O(m e^{-c\sqrt m})$。圆环内仅 $O(\sqrt m)$ 个有界误差。作此比较后去掉拼接与大小限制。外部总和由定根界至多为一。}
+\bi{In one disk all cut endpoints lie within $O(\epsilon R_i+1)$ of one of the two diameter ends. Place samples at spacing at most $\epsilon R_i$ along the diameter trimmed by $10\epsilon R_i$ at both ends. Each has a representative vertex within $2\epsilon R_i+2$ in the interior. Each representative reaches some cut by an interior path. If a leftmost or rightmost one reaches the opposite end, a crossing has been found. Otherwise two consecutive representatives reach opposite ends. Joining these two by a specified shortest lattice path costs at most $C\epsilon R_i+C$ steps. Only the outer endpoints and the two possible connecting endpoints need be listed, polynomially many choices. By \eqref{eq:connect} and the planar bound the sum for this disk is at most}
+{在一个盘内，全部切口端点距两个直径端点之一为 $O(\epsilon R_i+1)$。直径两端各缩进 $10\epsilon R_i$，按不超过 $\epsilon R_i$ 的间距取样。每个样点在内部都有距离至多 $2\epsilon R_i+2$ 的代表顶点。每个代表点都沿盘内路径到达某个切口。若最左或最右代表点能达到对端，已得到横跨。否则有两个相邻代表点到达相反的两端。连接这两个点的指定最短格路至多需 $C\epsilon R_i+C$ 步。只要列出两外端点及可能的两个补路端点，选择数为多项式。由式\eqref{eq:connect}及平面界，该盘的总和至多为}
+\[
+ \exp(-2mr_i\xi(t_i)+C\epsilon mr_i+o(m)).
+\]
+\bi{Here $C$ is independent of the disk. Consequently the rate in this neighborhood is at least $\ell_\xi(E)-\epsilon(1+C'(\ell_\xi(E)+1))$. The limit supports form a compact set, the intersection of the closed tails in the compact hyperspace. For any $\delta>0$ take neighborhoods giving rate $b-\delta$, then a finite subcover. Every sufficiently large candidate lies in their union or a subsequence would have an uncovered limit. Let $\delta$ decrease to zero. In the strict case choose instead a positive margin separately at each limit and take the minimum of the finitely many margins and the size-tail margin.}
+{这里 $C$ 不依赖圆盘。因此该邻域的衰减率至少为 $\ell_\xi(E)-\epsilon(1+C'(\ell_\xi(E)+1))$。极限支撑组成紧集，即紧的紧子集空间中各尾部闭包的交。对任意 $\delta>0$，取保证率 $b-\delta$ 的邻域，再取有限子覆盖。充分大的候选必落在其并内，否则有子列给出未覆盖极限。令 $\delta$ 降至零。严格情形下改为在每个极限处分别留出正余量，再取有限个余量与大小尾界余量的最小值。}
+\end{proof}

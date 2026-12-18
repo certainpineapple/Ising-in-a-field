@@ -61,6 +61,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | layers | 54 | 8 |
 | window | 33 | 10 |
 | windings | 17 | 8 |
+| purity | 39 | 17 |
 
 ## Further checks by paper
 
@@ -291,6 +292,18 @@ python -B scripts/five_tori.py 8 1/2 1/5 --places 26
 python -B scripts/five_endpoint.py 12 --table data/pressure46.json
 ~~~
 
+### Purity and correlation lengths
+
+Run the Taylor coefficient, double-cover, pure-state ratio and plus-strip tests. The example commands use rational Boltzmann factors. A failed test at a particular width is inconclusive.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_four_sheet.py"
+python -B -m unittest discover -s scripts -p "test_*_bounds.py"
+python -B scripts/pair_bounds.py 4 1/2 99/100
+python -B scripts/doubling_bounds.py 6 2/3 99/100 --places 21
+python -B scripts/length_bounds.py 6 2/3 99/100
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -310,6 +323,7 @@ python -B scripts/five_endpoint.py 12 --table data/pressure46.json
 - [圆柱压强的代数分层](output/pdf/layers-zh.pdf)　用宽六圆柱与局部条件概率重建前五层的全部分子，反向逐项取系数，再以独立循环投影和小圆柱核对。
 - [由方窗内的圆柱周期恢复压强](output/pdf/window-zh.pdf)　宽十圆柱输入的角点修正到第 36 阶，五层消元到第 41 阶。磁多项式以第 46 阶开条带表生成，各行最高次项另用硬方格复核。
 - [五张同宽环面的绕行抵消与误差界](output/pdf/windings-zh.pdf)　枚举十八点子图，核对宽度三至六的首项。宽度十二的独立首返计算核对第 1 至 36 阶全部温度系数。
+- [四副本、有限迹与两个逆关联长度](output/pdf/purity-zh.pdf)　局部矩与四层配分和独立核验。条带协方差和递推界在小图上逐项比较。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

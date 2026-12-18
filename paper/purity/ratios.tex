@@ -1,0 +1,169 @@
+\bi{For a uniform field write $M_A$ for the mean spin on a graph $A$ and $\widetilde A$ for any double cover. A useful complementary comparison is}
+{对均匀场，用 $M_A$ 记图 $A$ 的平均自旋，$\widetilde A$ 为其任一二重覆盖。还有如下互补比较}
+\begin{equation}\label{eq:amplify}
+ M_A\le M_{\widetilde A}\le (Z_A^2/Z_{\widetilde A}) M_A .
+\end{equation}
+\bi{The lower bound follows by differentiating the ratio as just proved. For the upper bound the same expansion writes $Z_A^2-Z_{\widetilde A}$ as a sum of $Z_{A-S}(2K,2h)$ with field-independent nonnegative coefficients, by retaining the open edge configurations incompatible with the twist. Its derivative is nonnegative by GKS, which gives \eqref{eq:amplify}.}
+{下界由刚证明的比值导数符号得到。对上界，同一展开只保留与扭转不相容的开边构型，将 $Z_A^2-Z_{\widetilde A}$ 写成 $Z_{A-S}(2K,2h)$ 的非负线性组合，其系数不依赖场。由 GKS，差的导数非负，得式\eqref{eq:amplify}。}
+
+\section{\bi{One ratio and two orientations}{一个比值与两个取向}}\label{sec:pair}
+\bi{Use $K>0,h>0$ and set $M=\partial_h p$. Write $Z(l,w)$ for the full partition sum with periods $la,wb$. All sites of the original lattice are kept. We use either row of the table}
+{取 $K>0,h>0$，令 $M=\partial_h p$。用 $Z(l,w)$ 表示周期为 $la,wb$ 的完整配分和，保留原格全部点。可选下表任一行}
+\[
+ \begin{array}{c|ccc}
+ &a&b&\nu=|\det(a,b)|\\\hline
+ \bi{axial}{轴向}&(1,0)&(0,1)&1\\
+ \bi{diagonal}{斜向}&(1,1)&(1,-1)&2
+ \end{array}
+\]
+\bi{Both have $Z(l,w)=Z(w,l)=\operatorname{tr}\mathcal A_w^l$, with $\mathcal A_w$ symmetric positive semidefinite and entrywise positive. In the axial case splitting each row weight in half gives a diagonal congruence of the tensor power of the positive definite single bond matrix $(e^{Kst})_{s,t=\pm1}$. In the diagonal case the even layers $x+y=2j$ have positions indexed by $(x-y)/2$ modulo $w$. Label the odd layer half-integers by their left endpoints. Each odd point is joined to both adjacent indices in each neighboring layer. Splitting the field in half gives alternating matrices $L,L^\top$, so $\mathcal A_w=LL^\top$. One step moves by $a$.}
+{两种取向均有 $Z(l,w)=Z(w,l)=\operatorname{tr}\mathcal A_w^l$，其中 $\mathcal A_w$ 对称半正定且各元严格正。轴向将行权平分，得到单键正定矩阵 $(e^{Kst})_{s,t=\pm1}$ 张量幂的对角合同。斜向在偶层 $x+y=2j$ 取 $(x-y)/2$ 模 $w$ 编号，奇层的半整数位置按左端点编号。奇层每点在相邻两层各接两个相邻指标。将场平分得到交替的 $L,L^\top$，所以 $\mathcal A_w=LL^\top$。一步位移为 $a$。}
+\bi{Write $U(v)=\Cov(\sigma_0,\sigma_v)$ in the plane, $\xi(v)=-\lim_{k\to\infty}k^{-1}\log U(kv)$ and $\mu=\xi(a)$. We use existence and the norm property from \cite[Theorem 1.2]{OttOZ}. For $m\ge3$ put}
+{记平面上的 $U(v)=\Cov(\sigma_0,\sigma_v)$，$\xi(v)=-\lim_{k\to\infty}k^{-1}\log U(kv)$，$\mu=\xi(a)$。存在性与范数性质用\cite[定理 1.2]{OttOZ}。对 $m\ge3$ 令}
+\[
+ \begin{gathered}
+ N=\nu m^2,\quad T=Z(m,m),\quad R=Z(m,2m),\quad C=Z(2m,2m),\\
+ t_m=\log T/N,\qquad r_m=\log R/(2N),\qquad
+ P=R/T^2,\qquad x=x_m=1-P^2.
+ \end{gathered}
+\]
+\bi{Use $G$ for the double cover exchanging sheets at both seams, with $g_m=\log G/(2N)$. Subscripts on $M$ refer to the corresponding graphs. Here $x$ denotes a ratio defect, distinct from the activity $X$. The two horizontal and vertical single-seam covers each have sum $R$. Proposition~\ref{prop:metric} and Theorem~\ref{thm:four} give}
+{用 $G$ 表示两道接缝均换层的二重覆盖配分和，$g_m=\log G/(2N)$。$M$ 的下标表示对应的图。此处 $x$ 表示比值偏差，与活度 $X$ 区分。沿两道接缝分别换层都给出 $R$。由命题\ref{prop:metric}与定理\ref{thm:four}，}
+\begin{equation}\label{eq:h}
+ \frac G{T^2}\ge 1-x,\quad
+ c_m=\frac C{T^4}\ge\frac{2R^2+G^2-T^4}{2T^4}
+     \ge H_*(x)=1-2x+x^2/2 .
+\end{equation}
+\bi{The presence of a cycle changing sheets gives $0<x<1$. Also $C\le\min(G^2,R^2)$. By alternating doublings and taking the plane limit every such pressure bounds $p$ above and every magnetization bounds $M$ below. To see convergence directly, write each reduced log coefficient as a connected graph sum on labels. Expansion of $\prod_{i<j}(1+f_{ij})$ with $f=-1$ at coincidences, $Y^{-1}-1$ at neighbors and zero otherwise gives the weight \eqref{eq:poly} with vertex factor $XY^2$ and denominator $n!$. Taking the logarithm keeps connected graphs. Fix one label and lift along a spanning tree. A discrepancy requires a nonzero period on a simple cycle, hence at least $m$ labels. The circle bound gives $|t_m-p|,|r_m-p|,|g_m-p|\le 2X^m/(m(1-X))$, also for the doubled sizes. In particular $x_m\to0$, and the series may be differentiated locally in the disk.}
+{存在换层圈使 $0<x<1$。另有 $C\le\min(G^2,R^2)$。交替加倍并取平面极限，各压强都是 $p$ 的上界，各磁化都是 $M$ 的下界。为直接看出收敛，将约化对数的各系数写成标号连通图之和。在重合、相邻及其它情形分别取 $f=-1,Y^{-1}-1,0$，展开 $\prod_{i<j}(1+f_{ij})$，配以点因子 $XY^2$ 及分母 $n!$ 即为式\eqref{eq:poly}的权。取对数留下连通图。固定一个标号后沿生成树提升。出现差异须有简单圈给出非零周期，故至少有 $m$ 个标号。圆周根界给出 $|t_m-p|,|r_m-p|,|g_m-p|\le 2X^m/(m(1-X))$，加倍后同样适用。特别地 $x_m\to0$，且级数可在盘内局部求导。}
+
+\subsection{\bi{Squaring and the threshold}{平方递推与阈值}}
+\bi{For $Q(l,w)=Z(l,w)^2/Z(2l,w)$ the inverse is the purity of the normalized $l$th eigenvalue powers $p_i$. The squaring inequality \cite{OAIHaldane} reads}
+{令 $Q(l,w)=Z(l,w)^2/Z(2l,w)$，其倒数是归一化的本征值 $l$ 次幂 $p_i$ 的纯度。平方不等式\cite{OAIHaldane}为}
+\begin{equation}\label{eq:pur}
+ 1-\frac1{Q(2l,w)}
+ =\frac{2\sum_{i<j}(p_i p_j)^2}{(\sum p_i^2)^2}
+ \le\frac{2(\sum_{i<j}p_i p_j)^2}{(\sum p_i^2)^2}
+ =\tfrac12(Q(l,w)-1)^2 .
+\end{equation}
+\bi{For $0<x\le3/10$ put}
+{在 $0<x\le3/10$ 上令}
+\[
+ s=\frac{1-x}{H_*(x)}-1,\quad
+ \Phi(x)=s^2(1-s^2/4),\quad
+ \gamma(x)=\frac{\Phi(x)}{x^2},\quad
+ A(x)=\max\left(\gamma(x),\frac{1-H_*(x)}{x-H_*(x)\Phi(x)}\right).
+\]
+\bi{From \eqref{eq:h}, $Q(m,2m)-1\le s<0.6$. Apply \eqref{eq:pur} at $(m,2m)$ and square the lower bound on the new purity to get $x_{2m}\le\Phi(x_m)$. Call the input admissible if $\Phi(x)<x$ on the indicated interval.}
+{由式\eqref{eq:h}有 $Q(m,2m)-1\le s<0.6$。对 $(m,2m)$ 用式\eqref{eq:pur}，将新纯度下界平方，得 $x_{2m}\le\Phi(x_m)$。称上述区间上满足 $\Phi(x)<x$ 的输入为合格。}
+\bi{For detail write $g=1-x/2$, $H_*=2g^2-1$, $B=H_*\gamma$. Then $s'=(H_*+x)/H_*^2$ and}
+{具体地，写 $g=1-x/2$，$H_*=2g^2-1$，$B=H_*\gamma$。则 $s'=(H_*+x)/H_*^2$，且}
+\[
+ B'=\frac{g}{H_*^2}\left(1-\frac{s^2}{4}
+      -\frac{xg^2(H_*+x)}{2H_*^2}\right)>0 ,
+\]
+\bi{since $H_*>0.44,H_*+x\le1$. Thus $\gamma$ increases from one and $x\gamma$ increases from zero to above one. Substitution of rational endpoints puts the unique positive fixed point between $0.29945578$ and $0.29945579$. Also $(2-x/2)/(1-xB)$, the other entry of the maximum, increases since $xB\le x/H_*<1$ and the derivative numerator is $2B-1/2+(2-x/2)xB'>0$. Hence $A$ increases from two and $A(x)x<1$ for admissible $x$. The threshold concerns this recursion.}
+{这里用到 $H_*>0.44,H_*+x\le1$。故 $\gamma$ 从一递增，$x\gamma$ 从零递增到大于一。代入有理端点，唯一的正不动点在 $0.29945578$ 与 $0.29945579$ 之间。最大值中的另一项 $(2-x/2)/(1-xB)$ 也递增，因为 $xB\le x/H_*<1$ 且导数分子为 $2B-1/2+(2-x/2)xB'>0$。所以 $A$ 从二递增，合格时 $A(x)x<1$。此阈值针对这一递推。}
+
+\subsection{\bi{Pressure, magnetization and mass}{压强、磁化与质量}}
+\begin{theorem}\label{thm:ratio}
+\bi{For each admissible input,}
+{每个合格输入都给出}
+\begin{equation}\label{eq:ratios}
+ \begin{aligned}
+ t_m+\frac{\log(1-A(x)x)}{4N}&\le p\le r_m,\\
+ M_R&\le M\le \min\{1,M_R(1-x)/(1-A(x)x)\},\\
+ \mu&\ge m^{-1}\log(x/\Phi(x)).
+ \end{aligned}
+\end{equation}
+\bi{All sufficiently large widths pass and the first two intervals shrink to points.}
+{所有充分大宽度都合格，前两个区间收敛为单点。}
+\end{theorem}
+\begin{proof}
+\bi{Let $a_0=x$, $a_{i+1}=\Phi(a_i)$ and $n_i=2^im$. Monotonicity gives}
+{令 $a_0=x$，$a_{i+1}=\Phi(a_i)$，$n_i=2^im$。由单调性得}
+\[
+ x_{n_i}\le a_i\le\gamma(x)^{-1}(\gamma(x)x)^{2^i},\qquad
+ H_*(a_i)(1-A(x)a_{i+1})\ge 1-A(x)a_i.
+\]
+\bi{The last inequality is the second term of the maximum at $a_i$. Multiplication and passage to the limit give $\prod_i c_{n_i}\ge\prod_i H_*(a_i)\ge1-A(x)x$. Thus}
+{最后一个不等式来自 $a_i$ 处最大值中的第二项。相乘取极限，得 $\prod_i c_{n_i}\ge\prod_i H_*(a_i)\ge1-A(x)x$。因此}
+\[
+ 4N(p-t_m)=\sum_{i\ge0}4^{-i}\log c_{n_i}\ge\log(1-A(x)x).
+\]
+\bi{For magnetization \eqref{eq:amplify} from $R$ to $C$ costs at most $(1-x)/c_m$. Each later pair of doublings costs at most $\sqrt{1-x_{n_i}}/c_{n_i}\le1/c_{n_i}$. This proves the second interval. Both converge since $x_m\to0$. One may retain the first $k$ factors $H_*(a_i)$ individually, with logarithm weights $4^{-i}$ for pressure, then apply $1-A(a_k)a_k$ to the tail with weight $4^{-k}$ for its logarithm. Upper rounding of each iterate is valid while the iterates stay admissible.}
+{磁化从 $R$ 到 $C$ 由式\eqref{eq:amplify}至多放大 $(1-x)/c_m$ 倍。随后每两次加倍至多放大 $\sqrt{1-x_{n_i}}/c_{n_i}\le1/c_{n_i}$ 倍。得第二个区间。因 $x_m\to0$ 两者都收敛。也可保留前 $k$ 个单独的 $H_*(a_i)$ 因子，压强计算中对数带权 $4^{-i}$，尾部再用 $1-A(a_k)a_k$，其对数权为 $4^{-k}$。只要迭代值仍合格，逐次向上舍入有效。}
+\bi{For the spectral assertion put $\rho_w=\lambda_2(\mathcal A_w)/\lambda_1(\mathcal A_w)$. Since the normalized powers $b_j=(\lambda_j/\lambda_1)^l$ lie in $[0,1]$,}
+{对谱结论，令 $\rho_w=\lambda_2(\mathcal A_w)/\lambda_1(\mathcal A_w)$。归一化幂 $b_j=(\lambda_j/\lambda_1)^l$ 属于 $[0,1]$，故}
+\begin{equation}\label{eq:rholower}
+ 1+\rho_w^l\le\sum b_j\le Q(l,w),\qquad
+ \rho_n^n\le(1-x_n)^{-1/2}-1\le x_n\quad(x_n\le3/10).
+\end{equation}
+\bi{For the last step square $(1+x_n)\sqrt{1-x_n}\ge1$. Thus $\limsup_i\rho_{n_i}\le(\Phi(x)/x)^{1/m}$. On the infinite cylinder the covariance at distance $k$ in direction $a$ is at most $\rho_w^k$: insert the centered spin on the unit Perron vector, whose image lies in the orthogonal complement and has squared norm at most one. At fixed $k$ take widths to infinity by uniqueness in positive field \cite{FVbook}, then take $k$ to infinity. This proves the last inequality.}
+{最后一步用 $(1+x_n)\sqrt{1-x_n}\ge1$ 的平方形式。因此 $\limsup_i\rho_{n_i}\le(\Phi(x)/x)^{1/m}$。在无限圆柱上，沿 $a$ 方向相距 $k$ 步的协方差至多为 $\rho_w^k$，因为中心化自旋作用于单位 Perron 向量后位于正交补，范数平方至多为一。固定 $k$ 由正场唯一性\cite{FVbook}送宽度到无穷，再令 $k$ 趋于无穷，得最后一个界。}
+\end{proof}
+
+\bi{The Ising comparison \eqref{eq:h} supplies information beyond positivity of both spectra. For instance for integers $l,w\ge4$ and $0<z<1$ consider the symmetric array}
+{式\eqref{eq:h}用到了两种谱正性之外的 Ising 信息。例如在整数 $l,w\ge4$ 和 $0<z<1$ 时考虑对称数组}
+\[
+ \mathcal Z(l,w)=2^{-20(l-4)(w-4)}+2^{-3lw}(1+z^l)^w(1+z^w)^l .
+\]
+\bi{At fixed $w$ it has positive trace bases $2^{-20(w-4)}$ repeated $2^{80(w-4)}$ times and $2^{-3w}(1+z^w)z^j$ repeated $\binom wj$ times. The largest is simple (first group at $w=4$, second otherwise). Positive symmetric matrices realizing these spectra exist. For sorted eigenvalues use $\lambda_d I+\sum_{i<d}(\lambda_i-\lambda_{i+1})P_i$, where $P_i$ averages within each of $i$ blocks in a nested sequence of binary splits. The first projection gives strict positivity. Yet $1<T<1+2^{-40}$ and $R>1$ at four, so $x_4<4\cdot2^{-40}$. At eight as $z\uparrow1$ the traces tend to $2^{-320}+2^{-176}$ and $2^{-960}+2^{-360}$, giving $x_8>0.99$ near one. This array violates the recursion.}
+{固定 $w$ 时正谱由 $2^{80(w-4)}$ 个 $2^{-20(w-4)}$ 及各 $\binom wj$ 个 $2^{-3w}(1+z^w)z^j$ 组成。最大根单重，$w=4$ 时在第一组，其余在第二组。存在具有该谱的逐元正对称矩阵。将本征值降序排列，取 $\lambda_d I+\sum_{i<d}(\lambda_i-\lambda_{i+1})P_i$，其中 $P_i$ 在逐次二分得到的 $i$ 个块内分别平均。第一个投影给出严格正性。但宽度四时 $1<T<1+2^{-40}$ 且 $R>1$，故 $x_4<4\cdot2^{-40}$。宽度八在 $z\uparrow1$ 时两迹趋于 $2^{-320}+2^{-176}$ 与 $2^{-960}+2^{-360}$，故接近一时 $x_8>0.99$。这个数组违反上述递推。}
+
+\section{\bi{Using the third trace}{利用第三个迹}}\label{sec:third}
+\bi{Include $G$ and set}
+{加入 $G$ 并令}
+\[
+ F=(2R^2+G^2-T^4)/2,\qquad u=R^2/F-1,\qquad w=G^2/F-1 .
+\]
+\bi{Use the ratios only for $F>0$. Both are nonnegative as $F\le C\le R^2,G^2$. In the axial case $G$ is the diagonal square of side $m$. On this diagonal square the joint seam cover is the axial square $C$, since its periods are generated by $m(a+b),m(a-b)$ with $a,b$ now diagonal. If $D$ is the diagonal rectangle of sides $m,2m$, the diagonal doubled square therefore has the computable lower bound}
+{只在 $F>0$ 时使用这两个比值。因 $F\le C\le R^2,G^2$，两者均非负。轴向时 $G$ 是边长 $m$ 的斜正方形。以它为基图，双缝同时换层得到轴向正方形 $C$，因为取斜基 $a,b$ 后，新周期由 $m(a+b),m(a-b)$ 生成。若 $D$ 是斜向边长 $m,2m$ 的长方形，则斜向双宽正方形有可计算的下界}
+\[
+ (2D^2+C^2-G^4)/2\ \ge\ F_\diamond=(2D^2+F^2-G^4)/2 .
+\]
+\bi{When positive we may use $u_\diamond=D^2/F_\diamond-1$ as the diagonal input in the mass bound below. Thus four traces of width $m$ suffice for both inputs.}
+{当右侧为正时可将 $u_\diamond=D^2/F_\diamond-1$ 用于下面质量界的斜向初值。因此两种输入共需四个宽度为 $m$ 的迹。}
+\begin{theorem}\label{thm:third}
+\bi{For $F>0$ and $u\le1/4$, put $B(u)=5u^2/(1-(15u/4)^2)$. Then}
+{对 $F>0$ 且 $u\le1/4$，令 $B(u)=5u^2/(1-(15u/4)^2)$。则}
+\begin{equation}\label{eq:third}
+ \begin{aligned}
+ (\log F-2u^2)/(4N)&\le p\le g_m,\\
+ M_G&\le M\le\min\{1,M_G(1+w)e^{B(u)}\},\\
+ \mu&\ge -m^{-1}\log(4u).
+ \end{aligned}
+\end{equation}
+\bi{The last bound requires only $Q(m,2m)-1\le u$, so applies also to the diagonal input above. The criteria eventually hold for every fixed positive field.}
+{最后一式只需 $Q(m,2m)-1\le u$，也适用于上述斜向初值。每个固定正场下，充分大的宽度均满足判据。}
+\end{theorem}
+\begin{proof}
+\bi{Put $u_n=Q(n,2n)-1$, $v_n=Q(n,n)-1$. From \eqref{eq:pur} with $f(x)=x^2/(2-x^2)$, $Q(l,w)-1\le x<\sqrt2$ implies $Q(2l,w)-1\le f(x)$. Cancelling traces gives}
+{设 $u_n=Q(n,2n)-1$，$v_n=Q(n,n)-1$。取 $f(x)=x^2/(2-x^2)$，由式\eqref{eq:pur}，若 $Q(l,w)-1\le x<\sqrt2$ 则 $Q(2l,w)-1\le f(x)$。约去迹得}
+\[
+ Q(n,4n)=\frac{(1+u_n)^2(1+v_{2n})}{Q(2n,n)^2}.
+\]
+\bi{Thus for $u_n\le x\le1/4$ and $Q(2n,n)\ge1$,}
+{因此若 $u_n\le x\le1/4$，利用 $Q(2n,n)\ge1$ 得}
+\[
+ v_{2n}\le f(x)\le x^2,\qquad
+ u_{2n}\le\mathcal T(x)=f\left(\frac{4x+3x^2}{2-x^2}\right)\le(15/4)x^2.
+\]
+\bi{The ratio $\mathcal T(x)/x^2$ increases since the inner argument and its ratio to $x$ increase. Its terminal value is $5776/1561<15/4$. Write $b_0=u,b_{i+1}=\mathcal T(b_i)$, $n_i=2^im$. Then $u_{n_i}\le b_i\le(4u)^{2^i}/4$ and $b_i\le u(15u/4)^i$. Using \eqref{eq:rholower} with $l=n_i,w=2n_i$ and passing to the plane as before gives the mass bound.}
+{比值 $\mathcal T(x)/x^2$ 递增，因为内层自变量及其与 $x$ 之比均递增。端点值为 $5776/1561<15/4$。记 $b_0=u,b_{i+1}=\mathcal T(b_i)$，$n_i=2^im$。则 $u_{n_i}\le b_i\le(4u)^{2^i}/4$ 且 $b_i\le u(15u/4)^i$。取 $l=n_i,w=2n_i$ 用式\eqref{eq:rholower}，如前取平面极限得质量界。}
+\bi{The two doublings give $4\nu n^2(t_n-t_{2n})=2\log(1+v_n)+\log(1+u_n)$. From size $2m$ onward, taking logarithms in \eqref{eq:amplify} as well,}
+{两次加倍给出 $4\nu n^2(t_n-t_{2n})=2\log(1+v_n)+\log(1+u_n)$。从 $2m$ 开始，并对式\eqref{eq:amplify}取对数，}
+\[
+ 4N(t_{2m}-p)\le\sum_{i\ge0}\frac{2f(b_i)+b_{i+1}}{4^{i+1}}\le2u^2,\qquad
+ \log(M/M_C)\le\sum_{i\ge0}(f(b_i)+b_{i+1})\le B(u).
+\]
+\bi{These follow from $b_{i+1}\le4b_i^2$ and the geometric bound. Use $C\ge F$ and $M_C\le(1+w)M_G$ to finish. Section~\ref{sec:pair} gives convergence of all ratios to their trivial values, uniformly away from zero field. In particular both intervals shrink to points.}
+{两式用到 $b_{i+1}\le4b_i^2$ 与几何上界。再用 $C\ge F$ 和 $M_C\le(1+w)M_G$ 即得结论。由第\ref{sec:pair}节，各比值在场远离零时一致收敛到平凡值。特别地，两个区间都收敛为单点。}
+\end{proof}
+\bi{Optionally use $(1+u)M_R$ as a second upper bound on $M_C$. Since $(C-F)'\ge0$ by \eqref{eq:four} in the full normalization and $C\le G^2$,}
+{还可用 $(1+u)M_R$ 作 $M_C$ 的另一个上界。由于完整归一化下式\eqref{eq:four}给出 $(C-F)'\ge0$ 且 $C\le G^2$，}
+\[
+ M\ge M_C\ge\frac{2R^2M_R+G^2M_G-T^4 M_T}{2G^2},
+\]
+\bi{where a negative numerator is harmless. For explicit iteration retain a known $z\le Q(2n,n)$, $z\ge1$ in the denominator above. Bound the next two excesses by $y=f(x)$ and $x'=f((1+x)^2(1+y)/z^2-1)$ whenever both arguments are in $[0,\sqrt2)$. For $k$ successful steps sum $(2y_i+x_{i+1})/4^{i+1}$ and $y_i+x_{i+1}$, then add $2x_k^2/4^k$ and $B(x_k)$ when $x_k\le1/4$. Rounding the excesses upward is safe. The exponential at $0\le t<16$ is bounded by $(1-t/16)^{-16}$.}
+{分子为负时下界自然成立。显式迭代时可在上述分母中保留已知的 $1\le z\le Q(2n,n)$。当两次自变量都在 $[0,\sqrt2)$ 时，下一层两个偏差分别由 $y=f(x)$ 和 $x'=f((1+x)^2(1+y)/z^2-1)$ 控制。成功 $k$ 步后分别求和 $(2y_i+x_{i+1})/4^{i+1}$ 及 $y_i+x_{i+1}$，若 $x_k\le1/4$，再加 $2x_k^2/4^k$ 和 $B(x_k)$。各偏差可向上舍入。当 $0\le t<16$ 时用 $(1-t/16)^{-16}$ 作指数函数的上界。}

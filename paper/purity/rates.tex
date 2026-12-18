@@ -1,0 +1,94 @@
+\section{\bi{Exact exponential rates}{精确指数率}}\label{sec:rates}
+\bi{For each fixed $\Lambda$ as in Section~\ref{sec:cost} let $\mu_\Lambda=\min_{0\ne v\in\Lambda}\xi(v)$. In estimates below $E_m(c)$ denotes an error of modulus at most $e^{-cm+o(m)}$. We first prove}
+{对第\ref{sec:cost}节的固定 $\Lambda$，令 $\mu_\Lambda=\min_{0\ne v\in\Lambda}\xi(v)$。记 $E_m(c)$ 为模至多为 $e^{-cm+o(m)}$ 的误差。先证明}
+\begin{equation}\label{eq:torcost}
+ p_{\Z^2/(m\Lambda)}-p=E_m(\mu_\Lambda).
+\end{equation}
+\bi{Double one generator. In the character formula a negative sign needs a complete component with a cycle changing sheets. For size at most $B_0m$ such a cycle has a uniformly convergent subsequence after rescaling and parametrization by constant speed. Its winding survives since uniformly close curves on a flat torus are homotopic. Within the limiting support a shortest loop changing sheets exists by the same compactness, since every such length is bounded below by the systole. It is simple, as a repeated point splits off a shorter loop changing sheets. Its $\xi$-length is at least $\mu_\Lambda$ by lifting. Lemma~\ref{lem:cost} bounds the defect of the partition ratio and hence its logarithm. Doubling the other generator introduces no shorter period. At later pairs of steps the same two shapes recur with $m$ replaced by $2^im$. Sum with an arbitrarily small fixed loss in the exponent and use convergence to the plane to prove \eqref{eq:torcost}.}
+{加倍一个生成元。特征标公式出现负号须有完整分量包含换层圈。大小至多为 $B_0m$ 时，缩放后以等速参数化可取一致收敛子列。平坦环面上一致接近的曲线同伦，故绕行保持。极限支撑内由同样紧性可取最短换层圈，因为长度有最短非平凡周期给出的正下界。该圈必简单，否则在重复点分开即得到更短的换层圈。提升可知其 $\xi$ 长度至少为 $\mu_\Lambda$。由引理\ref{lem:cost}控制配分比与一的差，因而也控制其对数。再加倍另一生成元不引入更短周期。后续各对步骤只有同样两种形状，$m$ 换成 $2^im$。在指数上允许任意小的固定损失后求和，利用平面极限即得式\eqref{eq:torcost}。}
+\bi{Return to the two orientations of Section~\ref{sec:pair}. Put $y=G/T^2$ and let $V_{11}$ be the probability on the base torus that total winding of the odd edges is odd across each seam. Then}
+{回到第\ref{sec:pair}节的两种取向。记 $y=G/T^2$，$V_{11}$ 为基环面上奇边跨两条接缝的总绕行均为奇数的概率。则}
+\begin{equation}\label{eq:crosscost}
+ 1+y-2P=4V_{11}=E_m(\mu_\times),\qquad
+ \mu_\times=\begin{cases}\kappa&\text{\bi{axial}{轴向}},\\2\tau&\text{\bi{diagonal}{斜向}}.\end{cases}
+\end{equation}
+\bi{The equality is Fourier inversion. Decompose the even-degree odd edge set into simple edge-disjoint cycles. Either one has parity $11$, or cycles of parities $10$ and $01$ meet since their intersection number is one modulo two. Concatenate them at a meeting point. In both cases one component has a bounded-length rescaled walk of parity $11$ after the size cutoff. In the limit each coordinate projection in the period basis covers the unit circle, so the area formula gives $\int_E |t_i|\dd\mathcal H^1\ge1$ for each coordinate derivative of the tangent in that basis. In the axial case use \eqref{eq:xi}. In the diagonal case use $\xi(r+s,r-s)\ge\tau(|r|+|s|)$. Lemma~\ref{lem:cost} proves the estimate, counting each piece of the support only once.}
+{等式来自 Fourier 反演。将偶度的奇边集分解成边不交简单圈。或有一圈的奇偶为 $11$，或有奇偶为 $10$ 与 $01$ 的两圈，因模二交数为一而相遇。在交点拼接两圈。两种情形均在大小截断后得到一个分量，其中有缩放后长度有界的 $11$ 闭游走。在极限中周期基下的两坐标投影均覆盖单位圆，由面积公式，切向量在该基下的各坐标导数满足 $\int_E |t_i|\dd\mathcal H^1\ge1$。轴向情形用式\eqref{eq:xi}，斜向用 $\xi(r+s,r-s)\ge\tau(|r|+|s|)$。由引理\ref{lem:cost}得所需估计，支撑的每段只计一次。}
+
+\begin{theorem}\label{thm:sharp}
+\bi{In either orientation $x_m=e^{-\mu m+o(m)}$. With the three axial traces, and adding the diagonal rectangle for $u_\diamond$,}
+{两种取向都满足 $x_m=e^{-\mu m+o(m)}$。使用轴向三迹并为 $u_\diamond$ 补入斜向长方形，则}
+\[
+ u=e^{-\tau m+o(m)},\qquad w=e^{-\kappa m+o(m)},\qquad
+ u_\diamond=e^{-\kappa m+o(m)} .
+\]
+\bi{The supremum of the lower bounds in either \eqref{eq:ratios} or \eqref{eq:third} over the respective successful widths equals the corresponding $\mu$. Both axial interval widths for $p,M$ in \eqref{eq:third} are $e^{-\kappa m+o(m)}$.}
+{在各自通过的宽度上，式\eqref{eq:ratios}或式\eqref{eq:third}的质量下界的上确界均等于相应 $\mu$。轴向式\eqref{eq:third}中 $p,M$ 两区间的宽度均为 $e^{-\kappa m+o(m)}$。}
+\end{theorem}
+\begin{proof}
+\bi{Equation \eqref{eq:torcost} gives $x_m=E_m(\mu)$ and \eqref{eq:ratios} gives $x_m\gamma(x_m)\ge e^{-\mu m}$ with $\gamma\to1$. In the axial case $1-P,1-y,u$ are $E_m(\tau)$, while}
+{式\eqref{eq:torcost}给出 $x_m=E_m(\mu)$，而式\eqref{eq:ratios}给出 $x_m\gamma(x_m)\ge e^{-\mu m}$，其中 $\gamma\to1$。轴向时 $1-P,1-y,u$ 均为 $E_m(\tau)$，且}
+\[
+ \frac{G^2-F}{T^4}=\frac{1+y^2-2P^2}{2}
+ =4V_{11}+\tfrac12(1-y)^2-(1-P)^2=E_m(\kappa).
+\]
+\bi{Thus $w=E_m(\kappa)$ and $u_\diamond=(G^4-F^2)/(2D^2+F^2-G^4)\sim w$ since $D/G^2,F/G^2\to1$. The reverse exponential bounds follow from \eqref{eq:third} applied to both inputs. The interval widths for large $m$ are}
+{因此 $w=E_m(\kappa)$，且因 $D/G^2,F/G^2\to1$，有 $u_\diamond=(G^4-F^2)/(2D^2+F^2-G^4)\sim w$。对两个初值均用式\eqref{eq:third}得反向指数界。大 $m$ 时两个区间宽度为}
+\[
+ \frac{\log(1+w)+2u^2}{4m^2},\qquad M_G((1+w)e^{B(u)}-1).
+\]
+\bi{Here $M_G\to M\in(0,1)$ by the conditional field bounds and $2\tau>\kappa$. This proves the claims.}
+{这里由条件场界 $M_G\to M\in(0,1)$，且 $2\tau>\kappa$。结论随之成立。}
+\end{proof}
+
+\section{\bi{The cost of a marked spin}{标记自旋与磁化误差}}\label{sec:resp}
+\bi{Use either orientation and set $z=R^2/C-1$. From \eqref{eq:crosscost} and $\mu_\times>\mu$ we get $y=2\sqrt{1-x}-1+o(x)=1-x+o(x)$. Since $H_*(x)\le c_m\le y^2$, we have $c_m=1-2x+o(x)$ and $z\sim x$. The next size has defect $O(x^2)$ by the recursion. Hence}
+{任取一个取向，令 $z=R^2/C-1$。由式\eqref{eq:crosscost}及 $\mu_\times>\mu$ 得 $y=2\sqrt{1-x}-1+o(x)=1-x+o(x)$。因 $H_*(x)\le c_m\le y^2$，有 $c_m=1-2x+o(x)$ 与 $z\sim x$。由递推下一尺度偏差为 $O(x^2)$。所以}
+\[
+ r_m-p=\frac{\log(1+z)+O(x^2)}{4N}\sim\frac{x_m}{4N},\qquad
+ M-M_C=O(x^2).
+\]
+\bi{For the second estimate use the two successive cover factors starting from the next square. To bound $M_C-M_R$ use the positive deletion expansion \cite[Theorem 4.2]{Watanabe}. On any double cover $\widetilde A$ it gives}
+{第二式用下一正方形起的逐对覆盖放大因子。为估计 $M_C-M_R$，采用正删点展开\cite[定理 4.2]{Watanabe}。对任意二重覆盖 $\widetilde A$ 有}
+\begin{equation}\label{eq:del}
+ z_A=Z_A^2/Z_{\widetilde A}-1=\sum_{S\ne\varnothing} w_S,\qquad
+ w_S=a_S Z_{\widetilde A-S}/Z_{\widetilde A},\qquad a_S\ge0 .
+\end{equation}
+\bi{Indeed for each complete active component in the untwisted sum of Section~\ref{sec:cost} write $1=\varepsilon+2\ind_{\varepsilon=-1}$ with $\varepsilon$ its odd-edge character. Choose some components for the second summand and sum the rest with signs, recovering the cover with both lifts $S$ of the chosen vertices removed. This holds because all bonds touching the chosen components apart from their own edges have factor one. The chosen terms have no field dependence since the replica spins disagree. The empty choice cancels the one on the left. For the covers $R\to C$ and $T\to R$ an odd cycle costs at least $\nu m$ vertices, so $|S|\ge2\nu m$.}
+{事实上，在第\ref{sec:cost}节无扭转的求和中，对每个完整活动分量用其奇边特征标 $\varepsilon$ 写 $1=\varepsilon+2\ind_{\varepsilon=-1}$。选一些分量取第二项，其余带符号求和，恰好得到删去所选顶点两份原像 $S$ 的覆盖。原因是接触所选分量而不在其中的所有键都贡献一。所选分量上两副本分歧，故系数不依赖外场。空选择抵消左侧的一。对 $R\to C$ 与 $T\to R$，换层圈至少用 $\nu m$ 点，所以 $|S|\ge2\nu m$。}
+\bi{Take $A=R$ and average with weights $w_S/z$. For $\Delta_S=-(\log w_S)'$ on positive terms,}
+{取 $A=R$，按 $w_S/z$ 加权平均。对正项记 $\Delta_S=-(\log w_S)'$，则}
+\[
+ |S|M_C\le\Delta_S\le |S|M_C(1+4K/h),\qquad
+ M_C-M_R=\frac{z\,\E\Delta_S}{4N(1+z)} .
+\]
+\bi{For the lower bound delete $S$ and use GKS on the remaining graph. For the upper bound pin $S$ to plus for the remaining spins, which dominates their original means. The extra boundary fields are $K$ per cut edge. By GHS their total response is bounded by the sum over cut edges of $K$ times the uniform susceptibility at the adjacent remaining vertex before adding fields. By concavity this susceptibility is at most the mean there divided by $h$, hence at most $M_C/h$. There are at most $4|S|$ edges. The equality is logarithmic differentiation.}
+{下界在删去 $S$ 后对余图用 GKS。上界对余点先将 $S$ 钉为正，使余点均值支配原均值。额外边界场每条切边为 $K$。由 GHS，总响应至多为逐切边相加的 $K$ 乘以加场前余图中相邻点的均匀场磁化率。由凹性，此磁化率至多为该点均值除以 $h$，故至多为 $M_C/h$。切边至多 $4|S|$ 条。等式由对数求导得到。}
+\bi{Integrating the lower bound from zero and using $M_C(t)\ge\max(\tanh t,t M_C(h)/h)$ for $0\le t\le h$ gives $w_S(0)\ge w_S(h)e^{c_h |S|}$, $c_h=\max(\log\cosh h,h M_C(h)/2)$. Cauchy--Schwarz for the $2^{2m}$ normalized eigenvalue powers gives $1+z(0)\le2^{2m}$. Jensen therefore gives $\E|S|\le \log(2^{2m}/z)/c_h$. Since $z\le s<0.6$ and $z\log(2^{2m}/z)/(1+z)$ increases there (differentiate), put}
+{从零积分下界，对 $0\le t\le h$ 用 $M_C(t)\ge\max(\tanh t,t M_C(h)/h)$ 得 $w_S(0)\ge w_S(h)e^{c_h |S|}$，其中 $c_h=\max(\log\cosh h,h M_C(h)/2)$。对 $2^{2m}$ 个归一化本征值幂用 Cauchy–Schwarz 得 $1+z(0)\le2^{2m}$。由 Jensen 得 $\E|S|\le \log(2^{2m}/z)/c_h$。因 $z\le s<0.6$ 且求导可知 $z\log(2^{2m}/z)/(1+z)$ 在此递增，令}
+\[
+ B_*=\frac{(1+4K/h)s}{4N(1+s)}\log(2^{2m}/s).
+\]
+\bi{Thus $M_C$ is bounded above by $M_R(1+s)$, by $M_R+2B_*/h$, and, if $B_*<\log\cosh h$, by $M_R/(1-B_*/\log\cosh h)$. Multiply the smallest by the tail product bound starting at size $2m$. These finite bounds use no asymptotic estimate. At fixed $h>0$, Theorem~\ref{thm:sharp} gives $B_*=O(x/m)$, and the lower bound gives $M_C-M_R\ge z M_C/(2m(1+z))$. Consequently $M-M_R\asymp x_m/m$.}
+{因此 $M_C$ 的上界有 $M_R(1+s)$、$M_R+2B_*/h$，以及在 $B_*<\log\cosh h$ 时的 $M_R/(1-B_*/\log\cosh h)$。取最小者乘以从 $2m$ 开始的尾积上界。这些有限界不需渐近估计。固定 $h>0$ 时，定理\ref{thm:sharp}给出 $B_*=O(x/m)$，下界给出 $M_C-M_R\ge z M_C/(2m(1+z))$。因此 $M-M_R\asymp x_m/m$。}
+
+\begin{proposition}\label{prop:deriv}
+\bi{At every field of differentiability of $\mu$,}
+{在 $\mu$ 的每个场可微点，}
+\[
+ \lim_m\frac{4\nu m}{x_m}(M-M_R)
+ =\lim_m\frac{4\nu m}{x_m}(M_R-M_T)=\partial_h\mu\ge2\nu M .
+\]
+\bi{At most countably many positive fields are excluded.}
+{至多排除可数个正场。}
+\end{proposition}
+\begin{proof}
+\bi{Consider $z$ and $\tilde z=T^2/R-1\sim x/2$. For either $z_A$ the functions $m^{-1}\log z_A$ tend pointwise to $-\mu$. On compact positive field intervals one straight axial cycle or a diagonal staircase with odd seam parity in \eqref{eq:del} gives $z_A\ge e^{-C_0m}$. Take every edge of that cycle odd. Its weight is a product of $O(m)$ fixed positive factors and the deletion of both lifts has bounded log cost per vertex. Thus the preceding Jensen bound gives $\E|S|\le C_1m$ uniformly for both choices. The locality argument gives $|(\log w_S)''|\le C_2|S|$ by successive deletions. Hence}
+{考虑 $z$ 和 $\tilde z=T^2/R-1\sim x/2$。两种 $z_A$ 都有 $m^{-1}\log z_A$ 逐点趋于 $-\mu$。在正场紧区间内，式\eqref{eq:del}中一条跨接缝奇数次的轴向直圈或斜向阶梯圈给出 $z_A\ge e^{-C_0m}$。取该圈全部边为奇边。其权为 $O(m)$ 个固定正因子的积，删去两份原像每点的对数代价有界。因此上面的 Jensen 界对两种选择都一致给出 $\E|S|\le C_1m$。由局部性论证逐点删除得 $|(\log w_S)''|\le C_2|S|$。故}
+\[
+ (m^{-1}\log z_A)''=
+ m^{-1}\left(\E(\log w_S)''+\Var((\log w_S)')\right)\ge-C_1 C_2 .
+\]
+\bi{Adding a common quadratic makes the functions and limit convex locally. Derivatives of the convex limit fail to exist at most at countably many points. At other points left and right secants give convergence of derivatives. Apply this to $M_C-M_R$ above and $M_R-M_T=-\tilde z'/(2N(1+\tilde z))$, using $M-M_C=O(x^2)$. The lower derivative bound follows from the minimum of $|S|$ and the lower bound on $\Delta_S$.}
+{加同一二次函数后，各函数与极限均局部凸。凸极限至多在可数个点不可微，其余点用左右割线夹逼得导数收敛。将此用于上述 $M_C-M_R$ 及 $M_R-M_T=-\tilde z'/(2N(1+\tilde z))$，并用 $M-M_C=O(x^2)$。导数下界由 $|S|$ 的最小值及 $\Delta_S$ 的下界得到。}
+\end{proof}

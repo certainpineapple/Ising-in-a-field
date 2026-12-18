@@ -1,0 +1,30 @@
+\newcommand{\shortTitle}{\bi{Finite traces and correlation lengths}{有限迹与关联长度}}
+\input{preamble}
+
+\title{\bi{Four Ising replicas, finite traces and two inverse correlation lengths}{四份 Ising 副本、有限迹与两个逆关联长度}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Two torus traces and their field derivatives bound the pressure and magnetization through a scalar iteration. Its input follows from a nonnegative four-replica expansion. A third trace improves the bounds. In a fixed positive field we identify the axial and diagonal inverse correlation lengths as suprema from finite tori and infima from strips with plus boundary. Both widths of the three-trace thermodynamic intervals have the diagonal exponential rate. At zero field the existence of a successful width characterizes the high-temperature phase.}{两个环面迹及其场导数通过标量迭代给出压强和磁化的界。其初值来自四副本非负展开。第三个迹可进一步约束误差。固定正场时，轴向及斜向逆关联长度均等于由有限环面得到的上确界和由全正边界条带得到的下确界。三迹热力学量区间的两个宽度都按斜向指数衰减。零场下存在通过检验的宽度等价于处在高温相。}
+\end{abstract}
+\tableofcontents
+
+\section{\bi{Finite data and infinite-volume rates}{有限数据与无限体积衰减率}}\label{sec:start}
+\bi{For a fixed row width we ask how the ratio of two rectangular partition sums controls the entire sequence of larger systems. Partition ratios occur in tensor renormalization \cite{Morita}. The purity iteration of \cite{OAIHaldane} and its extensions \cite{Grover,TotalPurity,Eriksson} motivate our use of normalized transfer powers. In particular \cite{Grover} treats an Ising example. We use a common set of linear constraints for two bits, following the shared-label idea of \cite{ATG}. Theorem~\ref{thm:four} then bounds a missing trace on twice the width.}
+{固定行宽后，我们研究两个长方形配分和的比值如何控制更大系统的整列数据。配分比用于张量重整化\cite{Morita}。本文使用归一化转移幂，受到\cite{OAIHaldane}的纯度递推及其推广\cite{Grover,TotalPurity,Eriksson}启发，尤其是\cite{Grover}中也有 Ising 例子。参考\cite{ATG}中的共用标签思想，我们使两位共用一组线性约束，由定理\ref{thm:four}估计缺少的双宽度迹。}
+\bi{Theorems~\ref{thm:ratio} and \ref{thm:third} give computable bounds. Proposition~\ref{prop:upper} uses positive exterior spins for the other side of the mass interval. The geometric argument in Section~\ref{sec:cost} is needed for the limiting sharpness of the lower bounds. All statements use the unscaled lattice at fixed coupling, with a diagonal step measured as one displacement $(1,1)$.}
+{定理\ref{thm:ratio}、\ref{thm:third}给出可计算的界。命题\ref{prop:upper}用全正外部自旋给出质量区间的另一端。第\ref{sec:cost}节的几何论证用于证明下界的极限精度。各结果针对固定耦合的原晶格，斜向一步指位移 $(1,1)$。}
+
+\input{activity}
+\input{purity/four}
+\input{purity/ratios}
+\input{purity/strip}
+\input{purity/cost}
+\input{purity/rates}
+\input{purity/checks}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
