@@ -1,0 +1,382 @@
+\section{\bi{The Ising polynomial from four layers of real rotations}{由四层实旋转得到 Ising 多项式}}\label{sec:rotation-filter}
+
+\bi{Consider a rectangular grid of $N$ sites with free
+boundary. Write $q=e^{-2K}$, $r=\sqrt{1-q^2}$, $0<q<1$,
+$z_i=e^{-2H_i}$ and $z^S=\prod_{i\in S}z_i$.
+In this section $\delta S$ denotes the cut of $S$, the
+edges with just one endpoint in $S$. Removing the weight of
+the configuration with all spins positive gives}
+{考虑含 $N$ 个点的自由边界矩形格。记 $q=e^{-2K}$、$r=\sqrt{1-q^2}$、$0<q<1$、$z_i=e^{-2H_i}$ 和 $z^S=\prod_{i\in S}z_i$。本节以 $\delta S$ 表示恰有一个端点在 $S$ 中的边所组成的割。去掉全正构型的权重，得}
+\[
+ P(\boldsymbol z)=e^{-K|E|-\sum_i H_i} Z
+   =\sum_{S\subseteq V}q^{|\delta S|}z^S .
+\]
+\bi{Use the letter $z$ for equal activities, so that $z=X$
+for a positive uniform field. Color sites of even coordinate
+sum black. Orient each edge $e=(i,j)$ from black to white.
+In the ordered coordinates $i,j$ apply}
+{等活度时用 $z$ 表示公共值，均匀正场下 $z=X$。坐标和为偶数的点染黑，各边 $e=(i,j)$ 从黑指向白。在有序坐标 $i,j$ 上施加}
+\[
+ R_e(\xi_e)=\begin{pmatrix}q&r\xi_e\\-r\xi_e&q\end{pmatrix},
+ \qquad \xi_e\in\{-1,1\},
+\]
+\bi{acting as the identity elsewhere. Multiply the four
+matchings from left to right in the order east, north, west,
+south, as seen from black. Write $O_\xi$ for the product.
+A sign is shared by the two off-diagonal entries of each
+gate. The sign projection used for shared labels in
+\cite{ATG} motivates averaging. Here the local occupancy
+weights determine the rotations.}
+{在其余坐标上取单位阵。从黑点看，依东、北、西、南的次序从左向右乘四层匹配，所得乘积记为 $O_\xi$。每个门的两个非对角元共用一个符号。取平均的动机来自文献\cite{ATG}中共享标签的符号投影。这里的旋转由局部占据权决定。}
+
+\begin{theorem}\label{thm:rotation-average}
+\bi{Let $Z_0=\operatorname{diag}(z_i)$ and
+$D_\xi(\boldsymbol z)=\det(I+Z_0 O_\xi)$. For independent
+fair signs, $\E D_\xi=P$. More generally, for independent
+signs with arbitrary means $a_e\in[-1,1]$, the polynomial
+$P_{\boldsymbol a}=\E_{\boldsymbol a} D_\xi$ does not vanish
+if every $|z_i|<1$. With equal activities all its zeros lie
+on the unit circle.}
+{令 $Z_0=\operatorname{diag}(z_i)$，$D_\xi(\boldsymbol z)=\det(I+Z_0 O_\xi)$。符号独立等概率时，$\E D_\xi=P$。更一般地，若符号独立而均值为任意 $a_e\in[-1,1]$，则当各 $|z_i|<1$ 时多项式 $P_{\boldsymbol a}=\E_{\boldsymbol a} D_\xi$ 无零点。等活度时其全部零点在单位圆上。}
+\end{theorem}
+
+\bi{For the general stability theory and related fermionic
+Lee--Yang results see \cite[Section 8]{BBstable} and
+\cite{Rayudu}. We give the argument for gates with two
+coordinates.}
+{一般稳定性理论及相关的费米子 Lee--Yang 结果见文献\cite[第 8 节]{BBstable}与\cite{Rayudu}。下面给出两坐标门所需的证明。}
+
+\begin{lemma}\label{lem:two-port}
+\bi{If $A+Bx+Cy+Dxy$ with complex coefficients is
+nonvanishing on the open bidisk, then so is
+$A+sBx+sCy+Dxy$ for $0\le s\le1$.}
+{若复系数多项式 $A+Bx+Cy+Dxy$ 在开双圆盘中无零点，则对 $0\le s\le1$，$A+sBx+sCy+Dxy$ 也无零点。}
+\end{lemma}
+\begin{proof}
+\bi{Setting $y=0$ gives $A\ne0$ and $|A|\ge|B|$. Absence
+of a root in $y$ for fixed $x$ gives $|A+Bx|\ge|C+Dx|$
+first for $|x|<1$ and then by continuity on its boundary.
+Put $E_s(x)=|A+sBx|^2-|sC+Dx|^2$. Average $E_1\ge0$
+on the circle and repeat with $x,y$ exchanged to get
+$|A|^2-|D|^2\ge\big||B|^2-|C|^2\big|$. Hence on that circle}
+{令 $y=0$ 得 $A\ne0$ 和 $|A|\ge|B|$。固定 $x$ 时在 $y$ 上无根，故 $|A+Bx|\ge|C+Dx|$，先在 $|x|<1$ 成立，再由连续性延至边界。置 $E_s(x)=|A+sBx|^2-|sC+Dx|^2$。将 $E_1\ge0$ 对圆周平均，再交换 $x,y$ 重复，得 $|A|^2-|D|^2\ge\big||B|^2-|C|^2\big|$。故在圆周上}
+\[
+ E_s-sE_1=(1-s)\big[|A|^2-|D|^2-s(|B|^2-|C|^2)\big]\ge0 .
+\]
+\bi{For $s<1$ the denominator of $(sC+Dx)/(A+sBx)$
+is nonzero on the closed disk. By the maximum principle
+the quotient has modulus at most one throughout. Multiplying
+by $y$ in the open disk gives modulus less than one. The
+case $s=1$ is the assumption.}
+{当 $s<1$ 时，$(sC+Dx)/(A+sBx)$ 的分母在闭圆盘上非零。最大模原理给出商的模处处至多为一。乘以开圆盘中的 $y$ 后模严格小于一。$s=1$ 即原假设。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:rotation-average}}{定理\ref{thm:rotation-average}的证明}]
+\bi{Use the basis of increasing subsets in exterior algebra.
+The identity $\det(I+M)=\sum_k\operatorname{Tr}(\bigwedge^k M)$
+follows by expanding in principal minors. Each exterior power
+respects multiplication, as is seen on decomposable vectors.
+On the two gate coordinates, the empty and doubly occupied
+states have weight one by the determinant. With one occupied
+site the diagonal is $q$, and changing site carries the
+off-diagonal entry with the sign of reordering the wedge.
+Independence permits taking expectations separately in the
+product of exterior powers. Fair averaging kills both hops,
+leaving the diagonal $1,q,q,1$. Thus the trace at $S$ has
+weight $q^{|\delta S|}z^S$.}
+{取外代数中按递增次序排列的子集基。按主子式展开得 $\det(I+M)=\sum_k\operatorname{Tr}(\bigwedge^k M)$。在可分解向量上直接可见外幂保持乘法。门的两坐标上，空占据和双占据因行列式为一而权重均为一。单占据时对角元为 $q$，换点时非对角元还要乘以楔积重排的符号。独立性允许在外幂乘积中逐门取期望。等概率平均消去两个跳跃项，留下对角元 $1,q,q,1$。因此迹中 $S$ 对应的权重为 $q^{|\delta S|}z^S$。}
+
+\bi{With bias $a_e$, the one-particle matrix at $e$ is
+$s_e U_e$ with $s_e=(q^2+r^2a_e^2)^{1/2}$ and $U_e\in SO(2)$.
+Empty and double weights stay one. For each layer $t$, let
+$U_t$ be the direct sum of its rotations and identity on
+unused sites. Insert independent diagonal matrices $X_t$
+of variables. The starting polynomial}
+{偏置为 $a_e$ 时，门 $e$ 的单粒子矩阵为 $s_e U_e$，其中 $s_e=(q^2+r^2a_e^2)^{1/2}$，$U_e\in SO(2)$。空占据和双占据权重仍为一。每层 $t$ 以 $U_t$ 表示各旋转与未使用点上单位阵的直和。插入变量互异的对角矩阵 $X_t$。初始多项式}
+\[
+ \det(I+X_1U_1 X_2U_2 X_3U_3 X_4U_4)
+\]
+\bi{is multiaffine by exterior expansion. It is nonzero
+when all variables have modulus less than one, since the
+product has norm less than one. In each layer the power of
+a port variable records the occupation of its row index.
+Apply Lemma~\ref{lem:two-port} to the two variables of every
+gate with $s=s_e$, holding the rest fixed. This multiplies
+exactly the terms with a single occupied endpoint by $s_e$,
+giving the required averaged trace with all ports present.
+Fix $X_1=Z_0$ and set $X_t=u I$ for $t>1$. For $u\uparrow1$
+the limit is nonvanishing in the open polydisk by Hurwitz.
+Indeed restrict $Z_0$ to a complex line through zero and the
+specified point, on a disk slightly larger than the unit disk
+in the line parameter. The value at zero is one.}
+{由外幂展开为多仿射式。所有变量模小于一时，乘积范数小于一，故行列式非零。每层端口变量的幂记录行指标上的占据。对每个门的两变量固定其余变量，取 $s=s_e$ 用引理\ref{lem:two-port}。这恰使单端占据的项乘以 $s_e$，得到保留全部端口的偏置平均迹。固定 $X_1=Z_0$，令其余 $X_t=u I$。当 $u\uparrow1$，由 Hurwitz 定理，极限在开多圆盘内无零点。具体说，可将 $Z_0$ 限制在经过零和指定点的一条复直线上，直线参数的圆盘可比单位圆盘稍大，且零点处的函数值为一。}
+
+\bi{For equal activities, $O_\xi$ is orthogonal of determinant
+one. Thus $z^N D_\xi(1/z)=\det(zI+O_\xi)=D_\xi(z)$,
+also after averaging. The constant term one and reciprocity
+exclude all roots off the circle. In particular all these
+polynomials are positive on $0<z<1$ by continuity. This
+proof works for any finite number of layers of matchings.}
+{对等活度，$O_\xi$ 是行列式为一的正交阵。故 $z^N D_\xi(1/z)=\det(zI+O_\xi)=D_\xi(z)$，取平均后仍成立。常数项为一及自倒数性排除了单位圆外的根。特别地，由连续性可知这些多项式在 $0<z<1$ 均为正。证明对任意有限层匹配均成立。}
+\end{proof}
+
+\subsection{\bi{The sign of every closed trajectory}{闭合轨迹的符号}}
+\bi{For a set $U$ of unit faces write $\partial U$ for the
+symmetric difference of their edge boundaries. If the lower
+left corner of a face is black mark its lower right corner.
+Otherwise mark its upper left corner. Write $B(U)$ for
+the marked sites. The first rule marks white sites, the
+second marks black sites. Each is a translation on its
+class, so all marks are distinct.}
+{对单位方格集合 $U$，以 $\partial U$ 表示各格边界的对称差。若方格左下角为黑点，标记右下角，否则标记左上角。记标记点集为 $B(U)$。第一条规则标白点，第二条标黑点，各自在对应类别上为平移，故标记点互异。}
+
+\begin{theorem}\label{thm:rotation-loop}
+\bi{The coefficient of $\prod_{e\in A}\xi_e$ in the sign
+expansion of $D_\xi$ vanishes unless $A=\partial U$ for a
+unique $U$. In that case it is}
+{在 $D_\xi$ 的符号展开中，$\prod_{e\in A}\xi_e$ 的系数只有在 $A=\partial U$ 时才可能非零，此时 $U$ 唯一，且系数为}
+\begin{equation}\label{eq:rotation-loop}
+ \widehat D(A;\boldsymbol z)
+ =r^{|A|}\sum_{X:\,\delta X\cap A=\varnothing}
+        q^{|\delta X|} z^{X\triangle B(U)}.
+\end{equation}
+\bi{In particular all coefficients are nonnegative at
+nonnegative activities, and the constant sign coefficient
+is $P$.}
+{因此活度非负时各系数均非负，符号常数项为 $P$。}
+\end{theorem}
+\begin{proof}
+\bi{Read the trace from row to column. A hop at an edge
+toggles both endpoints. For a starting set $S$ and a set
+$A$ of hops there is at most one trajectory. Closure requires
+even degree at each vertex. Every even graph on the rectangle
+is uniquely $\partial U$. To see this, the cycle space has
+dimension $|E|-N+1$ by freely choosing the nontree edges and
+successively fixing the tree edges at leaves. This equals
+the number of faces, and any nonempty face selection has an
+exposed edge in its top row.}
+{从行向列读迹。沿边跳跃会翻转两个端点。给定起始集 $S$ 和跳跃边集 $A$，轨迹至多一条。闭合要求各点度数为偶。矩形格上每个偶度图都唯一写成 $\partial U$。事实上，任取非树边再依次由叶子确定树边，得到循环空间维数 $|E|-N+1$，恰为单位方格数。任何非空方格集在其最上行都有暴露边，故边界向量线性无关。}
+
+\bi{Order edges by layer, with arbitrary order within a layer.
+Use arithmetic modulo two and $f\sim e$ for distinct edges
+sharing an endpoint. Define}
+{按层给边排序，同层任取次序。在模二算术中以 $f\sim e$ 表示两条不同边共享端点。定义}
+\[
+ b_e(A)=\ind_{e\in A}+\sum_{f<e,\ f\sim e}\ind_{f\in A}.
+\]
+\bi{We have $b(A)=\delta B(U)$. Both sides are linear in the
+faces. Label one face $a,b,c,d$ counterclockwise from the
+lower left. If $a$ is black the side order is $ab,ad,cd,cb$.
+The side values of $b_e$ are $1,0,0,1$. Outside the face,
+the edges incident to $b$ in layers two and three see exactly
+one earlier hop. Those at $a,c,d$ see zero or two, since
+their respective layer pairs on the face are $(1,2)$,
+$(3,4)$ and $(2,3)$. If $a$ is white the order is
+$dc,bc,ba,da$, with the same side values and with $d$ in
+place of $b$ for the exterior incidences. Missing outside
+edges may simply be omitted. These are precisely the two
+mark rules.}
+{有 $b(A)=\delta B(U)$。两端对方格集均线性。由左下角起逆时针记单格顶点为 $a,b,c,d$。若 $a$ 黑，四边次序为 $ab,ad,cd,cb$，对应的 $b_e$ 为 $1,0,0,1$。向格外伸出的边中，接于 $b$ 的两条边属第二、三层，各有一次更早的相邻跳跃。接于 $a,c,d$ 的外边均有零或两次，因为这三点在格内的层对分别为 $(1,2)$、$(3,4)$、$(2,3)$。若 $a$ 白，次序为 $dc,bc,ba,da$，边值相同，外接边中改为 $d$ 起上述 $b$ 的作用。缺失的外接边直接略去。这恰为两种标记规则。}
+
+\bi{Before acting at $e$, the two occupancies differ by
+$(\delta S)_e+b_e(A)+\ind_{e\in A}$ modulo two. Set
+$X=S\triangle B(U)$. The required hops are legal exactly
+when $\delta X\cap A=\varnothing$. At all other gates single
+occupancy occurs exactly on $\delta X$. Thus the unsigned
+weight is as in \eqref{eq:rotation-loop}.}
+{在边 $e$ 作用前，两端占据的模二差为 $(\delta S)_e+b_e(A)+\ind_{e\in A}$。置 $X=S\triangle B(U)$。所需跳跃合法当且仅当 $\delta X\cap A=\varnothing$。在其余门，单占据恰出现在 $\delta X$ 上，故无符号权如式\eqref{eq:rotation-loop}。}
+
+\bi{To recover the wedge signs let $a_i^\dagger$ be left
+exterior multiplication by the $i$th basis vector and $a_i$
+its adjoint, and put $\gamma_i=a_i^\dagger+a_i$. Toggling
+coordinate $i$ introduces $(-1)$ to the power of the number
+of occupied smaller coordinates. This gives $\gamma_i^2=1$
+and anticommutation for distinct coordinates. On single
+occupancy $\gamma_i\gamma_j$ agrees with
+$a_i^\dagger a_j-a_j^\dagger a_i$, since double creation and
+annihilation vanish there. Its row-to-column entry is the
+hop sign after removing $r\xi_e$. Each $\gamma_i\gamma_j$
+is a signed permutation, so the product along a legal
+trajectory has the sign of}
+{为恢复楔积符号，记 $a_i^\dagger$ 为第 $i$ 个基向量的左楔乘，$a_i$ 为其伴随，置 $\gamma_i=a_i^\dagger+a_i$。翻转第 $i$ 个坐标的符号为 $(-1)$ 的已占较小坐标数次幂。因此 $\gamma_i^2=1$，相异坐标反对易。在单占据扇区，双产生和双湮灭为零，故 $\gamma_i\gamma_j$ 与 $a_i^\dagger a_j-a_j^\dagger a_i$ 一致。其行到列矩阵元是去掉 $r\xi_e$ 后的跳跃符号。每个 $\gamma_i\gamma_j$ 均为带符号置换，故合法轨迹的总符号由下式给出，}
+\[
+ G_A=\prod_{(i,j)\in A}^{\longrightarrow}\gamma_i\gamma_j .
+\]
+\bi{For an even graph this is scalar since each index occurs
+evenly. Sorting two products gives}
+{对偶度图，每个指标出现偶数次，故此积为标量。将两个乘积合并排序，得}
+\[
+ G_F G_A=(-1)^{\sum_{e\in F}b_e(A)}G_{F\triangle A}.
+\]
+\bi{A crossing of distinct factors contributes minus one
+exactly for a shared endpoint, and coincident factors square
+to minus one. When $F,A$ are even the exponent is zero modulo
+two because $F$ has even intersection with any cut. For a
+single face the two products are}
+{不同因子交换时恰在共端点时出现负号，重合因子平方为负一。若 $F,A$ 均为偶度图，因 $F$ 与任一割的交边数为偶，指数模二为零。单格的两个乘积为}
+\[
+ \begin{aligned}
+ (\gamma_a\gamma_b)(\gamma_a\gamma_d)
+      (\gamma_c\gamma_d)(\gamma_c\gamma_b)&=1,\\
+ (\gamma_d\gamma_c)(\gamma_b\gamma_c)
+      (\gamma_b\gamma_a)(\gamma_d\gamma_a)&=1 .
+ \end{aligned}
+\]
+\bi{Multiplying over $U$ proves $G_A=1$, including at
+degree-four intersections. Summing the legal trajectories
+now proves the formula.}
+{对 $U$ 中各格相乘得 $G_A=1$，也包含四度交点。对合法轨迹求和即得公式。}
+\end{proof}
+
+\bi{For equal activities the result can also be read as}
+{等活度时也可写成}
+\[
+ \frac{\widehat D(A;z)}{P(z)}
+ =r^{|A|}\left\langle
+ \ind_{\{\sigma_i=\sigma_j\ \forall (i,j)\in A\}}
+ \exp\Big(-2H\sum_{i\in B(U)}\sigma_i\Big)\right\rangle_{K,H} .
+\]
+\bi{Indeed under the spin law with negative set $X$,
+$|X\triangle B(U)|-|X|=\sum_{i\in B(U)}\sigma_i$.}
+{事实上在负自旋集为 $X$ 的构型上，有 $|X\triangle B(U)|-|X|=\sum_{i\in B(U)}\sigma_i$。}
+
+\begin{proposition}\label{prop:rotation-clifford}
+\bi{Let $c=\sqrt{(1+q)/2}$, $s=\sqrt{(1-q)/2}$ and expand
+in ordered monomials $\gamma_S$ with increasing indices,}
+{取 $c=\sqrt{(1+q)/2}$、$s=\sqrt{(1-q)/2}$，按指标递增的单项式 $\gamma_S$ 展开，}
+\[
+ V_\xi=\prod_{e=(i,j)}^{\longrightarrow}
+     (c+s\xi_e\gamma_i\gamma_j)=\sum_S v_S\gamma_S .
+\]
+\bi{For equal activity, as a polynomial after cancellation,}
+{等活度时，下式约分后为多项式恒等式，}
+\begin{equation}\label{eq:rotation-squares}
+ D_\xi(z)=(1+z)^N\sum_S v_S^2
+                 \left(\frac{1-z}{1+z}\right)^{|S|}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{Each factor is orthogonal with inverse obtained by
+negating $s$. Conjugation sends $\gamma_i$ to
+$q\gamma_i-r\xi_e\gamma_j$ and $\gamma_j$ to
+$r\xi_e\gamma_i+q\gamma_j$, fixing the others. Thus the
+product acts by $O_\xi$ on coefficient columns.
+The monomials are independent since on the vacuum they
+give distinct basis vectors. Orthogonal change of generator
+basis acts on degree $j$ by its $j$th exterior power. Indeed
+distinct new basis generators anticommute, so their product
+equals its antisymmetrization, whose coefficients are minors.
+This preserves the sum of coefficient squares in each degree.}
+{每个因子正交，将 $s$ 变号即得其逆。共轭作用将 $\gamma_i$ 变为 $q\gamma_i-r\xi_e\gamma_j$，将 $\gamma_j$ 变为 $r\xi_e\gamma_i+q\gamma_j$，其余生成元不变。因此乘积在系数列上的作用为 $O_\xi$。各单项式作用于真空得到互异基向量，故线性无关。生成元的正交换基在 $j$ 次部分按第 $j$ 外幂作用，因为互异的新基生成元反对易，其乘积等于反对称化，系数即为子式。这保持各次的系数平方和。}
+
+\bi{In a real orthonormal basis write $O_\xi$ as a product of
+disjoint plane rotations and fixed axes, pairing the even
+number of minus eigenvalues. Build another lift from each
+plane angle $\theta$ with coefficients $\cos(\theta/2)$
+and $\sin(\theta/2)$. The quotient of the lifts is an even
+element commuting with all generators. Conjugation by
+$\gamma_i$ negates precisely the even monomials containing
+$i$, so the quotient is scalar and by orthogonality equals
+$\pm1$. In the plane basis the squared sum factors. Each
+plane contributes}
+{在实正交基中将 $O_\xi$ 写成不交平面旋转及固定轴，负一特征值有偶数个，配成角度为 $\pi$ 的旋转。对各平面角 $\theta$ 用系数 $\cos(\theta/2)$ 和 $\sin(\theta/2)$ 另构造一个提升。两个提升之商是与所有生成元对易的偶元。而以 $\gamma_i$ 共轭使偶次单项式中恰好包含 $i$ 的项变号，故商是标量，由正交性为 $\pm1$。在平面基中平方和分解，每个平面贡献}
+\[
+ (1+z)^2\cos^2(\theta/2)+(1-z)^2\sin^2(\theta/2)
+ =1+2z\cos\theta+z^2 .
+\]
+\bi{Each fixed axis contributes $1+z$. Their product is the
+determinant.}
+{每条固定轴贡献 $1+z$。所有因子之积就是行列式。}
+\end{proof}
+
+\subsection{\bi{Averaging one retained sign}{平均一个保留符号}}
+\bi{Give some edges independent fair signs and fix all
+others positive apart from one retained edge $e$. Let
+$P_\pm$ denote the two means for the sign of $e$ fixed
+to $\pm1$, and $P_0=(P_++P_-)/2$. Define}
+{将部分边的符号独立等概率平均，除一条保留边 $e$ 外，其他未平均边均取正。以 $P_\pm$ 表示 $e$ 的符号固定为 $\pm1$ 时的两个均值，令 $P_0=(P_++P_-)/2$。定义}
+\[
+ d=\frac{P_+-P_-}{P_++P_-},\qquad
+ h=\frac{d}{1+\sqrt{1-d^2}},\qquad L=\log(P_+/P_0)
+\]
+\bi{with the branches at zero chosen to have square root
+one and logarithm zero.}
+{平方根与对数分别取在原点为一和零的分支。}
+
+\begin{lemma}\label{lem:rotation-loss}
+\bi{If $P_+-P_-$ vanishes to order at least $k\ge1$ at
+zero, then in $|z|<1$}
+{若 $P_+-P_-$ 在原点消失到至少 $k\ge1$ 阶，则在 $|z|<1$ 内有}
+\begin{equation}\label{eq:rotation-loss}
+ h=z^k G,\quad |G|\le1,\qquad L=2\log(1+h)-\log(1+h^2).
+\end{equation}
+\bi{Here $G$ is analytic and for $0<z<1$ one has
+$G(z)\ge0$ and $0\le L(z)\le2z^k$.}
+{其中 $G$ 解析，在 $0<z<1$ 时有 $G(z)\ge0$ 且 $0\le L(z)\le2z^k$。}
+\end{lemma}
+\begin{proof}
+\bi{Theorem~\ref{thm:rotation-average} applies to
+$P_0(1+t d)$ for all $-1\le t\le1$. Thus $d$ omits the
+two real rays $|d|\ge1$. Consequently $1-d^2$ avoids the
+nonpositive real axis. The given square root has positive
+real part and $h$ is analytic. It starts at zero and cannot
+reach modulus one since $d(1+h^2)=2h$ would imply
+$d=1/\operatorname{Re} h$ there, with purely imaginary
+$h$ impossible. The maximum principle applied to $h/z^k$
+on circles increasing to one proves the bound. Also
+$1+d=(1+h)^2/(1+h^2)$. By \eqref{eq:rotation-loop},
+$P_+-P_-$ is twice the sum of surviving coefficients
+containing $e$, so $d,h$ are nonnegative on the positive
+interval. Use $\log(1+h)\le h$ there. Other fixed sign
+choices preserve analyticity and the modulus bound, but the
+positivity argument requires nonnegative remaining biases.}
+{对所有 $-1\le t\le1$，定理\ref{thm:rotation-average}适用于 $P_0(1+t d)$。故 $d$ 不取模至少为一的实数，$1-d^2$ 避开非正实轴。所取平方根实部为正，$h$ 解析。它从零出发，不能达到模一，因为在单位圆上 $d(1+h^2)=2h$ 将给出 $d=1/\operatorname{Re}h$，而纯虚的 $h$ 不可能满足此式。在半径趋于一的圆上对 $h/z^k$ 用最大模原理得界。又有 $1+d=(1+h)^2/(1+h^2)$。由式\eqref{eq:rotation-loop}，$P_+-P_-$ 为所有保留下来且含 $e$ 的系数之和的两倍，故 $d,h$ 在正实区间上非负。此时用 $\log(1+h)\le h$ 即可。其他固定符号取法保持解析性和模界，非负性的证明则需其余偏置非负。}
+\end{proof}
+
+\begin{lemma}\label{lem:rotation-order}
+\bi{The least activity degree in \eqref{eq:rotation-loop}
+is at least $|A|/4$. For a simple cycle of length $m$ it
+is exactly $m/2-1$. Suppose all surviving even graphs are
+unions of edges of a rectangular mesh of $b$ by $c$ unit
+faces per cell, possibly with some mesh segments forbidden.
+Every nonempty graph has degree at least $k=b+c-1$ in the
+activity. A full cell has leading coefficient}
+{式\eqref{eq:rotation-loop}中最低活度次数至少为 $|A|/4$。长 $m$ 的简单环恰为 $m/2-1$。设所有保留的偶度图均沿每格含 $b$ 乘 $c$ 个单位方格的矩形网格行走，部分网格边段可禁用。则每个非空图的最低活度次数至少为 $k=b+c-1$。完整单格的首项系数为}
+\begin{equation}\label{eq:rotation-anchor}
+ a_{bc}=r^{2(b+c)}
+ \begin{cases}
+  1&\min(b,c)=1,\\
+  q^{2(b+c-2)}&\min(b,c)>1 .
+ \end{cases}
+\end{equation}
+\bi{If $e$ separates two intact cells, \eqref{eq:rotation-loss}
+has $G(0)=a_{bc}$.}
+{若 $e$ 分隔两个完整单格，则式\eqref{eq:rotation-loss}中 $G(0)=a_{bc}$。}
+\end{lemma}
+\begin{proof}
+\bi{At most $j$ hops occur per layer with $j$ occupied sites.
+For a simple cycle let $i$ be the number of interior sites
+and $f$ the number of interior unit faces. The enclosed disk
+has $i+m$ vertices and $2f+m/2$ edges by counting face sides,
+so Euler's identity gives $f=i+m/2-1$. Each interior vertex
+is marked by exactly one of its four incident faces, and
+no strictly exterior vertex is marked. Thus the cycle has
+$m/2-1$ marks. The constraint on $X$ forces it to contain
+all cycle sites or none. The smaller discrepancy is $m/2-1$
+and is attained uniquely by taking precisely the interior
+sites. For a rectangle this set is empty if the shorter side
+is one, and otherwise its cut has $2(b+c-2)$ edges.}
+{当有 $j$ 个占据点时，每层至多跳跃 $j$ 次。对简单环，设内部格点数为 $i$，内部单位方格数为 $f$。围成的圆盘有 $i+m$ 个顶点，由面边计数有 $2f+m/2$ 条边，故 Euler 公式给出 $f=i+m/2-1$。每个内部顶点恰由四个邻格中的一个标记，严格外部点无标记。因此环上标记数为 $m/2-1$。约束要求 $X$ 包含全部环上点或全不包含。较小的差异数为 $m/2-1$，且仅当 $X$ 恰为内部点集时取到。对矩形，若短边为一则该集合为空，否则其割有 $2(b+c-2)$ 条边。}
+
+\bi{An even graph splits into edge-disjoint simple cycles
+by following edges to the first repeated vertex and removing
+the resulting cycle successively. Each mesh cycle must move
+at least $b$ in both horizontal directions and $c$ in both
+vertical directions. Equality in length $2(b+c)$ requires
+one cell. Two or more cycles give at least $4(b+c)$ hops,
+hence degree at least $b+c$. Only the two adjacent cells
+can then contribute at degree $k$ to the sign difference,
+each with coefficient $2a_{bc}$. At zero $P_++P_-=2$ and
+$h/d\to1/2$, yielding $G(0)=a_{bc}$.}
+{沿边走到第一次重复顶点，删去所得简单环并重复，即将偶度图分解为边不交简单环。每个网格环在水平正反向至少各走 $b$，竖直正反向至少各走 $c$。长度等于 $2(b+c)$ 只可能是单格。两个或更多环至少有 $4(b+c)$ 次跳跃，故次数至少为 $b+c$。于是符号差在第 $k$ 阶只有两个相邻单格可贡献，各为 $2a_{bc}$。在原点 $P_++P_-=2$ 且 $h/d\to1/2$，得到 $G(0)=a_{bc}$。}
+\end{proof}

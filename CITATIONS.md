@@ -326,6 +326,17 @@ See [Bauerschmidt and Webb](https://arxiv.org/pdf/2010.07096#page=10)
 for discussion of infinite-volume inputs. The [pair correction](paper/sections/block_projection.tex)
 uses the critical lattice two-point normalization and GKS.
 
+The [four-layer construction](paper/sections/rotation_filter.tex) takes
+its sign-averaging idea from the [shared-label projection in Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2215-L2221).
+The proof works in exterior algebra. For stability and related
+fermion results see [Borcea and Brändén, Section 8](https://arxiv.org/pdf/0809.3087#page=22)
+and [Rayudu, Misawa, Zhao and Takahashi](https://arxiv.org/abs/2609.23942).
+The [successive averages](paper/sections/rotation_pressure.tex) use a
+specific square-grid order and a separate proof of each closed sign.
+For approximation in the Lee–Yang region compare
+[Liu, Sinclair and Srivastava, Theorem 1.1](https://arxiv.org/pdf/1704.06493#page=3)
+and [Shao and Shi](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2026.114).
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -364,6 +375,8 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [随机正场](paper/sections/dilution.tex)及[独立抽样](paper/sections/sparse_angle.tex)可对照 [Caravenna、Sun 和 Zygouras 的式 (3.34) 及定理 3.14](https://fcaraven.github.io/download/papers/csz-final-rev.pdf#page=25)中的零场最近距离界和随机场尺度极限。这里的标记分布包含硬钉正。夹角沿用[共享标签的 Frobenius 夹角](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2206-L2221)，极限使用 Camia、Jiang 和 Newman 给出的临界磁化振幅及本文证明的边界比较。
 
 [共享符号](paper/sections/shared_sign_codes.tex)的奇偶校验背景见 Ermon 等。[双层比较](paper/sections/plasma.tex)的平面玻色化及有界域结果分别参见 Dubédat 与 Junnila 等。这里用圆盘矩与切换估计确定平面归一化，用 Duminil-Copin、Hongler 和 Nolin 的推论 17 处理体积极限。[点对修正](paper/sections/block_projection.tex)用临界两点归一化和 GKS。套用 Šamaj 与 Travěnec 公式的估值取决于中性方盒压强的认同，无限体积输入的讨论见 Bauerschmidt 与 Webb。
+
+[四层实旋转](paper/sections/rotation_filter.tex)的符号平均思路来自算术张量几何的共享标签投影。外幂计算、偏置稳定性和方格闭路符号均在文中证明。一般稳定性与费米子结果见 Borcea 和 Brändén 及 Rayudu 等。[逐次平均符号](paper/sections/rotation_pressure.tex)所需的局部数据仍随阶数增长。李–杨区域的近似算法可对照 Liu、Sinclair 和 Srivastava 及 Shao 和 Shi。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

@@ -186,6 +186,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   strictly improve the resulting magnetic amplitude inequality.
   The [calculation](paper/appendices/sign_codes.tex) separates the
   conditional plasma estimate from rational lattice bounds.
+- [Real rotations on the edges](paper/sections/rotation_filter.tex)
+  give a determinant average. Its sign coefficients count closed
+  histories with positive weights. [Successive sign averages](paper/sections/rotation_pressure.tex)
+  express pressure and magnetization through an integral and corrections
+  at growing length scales. The [finite calculation](paper/appendices/rotations.tex)
+  includes an exact comparison of three ways to compute the determinant
+  coefficients and pressure intervals with rational endpoints.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -401,6 +408,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [随机正场](paper/sections/dilution.tex)包括软场和硬钉正，临界比较给出逐个样本归一化后的损失首项。[独立抽样外场位置](paper/sections/sparse_angle.tex)给出临界尺度下两个输出的共同涨落及稀疏预算下的最优余弦平方。[有限核验](paper/appendices/thinning.tex)区分环面平均和全平面局部场。
 
 [共享外场符号](paper/sections/shared_sign_codes.tex)给出压强和相对方差的两个阈值。[中性气体](paper/sections/plasma.tex)确定临界双层的弱耦合极限。[点对约束](paper/sections/block_projection.tex)严格改进由此得到的磁化振幅不等式。[计算附录](paper/appendices/sign_codes.tex)将依赖场论公式的估值与晶格有理界分列。
+
+[格边上的实旋转](paper/sections/rotation_filter.tex)将配分函数写成行列式平均，符号展开的系数由闭合轨迹正权计数给出。[逐次平均符号](paper/sections/rotation_pressure.tex)将压强和磁化表示为积分和各个长度尺度上的修正。[复算附录](paper/appendices/rotations.tex)逐项核对了三种算法，并给出有理端点的压强区间。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

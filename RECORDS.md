@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 158 |
+| Derivation in manuscript / 已收入推导 | 160 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 134 |
+| Pending treatment / 待整理 | 132 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -44,8 +44,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 019 | 共享外场符号后的压强转折与方差界 | Derivation in manuscript / 已收入推导 | [eq:bilayer-pressure](paper/sections/shared_sign_codes.tex#L16) [thm:code-window](paper/sections/shared_sign_codes.tex#L48) [eq:code-variance](paper/sections/shared_sign_codes.tex#L77) [prop:code-entropy](paper/sections/shared_sign_codes.tex#L138) [app:sign-codes](paper/appendices/sign_codes.tex#L1) Linear field signs, the finite-volume crossover, and a second-moment threshold after removing the empty source. / 线性共享场符号、有限体积转折窗口及单列空源后的二阶矩阈值。 |
 | 020 | 双层临界压强与中性库仑气体给出的磁化振幅界 | Derivation in manuscript / 已收入推导 | [thm:plasma](paper/sections/plasma.tex#L21) [lem:plane-spin-limit](paper/sections/plasma.tex#L40) [lem:gas-box](paper/sections/plasma.tex#L107) [lem:gas-circuit](paper/sections/plasma.tex#L172) [cor:gas-overlap](paper/sections/plasma.tex#L326) [eq:gas-hypothesis](paper/sections/plasma.tex#L352) [app:sign-codes](paper/appendices/sign_codes.tex#L1) Neutral gas limit in thermodynamic order, amplitude inequality and a separate conditional plasma formula. / 热力学极限在先的中性气体极限、振幅不等式及另列的条件性等离子体公式。 |
 | 021 | 成对插入的局部约束使压强的夹角界严格收紧 | Derivation in manuscript / 已收入推导 | [prop:block-projection](paper/sections/block_projection.tex#L16) [cor:block-bond](paper/sections/block_projection.tex#L86) [thm:block-critical](paper/sections/block_projection.tex#L130) [eq:block-limit](paper/sections/block_projection.tex#L196) [app:sign-codes](paper/appendices/sign_codes.tex#L1) Conditional block projection, explicit dimer bound, strict critical improvement and its dependence on the gas pressure. / 条件分块投影、显式二聚体界、临界振幅界的严格改进及其对气体压强的依赖。 |
-| 022 | 用四层实旋转实现外场配分函数，逐条消去共享符号 | Pending treatment / 待整理 |   |
-| 023 | 均匀非零场压强的旋转积分与逐尺度修正 | Pending treatment / 待整理 |   |
+| 022 | 用四层实旋转实现外场配分函数，逐条消去共享符号 | Derivation in manuscript / 已收入推导 | [thm:rotation-average](paper/sections/rotation_filter.tex#L32) [lem:two-port](paper/sections/rotation_filter.tex#L49) [thm:rotation-loop](paper/sections/rotation_filter.tex#L133) [prop:rotation-clifford](paper/sections/rotation_filter.tex#L243) [lem:rotation-loss](paper/sections/rotation_filter.tex#L306) [lem:rotation-order](paper/sections/rotation_filter.tex#L336) [app:rotations](paper/appendices/rotations.tex#L1) Four-layer sign average, biased stability, positive closed histories, Clifford squares and leading orders. / 四层符号平均、偏置稳定性、闭合轨迹正性、Clifford 平方及首项次数。 |
+| 023 | 均匀非零场压强的旋转积分与逐尺度修正 | Derivation in manuscript / 已收入推导 | [thm:rotation-pressure](paper/sections/rotation_pressure.tex#L18) [lem:rotation-integral](paper/sections/rotation_pressure.tex#L44) [lem:rotation-local](paper/sections/rotation_pressure.tex#L170) [prop:rotation-schur](paper/sections/rotation_pressure.tex#L261) [app:rotations](paper/appendices/rotations.tex#L1) Dyadic pressure and magnetization formulas, finite local coefficients and rational enclosures with both tails. / 逐尺度压强及磁化公式、有限局部系数和计入两类余项的有理区间。 |
 | 024 | 一般外场的独立链展开、局部最优性与首次绕行项 | Pending treatment / 待整理 |   |
 | 025 | 一般非零外场的二维旋转积分级数 | Pending treatment / 待整理 |   |
 | 026 | 错位长方形的跨块展开与三块共享投影 | Pending treatment / 待整理 |   |

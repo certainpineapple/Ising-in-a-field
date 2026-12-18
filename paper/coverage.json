@@ -226,6 +226,30 @@
     ],
     "scope": "Conditional block projection, explicit dimer bound, strict critical improvement and its dependence on the gas pressure. / 条件分块投影、显式二聚体界、临界振幅界的严格改进及其对气体压强的依赖。"
   },
+  "22": {
+    "state": "integrated",
+    "targets": [
+      "thm:rotation-average",
+      "lem:two-port",
+      "thm:rotation-loop",
+      "prop:rotation-clifford",
+      "lem:rotation-loss",
+      "lem:rotation-order",
+      "app:rotations"
+    ],
+    "scope": "Four-layer sign average, biased stability, positive closed histories, Clifford squares and leading orders. / 四层符号平均、偏置稳定性、闭合轨迹正性、Clifford 平方及首项次数。"
+  },
+  "23": {
+    "state": "integrated",
+    "targets": [
+      "thm:rotation-pressure",
+      "lem:rotation-integral",
+      "lem:rotation-local",
+      "prop:rotation-schur",
+      "app:rotations"
+    ],
+    "scope": "Dyadic pressure and magnetization formulas, finite local coefficients and rational enclosures with both tails. / 逐尺度压强及磁化公式、有限局部系数和计入两类余项的有理区间。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

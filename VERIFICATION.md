@@ -1440,6 +1440,38 @@ the projection gain. Entries using the soliton mass require the
 [additional plasma hypothesis](DEPENDENCIES.md). The default command
 checks all stored fields for equality. Use `--write` to regenerate.
 
+## Four layers of rotations
+
+```sh
+python scripts/test_rotation_filter.py
+python scripts/rotation_filter.py
+python scripts/rotation_bounds.py
+python scripts/local_rotations.py
+python scripts/check_rotations.py
+```
+
+Three tests passed. Six free boxes, including two one-dimensional
+cases, were checked at unequal site activities to absolute error below
+1e-10 in the sign expansion. For a three-by-two box the test formed
+all 128 rotation products, then averaged their characteristic
+polynomials under three product laws. The computed root moduli
+agreed with one to relative tolerance 1e-10. The third test compared
+the first four logarithmic derivatives with an independent six-by-six
+torus enumeration, checked all leading Schur parameters and compared
+the numerical enclosures with the width-ten strip interval.
+
+The [report](output/checks/rotations.json) records 64 polynomials
+at q = 1/2 on a free four-by-three box. The integer determinant and
+Clifford calculations agree on every sign representative. The
+Fourier transform agrees with all 832 rational coefficients from
+the spin enumeration. [Pressure enclosures](paper/appendices/rotations.tex)
+use 120 terms for the baseline integral, nine scales, Schur data
+through orders one to four, and outward rounding. Each of three
+activities gave nested intervals. The default command compares the
+full report exactly. Use `--write` to regenerate. The width-twelve
+cylinder and floating-point quadrature in the example programs serve
+as numerical comparisons only.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1708,6 +1740,11 @@ four dilution and sampling tests, both examples and the thinning report.
 Both editions shared 1425 labels and 99 references. The 442 English and
 424 Chinese pages rendered identically to the committed copies.
 
+A separate clone at `7cd3b86` passed both builds, the concordance,
+four sign and block tests, both examples and the full sign report.
+Both editions shared 1460 labels and 105 references. All 453 English
+and 435 Chinese pages rendered identically to the committed copies.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1953,5 +1990,9 @@ mathematical correctness of a proof.
 独立检出 `8f81bae` 后，双语编译、对照表、稀释与抽样的四项测试、两份示例和稀释报告复算通过。两版 1425 个标签、99 条文献相符。英文 442 页和中文 424 页逐页渲染一致。
 
 [共享符号与分块投影](paper/appendices/sign_codes.tex)的四项测试通过。三组参数分别取一行和两行矩阵，用 1e-11 相对容差比较均值和方差，每种设置另取七个矩阵直接求和，用 1e-11 绝对容差比较。其余测试核对双层求和、块内条件约束与径向积分。[复算报告](output/checks/sign_codes.json)按整数枚举六点上的 4096 个两行矩阵，三个数组与浮点计算的差均在 1e-12 内。单键上界和宽十条带用有理区间，孤子质量相关数值依赖[另加的假设](DEPENDENCIES.md)。
+
+独立检出 `7cd3b86` 后，双语编译、对照表、四项符号和分块测试、两个示例及完整报告复算通过。两版 1460 个标签、105 条文献相符。英文 453 页和中文 435 页逐页渲染一致。
+
+[四层旋转](paper/appendices/rotations.tex)的三项测试通过。测试涵盖六个非均匀场自由盒、三种偏置下的单位圆零点数值、六乘六环面四阶系数、首个 Schur 参数和条带区间比较。[复算报告](output/checks/rotations.json)对四乘三自由盒的 64 个符号代表核对了整数行列式与 Clifford 平方，并将变换后的 832 个有理系数与自旋枚举逐项比较。压强界使用基准积分的 120 项、九个尺度和一至四阶局部数据，三个活度下的区间均逐阶嵌套。宽十二圆柱和浮点积分仅作数值对照。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
