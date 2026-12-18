@@ -1,0 +1,336 @@
+\section{\bi{Independent sampling of field positions}{外场位置的独立抽样}}\label{sec:sparse-angle}
+\bi{In the symmetric zero-field plane state put $v=\tanh H\in(0,1)$,
+$I=Q_R\setminus\{0\}$, $n=|I|$ with $R\ge1$. Define}
+{在全平面对称零场态上取 $v=\tanh H\in(0,1)$、$I=Q_R\setminus\{0\}$、$n=|I|$，其中 $R\ge1$。定义}
+\[
+ D=\left\langle\prod_{x\in Q_R}(1+v\sigma_x)\right\rangle_0,
+ \qquad
+ Y=\left\langle\sigma_0\prod_{x\in Q_R}(1+v\sigma_x)\right\rangle_0 .
+\]
+\bi{Thus $Y/D$ is the origin magnetization and the log normalizer of
+the local exponential tilt is $\log D+(n+1)\log\cosh H$.
+Keep the center factor and replace $v$ on $I$ by $vW_x$,
+where $W_x$ are independent real square-integrable weights
+of mean one. Denote the resulting outputs by $\widehat D,\widehat Y$.
+Both are unbiased by independence. For $T=D,Y$ put}
+{于是 $Y/D$ 为原点磁化，局部指数加权的对数归一化因子为 $\log D+(n+1)\log\cosh H$。保留中心因子，在 $I$ 上将 $v$ 换成 $vW_x$，其中 $W_x$ 为独立、实值、平方可积且均值为一的权重。记所得输出为 $\widehat D,\widehat Y$。由独立性二者均无偏。对 $T=D,Y$ 置}
+\[
+ \gamma_T^2=\frac{T^2}{\E\widehat T^2},\qquad
+ \gamma_T^{-2}-1=\Var(\widehat T/T).
+\]
+\bi{This is the squared cosine with the constant one in
+$L^2$. For finite sampling it is the Euclidean squared cosine
+after multiplying entries by the square roots of their
+probabilities. The choice follows the Frobenius cosine used
+for shared labels in \cite{ATG}. We derive the constants
+below from spin correlations and the geometry of sampled sites.}
+{这是 $L^2$ 中与常数一的夹角余弦平方。有限抽样时，把各分量乘以相应概率的平方根，即为欧氏夹角的余弦平方。此量的选择来自文献\cite{ATG}处理共享标签时的 Frobenius 夹角。以下常数由自旋关联和抽样点的几何分布导出。}
+
+\bi{For uniform Bernoulli sampling take $W_x=\xi_x/t$,
+$\Pr(\xi_x=1)=t$, $\Pr(\xi_x=0)=1-t$ with $0<t\le1$.
+At $t=v$ retained spins are pinned positive. For $t<v$ a
+retained factor is negative on a negative spin. Its source
+expansion still has nonnegative terms, but it has no real
+magnetic field interpretation.}
+{均匀伯努利抽样取 $W_x=\xi_x/t$，其中 $\Pr(\xi_x=1)=t$、$\Pr(\xi_x=0)=1-t$、$0<t\le1$。当 $t=v$ 时保留点钉正。当 $t<v$ 时，保留因子在负自旋上为负。它的源展开仍由非负项组成，但没有实磁场解释。}
+
+\begin{theorem}\label{thm:sparse-angle}
+\bi{At $K_c$ set}
+{在 $K_c$ 置}
+\[
+ \delta=v^{8/15},\qquad \alpha=\delta^2,\qquad
+ V=n\alpha,\qquad\theta=n\alpha^2(t^{-1}-1).
+\]
+\begin{enumerate}
+\item \bi{For uniform Bernoulli sampling, $V$ sufficiently
+large, $v$ sufficiently small and $\theta$ bounded, both
+$\gamma_T^{-2}$ are bounded uniformly in $v,R$.}
+{采用均匀伯努利抽样，若 $V$ 充分大、$v$ 充分小且 $\theta$ 有界，则两个 $\gamma_T^{-2}$ 关于 $v,R$ 一致有界。}
+\item \bi{If $v\downarrow0$, $V\to\infty$ and
+$\theta\to\theta_0<\infty$, uniform Bernoulli sampling gives}
+{若 $v\downarrow0$、$V\to\infty$ 且 $\theta\to\theta_0<\infty$，均匀伯努利抽样给出}
+\begin{equation}\label{eq:sparse-limit}
+ \gamma_T^2\to e^{-B_*^2\theta_0},\quad
+ \frac{\widehat Y}Y-\frac{\widehat D}D\xrightarrow{L^2}0,\qquad
+ \frac{\widehat Y}{\widehat D\,v^{1/15}}
+                   \xrightarrow{\ \Pr\ } B_* .
+\end{equation}
+\item \bi{If also $t\to0$, every family of independent weights
+as above with $\sum_{x\in I}\Pr(W_x\ne0)\le nt$ satisfies
+$\limsup\gamma_T^2\le e^{-B_*^2\theta_0}$.
+If instead $V^2/(nt)\to\infty$ as $v\downarrow0$,
+$V\to\infty$, $t\to0$, both squared cosines tend to zero
+under the same budget.}
+{若还有 $t\to0$，对满足 $\sum_{x\in I}\Pr(W_x\ne0)\le nt$ 的任意上述独立权重族，均有 $\limsup\gamma_T^2\le e^{-B_*^2\theta_0}$。若 $v\downarrow0$、$V\to\infty$、$t\to0$ 时改为 $V^2/(nt)\to\infty$，则在同一预算约束下两个余弦平方均趋零。}
+\end{enumerate}
+\end{theorem}
+
+\subsection{\bi{Orthogonal expansion and nearby sites}{正交展开与邻近点}}
+\bi{For $T=D,Y$ let $O=1,\sigma_0$ respectively. Expanding
+the product defines a probability on $S\subseteq Q_R$ with
+weights $v^{|S|}\langle O\sigma_S\rangle_0/T$, nonnegative by
+GKS. For $A\subseteq I$ let $p_T(A)$ be the probability
+$A\subseteq S$. Expand each $W_x$ as $1+(W_x-1)$.
+Grouping by the centered factors and using independence gives}
+{对 $T=D,Y$ 分别取 $O=1,\sigma_0$。展开乘积，得到 $S\subseteq Q_R$ 上权重为 $v^{|S|}\langle O\sigma_S\rangle_0/T$ 的概率，由 GKS 非负。对 $A\subseteq I$，记 $A\subseteq S$ 的概率为 $p_T(A)$。将各 $W_x$ 写成 $1+(W_x-1)$，按中心化因子分组并利用独立性得}
+\begin{align}
+ \widehat T/T&=\sum_{A\subseteq I}p_T(A)\prod_{x\in A}(W_x-1),
+ \notag\\
+ \gamma_T^{-2}&=\sum_{A\subseteq I}p_T(A)^2
+                       \prod_{x\in A}\Var W_x .
+ \label{eq:sparse-orthogonal}
+\end{align}
+\bi{Indeed distinct sets have a centered factor occurring once.
+Let $D_{-A}$ omit the factors at $A$, and
+$\langle\cdot\rangle_{-A}$ be the resulting normalized state.
+Summing over the unrestricted factors gives}
+{因为不同集合之间总有只出现一次的中心化因子。令 $D_{-A}$ 略去 $A$ 处的因子，$\langle\cdot\rangle_{-A}$ 为对应归一化态。对其余因子求和得}
+\begin{equation}\label{eq:sparse-contain}
+ p_T(A)=v^{|A|}\frac{D_{-A}}D
+    \frac{\langle O\sigma_A\rangle_{-A}}{\langle O\rangle_{-\varnothing}},
+ \qquad
+ (1+v)^{-|A|}\le D_{-A}/D\le1.
+\end{equation}
+\bi{Each restored factor multiplies the normalizer by a number
+between one and $1+v$ by GKS.}
+{由 GKS，每个补回的因子使归一化量乘以介于一和 $1+v$ 的数。}
+
+\begin{lemma}\label{lem:sparse-nearest}
+\bi{In the range of part one of Theorem~\ref{thm:sparse-angle}
+and for $0\le k\le n$,}
+{在定理\ref{thm:sparse-angle}第一项的范围内，对 $0\le k\le n$ 有}
+\begin{equation}\label{eq:sparse-sum}
+ \sum_{|A|=k}\left(\frac{p_T(A)}{\alpha^k}\right)^2
+ \le\frac{n^k C^{k+1}(k+1)}{k!}
+     \left[1+\left(\frac{k+1}V\right)^{1/4}\right]^{k+1}.
+\end{equation}
+\bi{As $v\downarrow0$ and $V\to\infty$, for each fixed $k$,}
+{当 $v\downarrow0$ 且 $V\to\infty$，对每个固定 $k$，}
+\begin{equation}\label{eq:sparse-typical}
+ \binom nk^{-1}\sum_{|A|=k}
+       \left(\frac{p_T(A)}{\alpha^k}-B_*^k\right)^2\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Take $B=A$ for the denominator and $B=A\cup\{0\}$ for
+the numerator. For $x\in B$ write $d_x$ for the minimum
+maximum-norm distance to another site of $B$, infinite for a
+singleton. The nearest-distance argument is related to the
+zero-field estimate in \cite[(3.34)]{CSZ}. For $|B|\ge2$
+put a square of radius $\lfloor d_x/4\rfloor$ around each
+site with $d_x\ge4$. The radii for any two such sites sum to
+at most half their distance, so the squares are disjoint and
+nonadjacent. The other marked sites lie outside these squares.
+Condition on the complement. The square interiors are independent,
+and each center mean in modulus is bounded by the plus-boundary
+mean at uniform field $H$, by monotonicity and spin reversal.
+This is at most $m(v)+C d_x^{-1/8}$ by \eqref{eq:screen}.
+For $d_x<4$ enlarge $C$ and use one. For a singleton use
+GKS to increase to the uniform field.}
+{分母取 $B=A$，分子取 $B=A\cup\{0\}$。对 $x\in B$，以 $d_x$ 记到 $B$ 中其他点的最近最大范数距离，单点时取无穷。最近距离论证与文献\cite[式 (3.34)]{CSZ}的零场估计相关。若 $|B|\ge2$，对每个 $d_x\ge4$ 的点放置半径 $\lfloor d_x/4\rfloor$ 的方盒。任两点的半径之和至多为点距的一半，故方盒不交也不相邻。其余标记点均在方盒外。给定补集后，各方盒内部独立。由单调性和自旋翻转，各中心均值的绝对值至多为均匀场 $H$ 的正边界均值，后者由式\eqref{eq:screen}至多为 $m(v)+C d_x^{-1/8}$。当 $d_x<4$，增大 $C$ 后用上界一。单点时用 GKS 将场升至均匀场。}
+
+\bi{By \eqref{eq:critical-input},
+$m(v)\sim B_*\delta^{1/8}$. Also $Y/D\ge m(v)-P_R\ge c\delta^{1/8}$
+for $V$ large because $R\delta\asymp\sqrt V$.
+Since $v\delta^{1/8}=\alpha$, \eqref{eq:sparse-contain} yields}
+{由式\eqref{eq:critical-input}有 $m(v)\sim B_*\delta^{1/8}$。又因 $R\delta\asymp\sqrt V$，$V$ 足够大时 $Y/D\ge m(v)-P_R\ge c\delta^{1/8}$。由 $v\delta^{1/8}=\alpha$ 和式\eqref{eq:sparse-contain}得到}
+\begin{equation}\label{eq:sparse-nearest}
+ \left(p_T(A)/\alpha^k\right)^2\le C^{k+1}
+     \prod_{x\in B}\big(1+(\delta d_x)^{-1/4}\big).
+\end{equation}
+
+\bi{Here is a counting bound for $h(s)=1+(\delta s)^{-\beta}$
+with $0<\beta<1$, $h(\infty)=1$. Order $j$ distinct points
+uniformly at random and let $r_i$ be the distance from point
+$i$ to the previous points, $r_1=\infty$. A specified nearest
+neighbor precedes any given point with probability $1/2$.
+On that event the corresponding $r_i$ equals $d_x$, and
+$\log h\ge0$ always. Summing expectations and applying Jensen
+to the exponential yields}
+{以下对 $h(s)=1+(\delta s)^{-\beta}$、$0<\beta<1$、$h(\infty)=1$ 计数。将 $j$ 个互异点均匀随机排序，以 $r_i$ 记第 $i$ 点到此前各点的距离，$r_1=\infty$。每点预先指定的最近邻以 $1/2$ 的概率排在它之前。此时相应 $r_i$ 等于 $d_x$，而 $\log h$ 总非负。对期望求和，再对指数函数用 Jensen 不等式，得}
+\[
+ \prod_x h(d_x)\le \E_{\rm order}\prod_{i=1}^j h(r_i)^2 .
+\]
+\bi{The singleton case holds directly. In an $n'$-site region,
+given the first $i-1$ points, the number of remaining choices
+with $r_i\le s$ is at most $\min(n',Ci s^2)$ for $s\ge1$.
+Thus summing $r_i^{-2\beta}$ over these choices costs at most}
+{单点情形直接成立。在 $n'$ 点区域内给定前 $i-1$ 个点，满足 $r_i\le s$ 的剩余选取至多有 $\min(n',Ci s^2)$ 个，其中 $s\ge1$。因此对所有剩余选取求和 $r_i^{-2\beta}$，结果至多为}
+\[
+ 2\beta\int_1^\infty\min(n',Ci s^2)s^{-2\beta-1}\dd s
+       \le C_\beta n'(i/n')^\beta ,
+\]
+\bi{by splitting at $\sqrt{n'/i}$. Since
+$h(r_i)^2\le2+2\delta^{-2\beta}r_i^{-2\beta}$, sum the ordered
+tuples from the last point back to the first and divide by $j!$.
+The sum of the products over $j$-sets is at most}
+{末步在 $\sqrt{n'/i}$ 分段。由 $h(r_i)^2\le2+2\delta^{-2\beta}r_i^{-2\beta}$，对有序元组从末点向前依次求和，再除以 $j!$。所有 $j$ 元集合上的乘积之和至多为}
+\[
+ \frac{(C_\beta n')^j}{j!}
+        \left[1+\left(\frac{j}{n'\alpha}\right)^\beta\right]^j .
+\]
+\bi{When one of the $j$ points is fixed at zero, translate the
+entire set by each element of $Q_R$. The translated sets lie
+in $Q_{2R}$ and have at most $j$ preimages since choosing the
+image of zero recovers the shift. Thus multiply the bound for
+$Q_{2R}$ by $j/|Q_R|$. Taking $j=k$ or $k+1$,
+$n'\asymp n$ and $\beta=1/4$ gives \eqref{eq:sparse-sum}.
+For fourth moments square \eqref{eq:sparse-nearest} and use
+$(1+s^{-1/4})^2\le2(1+s^{-1/2})$. The same argument with
+$\beta=1/2$ bounds the fourth moment uniformly for each fixed
+$k$ under uniform sampling of a $k$-set.}
+{当 $j$ 个点中一点固定在零点时，用 $Q_R$ 中每一点作位移平移整个集合。所得集合均落入 $Q_{2R}$，每个集合至多有 $j$ 个原像，因为选定零点的像就可恢复位移。因此将 $Q_{2R}$ 的界乘以 $j/|Q_R|$。取 $j=k$ 或 $k+1$、$n'\asymp n$ 和 $\beta=1/4$，得式\eqref{eq:sparse-sum}。求四阶矩时对式\eqref{eq:sparse-nearest}平方，使用 $(1+s^{-1/4})^2\le2(1+s^{-1/2})$。同一论证取 $\beta=1/2$，即得对每个固定 $k$，均匀抽取 $k$ 元集合时的四阶矩一致有界。}
+
+\bi{For a uniform fixed-size sample from $I$, all mutual
+distances, distances to zero and distances to the outer boundary
+multiplied by $\delta$ tend to infinity in probability as
+$V\to\infty$. Indeed the fractions within $b/\delta$ of a given
+point and within the boundary strip are $O(b^2/V)$ and
+$O(b/\sqrt V)$ respectively for fixed $b>0$ and small $v$.
+Thus the preceding conditional upper bounds on the product
+are $m(v)^{|B|}(1+o(1))$ in probability. For a lower bound
+GKS gives}
+{从 $I$ 均匀无放回抽取固定个数的点，当 $V\to\infty$ 时，所有点间距离、到零点和外边界的距离乘以 $\delta$ 后均依概率趋于无穷。事实上固定 $b>0$，当 $v$ 足够小时，距指定点以及距边界不超过 $b/\delta$ 的点所占比例分别为 $O(b^2/V)$ 和 $O(b/\sqrt V)$。因此前述条件均值乘积的上界依概率为 $m(v)^{|B|}(1+o(1))$。下界由 GKS 得}
+\[
+ \langle\sigma_B\rangle_{-A}\ge\prod_{x\in B}
+                                  \langle\sigma_x\rangle_{-A}.
+\]
+\bi{With the whole square tilted the mean at a site of
+boundary distance $d$ lies within $P_{\max(0,d-1)}$ of $m(v)$
+by \eqref{eq:screen} in a centered square. Omitting $k$ fields
+changes it by at most $kH=o(m(v))$, since each response is at
+most one. In particular $Y/D\sim m(v)$ and
+\eqref{eq:sparse-contain} gives $p_T(A)/\alpha^k\to B_*^k$
+in probability. The fourth moment bound gives uniform
+integrability of the squared errors by Cauchy--Schwarz and
+proves \eqref{eq:sparse-typical}.}
+{整盒加场时，对边界距离为 $d$ 的点用以该点为中心的方盒和式\eqref{eq:screen}，其均值与 $m(v)$ 相差至多 $P_{\max(0,d-1)}$。去掉 $k$ 个场使均值改变至多 $kH=o(m(v))$，因为各项响应至多为一。特别地 $Y/D\sim m(v)$。式\eqref{eq:sparse-contain}给出 $p_T(A)/\alpha^k\to B_*^k$ 依概率成立。由四阶矩界和 Cauchy--Schwarz 不等式，误差平方一致可积，故得式\eqref{eq:sparse-typical}。}
+\end{proof}
+
+\subsection{\bi{The common fluctuation and the budget bound}{共同涨落与抽样预算界}}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:sparse-angle}}{定理\ref{thm:sparse-angle}的证明}]
+\bi{For uniform sampling $\Var W_x=t^{-1}-1$. Multiply
+\eqref{eq:sparse-sum} by $\alpha^{2k}(t^{-1}-1)^k$.
+On the right $n^k$ becomes $\theta^k$. For bounded $\theta$
+and $V\ge1$ the resulting majorant is summable uniformly in
+$n$, since $k!\ge(k/\mathrm e)^k$ and the additional growth is
+at most $2^{k+1}(k+1)^{(k+1)/4}$ apart from exponential and
+linear factors. This proves part one. For part two define}
+{均匀抽样时 $\Var W_x=t^{-1}-1$。将式\eqref{eq:sparse-sum}乘以 $\alpha^{2k}(t^{-1}-1)^k$，右边的 $n^k$ 换成 $\theta^k$。若 $\theta$ 有界、$V\ge1$，所得控制列关于 $n$ 一致可和，因为 $k!\ge(k/\mathrm e)^k$，除指数和线性因子外，额外增长至多为 $2^{k+1}(k+1)^{(k+1)/4}$。这证明第一项。为证第二项，定义}
+\[
+ L_n=\prod_{x\in I}\big(1+B_*\alpha(W_x-1)\big).
+\]
+\bi{In the orthogonal expansion of $\widehat T/T-L_n$ the
+coefficient for set $A$ of size $k$ is
+$p_T(A)-(B_*\alpha)^k$. Its fixed-order sum of squared norms
+tends to zero by \eqref{eq:sparse-typical}, since
+$\binom nk(\theta/n)^k\le\theta^k/k!$.
+For $L_n$ the tail is controlled by the exponential series
+with parameter $B_*^2\theta$. Together with the preceding
+majorant this gives}
+{在 $\widehat T/T-L_n$ 的正交展开中，大小为 $k$ 的集合 $A$ 的系数为 $p_T(A)-(B_*\alpha)^k$。由式\eqref{eq:sparse-typical}，各固定阶的范数平方和趋零，因为 $\binom nk(\theta/n)^k\le\theta^k/k!$。对 $L_n$ 的尾和用参数 $B_*^2\theta$ 的指数级数控制。结合上述一致控制列得到}
+\[
+ \E(\widehat T/T-L_n)^2\to0,\qquad
+ \E L_n^2=(1+B_*^2\theta/n)^n\to e^{B_*^2\theta_0}.
+\]
+\bi{This proves the cosine limit and cancellation in $L^2$.
+To divide the outputs, put $X_x=B_*\alpha(W_x-1)$.
+They are independent and centered, their total variance is
+$B_*^2\theta$, and
+$|X_x|\le b_n:=B_*(\alpha+\theta/V)\to0$.
+For fixed real $s$, Taylor expansion gives}
+{这证明余弦极限及 $L^2$ 中的抵消。为处理比值，置 $X_x=B_*\alpha(W_x-1)$。它们独立且中心化，总方差为 $B_*^2\theta$，并满足 $|X_x|\le b_n:=B_*(\alpha+\theta/V)\to0$。固定实数 $s$，由 Taylor 展开有}
+\[
+ \E e^{\ii s X_x}=1-\tfrac12 s^2\E X_x^2
+                         +O_s(b_n\E X_x^2).
+\]
+\bi{Multiplying these factors gives the characteristic
+function limit $\exp(-s^2B_*^2\theta_0/2)$ since the sum
+of squared deviations from one tends to zero.
+Also $\Var(\sum_x X_x^2)\le b_n^2 B_*^2\theta\to0$.
+For large $n$, $1+X_x>0$ and the total remainder after the
+quadratic term in $\log L_n$ is at most $C b_n\sum_x X_x^2$.
+Consequently for a standard normal $G$,}
+{各项与一的偏差平方和趋零，故相乘得到特征函数极限 $\exp(-s^2B_*^2\theta_0/2)$。又有 $\Var(\sum_x X_x^2)\le b_n^2 B_*^2\theta\to0$。当 $n$ 大时，$1+X_x>0$，且 $\log L_n$ 的二次项以后总余项绝对值至多为 $C b_n\sum_x X_x^2$。因此对标准正态变量 $G$ 有}
+\[
+ L_n\ \Longrightarrow\
+       \exp\big(B_*\sqrt{\theta_0}\,G-B_*^2\theta_0/2\big).
+\]
+\bi{The limit is positive almost surely. The probability
+that $\widehat D/D$ is smaller than a positive threshold
+can thus be made arbitrarily small in upper limit by sending
+the threshold to zero. Dividing the difference by $\widehat D/D$
+now gives convergence to zero in probability. Use
+$Y/D\sim B_*v^{1/15}$ for the last claim of part two.}
+{极限几乎处处为正。因此令正阈值降至零，可使 $\widehat D/D$ 低于该值的概率上极限任意小。于是用 $\widehat D/D$ 除上述差值，所得量依概率趋零。再用 $Y/D\sim B_*v^{1/15}$ 得到第二项的最后一个结论。}
+
+\bi{For arbitrary independent weights set
+$t_x=\Pr(W_x\ne0)>0$. Cauchy--Schwarz gives
+$1=(\E W_x)^2\le t_x\E W_x^2$, so
+$\Var W_x\ge(1-t_x)/t_x$. Applying Cauchy--Schwarz again,
+the contribution of order $k$ to \eqref{eq:sparse-orthogonal}
+is at least}
+{对任意独立权重置 $t_x=\Pr(W_x\ne0)>0$。由 Cauchy--Schwarz 不等式，$1=(\E W_x)^2\le t_x\E W_x^2$，故 $\Var W_x\ge(1-t_x)/t_x$。再用一次 Cauchy--Schwarz 不等式，式\eqref{eq:sparse-orthogonal}的第 $k$ 阶贡献至少为}
+\[
+ \frac{\left(\sum_{|A|=k}p_T(A)\prod_{x\in A}\sqrt{1-t_x}\right)^2}
+      {\sum_{|A|=k}\prod_{x\in A} t_x}.
+\]
+\bi{The denominator is at most $(nt)^k/k!$ by expansion.
+For a uniform $k$-set the expected sum of its $t_x$ is at
+most $kt$. The product of square roots differs from one
+by at most this sum and at most one. It therefore converges
+to one in $L^2$ as $t\to0$. By \eqref{eq:sparse-typical}
+the unsquared numerator is asymptotic to
+$\binom nk\alpha^k B_*^k$ for each fixed $k$.
+Thus the lower limit is at least $(B_*^2\theta_0)^k/k!$
+since $V^2/(nt)=\theta/(1-t)$. Sum first to a finite order
+and then send that order to infinity. This proves the budget
+bound. When $V^2/(nt)$ diverges the first order alone diverges.}
+{展开可知分母至多为 $(nt)^k/k!$。对均匀 $k$ 元集合，其中各 $t_x$ 之和的期望至多为 $kt$。根式乘积与一的差绝对值至多为该和，也至多为一，故当 $t\to0$ 时乘积在 $L^2$ 中趋于一。由式\eqref{eq:sparse-typical}，每个固定 $k$ 对应的分子在平方前等价于 $\binom nk\alpha^k B_*^k$。由于 $V^2/(nt)=\theta/(1-t)$，商的下极限至少为 $(B_*^2\theta_0)^k/k!$。先加至有限阶再令阶数趋于无穷，得到预算界。当 $V^2/(nt)$ 发散时仅一阶就发散。}
+\end{proof}
+
+\subsection{\bi{Cost and restrictions}{计算量和适用范围}}
+\bi{For the physical example $t=v$, if $nv^{17/15}\to b>0$
+then $V\to\infty$ and $\theta\to b$. Both relative second
+moments approach $e^{B_*^2 b}$ although the scaled ratio
+converges in probability to $B_*$. The single-sample ratio
+need not be unbiased at finite size. Here the center field is fixed and the size and field vary together.}
+{在实场例子 $t=v$ 中，若 $nv^{17/15}\to b>0$，则 $V\to\infty$ 且 $\theta\to b$。虽然缩放比值依概率趋于 $B_*$，两个相对二阶矩却都趋于 $e^{B_*^2 b}$。有限尺寸下单次样本比值未必无偏。这里中心场固定不抽样，尺寸和场同时变化。}
+
+\bi{With $R$ of order $L/\delta$ for a sufficiently large
+fixed $L$, $V$ stays of order $L^2$. For fixed $\theta>0$
+the expected number of retained positions satisfies}
+{固定充分大的 $L$，取 $R$ 为 $L/\delta$ 量级，则 $V$ 为 $L^2$ 量级。固定 $\theta>0$，平均保留点数满足}
+\[
+ nt=\frac{V^2}{\theta+n\alpha^2}\le\frac{V^2}{\theta}.
+\]
+\bi{If $k$ positions are retained, one can sum over their
+$2^k$ subsets since parity fixes the central insertion in
+each of $D,Y$. The expected count is $(1+t)^n\le e^{nt}$.
+For $s$ repetitions the probability that either sample average
+has relative error exceeding $\epsilon\in(0,1)$ is at most
+$\sum_{T=D,Y}(\gamma_T^{-2}-1)/(s\epsilon^2)$ by Chebyshev.
+Otherwise the relative error of the ratio is at most
+$2\epsilon/(1-\epsilon)$. Thus the expected count and the
+number of samples for fixed accuracy and confidence can
+be bounded independently of $v$. The cost per correlation
+can still grow, and the count bound is exponential in $nt$.
+The local-field error is separately bounded by \eqref{eq:screen}.}
+{若保留 $k$ 个位置，只需求和它们的 $2^k$ 个子集，因为奇偶性分别确定 $D,Y$ 中是否插入中心点。平均子集数为 $(1+t)^n\le e^{nt}$。重复 $s$ 次，由 Chebyshev 不等式，两个样本平均中至少一个相对误差超过 $\epsilon\in(0,1)$ 的概率至多为 $\sum_{T=D,Y}(\gamma_T^{-2}-1)/(s\epsilon^2)$。否则比值相对误差至多为 $2\epsilon/(1-\epsilon)$。因此固定精度和置信水平时，可给出与 $v$ 无关的平均子集数和样本数上界。单个关联的计算代价仍可增长，且上述计数界随 $nt$ 指数增长。局部加场误差另由式\eqref{eq:screen}控制。}
+
+\bi{Finally fix any $K,H>0$. After removing the field at
+$x\in I$, retain one incident bond and the field of its
+neighbor in $Q_R$. GKS bounds the mean at $x$ below by
+$v\tanh K$ from this two-spin graph. Hence by
+\eqref{eq:sparse-contain} and \eqref{eq:sparse-orthogonal},}
+{最后固定任意 $K,H>0$。去掉 $x\in I$ 处的场，只保留一条接触键及其在 $Q_R$ 内邻点的场。由 GKS，用这个两点图给出 $x$ 处均值下界 $v\tanh K$。故由式\eqref{eq:sparse-contain}及式\eqref{eq:sparse-orthogonal}，}
+\[
+ \gamma_D^{-2}\ge1+
+     \left(\frac{v^2\tanh K}{1+v}\right)^2
+      \sum_{x\in I}\frac{1-t_x}{t_x}.
+\]
+\bi{Bounded relative variance thus permits only $O(1)$ expected
+omissions at fixed field. The argument uses independent
+weights for the denominator and gives no such exclusion for
+correlated sampling or direct estimation of a ratio.}
+{因此在固定场下，若要求相对方差有界，则平均只能省略 $O(1)$ 个点。论证用到了分母的独立随机权重，未对相关抽样或直接估计比值作此排除。}

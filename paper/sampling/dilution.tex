@@ -1,0 +1,290 @@
+\section{\bi{Concentrating a uniform field on random sites}{将均匀场集中到随机格点}}\label{sec:dilution}
+\bi{Fix $K>0$, $0<v=\tanh H<1$ and $v\le a\le1$.
+Independently mark each site of a square torus with probability
+$v/a$ and denote the marked set by $P$. Use the zero-field
+average on the torus with $N$ vertices and put, for $h\ge0$,}
+{固定 $K>0$、$0<v=\tanh H<1$ 和 $v\le a\le1$。在正方环面上以概率 $v/a$ 独立标记各点，记标记集为 $P$。用含 $N$ 点环面的零场平均，对 $h\ge0$ 置}
+\begin{align}
+ Z_a(P,h)&=\left\langle e^{h\sum_x\sigma_x}
+                    \prod_{x\in P}(1+a\sigma_x)\right\rangle_0,
+ \notag\\
+ F_N(v,a,h)&=N^{-1}\E\log Z_a(P,h),\qquad
+ M_N(v,a,h)=\partial_h F_N(v,a,h).
+ \label{eq:pin-model}
+\end{align}
+\bi{Suppress $h$ when zero. Write $f_N(v)=F_N(v,v)$ and
+$m_N(v,h)=M_N(v,v,h)$, the mean at uniform field $h+H$.
+Use $f,m,F,M_{\rm q}$ for the corresponding limits when they
+exist. In particular}
+{当 $h=0$ 时略去此参数。记 $f_N(v)=F_N(v,v)$，以 $m_N(v,h)=M_N(v,v,h)$ 表示均匀场 $h+H$ 的均值。相应极限存在时分别记为 $f,m,F,M_{\rm q}$。特别地，}
+\[
+ f(v)=p(K,H)-p(K,0)-\log\cosh H,\qquad m(v)=M(K,H).
+\]
+\bi{At $a=1$ each retained factor is $2\ind_{\{\sigma_x=+1\}}$.
+Thus the quenched pressure with those sites simply constrained
+to plus is $p(K,0)+F(v,1)-v\log2$. The magnetization includes
+the constrained spins. With zero background field a realization
+uses $\sum_{S\subseteq P}a^{|S|}\langle\sigma_S\rangle_0$,
+with $\E|P|=Nv/a$. Independence gives
+$\E Z_a(P,h)=Z_v(G,h)$, where $G$ denotes all sites.
+The ratio of the averaged derivative to this average is
+$m_N(v,h)$, whereas the average of the sample magnetizations
+is $M_N(v,a,h)$. For related random-field scaling results see
+\cite[Theorem 3.14]{CSZ}. Here all added fields are nonnegative
+and some can be infinite.}
+{当 $a=1$ 时每个保留因子为 $2\ind_{\{\sigma_x=+1\}}$。因此直接将所选自旋限制为正的淬火压强为 $p(K,0)+F(v,1)-v\log2$。磁化计入固定自旋。背景场为零时单次样本用 $\sum_{S\subseteq P}a^{|S|}\langle\sigma_S\rangle_0$，且 $\E|P|=Nv/a$。由独立性 $\E Z_a(P,h)=Z_v(G,h)$，其中 $G$ 表示所有格点。平均导数与此平均的比值为 $m_N(v,h)$，各样本磁化的平均为 $M_N(v,a,h)$。相关随机场尺度极限见文献\cite[定理 3.14]{CSZ}。这里所有新增场非负，允许部分格点钉死。}
+
+\begin{theorem}\label{thm:dilution}
+\bi{On every square torus and for $h\ge0$,}
+{对每个正方环面及 $h\ge0$，}
+\begin{align}
+ \frac{m_N(v,h)}{1+(a-v)m_N(v,h)}
+ &\le M_N(v,a,h)\le m_N(v,h),\notag\\
+ 0\le f_N(v)-F_N(v,a)&\le\tfrac12 v(a-v)m_N(v).
+ \label{eq:pin-bounds}
+\end{align}
+\bi{The pressure limit exists, and the first estimate passes
+to any subsequential limit. At $K_c$ the mean also has a limit.
+Taking the volume limit first at $h=0$ and then $v\downarrow0$,
+uniformly in $v<a\le1$,}
+{压强极限存在，第一项比较可传至任意子列极限。在 $K_c$，均值也有极限。取 $h=0$，先取体积极限再令 $v\downarrow0$，则对 $v<a\le1$ 一致有}
+\begin{align}
+ f(v)-F(v,a)&=(a-v)\tfrac12 B_*^2 v^{17/15}(1+o(1)),\notag\\
+ m(v)-M_{\rm q}(v,a)&=(a-v)\tfrac1{15} B_*^2 v^{2/15}(1+o(1)).
+ \label{eq:pin-loss}
+\end{align}
+\end{theorem}
+
+\subsection{\bi{Changing the density and strength separately}{分别改变密度与强度}}
+\bi{Remove the random factor at $x$ only, leaving the spin and
+background field intact. Write $\mu_x$ for its site mean
+and $C_x$ for its covariance with $\sigma_0$ in that sample.
+All other marks are still random. Put $\mu=\mu_0$.
+In finite-volume computations below drop the subscript $N$
+on $F_N,M_N$, and use subscripts $v,a,h$ for partial derivatives.}
+{仅去掉 $x$ 处的随机因子，保留自旋和背景场。在此样本中记该点均值为 $\mu_x$，与 $\sigma_0$ 的协方差为 $C_x$。其余标记仍随机。置 $\mu=\mu_0$。以下有限体积计算中略去 $F_N,M_N$ 的下标 $N$，以下标 $v,a,h$ 表示偏导数。}
+
+\begin{lemma}\label{lem:pin-derivatives}
+\bi{With one-sided derivatives at the endpoints,}
+{端点处取单侧导数，则}
+\begin{align}
+ F_v&=\frac1a\E\log(1+a\mu),&
+ -F_a&=v\E g_a(\mu),\notag\\
+ M_v&=\sum_x\E\frac{C_x}{1+a\mu_x},&
+ -M_a&=v\sum_x\E\frac{\mu_x C_x}{(1+a\mu_x)^2},
+ \label{eq:pin-partials}\\
+ g_a(z)&=\int_0^z\frac{y\dd y}{(1+ay)^2}
+  =\frac{\log(1+az)-az/(1+az)}{a^2} .\notag
+\end{align}
+\bi{Moreover}
+{并且}
+\begin{align}
+ M-\E\mu&=v\E\frac{1-\mu^2}{1+a\mu}\in[0,v],\notag\\
+ 0\le -M_a&\le vM_v\frac M{1+aM}\le M^2 .
+ \label{eq:pin-comparison}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{Returning the factor at $x$ multiplies the partition
+function by $1+a\mu_x$ and adds $a C_x/(1+a\mu_x)$ to the
+origin mean by direct normalization. The averaged origin mean
+is $M$ by translation invariance. Differentiating an average
+in the common marking probability sums the expected changes
+from inserting each mark. Since this probability is $v/a$,
+the $v$ derivatives follow. For the $a$ derivatives the
+probability change contributes $-(v/a)F_v$ and $-(v/a)M_v$.
+Varying the factor when present adds respectively}
+{放回 $x$ 的因子使配分函数乘 $1+a\mu_x$，直接归一化得原点均值增加 $aC_x/(1+a\mu_x)$。由平移不变性，平均的原点均值为 $M$。对共同标记概率求导，将各点加标记的期望变化相加即可。标记概率为 $v/a$，故得 $v$ 的偏导数。对 $a$ 求导时，概率变化贡献 $-(v/a)F_v$ 和 $-(v/a)M_v$。已有标记时改变因子还分别贡献}
+\[
+ \frac va\E\frac{\mu}{1+a\mu},\qquad
+ \frac va\sum_x\E\frac{C_x}{(1+a\mu_x)^2}.
+\]
+\bi{This proves \eqref{eq:pin-partials}. Inserting the origin
+factor gives the first identity of \eqref{eq:pin-comparison}.
+All identities persist at $a=1$ by finite sums with positive
+denominators. Every added mark increases $\mu_x$ weakly by
+GKS and decreases $C_x$ weakly by GHS, using limits at hard
+pins. Hence $C_x/(1+a\mu_x)$ is nonnegative and decreasing
+in the other marks. Coupling the marks by uniform variables
+shows $M_v$ decreases with $v$ at fixed $a$. In particular
+$vM_v\le M(v,a,h)-M(0,a,h)\le M$.}
+{这就证明式\eqref{eq:pin-partials}。在原点补回因子得到式\eqref{eq:pin-comparison}的第一个恒等式。因各有限和的分母严格为正，恒等式延续至 $a=1$。每次增加标记时，由 GKS 知 $\mu_x$ 非降，由 GHS 知 $C_x$ 非增，硬钉正时取极限即可。因此 $C_x/(1+a\mu_x)$ 非负且随其余标记非增。用共同均匀随机数耦合各标记，可知固定 $a$ 时 $M_v$ 随 $v$ 非增。特别地 $vM_v\le M(v,a,h)-M(0,a,h)\le M$。}
+
+\bi{In the expression for $-M_a$, pair this decreasing function
+with the increasing one $\mu_x/(1+a\mu_x)$. Association of
+independent bits bounds the expected product above by the
+product of expectations. The second factor has the same law
+at each site. Concavity of $z/(1+az)$ and $\E\mu\le M$
+give \eqref{eq:pin-comparison}.}
+{在 $-M_a$ 中将这个非增函数与非降的 $\mu_x/(1+a\mu_x)$ 配对。独立比特的正关联使乘积的期望至多为期望的乘积。后一因子在各点同分布。用 $z/(1+az)$ 的凹性及 $\E\mu\le M$ 即得式\eqref{eq:pin-comparison}。}
+\end{proof}
+
+\begin{proof}[\bi{Finite comparisons and limits in Theorem~\ref{thm:dilution}}{定理\ref{thm:dilution}中的有限体积比较与极限}]
+\bi{For $v>0$, $M>0$ since the origin is marked with
+positive probability. Integrate $0\le\partial_a(1/M)\le1$
+from $v$ to $a$. Also $0\le g_a(z)\le z^2/2\le z/2$
+on $[0,1]$, so $-F_a\le v M/2$. This gives both finite
+comparisons. To obtain the pressure limit, tile a large
+square by squares of side $l$ and leftover sites. Each cut
+edge changes the two log partition functions in the normalized
+ratio by at most $K$ each, also with pins. The total error per
+site is $O(1/l+l/\sqrt N)$ since the leftover fraction is
+$O(l/\sqrt N)$ and each isolated site has uniformly bounded
+log weight at fixed $h$. The averaged block pressures are
+identical. Send $N\to\infty$ and then $l\to\infty$ to identify
+the upper and lower limits.}
+{当 $v>0$，原点有正概率被标记，故 $M>0$。将 $0\le\partial_a(1/M)\le1$ 从 $v$ 积分至 $a$。又在 $[0,1]$ 上 $0\le g_a(z)\le z^2/2\le z/2$，故 $-F_a\le vM/2$。这就得到两个有限体积比较。求压强极限时把大正方形分为边长 $l$ 的方块及余下格点。每条切断的键使归一化比值中的两个对数配分函数分别改变至多 $K$，有钉点时也成立。余下格点占比为 $O(l/\sqrt N)$，固定 $h$ 时孤立点的对数权重一致有界，故每点总误差为 $O(1/l+l/\sqrt N)$。各方块平均压强相同。先令 $N\to\infty$，再令 $l\to\infty$，上、下极限即相同。}
+
+\bi{At $K_c$ and with any given nonnegative site fields
+inside $Q_R$, the center gap between plus and free boundaries
+is at most $P_R$. Indeed interpolate the exterior bonds to
+fixed plus spins as in Theorem~\ref{thm:screen}. Each boundary
+response decreases when the interior fields are added by GHS.
+This holds for arbitrary marks including pins. In any sufficiently
+large torus the center mean lies in this common interval by GKS
+and conditioning. Averaging over the same distribution inside
+the square and using $P_R\to0$ gives convergence. At other
+temperatures the finite comparison alone gives the asserted
+bounds on subsequential limits.}
+{在 $K_c$ 处，对 $Q_R$ 内给定的任何非负局部场，正边界和自由边界的中心差至多为 $P_R$。如定理\ref{thm:screen}，逐渐接入指向固定正自旋的外部键。由 GHS，加入内部场使每项边界响应非增。此论证允许任意标记和钉点。在任意充分大的环面上，由 GKS 和条件化，中心均值均在此公共区间内。对同分布的盒内标记平均后用 $P_R\to0$ 得到收敛。其余温度只需有限比较就可得所述子列极限界。}
+\end{proof}
+
+\subsection{\bi{The critical cost of thinning the field}{临界时稀释场的代价}}
+\bi{Take $K=K_c$. In the next two arguments all estimates
+on finite tori are taken first in upper or lower limit as
+$N\to\infty$, uniformly in $a\in[v,1]$, then as $v\downarrow0$.
+No derivative of an infinite-volume quenched quantity is
+assumed. The bounds already proved and \eqref{eq:critical-input}
+give for every fixed $c\ge0$}
+{取 $K=K_c$。下两个论证中的有限环面估计均先对 $a\in[v,1]$ 一致地取 $N\to\infty$ 的上极限或下极限，再令 $v\downarrow0$。无需假设无限体积的淬火量可微。已有的界和式\eqref{eq:critical-input}给出对每个固定 $c\ge0$，}
+\begin{equation}\label{eq:pin-equivalent}
+ M_N(v,a,cv)\sim B_*(1+c)^{1/15}v^{1/15},\qquad
+ \E\mu\sim m(v)\sim B_* v^{1/15}\quad(h=0).
+\end{equation}
+\bi{Indeed the uniform total field is $\atanh v+cv\sim(1+c)v$,
+the relative error in the mean is at most $m_N(v,cv)$, and
+removing the origin mark costs at most $v$ in expectation.}
+{这是因为总均匀场为 $\atanh v+cv\sim(1+c)v$，均值的相对误差至多为 $m_N(v,cv)$，且去掉原点标记使均值的期望改变至多 $v$。}
+
+\begin{lemma}\label{lem:pin-fluctuation}
+\bi{At $h=0$ one has}
+{在 $h=0$ 时有}
+\[
+ \limsup_{N\to\infty}\sup_{v\le a\le1}\Var\mu=O(v^{1/5}),
+ \qquad
+ \limsup_{N\to\infty}\sup_{v\le a\le1}\E|\mu-m(v)|^2=o(m(v)^2).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Let $X_0$ be the center mean with all marks sampled.
+Reveal them one at a time. The successive differences of
+conditional expectations are orthogonal. At each step the
+conditional variance is $(v/a)(1-v/a)$ times the square
+of the change averaged over the unrevealed marks.
+Jensen's inequality and the insertion formula give}
+{记所有标记抽取后的中心均值为 $X_0$。逐个揭示标记，条件期望的连续差相互正交。每步的条件方差为 $(v/a)(1-v/a)$ 乘以对剩余标记平均后的变化量的平方。由 Jensen 不等式及加标记公式得}
+\[
+ \Var X_0\le \frac va(1-v/a)
+       \sum_x\E\left(\frac{a C_x}{1+a\mu_x}\right)^2 .
+\]
+
+\bi{By GHS, $C_x$ is bounded by the zero-field torus
+correlation. We need only its plane limit at fixed distances.
+To control the rest let the torus side be $n$ and use the
+larger shortest coordinate, of length $j\le n/2$, as the
+transfer direction. For a diagonal spin operator $D$ the
+axial numerator is}
+{由 GHS，$C_x$ 可用环面零场关联控制。这里只在固定距离处使用平面极限。对其余点令环面边长为 $n$，取两个最短周期坐标中较长者为转移方向，长度记为 $j\le n/2$。对角自旋算符记作 $D$，轴向关联的分子为}
+\[
+ \operatorname{Tr}(D T^j D T^{n-j})
+   =\sum_{i,k}|D_{ik}|^2\lambda_i^j\lambda_k^{n-j}.
+\]
+\bi{A transversely shifted spin replaces the second $D$ by
+its conjugate by the unitary shift, which commutes with $T$. The resulting trace
+is the Hilbert--Schmidt inner product of
+$T^{j/2}D T^{(n-j)/2}$ and its shifted conjugate.
+It is bounded by the axial numerator by Cauchy--Schwarz.
+The displayed positive sum is convex in $j$ and symmetric
+about $n/2$, so it is nonincreasing up to the midpoint.
+Thus all distances at least $r$ in the maximum norm are
+controlled by the axial value at $r$.}
+{若第二个自旋有横向位移，第二个 $D$ 由与 $T$ 对易的酉平移作共轭。所得迹是 $T^{j/2}D T^{(n-j)/2}$ 与其平移共轭的 Hilbert--Schmidt 内积。由 Cauchy--Schwarz 不等式，其值至多为轴向分子。所列正项和关于 $j$ 凸且关于 $n/2$ 对称，故到中点前非增。因此最大范数距离至少为 $r$ 的关联均以轴向距离 $r$ 的值为上界。}
+
+\bi{Inside radius $r$ sum the squared zero-field bounds
+and take the fixed-$r$ limit. By \eqref{eq:critical-spin-input}
+this costs at most $C v\sum_{k\le r}(k+1)^{1/2}\le C'vr^{3/2}$
+for $r\ge1$. Outside, bound one factor by the axial value
+and sum the other by $v a M_v\le M_N\le m_N(v)$ using
+\eqref{eq:pin-partials}. Consequently}
+{半径 $r$ 内对零场界的平方求和，再取固定 $r$ 的极限。由式\eqref{eq:critical-spin-input}，当 $r\ge1$ 时贡献至多为 $C v\sum_{k\le r}(k+1)^{1/2}\le C'vr^{3/2}$。外部用轴向值控制一个因子，另一个由式\eqref{eq:pin-partials}求和，以 $vaM_v\le M_N\le m_N(v)$ 控制。于是}
+\[
+ \limsup_{N\to\infty}\sup_{v\le a\le1}\Var X_0
+       \le C\big(vr^{3/2}+r^{-1/4}m(v)\big).
+\]
+\bi{Take $r=\lceil v^{-8/15}\rceil$, giving $O(v^{1/5})$.
+Under the same marks $|X_0-\mu|\le a$ and the two agree
+unless the origin is marked. Thus $\E|X_0-\mu|^2\le va$,
+which gives the variance bound for $\mu$ by the triangle
+inequality in $L^2$. Use \eqref{eq:pin-equivalent} for its
+bias and $1/5>2/15$ to finish.}
+{取 $r=\lceil v^{-8/15}\rceil$ 得 $O(v^{1/5})$。在相同标记下 $|X_0-\mu|\le a$，原点未标记时差为零。故 $\E|X_0-\mu|^2\le va$，由 $L^2$ 三角不等式得 $\mu$ 的方差界。再由式\eqref{eq:pin-equivalent}控制偏差，并用 $1/5>2/15$ 即证。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of \eqref{eq:pin-loss}}{式\eqref{eq:pin-loss}的证明}]
+\bi{For $0\le z,w\le1$,
+$|g_a(z)-g_a(w)|\le |z^2-w^2|/2$ by the integral formula.
+Lemma~\ref{lem:pin-fluctuation} and Cauchy--Schwarz give
+$\E g_a(\mu)=g_a(m(v))+o(m(v)^2)$.
+Since $g_a(z)=z^2/2+O(z^3)$ uniformly in $a\le1$, we obtain
+$-F_a\sim B_*^2 v^{17/15}/2$.}
+{由积分公式，对 $0\le z,w\le1$ 有 $|g_a(z)-g_a(w)|\le |z^2-w^2|/2$。由引理\ref{lem:pin-fluctuation}和 Cauchy--Schwarz 不等式，$\E g_a(\mu)=g_a(m(v))+o(m(v)^2)$。因 $g_a(z)=z^2/2+O(z^3)$ 关于 $a\le1$ 一致，得到 $-F_a\sim B_*^2v^{17/15}/2$。}
+
+\bi{For the upper estimate on $-M_a$ use
+\eqref{eq:pin-comparison} and concavity in $v$ to bound
+$vM_v$ by $[M_N(v,a)-M_N((1-\epsilon)v,a)]/\epsilon$
+for $0<\epsilon<1$. Apply \eqref{eq:pin-equivalent} at both
+densities. Thus the successive upper limit of $-M_a/v^{2/15}$
+is at most $B_*^2[1-(1-\epsilon)^{1/15}]/\epsilon$.
+Letting $\epsilon\downarrow0$ gives $B_*^2/15$.}
+{对 $-M_a$ 的上界用式\eqref{eq:pin-comparison}及关于 $v$ 的凹性，以 $[M_N(v,a)-M_N((1-\epsilon)v,a)]/\epsilon$ 控制 $vM_v$，其中 $0<\epsilon<1$。在两个密度处均用式\eqref{eq:pin-equivalent}。故 $-M_a/v^{2/15}$ 的依次上极限至多为 $B_*^2[1-(1-\epsilon)^{1/15}]/\epsilon$。令 $\epsilon\downarrow0$ 得 $B_*^2/15$。}
+
+\bi{For the reverse estimate add background field $s=\epsilon v$
+with fixed $\epsilon>0$. Keep $\mu_x$ at zero background,
+and denote the new covariance with mark $x$ removed by $C_x(s)$.
+GHS gives $0\le C_x(s)\le\min(C_x,U_s^G(0,x))$ with $U_s^G$
+the unmarked uniform covariance. Restoring a mark can only
+decrease this response, so
+$\partial_h M_N(v,a,s)\le\sum_x\E C_x(s)$.
+The function $\ell_a(z)=z/(1+az)^2$ has derivative
+$(1-az)/(1+az)^3$ between zero and one on $[0,1]$.
+First decrease the covariance in the formula for $-M_a$
+and then use the deterministic bound on the error of replacing
+$\mu_x$ by $m(v)$. We get}
+{反向估计取固定 $\epsilon>0$，增加背景场 $s=\epsilon v$。保持 $\mu_x$ 为零背景时的值，记去掉 $x$ 标记后新协方差为 $C_x(s)$。由 GHS 有 $0\le C_x(s)\le\min(C_x,U_s^G(0,x))$，其中 $U_s^G$ 是无标记的均匀场协方差。补回标记只能减小响应，因此 $\partial_h M_N(v,a,s)\le\sum_x\E C_x(s)$。函数 $\ell_a(z)=z/(1+az)^2$ 在 $[0,1]$ 上的导数 $(1-az)/(1+az)^3$ 介于零和一之间。先在 $-M_a$ 公式中减小协方差，再用确定性上界控制以 $m(v)$ 替换 $\mu_x$ 的误差，得到}
+\begin{equation}\label{eq:pin-tilt}
+ \frac{-M_a(v,a,0)}v
+ \ge\ell_a(m(v))\partial_h M_N(v,a,s)
+   -\left(\sum_x U_s^G(0,x)\right)\E|\mu-m(v)|.
+\end{equation}
+\bi{The sum is at most $m_N(\tanh s)/s$ by concavity in
+uniform field. The subtracted term is $o(v^{-13/15})$ for
+fixed $\epsilon$ by Lemma~\ref{lem:pin-fluctuation}.
+GHS gives concavity in $h$ also in the presence of marks,
+so use the forward secant of step $\eta v$ at $s$ in the
+first term. By \eqref{eq:pin-equivalent} the successive lower
+limit of $-M_a/v^{2/15}$ is at least}
+{由均匀场的凹性，协方差和至多为 $m_N(\tanh s)/s$。由引理\ref{lem:pin-fluctuation}，固定 $\epsilon$ 时减项为 $o(v^{-13/15})$。有标记时 GHS 仍给出关于 $h$ 的凹性，故首项可在 $s$ 处用步长 $\eta v$ 的前向割线取下界。由式\eqref{eq:pin-equivalent}，$-M_a/v^{2/15}$ 的依次下极限至少为}
+\[
+ B_*^2\frac{(1+\epsilon+\eta)^{1/15}-(1+\epsilon)^{1/15}}{\eta}.
+\]
+\bi{Send $\eta$ and then $\epsilon$ down to zero. This matches
+the upper bound. On each finite torus integrate the two
+strength derivatives from $v$ to $a$ and divide by $a-v$.
+The corresponding averages lie between the infimum and supremum
+over the full strength interval, so all the bounds pass to
+the stated limits uniformly even when $a-v$ tends to zero.
+The exponents describe differences of models. Varying $v$
+changes the mark law and does not differentiate in the
+background field.}
+{先令 $\eta$ 再令 $\epsilon$ 趋于零，即与上界相合。在每个有限环面上将两个强度导数从 $v$ 积分到 $a$，除以 $a-v$。所得平均值介于整个强度区间的下确界和上确界之间，因而即使 $a-v$ 趋零，所述极限也一致。这些幂次描述两个模型的差。改变 $v$ 会改变标记分布，背景场导数则保持该分布不变。}
+\end{proof}

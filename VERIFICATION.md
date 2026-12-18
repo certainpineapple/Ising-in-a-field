@@ -48,6 +48,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | paths | 82 | 24 |
 | blocks | 80 | 18 |
 | axial | 52 | 14 |
+| sampling | 61 | 15 |
 
 ## Further checks by paper
 
@@ -88,12 +89,27 @@ python -B -m unittest discover -s scripts -p "test_ordered_moments.py"
 python -B scripts/ordered_moments.py --evaluate
 ~~~
 
+### Dilution and coupled layers
+
+Eight tests use NumPy and mpmath. They compare marked samples, orthogonal projections, spin sums on a free rectangle and pair covariances and integrals. Decimal estimates using a closed plasma formula are conditional.
+
+~~~sh
+python -m pip install numpy mpmath
+python -B scripts/random_pins.py
+python -B scripts/block_projection.py
+python -B -m unittest discover -s scripts -p test_random_pins.py
+python -B -m unittest discover -s scripts -p test_sparse_angle.py
+python -B -m unittest discover -s scripts -p test_shared_sign_codes.py
+python -B -m unittest discover -s scripts -p test_block_projection.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
 - [关联与有限尺寸](output/pdf/paths-zh.pdf)　五项测试核对四点偏差、最短路径、单键和环展开。有限宽度谱只能提供数值例子。
 - [稳定展开与稀疏切割](output/pdf/blocks-zh.pdf)　28 项测试覆盖分块、旋转、三色标签、链参数及方向界。
 - [正交圆柱插值与固定温度矩](output/pdf/axial-zh.pdf)　13 项测试复核端点数据、传播模式、闭步计数及二十阶区间。1900 阶指通过不等式的充分阶数。
+- [随机外场与临界双层](output/pdf/sampling-zh.pdf)　八项测试覆盖随机位点、符号平均、双层与成对约束。含气体压强的严格界和依赖其闭式的条件估值分列。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

@@ -1,0 +1,25 @@
+\newcommand{\shortTitle}{\bi{Diluted fields and coupled critical layers}{稀释外场与临界双层}}
+\input{preamble}
+
+\title{\bi{Randomly placed fields, shared signs and the pressure of two coupled critical Ising layers}{随机放置外场、共享符号与临界 Ising 双层的压强}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We calculate the leading quenched loss from concentrating a positive field on independent sites, and determine the limiting relative second moments of sparse estimates at criticality. Sharing field signs through binary linear constraints gives distinct pressure and variance thresholds. The latter involves the two-layer pressure, whose weak-coupling amplitude we identify with the pressure of a neutral gas. Local pair inequalities then give a strict bound on the magnetic amplitude in terms of that pressure.}{我们计算把正场集中到独立位置所引起的淬火损失首项，并确定临界稀疏估计的相对二阶矩极限。用二元线性约束共享外场符号，得到不同的压强与方差阈值。后者涉及双层压强，我们证明其弱耦合振幅等于中性气体的压强。局部点对不等式进一步给出用该压强表示的磁化振幅严格上界。}
+\end{abstract}
+\tableofcontents
+\bi{The order of averaging matters. In the first experiment the logarithm is taken separately in each sample. In the second, a random subset gives an unbiased estimator of a partition sum. In the third, field signs are averaged within a fixed binary code before taking the logarithm. The sum of squared coefficients in that experiment is a partition function for two layers.}
+{平均的次序影响结果。第一种实验对每个样本分别取对数。第二种用随机子集无偏估计配分和。第三种在固定二元码内先平均外场符号，再取对数。最后一种实验中系数平方和正好是双层配分函数。}
+\input{sampling/setup}
+\input{sampling/dilution}
+\input{sampling/sparse_angle}
+\input{sampling/shared_sign_codes}
+\input{sampling/plasma}
+\input{sampling/block_projection}
+\input{sampling/checks}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
