@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 160 |
+| Derivation in manuscript / 已收入推导 | 162 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 132 |
+| Pending treatment / 待整理 | 130 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -46,8 +46,8 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 021 | 成对插入的局部约束使压强的夹角界严格收紧 | Derivation in manuscript / 已收入推导 | [prop:block-projection](paper/sections/block_projection.tex#L16) [cor:block-bond](paper/sections/block_projection.tex#L86) [thm:block-critical](paper/sections/block_projection.tex#L130) [eq:block-limit](paper/sections/block_projection.tex#L196) [app:sign-codes](paper/appendices/sign_codes.tex#L1) Conditional block projection, explicit dimer bound, strict critical improvement and its dependence on the gas pressure. / 条件分块投影、显式二聚体界、临界振幅界的严格改进及其对气体压强的依赖。 |
 | 022 | 用四层实旋转实现外场配分函数，逐条消去共享符号 | Derivation in manuscript / 已收入推导 | [thm:rotation-average](paper/sections/rotation_filter.tex#L32) [lem:two-port](paper/sections/rotation_filter.tex#L49) [thm:rotation-loop](paper/sections/rotation_filter.tex#L133) [prop:rotation-clifford](paper/sections/rotation_filter.tex#L243) [lem:rotation-loss](paper/sections/rotation_filter.tex#L306) [lem:rotation-order](paper/sections/rotation_filter.tex#L336) [app:rotations](paper/appendices/rotations.tex#L1) Four-layer sign average, biased stability, positive closed histories, Clifford squares and leading orders. / 四层符号平均、偏置稳定性、闭合轨迹正性、Clifford 平方及首项次数。 |
 | 023 | 均匀非零场压强的旋转积分与逐尺度修正 | Derivation in manuscript / 已收入推导 | [thm:rotation-pressure](paper/sections/rotation_pressure.tex#L18) [lem:rotation-integral](paper/sections/rotation_pressure.tex#L44) [lem:rotation-local](paper/sections/rotation_pressure.tex#L170) [prop:rotation-schur](paper/sections/rotation_pressure.tex#L261) [app:rotations](paper/appendices/rotations.tex#L1) Dyadic pressure and magnetization formulas, finite local coefficients and rational enclosures with both tails. / 逐尺度压强及磁化公式、有限局部系数和计入两类余项的有理区间。 |
-| 024 | 一般外场的独立链展开、局部最优性与首次绕行项 | Pending treatment / 待整理 |   |
-| 025 | 一般非零外场的二维旋转积分级数 | Pending treatment / 待整理 |   |
+| 024 | 一般外场的独立链展开、局部最优性与首次绕行项 | Derivation in manuscript / 已收入推导 | [thm:midpoint](paper/sections/polar_chains.tex#L27) [prop:midpoint-optimal](paper/sections/polar_chains.tex#L99) [lem:midpoint-disk](paper/sections/polar_chains.tex#L154) [eq:midpoint-recurrence](paper/sections/polar_chains.tex#L295) [thm:midpoint-winding](paper/sections/polar_chains.tex#L357) [prop:midpoint-decay](paper/sections/polar_chains.tex#L468) [app:midpoint](paper/appendices/midpoint.tex#L1) Optimal single-bond disk path, independent rows, coefficient costs, first cylindrical winding and spin decay. / 单键最优圆盘路径、独立行、系数代价、圆柱首次绕行与自旋关联衰减。 |
+| 025 | 一般非零外场的二维旋转积分级数 | Derivation in manuscript / 已收入推导 | [thm:polar-determinant](paper/sections/polar_rotations.tex#L54) [eq:polar-endpoint](paper/sections/polar_rotations.tex#L142) [lem:polar-disk](paper/sections/polar_rotations.tex#L151) [lem:polar-connected](paper/sections/polar_rotations.tex#L243) [def:polar-integral](paper/sections/polar_rotations.tex#L312) [prop:polar-ellipse](paper/sections/polar_rotations.tex#L473) [app:midpoint](paper/appendices/midpoint.tex#L1) Two-dimensional reference determinant, connected momentum integrals, error bounds and a domain for complex sign means. / 二维基准行列式、连通动量积分、误差界与复符号均值区域。 |
 | 026 | 错位长方形的跨块展开与三块共享投影 | Pending treatment / 待整理 |   |
 | 027 | 自适应切线、激活计数与三色张量的谱约束 | Pending treatment / 待整理 |   |
 | 028 | 三键路径的最优旋转与共享二元标签 | Pending treatment / 待整理 |   |

@@ -1,0 +1,545 @@
+\section{\bi{A two-dimensional determinant expansion at nonzero field}{非零场下的二维行列式展开}}\label{sec:polar-rotations}
+\bi{Keep $K,H>0$, $c,\rho$ from \eqref{eq:midpoint-map}
+and $z=e^{-2H}$. The idea of averaging a shared sign
+from \cite{ATG} can also be used with a nonzero starting
+value on each vertical edge. This preserves propagation in
+both directions at the starting point. The matrix symbol
+has size four. The number of integrations and permutations
+increases with order. For related expansions and determinant
+methods see \cite{Pollet,Rossi}, and for Lee--Yang theory
+for fermions see \cite{Rayudu}.}
+{沿用 $K,H>0$、式\eqref{eq:midpoint-map}的 $c,\rho$ 及 $z=e^{-2H}$。文献\cite{ATG}中共享符号的平均思路也可用于竖键上取非零初始值的情形，使出发点保留两个方向的传播。矩阵符号为四阶，积分和排列数随展开阶数增长。相关展开及行列式方法见文献\cite{Pollet,Rossi}，费米子 Lee--Yang 理论见文献\cite{Rayudu}。}
+
+\bi{Choose}
+{取}
+\begin{equation}\label{eq:polar-bias}
+ 0\le b<\min\left\{\sqrt\rho,\ 1-\sqrt{\frac{1+\rho}{1+z}}\right\},
+ \qquad R=\frac{2b+\rho-b^2}{(1-b)^2}.
+\end{equation}
+\bi{Then $1+R=(1+\rho)/(1-b)^2$, so
+$\rho\le R<z<1$, with equality on the left only at $b=0$.
+Keep $c,\rho,b$ fixed when adding an auxiliary uniform
+field $h$ to the original spins. Write $\int_k$ for
+normalized integration over $[-\pi,\pi]^2$ and put}
+{此时 $1+R=(1+\rho)/(1-b)^2$，故 $\rho\le R<z<1$，左端仅在 $b=0$ 时取等号。在原格点另加均匀场 $h$ 时固定 $c,\rho,b$。记 $[-\pi,\pi]^2$ 上归一化积分为 $\int_k$，置}
+\begin{equation}\label{eq:polar-symbol}
+ \begin{aligned}
+ J(\varphi)&=\begin{pmatrix}0&e^{\ii\varphi}\\-e^{-\ii\varphi}&0\end{pmatrix},
+ &J_N&=J(-k_2),\quad J_S=J(-k_1),\\
+ U_W&=qI+r J(-k_1-k_2),& U_E&=qI+r J(0).
+ \end{aligned}
+\end{equation}
+\begin{equation}\label{eq:polar-matrix}
+ \mathcal T_b(k;h)=
+ \begin{pmatrix}
+ I+cbJ_N & -e^{-h}(cI+bJ_N)U_W\\
+ e^{-h}(cI+bJ_S)U_E & I+cbJ_S
+ \end{pmatrix}.
+\end{equation}
+\bi{Choose $\delta>0$ small enough that}
+{选取充分小的 $\delta>0$ 使}
+\begin{equation}\label{eq:polar-radius}
+ \begin{aligned}
+ ce^\delta&<1,\qquad e^\delta s_b<1,\qquad
+ s_b=\sqrt{\frac{c^2+b^2}{1+c^2b^2}},\\
+ B&=\frac{e^\delta-c}{1-ce^\delta},\qquad bB<1,\qquad
+ R_\delta=\frac{2bB+(\rho-b^2)B^2}{(1-bB)^2}<1 .
+ \end{aligned}
+\end{equation}
+\bi{All inequalities are strict at $\delta=0$ by
+\eqref{eq:polar-bias} and $s_b<1$, so repeated halving
+suffices.}
+{由式\eqref{eq:polar-bias}及 $s_b<1$，所有不等式在 $\delta=0$ 处均严格，故可反复减半选取。}
+
+\begin{theorem}\label{thm:polar-determinant}
+\bi{With the connected integrals $C_j(h)$ defined below
+and the log branch obtained by factoring out the two
+diagonal blocks in \eqref{eq:polar-matrix} and then turning
+on both off-diagonal blocks continuously, put}
+{使用下文定义的连通积分 $C_j(h)$。对式\eqref{eq:polar-matrix}先提出两个对角块，再将两个非对角块同时从零连续放大，由此确定对数分支。置}
+\[
+ P_0(h)=2K+H+h-\log(1+c^2\rho)
+              +\tfrac12\int_k\log\det\mathcal T_b(k;h).
+\]
+\bi{For real $h$ in the indicated neighborhood the integrated
+log may be replaced by the log modulus inside the integral.
+One has}
+{在所述邻域内，对实 $h$ 可将被积的对数换成模的对数。此时有}
+\begin{equation}\label{eq:polar-series}
+ p=P_0(0)+\sum_{j\ge1}C_j(0),\qquad
+ M=P_0'(0)+\sum_{j\ge1}C'_j(0).
+\end{equation}
+\bi{After collecting all terms of each degree, truncation
+through degree $n$ incurs absolute errors at most}
+{先合并同阶所有项，再截至 $n$ 阶，绝对误差分别至多为}
+\begin{equation}\label{eq:polar-tail}
+ \frac{R^{n+1}}{(n+1)(1-R)},\qquad
+ \frac{R_\delta^{n+1}}{\delta(n+1)(1-R_\delta)} .
+\end{equation}
+\end{theorem}
+
+\subsection{\bi{The finite identity and the choice of boundary}{有限恒等式与边界选取}}
+\bi{Use a cylinder open horizontally and periodic vertically
+with even circumference at least four. There are $N$ sites
+and $N$ vertical edges. Use black-to-white orientations as
+in Section~\ref{sec:rotation-filter} and the cyclic order
+north, west, south, east. The horizontal layers $U_W,U_E$
+in real space are all-positive rotations, acting as identity
+on unpaired sites. On each vertical edge, in order black
+then white, take a real variable $\omega_e$ and matrices}
+{取横向开放、竖向周期的圆柱，竖直周长为至少四的偶数。点数和竖键数均为 $N$。如第\ref{sec:rotation-filter}节从黑点指向白点，按北、西、南、东的循环顺序作用。实空间横层 $U_W,U_E$ 用全正旋转，在未配对点作用为单位阵。在各竖键上，按黑白次序取实变量 $\omega_e$ 以及矩阵}
+\[
+ L_e=I+c\omega_e J(0),\qquad D_e=cI+\omega_e J(0).
+\]
+\bi{The edge operator is $\det L_e$ times the direct sum of
+the exterior powers of $e^{-h}L_e^{-1}D_e$. Its weights
+for zero, one and two occupied sites, respectively, are}
+{边算子为 $\det L_e$ 乘以 $e^{-h}L_e^{-1}D_e$ 的各外幂直和。零、单、双占据的权重依次为}
+\[
+ 1+c^2\omega_e^2,\quad
+ e^{-h}\big[c(1+\omega_e^2)I+(1-c^2)\omega_e J(0)\big],
+ \quad e^{-2h}(c^2+\omega_e^2).
+\]
+\bi{This follows by multiplying by $I-c\omega_e J(0)$
+and using $J(0)^2=-I$. Denote the direct sums in each
+vertical layer by $L_N,D_N,L_S,D_S$. The matrix in real
+space is}
+{这是将矩阵乘以 $I-c\omega_e J(0)$ 并用 $J(0)^2=-I$ 得到的。各竖层的直和记为 $L_N,D_N,L_S,D_S$。实空间矩阵为}
+\[
+ \mathcal T(\boldsymbol\omega;h)=
+ \begin{pmatrix}L_N&-e^{-h}D_NU_W\\
+                 e^{-h}D_SU_E&L_S\end{pmatrix}.
+\]
+\bi{The trace of the four exterior operators is its determinant.
+Indeed, after extracting $\det L_N\det L_S$, the trace is}
+{四层外代数算子乘积的迹等于该矩阵的行列式。事实上提出 $\det L_N\det L_S$ 后，迹给出}
+\[
+ \det\!\left(I+e^{-2h}L_N^{-1}D_NU_W L_S^{-1}D_SU_E\right)
+\]
+\bi{by the principal-minor expansion. This is exactly the
+Schur complement determinant. In particular the original
+determinant has degree at most two per $\omega_e$. Define}
+{如主子式展开所示。这恰为 Schur 补行列式。特别地，原行列式关于每个 $\omega_e$ 的次数至多为二。定义}
+\begin{equation}\label{eq:polar-average}
+ \begin{aligned}
+ \mathcal E_v f&=(1-v)f(b)+\tfrac v2
+                 \big(f(\sqrt\rho)+f(-\sqrt\rho)\big),\\
+ F(v;h)&=\mathcal E_v^{\otimes N}\det\mathcal T(\boldsymbol\omega;h).
+ \end{aligned}
+\end{equation}
+\bi{This is a polynomial of degree at most $N$ in $v$.
+At zero it is the determinant with all variables $b$,
+denoted $\det\mathcal T_b$. At one the single-particle
+hops in each vertical gate vanish in the average, while
+the diagonal weights are those of $W(\rho)$ with the extra
+field factors. Any remaining hops would form an even
+subgraph of horizontal edges by closure of the trace.
+The rows are paths, so there are no hops. A horizontal
+disagreement now has weight $q$. The two vertical matchings
+cover every site once each, so each negative spin gets
+$e^{-2h}$. This proves}
+{这是关于 $v$ 次数至多为 $N$ 的多项式。在零点为所有变量取 $b$ 的行列式，记作 $\det\mathcal T_b$。在一点，平均使各竖门的单粒子跳跃消失，对角权为带附加场因子的 $W(\rho)$ 的权。由迹闭合，剩余跳跃须构成横边上的偶度子图。每行均为路径，故无跳跃。横向异号权现为 $q$。两个竖向匹配各覆盖每点一次，故每个负自旋得到 $e^{-2h}$。这证明}
+\begin{equation}\label{eq:polar-endpoint}
+ Z(K,H+h)=e^{K|E|+(H+h)N}(1+c^2\rho)^{-N} F(1;h).
+\end{equation}
+\bi{With horizontal periodicity an entire row could hop.
+Only the reference determinant and fixed-order kernels
+below will be evaluated by periodic Fourier methods.}
+{若横向也取周期，则可能出现整行跳跃。下文仅对基准行列式和固定阶的核使用周期 Fourier 方法。}
+
+\subsection{\bi{A common zero-free disk for the interpolation}{整条插值的共同无零圆盘}}
+\begin{lemma}\label{lem:polar-disk}
+\bi{The finite polynomial $F(v;h)$ has no zero for
+$|h|\le\delta$, $|v|R_\delta<1$. At $h=0$ one can use
+$|v|R<1$.}
+{有限多项式 $F(v;h)$ 在 $|h|\le\delta$、$|v|R_\delta<1$ 时无零点。在 $h=0$ 时可取 $|v|R<1$。}
+\end{lemma}
+\begin{proof}
+\bi{Diagonalize $J(0)$ in an orthonormal complex basis with
+eigenvalues $\ii,-\ii$. At $h=0$ the generating polynomial
+of the four diagonal occupation weights is}
+{在复标准正交基中对角化 $J(0)$，本征值为 $\ii,-\ii$。在 $h=0$ 时四个占据对角权的生成多项式为}
+\[
+ (1+cx+\ii\omega(c+x))(1+cy-\ii\omega(c+y)).
+\]
+\bi{For general $h$ replace $x,y$ by $e^{-h}x,e^{-h}y$.
+Put $X=\phi(e^{-h}x)$, $Y=\phi(e^{-h}y)$, with $\phi$
+from Proposition~\ref{prop:midpoint-optimal}. Divide by
+$(1+ce^{-h}x)(1+ce^{-h}y)$ and average. The result is}
+{一般 $h$ 时将 $x,y$ 替换为 $e^{-h}x,e^{-h}y$。用命题\ref{prop:midpoint-optimal}中的 $\phi$，记 $X=\phi(e^{-h}x)$、$Y=\phi(e^{-h}y)$。除以 $(1+ce^{-h}x)(1+ce^{-h}y)$ 再平均，得到}
+\begin{equation}\label{eq:polar-port}
+ f_b=(1+\ii bX)(1-\ii bY),\qquad
+ g_v=f_b+v[-\ii b(X-Y)+(\rho-b^2)XY].
+\end{equation}
+\bi{For $|x|,|y|\le1$, $|h|\le\delta$ we have
+$|X|,|Y|\le B$ by the same boundary maximum as in
+Lemma~\ref{lem:midpoint-disk}. The removed factors are
+nonzero, $|f_b|\ge(1-bB)^2$ and
+$|g_v-f_b|\le |v| R_\delta |f_b|$. At $h=0$ take $B=1$.
+The ratio bound for the single gate is then attained at
+$X=\ii$, $Y=-\ii$. Thus in the stated disk each averaged
+gate polynomial is nonzero on the closed bidisk and, by
+compactness, on a slightly larger one.}
+{若 $|x|,|y|\le1$ 且 $|h|\le\delta$，由引理\ref{lem:midpoint-disk}中的边界最大值计算有 $|X|,|Y|\le B$。所除因子均非零，$|f_b|\ge(1-bB)^2$ 且 $|g_v-f_b|\le |v| R_\delta |f_b|$。当 $h=0$ 取 $B=1$。此时单门比值上界在 $X=\ii$、$Y=-\ii$ 取到。故在所述圆盘中，每个平均门的多项式在闭双圆盘上非零，由紧性也在稍大的双圆盘上非零。}
+
+\bi{To pass to the full determinant use these eigenbases
+separately at the north and south matchings. Between them
+the horizontal maps become unitary matrices $U_1,U_2$
+by the corresponding changes of basis on rows and columns.
+With two fresh diagonal matrices of port variables
+$Y_1,Y_2$, the polynomial $\det(I+Y_1 U_1Y_2 U_2)$ is
+multiaffine and nonzero when every port has modulus less
+than one by the norm bound. Its coefficient for given
+occupations is the product of the two horizontal minors
+between those occupations by exterior expansion. Multiply
+by all averaged gate polynomials in separate variables,
+then apply Lemma~\ref{lem:midpoint-contract} to each port
+and its gate copy. This keeps exactly matching occupations
+and multiplies their coefficients. The product radius
+for each pair exceeds one, so one may set every remaining
+variable to one. The resulting sum of matched coefficients
+is the averaged trace $F(v;h)$.}
+{为转至整个行列式，在北、南两个匹配处分别使用上述本征基。其间的横向映射经行列相应换基后变为酉矩阵 $U_1,U_2$。另取两组端口变量对角阵 $Y_1,Y_2$。多项式 $\det(I+Y_1 U_1Y_2 U_2)$ 是多仿射式，且由范数界知所有端口模小于一时非零。由外幂展开，指定占据的系数是两层横向映射在这些占据间的子式之积。将它与变量互异的各平均门多项式相乘，再对各端口及对应的门变量用引理\ref{lem:midpoint-contract}。这恰保留匹配占据并将其系数相乘。每对的乘积半径大于一，因此可将所有剩下的变量置一。所得匹配系数之和正是平均迹 $F(v;h)$。}
+\end{proof}
+
+\bi{Write $C_{j,N}(h)=[v^j]N^{-1}\log(F(v;h)/F(0;h))$,
+using the branch zero at the origin. Expanding over the at
+most $N$ roots and applying Cauchy in $h$ gives}
+{令 $C_{j,N}(h)=[v^j]N^{-1}\log(F(v;h)/F(0;h))$，对数取原点为零的分支。按至多 $N$ 个根展开，并对 $h$ 用 Cauchy 估计得}
+\begin{equation}\label{eq:polar-coeff}
+ |C_{j,N}(h)|\le R_\delta^j/j,\quad
+ |C_{j,N}(0)|\le R^j/j,\quad
+ |C'_{j,N}(0)|\le R_\delta^j/(\delta j).
+\end{equation}
+\bi{These coefficients are analytic in $h$ on a neighborhood
+of its closed disk, since they are rational expressions in
+the polynomial coefficients with denominator a power of
+$F(0;h)$.}
+{这些系数在 $h$ 的闭圆盘邻域上解析，因为它们是多项式系数的有理表达式，分母为 $F(0;h)$ 的幂。}
+
+\subsection{\bi{From principal minors to connected terms}{从主子式到连通项}}
+\bi{Group the two row indices belonging to each vertical
+edge and use the same ordering on columns. Set}
+{将属于每条竖键的两个行指标编在一起，列取同样次序。置}
+\[
+ \mathcal B=(\partial_b\mathcal T_b)\mathcal T_b^{-1}.
+\]
+\bi{Only the two rows at $e$ depend on $\omega_e$, and the
+dependence is affine. Right multiplication by the inverse
+at the reference point yields}
+{只有 $e$ 对应的两行依赖 $\omega_e$，且为仿射依赖。右乘基准点的逆矩阵得}
+\[
+ \frac{\det\mathcal T(\boldsymbol\omega;h)}{\det\mathcal T_b}
+  =\det\!\left(I+\operatorname{diag}_e((\omega_e-b)I_2)\mathcal B\right).
+\]
+\bi{In a principal minor, selecting one or two indices on
+one edge gives the averaged weights
+$\mu=-bv$ and $\nu=(\rho+b^2)v$ respectively. To sum over
+edge positions independently use the vertex weights}
+{在主子式中，一条边选一个或两个指标时的平均权分别为 $\mu=-bv$ 和 $\nu=(\rho+b^2)v$。为使边位置能独立求和，取顶点权}
+\begin{equation}\label{eq:polar-weights}
+ w_{\{1\}}=w_{\{2\}}=\mu,\qquad w_{\{1,2\}}=\nu-\mu^2 .
+\end{equation}
+\begin{lemma}\label{lem:polar-connected}
+\bi{For a list of nonempty local subsets $I_i\subseteq\{1,2\}$
+write $\mathcal B[(e_i,I_i)_i]$ for the submatrix on the
+concatenated list of their indices, including repetitions.
+Then}
+{对非空局部子集 $I_i\subseteq\{1,2\}$ 构成的列表，以 $\mathcal B[(e_i,I_i)_i]$ 表示按各组指标依次接合后的子矩阵，允许重复。则}
+\begin{equation}\label{eq:polar-labelled}
+ \frac{F(v;h)}{F(0;h)}
+ =\sum_{l\ge0}\frac1{l!}
+ \sum_{e_1,\ldots,e_l}\ \sum_{I_1,\ldots,I_l}
+       \left(\prod_i w_{I_i}\right)\det\mathcal B[(e_i,I_i)_i].
+\end{equation}
+\bi{The formal logarithm is given by the same expression
+with $l\ge1$ and the determinant expanded over connected
+permutations only. A permutation connects vertices $i,j$
+if it maps an index of one to an index of the other.
+Connectedness ignores edge direction.}
+{形式对数由同一表达式给出，其中 $l\ge1$，行列式的排列展开只取连通排列。若一个顶点的某个指标被映到另一个顶点的某个指标，则排列将两顶点相连。判定连通性时忽略方向。}
+\end{lemma}
+\begin{proof}
+\bi{Repeated identical indices make the determinant zero.
+The two indices of an edge can occur as one vertex of
+weight $\nu-\mu^2$ or as two disjoint singletons of combined
+weight $\mu^2$. The two possibilities give the required
+$\nu$. Permuting the vertex list changes rows and columns
+together and leaves the determinant unchanged. The $l!$
+orders cancel the divisor. This proves \eqref{eq:polar-labelled}
+by the principal-minor expansion.}
+{重复同一指标使行列式为零。一条边的两个指标可作为权为 $\nu-\mu^2$ 的单个顶点出现，也可分为两个不交的单指标顶点，合权为 $\mu^2$。二者相加给出所需的 $\nu$。排列顶点列表同时重排行和列，不改变行列式，$l!$ 种次序与分母相消。由主子式展开即得式\eqref{eq:polar-labelled}。}
+
+\bi{Expand the determinant first, distinguishing all slots
+even at identical positions. For a prescribed partition
+of the labeled vertices into connected components the
+sum factors over its blocks. Indeed each matrix entry,
+vertex weight and permutation sign factors, and there
+are no restrictions between the positions in different
+blocks. The exponential of the connected sum gives exactly
+this partition sum, since the factorials choose unordered
+blocks of labeled vertices. Only $l\le j$ can affect degree
+$j$ by \eqref{eq:polar-weights}, so the argument is formal
+degree by degree. Deleting coincident positions after
+restricting to connected permutations would invalidate
+the factorization.}
+{先展开行列式，在相同位置也区分各个指标槽。指定带标号顶点按连通分量的分拆后，和按分拆的块分解。因为矩阵元乘积、顶点权和排列符号均分解，并且不同块的位置之间没有限制。连通和取指数恰给出这一分拆和，阶乘因子对应将带标号顶点分成无序的块。由式\eqref{eq:polar-weights}，第 $j$ 阶仅有 $l\le j$ 会贡献，故逐阶作为形式级数成立。在限制到连通排列后若删去重合位置，将破坏上述分解。}
+\end{proof}
+
+\subsection{\bi{The momentum integrals}{动量积分}}
+\bi{Take cell vectors $(1,1),(1,-1)$ with the white site
+one step east of the black site. From a black site the
+neighboring white sites to the east, north, west and south
+have respective cell displacements $(0,0),(0,-1),(-1,-1)$
+and $(-1,0)$. Acting on waves $e^{\ii k\cdot x}$ gives
+\eqref{eq:polar-symbol} and \eqref{eq:polar-matrix}.
+Locate both indices of an edge at the cell of its black
+endpoint. The white component is then evaluated at its
+shifted cell, giving the conjugation}
+{取原胞向量 $(1,1),(1,-1)$，胞中白点在黑点正东一格。从黑点出发，东、北、西、南四个相邻白点所在原胞的相对位移分别为 $(0,0),(0,-1),(-1,-1),(-1,0)$。作用在平面波 $e^{\ii k\cdot x}$ 上，即得式\eqref{eq:polar-symbol}和式\eqref{eq:polar-matrix}。将一条边的两个指标定位到黑端点所在原胞，白分量须取位移后的原胞值，故作共轭变换}
+\begin{equation}\label{eq:polar-fourier}
+ \begin{aligned}
+ S(k)&=\operatorname{diag}(1,e^{-\ii k_2},1,e^{-\ii k_1}),\\
+ \widehat{\mathcal B}(k)&=S(k)(\partial_b\mathcal T_b(k;h))
+                         \mathcal T_b(k;h)^{-1}S(k)^* .
+ \end{aligned}
+\end{equation}
+\bi{With this convention the entry from column $(y,\beta)$
+to row $(x,\alpha)$ is $\int_k e^{\ii k\cdot(x-y)}
+\widehat{\mathcal B}_{\alpha\beta}(k)$.}
+{按此约定，从列 $(y,\beta)$ 到行 $(x,\alpha)$ 的矩阵元为 $\int_k e^{\ii k\cdot(x-y)}\widehat{\mathcal B}_{\alpha\beta}(k)$。}
+
+\begin{definition}\label{def:polar-integral}
+\bi{Define $C_j(h)$ for $j\ge1$ by summing over $1\le l\le j$
+and over the following choices. At each of $l$ labeled
+vertices choose north or south and one of the three sets in
+\eqref{eq:polar-weights}. Give slots $a$ of a north vertex
+indices $\alpha(a)\in\{1,2\}$ according to their local
+labels, and add two for a south vertex. Use every connected
+permutation $\pi$ of the resulting $d$ slots. Its term is}
+{对 $j\ge1$，在 $1\le l\le j$ 及下述选择上求和定义 $C_j(h)$。在 $l$ 个带标号顶点处各选北或南及式\eqref{eq:polar-weights}中三个集合之一。北顶点的指标槽 $a$ 按局部标号取指标 $\alpha(a)\in\{1,2\}$，南顶点在此基础上加二。遍历所得 $d$ 个指标槽上的每个连通排列 $\pi$。其贡献为}
+\begin{equation}\label{eq:polar-integral}
+ \frac{\sgn\pi}{2\,l!}
+ \left([v^j]\prod_{i=1}^l w_{I_i}\right)
+ \int \prod_a
+       \widehat{\mathcal B}_{\alpha(a),\alpha(\pi(a))}(k_a).
+\end{equation}
+\bi{The line from $a$ to $\pi(a)$ carries momentum $k_a$.
+Require equal incoming and outgoing totals at each vertex
+modulo $2\pi$ in both coordinates. Choose a spanning tree
+on the vertices, give each nontree line its own normalized
+two-dimensional integral, including loops, and determine
+the tree momenta by conservation. The number of independent
+momenta is $d-l+1\le j+1$.}
+{从 $a$ 到 $\pi(a)$ 的线携带动量 $k_a$。在每个顶点，两坐标分别模 $2\pi$ 要求入流总量等于出流总量。在顶点图中选一棵生成树，每条非树线包括自环均取独立的归一化二维积分，树边动量由守恒确定。独立动量数为 $d-l+1\le j+1$。}
+\end{definition}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:polar-determinant}}{定理\ref{thm:polar-determinant}的证明}]
+\bi{Factor the real-space matrix at $b$ as
+$\mathcal L(I+A_h)$ with $\mathcal L=\operatorname{diag}(L_N,L_S)$.
+Since $J(0)$ has eigenvalues $\pm\ii$ in an orthonormal
+basis, $L_e^{-1}D_e$ has norm $s_b$. The two horizontal
+rotations have norm one, including at open ends.
+The diagonal blocks of $A_h$ vanish, and its two off-diagonal
+blocks have norm at most $\kappa=e^\delta s_b<1$.
+The same bound holds in every volume and on the plane.
+The log determinant divided by $N$ thus equals}
+{将取值为 $b$ 的实空间矩阵分解为 $\mathcal L(I+A_h)$，其中 $\mathcal L=\operatorname{diag}(L_N,L_S)$。因 $J(0)$ 在标准正交基中的本征值为 $\pm\ii$，$L_e^{-1}D_e$ 范数为 $s_b$。两个横层旋转的范数均为一，在开端也如此。$A_h$ 对角块为零，两个非对角块的范数至多为 $\kappa=e^\delta s_b<1$。此界对各体积及平面都成立。因此对数行列式除以 $N$ 等于}
+\[
+ \log(1+c^2 b^2)+
+   \frac1N\sum_{a\ge1}\frac{(-1)^{a-1}}a\operatorname{Tr} A_h^a .
+\]
+\bi{The first term counts $N$ vertical edges. The second
+has absolute term bound $2\kappa^a/a$. For fixed $a$, the
+propagation range is bounded independently of the volume.
+Away from horizontal ends and once the circumference exceeds
+twice this range, diagonal entries are their plane values.
+A cell has two sites and four matrix indices. Its trace in
+the infinite lattice is the integral of the symbol trace by
+Fourier inversion. This gives $\tfrac12\int_k\log\det
+\mathcal T_b(k;h)$ in the limit, including the extracted
+term. At real $h$, opposite momenta give conjugate series,
+so the integrated imaginary part is zero. The number of
+edges per site tends to two. This proves the reference
+part of the formula.}
+{首项计入 $N$ 条竖键。级数各项绝对值至多为 $2\kappa^a/a$。固定 $a$ 时传播距离有与体积无关的上界。远离水平开端且周长超过此距离的两倍后，对角元就是平面值。每个原胞有两个格点、四个矩阵指标。由 Fourier 反演，无限格点上一个原胞的迹为符号迹的积分。因此包括提出的项在内，极限为 $\tfrac12\int_k\log\det\mathcal T_b(k;h)$。当 $h$ 实，互为相反数的动量给出共轭级数，故积分虚部为零。每点边数趋于二。这证明了公式中的基准项。}
+
+\bi{For the kernels use}
+{对矩阵核使用}
+\[
+ \mathcal B=(\partial_b\mathcal T_b)\sum_{a\ge0}(-A_h)^a\mathcal L^{-1}.
+\]
+\bi{The outer factors have uniformly bounded norm and
+finite propagation. If their ranges sum to at most $a_0$
+and that of $A_h$ is at most $a_1\ge1$, an entry between
+sites at lattice distance $D$ receives no term before
+$a=\max(0,\lceil(D-a_0)/a_1\rceil)$, using cyclic distance
+vertically. Its modulus is at most $C\kappa^a/(1-\kappa)$.
+This bound is summable over the second site uniformly in
+the first, since a shell of radius $D$ has at most
+$C'(D+1)$ sites. It is unchanged up to fixed constants
+after moving indices to black endpoints. At fixed
+displacement, entries converge in the interior by the
+finite propagation of every partial sum and its uniform
+remainder bound.}
+{外侧两个因子的范数一致有界且传播距离有限。若其传播距离之和至多为 $a_0$，而 $A_h$ 的传播距离至多为 $a_1\ge1$，则格点距离为 $D$ 的两点间的矩阵元从 $a=\max(0,\lceil(D-a_0)/a_1\rceil)$ 项起才有贡献，竖向按周期距离计算。其模至多为 $C\kappa^a/(1-\kappa)$。因半径 $D$ 的壳至多有 $C'(D+1)$ 个点，该界关于第二点的和对第一点一致有界。将指标移到黑端点只改变固定常数。固定位移时，由每个部分和的有限传播及一致余项界，内部矩阵元收敛。}
+
+\bi{Fix a connected permutation in
+Lemma~\ref{lem:polar-connected} and hold the first vertex
+fixed. On a spanning tree use the summable estimate just
+proved. Bound other entries by their common supremum.
+Summing from leaves to root gives absolute summability
+uniformly in volume and $|h|\le\delta$. Moreover the part
+with some vertex at distance greater than $D$ from the root
+tends uniformly to zero. For $l>1$ such a tree has a line
+longer than $D/(l-1)$ in the metric on black endpoints,
+and its tail sum tends to zero. At bounded distances,
+the fraction of roots near an end vanishes and vertical
+wrapping disappears in the limit. We may consequently take
+the plane limit at fixed radius and then let it increase.
+There are $N/2$ cells, giving the factor $1/2$ after
+normalization.}
+{在引理\ref{lem:polar-connected}中固定一个连通排列及第一个顶点。在生成树上用刚证的可和界，其他矩阵元用共同上界。从叶到根求和得关于体积及 $|h|\le\delta$ 一致的绝对可和性。此外，某顶点离根超过 $D$ 的部分一致趋零。因为当 $l>1$ 时，按黑端点间距离，树上至少一条线长于 $D/(l-1)$，其尾和趋零。在有界距离内，靠近开端的根所占比例趋零，竖向绕行效应也随体积增大而消失。因此可在固定半径内取平面极限，再增大半径。共有 $N/2$ 个原胞，按点数归一化后给出因子 $1/2$。}
+
+\bi{To see the momentum rule, first give each kernel finite
+range and expand its Fourier polynomial on each line.
+For fixed directed displacements, integration in each
+nontree momentum forces zero signed displacement around its
+fundamental cycle, by orthogonality of characters. Indeed
+conservation determines tree momenta by successively solving
+at leaves, with coefficients $\pm1$ for the eliminated
+variable. A unit flow on a nontree line then runs back along
+the unique tree path. The constraints are precisely those
+for consistent vertex positions, uniquely obtained along the
+tree once the root is fixed. Loops must have zero displacement.
+This proves \eqref{eq:polar-integral} for truncated kernels,
+with no extra multiplicity. Absolute summability and the
+resulting uniform Fourier convergence remove the range
+restriction. Hence $C_{j,N}\to C_j$ uniformly on the stated
+$h$ disk for each fixed $j$.}
+{为证明动量规则，先将各核截成有限距离，在每条线上展开其 Fourier 多项式。固定各有向位移后，按特征标正交性，每个非树动量的积分要求对应基本环上的带符号位移和为零。事实上由叶子逐一解守恒方程即可确定树动量，被消去变量的系数为 $\pm1$。因此非树线上的单位流沿唯一的树路径返回。这些约束恰保证存在相容的顶点位置，给定根后沿树唯一确定。自环位移必须为零。这证明截断核的式\eqref{eq:polar-integral}，没有额外重数。由绝对可和性及其给出的 Fourier 一致收敛性，可去除距离限制。故对每个固定 $j$，在所述 $h$ 圆盘上 $C_{j,N}\to C_j$ 一致成立。}
+
+\bi{Sum the bounds \eqref{eq:polar-coeff} at $v=1$,
+using \eqref{eq:polar-endpoint}. Uniform convergence permits
+the derivative at $h=0$ by Cauchy's formula. The physical
+pressure limit on a real neighborhood is unchanged by the
+open ends by the surface estimate. Therefore its derivative
+is the magnetization, proving \eqref{eq:polar-series}.
+The geometric majorants give \eqref{eq:polar-tail}. They
+apply to the total at each order. We have used absolute
+summability of individual connected terms only at fixed
+order.}
+{在 $v=1$ 使用式\eqref{eq:polar-endpoint}并对式\eqref{eq:polar-coeff}求和。一致收敛允许由 Cauchy 公式在 $h=0$ 求导。在实邻域内，由表面估计知开端不改变物理压强极限，故其导数为磁化，得式\eqref{eq:polar-series}。几何级数上界给出式\eqref{eq:polar-tail}。这些界作用于各阶总和，单个连通项的绝对可和性仅在固定阶上使用。}
+\end{proof}
+
+\subsection{\bi{Finite quadrature and a separate integration error}{有限求积及单列的积分误差}}
+\bi{For an explicit finite evaluation replace the inverse
+series by terms $0,\ldots,m$ and the log series by terms
+$1,\ldots,m$. The error in the reference log per site is
+at most $2\kappa^{m+1}/[(m+1)(1-\kappa)]$. Put
+$C=(c+e^\delta)/(1-\kappa)$. Both exact and approximate
+symbol entries in \eqref{eq:polar-fourier} have modulus at
+most $C$, and their difference is at most $C\kappa^{m+1}$.
+Indeed $\|\mathcal L^{-1}\|\le1$ and
+$\|\partial_b\mathcal T_b\|\le c+e^\delta$ by splitting
+diagonal and off-diagonal blocks. For a product of $d$
+entries, telescope one replacement at a time. Its integrated
+error is bounded by $d C^d\kappa^{m+1}$. Multiply by the
+absolute scalar weight in \eqref{eq:polar-integral} and sum
+over the finitely many retained terms. For the derivative
+divide these uniform error bounds by $\delta$ by Cauchy's
+formula. Alternatively differentiate the entries directly
+using $(T^{-1})'=-T^{-1}T'T^{-1}$ and the off-diagonal
+derivative of \eqref{eq:polar-matrix}.}
+{显式有限求值时，逆矩阵级数取第 $0,\ldots,m$ 项，对数级数取第 $1,\ldots,m$ 项。基准每点对数的误差至多为 $2\kappa^{m+1}/[(m+1)(1-\kappa)]$。置 $C=(c+e^\delta)/(1-\kappa)$。式\eqref{eq:polar-fourier}的精确及近似符号矩阵元的模均至多为 $C$，二者差的模至多为 $C\kappa^{m+1}$。这是因为 $\|\mathcal L^{-1}\|\le1$，且分开对角与非对角块得 $\|\partial_b\mathcal T_b\|\le c+e^\delta$。对 $d$ 个矩阵元的乘积逐项替换作望远镜求和，积分误差至多为 $d C^d\kappa^{m+1}$。乘以式\eqref{eq:polar-integral}的标量权绝对值，对有限个保留项求和。导数误差由 Cauchy 公式将这些一致界除以 $\delta$ 得到。也可用 $(T^{-1})'=-T^{-1}T'T^{-1}$ 和式\eqref{eq:polar-matrix}的非对角块导数直接计算。}
+
+\bi{These truncations give Laurent polynomials.
+Since $J^2=-I$, each vertical inverse times its $D$ block
+has frequency at most one in each coordinate. The additional
+horizontal rotation makes the range at most two per power
+of $A_h$. The left derivative, right inverse layer and
+two shifts add at most $2+1+2$ more. Thus each truncated
+entry has coordinate frequencies bounded by $2m+5$.
+After tree substitution each independent momentum enters
+each line with coefficient $0$ or $\pm1$. A uniform product
+grid with more than $d(2m+5)$ points per direction integrates
+the truncated product exactly by finite Fourier orthogonality.
+More than $2m$ points suffice for the truncated log.
+Errors from inverse and log truncation or floating-point
+evaluation are separate from \eqref{eq:polar-tail}.}
+{这些截断给出 Laurent 多项式。因 $J^2=-I$，每个竖层逆矩阵乘以相应的 $D$ 块后各坐标频率至多为一。再乘横层旋转使 $A_h$ 每次幂增加的范围至多为二。左侧导数、右侧逆层及两个位移至多再增加 $2+1+2$。故每个截断矩阵元的坐标频率至多为 $2m+5$。代入树动量后，每个独立动量在线上的系数为 $0$ 或 $\pm1$。由离散 Fourier 正交性，各方向取多于 $d(2m+5)$ 个点的等距乘积网格即可精确积分截断后的乘积。截断对数各方向取多于 $2m$ 个点即足够。逆矩阵及对数截断误差和浮点求值误差均需在式\eqref{eq:polar-tail}之外另计。}
+
+\subsection{\bi{A domain for complex sign means}{复符号均值的容许区域}}
+\begin{proposition}\label{prop:polar-ellipse}
+\bi{Use the two complete vertical matchings, with any fixed
+horizontal signs. At physical $H>0$ the biased determinant
+average of Section~\ref{sec:rotation-filter} stays nonzero
+when each vertical sign mean $a_e$ varies independently in}
+{使用两层完整的竖向匹配，横向符号任意固定。在物理场 $H>0$ 处，若各竖边的符号均值 $a_e$ 独立地在下列椭圆内取值，则第\ref{sec:rotation-filter}节的偏置行列式平均保持非零，}
+\begin{equation}\label{eq:polar-ellipse}
+ \frac{(\operatorname{Re}a_e)^2}{\cosh^2\beta}
+ +\frac{(\operatorname{Im}a_e)^2}{\sinh^2\beta}<1 .
+\end{equation}
+\bi{The boundary is attained by zeros of the local symbol
+on the distinguished boundary of the bidisk.}
+{局部符号在双圆盘的双圆周边界上的零点可达到该椭圆边界。}
+\end{proposition}
+\begin{proof}
+\bi{Use formal weights $(1\pm a_e)/2$ at $\omega_e=\pm\sqrt\rho$
+with $h=0$. The determinant of \eqref{eq:midpoint-bond}
+gives $\sqrt\rho(1-c^2)/(1+c^2\rho)=tr$ by taking the positive
+root. Divide the gate by $1+c^2\rho$. Its empty, single and
+double weights are $1,t(qI+a_e rJ(0)),t^2$. This is the
+original biased gate with an extra $t$ per occupied index.
+Since the trace preserves particle number and there are
+two complete vertical layers, this inserts $t^2=z$ once
+per particle. The cyclic shift in layer order does not
+change the trace.}
+{取 $h=0$，在 $\omega_e=\pm\sqrt\rho$ 处用形式权重 $(1\pm a_e)/2$。对式\eqref{eq:midpoint-bond}取行列式并取正根，得 $\sqrt\rho(1-c^2)/(1+c^2\rho)=tr$。将门除以 $1+c^2\rho$，空、单、双占据权重依次为 $1,t(qI+a_e rJ(0)),t^2$。这正是每个占据指标另乘 $t$ 的原偏置门。因迹中粒子数保持且竖向两层均为完全匹配，每个粒子合计得到一次 $t^2=z$。循环移动层次序不改变迹。}
+
+\bi{In place of \eqref{eq:polar-port} the normalized symbol
+is now $1+\rho XY+\ii\sqrt\rho\,a_e(X-Y)$ up to a nonzero
+constant. For $X=e^{\ii(\psi+\varphi)}$,
+$Y=e^{\ii(\psi-\varphi)}$, multiply it by $e^{-\ii\psi}$
+to obtain}
+{此时替代式\eqref{eq:polar-port}的归一化符号相差非零常数因子为 $1+\rho XY+\ii\sqrt\rho\,a_e(X-Y)$。置 $X=e^{\ii(\psi+\varphi)}$、$Y=e^{\ii(\psi-\varphi)}$，将它乘以 $e^{-\ii\psi}$ 得}
+\[
+ (1+\rho)\cos\psi-\ii(1-\rho)\sin\psi
+                   -2\sqrt\rho\,a_e\sin\varphi .
+\]
+\bi{Divide by $2\sqrt\rho$. The first two terms trace the
+ellipse with semiaxes $\cosh\beta,\sinh\beta$ while
+$a_e\sin\varphi$ remains inside. Thus there is no zero
+on the two circles. Move from $0$ to $a_e$ along a line
+segment. At zero the symbol is nonvanishing on the closed
+bidisk. For fixed $|Y|=1$ the root count inside the $X$
+circle cannot change. Next fix any $|X|\le1$ and apply
+the same argument to $Y$ using the first conclusion at
+every point of the segment. This proves nonvanishing on
+the closed bidisk, so the port contraction in
+Lemma~\ref{lem:polar-disk} applies. Setting $\sin\varphi=1$
+realizes every boundary value as a local zero. This need
+not make the contracted polynomial vanish.}
+{除以 $2\sqrt\rho$ 后，前两项沿半轴为 $\cosh\beta,\sinh\beta$ 的椭圆运动，而 $a_e\sin\varphi$ 保持在内部。故双圆周上无零点。令参数沿线段从零变到 $a_e$。在零处符号在闭双圆盘上非零。固定 $|Y|=1$ 后，$X$ 圆周内根数不变。再固定任意 $|X|\le1$，利用整条线段上前一步的结论，对 $Y$ 作同样论证。这证明了闭双圆盘上的无零性，故可作引理\ref{lem:polar-disk}的端口收缩。取 $\sin\varphi=1$ 可使每个椭圆边界值成为局部零点，此时收缩后的多项式未必为零。}
+\end{proof}
+
+\bi{Finally, at $b=0$ every averaged vertical gate is
+diagonal with bond weight $W(v\rho)$ and the indicated
+auxiliary field. Consequently the independent-row coefficients
+give $C_j(0)=\rho^jP_j$ and $C'_j(0)=\rho^j B_j$ for $j\ge1$.
+Indeed for real $0\le v\le1$ and small real $h$ the free
+row ends change the log per site by at most a boundary term,
+since the restored horizontal weights are between $q$ and
+one. Thus the reference and full pressure functions agree
+with the periodic-row limits at $u=v\rho$. Equality of
+the means follows by convexity at differentiable fields.
+More explicitly the row expansion at any such $h$ in a
+small real interval is locally uniform there. The enlarged
+site disk in \eqref{eq:midpoint-disk} allows
+$x_i=e^{-2h}$ for $|u|\le s$ with $\rho<s<1$ and $h$
+sufficiently small, so the log coefficients and their
+derivatives converge there by the same row proof and
+Cauchy's formula. Comparing coefficients in $v$ gives
+the identities. The zero-bias limit has the smaller
+geometric factor in the pressure bound.}
+{最后，$b=0$ 时每个平均竖门都为对角，键权为带所述附加场的 $W(v\rho)$。因此对 $j\ge1$，独立行系数给出 $C_j(0)=\rho^jP_j$ 及 $C'_j(0)=\rho^j B_j$。具体地，对实数 $0\le v\le1$ 和小实场 $h$，由于补回的横键权介于 $q$ 和一之间，自由行端使每点对数的变化至多为边界项。因此基准和全压强函数与 $u=v\rho$ 下周期行的相应极限一致。对可微场由凸性也有均值相等。更明确地，在小实区间内行展开关于 $h$ 局部一致。取 $\rho<s<1$，由式\eqref{eq:midpoint-disk}扩大的格点圆盘，当 $|u|\le s$ 且 $h$ 充分小时可取 $x_i=e^{-2h}$，故由相同的行证明及 Cauchy 公式得对数系数及其导数收敛。比较 $v$ 的系数即得上述恒等式。零偏置极限的压强界有较小的几何因子。}

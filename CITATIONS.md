@@ -337,6 +337,18 @@ For approximation in the Lee–Yang region compare
 [Liu, Sinclair and Srivastava, Theorem 1.1](https://arxiv.org/pdf/1704.06493#page=3)
 and [Shao and Shi](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2026.114).
 
+The [midpoint construction](paper/sections/polar_chains.tex) uses a
+two-leg decoration transformation. See [Rojas and de Souza, equation (31)](https://arxiv.org/pdf/1102.2200#page=6)
+and [Strečka and Jaščur](https://arxiv.org/abs/1511.03031).
+For analyticity and exponential decay see
+[Penrose and Lebowitz](https://sites.math.rutgers.edu/~lebowitz/PUBLIST/jll.pub_115.pdf).
+The [second expansion](paper/sections/polar_rotations.tex) uses the
+shared sign on the two ports of a vertical edge. Related work includes
+[Pollet, Kiselev, Prokof'ev and Svistunov on Grassmann variables](https://arxiv.org/abs/1605.01953)
+and [Rossi on connected determinants](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.045701).
+The proofs derive the finite interpolation, its disk of analyticity
+and the momentum rules for the square lattice here.
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -377,6 +389,8 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [共享符号](paper/sections/shared_sign_codes.tex)的奇偶校验背景见 Ermon 等。[双层比较](paper/sections/plasma.tex)的平面玻色化及有界域结果分别参见 Dubédat 与 Junnila 等。这里用圆盘矩与切换估计确定平面归一化，用 Duminil-Copin、Hongler 和 Nolin 的推论 17 处理体积极限。[点对修正](paper/sections/block_projection.tex)用临界两点归一化和 GKS。套用 Šamaj 与 Travěnec 公式的估值取决于中性方盒压强的认同，无限体积输入的讨论见 Bauerschmidt 与 Webb。
 
 [四层实旋转](paper/sections/rotation_filter.tex)的符号平均思路来自算术张量几何的共享标签投影。外幂计算、偏置稳定性和方格闭路符号均在文中证明。一般稳定性与费米子结果见 Borcea 和 Brändén 及 Rayudu 等。[逐次平均符号](paper/sections/rotation_pressure.tex)所需的局部数据仍随阶数增长。李–杨区域的近似算法可对照 Liu、Sinclair 和 Srivastava 及 Shao 和 Shi。
+
+[中点构造](paper/sections/polar_chains.tex)使用两支路装饰变换，见 Rojas 和 de Souza 式 (31) 以及 Strečka 和 Jaščur 的综述。解析性与指数衰减见 Penrose 和 Lebowitz。[二维行列式展开](paper/sections/polar_rotations.tex)在每条竖键的两端口上共用符号。相关 Grassmann 展开见 Pollet 等，连通行列式方法见 Rossi。本文推导方格上的插值、无零域与动量规则。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

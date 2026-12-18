@@ -250,6 +250,32 @@
     ],
     "scope": "Dyadic pressure and magnetization formulas, finite local coefficients and rational enclosures with both tails. / 逐尺度压强及磁化公式、有限局部系数和计入两类余项的有理区间。"
   },
+  "24": {
+    "state": "integrated",
+    "targets": [
+      "thm:midpoint",
+      "prop:midpoint-optimal",
+      "lem:midpoint-disk",
+      "eq:midpoint-recurrence",
+      "thm:midpoint-winding",
+      "prop:midpoint-decay",
+      "app:midpoint"
+    ],
+    "scope": "Optimal single-bond disk path, independent rows, coefficient costs, first cylindrical winding and spin decay. / 单键最优圆盘路径、独立行、系数代价、圆柱首次绕行与自旋关联衰减。"
+  },
+  "25": {
+    "state": "integrated",
+    "targets": [
+      "thm:polar-determinant",
+      "eq:polar-endpoint",
+      "lem:polar-disk",
+      "lem:polar-connected",
+      "def:polar-integral",
+      "prop:polar-ellipse",
+      "app:midpoint"
+    ],
+    "scope": "Two-dimensional reference determinant, connected momentum integrals, error bounds and a domain for complex sign means. / 二维基准行列式、连通动量积分、误差界与复符号均值区域。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

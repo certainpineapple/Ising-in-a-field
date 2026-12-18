@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage{fontspec}
 \usepackage{graphicx}
-\usepackage{alphalph}
+\usepackage{alphalph,etoolbox}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{21,48,72}
 \definecolor{pine}{RGB}{0,95,86}
@@ -42,6 +42,8 @@
 \hypersetup{pdftitle={\bi{The square-lattice Ising model in a field}{二维有场正方晶格 Ising 模型}},pdfauthor={certainpineapple}}
 \urlstyle{same}
 \makeatletter
+% Allow space for three-digit sections and two-letter appendices.
+\patchcmd{\l@section}{1.5em}{2.35em}{}{\PackageWarning{paper}{Check contents number width}}
 \def\ps@running{\def\@oddhead{\normalfont\small\color{ink}\bi{The square-lattice Ising model in a field}{二维有场正方晶格 Ising 模型}\hfil\thepage}%
  \let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
 \makeatother

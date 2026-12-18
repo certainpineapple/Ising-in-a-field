@@ -1,0 +1,147 @@
+\section{\bi{Midpoint recurrences and determinant checks}{中点递推与行列式核验}}\label{app:midpoint}
+\subsection{\bi{Exact winding coefficients}{绕行系数的精确值}}
+\bi{At $q=32/45$, $c=1/3$, equations
+\eqref{eq:midpoint-row} and \eqref{eq:midpoint-Q} give}
+{当 $q=32/45$、$c=1/3$ 时，式\eqref{eq:midpoint-row}及式\eqref{eq:midpoint-Q}给出}
+\[
+ \lambda_+=143/135,\quad\gamma=7/143,\quad a=1/4,\qquad
+ m_{\rm row}=15/17,\qquad P_1=625/2601 .
+\]
+\bi{For the last equality, the dominant row eigenvector
+has squared coordinates $16/17$ and $1/17$. A first-order
+insertion between independent rows has expectation
+$[(16c+c^{-1})/17]^2$. The script \texttt{check\_midpoint.py}
+uses rational arithmetic in \eqref{eq:midpoint-recurrence}
+and \eqref{eq:midpoint-mag} for $m$ and $m+1$ rows,
+$m=3,4,5,6$. The two lists agree below degree $m$ for
+both observables. At degree $m$ the pressure difference
+equals \eqref{eq:midpoint-winding}. For example,}
+{最后一个等式可由行主本征向量的坐标平方 $16/17$、$1/17$ 验证。独立行之间一阶插入的期望为 $[(16c+c^{-1})/17]^2$。程序 \texttt{check\_midpoint.py} 对 $m=3,4,5,6$ 分别取 $m$ 行与 $m+1$ 行，以有理数计算式\eqref{eq:midpoint-recurrence}及式\eqref{eq:midpoint-mag}。两种观测量的两列系数在低于 $m$ 阶时相同。在 $m$ 阶，压强系数之差等于式\eqref{eq:midpoint-winding}。例如有}
+\[
+ w_3=\frac{590239244484608}{28604965356500625},\qquad
+ w_4=\frac{117250430772963180544}{18972386297525822034375}.
+\]
+\bi{The script evaluates $\mathcal P_n(x)$ by the recurrence
+$(n+1)\mathcal P_{n+1}=(2n+1)x\mathcal P_n-n\mathcal P_{n-1}$
+with initial values $1,x$, obtained by differentiating the
+generating function. It also uses}
+{程序用初值 $1,x$ 及递推 $(n+1)\mathcal P_{n+1}=(2n+1)x\mathcal P_n-n\mathcal P_{n-1}$ 计算 $\mathcal P_n(x)$，此式由生成函数求导得到。另用}
+\[
+ \mathcal P_n(x)=2^{-n}\sum_{j=0}^n\binom nj^2(x-1)^{n-j}(x+1)^j .
+\]
+\bi{Indeed for $u=(x-1)/2$, $v=(x+1)/2$ this sum is
+the constant term of $[(1+y)(u+v/y)]^n$. Sum the geometric
+series in a variable $s$ and take the constant term.
+It equals}
+{事实上，令 $u=(x-1)/2$、$v=(x+1)/2$，该和为 $[(1+y)(u+v/y)]^n$ 的常数项。引入变量 $s$ 求几何级数后取常数项，得到}
+\[
+ \sum_{j\ge0}\binom{2j}j\frac{(uvs^2)^j}{(1-xs)^{2j+1}}
+       =\frac1{\sqrt{1-2xs+s^2}},
+\]
+\bi{since $4uv=x^2-1$.}
+{其中用到 $4uv=x^2-1$。}
+
+\subsection{\bi{All terms on a two-by-four cylinder}{二乘四圆柱的全部插值项}}
+\bi{Take two sites across and period four vertically. Use}
+{取横向两点，竖向周期四。令}
+\[
+ q=21/29,\quad r=20/29,\quad t=13/35,\quad
+ c=49/195,\quad \sqrt\rho=25/91,\quad b=1/100 .
+\]
+\bi{By direct substitution $q^2+r^2=1$,
+$c(1+\rho)=qt(1+c^2\rho)$ and $c^2+\rho=t^2(1+c^2\rho)$.
+Here $R=7897919/81162081$ and $\rho<R<t^2$.
+Every entry of the real-space matrix at $h=0$ is rational.
+For each of the $3^8$ choices take the two rows at each edge
+from the matrices at $b,\sqrt\rho,-\sqrt\rho$ respectively.
+Multiply by the common denominator $d$ and divide the
+integer determinant by $d^{16}$. The fraction-free elimination
+replaces each trailing entry by}
+{直接代入有 $q^2+r^2=1$、$c(1+\rho)=qt(1+c^2\rho)$ 及 $c^2+\rho=t^2(1+c^2\rho)$。此时 $R=7897919/81162081$，且 $\rho<R<t^2$。在 $h=0$ 时实空间矩阵的各元均为有理数。对 $3^8$ 种选择，逐边从取 $b,\sqrt\rho,-\sqrt\rho$ 的矩阵中选取对应的两行。乘以公分母 $d$，将整数行列式除以 $d^{16}$。无分数消元时，将每个后部元素换为}
+\[
+ a_{ij}\ \longleftarrow\
+ (a_{kk}a_{ij}-a_{ik}a_{kj})/p,\qquad i,j>k,
+\]
+\bi{with $p$ the preceding pivot, initially one. After
+eliminating $k$ indices, each trailing entry is the minor
+on those indices bordered by its row and column. Indeed
+before the next update these entries are the previous
+leading determinant times the Schur complement entries.
+Taking the displayed two by two determinant and dividing
+by that leading determinant gives the next bordered minor.
+The code checks all pivot conditions and exact divisions.}
+{其中 $p$ 为前一次主元，初值为一。消去 $k$ 个指标后，每个后部元素是以这些指标为基础、再加上该行与该列的加边子式。事实上在下一次更新前，这些元素为前面主子式的行列式乘以 Schur 补的相应元素。按上式取二阶行列式再除以该主子式，即得下一个加边子式。程序检查所有所需主元及整除性。}
+
+\bi{Let $S_j$ be the sum of determinants using $j$ edges
+at either signed value, divided by $2^j$. The polynomial
+is $\sum_{j=0}^8 S_j v^j(1-v)^{8-j}$ by \eqref{eq:polar-average}.
+At one the computed value divided by $(1+c^2\rho)^8$
+equals the direct sum of $q^{|\delta X|}t^{2|X|}$ over
+the 256 spin sets on the graph with eight vertical and
+four horizontal edges. The report also verifies absence
+of roots throughout $|v|\le1/R$ for this example. Starting
+with $A(y)=F(y/R;0)$ of degree at most $n=8$ and real
+coefficients $a_0,\ldots,a_n$, repeat}
+{令 $S_j$ 为恰有 $j$ 条边取正负两种值之一时的行列式之和除以 $2^j$。由式\eqref{eq:polar-average}，多项式为 $\sum_{j=0}^8 S_j v^j(1-v)^{8-j}$。在一点的计算值除以 $(1+c^2\rho)^8$，等于在含八条竖键、四条横键的图上对 256 个自旋集直接求 $q^{|\delta X|}t^{2|X|}$ 之和。报告还核验本例在 $|v|\le1/R$ 内无根。从次数至多为 $n=8$ 的实系数多项式 $A(y)=F(y/R;0)$ 出发，系数为 $a_0,\ldots,a_n$，反复作}
+\[
+ A(y)\ \longleftarrow\ a_0 A(y)-a_n y^n A(1/y),
+ \qquad n\ \longleftarrow\ n-1 .
+\]
+\bi{Common scalar factors may be removed. The highest
+term cancels. Each of the eight exact ratios $|a_n/a_0|$
+is less than $544/1000$, and the final constant is nonzero.
+Working backwards, any unit-circle zero of the previous
+polynomial would persist in the new one by reality. With
+such zeros excluded, the second term has strictly smaller
+modulus on the circle than the first. By {\LatinNames Rouché}'s
+theorem the root counts inside agree. This proves the finite
+check including the circle, independently of the open-disk
+argument in Lemma~\ref{lem:polar-disk}.}
+{可约去公共标量因子，最高次项消去。八次计算的精确比值 $|a_n/a_0|$ 均小于 $544/1000$，末项常数非零。逆向论证时，若上一步多项式有单位圆上的零点，因系数为实数，该根会保留到新多项式。排除圆周零点后，第二项在圆周上的模严格小于第一项，由 {\LatinNames Rouché} 定理圆内根数相同。这就独立于引理\ref{lem:polar-disk}的开圆盘论证，完成本例包括圆周的核验。}
+
+\subsection{\bi{Numerical comparisons}{数值对照}}
+\bi{For the two parameter choices below, the first two
+columns are order-twelve values from independent rows.
+The last two columns evaluate only the truncation bounds
+\eqref{eq:midpoint-tail}. Floating-point error is excluded.}
+{下列两组参数的前两列数值为独立行展开的十二阶近似，后两列仅计算式\eqref{eq:midpoint-tail}的截断界，未计浮点误差。}
+\[
+ \begin{array}{c|cccc}
+ (K,H)&p_{12}&M_{12}&E_p&E_M\\\hline
+ (\tfrac12\log2,\tfrac12\log2)&1.0783390681&0.901750949&
+  4.5323\,10^{-6}&1.1384\,10^{-4}\\
+ (0.04,0.4)&0.7855009088&0.436223453&
+  2.9653\,10^{-12}&4.2481\,10^{-11}
+ \end{array}
+\]
+\bi{The pressures use $\rho\approx0.45141623,0.15604716$
+respectively. For the determinant comparison take $b$ half
+the smaller upper endpoint in \eqref{eq:polar-bias}. At
+the first parameter choice, $b\approx0.00816394506$ and
+$R\approx0.47540820$. A $32\times32$ grid for
+\eqref{eq:polar-fourier} gives}
+{两组压强分别使用 $\rho\approx0.45141623,0.15604716$。对行列式计算，取 $b$ 为式\eqref{eq:polar-bias}中较小上端点的一半。在第一组参数处，$b\approx0.00816394506$ 且 $R\approx0.47540820$。式\eqref{eq:polar-fourier}用 $32\times32$ 网格得}
+\[
+ P_0(0)\approx1.0281537398,\qquad
+ C_1(0)\approx0.0444053164,\qquad C_2(0)\approx0.0046389864 .
+\]
+\bi{The program uses inverse discrete Fourier transformation
+for the kernel. At second order it subtracts the product
+of the two one-vertex determinants from the determinant
+on the combined list and retains the $-b^2v^2$ part of
+\eqref{eq:polar-weights}. A separate test on a periodic
+three-by-three cell grid replaces the corresponding rows
+directly. For the ratio $A_i$ of the one-edge signed average
+to the reference and the two-edge analogue $A_{ij}$,
+the two log coefficients before site normalization are}
+{程序用离散 Fourier 逆变换求核。二阶时，从合并列表的行列式中扣除两个单顶点行列式的乘积，并保留式\eqref{eq:polar-weights}的 $-b^2v^2$ 项。另一测试在三乘三的周期原胞网格上直接换行。记单边正负取值平均与基准的比值为 $A_i$，两边的相应比值为 $A_{ij}$。按点数归一化前，两个对数系数为}
+\[
+ \sum_i(A_i-1),\qquad
+ \sum_{i<j}(A_{ij}-A_i A_j)-\tfrac12\sum_i(A_i-1)^2 .
+\]
+\bi{This follows by expanding each average as the reference
+plus $v$ times the change and subtracting half the square
+of the linear term. These numerical comparisons check the
+discrete formulas. No interval accuracy is assigned to the
+momentum integrals computed on a finite grid.}
+{这是将各平均展开为基准加上 $v$ 乘以改变量，再减去一次项平方的一半所得。这些数值比较核对离散公式。有限网格上的动量积分计算未作区间精度认证。}

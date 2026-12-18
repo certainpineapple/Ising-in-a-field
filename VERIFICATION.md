@@ -8,7 +8,7 @@ have different scopes. Manuscript proofs are candidates for independent review.
 
 Use Python 3.10 or later. Run these commands from the repository root. The TeX build uses
 XeLaTeX and BibTeX with the LaTeX base, AMS packages, booktabs, geometry, graphicx, xcolor,
-alphalph, fontspec and hyperref. Install TeX Gyre Termes and Heros plus Noto Serif CJK SC and Noto Sans
+alphalph, etoolbox, fontspec and hyperref. Install TeX Gyre Termes and Heros plus Noto Serif CJK SC and Noto Sans
 CJK SC, or the Windows fallbacks Times New Roman, Arial, SimSun, SimHei and Microsoft YaHei.
 
 ~~~sh
@@ -1472,6 +1472,39 @@ full report exactly. Use `--write` to regenerate. The width-twelve
 cylinder and floating-point quadrature in the example programs serve
 as numerical comparisons only.
 
+## Midpoint spins and the two-dimensional determinant
+
+```sh
+python scripts/test_polar_series.py
+python scripts/test_polar_rotations.py
+python scripts/polar_series.py
+python scripts/polar_rotations.py
+python scripts/check_midpoint.py
+```
+
+Both five-test suites passed. The row tests use four midpoint
+transformations, direct spin sums on a three-by-three torus, exact
+winding coefficients, cylinder power iterations at circumferences
+three and five and the certified strip example at q = X = 1/2.
+The determinant tests compare sign averages against all spins on
+a two-by-four cylinder at three parameter pairs and two source
+values. They also check the complex bias ellipse, the interpolation
+disk at an imaginary source, and the first two coefficients on
+a three-by-three cell grid against direct row replacements. The
+zero-bias test compares the first two orders and the baseline with
+independent rows, including a centered source difference with step
+1e-5 and absolute tolerance 2e-9.
+
+The [report](output/checks/midpoint.json) agrees exactly in the four
+rational winding comparisons and in the [finite interpolation](paper/appendices/midpoint.tex).
+All 6561 assignments of three values to eight edges were included.
+The eight successive reduction ratios were checked against 544/1000
+by integer arithmetic. The twelfth-order row values and 32 by 32
+momentum grid examples replayed within 1e-12 absolute tolerance.
+Their displayed truncation estimates omit rounding and quadrature
+errors. The default command compares the report. Use `--write` to
+regenerate.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1745,6 +1778,11 @@ four sign and block tests, both examples and the full sign report.
 Both editions shared 1460 labels and 105 references. All 453 English
 and 435 Chinese pages rendered identically to the committed copies.
 
+A separate clone at `591e957` passed both builds, the concordance,
+the three rotation tests, the three examples and the exact report.
+The 1483 common labels and 108 references matched. All 463 English
+and 444 Chinese pages rendered identically to the committed copies.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1994,5 +2032,9 @@ mathematical correctness of a proof.
 独立检出 `7cd3b86` 后，双语编译、对照表、四项符号和分块测试、两个示例及完整报告复算通过。两版 1460 个标签、105 条文献相符。英文 453 页和中文 435 页逐页渲染一致。
 
 [四层旋转](paper/appendices/rotations.tex)的三项测试通过。测试涵盖六个非均匀场自由盒、三种偏置下的单位圆零点数值、六乘六环面四阶系数、首个 Schur 参数和条带区间比较。[复算报告](output/checks/rotations.json)对四乘三自由盒的 64 个符号代表核对了整数行列式与 Clifford 平方，并将变换后的 832 个有理系数与自旋枚举逐项比较。压强界使用基准积分的 120 项、九个尺度和一至四阶局部数据，三个活度下的区间均逐阶嵌套。宽十二圆柱和浮点积分仅作数值对照。
+
+独立检出 `591e957` 后，双语编译、对照表、三项旋转测试、三个示例及精确报告复算通过。两版 1483 个标签、108 条文献相符。英文 463 页和中文 444 页逐页渲染一致。
+
+[中点与二维行列式](paper/appendices/midpoint.tex)的两组各五项测试通过。独立行组包括变换、环面枚举、绕行项、圆柱幂迭代和条带比较。二维组包括复偏置椭圆、物理端点、虚附加场下的插值圆盘、直接换行和零偏置的前两阶及基准值。磁化中心差分步长为 1e-5，绝对容差为 2e-9。[报告](output/checks/midpoint.json)精确核对四组有理绕行系数及二乘四圆柱的 6561 种赋值，八次降阶比值均小于 544/1000。十二阶行展开和 32 乘 32 动量网格示例按 1e-12 绝对容差重算。截断估值未计入舍入和求积误差。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。
