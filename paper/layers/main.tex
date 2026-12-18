@@ -1,0 +1,31 @@
+\newcommand{\shortTitle}{\bi{Algebraic layers of cylinder pressures}{圆柱压强的代数分层}}
+\input{preamble}
+
+\title{\bi{Algebraic layers in a generating function of Ising cylinder pressures}{Ising 圆柱压强生成函数的代数分层}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We prove a degree bound in two spatial variables by projecting every occupied site with the same translation. At each fixed offset from the bound a change of variable reduces all lengths to one polynomial times explicit algebraic factors. Its degree is $7j+2+\lfloor j/4\rfloor$ at offset $j$. We compute the top term by enumerating the trees attaining a four-terminal distance bound. We give a construction from short cylinders and local conditional probabilities, and supply the first five polynomials.}{对全部占据点采用同一个平移投影，我们证明了两空间变量的消失阶界。固定与该界的偏移后，通过换元可将所有长度归结为一个多项式与显式代数因子的乘积。偏移 $j$ 时多项式的次数是 $7j+2+\lfloor j/4\rfloor$。我们枚举达到四端点距离界的树以求出最高项，给出利用短圆柱和局部条件概率的构造，并列出前五个多项式。}
+\end{abstract}
+\tableofcontents
+
+\section{\bi{What can be determined from one layer?}{一层可以确定哪些系数}}\label{sec:question}
+\bi{In the field expansion of the square-lattice Ising model, each cylinder differs from the plane beginning no earlier than its shortest winding. We ask how much cancellation occurs in the exponential of the generating series of these differences. At a vector of lattice length $d$, the first possible order becomes $2d-1$. We call the coefficients at $2d-1+j$ the layer of offset $j$. Theorem~\ref{thm:layer} determines the algebraic form and exact degree for every fixed offset. The use of signed lengths in the proof keeps contributions from axes, mixed signs and the origin.}
+{正方格 Ising 模型按外场活度展开时，圆柱与平面的差最快从最短绕行的阶数开始。本文研究将这些差的生成级数取指数后会发生多少抵消。在格长 $d$ 的向量处，首次可能出现的阶数变为 $2d-1$。将 $2d-1+j$ 阶系数称为偏移 $j$ 的层。定理\ref{thm:layer}对每个固定偏移确定代数形式及精确次数。证明保留有符号长度，以计入坐标轴、异号坐标和原点的贡献。}
+\bi{For finite-lattice methods see \cite{EntingLow,ArisueTabata}. Meissner et al.~\cite{MIORS} study temperature factors after a change of the magnetic variable. Khrapov \cite{Khrapov84} studies the transfer spectrum in strong field. The series here is indexed by period vectors. The stationary basis uses Wick polynomials \cite{LMwick}. The two local formulas in Section~\ref{sec:trace} can be compared with marginal methods for free energy \cite{GK}. They give convergent activity series with a growing input size.}
+{有限晶格方法见\cite{EntingLow,ArisueTabata}。Meissner 等\cite{MIORS}研究改变磁场变量后的温度因子，Khrapov \cite{Khrapov84}研究强场转移谱。本文级数按周期向量编号。平稳基采用 Wick 多项式\cite{LMwick}。第\ref{sec:trace}节的两个局部公式可与用边缘概率计算自由能的方法\cite{GK}比较。这些公式给出收敛活度级数，输入规模随阶数增长。}
+
+\input{activity}
+\input{layers/projection}
+\input{layers/stationary}
+\input{layers/poles}
+\input{layers/trees}
+\input{layers/coefficients}
+\input{layers/interval}
+\input{layers/reproduction}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

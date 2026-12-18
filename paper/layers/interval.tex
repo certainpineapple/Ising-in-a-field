@@ -1,0 +1,72 @@
+\section{\bi{Two ways to recover the pressure from local columns}{由局部列恢复压强的两种方法}}\label{sec:trace}
+\bi{For $|\eta|=1$, $|X|<r<1$, $|t|<r^2$ and $k\ge1$,}
+{对 $|\eta|=1$、$|X|<r<1$、$|t|<r^2$ 及 $k\ge1$，有}
+\[
+ \left|\sum_{j>k}X^j[X^j]\mathcal D\right|
+ \le e^{8r/(1-r)^2} r
+ \frac{|t|/r^2}{1-|t|/r^2}
+ \frac{(|X|/r)^{k+1}}{1-|X|/r}.
+\]
+\bi{In fact Lemma~\ref{lem:short} gives at most $2b(b+1)$ directions at degree $b$, each bounded by $2/b$ in the logarithm. The absolute coefficient sum weighted by $r^b$ after taking the exponential is at most the displayed exponential. Use degree $2l-1+j$ for each length $l>0$ and sum the two geometric series. Length zero contributes just $X$. This permits substitution $t=\eta X^2 z'$ for $|z'|\le1$. Equivalently one can recover the pressure order by order without summing a layer at a time.}
+{由引理\ref{lem:short}，$b$ 阶至多有 $2b(b+1)$ 个方向，每个方向在对数中的系数模至多 $2/b$。取指数后按 $r^b$ 加权的系数绝对和不超过上式的指数因子。每个正长度 $l$ 用 $2l-1+j$ 阶再求两个几何级数即可。长度零只贡献 $X$。因此可代 $t=\eta X^2 z'$、$|z'|\le1$。也可逐个普通次数恢复压强。}
+
+\subsection{\bi{Three short cylinders and a cyclic projection}{三条短圆柱和循环投影}}\label{sec:three}
+\bi{Let $c_j=C_{(j+1,j)}$ in this section, $d_h=[T^2 u^h]D$, $U=d_1-d_0-d_2$, and $W=\sum_{j\ge1} c_j(c_j-2c_{j+1})$. Since $A_1=\sum_{j\ge0}c_j(u^{-j}+u^{j+1})$ and $[T^2]D=-A_2+A_1^2/2$,}
+{本节记 $c_j=C_{(j+1,j)}$、$d_h=[T^2 u^h]D$、$U=d_1-d_0-d_2$、$W=\sum_{j\ge1} c_j(c_j-2c_{j+1})$。由 $A_1=\sum_{j\ge0}c_j(u^{-j}+u^{j+1})$ 及 $[T^2]D=-A_2+A_1^2/2$，得}
+\begin{align*}
+ d_0=d_2&=-C_{(2,0)}+c_0^2/2+\sum_{j\ge0}c_jc_{j+1},&
+ d_1&=-C_{(1,1)}+\sum_{j\ge0}c_j^2,\\
+ P&=P_{1,0}-\frac{U-W+P_{1,0}+P_{1,1}-2P_{2,0}}{1-2c_1}.
+\end{align*}
+\bi{These sums converge absolutely by Lemma~\ref{lem:short}. In a positive real field $c_1\le(\log 2)/3$. Indeed the closed trace of length three divided by $\lambda^3$ is bounded by $2^n$ by simultaneous triangularization with $U$ and the Perron bound. Pass to $n\to\infty$ in the normalized logarithm by the short-period and root bounds. Thus the divisor is positive.}
+{由引理\ref{lem:short}各和绝对收敛。正实场时 $c_1\le(\log 2)/3$。因为与 $U$ 同时三角化并用 Perron 界，长度三的闭合迹除以 $\lambda^3$ 至多为 $2^n$。由短周期和根界将每点对数取 $n\to\infty$ 即得，故分母为正。}
+\bi{To degree $N\ge3$, choose a prime $n>\max((N-1)^2,N^2/2,2N)$. In \eqref{eq:H} use period cutoffs $N-1,N$ at lengths one and two. With $S_l=\operatorname{tr}((BE)^l)$ one has}
+{算至 $N\ge3$ 阶取素数 $n>\max((N-1)^2,N^2/2,2N)$。在式\eqref{eq:H}对长度一、二分别用周期上限 $N-1,N$。置 $S_l=\operatorname{tr}((BE)^l)$，有}
+\[
+ [T^2]D=[T^2]\det(I-TBE)-S_1 H_1+H_2+H_1^2/2 .
+\]
+\bi{Use the nonempty Boolean quotient of $\mathcal K$ in place of $B$. The minor needs two columns of total size at least three. $S_1$ and the linear traces inside the nonlinear part of $H_1$ require degree at most $N-2$. Extra periods there have length at least two through degree $N-1$. In $H_2$ the nonlinear products require individual traces only through $N-2$ and the extra periods have length at least four. Each $c_j$, $j\ge1$, needs only degree $N-1$ and uses $\log(1+V_{2j+1}(j))/(n(2j+1))$ by Lemma~\ref{lem:short}. Hence \eqref{eq:local} suffices with $|I|\le N-1$ and $b\le N-3$.}
+{以 $\mathcal K$ 的非空布尔商块代替 $B$。子式需要总大小至少三的两列。$S_1$ 和 $H_1$ 非线性部分中的各迹只需至 $N-2$ 阶，其中额外周期长度至少二，只需至 $N-1$ 阶。$H_2$ 的非线性乘积中各迹只需至 $N-2$ 阶，额外周期长度至少四。每个 $c_j$、$j\ge1$ 只需至 $N-1$ 阶，由引理\ref{lem:short}用 $\log(1+V_{2j+1}(j))/(n(2j+1))$ 求得。故式\eqref{eq:local}仅需 $|I|\le N-1$ 以及 $b\le N-3$。}
+
+\subsection{\bi{Two cylinders and an interval}{两条圆柱和一个区间}}\label{sec:line}
+\bi{Use the infinite line in \eqref{eq:local}. For integers $l\ge1,h$ put}
+{式\eqref{eq:local}改用无限整数线。对整数 $l\ge1,h$ 置}
+\[
+ Z_{l,h}(L)=\sum_{I\subseteq[1,L]}[m_{I+h}]\mathcal K^l m_I,\quad
+ \beta=\max(|h/l|,|1-h/l|).
+\]
+\begin{lemma}\label{lem:trace}
+\bi{When $L\ge 1+\lfloor\beta(m-1)\rfloor$,}
+{若 $L\ge 1+\lfloor\beta(m-1)\rfloor$，则}
+\[
+ \log Z_{l,h}(L)-\log Z_{l,h}(L-1)
+ =l C_{(l-h,h)}\pmod {X^{m+1}} .
+\]
+\end{lemma}
+\begin{proof}
+\bi{On the whole cyclic row the sum equals the shifted trace divided by $\lambda^l$ because $U^hm_I=m_{I-h}$. Its log divided by $n$ stabilizes at the claimed value. To compare placement counts, regard $\mathcal K^l m_I$ as a pinning on row $l$. After removing pin weights the log of the conditional ratio is a sum of connected active graphs touching a pin, by the argument of \eqref{eq:local}. Explicitly expand the interactions with a pin as one plus adjacency reward or one minus equality. Terms not using any such edge cancel. Exponentiating gives unordered families with no constraints between their active labels.}
+{在整个循环行上，因 $U^hm_I=m_{I-h}$，该和等于平移迹除以 $\lambda^l$，其对数除以 $n$ 稳定为所求值。为比较放置数，将 $\mathcal K^l m_I$ 看成固定第 $l$ 行中的点。由式\eqref{eq:local}的论证，提出固定点权后条件比的对数为接触固定点的连通活动图之和。具体把与固定点的相互作用展开为一加邻接奖励或一减等位指示量，未用任何这类边的项抵消。再取指数得到无序族，各图的活动标号间无跨图限制。}
+
+\bi{For every occurrence of an old bit $x_{i+h}$ join its first-row source to pin $i$. This includes pin factors for $l=1$. Exactly the pins in $I$ must be covered by at least one such link each. To justify the component expansion, label the pins and divide by their factorial. For distinct pins each occurrence has a unique destination. Extend the sum over destinations to coincident pins using the same coverage rule and multiply by all pin-pair exclusion factors $1-\ind_{\rm equal}$. This gives zero whenever any pins coincide. After expanding exclusions, positions in different components can be summed independently and the coverage rule is internal. Each component contains a pin. The exponential formula for the log therefore selects connected diagrams.}
+{每次出现旧位 $x_{i+h}$ 时把第一行来源点接到固定点 $i$，包括 $l=1$ 的固定点因子。恰须覆盖 $I$ 中每个固定点至少一次。为严格分解，给固定点加标号并除以阶乘。固定点互异时每次出现的位都有唯一去向。将对去向的求和按同一覆盖规则延拓至重合固定点，再乘所有固定点对的排斥因子 $1-\ind_{\rm equal}$。只要重合总和即为零。展开排斥因子后不同分量可独立求和，覆盖规则也在各分量内部检验。各分量均含固定点，故对数按指数公式只保留连通图。}
+
+\bi{The coordinate $\chi=i+(h/l)r$ at site $i$ in row $r$ changes by at most $\beta$ along each edge, including the new links since their destination has the coordinate of the old bit. Each vertex costs at least one activity power. Thus the span $s'$ of pin indices in a connected term of order $\le m$ is at most $\lfloor\beta(m-1)\rfloor$. On a sufficiently large cycle the graph lifts along a tree and no remaining edge can wind. With a labeled root each class has $n$ translates on the cycle and $(L-s')_+$ on the interval, since only the pins are restricted. The difference of the latter counts is one as asserted.}
+{第 $r$ 行位置 $i$ 取坐标 $\chi=i+(h/l)r$，每条边使它改变至多 $\beta$，新连接也如此，因为目的点的坐标与旧位相同。每个顶点至少耗一次活度，故次数 $\le m$ 的连通项的固定点编号跨度 $s'$ 至多 $\lfloor\beta(m-1)\rfloor$。充分大的环上沿树提升后，其余边不能绕行。有标号根时，每类在环上有 $n$ 个平移，区间内有 $(L-s')_+$ 个，因为只限制固定点。后者在相邻长度的差恰为一。}
+\end{proof}
+
+\bi{Write $\mathcal C_{l,h}$ for this stable difference, $k_h=[m_{\{h\}}]\mathcal K m_{\{0\}}$, $s_j=k_{-j}=k_{1+j}$ by reflection, and}
+{记此稳定差为 $\mathcal C_{l,h}$，$k_h=[m_{\{h\}}]\mathcal K m_{\{0\}}$，由反射取 $s_j=k_{-j}=k_{1+j}$，并记}
+\[
+ T_h=\mathcal C_{2,h}-\sum_i k_i k_{h-i},\qquad R=\mathcal C_{1,-1}-s_1 .
+\]
+\bi{For $j\ge1$ the column difference at a single changed old bit requires a path between first-row sites at least $j$ apart, hence $\nu s_j\ge 2j+1$. Also $|[X^b]s_j|\le2$. Indeed a single changed bit leaves the total external field from the two predecessors nonnegative. In finite volume the odds of a minus spin at a fixed site have modulus at most one on the unit disk by varying just that site's activity in Lemma~\ref{lem:disk}. The spin mean has positive real part and value one at zero. Taking Fourier coefficients of the real part on circles gives modulus at most two for each spin coefficient, hence one for the minus probability. Take the difference for the two old rows and pass to stabilized coefficients. Thus the series used below converge locally absolutely for $|X|<1$, grouped by ordinary degree.}
+{当 $j\ge1$，只改变一个旧位所得列差需要连接相隔至少 $j$ 的两个第一行点，故 $\nu s_j\ge2j+1$。又有 $|[X^b]s_j|\le2$。只改变一个旧位时两个前驱产生的总附加场仍非负。有限区域中由引理\ref{lem:disk}单独改变所测点活度，可知该点负正权重比在单位圆盘内模至多一。自旋均值实部为正，零点取一。对圆周上的实部取 Fourier 系数，得到各自旋系数模至多二，故负概率的系数模至多一。对两种旧行取差再取稳定系数即得。因此以下按普通次数分组的级数在 $|X|<1$ 内局部绝对收敛。}
+\begin{equation}\label{eq:line}
+ P=2P_{2,0}-P_{1,1}+\tfrac12T_1-T_0+
+ \sum_{j\ge1}s_j(s_j-2s_{j-1}),\qquad
+ s_1=\mathcal C_{3,1}/3-R .
+\end{equation}
+\bi{Indeed $\mathcal C_{2,h}=2(P_{2-h,h}-P)$, and in the two convolutions the $s_0^2$ terms cancel, leaving the displayed sum. The second identity follows by reflecting $(2,-1)$. For degree $N\ge3$ keep only inputs $|I|\le N-1$ with surplus at most $\min(N-3,N-1-|I|)$. In the linear log term for $T_h$ the subtracted paths with two singleton labels use exactly the same truncated columns, so cancel before truncation error can enter. All other two-step paths cost at least three. Nonlinear terms require individual paths only through $N-2$. In $R$ through $N-1$ the single-step singleton cancels likewise, and three-step paths for $\mathcal C_{3,1}$ require surplus at most $N-4$. Only $s_1$ is needed through $N-1$ in the last sum, since $s_0$ multiplies a series starting at degree three and the remaining products start still later. This proves the input bound.}
+{事实上 $\mathcal C_{2,h}=2(P_{2-h,h}-P)$，两卷积中 $s_0^2$ 抵消后留下所示级数。第二式由反射 $(2,-1)$ 得到。算至 $N\ge3$ 阶时只留 $|I|\le N-1$ 的输入，额外阶数至多 $\min(N-3,N-1-|I|)$。在 $T_h$ 的对数一次项中，两列都是单点的路径用完全相同的截断列扣除，在截断误差进入前已抵消。其它两步路径至少耗费三次。非线性项中的单条路径只需至 $N-2$ 阶。将 $R$ 算至 $N-1$ 阶时一步的单点项同样抵消，$\mathcal C_{3,1}$ 的三步路径只需至额外 $N-4$ 阶。末项求和中只有 $s_1$ 需要到 $N-1$ 阶，因为 $s_0$ 与三阶开始的级数相乘，其余乘积更晚开始。这就证明了输入界。}
+\bi{By \eqref{eq:pressure}, truncation after degree $N$ at a nonzero real field leaves pressure and magnetization errors at most $X^{N+1}/((N+1)(1-X))$ and $2X^{N+1}/(1-X)$ respectively, the second by $M=\sgn(H)(1-2X\partial_X P)$. Neither estimate is uniform at zero field.}
+{由式\eqref{eq:pressure}，在非零实场截到 $N$ 阶的压强、磁化误差分别至多 $X^{N+1}/((N+1)(1-X))$ 和 $2X^{N+1}/(1-X)$，后者用 $M=\sgn(H)(1-2X\partial_X P)$。两者在零场附近均不一致。}

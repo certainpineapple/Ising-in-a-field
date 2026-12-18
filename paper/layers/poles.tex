@@ -1,0 +1,54 @@
+\section{\bi{A common algebraic variable}{共用的代数变量}}\label{sec:rational}
+\bi{Use the small root and the following conventions}
+{取小根，约定}
+\[
+ \Delta=(1-ast)^2-4a^2t^2,\quad
+ z=\frac{2at}{1-ast+\sqrt\Delta},\quad S=1+sz+z^2,\quad
+ t=\frac z{a S},\quad \sqrt\Delta=\frac{1-z^2}S .
+\]
+\bi{Every root of a unit takes value one at zero. For $G_0=[X^0]G$ direct substitution into the source equation and the boundary at zero gives}
+{各单位级数的根在零点取一。令 $G_0=[X^0]G$，直接代入源方程及零点边界得到}
+\begin{equation}\label{eq:G}
+ (G_0)_{ik}=S z^{|i-k|}\frac{1-z^{2\min(i,k)}}{1-z^2},\qquad i,k\ge1.
+\end{equation}
+\bi{In particular $(G_0)_{11}=S$. The singleton and distance-one block of $W$ gives}
+{特别有 $(G_0)_{11}=S$。取 $W$ 的单点与距离一的子块得到}
+\begin{equation}\label{eq:leading}
+ F_0=[X^0]\mathcal D=-\alpha s t(1-wz)\Delta^{-1/4},\qquad
+ w=\gamma(s-1/s).
+\end{equation}
+\bi{Here $atS=z$ and the off-diagonal product subtracts $t^2a(1-Y)^2 S$ from the determinant. For example, in two ordinary variables put $A=1-a(Z+W)$, $D_*=A^2-4a^2ZW$ and $g=2/(A+\sqrt{D_*})$. Taking $Z=t/\eta$, $W=t\eta$ in the following identity recovers \eqref{eq:leading}}
+{这里 $atS=z$，非对角元的乘积使行列式减去 $t^2a(1-Y)^2 S$。例如对两个普通变量取 $A=1-a(Z+W)$、$D_*=A^2-4a^2ZW$ 和 $g=2/(A+\sqrt{D_*})$。下式取 $Z=t/\eta$、$W=t\eta$ 即还原式\eqref{eq:leading}}
+\[
+ \sum_{\substack{i,h\ge0\\i+h>0}} Z^i W^h[X^{2(i+h)-1}]\Phi_{i,h}
+ =-\alpha D_*^{-1/4}\big[ Z+W-a\gamma(Z^2+ZW+W^2)g\big].
+\]
+\bi{With $a$ set to one in $D_*,g$, denote the coefficients at $(i,h)$ of $(Z+W)D_*^{-1/4}$ and $(Z^2+ZW+W^2)gD_*^{-1/4}$ by $A_{ih},B_{ih}$. For $d=i+h\ge2$ both are positive. Indeed expand in $ZW/(1-Z-W)^2$ with coefficients $4^r(1/4)_r/r!$ and $\binom{2r}r/(r+1)$ for the two radicals after removing $(1-Z-W)^{-1/2}$ and $(1-Z-W)^{-1}$ respectively. Thus the first allowed coefficient is $Y^{2d-2}(1-Y)^{2d-1}(B_{ih}-(A_{ih}+B_{ih})Y)$. It changes sign once, for example at $1/2,24/41,76/131$ in directions $(1,1),(2,1),(2,2)$.}
+{将 $D_*,g$ 中的 $a$ 置一，记 $(Z+W)D_*^{-1/4}$ 与 $(Z^2+ZW+W^2)gD_*^{-1/4}$ 在 $(i,h)$ 的系数为 $A_{ih},B_{ih}$。当 $d=i+h\ge2$ 时两者都为正。分别取出 $(1-Z-W)^{-1/2}$ 和 $(1-Z-W)^{-1}$ 后，两个根式按 $ZW/(1-Z-W)^2$ 展开的系数为 $4^r(1/4)_r/r!$ 和 $\binom{2r}r/(r+1)$。故首个允许系数为 $Y^{2d-2}(1-Y)^{2d-1}(B_{ih}-(A_{ih}+B_{ih})Y)$，恰好变号一次。例如 $(1,1),(2,1),(2,2)$ 三个方向的变号点为 $1/2,24/41,76/131$。}
+\begin{theorem}\label{thm:layer}
+\bi{For $j\ge0$, $m=\lfloor j/4\rfloor$, there is a unique polynomial $P_j\in\mathbb Q[z,s,Y]$ such that}
+{对 $j\ge0$、$m=\lfloor j/4\rfloor$ 存在唯一多项式 $P_j\in\mathbb Q[z,s,Y]$，使}
+\begin{equation}\label{eq:layer}
+ F_j=\frac{P_j}{Y^{j+2}(1-Y)z^m S^{j+1/2}(1-z^2)^{2j+1/2}} .
+\end{equation}
+\begin{gather}
+ \deg_Y P_j\le3j+1,\quad \deg_s[z^r]P_j\le r+m,\quad
+ [z^rs^b]P_j=0\quad(b\not\equiv r-m\bmod 2),\notag\\
+ \deg_z P_j=7j+2+m,\qquad
+ [z^{7j+2+m}]P_j=(1-Y)(s^2-1)\big[Y^2(1-Y)s\big]^j .\label{eq:top}
+\end{gather}
+\end{theorem}
+\bi{The degrees are over indeterminates. In particular the last term can disappear at specialized angles. We first prove all finite pole bounds, then compute the behavior at infinity.}
+{次数按不定元计算。特别地，某些角度下末项可以消失。下面先证有限极点界，再计算无穷远行为。}
+\subsection{\bi{Finite poles}{有限极点}}\label{sec:poles}
+\bi{In $R_j=\Delta^{1/4} F_j$ the free scalar factor after \eqref{eq:factor} is the product of $(L_\pm/[X^0]L_\pm)^{-1/4}$. For positive order $q$ in these ratios each term is proportional to $z^l S^{1-l}/(1\mp z)^2$ with $1\le l\le q+1$. Thus the scalar series, including the $b_j$, has order-$q$ coefficients bounded at infinity and poles of order at most $q$ at roots of $S$, $2q$ at $\pm1$. The omitted factors of \eqref{eq:split} contribute at degree $b$ a polynomial in $1/t$ of degree at most $\lfloor(b+1)/4\rfloor$, since a reverse length $r$ costs at least $4r-1$ after scaling.}
+{在 $R_j=\Delta^{1/4}F_j$ 中，式\eqref{eq:factor}的自由标量部分变为两个 $(L_\pm/[X^0]L_\pm)^{-1/4}$ 的乘积。比值中的正阶 $q$ 项都正比于 $z^l S^{1-l}/(1\mp z)^2$，$1\le l\le q+1$。因此包括 $b_j$ 在内的标量级数在 $q$ 阶的系数于无穷远有界，在 $S$ 的根及 $\pm1$ 的极点阶数分别至多 $q,2q$。式\eqref{eq:split}其余因子在 $b$ 阶给出 $1/t$ 的至多 $\lfloor(b+1)/4\rfloor$ 次多项式，因为反向长度 $r$ 在缩放后至少耗费 $4r-1$ 次。}
+
+\bi{Inverting $L$ by a geometric series, $G_q=[X^q]G$ is a sum of $t^l G_0^{p+1}Q(H)$ with $0\le p\le q$, $p\le l\le p+q$, $\deg Q\le p+q$, since the insertions commute. Use}
+{因各插入可交换，按几何级数求逆后 $G_q=[X^q]G$ 是若干 $t^l G_0^{p+1}Q(H)$ 之和，其中 $0\le p\le q$、$p\le l\le p+q$、$\deg Q\le p+q$。用}
+\[
+ G_0^{p+1}=\frac1{p!}\prod_{b=1}^p(t\partial_t+b)G_0,\qquad
+ t\partial_t=\frac{zS}{1-z^2}\partial_z .
+\]
+\bi{The first identity follows on each power of $t$. Equation \eqref{eq:G} is polynomial in $z$. Each differentiation adds at most two to the pole order at $\pm1$ and does not lower the order at zero. At a generic root of $S$, $1/t$ is a local coordinate and each entry of $G_0$ starts at $t^{-1}$ or later in this coordinate. The product kills $t^{-1},\ldots,t^{-p}$. Thus $G_q$ contains at least $S^{1-q}$ locally. At zero $(G_q)_{ik}$ has order at least $\max(0,|i-k|-q)$ by the shift range of $Q$ and $l\ge p$. Multiply by the terms $t^l V_{bl}$, $l\le b+1$. A row $i>0$ of $[X^q]W$ has pole orders at most $q,2q$ at $S=0,\pm1$ respectively. Row zero allows one additional power of $S$ in the denominator and is used only once. Thus $R_j$ is rational in $z$ with the only possible nonzero finite poles at these locations and orders at most $j+1,2j$.}
+{第一式逐个 $t$ 次幂验证。式\eqref{eq:G} 是 $z$ 的多项式。每次微分在 $\pm1$ 至多增加两阶极点，且不降低零点的阶。在 $S$ 的一般单根处 $1/t$ 是局部坐标，$G_0$ 的各元素在此坐标中从 $t^{-1}$ 或更高阶开始。算子乘积消去 $t^{-1},\ldots,t^{-p}$，故 $G_q$ 局部至少含 $S^{1-q}$。由 $Q$ 的位移范围及 $l\ge p$，零点处 $(G_q)_{ik}$ 的阶至少 $\max(0,|i-k|-q)$。再乘 $t^l V_{bl}$、$l\le b+1$，$[X^q]W$ 的正指标行在 $S=0,\pm1$ 处极点分别至多 $q,2q$ 阶。零行允许分母多一个 $S$，且仅使用一次。故 $R_j$ 是 $z$ 的有理函数，非零有限极点仅可能在上述位置，阶数至多 $j+1,2j$。}

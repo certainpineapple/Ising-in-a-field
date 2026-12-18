@@ -1,0 +1,79 @@
+\section{\bi{A common translation for all occupied sites}{全部占据点共用一个平移}}\label{sec:project}
+\bi{Write $P=\log J(X)$. For a nonzero vector $v$ let $P_v$ be the reduced log partition function per site with the single period $v$. The quotient retains loops and parallel bonds. A loop contributes to $e(S)$ when its site is occupied. Define}
+{写 $P=\log J(X)$。对非零向量 $v$，以 $P_v$ 表示只保留周期 $v$ 时的每点约化对数配分函数。商图保留自环和平行键，自环所在点被占时该环计入 $e(S)$。定义}
+\begin{equation}\label{eq:phi}
+ C_v=P_v-P,\quad
+ \Phi(Z,W)=\sum_{a,b}\Phi_{a,b}Z^aW^b
+ =\exp\left(-\sum_{(a,b)\ne0} C_{(a,b)}Z^aW^b\right).
+\end{equation}
+\bi{Let $\nu$ denote order in $X$, with $\nu0=\infty$. For the positive values of the signed length $a+b$ write}
+{以 $\nu$ 记 $X$ 阶数，$\nu0=\infty$。取有符号长度 $a+b$ 为正的部分，写}
+\[
+ A_l(u)=\sum_h C_{(l-h,h)}u^h,\quad
+ D(T,u)=\exp\left(-\sum_{l\ge1}T^l A_l(u)\right).
+\]
+\begin{lemma}\label{lem:short}
+\bi{The degree $b$ term of the per-site logarithm depends on the period lattice only through its vectors of $\ell^1$ length at most $b$. In particular $\nu C_v\ge\|v\|_1$, $|[X^b]C_v|\le2/b$ for $b>0$, and every coefficient of degree $b$ in \eqref{eq:phi} is a polynomial of degree at most $2b$ in $Y$.}
+{每点对数的 $b$ 次项只用到周期格中 $\ell^1$ 长度不超过 $b$ 的向量。特别地，$\nu C_v\ge\|v\|_1$，$b>0$ 时 $|[X^b]C_v|\le2/b$，式\eqref{eq:phi}中每个 $b$ 次系数都是关于 $Y$ 至多 $2b$ 次的多项式。}
+\end{lemma}
+\begin{proof}
+\bi{In a finite quotient assign $b$ labels weight $XY^2$ each and divide by $b!$. For each pair multiply by $1-\ind_{\rm equal}$ and by $1+\gamma\ind_{\rm displacement}$ for each of the four oriented unit displacements, where $\gamma=Y^{-1}-1$. For each label include the two positive directions as possible loops with multiplier $1+\gamma$ when the displacement is a period. This gives exactly the normalized partition sum. Expand and group by connected components. The exponential formula leaves only connected graphs in the logarithm. Fix the first label at the origin. A spanning tree places the rest, and every remaining test checks the displacement of a cycle of at most $b$ edges, including loops, equality edges and parallel edges. Thus sending one or both independent periods to infinity gives stabilization at each order. Lemma~\ref{lem:disk} and the root bound used in \eqref{eq:pressure} give the estimate. The polynomial degree follows before expansion from $0\le 2|S|-e(S)\le2|S|$, then by multiplication.}
+{在有限商图上给 $b$ 个标号各付 $XY^2$，并除以 $b!$。每对标号乘 $1-\ind_{\rm equal}$，再对四个有向单位位移各乘 $1+\gamma\ind_{\rm displacement}$，其中 $\gamma=Y^{-1}-1$。每个标号的两个正方向若是周期则按自环各乘 $1+\gamma$。所得正是归一化配分和。展开并按连通分量分组，指数公式使对数中只余连通图。将首标号固定在原点，沿生成树放置其余标号，剩下每次检验只查一条至多含 $b$ 条边的回路的位移，这里包括自环、等位边和平行边。于是一个或两个独立周期趋于无穷时逐阶稳定。引理\ref{lem:disk}及式\eqref{eq:pressure}中所用的根界给出估计。多项式次数在展开前由 $0\le 2|S|-e(S)\le2|S|$ 得到，再对乘法保持。}
+\end{proof}
+\subsection{\bi{The correction for extra periods}{额外周期的修正}}\label{sec:wind}
+\bi{On row $r$ take sites $(r+i,-i)$ with $i$ modulo $n$. A row $x$ is the set of minus sites, with indicator bits $x_i$. Put $(Sx)_i=x_{i+1}$, $Uf(x)=f(S^{-1}x)$ and}
+{第 $r$ 行取 $(r+i,-i)$，$i$ 模 $n$。行字 $x$ 表示负点集，指示位为 $x_i$。令 $(Sx)_i=x_{i+1}$、$Uf(x)=f(S^{-1}x)$ 及}
+\[
+ T_{xy}=X^{|y|}Y^{|y\setminus x|+|y\setminus Sx|},\qquad
+ Tv=\lambda v,\quad v_\emptyset=1,\quad \lambda(0)=1 .
+\]
+\bi{The two predecessors of $i$ have indices $i,i+1$. At degree zero the eigenvector is constant one. At each positive degree the empty row first gives $\lambda$ from lower orders since all nonempty columns contain $X$, then each remaining row gives $v_x$. Uniqueness gives $Uv=v$. In the basis of $v$ and the nonempty coordinate vectors, $T/\lambda$ is block triangular with diagonal blocks $1$ and}
+{位置 $i$ 的两个前驱编号是 $i,i+1$。零次本征向量为常数一。因非空列均含 $X$，每个正次先由空行及低阶数据求 $\lambda$，再由各行求 $v_x$，唯一性给出 $Uv=v$。以 $v$ 和非空坐标向量为基，$T/\lambda$ 为分块三角阵，对角块为一及}
+\[
+ B_{xy}=(T_{xy}-v_x T_{\emptyset y})/\lambda,\qquad x,y\ne\emptyset .
+\]
+\bi{Closing with $S^h x$ gives periods $(n,-n),(l-h,h)$ and trace $\lambda^l(1+V_l(h))$ where $V_l(h)=\operatorname{tr}(B^l U^h)$. Since $\nu V_l(h)\ge l$, the transverse cylinder has pressure $(\log\lambda)/n$.}
+{以 $S^h x$ 闭合，得到周期 $(n,-n),(l-h,h)$ 和迹 $\lambda^l(1+V_l(h))$，其中 $V_l(h)=\operatorname{tr}(B^l U^h)$。由 $\nu V_l(h)\ge l$，横向圆柱压强为 $(\log\lambda)/n$。}
+\bi{Fix a surplus $k\ge0$ and a length cutoff $L$. Take $n>\max_{1\le l\le L}(2l+k)^2/l$. Among periods of length at most $2l+k$ there cannot be two independent ones by the area $nl$. When any occur, the shortest with positive coordinate sum is $(ql-b,b)$ with $q\ge1$, $b\equiv qh\bmod n$. Test $q$ in increasing order. The transverse period is too long and $n>2(2l+k)$ makes $b$ unique for a given $q$. Write $\mathcal A_l$ for the triples $(h,q,b)$ so found with $q\ge2$, taking one $h$ per residue.}
+{固定额外阶数 $k\ge0$ 和长度上限 $L$。取 $n>\max_{1\le l\le L}(2l+k)^2/l$。由面积 $nl$，长度至多 $2l+k$ 的周期中不可能有两条线性无关。若有短周期，坐标和为正且最短者形如 $(ql-b,b)$，其中 $q\ge1$、$b\equiv qh\bmod n$。依次试取递增的 $q$。横周期过长，且 $n>2(2l+k)$ 保证每个 $q$ 至多有一个 $b$。记 $\mathcal A_l$ 为这样取得且 $q\ge2$ 的三元组 $(h,q,b)$，每个剩余类取一个 $h$。}
+\bi{Work modulo $u^n-1$. The projector $E=n^{-1}\sum_{h\bmod n}u^h U^h$ commutes with $B$ and satisfies $E^2=E$. Set}
+{以下模 $u^n-1$ 运算。投影 $E=n^{-1}\sum_{h\bmod n}u^h U^h$ 与 $B$ 交换且满足 $E^2=E$。置}
+\begin{align}
+ H_l={}&\frac1{nl}\sum_{h\bmod n} u^h (V_l(h)-\log(1+V_l(h)))\notag\\
+ &+\sum_{(h,q,b)\in\mathcal A_l}\frac{u^h}{nql}\log(1+V_{ql}(b)).\label{eq:H}
+\end{align}
+\bi{By Lemma~\ref{lem:short} the torus gives the pressure of its shortest period through order $2l+k$, or the plane value if there is none. In an extra term the smaller period lattice generated by the transverse and shortest vectors keeps exactly the same short periods. Hence $-A_l= -\operatorname{tr}((BE)^l)/l + H_l+O(X^{2l+k+1})$. In particular $\nu H_l\ge 2l$. Exponentiating gives}
+{由引理\ref{lem:short}，到 $2l+k$ 阶环面给出最短周期圆柱的压强，若无短周期则给平面值。对额外项，用横向量和最短向量生成的子格保留完全相同的短周期。故 $-A_l= -\operatorname{tr}((BE)^l)/l + H_l+O(X^{2l+k+1})$，特别有 $\nu H_l\ge 2l$。指数化得到}
+\begin{equation}\label{eq:project}
+ D(T,u)\doteq\det(I-TBE)\exp\left(\sum_{l=1}^L H_l T^l\right).
+\end{equation}
+\bi{Here $\doteq$ retains lengths $1\le d\le L$ through degree $2d-1+k$. Indeed each nonzero principal minor of size $d$ uses at most one column from the singleton orbit. Translates give proportional columns under $E$. Thus its order is at least $2d-1$, which proves both the precision assertion and $\nu[T^d]D\ge2d-1$. The exponents of $u$ at ordinary order $b$ lie between $-b$ and $b$ by Lemma~\ref{lem:short}, so the chosen ring permits unique recovery. Finally}
+{这里 $\doteq$ 表示对 $1\le d\le L$ 保留至 $2d-1+k$ 阶。每个非零的 $d$ 阶主子式至多使用一个单点轨道的列，因为经 $E$ 投影后平移列成比例。其阶数至少为 $2d-1$，这同时证明精度断言和 $\nu[T^d]D\ge2d-1$。由引理\ref{lem:short}，普通次数 $b$ 上的 $u$ 指数介于 $-b$ 和 $b$，所选群环允许唯一恢复。最后}
+\begin{equation}\label{eq:split}
+ \Phi(T,Tu)=D(T,u)D(T^{-1},u^{-1})
+ \exp\left(-\sum_{h\ne0} C_{(-h,h)}u^h\right).
+\end{equation}
+\bi{A negative length $-r<0$ costs at least $2d+4r-2$ in combination with positive length $d+r$. Reflecting the coordinates gives $\nu\Phi_{i,h}\ge2(|i|+|h|)-1$ away from the origin.}
+{负长度 $-r<0$ 与正长度 $d+r$ 合并后至少耗费 $2d+4r-2$ 次。反射两个坐标即得原点以外 $\nu\Phi_{i,h}\ge2(|i|+|h|)-1$。}
+
+\subsection{\bi{The cost of a fixed layer}{固定层的计算量}}\label{sec:cost}
+\begin{theorem}\label{thm:joint}
+\bi{For $d=|i|+|h|>0$ and $k\ge0$ one has}
+{对 $d=|i|+|h|>0$ 和 $k\ge0$ 有}
+\begin{equation}\label{eq:Ybounds}
+ [X^{2d-1+k}]\Phi_{i,h}\in
+ Y^{\max(0,2d-2-k)}(1-Y)^{2d-1}\mathbb Q[Y]_{\le3k+1}.
+\end{equation}
+\bi{Through layer $k$ for $1\le d\le m$ one can restrict the cyclic transfer to sets of size at most $k+2$, using $(m+k+2)^{O(k+1)}$ arithmetic operations.}
+{对 $1\le d\le m$ 算到第 $k$ 层可将循环转移限制到大小不超过 $k+2$ 的集合，所用算术运算次数为 $(m+k+2)^{O(k+1)}$。}
+\end{theorem}
+\begin{proof}
+\bi{Take $L=m+\lfloor(k+1)/4\rfloor$ and $n$ as above, also larger than $2(k+2)+2$. Truncate at size $r=k+2$. Recomputing $\lambda,v$ changes retained entries first at order at least $r+1$ by the row recursion. Thus a retained column $y$ of $B$ changes at order at least $|y|+r+1$. A deleted column costs at least $r+1$. Cyclic products give changes of orders at least $l+r$ in $V_l$ and $2l+r$ in $H_l$. In a projected minor with one deleted column the total is at least $2d+r-2$. This suffices for \eqref{eq:project} and for both signs in \eqref{eq:split}. The central exponential needs degrees only through $k$. For instance, compute its pressures on finite quotients with no other periods of length $\le k$, using the connected expansion on at most $k$ labels. A tree, a displacement on each tree edge, and the chosen period determine the placement up to translation. Alternatively enumerate all sets of up to $k$ occupied sites in a polynomial-size quotient and take its formal logarithm. For the latter quotient one can use a second period perpendicular to the given one of length $>2k$, and for the plane use a square of side $2k+1$. The number of row sets is $\sum_{i\le r}\binom ni$, with $n=O(m+(k+1)^2)$. All other polynomial operations have bounded degrees polynomial in $m+k+2$.}
+{取 $L=m+\lfloor(k+1)/4\rfloor$，并使上述 $n$ 还大于 $2(k+2)+2$。截断至大小 $r=k+2$。从行递推看，重新计算 $\lambda,v$ 对保留项的改变至少从 $r+1$ 阶开始。故 $B$ 的保留列 $y$ 的改变量至少为 $|y|+r+1$ 阶，删去列至少付 $r+1$ 阶。循环乘积给出 $V_l,H_l$ 的改变量阶数至少为 $l+r,2l+r$。含一条删去列的投影子式总阶至少 $2d+r-2$。这对式\eqref{eq:project}及式\eqref{eq:split}的两个方向都够用。中心指数只需至 $k$ 阶。可在没有其它长度 $\le k$ 周期方向的有限商图上用至多 $k$ 个标号的连通展开求所需压强。选定树、每条树边的位移和周期便确定放置方式至多差平移。也可在多项式大小的商图上枚举至多 $k$ 个占据点的集合，再取形式对数。后一方法可取与给定周期垂直且长度 $>2k$ 的第二周期，平面用边长 $2k+1$ 的方形。行集数为 $\sum_{i\le r}\binom ni$，其中 $n=O(m+(k+1)^2)$。其余多项式运算的次数参数均为 $m+k+2$ 的多项式量级。}
+
+\bi{To count $1-Y$, use the full transfer. The conditional operator $\mathcal K f(x)=\sum_y T_{xy}v_y f(y)/(\lambda v_x)$ fixes constants, and its quotient by constants is similar to $B$ compatibly with $U$. In the basis $m_I(x)=\prod_{i\in I}x_i$, input $I$ costs $X^{|I|}$. The coefficient of output $A$ contains $(1-Y)^{|A|}$ since each old bit enters via $Y+(1-Y)x_i$. This property survives multiplication using $x_i^2=x_i$ and inversion of series starting at one, in particular division by $\lambda v_x=\sum_y T_{xy}v_y$. Thus count rows in each principal minor, still excluding a second singleton by the column projection. A trace costs $l$ and $H_l$ costs $2l$ powers of $1-Y$. This gives the hot endpoint in \eqref{eq:Ybounds}.}
+{为计数 $1-Y$ 使用完整转移。条件算子 $\mathcal K f(x)=\sum_y T_{xy}v_y f(y)/(\lambda v_x)$ 固定常数，商掉常数后与 $B$ 相似且变换与 $U$ 相容。在基 $m_I(x)=\prod_{i\in I}x_i$ 中，输入 $I$ 付 $X^{|I|}$。输出 $A$ 的系数含 $(1-Y)^{|A|}$，因为每个旧位都经 $Y+(1-Y)x_i$ 进入。按 $x_i^2=x_i$ 化简后，乘法和常数项为一的级数求逆都保持这一性质，尤其可除以 $\lambda v_x=\sum_y T_{xy}v_y$。因此在每个主子式中按行计数，列投影仍排除第二个单点。迹和 $H_l$ 分别至少付 $l,2l$ 份 $1-Y$。这给出式\eqref{eq:Ybounds}的热端因子。}
+
+\bi{For $Y$ use the original $B$. Let $b(y)$ count cyclically adjacent occupied pairs. Each old site has at most one occupied successor unless a pair occurs, so every coefficient in $B_{xy}$ has $Y$-order at least $2|y|-|x|-b(y)$. In a cyclic product this sums to $\sum(|y|-b(y))$, at least one per step since a full row is beyond the retained precision. Thus $H_l$ costs $2l$. For a projected minor of size $a$ with total column size $2a+e$, one has $e\ge-1$. At most one adjacent pair column occurs. For larger sets $b(y)\le 2(|y|-2)$, whence $\sum b(y)\le1+2(e+1)$. Its $Y$-order is at least $2a-3-e$. At degree $2d-1+k$ with the exponential restored, $e\le k-1$, yielding $2d-2-k$ for the positive factor (the identity minor satisfies the same bound). For a negative length $-r$ the positive length is $d+r$ and its available surplus can only decrease. The central factor does not reduce the order. The degree $2(2d-1+k)$ from Lemma~\ref{lem:short} now proves the claim.}
+{为计数 $Y$ 回到原始 $B$。以 $b(y)$ 计环上相邻占据对。每个旧点至多有一个负后继，除非出现一对相邻点，故 $B_{xy}$ 的每个系数的 $Y$ 阶数至少为 $2|y|-|x|-b(y)$。循环乘积给出 $\sum(|y|-b(y))$，因整行占满超出保留精度，每步至少一。故 $H_l$ 至少付 $2l$ 次。对列大小之和为 $2a+e$ 的 $a$ 阶投影子式，有 $e\ge-1$。相邻双点列至多一次。更大集合满足 $b(y)\le 2(|y|-2)$，故 $\sum b(y)\le1+2(e+1)$。其 $Y$ 阶数至少 $2a-3-e$。乘回指数后在 $2d-1+k$ 阶有 $e\le k-1$，从而正向因子给出 $2d-2-k$ 的下界（恒等子式也满足）。出现负长度 $-r$ 时正长度变成 $d+r$，可用的额外阶数只会减少。中心因子不会降低阶数。再用引理\ref{lem:short}的次数上限 $2(2d-1+k)$ 即得。}
+\end{proof}

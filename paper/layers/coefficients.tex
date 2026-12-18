@@ -1,0 +1,35 @@
+\section{\bi{From short lengths to arbitrary directions}{从短长度到任意方向}}\label{sec:compute}
+\bi{Since $dt/t=(1-z^2)dz/(z S)$, changing the variable in a formal residue gives}
+{由 $dt/t=(1-z^2)dz/(z S)$，形式留数换元给出}
+\begin{equation}\label{eq:extract}
+ [X^{2d-1+j}]\Phi_{d-h,h}
+ =\frac{a^d}{Y^{j+2}(1-Y)}
+ [z^{d+m}\eta^{2h-d}] P_j S^{d-j-3/2}(1-z^2)^{1/2-2j}.
+\end{equation}
+\bi{This uses only binomial coefficients since $S=(1+\eta z)(1+z/\eta)$. By \eqref{eq:fit} the range $-m\le d\le7j+2$ suffices to determine $P_j$. For $j=0$ the answer is $-Ysz+(1-Y)(s^2-1)z^2$. Through $j=J$ the following construction reduces the input of ordinary pressure coefficients to degree $3J+1$.}
+{因 $S=(1+\eta z)(1+z/\eta)$，这里只需二项式系数。由式\eqref{eq:fit}，$-m\le d\le7j+2$ 足以确定 $P_j$。$j=0$ 时答案为 $-Ysz+(1-Y)(s^2-1)z^2$。算到 $j=J$ 时，以下构造将普通压强系数的输入降至 $3J+1$ 阶。}
+
+\bi{Compute the columns of \eqref{eq:local} to surplus $J$. For $\bar p_I=X^{-|I|}p_I$ one has $\bar p_\emptyset=1$ and}
+{由式\eqref{eq:local}计算至额外 $J$ 阶。对 $\bar p_I=X^{-|I|}p_I$，有 $\bar p_\emptyset=1$ 及}
+\[
+ \bar p_I=\sum_D X^{|D|}\bar p_D [m_D]X^{-|I|}\mathcal K m_I .
+\]
+\bi{For nonempty $D$ only lower orders are needed by stationarity. Thus the columns of $B^c$ follow without the plane pressure. Use \eqref{eq:qcost} through input separation $J+2$ to obtain $L,V$. Invert the free Laurent polynomial in $\rho$ with $\xi=\rho+\rho^{-1}$. If the inverse has coefficients $g_h$, then $G_{ik}=g_{i-k}-g_{i+k}$ by odd reflection. The determinant of order $J+2$ and the recurrence $4C\partial_t T+T\partial_t C=0$ with $C=L_-L_+$, $T(X,0)=1$ give $\mathcal H=\mathcal B T$.}
+{由平稳性得此式，非空 $D$ 只需更低阶。于是求 $B^c$ 的列无需平面压强。用式\eqref{eq:qcost}取输入间距至 $J+2$ 得 $L,V$。以 $\xi=\rho+\rho^{-1}$ 求自由 Laurent 多项式的逆。若逆的系数为 $g_h$，奇反射给 $G_{ik}=g_{i-k}-g_{i+k}$。以 $J+2$ 阶行列式和递推 $4C\partial_t T+T\partial_t C=0$，其中 $C=L_-L_+$、$T(X,0)=1$，得到 $\mathcal H=\mathcal B T$。}
+\bi{By \eqref{eq:split} and \eqref{eq:factor}, write $\mathcal F=\mathcal H A$ with $A_0=1$, $A_j=[X^j]A=\sum_{r=-\lfloor(j+1)/4\rfloor}^j a_{jr}t^r$. Write $\mathcal H_j=[X^j]\mathcal H$. In increasing $j$, then increasing $r$, compute}
+{由式\eqref{eq:split}和\eqref{eq:factor}，写 $\mathcal F=\mathcal H A$，其中 $A_0=1$、$A_j=[X^j]A=\sum_{r=-\lfloor(j+1)/4\rfloor}^j a_{jr}t^r$。记 $\mathcal H_j=[X^j]\mathcal H$。按 $j$ 递增、同一 $j$ 内按 $r$ 递增计算}
+\[
+ a_{jr}=\frac{[t^{r+1}]\big(F_j-\mathcal H_j-\sum_{b=1}^{j-1}\mathcal H_{j-b}A_b
+ -\mathcal H_0\sum_{v<r}a_{jv}t^v\big)}{-\alpha s}.
+\]
+\bi{This is triangular by \eqref{eq:leading}. Only lengths $1-\lfloor(j+1)/4\rfloor\le d\le j+1$ of $F_j$ are used as inputs. To output through length $D$ retain $\mathcal H$ through $D+\lfloor(J+1)/4\rfloor$. Special angles may be recovered by interpolation.}
+{由式\eqref{eq:leading}这是三角系统。作为输入的 $F_j$ 只用到长度 $1-\lfloor(j+1)/4\rfloor\le d\le j+1$。若要输出到长度 $D$，需保留 $\mathcal H$ 至 $D+\lfloor(J+1)/4\rfloor$。特殊角度可通过插值恢复。}
+
+\subsection{\bi{Starting values without the plane pressure}{无需平面压强的起始值}}\label{sec:seed}
+\bi{For $J\ge1$ put $N=3J+1$ and $M=\max(2,\lfloor N/2\rfloor)$. Supply $P_v$ for $0<\|v\|_\infty\le M$ through degree $N$. Outside the square $\Phi_v$ starts at $2M+1\ge N$, hence does not enter the logarithm inside through $N$. At each degree $b$ the logarithm equals $\Phi$ at that degree plus a known convolution of lower coefficients. Its corner value at $(M,M)$ is $[X^b](P-P_{M,M})$, while the corner of $\Phi$ is zero since $4M-1>N$. This determines the plane coefficient, and hence the inside of $\Phi$ since the spatial constant of $\log\Phi$ is zero. The only possible nonzero outside values are axial at distance $M+1$ when $N=2M+1$, hence absent from the starting lengths.}
+{对 $J\ge1$ 取 $N=3J+1$、$M=\max(2,\lfloor N/2\rfloor)$。给定 $0<\|v\|_\infty\le M$ 的 $P_v$ 至 $N$ 阶。窗外 $\Phi_v$ 从 $2M+1\ge N$ 阶才开始，故至 $N$ 阶不影响窗内对数。逐次在 $b$ 阶，对数等于当阶 $\Phi$ 加已知的低阶卷积。角点 $(M,M)$ 的对数为 $[X^b](P-P_{M,M})$，而 $4M-1>N$ 使 $\Phi$ 的角点为零。由此确定平面系数，再用 $\log\Phi$ 的空间常数为零求出全部窗内 $\Phi$。窗外可能的非零项仅在 $N=2M+1$ 时位于轴上距离 $M+1$，不进入起始长度。}
+\bi{Alternatively keep $M=J+1$ and proceed by increasing layer. At stage $j\ge1$ any outside term whose surplus is at least $j$ costs at least $2M+1+j>3j+1$. All other outside values needed for the logarithm are available from lower layers by reflection and \eqref{eq:extract}, using actual distance. The same corner recursion applies. The required ordinary degrees and the column radius still increase with $J$.}
+{也可保持 $M=J+1$ 并逐层计算。第 $j\ge1$ 层时，任何额外阶数至少 $j$ 的窗外项至少耗费 $2M+1+j>3j+1$ 次。对数所需的其它窗外值均可按实际距离用反射和式\eqref{eq:extract}由低层求得，同一角点递推仍适用。所需普通次数及列的局部半径仍随 $J$ 增加。}
+
+\bi{For reproducibility take the cylinder $(l,b)$ with $0\le b\le l$, $g=\gcd(l,b)$, $l=gA$, $b=gB$, and $Ad-Bc=1$. The coordinates $Ay-Bx$ and $dx-cy\bmod g$ label levels and sites within a level, by the unimodular change of basis. The predecessors at $(x,y-1),(x+1,y)$ are $A,B$ levels back with offsets $c,d$. Count $X$ per new occupied site and $Y$ per unoccupied predecessor of such a site. The rule counts all bonds, including loops. For $B=0$ the second predecessor is in the new level. Keep the preceding $A$ levels. With plus ends, the difference of the log partition sums for heights $(N-1)A+2$ and $(N-1)A+1$, divided by $g$, gives $P_v$ through $N$. Each connected term has span at most $(N-1)A$ so its translation count increases by one.}
+{为复算，取圆柱 $(l,b)$，其中 $0\le b\le l$，$g=\gcd(l,b)$、$l=gA$、$b=gB$、$Ad-Bc=1$。由幺模换基，$Ay-Bx$ 和 $dx-cy\bmod g$ 分别编号层及层内位置。前驱 $(x,y-1),(x+1,y)$ 位于前 $A,B$ 层，偏移 $c,d$。新负点各付 $X$，其正前驱各付 $Y$，这也计入自环等所有键。$B=0$ 时第二前驱在新层。保留前 $A$ 层。两端取全正，高度 $(N-1)A+2$ 与 $(N-1)A+1$ 的对数配分和之差除以 $g$ 给出 $P_v$ 至 $N$ 阶，因为每个连通项跨度至多 $(N-1)A$，可平移数增加一。}

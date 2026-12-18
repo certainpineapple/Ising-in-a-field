@@ -1,0 +1,117 @@
+\section{\bi{The extremal paths}{达到距离上限的路径}}\label{sec:tree}
+\bi{We now prove the distance estimate and compute its equality case. The following labels $h,k$ refer to input and output separations, with zero for a singleton.}
+{下面证明距离界并计算等号情形。以下 $h,k$ 分别表示输入和输出间距，单点记零。}
+\begin{lemma}\label{lem:tree}
+\bi{For $l>0$ the following statements hold. A free shift by $d$ at $X^qt^l$ has $2|d|\le q+2l$. If exactly one endpoint is a singleton, a nonzero entry requires $2(h+k)\le q+2l$. For $h,k>0$ one has}
+{对 $l>0$ 有如下结论。$X^qt^l$ 上的自由位移 $d$ 满足 $2|d|\le q+2l$。若恰有一端是单点，非零元要求 $2(h+k)\le q+2l$。对 $h,k>0$ 有}
+\begin{gather}
+ (V_{ql})_{kh}\ne0\ \Longrightarrow\ h+k\le q+l+1,\notag\\
+ \sum_{\substack{l,h,k\ge1\\h+k=q+l+1}}a^{-l}(V_{ql})_{kh}
+ =-\gamma\alpha^q s^{q+1} .\label{eq:sat}
+\end{gather}
+\end{lemma}
+\begin{proof}
+\bi{First work on a finite region with plus exterior. Give every occupied site independent weight $w_v$ and every bond weight $1+f_e n_v n_{v'}$, with occupancy bits $n$. The specializations are $w_v=XY^2$ and $f_e=\gamma$. Use the actual marginal moments of the two rows for the two changes of basis. The conditional kernel is defined by fixing the old spins even at zero old-row activities. In any monomial of a centered column, retain the vertices carrying activity, the output set, and the marked bonds. Every input site carries activity by the pinning or the inverse moments. All marked bonds have their endpoints in this vertex set. Indeed an old bit selected in \eqref{eq:local} and absent from the output must be paid for in the final moment.}
+{先用外部全正的有限区域。给每个占据点独立权 $w_v$，每条边给权 $1+f_e n_v n_{v'}$，其中 $n$ 是占据位。最终取 $w_v=XY^2$、$f_e=\gamma$。两次换基分别使用两行的真实边缘矩。即使旧行活度为零，也用固定旧自旋定义条件核。对居中列的任一单项式，保留付了活度的顶点、输出集和标记边。每个输入点都因固定或逆矩而付活度。所有标记边的端点都在此顶点集内，因为式\eqref{eq:local}中选取而未留作输出的旧位须在最后的矩中付费。}
+
+\bi{Set all unused weights and edge parameters to zero. Components of the marked graph then factor in the conditional kernel, the moments and their convolution inverses. The coefficient is the product of the component coefficients. A component with only input gives a centered expectation, one with only output a nonconstant coefficient of one, and one with neither contributes only the constant one. Thus every component present in a nonzero term meets both input and output. This argument stabilizes order by order because each component meets a fixed site and has bounded size.}
+{将未用的点权与边参数置零。条件核、矩及其卷积逆均按标记图的分量分解，系数等于各分量系数的乘积。只有输入的分量给居中期望，只有输出的分量给常数一的非常数系数，两者都无的分量只能贡献常数一。故非零项中出现的每个分量都接触输入和输出。每个分量接触给定点且大小有界，因而此论证逐阶稳定。}
+
+\bi{Use separate markings at each step. Identify consecutive labels at the same site and take the union in physical coordinates $(r,\tau)=(2x-\tau,\tau)$, where $\tau$ counts steps from the input and $x$ is the integer row index. Each lattice edge changes both coordinates by one in absolute value. Every component reaches both ends. By \eqref{eq:qcost}, with two pairs the number of vertices is at most $q+2l+2$, and with one singleton at most $q+2l+1$. In the latter case the graph is connected. For two independent groups keep disjoint copies. Their two endpoint paths have total length at most $q+2l$, which bounds twice the absolute change of separation. This proves the first two estimates.}
+{各步分别标记。把连续步骤同一位置的公共行标号识别，在物理坐标 $(r,\tau)=(2x-\tau,\tau)$ 中取并，其中 $\tau$ 从输入起计步，$x$ 是行内整数编号。每条格边都使两坐标各改变一单位。每个分量都到达首尾两层。由式\eqref{eq:qcost}，两端均双点时顶点数至多 $q+2l+2$，一端单点时至多 $q+2l+1$，后一情形图连通。对两组独立路径先用不交副本，其两条首尾路径总长至多 $q+2l$，故间距变化绝对值的两倍不超过该数。这证明前两个估计。}
+
+\bi{A tree joining the four endpoints needs at least $h+k+l$ edges. For its minimal connecting subtree let $A,B,C$ be the distance sums for pairing within rows, across rows in order, and across rows in reverse order. Then $A,C\ge2(h+k)$ by horizontal displacement and $B,C\ge2l$ by height. The largest two sums are equal and the largest plus the smallest equals twice the edge count. Indeed deleting an edge separates the four terminals as $1+3$ or $2+2$. The former contributes one to every sum and all splits of the latter type induce the same partition, contributing two to the other two pairings. The bounds give the claim.}
+{连接四端的树至少需 $h+k+l$ 条边。取最小连接子树，以 $A,B,C$ 表示按同行、顺序跨行、交叉跨行三种配对所得距离和。水平位移给 $A,C\ge2(h+k)$，高度给 $B,C\ge2l$。最大两项相等，最大项加最小项是边数的两倍。因为删边将四端分成 $1+3$ 或 $2+2$，前者对三项各贡献一，后者的划分均相同，对另两种配对各贡献二。结合下界即得结论。}
+
+\bi{When $h+k\ge q+l+1$ reverse pairing of two disjoint groups is impossible by their path budget, as is a reflected free shift at the left boundary. Independent groups cannot share a vertex since that would leave at most $q+2l+1$ vertices in a connected union. Thus disconnected terms correspond exactly, with their weights, to the free translations. To see the correspondence, decompose each intermediate set by its two components and retain the same restriction on its total size. Conversely merge the two disjoint sets at every step. Unmarked edges between the groups give no constraint. The component factorization just proved supplies the product in both directions. These terms cancel in $V$. For strict inequality no connected terms remain either. At equality all $q+2l+2$ vertices must occur. All activity labels are distinct, apart from the identification of successive output and input sites, with no activity paid on a step's output within that step. A connecting tree uses every vertex.}
+{当 $h+k\ge q+l+1$ 时，由两组路径的长度预算可排除交叉配对和自由平移在左端的镜像。两组独立路径不能共点，否则连通的并图至多有 $q+2l+1$ 个顶点。因此不连通项与自由平移逐一等权对应。具体地，按两个分量拆分每一步的中间集合，保持总大小限制。反向将两个不交集合逐步合并，组间未标记的边不加限制。刚证的分量分解保证两边权重相乘。这些项在 $V$ 中抵消。严格大于时连通项也不存在。等号时必须用尽 $q+2l+2$ 个顶点，除前一步输出与后一步输入的识别外所有活动标号互异，各步输出在该步不付活度。连接树用尽全部顶点。}
+
+\par\medskip\noindent\textbf{\bi{The tree and its successive cuts.}{树及逐行切分。}}
+\bi{At equality $h+k>l$ forces $A=C=2(h+k)$, $B=2l$. The two ordered paths across rows are disjoint and monotone in height. A unique bridge joins them. All four paths from a left terminal to a right terminal are monotone in $r$ since their distance sums attain the horizontal bounds. Place the inputs at $r=0,2h$. The two junctions are $(c,c)$ and $(2h-d,d)$, $0\le c,d\le l$. The arms are straight and the outputs have horizontal coordinates $2c-l,2h-2d+l$. Therefore}
+{等号时 $h+k>l$ 迫使 $A=C=2(h+k)$、$B=2l$。两条顺序跨行路径互不相交且高度单调，由唯一的中段相连。左端到右端的四条路径全都沿 $r$ 单调，因为各距离和达到水平下界。将两输入置于 $r=0,2h$，两个接点为 $(c,c)$、$(2h-d,d)$，$0\le c,d\le l$。各臂为直线，输出横坐标为 $2c-l,2h-2d+l$。故}
+\[
+ k=h+l-c-d,\qquad e=c-d,\qquad
+ 2h-c-d=h+k-l=q+1 .
+\]
+\bi{Here $\eta^e$ is the phase. The bridge has $q+1$ steps to the right, each changing height by $\pm1$. It may leave the band between the end rows. The tree has no lattice chord. The bridge has one vertex per horizontal coordinate, the arm interiors lie strictly outside its horizontal span, and vertices on opposite arms of the same side at positive distances $i,j$ from the junction differ by $i+j>1$ in height. Consequently no additional marked edge is possible.}
+{这里 $\eta^e$ 是相位。中段向右走 $q+1$ 步，逐步改变高度 $\pm1$，可以越出两端行间的区域。树没有格边弦。中段每个横坐标只有一个点，各臂内部严格位于中段水平范围之外，同侧两臂上距接点正距离 $i,j$ 的点高度差为 $i+j>1$。因此没有额外边可选。}
+
+\bi{We detail the coefficient at a single step to output row $\tau=b$. The input set is $I$, the output set $A'$. Starting from $I$ collect all vertices reachable along marked edges while staying at $\tau<b$, calling this set $R$. Let $D$ be its neighbors via marked edges at $\tau=b$. For a term of the tree the conditional numerator after division must use exactly $R$ and all incident edges. The output $A'$ must be contained in $D$ with no other edges at $A'$ in this step. The remainder of this step is paid by the old-row moment $p_{D\setminus A'}$, each of its components touching $D\setminus A'$. Whenever these conditions and the component conditions hold the coefficient is one in the marked variables.}
+{具体考察输出行为 $\tau=b$ 的一步。输入为 $I$，输出为 $A'$。从 $I$ 沿标记边只走 $\tau<b$ 的点，收集所有可达点为 $R$，以 $D$ 记这些点经标记边在 $\tau=b$ 接触的邻点。对树中的一项，条件核的分子除去分母后必须恰好使用 $R$ 和关联边。输出 $A'$ 必须包含在 $D$ 内，且在这一步不能另有边接触 $A'$。本步其余部分由旧行矩 $p_{D\setminus A'}$ 负担，其每个分量都须接触 $D\setminus A'$。满足这些条件和分量条件时，按标记变量计的系数为一。}
+
+\bi{Indeed $q_{I\setminus J}$ with $J\ne I$ would give a component not reaching the output. It cannot share an active vertex with another factor or use a free output vertex. For a square-free activity coefficient, division by the partition sum removes exactly the active components without a pin. This follows by uniquely splitting any numerator graph into those components and the remaining ones, the product being disjoint convolution in the activity labels. In the conditional sum a fixed old bit only marks contact and does not connect active components. Thus all vertices reached before the boundary must occur in the conditional factor, as the first missing edge could not occur elsewhere. No unreachable active component is allowed. The same division for the old-row moment gives the stated condition. Repeated edge marks would repeat an active vertex.}
+{确实，$J\ne I$ 的 $q_{I\setminus J}$ 会产生一个不能到达输出的分量，因为它既不能与其它因子共用活动顶点，也不能使用免费输出点。对活度平方自由的系数，除以配分和恰好删去不含固定点的活动分量。理由是任一分子图可唯一拆成这些分量及其余分量，乘法对应活动标号的不交卷积。在条件和中旧位只标记接触，并不连接活动分量。因此抵达边界之前的全部可达点都必须用于条件因子，第一条遗漏的边无法分配给其它部分，也不能有不可达的活动分量。对旧行矩作同样的除法即得所述条件。重复标记一条边将重复使用活动顶点。}
+
+\bi{Apply this rule to the remaining whole tree, deleting $R$ and its incident edges and retaining $D$. Each remaining component containing a final output must go entirely to later steps, with all its $D$ vertices retained as next labels. Each other component must be paid for now by the moment. In fact the moment and later steps cannot share a paid vertex, they can meet the conditional part only at its contacts, and every later component must reach a final output. This determines the cut uniquely. Each component of this step must still have an exit. At the last step the retained components have to be isolated final outputs.}
+{在整棵余树上应用该规则，删掉 $R$ 和关联边，暂留 $D$。剩下的分量若含最终输出，必须整个交给后续步骤并保留其全部 $D$ 点为下一层标号。其余分量必须现在由矩负担。因为矩与后续步骤不能共用付费顶点，它们只能在接触点与条件部分相接，且以后每个分量都必须到达最终输出。这样切法唯一。本步各分量仍须有出口。到最后一步保留分量只能是孤立的最终输出。}
+
+\bi{Reflect so $c\le d$. If $c\ge1$ there are only the two arm exits at the first cut, too few for an intermediate set, or for $l=1$ a bridge remains between final outputs. Thus $c=0$. At each interior cut $1\le b\le d$ the two arm exits are joined by the first point where the bridge reaches height $b$. This follows inductively since the previous cut removed its prefix up to first arrival at $b-1$, and the rest still connects to the right arm. The third exit coincides with the right exit only if $b=d$ and first arrival is the very end of the bridge.}
+{先作反射使 $c\le d$。若 $c\ge1$，第一次切分只有两臂的两个出口，不能作为中间集合。若 $l=1$，则最终输出之间仍有中段，亦不行。故 $c=0$。每个满足 $1\le b\le d$ 的内部切面除了两臂出口，还要保留中段首次到达高度 $b$ 的点。归纳可知，上一步只处理了中段首次到达 $b-1$ 前的部分，余下部分仍通向右臂。仅在 $b=d$ 且首次到达恰为中段末端时，第三出口与右出口重合。}
+\bi{If $d=l$ first arrival at $d$ must be the last bridge step, or an edge remains beside the final output. If $d<l$, at $d+1$ both junctions have become reachable. Remaining bridge pieces no longer reach a final output and must be absorbed by the old-row moment. Only two exits remain, so $l=d+1$. In this case arrival at $d$ must have occurred before the end, counting the starting point for $d=0$. Conversely these cuts give three labels at every interior step and an exit from every current component, with the remaining pieces at the last cut either isolated outputs or attached to the moment. Thus all step coefficients are one.}
+{若 $d=l$，首次到达 $d$ 必须在中段末步，否则最终输出旁仍有未处理边。若 $d<l$，到 $d+1$ 时两个接点均已可达，余下中段不再通向最终输出，须由旧行矩吸收。只有两个出口，故 $l=d+1$。此时必须在末步前到达过 $d$，其中 $d=0$ 时计入起点。反过来这些切法在每个中间步骤都给出三个标号，各当前分量都有出口，最后的余片或为孤立输出或归属于矩。因此每步系数都为一。}
+
+\bi{For every word of $q+1$ increments with total $d\ge0$ set $h=(q+1+d)/2$ and $k=h+l-d$, with $l=d$ for first arrival at the end and $l=d+1$ otherwise. Negative totals are covered by reflection, reversing the order of traversal, with no extra copy at zero. These choices exhaust the trees by the cut rule. Each word contributes $-a^{-l}Y^{2(q+2l)}\gamma^{q+2l+1}\eta^e=-\gamma\alpha^q\eta^e$ including the Schur sign. Summing gives \eqref{eq:sat}.}
+{对净和 $d\ge0$ 的每个 $q+1$ 步串，取 $h=(q+1+d)/2$、$k=h+l-d$，末步首次抵达时取 $l=d$，否则取 $l=d+1$。负净和由反射并反向遍历给出，净和为零时不另计。由切分规则这些选择穷尽了树。计入 Schur 补的负号，每串贡献 $-a^{-l}Y^{2(q+2l)}\gamma^{q+2l+1}\eta^e=-\gamma\alpha^q\eta^e$，求和得式\eqref{eq:sat}。}
+\end{proof}
+
+\section{\bi{The highest coefficient}{最高次系数}}\label{sec:highest}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:layer}}{定理\ref{thm:layer}的证明}]
+\bi{Work modulo $X^{J+1}$ for arbitrary $J$. The polynomial $L$ in $\xi$ has a unique root $\lambda$ starting at $z+z^{-1}$, since its order-zero slope is $-at$. Divide $L=(\lambda-\xi)Q$ with $Q_0=at$. As $1/Q$ is polynomial in $\xi$ at each fixed order,}
+{任取 $J$，模 $X^{J+1}$ 运算。关于 $\xi$ 的多项式 $L$ 的零阶斜率为 $-at$，故有唯一从 $z+z^{-1}$ 起的根 $\lambda$。作除法得 $L=(\lambda-\xi)Q$，$Q_0=at$。因 $1/Q$ 的各阶关于 $\xi$ 为多项式，有}
+\[
+ 1/L=\frac{1}{Q(X,t,\lambda)(\lambda-\xi)}+U(X,t,\xi),
+ \qquad U\in\mathbb Q(Y,\eta,t)[X,\xi]\pmod{X^{J+1}}.
+\]
+\bi{Put $\zeta+\zeta^{-1}=\lambda$ with $\zeta|_{X=0}=z$. Only the resolvent in this formula changes under $z\mapsto1/z$. The kernel of $(\lambda-H)^{-1}$ is $(\zeta^{|i-k|}-\zeta^{i+k})/(\zeta^{-1}-\zeta)$ by the boundary and jump equations, equivalently by Taylor expansion of the inverse at $\lambda(0)$. Therefore}
+{置 $\zeta+\zeta^{-1}=\lambda$，取 $\zeta|_{X=0}=z$。上式只有预解式一项在 $z\mapsto1/z$ 时改变。由边界和跳跃方程，或在 $\lambda(0)$ 处展开逆矩阵，得 $(\lambda-H)^{-1}$ 的核为 $(\zeta^{|i-k|}-\zeta^{i+k})/(\zeta^{-1}-\zeta)$。故}
+\[
+ G_{ik}(z)-G_{ik}(1/z)=
+ -\frac{(\zeta^i-\zeta^{-i})(\zeta^k-\zeta^{-k})}
+ {Q(X,t,\lambda)(\zeta^{-1}-\zeta)} .
+\]
+\bi{This is an outer product before extracting any coefficient. In particular one can replace at most one column by a difference when comparing the determinants.}
+{在提取任何系数之前这就是一个外积。因此比较两个行列式时至多替换一列为差列。}
+
+\bi{Set $z=1/\epsilon$, $X=\epsilon u$, $t=\epsilon/(a(1+s\epsilon+\epsilon^2))$ modulo $u^{J+1}$. For $v$ near one we have $L(X,t,v/\epsilon+\epsilon/v)=1-v+O(\epsilon)$, because positive $q$ terms have order at least $\lceil q/2\rceil$ by the free shift bound of Lemma~\ref{lem:tree}. Implicit solution and differentiation in $v$ give $\epsilon\zeta=1+O(\epsilon)$ and $Q(X,t,\lambda)=\epsilon(1+O(\epsilon))$. With superscripts $+,-$ for evaluation at $1/\epsilon,\epsilon$ respectively,}
+{取 $z=1/\epsilon$、$X=\epsilon u$、$t=\epsilon/(a(1+s\epsilon+\epsilon^2))$，模 $u^{J+1}$。当 $v$ 在一附近有 $L(X,t,v/\epsilon+\epsilon/v)=1-v+O(\epsilon)$，因为由引理\ref{lem:tree}的自由位移界，正阶 $q$ 项的阶至少 $\lceil q/2\rceil$。隐式求根并对 $v$ 求导得 $\epsilon\zeta=1+O(\epsilon)$ 和 $Q(X,t,\lambda)=\epsilon(1+O(\epsilon))$。以上标 $+,-$ 分别指在 $1/\epsilon,\epsilon$ 取值，有}
+\[
+ \epsilon^{i+k}(G^+-G^-)_{ik}=1+O(\epsilon),\qquad G^-_{ik}=O(\epsilon^{|i-k|}).
+\]
+\bi{The second estimate follows from Section~\ref{sec:poles}. Conjugate both $W$ matrices by the diagonal with entries $\epsilon^i$ to obtain $\widehat W$. Then}
+{第二式来自第\ref{sec:poles}节。将两个 $W$ 同时用对角元为 $\epsilon^i$ 的矩阵共轭得到 $\widehat W$。则}
+\[
+ \widehat W^-=
+ \begin{pmatrix}
+ \epsilon(u-s/\alpha)+O(\epsilon^2)&-e_1^\top+O(\epsilon)\\
+ O(\epsilon^2)&I+O(\epsilon)
+ \end{pmatrix}.
+\]
+\bi{Indeed conjugated $G^-$ is bounded. In pair rows the conjugated $V$ costs $q+l+k-h\ge1$ since $h\le q+1$, and at least two for $h=0$. In row zero the bound $2h\le q+2l$ with $h\le q+1$ allows a constant from a pair only at $q=0,l=h=1$. Its value is $-1$.}
+{共轭后的 $G^-$ 有界。双点行中共轭后的 $V$ 至少付 $q+l+k-h\ge1$ 次，因为 $h\le q+1$，若 $h=0$ 则至少两次。零行用 $2h\le q+2l$ 及 $h\le q+1$ 可知双点列仅 $q=0,l=h=1$ 有常数，值为 $-1$。}
+\bi{In the difference the singleton row vanishes. For $i>0$ the order is at least $q+l-k-h$. At $h=0$ only $q=0,l=k=1$ can give a constant by $2k\le q+2l$. Thus}
+{差矩阵的单点行为零。对 $i>0$ 阶数至少为 $q+l-k-h$。在 $h=0$ 时由 $2k\le q+2l$，只有 $q=0,l=k=1$ 能给常数。于是}
+\begin{align*}
+ (\widehat W^+-\widehat W^-)_{i0}&=-Y^{-2}+O(\epsilon),\\
+ (\widehat W^+-\widehat W^-)_{ih}&=\epsilon^{-1}T_h(u)+O(1),\quad
+ T_h(u)=\sum_{\substack{q\ge0,\,l,k\ge1\\k+h=q+l+1}}a^{-l}(V_{ql})_{kh}u^q
+ \quad(h\ge1).
+\end{align*}
+\bi{Replacing column zero gives $-Y^{-2}$ in the limit by the first row. For any other replacement the first column must use its top entry or the term vanishes. The identity block selects the matching diagonal. Using \eqref{eq:sat} gives}
+{由第一行，替换零列在极限中给 $-Y^{-2}$。替换其它列时首列必须用顶端元素，否则该项消失。单位块选出相应的对角元。由式\eqref{eq:sat} 得}
+\[
+ \lim\mathcal B=-Y^{-2}+(u-s/\alpha)\sum_{h\ge1}T_h(u)
+ =-Y^{-2}-(u-s/\alpha)\frac{\gamma s}{1-\alpha s u}
+ =\frac{s^2-1}{Y^2(1-\alpha s u)} .
+\]
+\bi{These are coefficientwise limits. All other factors of $\sum_j X^j R_j$ tend to one by Section~\ref{sec:poles}, since $\lfloor(b+1)/4\rfloor<b$ for $b>0$. Thus $R_j=O(z^j)$ with the specified leading term.}
+{以上均逐项取极限。由第\ref{sec:poles}节及正 $b$ 时 $\lfloor(b+1)/4\rfloor<b$，$\sum_j X^j R_j$ 的其它因子都趋于一，故 $R_j=O(z^j)$ 且首项已定。}
+
+\bi{A nonzero spatial coefficient at $d,h$ requires $q=|d-h|+|h|\le d+j/2$ by Section~\ref{sec:project}. Since $q-d$ is even, $d\ge-m$ and $|2h-d|\le d+2m$. These inequalities also hold at the spatial origin. This bounds the pole at zero by $m$. Multiplying $R_j$ by $z^m S^{j+1}(1-z^2)^{2j}$ removes every pole and gives degree at most $m+7j+2$. The computed limit after multiplication by $Y^{j+2}(1-Y)$ gives \eqref{eq:top}.}
+{第\ref{sec:project}节说明，非零空间系数在 $d,h$ 处要求 $q=|d-h|+|h|\le d+j/2$。因 $q-d$ 为偶数，得 $d\ge-m$ 及 $|2h-d|\le d+2m$，空间原点同样满足。故零点极点至多 $m$ 阶。以 $z^m S^{j+1}(1-z^2)^{2j}$ 乘 $R_j$ 可消去所有极点，次数至多 $m+7j+2$。将所得极限再乘 $Y^{j+2}(1-Y)$ 即得式\eqref{eq:top}。}
+
+\bi{Finally put $Q_d=Y^{j+2}(1-Y)a^{-d}[t^d]F_j$. For $d>0$ apply \eqref{eq:Ybounds} at distance $q$ with surplus $j-2(q-d)$. For $d\le0$ all prefactors are polynomials already. Hence $Q_d$ is polynomial in $Y$ of degree $\le j+3-4d+2(2d-1+j)=3j+1$. Exchanging axes gives symmetry in $\eta,\eta^{-1}$, so the angle dependence is polynomial in $s$ of degree at most $d+2m$ and parity $d$. The remaining bounds and uniqueness follow on substitution}
+{最后令 $Q_d=Y^{j+2}(1-Y)a^{-d}[t^d]F_j$。$d>0$ 时对距离 $q$、额外阶数 $j-2(q-d)$ 用式\eqref{eq:Ybounds}。$d\le0$ 时前因子已是多项式。故 $Q_d$ 关于 $Y$ 是次数 $\le j+3-4d+2(2d-1+j)=3j+1$ 的多项式。交换坐标给出 $\eta,\eta^{-1}$ 对称性，因此角度依赖是 $s$ 的多项式，次数至多 $d+2m$ 且与 $d$ 同奇偶。其余界及唯一性由代入得到}
+\begin{equation}\label{eq:fit}
+ [z^r]P_j=\sum_{d=-m}^{r-m}Q_d[z^{r-m-d}]S^{j+1/2-d}(1-z^2)^{2j+1/2}.
+\end{equation}
+\end{proof}

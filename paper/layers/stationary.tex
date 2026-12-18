@@ -1,0 +1,125 @@
+\section{\bi{The stationary moments and the free recurrence}{平稳矩与自由递推}}\label{sec:center}
+\bi{Put $s=\eta+\eta^{-1}$, $\alpha=Y(1-Y)$, $a=\alpha^2$, $\gamma=Y^{-1}-1$. We use the scaled series}
+{令 $s=\eta+\eta^{-1}$、$\alpha=Y(1-Y)$、$a=\alpha^2$、$\gamma=Y^{-1}-1$。采用缩放级数}
+\[
+ \mathcal D= X D(t/(\eta X^2),\eta^2),\qquad
+ \mathcal F=X\Phi(t/(\eta X^2),t\eta/X^2),\qquad F_j=[X^j]\mathcal F .
+\]
+\bi{Both are series in $X$ with coefficients Laurent series in $t$ by Section~\ref{sec:project}. We work over $\mathbb Q(Y,\eta)$, specializing to odd $n=2N+1$ and $\eta^n=1$ to compute finite expressions. A fixed degree in $X,t$ always allows $n$ to be increased.}
+{由第\ref{sec:project}节，两式均为以 $t$ 的 Laurent 级数为系数的 $X$ 级数。基域取 $\mathbb Q(Y,\eta)$，计算有限表达式时可代入奇数 $n=2N+1$ 和 $\eta^n=1$。固定 $X,t$ 次数后总可增大 $n$。}
+\subsection{\bi{Local conditional probabilities}{局部条件概率}}\label{sec:conditional}
+\bi{The conditional expectation $\mathcal K$ is obtained from a half-cylinder with old row fixed and remote end plus. For positive small $X$ this follows by Perron convergence, and formally by the factor $X$ in the quotient block at each transfer. With the first row pinned negative on $I$, write $Z^I$ for the remaining sum after removing the pinned weights and $Z$ for the unrestricted sum. The formula is}
+{把旧行固定、远端取全正的半圆柱给出条件期望 $\mathcal K$。对充分小的正 $X$ 这由 Perron 收敛得到，形式上则由每步商块都带 $X$ 得到。第一行的 $I$ 固定负，去掉固定点自身权重后的余和记为 $Z^I$，未固定时记为 $Z$。则}
+\begin{equation}\label{eq:local}
+ X^{-|I|}\mathcal K m_I=
+ F_I^*(x)\frac{Z^I}{Z},\qquad
+ F_I^*(x)=\prod_{i\in I}(Y+(1-Y)x_i)(Y+(1-Y)x_{i+1}).
+\end{equation}
+\bi{Through degree $b$ it suffices to keep the future sites of graph distance at most $b$ from $I$ and fix the rest plus. Indeed in $\log Z^I-\log Z$ only connected terms touching a pinned site by exclusion or adjacency survive. A path from $I$ reaching a variable site uses at least its distance in extra labels. Exponentiation preserves the restriction. The same proof gives the infinite-line coefficients for any fixed finite $I$ and sufficiently large $n$.}
+{算到 $b$ 阶只需保留未来区域中距 $I$ 至多 $b$ 的点，其余固定正。因为在 $\log Z^I-\log Z$ 中只剩经排斥或邻接接触固定点的连通项。从 $I$ 到可变点的路径至少需相应距离个额外标号。取指数保持这个限制。相同证明对固定有限 $I$ 和足够大的 $n$ 给出整数线的系数。}
+
+\bi{Write $p_I=\E m_I$ for a stationary row. Both sides of a row can be treated by the same local expansion. For the subset convolution $(f*g)_I=\sum_{J\subseteq I} f_J g_{I\setminus J}$ let $q*p=\ind_{I=\emptyset}$. Use the Wick polynomials for distinct labels \cite[Definition 3.1]{LMwick}}
+{平稳行矩记为 $p_I=\E m_I$，行的两侧都可用同样的局部展开。定义子集卷积 $(f*g)_I=\sum_{J\subseteq I} f_J g_{I\setminus J}$ 并令 $q*p=\ind_{I=\emptyset}$。采用互异标号的 Wick 多项式\cite[定义 3.1]{LMwick}}
+\[
+ L_I=\sum_{J\subseteq I}q_{I\setminus J}m_J,\quad
+ m_I=\sum_{J\subseteq I}p_{I\setminus J}L_J,\quad
+ B^c_{A,I}=[L_A]\mathcal K L_I=
+ \sum_{J\subseteq I,\ D\supseteq A}q_{I\setminus J}[m_D]\mathcal K m_J\,p_{D\setminus A}.
+\]
+\bi{Then $\E L_I=0$ for nonempty $I$. The triangular change of basis commutes with shifts. Stationarity excludes constant output from nonempty input. Both $p_I,q_I$ cost $|I|$ powers, so $\nu B^c_{A,I}\ge |I|$. More explicitly, the lowest terms of $p_I,q_I$ are $X^{|I|}(\pm Y^2)^{|I|}$, respectively, since there is no within-row edge. The leading column in output coordinates, with the formal symbols $L_A$ identified with $m_A$ after Boolean reduction, is}
+{非空 $I$ 有 $\E L_I=0$。三角换基与平移交换，平稳性排除非空输入的常数输出。$p_I,q_I$ 均付 $|I|$ 次，故 $\nu B^c_{A,I}\ge |I|$。同行无边，$p_I,q_I$ 的最低项依次为 $X^{|I|}(\pm Y^2)^{|I|}$。布尔化简后以 $m_A$ 代表输出坐标 $L_A$，列首项为}
+\begin{equation}\label{eq:col}
+ \sum_A m_A [X^{|I|}] B^c_{A,I}
+ =\prod_{i\in I}\left(\alpha(x_i+x_{i+1})+(1-Y)^2x_ix_{i+1}\right).
+\end{equation}
+\begin{lemma}\label{lem:groups}
+\bi{Through surplus $b$ after the input cost, output indices lie in $D_b(I)=\bigcup_{i\in I}[i-\lfloor b/2\rfloor,i+1+\lfloor b/2\rfloor]$. If the two parts of $I=I_1\sqcup I_2$ are at distance $>b+1$, the column through that surplus is the product of the two separate columns on the disjoint neighborhoods. Each nonempty part retains an output.}
+{扣去输入费用后到额外 $b$ 阶，输出指标位于 $D_b(I)=\bigcup_{i\in I}[i-\lfloor b/2\rfloor,i+1+\lfloor b/2\rfloor]$。若 $I=I_1\sqcup I_2$ 两部分间距 $>b+1$，至该阶的列等于两列分别在不交邻域上的乘积。每个非空部分都保留输出。}
+\end{lemma}
+\begin{proof}
+\bi{Every old bit used in \eqref{eq:local} is a predecessor of a first-row site. A return path between two first-row sites at distance $r$ takes at least $2r$ edges. Start at the last pin on such a path. All subsequent sites cost extra labels, proving the support statement. A connected correction touching both groups at distance $\delta$ requires at least $2\delta-1$ extra sites. Thus after removing the input powers the conditional columns and the two-sided moments factor to the required order for all subsets. The disjoint convolution inverse then factors as well. Finally if the conditional column has used surplus $c$, the two parts of $D$ are at distance at least $\delta-1-2\lfloor c/2\rfloor>b-c$. A term connecting them in $p_{D\setminus A}$ would already exceed the remaining ordinary degree. This proves factorization including the output change of basis.}
+{式\eqref{eq:local}用到的旧位都是第一行某点的前驱。第一行相距 $r$ 的两点间往返同一行的路径至少有 $2r$ 条边。从路径上最后一个固定点起算，之后各点都付额外标号，故有支撑限制。连通修正同时接触相距 $\delta$ 的两组至少需 $2\delta-1$ 个额外点。因此提出输入次幂后，所有子集的条件列和双侧矩在所需阶数内分解，不交卷积逆也随之分解。最后若条件列已用额外 $c$ 阶，则 $D$ 的两部分距离至少 $\delta-1-2\lfloor c/2\rfloor>b-c$。在 $p_{D\setminus A}$ 中连接两部分已超出剩余普通次数，故输出换基后仍分解。}
+\end{proof}
+\subsection{\bi{Returning to one or two sites}{回到单点或双点}}\label{sec:schur}
+\bi{Take $u=\eta^2$ in $E$. Restrict $I-t\eta^{-1}B^c/X^2$ to the range of $E$ on nonempty labels, and multiply the unique singleton column by $X$. Its determinant now includes the prefactor $X$ in $\mathcal D$. Use $g_0=EL_{\{0\}}$ and $g_h=\eta^{-h}EL_{\{0,h\}}$ for $1\le h\le N$. Since $E L_{I+d}=u^d E L_I$, we have $g_{n-h}=g_h$. Eliminate all sets of size at least three. The eliminated block is the identity modulo $X$. Its geometric inverse gives in the Schur complement a minus sign for each path returning to these small sets, irrespective of its length. For $l\ge1$ steps with intermediate labels $I_1,\ldots,I_{l-1}$ of size at least three and surpluses $b_i$ the degrees are $t^l X^q$, where}
+{在 $E$ 中取 $u=\eta^2$。将 $I-t\eta^{-1}B^c/X^2$ 限制到非空标号上 $E$ 的像，唯一的单点列乘 $X$。所得行列式含有 $\mathcal D$ 的前因子 $X$。取 $g_0=EL_{\{0\}}$，$1\le h\le N$ 取 $g_h=\eta^{-h}EL_{\{0,h\}}$。因 $E L_{I+d}=u^d E L_I$，有 $g_{n-h}=g_h$。消去大小至少三的集合。被消块模 $X$ 为单位阵，其几何级数逆使 Schur 补中每条回到小集合的路径都带一个负号，与长度无关。对 $l\ge1$ 步、大小至少三的中间标号 $I_1,\ldots,I_{l-1}$ 和各步额外阶数 $b_i$，次数是 $t^l X^q$，其中}
+\begin{equation}\label{eq:qcost}
+ q=\sum_i b_i+\sum_{i=1}^{l-1}(|I_i|-2),\qquad l+\sum_i b_i\le q+1 .
+\end{equation}
+\bi{Each starting site spreads over an interval of span at most $l+2\sum_i\lfloor b_i/2\rfloor$. At starting separation $h>q+1$ the groups remain farther apart before each step than its surplus plus one. By Lemma~\ref{lem:groups} they evolve separately, subject to the sum of their sizes at each intermediate step. Each has one final site. With final displacements $x,y$ the phase is $\eta^{x+y-l}$ and the distance changes by $y-x$. Swapping groups gives equal coefficients for opposite changes. Intermediate sets can be summed before projection, so no assumption on their orbit sizes is needed.}
+{每个起始点的后代所在区间跨度至多 $l+2\sum_i\lfloor b_i/2\rfloor$。起始间距 $h>q+1$ 时每步之前的组间距都大于该步额外阶数加一。由引理\ref{lem:groups}，两组分别演化，只限制中间各步的总点数。最终每组一点。终点偏移为 $x,y$ 时相位为 $\eta^{x+y-l}$，距离变化为 $y-x$，交换两组给出反向变化的相同权重。可在投影前对中间集合求和，故无需假定轨道大小。}
+
+\bi{Let $H_N$ be the tridiagonal matrix with unit off-diagonals, zero diagonal except for a one at $N$. Its boundary conditions are $v_0=0$, $v_{N+1}=v_N$. Symmetric shifts by $\pm b$, $b>0$, act as $2T_b(H_N/2)$ with $T_b$ the Chebyshev polynomial, by the two-term shift recursion and reflection. The zero shift acts once. The Schur complement therefore has form}
+{设 $H_N$ 为上下副对角均一、主对角仅末位为一其余为零的三对角阵，边界条件 $v_0=0$、$v_{N+1}=v_N$。由平移递推与镜面反射，对称平移 $\pm b$、$b>0$ 表示为 Chebyshev 多项式 $2T_b(H_N/2)$，零平移只计一次。因此 Schur 补形如}
+\begin{align}
+ A&=\operatorname{diag}(1,L(X,t,H_N))+V,\label{eq:schur}\\
+ L(X,t,\xi)&=1-at(s+\xi)+\sum_{q\ge1}X^q\sum_{l=1}^{q+1}t^l L_{ql}(\xi),
+ \qquad\deg L_{ql}\le q+1 .\notag
+\end{align}
+\bi{Here $L$ is the free translation polynomial, distinguished by its arguments from $L_I$. The correction $V_{ql}=[X^qt^l]V$ has columns $h\le q+1$ and rows $i$ with $|i-h|\le q+l$, by the same span estimate and the absence of any return to a singleton from far apart. The only length-zero term in $V$ is $(X-1)e_0e_0^\top$. At fixed order the coefficients stabilize. Indeed the free part can be read at distance $q+2$, and only finitely many positions are then used. For $q=0$, \eqref{eq:col} gives}
+{这里 $L$ 是自由平移多项式，以自变量与 $L_I$ 区别。由相同的跨度估计和远距离不能返回单点，改动 $V_{ql}=[X^qt^l]V$ 的列满足 $h\le q+1$，行满足 $|i-h|\le q+l$。$V$ 唯一的零长度部分为 $(X-1)e_0e_0^\top$。固定阶数后各系数稳定，自由部分在距离 $q+2$ 即可读出，只涉及有限个位置。$q=0$ 时由式\eqref{eq:col}得}
+\[
+ [X^0]A=
+ \begin{pmatrix}
+ -t\alpha s&-ta e_1^\top\\
+ -t(1-Y)^2e_1&I-at(s I+H_N+\gamma s e_1e_1^\top)
+ \end{pmatrix}.
+\]
+\bi{Indeed for disjoint predecessor pairs one takes one site from each, producing distances $h-1,h,h+1$. At $h=1$ taking the common site twice leaves a singleton with weight $a$, and choosing both predecessors of one and the common bit of the other adds $a\gamma s$ at distance one.}
+{前驱对不交时各取一点给出 $h-1,h,h+1$ 三种距离。$h=1$ 时共用位取两次留下权 $a$ 的单点，一组取两位而另一组取共用位给距离一另加 $a\gamma s$。}
+
+\section{\bi{Factoring the projected series}{投影级数的分解}}\label{sec:factor}
+\bi{Write $H$ here for the half-line version with zero left boundary. Let $G=L(X,t,H)^{-1}$, $W=I+\operatorname{diag}(1,G)V$, $\mathcal B=\det W$. Through $X^J$ only columns $0,\ldots,J+1$ differ from identity. Take that principal determinant after multiplication. The $G V$ product must retain the full intermediate support. Every fixed $t,X$ coefficient agrees with its sufficiently long finite-chain counterpart by finite propagation. Put $L_\pm=L(X,t,\pm2)$.}
+{本节以 $H$ 表示左端零边界的半直线矩阵。令 $G=L(X,t,H)^{-1}$、$W=I+\operatorname{diag}(1,G)V$、$\mathcal B=\det W$。到 $X^J$ 只有列 $0,\ldots,J+1$ 与单位阵不同，先相乘再取对应主行列式，$G V$ 的中间指标必须保留全部支撑。有限传播保证固定 $t,X$ 系数与足够长的有限链一致。置 $L_\pm=L(X,t,\pm2)$。}
+\begin{theorem}\label{thm:factor}
+\bi{There exist polynomials $b_j(t)$ of degree at most $j$ over $\mathbb Q(Y,\eta)$ with $b_j(0)=0$ such that}
+{存在 $\mathbb Q(Y,\eta)$ 上次数至多 $j$ 且 $b_j(0)=0$ 的多项式 $b_j(t)$，使}
+\begin{equation}\label{eq:factor}
+ \mathcal D=\mathcal H\exp\left(\sum_{j\ge1}X^j b_j(t)\right),\quad
+ \mathcal H=\mathcal B(L_-L_+)^{-1/4}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\bi{First separate the only simple nonzero root of the constant term of $B^c/X$ at momentum $U=v^{-1}$. Its only possible nonzero column is the singleton, with diagonal $\alpha(1+v)$. At generic $v$ let $r(v,X)$ be the continued root. Its coefficients stabilize as rational functions of $Y,v$. Indeed, eliminate the other sets in the eigenvalue equation at this unit root. Each intermediate set costs at least one extra power, so at fixed order only finitely many local steps from a singleton back to a singleton occur. The complementary block vanishes modulo $X$ since the rank-one leading term is diagonalizable. Thus for $l>j$}
+{先在动量 $U=v^{-1}$ 上分离 $B^c/X$ 常数项唯一的非零简单根。只有单点列可能非零，对角元为 $\alpha(1+v)$。对一般 $v$ 令延续根为 $r(v,X)$，其系数稳定为 $Y,v$ 的有理函数。在本征值方程中以此可逆根消去其它集合，每个中间集合至少多付一次，故固定阶数只需有限局部步从单点回到单点。首项秩一且可对角化，余块模 $X$ 为零。故 $l>j$ 时}
+\begin{equation}\label{eq:rroot}
+ lA_l(v)=X^l r(v,X)^l+O(X^{l+j+1}).
+\end{equation}
+\bi{Indeed below $2l$ only the linear trace occurs by \eqref{eq:H}. The identity holds on arbitrarily large odd grids, hence in the rational function field.}
+{因为由式\eqref{eq:H}，低于 $2l$ 阶只有一次迹。恒等式在任意大的奇数网格上成立，故在有理函数域中也成立。}
+
+\bi{For a second variable $\rho$, take two independent copies of $B^c/X$ with phases $v_1=\eta/\rho$, $v_2=\eta\rho$. In their tensor product divided by $\eta$ only the pair of singletons can have a nonzero column at order zero. The scalar Schur complement in identity minus $t$ times this operator is $L(X,t,\rho+\rho^{-1})$. Indeed each group stays nonempty, the intermediate total is at least three, and the phase of a return is $v_1^x v_2^y\eta^{-l}=\eta^{x+y-l}\rho^{y-x}$. These are exactly the free ordered paths of \eqref{eq:schur}. This argument works at each fixed order on arbitrarily large odd grids for both variables. The product of roots gives a zero in $t$ of the scalar complement since the eliminated block is invertible there. Thus}
+{引入变量 $\rho$，取相位 $v_1=\eta/\rho$、$v_2=\eta\rho$ 的两份独立 $B^c/X$。其张量积除以 $\eta$ 后零阶只有两个单点组成的列可能非零。用单位阵减去 $t$ 乘此算子，所得标量 Schur 补就是 $L(X,t,\rho+\rho^{-1})$。因为各组保持非空，中间总数至少三，首返相位为 $v_1^x v_2^y\eta^{-l}=\eta^{x+y-l}\rho^{y-x}$，恰给式\eqref{eq:schur}的自由有序路径。此论证对两个变量都可在任意大的奇数网格上逐阶进行。被消块可逆，故根的乘积给出标量补关于 $t$ 的零点。于是}
+\begin{equation}\label{eq:Lroot}
+ L=(1-t r(v_1,X)r(v_2,X)/\eta)Q,\qquad [X^0]Q=1,\quad\deg_t[X^j]Q\le j .
+\end{equation}
+\bi{For the degree assertion divide the polynomial of degree $\le j+1$ modulo $X^{j+1}$ by the linear factor with unit leading coefficient. Specializations $\rho=\pm1$ now follow algebraically.}
+{次数结论由模 $X^{j+1}$ 时用首项可逆的一次因子除次数至多 $j+1$ 的多项式得到。此后可代数地取 $\rho=\pm1$。}
+
+\bi{At finite circumference \eqref{eq:project} factors $\mathcal D$ into the eliminated determinant, $\det L(X,t,H_N)$, the finite version of $\mathcal B$ and the exponential of \eqref{eq:H} at the scaled argument. All factors except the boundary determinant are one at $t=0$. The latter starts at $-\alpha st+O(t^2)$ modulo $X$ by \eqref{eq:schur}. We may therefore divide it out, then take the logarithm of the remaining unit at $t=0$. For any desired bidegree this uses only finite additional precision. Indeed division at fixed $X$ order by a series starting with $t$ loses at most one length per recursive step. The log of the eliminated block at $X^j$ has degree at most $j$ in $t$ since every step costs at least one.}
+{有限周长时式\eqref{eq:project}将 $\mathcal D$ 分成被消块行列式、$\det L(X,t,H_N)$、$\mathcal B$ 的有限版本和式\eqref{eq:H}缩放后的指数。除边界行列式外各因子在 $t=0$ 都为一。边界行列式由式\eqref{eq:schur}在模 $X$ 后以 $-\alpha st+O(t^2)$ 开始。故可先将它除去，再对余下在 $t=0$ 取一的因子取对数。所求任一双次数都只需有限额外精度，因为在固定 $X$ 阶按 $t$ 起始为一次的级数作除法，每次递推至多损失一个长度。被消块每步至少耗一次，故其对数在 $X^j$ 上关于 $t$ 至多 $j$ 次。}
+
+\bi{It remains to determine $[X^jt^l]\log(\mathcal D/\mathcal B)$ for $l>j\ge0$. For $f(\xi)=[X^jt^l]\log L(X,t,\xi)$ we have, once $n>\deg f$,}
+{只需确定 $l>j\ge0$ 时的 $[X^jt^l]\log(\mathcal D/\mathcal B)$。对 $f(\xi)=[X^jt^l]\log L(X,t,\xi)$，一旦 $n>\deg f$ 就有}
+\[
+ \operatorname{tr} f(H_N)=\tfrac n2[\rho^0] f(\rho+\rho^{-1})-\tfrac12 f(-2).
+\]
+\bi{The sine vectors at angles $(2r+1)\pi/n$, $0\le r<N$, meet both boundary conditions. The $n$ roots of $\rho^n=-1$ give these eigenvalues twice and $-2$ once. Their sum kills the nonconstant modes.}
+{角度 $(2r+1)\pi/n$、$0\le r<N$ 的正弦向量满足两端边界。$\rho^n=-1$ 的 $n$ 个根给出这些本征值各两次，另给 $-2$ 一次。求和消去所有非常数模。}
+\bi{In \eqref{eq:H} the order $2l+j<3l$ needs only the square in the first sum. Each factor is needed below $2l$, where it equals $nl C_{(l-h,h)}$ for centered representatives. This part is $n$ times a coefficient independent of $n$. In the second sum only $q=2$ occurs. Even $b$ would give a shorter period, and each odd $b$ in range gives a unique residue $h$ with $\eta^{2h}=\eta^b$. The second sum at the required order, including $\eta^{-l}$, is therefore}
+{式\eqref{eq:H}中 $2l+j<3l$ 阶只需第一和的平方项。每个因子仅需低于 $2l$ 的次数，对居中代表元等于 $nl C_{(l-h,h)}$，故此部分为 $n$ 乘与 $n$ 无关的系数。第二和仅有 $q=2$。偶数 $b$ 会给更短周期，范围内每个奇数 $b$ 恰给一个满足 $\eta^{2h}=\eta^b$ 的剩余类 $h$。因此第二和计入 $\eta^{-l}$ 后在所需阶给出}
+\[
+ \eta^{-l}\sum_{b\ {\rm odd}}\eta^b [X^{2l+j}] C_{(2l-b,b)}
+ =\frac{\eta^{-l}}{4l}[X^j]\big(r(\eta,X)^{2l}-r(-\eta,X)^{2l}\big)
+\]
+\bi{by \eqref{eq:rroot}. Fix $\eta$ of odd order and take arbitrarily large odd multiples of that order for $n$. The left side of the log identity is stable, so the term proportional to $n$ vanishes. Adding the constants and using \eqref{eq:Lroot}, the remaining coefficient is}
+{这里用了式\eqref{eq:rroot}。固定奇数阶的 $\eta$，取其阶数任意大的奇数倍为 $n$。对数恒等式左边稳定，故正比于 $n$ 的项消失。合并常数项并用式\eqref{eq:Lroot}，剩下的系数为}
+\[
+ [X^jt^l]\left(-\tfrac12\log L_-+
+ \tfrac14\log\frac{1-t r(-\eta,X)^2/\eta}{1-t r(\eta,X)^2/\eta}\right)
+ =-\tfrac14[X^jt^l]\log(L_- L_+).
+\]
+\bi{The identity holds for infinitely many $\eta$. The remaining lengths $1,\ldots,j$ give $b_j$ and there is no constant term.}
+{此等式对无穷多个 $\eta$ 成立。剩下的长度 $1,\ldots,j$ 给 $b_j$，没有常数项。}
+\end{proof}
