@@ -164,6 +164,13 @@ obstructions. The project does not claim a closed-form solution of the general f
   at fixed field and on the critical scale. Separate row and disk estimates
   give [bounds for the critical magnetization amplitude](paper/sections/amplitude_bounds.tex)
   with a [rational certificate](output/checks/screening.json).
+- The [zero-field plane kernel](paper/sections/plane_kernel.tex) gives the
+  coefficients of a field supported on a finite square. A [common sign on
+  both orientations](paper/sections/sign_projection.tex) selects the
+  required minors. For a uniform field the [cylinder comparison](paper/sections/cylinder_mass.tex)
+  relates pressure and magnetization errors to the axial inverse
+  correlation length. The [appendix](paper/appendices/plane_kernel.tex)
+  explains what the numerical spin gap measures.
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -373,6 +380,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [同一面上的四点函数](paper/sections/four_spin.tex)给出把零场 Pfaffian 公式用于正场时的误差及其符号。[单键响应](paper/sections/bond_response.tex)利用六个邻点估计协方差的对数场导数。另有[两种 Bethe 压强下界改进](paper/sections/branched.tex)及[计算附录](paper/appendices/four_spin.tex)。
 
 [横向协方差和](paper/sections/transverse.tex)控制逆关联长度的增量。保留有限路径的端点可得[整圈边界的磁化差估计](paper/sections/screening.tex)，用于控制固定场及临界尺度上[零场自旋矩重建](paper/sections/tilted_moments.tex)的误差。单行关联和与正边界圆盘另给出[临界磁化振幅界](paper/sections/amplitude_bounds.tex)及[有理数证书](output/checks/screening.json)。
+
+[零场平面核](paper/sections/plane_kernel.tex)给出有限方盒内局部加场的展开系数，[两个方向共用一个符号](paper/sections/sign_projection.tex)选出所需子式。均匀有场时，[圆柱比较](paper/sections/cylinder_mass.tex)将压强、磁化误差与轴向逆关联长度联系起来。[计算附录](paper/appendices/plane_kernel.tex)说明了数值迭代可见的自旋谱隙。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

@@ -1357,6 +1357,35 @@ free square. For 14 evaluations of the boundary estimate at two slopes
 the reported exponent and bound are numerical. The replay uses 76 decimal
 digits of working precision with a relative tolerance of 1e-18.
 
+## Fourier sums, signs and cylinder spectra
+
+```sh
+python scripts/test_plane_kernel.py
+python scripts/test_winding.py
+python scripts/plane_kernel.py
+python scripts/sign_projection.py
+python scripts/cylinder_check.py
+python scripts/check_plane_kernel.py
+```
+
+Both suites passed three tests each with NumPy 1.26.4. These check the
+bulk symbol, several paths with identical endpoints, a cycle and the
+critical diagonal benchmark. The path subset test compares all 256
+edge sets on a nine-site path at two noncritical couplings. The
+orientation test compares all 256 paired Pfaffians with determinant
+roots at another coupling and checks both sign averages. The empty
+path uses a single empty term. At width six the matrix-free iteration
+agrees with dense diagonalization within 1e-11 absolute error for the
+three reported quantities at the test parameters.
+
+The [numerical archive](output/checks/plane_kernel.json) contains nine
+Fourier grid rows, six sign averages, 27 cylinder spectra and 23 rows
+of differences. The [appendix](paper/appendices/plane_kernel.tex)
+gives the parameters and normalization. Replay tolerances are absolute,
+1e-10 for the grid, sign and spectral quantities and 0.002 for the
+two statistics obtained from small pressure differences. None of
+these tolerances bounds the error in a thermodynamic limit.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1610,6 +1639,11 @@ seven tests, both example programs and the four-spin report replay.
 The 1327 labels and 86 references agreed. All 410 English and 393
 Chinese page renderings matched.
 
+A separate clone at `2745113` passed both builds, the concordance,
+six screening tests, the amplitude and boundary programs and the
+certificate replay. The 1372 labels and 90 references agreed. All
+425 English and 407 Chinese page renderings matched.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1843,5 +1877,9 @@ mathematical correctness of a proof.
 独立检出 `65fe185` 后，双语编译、对照表、七项测试、两个示例程序及四点报告复算通过。两版 1327 个标签、86 条文献相符。英文 410 页和中文 393 页逐页渲染相同。
 
 [边界响应和临界振幅](paper/appendices/screening.tex)的六项测试通过，涵盖格路径分离、删点图、方盒比较、连续极限归一化和链上的压强求积。[报告](output/checks/screening.json)精确比较两个 65536 段有理和、[振幅证书](paper/sections/amplitude_bounds.tex)向外取整的整数端点、半径一至四的两种方盒均值及各截断区间。截断误差以同一自由方盒为基准。两种斜率的 14 组边界估计用 76 位十进制工作精度作数值求积，复算相对容差为 1e-18。
+
+独立检出 `2745113` 后，双语编译、对照表、六项测试、振幅和边界程序及证书复算通过。两版 1372 个标签、90 条文献相符。英文 425 页和中文 407 页逐页渲染一致。
+
+[平面核与圆柱谱](paper/appendices/plane_kernel.tex)的两套测试在 NumPy 1.26.4 下各通过三项。九点路径上枚举全部 256 个子集，在另一个参数处逐一核对 256 个配对 Pfaffian 和两个符号平均。空路径另测。宽度六时，三个迭代结果与直接对角化的绝对差均小于 1e-11。[数值报告](output/checks/plane_kernel.json)包括九组傅里叶网格、六组符号平均、27 个圆柱谱及 23 组差分。复算绝对容差对前三类取 1e-10，对相减得到的两项统计量取 0.002。这些容差只用于核对有限计算。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

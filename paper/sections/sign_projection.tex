@@ -1,0 +1,127 @@
+\section{\bi{A common sign on the two orientations}{两个方向共用一个符号}}\label{sec:sign-projection}
+\bi{In \eqref{eq:paired-minors} list the two orientations
+of each path edge consecutively. For a pair choose the angle
+$\theta_e$ of the forward direction and set
+$\theta_{\bar e}=\theta_e+\pi$ without reducing modulo $2\pi$.
+Let $J$ swap the two orientations, $U_{ee}=e^{-\ii\theta_e/2}$
+with $U$ diagonal, and $n=2l$. On these $n$ indices define}
+{在式\eqref{eq:paired-minors}中把每条路径边的两个方向相邻排列。对每一对选取前向角 $\theta_e$，令 $\theta_{\bar e}=\theta_e+\pi$，不按 $2\pi$ 折回。令 $J$ 交换两个方向，$U$ 为对角阵且 $U_{ee}=e^{-\ii\theta_e/2}$，置 $n=2l$。在这 $n$ 个指标上定义}
+\[
+ \mathcal A=\ii U^*J\mathcal M_t U,\qquad
+ \mathcal B_{2i-1,2j}=L_{ij},\qquad
+ \mathcal B_{2j,2i-1}=-L_{ij},
+\]
+\bi{where $\mathcal M_t$ is restricted to the path and the
+other entries of $\mathcal B$ are zero. We use the common
+random sign idea from the projection argument of \cite{ATG}.
+Its action here is the elementary orthogonality of binary
+characters.}
+{这里 $\mathcal M_t$ 已限制到路径上，$\mathcal B$ 的其他元素为零。采用文献\cite{ATG}投影论证中的共享随机符号思路，此处的作用由二元群特征标正交性直接给出。}
+
+\begin{theorem}\label{thm:paired-signs}
+\bi{Both matrices are real skew-symmetric. For independent
+uniform signs $\xi_j$ set $D=\operatorname{diag}
+(\xi_1,\xi_1,\dots,\xi_l,\xi_l)$. Then}
+{两阵均为实反对称矩阵。对独立均匀符号 $\xi_j$ 置 $D=\operatorname{diag}(\xi_1,\xi_1,\dots,\xi_l,\xi_l)$。则}
+\begin{equation}\label{eq:paired-signs}
+ \mathcal Z_R(u)=(-1)^{n(n-1)/2}\,
+ \mathbb E_\xi\operatorname{Pf}
+ \begin{pmatrix}
+  \mathcal A&I\\
+  -I&-D\mathcal B D
+ \end{pmatrix}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{We first justify the real structure, including the boundary
+twist in a finite Fourier sum. Fix $t\ne t_c$ and work on a
+large torus. Write $\epsilon_e=\epsilon_{\bar e}=\pm1$ for the
+sign acquired on crossing its seams, equal to one on the path.
+Extend the angle convention to every pair. Let $J_\epsilon$
+be the reversal with entry $\epsilon_e$ and $D_t^{\rm tor}=I-T$
+the full matrix with this seam sign in row $e$ of $T$. Put}
+{先说明实结构，并处理有限傅里叶和的边界扭转。固定 $t\ne t_c$，取大环面。以 $\epsilon_e=\epsilon_{\bar e}=\pm1$ 表示过缝符号，路径上均为一。将角度约定延伸至所有边对。令 $J_\epsilon$ 表示元素为 $\epsilon_e$ 的反向交换阵，$D_t^{\rm tor}=I-T$ 为全矩阵，$T$ 的第 $e$ 行带该过缝符号。置}
+\[
+ J_0=\ii U^*J_\epsilon U,\qquad
+ K_0=\ii U^*J_\epsilon D_t^{\rm tor}U .
+\]
+\bi{Each block of $J_0$ has upper entry $\epsilon_e$ and
+lower entry $-\epsilon_e$. For $K_0-J_0$, a nonzero entry
+joins distinct edges $e,f$ with the same tail. The two seam
+signs cancel. Write $\beta=\theta_f-\theta_e+2k\pi$ in
+$(0,2\pi)$. The signed turn from $\bar e$ to $f$ is
+$\beta-\pi$, so the entry is}
+{每个 $J_0$ 块的上方元素为 $\epsilon_e$，下方为 $-\epsilon_e$。在 $K_0-J_0$ 中，非零项连接同起点的不同边 $e,f$，两次过缝符号抵消。将 $\beta=\theta_f-\theta_e+2k\pi$ 取在 $(0,2\pi)$ 内。从 $\bar e$ 至 $f$ 的转角为 $\beta-\pi$，故该项为}
+\[
+ -\ii t\exp\big(\ii(\theta_e-\theta_f+\beta-\pi)/2\big)
+      =-t(-1)^k .
+\]
+\bi{Exchanging the indices replaces $k$ by $1-k$, changing
+the sign. Thus $K_0$ is real skew-symmetric. So is
+$\ii U^*J_\epsilon(D_t^{\rm tor})^{-1}U=J_0 K_0^{-1}J_0$,
+by transposition. Taking the linear combination in
+\eqref{eq:plane-kernel} and restricting to the paired indices
+preserves the property. Pass to the plane and then to $t_c$
+by the continuity proved in Theorem~\ref{thm:plane-kernel}.
+The assertion about $\mathcal B$ follows from its definition.}
+{交换指标使 $k$ 变成 $1-k$，符号反转。因此 $K_0$ 为实反对称阵。取转置可知 $\ii U^*J_\epsilon(D_t^{\rm tor})^{-1}U=J_0 K_0^{-1}J_0$ 也是实反对称阵。按式\eqref{eq:plane-kernel}作线性组合并限制在配对指标上，仍保持此性质。先取平面极限，再用定理\ref{thm:plane-kernel}证明的连续性延至 $t_c$。$\mathcal B$ 的性质由定义即得。}
+
+\bi{For a paired subset $\vec P$, the corresponding determinant
+of $J_0$ is one, so the square of its Pfaffian in $\mathcal A$
+is $C(\partial P)^2$. This is positive by \eqref{eq:plane-minor}.
+As $t\uparrow1$, \eqref{eq:plane-symbol} stays uniformly
+away from zero and $\mathcal M_t\to I$. The limiting skew
+blocks have upper entry one. Using the convention
+$\operatorname{Pf}\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)=1$
+and continuity on $(0,1]$ gives}
+{对配对子集 $\vec P$，对应的 $J_0$ 行列式为一，故相应 $\mathcal A$ 子阵的 Pfaffian 平方为 $C(\partial P)^2$，由式\eqref{eq:plane-minor}严格为正。当 $t\uparrow1$，式\eqref{eq:plane-symbol}一致远离零，故 $\mathcal M_t\to I$。极限反对称块上方元素为一。取约定 $\operatorname{Pf}\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)=1$，由 $(0,1]$ 上的连续性得}
+\begin{equation}\label{eq:paired-pf}
+ \operatorname{Pf}\mathcal A[\vec P,\vec P]=C(\partial P),\qquad
+ \operatorname{Pf}\mathcal B[\vec P,\vec P]=\det L[P,P] .
+\end{equation}
+\bi{For the second identity, move the $k=|P|$ odd positions
+before the even ones, with sign $(-1)^{k(k-1)/2}$. In the
+reordered matrix only cross pairs contribute. The identity
+matching has $k(k-1)/2$ crossings and permuting the partners
+multiplies by the permutation sign. The two common signs cancel,
+leaving the determinant.}
+{第二式把 $k=|P|$ 个奇位置移至偶位置之前，符号为 $(-1)^{k(k-1)/2}$。重排后只有跨组配对贡献。恒等配对有 $k(k-1)/2$ 次交叉，置换配对对象再乘置换符号。两个公共符号抵消，余下行列式。}
+
+\bi{In the large Pfaffian let $S$ be the indices paired
+internally in the first block. The identity block forces the
+same set in the second. Put $|S|=2k$. Move $S$ first within
+each block by identical permutations, with combined sign one.
+Moving the second copy past the $n-2k$ remaining first indices
+also costs no sign. The identity matching on the remaining
+indices contributes $(-1)^{(n-2k)(n-2k-1)/2}$, while the
+minus in the second diagonal block contributes $(-1)^k$.
+Their product is $(-1)^{n(n-1)/2}$. After the prefactor the
+contribution is}
+{在大 Pfaffian 中，令 $S$ 为第一块中内部配对的指标。单位矩阵块强制第二块也使用同一集合。置 $|S|=2k$。两块中各自以相同置换将 $S$ 移到最前，总符号为一。再将第二份 $S$ 移过第一块余下的 $n-2k$ 个指标也不变号。余下指标间的恒等配对贡献 $(-1)^{(n-2k)(n-2k-1)/2}$，第二个对角块的负号贡献 $(-1)^k$。二者之积为 $(-1)^{n(n-1)/2}$。计入外部符号后，此项为}
+\[
+ \operatorname{Pf}\mathcal A[S,S]\,
+ \operatorname{Pf}\mathcal B[S,S]\prod_{i\in S}D_{ii}.
+\]
+\bi{A sign appearing once kills the expectation. All signs
+appear zero or twice exactly when $S=\vec P$ for some $P$.
+Use \eqref{eq:paired-pf} and \eqref{eq:paired-minors} to finish.}
+{出现一次的符号使期望为零。所有符号均出现零次或两次恰好等价于 $S=\vec P$。代入式\eqref{eq:paired-pf}和式\eqref{eq:paired-minors}即证。}
+\end{proof}
+
+\bi{One can replace $L_{ij}$ by $r^{j-i}L_{ij}$ for
+$r=\sqrt{1-u^2}$. This diagonal similarity preserves all
+principal minors. The resulting finite matrix is a compression
+of a Laurent operator with symbol}
+{可将 $L_{ij}$ 换成 $r^{j-i}L_{ij}$，其中 $r=\sqrt{1-u^2}$。此对角相似变换保持所有主子式。所得有限矩阵是 Laurent 算子的压缩，其符号为}
+\[
+ -r z^{-1}+u^2\sum_{k\ge0}r^k z^k=\frac{z-r}{z(1-rz)}.
+\]
+\bi{For $|z|=1$ the modulus equals one by
+$|z-r|=|1-rz|$. Parseval therefore bounds the norm of the
+compression by one. This preserves the average in
+\eqref{eq:paired-signs} but may change its second moment.
+For $l>0$ a simultaneous sign reversal leaves the matrix
+unchanged, so direct averaging uses $2^{l-1}$ representatives.
+For $l=0$ the formula has one empty term. The averaging
+identity leaves the cost of the full sum open.}
+{在 $|z|=1$ 时由 $|z-r|=|1-rz|$ 知模为一。故由 Parseval 等式，压缩的范数至多为一。此变换保持式\eqref{eq:paired-signs}的均值，却可能改变二阶矩。若 $l>0$，同时反转所有符号保持矩阵不变，故直接平均需枚举 $2^{l-1}$ 个代表元。若 $l=0$，公式只有一个空项。如何降低完整求和的代价仍未解决。}

@@ -142,6 +142,35 @@
     ],
     "scope": "Row and disk bounds on the critical magnetization amplitude with integer certificate and an improved boundary estimate. / 临界磁化振幅的行和下界与圆盘上界、整数证书及边界误差改进。"
   },
+  "14": {
+    "state": "integrated",
+    "targets": [
+      "thm:plane-kernel",
+      "eq:plane-sector",
+      "cor:plane-truncation",
+      "eq:paired-minors"
+    ],
+    "scope": "Common zero-field plane kernel including criticality, local-field truncation and run minors. / 含临界点的公共零场平面核、局部加场截断和连续段主子式。"
+  },
+  "15": {
+    "state": "integrated",
+    "targets": [
+      "thm:paired-signs",
+      "eq:paired-pf"
+    ],
+    "scope": "Real skew form, Pfaffian signs, binary character average and norm bound for the rescaled path matrix. / 实反对称形式、Pfaffian 符号、二元特征标平均及路径矩阵缩放后的范数界。"
+  },
+  "16": {
+    "state": "integrated",
+    "targets": [
+      "thm:cylinder-mass",
+      "lem:cylinder-aspect",
+      "lem:cylinder-slow",
+      "lem:cylinder-deletion",
+      "eq:cylinder-F"
+    ],
+    "scope": "Fixed-field exponential rates on cylinders, three-width ratio, semiconcavity and bounds by the one-sided mass derivatives. / 固定场下的圆柱指数率、三宽比值、半凹性与质量单侧导数界。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

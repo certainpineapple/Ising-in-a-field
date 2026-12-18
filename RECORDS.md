@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 150 |
+| Derivation in manuscript / 已收入推导 | 153 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 142 |
+| Pending treatment / 待整理 | 139 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -31,14 +31,14 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 011 | 用投影宽度控制磁化的有限区域误差 | Derivation in manuscript / 已收入推导 | [thm:screen](paper/sections/screening.tex#L45) [prop:screen-critical](paper/sections/screening.tex#L162) [thm:screen-limit](paper/sections/screening.tex#L217) Whole-ring boundary response with the original crossing bonds, critical two-field bound and explicit limiting exponent. / 原跨界键下的整圈边界响应、临界双场比较和显式极限指数。 |
 | 012 | 通过零场多点函数重建磁化与压强增量 | Derivation in manuscript / 已收入推导 | [thm:tilted-moments](paper/sections/tilted_moments.tex#L11) [prop:zero-pressure](paper/sections/tilted_moments.tex#L83) [thm:moment-continuum](paper/sections/tilted_moments.tex#L153) Finite spin-moment truncation, pressure quadrature and continuum ratio for the critical amplitude with two error bounds. / 有限自旋矩截断、压强求积及带两项误差界的临界振幅连续积分比值。 |
 | 013 | 临界磁化振幅的上下界 | Derivation in manuscript / 已收入推导 | [thm:amplitude-bounds](paper/sections/amplitude_bounds.tex#L7) [lem:screen-row](paper/sections/amplitude_bounds.tex#L25) [eq:amplitude-disk](paper/sections/amplitude_bounds.tex#L90) [cor:screen-disk](paper/sections/amplitude_bounds.tex#L110) [eq:amplitude-certificate](paper/sections/amplitude_bounds.tex#L137) Row and disk bounds on the critical magnetization amplitude with integer certificate and an improved boundary estimate. / 临界磁化振幅的行和下界与圆盘上界、整数证书及边界误差改进。 |
-| 014 | 从同一个全平面零场核提取所有局部加场系数 | Pending treatment / 待整理 |   |
-| 015 | 配套子式的共享符号投影 | Pending treatment / 待整理 |   |
+| 014 | 从同一个全平面零场核提取所有局部加场系数 | Derivation in manuscript / 已收入推导 | [thm:plane-kernel](paper/sections/plane_kernel.tex#L51) [eq:plane-sector](paper/sections/plane_kernel.tex#L117) [cor:plane-truncation](paper/sections/plane_kernel.tex#L156) [eq:paired-minors](paper/sections/plane_kernel.tex#L214) Common zero-field plane kernel including criticality, local-field truncation and run minors. / 含临界点的公共零场平面核、局部加场截断和连续段主子式。 |
+| 015 | 配套子式的共享符号投影 | Derivation in manuscript / 已收入推导 | [thm:paired-signs](paper/sections/sign_projection.tex#L21) [eq:paired-pf](paper/sections/sign_projection.tex#L78) Real skew form, Pfaffian signs, binary character average and norm bound for the rescaled path matrix. / 实反对称形式、Pfaffian 符号、二元特征标平均及路径矩阵缩放后的范数界。 |
 
 ## 016–030　Directional decay and shared projections · 方向衰减与共享投影
 
 | ID | Source heading / 原题 | Treatment | Text and scope / 正文及范围 |
 | --- | --- | --- | --- |
-| 016 | 一般实外场下圆柱压强和磁化误差的衰减率 | Pending treatment / 待整理 |   |
+| 016 | 一般实外场下圆柱压强和磁化误差的衰减率 | Derivation in manuscript / 已收入推导 | [thm:cylinder-mass](paper/sections/cylinder_mass.tex#L18) [lem:cylinder-aspect](paper/sections/cylinder_mass.tex#L113) [lem:cylinder-slow](paper/sections/cylinder_mass.tex#L182) [lem:cylinder-deletion](paper/sections/cylinder_mass.tex#L320) [eq:cylinder-F](paper/sections/cylinder_mass.tex#L432) Fixed-field exponential rates on cylinders, three-width ratio, semiconcavity and bounds by the one-sided mass derivatives. / 固定场下的圆柱指数率、三宽比值、半凹性与质量单侧导数界。 |
 | 017 | 把均匀外场集中到随机格点的代价 | Pending treatment / 待整理 |   |
 | 018 | 临界弱场中独立保留位置的最优夹角 | Pending treatment / 待整理 |   |
 | 019 | 共享外场符号后的压强转折与方差界 | Pending treatment / 待整理 |   |

@@ -281,6 +281,27 @@ The [enclosure](paper/sections/amplitude_bounds.tex) uses
 remainder. For finite planar zero-field moments we use the
 [Kac–Ward identity, Theorem 4.1](https://arxiv.org/pdf/1709.06052#page=9).
 
+The [plane kernel](paper/sections/plane_kernel.tex) uses the symmetric
+state identified by [Raoufi, Theorem 1](https://arxiv.org/pdf/1710.07608#page=3).
+For the four signed torus sectors see [Chelkak, Cimasoni and Kassel,
+Theorem 4.2 and Corollary 4.3](https://arxiv.org/pdf/1507.08242v3#page=39)
+and [Cimasoni, Definition 1](https://arxiv.org/pdf/1004.3158v2#page=4).
+The [shared signs](paper/sections/sign_projection.tex) use the cancellation
+in [OpenAI's projection proof](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2215-L2221).
+The critical diagonal benchmark is [Wu's formula, Theorem A.3](https://arxiv.org/pdf/1904.09168v4#page=35).
+
+The [cylinder rate](paper/sections/cylinder_mass.tex) uses [Watanabe's double
+cover expansion](https://arxiv.org/pdf/2612.02542#page=31), derived in
+[the cover section](paper/sections/covers.tex). [Ott's weak mixing
+theorem](https://arxiv.org/pdf/1905.12928#page=5) controls an interior
+pair. For a site beside a fixed row we use the square mixing theorem
+of Martinelli, Olivieri and Schonmann as stated in
+[Anand and Jerrum, Theorem 3.1](https://ems.press/content/serial-article-files/52210#page=8).
+The axial asymptotic is [Ott, Theorem 1.3 and Section 4](https://arxiv.org/pdf/1810.06869#page=2).
+For field theory and numerical finite-size corrections see
+[Caselle and Hasenbusch](https://arxiv.org/abs/hep-th/0204088v2)
+and [Grinza and Rago](https://arxiv.org/abs/cond-mat/0210046v2).
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -311,6 +332,10 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [横向协方差比较](paper/sections/transverse.tex)采用 [Ott 定理 1.2](https://arxiv.org/pdf/1810.06869#page=2) 的逆关联长度范数。临界附近的质量尺度和单对协方差衰减见 [Camia、Jiang 和 Newman](https://arxiv.org/abs/1707.02668v4)、[Klausen 和 Raoufi](https://arxiv.org/abs/2105.13673v3) 及 [Jiang 和 Klausen](https://arxiv.org/abs/2512.07554v2)。[有限方盒比较](paper/sections/screening.tex)同时改变整圈边界。零场渐近取自 [Chelkak、Izyurov 和 Mahfouf 定理 4.13](https://arxiv.org/pdf/2104.12858#page=36) 及 [Chelkak、Hongler 和 Izyurov 定理 1.2](https://arxiv.org/pdf/1202.2838v3#page=6)，圆盘的符号求和使用后者的式 (1.4) 和 (1.5)。
 
 临界振幅存在且为正由 [Camia、Jiang 和 Newman 定理 4](https://arxiv.org/pdf/1709.00582#page=4) 给出。[Caselle 和 Hasenbusch 表 5](https://arxiv.org/pdf/hep-th/9911216#page=19) 中晶格单位的场论预测仅供对照。[有理区间](paper/sections/amplitude_bounds.tex)采用 [NIST 25.2.9](https://dlmf.nist.gov/25.2.E9) 控制 Euler–Maclaurin 余项。平面零场有限矩计算使用 [Kac–Ward 恒等式定理 4.1](https://arxiv.org/pdf/1709.06052#page=9)。
+
+[平面核](paper/sections/plane_kernel.tex)使用 [Raoufi 定理 1](https://arxiv.org/pdf/1710.07608#page=3) 确定对称态。环面四个带符号扇区见 [Chelkak、Cimasoni 和 Kassel 定理 4.2 及推论 4.3](https://arxiv.org/pdf/1507.08242v3#page=39) 及 [Cimasoni 定义 1](https://arxiv.org/pdf/1004.3158v2#page=4)。[共享符号](paper/sections/sign_projection.tex)用到 [OpenAI 投影证明](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2215-L2221)中的消去方法。对角临界基准值见 [Wu 公式定理 A.3](https://arxiv.org/pdf/1904.09168v4#page=35)。
+
+[圆柱衰减率](paper/sections/cylinder_mass.tex)使用[覆盖章节](paper/sections/covers.tex)中推导的 [Watanabe 二重覆盖展开](https://arxiv.org/pdf/2612.02542#page=31)。内部两点使用 [Ott 的弱混合定理](https://arxiv.org/pdf/1905.12928#page=5)。紧邻固定行的单点使用 Martinelli、Olivieri 和 Schonmann 的方形强混合定理，见 [Anand 和 Jerrum 定理 3.1](https://ems.press/content/serial-article-files/52210#page=8)。轴向渐近见 [Ott 定理 1.3 和第 4 节](https://arxiv.org/pdf/1810.06869#page=2)。场论和有限尺寸数值修正见 [Caselle 和 Hasenbusch](https://arxiv.org/abs/hep-th/0204088v2) 及 [Grinza 和 Rago](https://arxiv.org/abs/cond-mat/0210046v2)。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 

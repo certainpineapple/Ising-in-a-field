@@ -1,0 +1,221 @@
+\section{\bi{A common plane kernel for local fields}{局部加场的全平面公共核}}\label{sec:plane-kernel}
+\bi{Here $t=\tanh K$, $u=\tanh H$, with $K,H>0$. Let $C(S)$
+denote the zero-field expectation of $\prod_{x\in S}\sigma_x$
+in the symmetric state on the square lattice. It is the limit
+on square tori. Indeed every subsequential local limit is a
+Gibbs state by the finite-range conditional probabilities and
+is invariant under the lattice symmetries. The transitive
+amenable graph with strictly positive nearest-neighbor coupling
+satisfies the invariance, irreducibility and summability
+hypotheses of \cite[Theorem 1]{RaoufiGibbs}. Thus this limit
+is a mixture of the plus and minus states. Spin reversal gives
+their symmetric mixture, and uniqueness of the subsequential
+limit gives convergence. The even moments agree with the plus
+moments, while odd moments vanish even below the critical
+temperature.}
+{本节 $t=\tanh K$、$u=\tanh H$，其中 $K,H>0$。以 $C(S)$ 表示正方晶格对称态在零场下对 $\prod_{x\in S}\sigma_x$ 的期望。它是正方环面的极限。事实上由有限程条件概率，每个局部子列极限均为 Gibbs 态且在格图对称下不变。正方格是传递图，且方盒的边界与体积之比趋于零，故满足可和性条件。正最近邻耦合满足文献\cite[定理 1]{RaoufiGibbs}中不变性、不可约性和可求和性假设，故极限为正负态的混合。由自旋翻转得到对称混合，子列极限唯一保证收敛。偶矩与正边界态的偶矩相同，低于临界温度时奇矩仍为零。}
+
+\bi{For a field supported on $Q_R$ weight this state by
+$\exp(H\sum_{x\in Q_R}\sigma_x)$ and normalize. Expanding
+each factor as $\cosh H(1+u\sigma_x)$ gives the following
+origin mean, since multiplication by $\sigma_0$ toggles one
+source. Write $\mathcal E_R$ for the even subsets of $Q_R$.}
+{场只在 $Q_R$ 内非零时，将此态乘以 $\exp(H\sum_{x\in Q_R}\sigma_x)$ 后归一化。各因子展开为 $\cosh H(1+u\sigma_x)$，乘 $\sigma_0$ 会切换一个源，故原点均值如下，其中 $\mathcal E_R$ 为 $Q_R$ 内的偶数点集全体。}
+\begin{equation}\label{eq:kernel-local}
+ A_R^{\rm loc}(H)=\frac{\sum_{S\in\mathcal E_R}
+ C(S)u^{|S\triangle\{0\}|}}{\sum_{S\in\mathcal E_R} C(S)u^{|S|}} .
+\end{equation}
+\bi{In particular an even set containing zero contributes
+at degree $|S|-1$ in the numerator. By GKS on the torus,
+increasing the field support increases the mean. Cutting
+the exterior gives a lower bound. Passing to the limit and
+applying Theorem~\ref{thm:screen} gives}
+{特别地，含零点的偶数集合在分子中贡献于 $|S|-1$ 次。由环面上的 GKS，扩大场的支撑使均值非降。切断外部给出下界。取极限并用定理\ref{thm:screen}得}
+\[
+ m_R^{\rm f}(H)\le A_R^{\rm loc}(H)\le A_{R+1}^{\rm loc}(H)
+ \le M(K,H)\le A_R^{\rm loc}(H)+P_R e^{-F_R(H)}.
+\]
+
+\bi{Index directed edges by starting point $x$ and direction
+$j=0,1,2,3$, with unit vectors $d_j$ pointing east, north,
+west and south in that order. Define}
+{有向边由起点 $x$ 和方向 $j=0,1,2,3$ 编号，单位向量 $d_j$ 依次指向东、北、西、南。定义}
+\begin{align}
+ B_{jk}&=(1,e^{\ii\pi/4},0,e^{-\ii\pi/4})_{(k-j)\bmod4},
+ \qquad D_t(p)=I-t\operatorname{diag}(e^{\ii p\cdot d_j})B,\notag\\
+ \mathcal M_t((x,j),(y,k))&=\int_{[-\pi,\pi]^2}
+ e^{\ii p\cdot(x-y)}
+ \left[\frac{I-(1-t^2)D_t(p)^{-1}}t\right]_{jk}
+ \frac{\dd^2p}{(2\pi)^2} .\label{eq:plane-kernel}
+\end{align}
+\begin{theorem}\label{thm:plane-kernel}
+\bi{Let $P$ be any finite unoriented edge set with odd-degree
+vertices $S$. Let $\vec P$ contain both orientations of each
+edge of $P$. Then for $0<t<1$, including $t_c=\sqrt2-1$,}
+{设 $P$ 是任意有限无向边集，其奇度顶点集为 $S$。令 $\vec P$ 含 $P$ 中每条边的两个方向。则对 $0<t<1$，包括 $t_c=\sqrt2-1$，有}
+\begin{equation}\label{eq:plane-minor}
+ C(S)=\sqrt{\det\mathcal M_t[\vec P,\vec P]}\ \ge t^{|P|}.
+\end{equation}
+\bi{Use the nonnegative square root and empty minor one.}
+{取非负平方根，空子式取一。}
+\end{theorem}
+\begin{proof}
+\bi{Use square tori large enough that $P$ embeds away from
+both seams. Let $L_z$ be the even-subgraph polynomial with
+weights $t(1+z)$ on $P$ and $t$ elsewhere. As in the finite
+source expansion of Section~\ref{sec:tilted-moments}, taking
+symmetric difference with $P$ gives the torus correlation
+$t^{|P|}L_{t^{-2}-1}/L_0$. This is at least $t^{|P|}$ since
+$L_z$ has nonnegative coefficients.}
+{在足够大的正方环面上使 $P$ 避开两条接缝。以 $L_z$ 表示偶子图多项式，$P$ 上权重为 $t(1+z)$，其余为 $t$。如第\ref{sec:tilted-moments}节有限源展开，取与 $P$ 的对称差得到环面关联 $t^{|P|}L_{t^{-2}-1}/L_0$。因为 $L_z$ 的系数非负，这个关联至少为 $t^{|P|}$。}
+
+\bi{By the genus-one Kac--Ward formula
+\cite[Theorem 4.2 and Corollary 4.3]{CCK}, write
+$L_z=\sum_\alpha c_\alpha Q_{\alpha,z}$ with four spin
+structures, $c_\alpha=\pm1/2$. In $Q_{\alpha,z}$ each even
+subgraph weight has a sign determined by its homology class.
+Consequently $|Q_{\alpha,0}|\le L_0$ and $\deg_z Q_{\alpha,z}
+\le|P|$. Its square is the corresponding determinant.
+In the outgoing-edge convention of \cite[Definition 1]{Cimasoni},
+the transition from $e$ to $f$ requires the head of $e$ to
+be the tail of $f$, forbids reversal, and has the weight
+of $e$ times the exponential of half the signed turn times
+$\ii$. Splitting the weight between consecutive edges yields
+a diagonal similarity for positive weights, hence the same
+polynomial identity.}
+{由亏格一的 Kac--Ward 公式\cite[定理 4.2 和推论 4.3]{CCK}，有 $L_z=\sum_\alpha c_\alpha Q_{\alpha,z}$，对四种自旋结构求和，$c_\alpha=\pm1/2$。在 $Q_{\alpha,z}$ 中各偶子图权重按同调类赋予符号。因此 $|Q_{\alpha,0}|\le L_0$ 且 $\deg_z Q_{\alpha,z}\le|P|$。其平方为相应的行列式。按文献\cite[定义 1]{Cimasoni}把权重放在出发边，从 $e$ 至 $f$ 的转移要求 $e$ 的终点是 $f$ 的起点，不许折返，若有向转角为 $\theta$，转移权重为 $e$ 的权乘以 $e^{\ii\theta/2}$。把权重拆到相邻两边上，对正权只是对角相似变换，故给出同一多项式恒等式。}
+
+\bi{The constant tangent frame on the flat torus gives the
+ordinary turn phases. The four structures differ by the four
+characters of the two winding parities. Multiplying transitions
+across each seam by its chosen sign realizes each character
+because a closed walk picks up exactly its two crossing parities.
+Equivalently, extend edge functions periodically or antiperiodically
+in each coordinate. Acting on $e^{\ii p\cdot x}v_j$ then gives
+$D_t(p)$ for the unperturbed matrix $D=I-T$ in each sector,
+with momenta $2\pi(k+\alpha_i)/W$ for side $W$,
+$\alpha_i\in\{0,1/2\}$. The entries of the inverse on $\vec P$
+are the Fourier sums on this grid.}
+{平坦环面上的常切向标架给出通常的转角相位。四种结构相差两个绕行奇偶量的四个特征标。让跨越每条接缝的转移乘以选定符号就实现了相应特征标，因为闭路恰好记录两种过缝次数的奇偶。等价地，可将边函数沿两方向分别周期或反周期延拓。于是各扇区中未扰动的矩阵 $D=I-T$ 作用于 $e^{\ii p\cdot x}v_j$ 给出 $D_t(p)$。边长为 $W$ 时动量为 $2\pi(k+\alpha_i)/W$，其中 $\alpha_i\in\{0,1/2\}$。可逆时在 $\vec P$ 上的逆矩阵元即相应网格的傅里叶和。}
+
+\bi{The principal minors of $B$ are one for a singleton,
+zero for adjacent pairs, one for opposite pairs, minus one
+for triples by a three-site tridiagonal expansion, and one
+for the full matrix by its eigenvalues $1\pm\sqrt2$, each
+twice. Expanding by principal minors therefore gives}
+{矩阵 $B$ 的单点主子式为一，相邻两点为零，相对两点为一。三点主子式由三阶三对角展开得负一，整体行列式由各二重的本征值 $1\pm\sqrt2$ 得一。故按主子式展开有}
+\begin{align}
+ \det D_t(p)&=(1+t^2)^2-2t(1-t^2)(\cos p_1+\cos p_2)\notag\\
+ &=(1-2t-t^2)^2+2t(1-t^2)(2-\cos p_1-\cos p_2).
+ \label{eq:plane-symbol}
+\end{align}
+\bi{First take $t\ne t_c$. Every sector is invertible.
+Writing $\Pi$ for the diagonal projection on $\vec P$, the
+modified matrix is $D-z\Pi T$. Multiply on the right by
+$D^{-1}$ and expand along unmodified rows to obtain}
+{先取 $t\ne t_c$，各扇区均可逆。记 $\Pi$ 为到 $\vec P$ 的对角投影，修改后的矩阵为 $D-z\Pi T$。右乘 $D^{-1}$，沿未改动行展开，得}
+\begin{equation}\label{eq:plane-sector}
+ \left(\frac{Q_{\alpha,z}}{Q_{\alpha,0}}\right)^2
+   =\det\big(I-z(D^{-1}-I)[\vec P,\vec P]\big).
+\end{equation}
+\bi{All four grids have the same limiting inverse entries
+by ordinary Riemann summation. Hence every coefficient on
+the right has a common limit. Recover the unsquared ratio
+at $z=0$ as a formal polynomial root with constant one.
+If $b_j$ denotes a coefficient of the square and $a_j$ one
+of the root, then
+$2a_j=b_j-\sum_{i=1}^{j-1}a_i a_{j-i}$ for $j\ge1$.
+The ratios have bounded degree, so they converge to a common
+value at each fixed $z$. In $L_z/L_0$ their multipliers
+$c_\alpha Q_{\alpha,0}/L_0$ have sum one and total absolute
+value at most two. Thus the same limit holds for $L_z/L_0$
+even if some sector weights are negative.}
+{普通 Riemann 求和表明四种网格的逆矩阵元趋于共同极限，故右端每个系数均有共同极限。在 $z=0$ 处以常数项一的形式多项式根恢复未平方比值。若平方的系数记为 $b_j$、根的系数记为 $a_j$，则对 $j\ge1$ 有 $2a_j=b_j-\sum_{i=1}^{j-1}a_i a_{j-i}$。比值次数有统一上界，因此在每个固定 $z$ 均趋于同一值。在 $L_z/L_0$ 中其乘子 $c_\alpha Q_{\alpha,0}/L_0$ 之和为一，绝对值之和至多为二。因此即使有负扇区权重，$L_z/L_0$ 仍趋于同一极限。}
+
+\bi{Now take $z=t^{-2}-1$ and distribute the squared prefactor
+$t^{2|P|}$ over the $2|P|$ rows. The matrix becomes the
+restriction of $tI-(t^{-1}-t)(D^{-1}-I)
+=t^{-1}(I-(1-t^2)D^{-1})$. This proves the formula away from
+criticality. At $(t_c,0)$ the matrix $D_{t_c}(0)$ has rank
+two, so all entries of its adjugate vanish there. Smoothness
+bounds them by $C(|p|+|t-t_c|)$ nearby.
+Equation~\eqref{eq:plane-symbol} bounds the denominator below
+by $c(|p|^2+|t-t_c|^2)$ there. The inverse is thus dominated
+by an integrable $C/|p|$ and its Fourier integrals are continuous.
+The plane correlations are continuous at $K_c$ as well.
+Any local limit as $K\to K_c$ is a critical Gibbs state, and
+plus and minus states coincide by monotone coupling and zero
+spontaneous magnetization. Indeed the probability of disagreement
+at each fixed site is the difference of their means divided by
+two. Thus all Gibbs states agree by boundary domination. Taking
+the limit proves \eqref{eq:plane-minor} without inverting a
+periodic zero mode.}
+{现取 $z=t^{-2}-1$，将平方前因子 $t^{2|P|}$ 分到 $2|P|$ 行。所得矩阵为 $tI-(t^{-1}-t)(D^{-1}-I)=t^{-1}(I-(1-t^2)D^{-1})$ 的限制，得到非临界公式。在 $(t_c,0)$ 处，矩阵 $D_{t_c}(0)$ 的秩为二，故其伴随矩阵各元均为零。由光滑性，附近各元以 $C(|p|+|t-t_c|)$ 控制。式\eqref{eq:plane-symbol}给出分母下界 $c(|p|^2+|t-t_c|^2)$。因此逆矩阵受可积的 $C/|p|$ 控制，傅里叶积分连续。平面关联在 $K_c$ 也连续。任一 $K\to K_c$ 的局部极限均为临界 Gibbs 态，正负边界态由单调耦合和零自发磁化知相同。具体地，每个固定位置的不同号概率为两均值之差的一半。由边界控制可知所有 Gibbs 态相同。取极限即证式\eqref{eq:plane-minor}，无需反演周期零模。}
+\end{proof}
+
+\begin{corollary}\label{cor:plane-truncation}
+\bi{Retain degrees through $d$ in numerator and denominator of
+\eqref{eq:kernel-local} separately to obtain $A_{R,d}^{\rm loc}$.
+For any auxiliary radius $a$, put}
+{分别将式\eqref{eq:kernel-local}的分子和分母保留至 $d$ 次，得 $A_{R,d}^{\rm loc}$。对任意辅助半径 $a$，置}
+\[
+ N=|Q_R|,\qquad \rho=\frac{\tanh(2H)}{\tanh H}=\frac2{1+u^2},
+ \quad U=M_a(2H),\quad\epsilon=\rho^{-d-1}e^{NHU}.
+\]
+\bi{If $\epsilon<1$, then}
+{若 $\epsilon<1$，则}
+\[
+ |M(K,H)-A_{R,d}^{\rm loc}(H)|\le P_R e^{-F_R(H)}
+                  +\frac{2U\epsilon}{1-\epsilon}.
+\]
+\end{corollary}
+\begin{proof}
+\bi{All coefficients are nonnegative. In a tilt supported on
+the square, every site mean up to field $2H$ is bounded by $U$
+by increasing to a uniform field and applying the pinning bound.
+Integration bounds the ratio of normalizers at $2H$ and $H$ by
+$e^{NHU}$. Removing the factors $\cosh^N$ only lowers this
+ratio. Terms of degree above $d$ grow by at least $\rho^{d+1}$
+when the field doubles. The two tail estimates and quotient
+argument of Theorem~\ref{thm:tilted-moments} therefore apply
+with this $\epsilon$. Since $\rho\to2$ as $H\downarrow0$,
+the same critical order $O(1+L^2)$ suffices.
+Alternatively $d=N$ is exact for the local field at every $H$.
+Proposition~\ref{prop:zero-pressure} converts the estimates
+to pressure errors.}
+{全部系数非负。方盒内局部加场至多为 $2H$ 时，升至均匀场再用钉正界可知每个单点均值至多为 $U$。积分得到 $2H$ 和 $H$ 对应的归一化因子之比至多为 $e^{NHU}$。去掉 $\cosh^N$ 因子只会进一步降低比值。场加倍时高于 $d$ 次的各项至少增加到原来的 $\rho^{d+1}$ 倍。故定理\ref{thm:tilted-moments}的两项尾界和比值论证可用此处的 $\epsilon$。因为 $H\downarrow0$ 时 $\rho\to2$，临界时同样只需 $O(1+L^2)$ 阶。也可取 $d=N$，对任意 $H$ 都精确给出局部场的结果。命题\ref{prop:zero-pressure}将这些估计转为压强误差。}
+\end{proof}
+
+\subsection{\bi{Paired minors on a path}{路径上的配套主子式}}
+\bi{Choose a nearest-neighbor path visiting every site once,
+for instance by reversing direction after each row. Number its
+$l=N-1$ edges along the path. Every even set $S$ is $\partial P$
+for a unique subset of its edges. At each vertex the preceding
+edge and the prescribed parity determine the following edge,
+starting and ending with a fictitious unselected edge. The last
+condition holds because the total parity is even. Each maximal
+run contributes two endpoints. Define}
+{取一条恰访问各点一次的最近邻路径，例如每扫完一行就反向。沿路径给 $l=N-1$ 条边编号。对每个偶数集 $S$ 有唯一的路径边子集 $P$ 满足 $S=\partial P$。在每个顶点，由前一条边及指定奇偶性确定后一条边，首尾各添一条虚拟未选边。末端条件由总奇偶性为偶保证。每个极大连续段贡献两个端点。定义}
+\[
+ L_{ij}=
+ \begin{cases}
+ u^2&j\ge i,\\
+ u^2-1&j=i-1,\\
+ 0&j<i-1 .
+ \end{cases}
+\]
+\bi{The principal submatrix on $P$ is block upper triangular
+by runs. In each nonempty diagonal block subtract the next
+row from each row except the last, proceeding from top to
+bottom. Each difference is the corresponding coordinate row.
+The last diagonal entry remains $u^2$, giving determinant $u^2$.
+Thus $\det L[P,P]=u^{|\partial P|}$ and the denominator is}
+{按连续段分块，$P$ 上的主子矩阵为分块上三角。对每个非空对角块，自上而下将每行减去下一行，末行不动。各差恰为相应坐标行，最后一个对角元仍为 $u^2$，故该块行列式为 $u^2$。于是 $\det L[P,P]=u^{|\partial P|}$，分母为}
+\begin{equation}\label{eq:paired-minors}
+ \mathcal Z_R(u)=\sum_{P\subseteq\{1,\ldots,l\}}
+       \det L[P,P]\sqrt{\det\mathcal M_t[\vec P,\vec P]} .
+\end{equation}
+\bi{The choice of one index of $L$ forces the choice of two
+oriented indices of the plane kernel. A sum over arbitrary
+orientation subsets would include additional terms.}
+{每选 $L$ 的一个指标就要同时选全平面核的两个方向指标。对任意方向子集求和会引入额外项。}
