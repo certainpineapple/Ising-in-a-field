@@ -66,6 +66,40 @@
     ],
     "scope": "Binary column duplication, local probabilities with a bounded denominator, nested field bounds, quotient counterexamples and a seam selection bound. / 二元列复制、分母有下界的局部概率、外场嵌套区间、取商反例与接缝选样下界。"
   },
+  "7": {
+    "state": "integrated",
+    "targets": [
+      "thm:four-spin",
+      "lem:source-switch",
+      "prop:cross-code",
+      "lem:component-field",
+      "cor:four-cavity",
+      "app:four-spin"
+    ],
+    "scope": "The two-copy formula, four-point error bounds, separated field and coupling asymptotics and the effect on central observables. / 双副本公式、四点偏差界、分开的强场和弱耦合首项及对中心观测量的影响。"
+  },
+  "8": {
+    "state": "integrated",
+    "targets": [
+      "thm:bond-response",
+      "eq:bond-response-delete",
+      "cor:bond-endpoints",
+      "cor:bond-mf",
+      "app:four-spin"
+    ],
+    "scope": "Local field derivatives of pair covariances, six neighboring sites, integrated bounds from both endpoints and an explicit mean-field correction. / 点对协方差的局部场导数、六个外侧邻点、两端积分界及平均场修正。"
+  },
+  "9": {
+    "state": "integrated",
+    "targets": [
+      "thm:branch-pressure",
+      "eq:branch-loop",
+      "eq:branch-even",
+      "thm:two-detours",
+      "app:four-spin"
+    ],
+    "scope": "Two positive component corrections to the even-subgraph pressure and a fixed-magnetization estimate from two detours. / 偶度子图压强的两类正分量修正与固定磁化下两条绕行路径的估计。"
+  },
   "31": {
     "state": "integrated",
     "targets": [

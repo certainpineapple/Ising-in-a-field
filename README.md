@@ -151,6 +151,12 @@ obstructions. The project does not claim a closed-form solution of the general f
   The denominator is at least 21/64. The [worked examples](paper/appendices/local_codes.tex)
   distinguish enumeration on a small graph from the row sums used
   for [larger square regions](output/checks/local_code.json).
+- [Four spins on one face](paper/sections/four_spin.tex) give a positive
+  error when the zero-field Pfaffian rule is used in a positive field.
+  The [single-bond response](paper/sections/bond_response.tex) bounds a
+  logarithmic field derivative using six neighboring spins. Two
+  [improvements to the Bethe bound](paper/sections/branched.tex)
+  have separate proofs and [finite checks](paper/appendices/four_spin.tex).
 - The [low-temperature cut](paper/sections/wall_corner.tex) and the
   [high-temperature cut](paper/sections/bond_corner.tex) give the
   first nonzero coefficient of each exterior power of a finite corner.
@@ -356,6 +362,8 @@ obstructions. The project does not claim a closed-form solution of the general f
 [消去一个子格后](paper/sections/decimation.tex)，最优基期望的曲率限制了固定位置对临界点附近压强的拟合精度。允许位置随参数变动时，[单列评分](paper/sections/pressure_probe.tex)可以读出有限配分函数。文中也算出最优独立分块提议下的信号大小。
 
 [复制二元码的一列](paper/sections/local_codes.tex)把局部负自旋概率写成两个谱差之比，分母至少为 21/64。[算例](paper/appendices/local_codes.tex)分别给出小图枚举和[较大方盒](output/checks/local_code.json)的逐行求和。
+
+[同一面上的四点函数](paper/sections/four_spin.tex)给出把零场 Pfaffian 公式用于正场时的误差及其符号。[单键响应](paper/sections/bond_response.tex)利用六个邻点估计协方差的对数场导数。另有[两种 Bethe 压强下界改进](paper/sections/branched.tex)及[计算附录](paper/appendices/four_spin.tex)。
 
 [低温切口](paper/sections/wall_corner.tex)和[高温切口](paper/sections/bond_corner.tex)分别给出有限角矩阵各外幂的首个非零系数。[复温度圆盘](paper/sections/wall_analytic.tex)给出低温压强展开在实场上的一致误差界，含零场单侧导数。
 

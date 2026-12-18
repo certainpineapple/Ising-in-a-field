@@ -1306,6 +1306,33 @@ The two large radius-six counts with plus boundaries, 292725120 and
 24632216210, count biased coins before expansion. Only the recursion
 was evaluated at this size.
 
+## Four spins, the covariance derivative and pressure lower bounds
+
+```sh
+python scripts/test_two_copies.py
+python scripts/test_pressure_comparison.py
+python scripts/plaquette.py
+python scripts/pressure_comparison.py
+python scripts/check_four_spin.py
+```
+
+The four two-copy tests and three pressure comparison tests passed.
+The [appendix](paper/appendices/four_spin.tex) describes the independent
+spin, source and loop counts. The [report](output/checks/four_spin.json)
+contains 16 series with their leading coefficients, four rational
+response rows, 27 three-edge path products and the loop histogram
+on a nine-site torus. The report generator compares these fields
+exactly. Its determinant check keeps the zero-field exponential as
+a rational one so that negative powers remain rational.
+
+The six pressure rows use mpmath at 42 and 65 decimal digits of
+working precision. The 15-significant-digit estimates agreed with
+the higher precision evaluations to relative error below 6e-15.
+Replaying the stored estimates allows relative tolerance 1e-13.
+Only the width-seven strip endpoints have directed enclosures.
+The numerical ordering of the other values is specific to the
+tested parameters.
+
 ## Rebuilding from a clone
 
 An independent clone of revision `406d8c6` rebuilt both editions and passed the concordance,
@@ -1549,6 +1576,11 @@ rational sublattice certificate and all three probe tests. The two
 editions agreed on 1282 labels and 83 references. All 392 English and
 376 Chinese pages matched the archived renderings.
 
+A separate clone at `9d3bd2a` passed the concordance, both builds, all
+14 local tests and the local probability commands. Both editions had
+1296 matching labels and 84 references. All 399 English and 383 Chinese
+page renderings matched.
+
 ## Concordance
 
 Run the following command with Python 3.10 or later at the repository root.
@@ -1774,5 +1806,9 @@ mathematical correctness of a proof.
 [局部二元码](paper/appendices/local_codes.tex)的八项码测试和六项角度测试通过。对 64 种方向和位移组合做二元消元，在两点图上穷举 4096 个象限，得到条件概率 17/178，两个取商算例也通过。公共因子的求积使用 mpmath，角度构造的有限概率对照使用浮点数。[数据文件](output/checks/local_code.json)包含 14 个区间及两侧各自的负自旋概率、成功率和联合概率包围。整数逐行求和搭配有理对数、二进制向外舍入，复现全部区间。用十进制对数向外取整也得到相同显示值。半径六全正边界下的 292725120 和 24632216210 是展开前的非均匀硬币数，由递归计算。
 
 独立检出 `2d35965` 后，对照表、双语编译、子格有理核验和三项探测测试通过。两版 1282 个标签、83 条文献相符。英文 392 页和中文 376 页逐页渲染相同。
+
+[四点和压强核验](paper/appendices/four_spin.tex)中，双副本四项测试和压强比较三项测试通过。[报告](output/checks/four_spin.json)精确比较 16 组级数、四行协方差响应、27 个三键路径乘积及九点环面上的环计数。行列式核验中零场指数取有理数一，保证负次幂仍是有理数。六组压强近似用 mpmath 十进制 42 位及 65 位工作精度比较，15 位有效数字与较高精度结果的相对误差小于 6e-15。归档近似值复算允许 1e-13 相对误差。只有宽度七条带端点使用定向包围，样例间的数值排序不外推。
+
+独立检出 `9d3bd2a` 后，对照表、双语编译、14 项局部测试及局部概率命令通过。两版 1296 个标签、84 条文献相符。英文 399 页和中文 383 页逐页渲染相同。
 
 对照表程序检查 299 个编号的完整性、摘要格式、记录间链接、稿件标签和对照表的一致性。没有原件时，仅凭摘要不能复验原件。程序成功运行只说明通过了所列的有限检查。所有数学证明均供独立复核。

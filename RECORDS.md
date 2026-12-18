@@ -6,11 +6,11 @@ The 299 IDs identify research records of different kinds. A row can include seve
 
 | Treatment / 处理状态 | Records / 份数 |
 | --- | ---: |
-| Derivation in manuscript / 已收入推导 | 143 |
+| Derivation in manuscript / 已收入推导 | 146 |
 | Subsumed by another argument / 已合并 | 1 |
 | Part of the argument / 部分收入 | 2 |
 | Superseded with explanation / 已修订 | 4 |
-| Pending treatment / 待整理 | 149 |
+| Pending treatment / 待整理 | 146 |
 
 The [inventory](paper/inventory.json) records source file fingerprints and cross-links. A link in that inventory can be a forward reference or a comparison. Mathematical dependencies are given in the text.
 
@@ -24,9 +24,9 @@ The [inventory](paper/inventory.json) records source file fingerprints and cross
 | 004 | 消去一半自旋后，外幂能否处理相邻格点共享的约束 | Derivation in manuscript / 已收入推导 | [sec:decimation](paper/sections/decimation.tex#L1) [lem:basis-curvature](paper/sections/decimation.tex#L28) [thm:decimation](paper/sections/decimation.tex#L107) [eq:disk-pressure](paper/sections/decimation.tex#L183) Separated local scores, a three-point weak-field obstruction and lower bounds on absolute rank density. / 分离局部评分的曲率界、弱场三点障碍和绝对秩密度下界。 |
 | 005 | 把有场配分函数放入外幂的一个导数 | Derivation in manuscript / 已收入推导 | [prop:global-probe](paper/sections/pressure_probe.tex#L21) [thm:probe-block](paper/sections/pressure_probe.tex#L83) [prop:probe-difference](paper/sections/pressure_probe.tex#L141) [cor:probe-copies](paper/sections/pressure_probe.tex#L219) Partition function from one column score, optimal product rejection, finite differences and copy bounds for specified readings. / 单列评分读取配分函数、最优乘积拒绝采样、有限差分与指定读数的拷贝数界。 |
 | 006 | 从单份二元码张量的谱值之差提取有场 Ising 的局部概率 | Derivation in manuscript / 已收入推导 | [lem:copy-column](paper/sections/local_codes.tex#L24) [prop:code-formula](paper/sections/local_codes.tex#L61) [thm:code-reading](paper/sections/local_codes.tex#L143) [thm:code-boundary](paper/sections/local_codes.tex#L240) [prop:code-quotient](paper/sections/local_codes.tex#L344) [thm:code-seam](paper/sections/local_codes.tex#L365) [app:local-code](paper/appendices/local_codes.tex#L1) Binary column duplication, local probabilities with a bounded denominator, nested field bounds, quotient counterexamples and a seam selection bound. / 二元列复制、分母有下界的局部概率、外场嵌套区间、取商反例与接缝选样下界。 |
-| 007 | 有场 Ising 的四点 Pfaffian 偏差与磁化方程 | Pending treatment / 待整理 |   |
-| 008 | 正外场下最近邻协方差与压强的微分限制 | Pending treatment / 待整理 |   |
-| 009 | 从 Bethe 值、偶度子图和两个局部分支得到压强下界 | Pending treatment / 待整理 |   |
+| 007 | 有场 Ising 的四点 Pfaffian 偏差与磁化方程 | Derivation in manuscript / 已收入推导 | [thm:four-spin](paper/sections/four_spin.tex#L23) [lem:source-switch](paper/sections/four_spin.tex#L54) [prop:cross-code](paper/sections/four_spin.tex#L86) [lem:component-field](paper/sections/four_spin.tex#L152) [cor:four-cavity](paper/sections/four_spin.tex#L284) [app:four-spin](paper/appendices/four_spin.tex#L1) The two-copy formula, four-point error bounds, separated field and coupling asymptotics and the effect on central observables. / 双副本公式、四点偏差界、分开的强场和弱耦合首项及对中心观测量的影响。 |
+| 008 | 正外场下最近邻协方差与压强的微分限制 | Derivation in manuscript / 已收入推导 | [thm:bond-response](paper/sections/bond_response.tex#L8) [eq:bond-response-delete](paper/sections/bond_response.tex#L31) [cor:bond-endpoints](paper/sections/bond_response.tex#L77) [cor:bond-mf](paper/sections/bond_response.tex#L123) [app:four-spin](paper/appendices/four_spin.tex#L1) Local field derivatives of pair covariances, six neighboring sites, integrated bounds from both endpoints and an explicit mean-field correction. / 点对协方差的局部场导数、六个外侧邻点、两端积分界及平均场修正。 |
+| 009 | 从 Bethe 值、偶度子图和两个局部分支得到压强下界 | Derivation in manuscript / 已收入推导 | [thm:branch-pressure](paper/sections/branched.tex#L33) [eq:branch-loop](paper/sections/branched.tex#L65) [eq:branch-even](paper/sections/branched.tex#L144) [thm:two-detours](paper/sections/branched.tex#L164) [app:four-spin](paper/appendices/four_spin.tex#L1) Two positive component corrections to the even-subgraph pressure and a fixed-magnetization estimate from two detours. / 偶度子图压强的两类正分量修正与固定磁化下两条绕行路径的估计。 |
 | 010 | 正外场增大时，横向关联怎样约束逆关联长度 | Pending treatment / 待整理 |   |
 | 011 | 用投影宽度控制磁化的有限区域误差 | Pending treatment / 待整理 |   |
 | 012 | 通过零场多点函数重建磁化与压强增量 | Pending treatment / 待整理 |   |

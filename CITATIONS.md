@@ -249,6 +249,18 @@ and radius estimates are proved for the regions used here.
 The [alternate angular probe](paper/appendices/local_codes.tex)
 uses the [mean-width normalization](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L757-L765).
 
+For [four spins on a face](paper/sections/four_spin.tex),
+[Aizenman, Duminil-Copin, Tassion and Warzel, equation (1.7)](https://arxiv.org/pdf/1801.04960#page=5)
+relate the Pfaffian defect to disjoint connections. Our proof uses the
+field vertex and separates the complementary graph to estimate the
+defect. The two endpoint terms in the [response estimate](paper/sections/bond_response.tex)
+also follow from GHS. We give the deletion calculation for the six
+additional neighboring sites. For the [pressure comparisons](paper/sections/branched.tex)
+see [Chertkov and Chernyak](https://arxiv.org/abs/cond-mat/0601487)
+and [Watanabe and Fukumizu](https://arxiv.org/abs/0808.1155) for the loop
+series and [Ruozzi](https://arxiv.org/abs/1202.6035) for the general
+Bethe lower bound under log-supermodularity.
+
 ## 中文说明
 
 Biskup 等人的[命题 2.4](https://arxiv.org/pdf/math-ph/0304007#page=12)讨论零点线密度。
@@ -273,6 +285,8 @@ Ferer 研究高温对称性对逸度系数的限制，Enting 讨论高低温展�
 [子格求和](paper/sections/decimation.tex)所用零场二重积分在文中由[级数](paper/sections/weak.tex)推出。[单列探测](paper/sections/pressure_probe.tex)使用[扇区定义和有限拷贝估计](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6871-L6929)。接受率界由反射单块后的似然比给出。
 
 [二元码探测](paper/sections/local_codes.tex)的输入是子群张量的高斯切割公式。概率分治方法见 [Arratia 与 DeSalvo](https://arxiv.org/abs/1110.3856v7)，逐点条件化见 [Gamarnik 与 Katz](https://arxiv.org/abs/0807.1551)。递归、比特有效性和半径误差均针对所用区域给出证明。[角度构造](paper/appendices/local_codes.tex)还用到[平均宽度的归一化](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L757-L765)。
+
+[四点偏差](paper/sections/four_spin.tex)与不交连接的关系见 [Aizenman 等人式 (1.7)](https://arxiv.org/pdf/1801.04960#page=5)。本文分离经过场顶点的分量及余图，估计其权重。[单键响应](paper/sections/bond_response.tex)中的端点项也来自 GHS，另给出六个外侧邻点的删键估计。[压强比较](paper/sections/branched.tex)使用 [Chertkov 和 Chernyak](https://arxiv.org/abs/cond-mat/0601487)、[Watanabe 和 Fukumizu](https://arxiv.org/abs/0808.1155) 的环展开。一般对数超模模型的 Bethe 下界见 [Ruozzi](https://arxiv.org/abs/1202.6035)。
 
 [算术张量几何附录 A](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6482-L6524)的高斯切割公式使用对数秩。[带权切割](paper/sections/strip_gap.tex)使用归一化后的最大奇异值平方。自旋的子图展开见 Jerrum 与 Sinclair。Marcus 与 Pavlov 在混合性条件下证明了相邻条带差的指数收敛。Shao 与 Shi 研究了利用李–杨区域的局部近似算法。
 
