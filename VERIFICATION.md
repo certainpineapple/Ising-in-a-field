@@ -49,6 +49,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | blocks | 80 | 18 |
 | axial | 52 | 14 |
 | sampling | 61 | 15 |
+| spectral | 81 | 15 |
 
 ## Further checks by paper
 
@@ -103,6 +104,20 @@ python -B -m unittest discover -s scripts -p test_shared_sign_codes.py
 python -B -m unittest discover -s scripts -p test_block_projection.py
 ~~~
 
+### Matching roots and spectral moments
+
+The inverse series is rebuilt from the 46 pressure coefficients. Integer checks compare independently counted walks through order nine and replay a 23 by 23 determinant and finite memory bounds with 248 and 6,314 types. The spectrum check integrates the bounding rational functions with outward rounding. The three JSON reports under `output/checks` accompany the scripts. Fourteen unit tests also cover small graphs, exact quadrature and singular inputs.
+
+~~~sh
+python -B scripts/pressure_inverse.py --check
+python -B scripts/check_matching.py
+python -B scripts/check_walks.py
+python -B scripts/check_spectrum.py
+python -B -m unittest discover -s scripts -p test_matching.py
+python -B -m unittest discover -s scripts -p test_walks.py
+python -B -m unittest discover -s scripts -p test_spectrum.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -110,6 +125,7 @@ python -B -m unittest discover -s scripts -p test_block_projection.py
 - [稳定展开与稀疏切割](output/pdf/blocks-zh.pdf)　28 项测试覆盖分块、旋转、三色标签、链参数及方向界。
 - [正交圆柱插值与固定温度矩](output/pdf/axial-zh.pdf)　13 项测试复核端点数据、传播模式、闭步计数及二十阶区间。1900 阶指通过不等式的充分阶数。
 - [随机外场与临界双层](output/pdf/sampling-zh.pdf)　八项测试覆盖随机位点、符号平均、双层与成对约束。含气体压强的严格界和依赖其闭式的条件估值分列。
+- [匹配根、反演多项式与谱矩](output/pdf/spectral-zh.pdf)　复算 46 阶反演表、23 阶整数主子式、路径证书与有向积分。外部二聚体数据仅核对至第 24 阶。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

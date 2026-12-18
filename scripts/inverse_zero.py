@@ -33,3 +33,14 @@ def log_integral_factor(prefactor, v2, terms, bits):
     return F((prefactor * a * scale0) // 1, scale0), -F(
         (-prefactor * b * scale0) // 1, scale0
     )
+
+
+def zero_field(Y, terms=4096, bits=80):
+    """Bounds for exp(p(K,0)-2K), where Y=exp(-4K).
+    Use dyadic upper and lower iterates for the Onsager log series.
+    """
+    Y = F(Y)
+    if not (0 < Y < 1 and terms >= 1 and bits > 0):
+        raise ValueError("invalid zero-field parameters")
+    v2 = 16 * Y * (1 - Y) ** 2 / (1 + Y) ** 4
+    return log_integral_factor(1 + Y, v2, terms, bits)

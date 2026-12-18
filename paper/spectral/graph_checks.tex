@@ -1,0 +1,54 @@
+\appendix
+\section{\bi{Small-graph tests of the edge comparison}{边缘比较的小图检验}}\label{app:matching}
+\bi{The program \texttt{check\_matching.py} uses independent enumerations
+of all edge sets and all spin configurations. In the edge enumeration,
+a subset with degrees $d_i$ and $2j$ odd vertices contributes}
+{程序 \texttt{check\_matching.py} 分别独立枚举全部边集和全部自旋构型。在边集枚举中，若子图度数为 $d_i$ 且有 $2j$ 个奇度顶点，则贡献为}
+\[
+ (-1)^j y^{N-2j}\prod_i u_i^{\lfloor d_i/2\rfloor}.
+\]
+\bi{At the zero parameters this is compared with the matching
+polynomial computed by deletion in \eqref{eq:matching-delete}.
+At equal positive parameters use the spin sum in the proof of
+Lemma~\ref{lem:matching-stable}. For a fixed spin configuration
+compute $\prod_i(y+\sigma_i)$ by ordinary polynomial arithmetic.
+Multiply the coefficient of $y^{N-2j}$ by $(-1/t)^j$ and the edge
+weight by $\prod_{ij}(1+t\sigma_i\sigma_j)$. Averaging over all
+spins gives the required coefficients. Odd powers of the imaginary
+factor vanish by spin reversal.}
+{当参数全为零时，与式\eqref{eq:matching-delete}的删点递推计算的匹配多项式比较。当参数相同且为正时，用引理\ref{lem:matching-stable}证明中的自旋和。固定构型后，先用普通多项式乘法计算 $\prod_i(y+\sigma_i)$，将 $y^{N-2j}$ 的系数乘以 $(-1/t)^j$，再计入边权 $\prod_{ij}(1+t\sigma_i\sigma_j)$。平均全部自旋构型即得所需系数。虚因子的奇次项由自旋翻转相消。}
+
+\bi{To bracket the largest root of a real-rooted polynomial $p$ with
+positive leading coefficient, test whether every coefficient of
+$p(x+v)$ in $v$ is nonnegative. Factorization into linear factors
+proves necessity for $x$ at or above the largest root. Conversely,
+all coefficients nonnegative and one strictly positive imply
+$p(x+v)>0$ for $v>0$. Start at zero, double the upper endpoint from
+one as needed and bisect 65 times, using integer signs after clearing
+denominators. Count a strict increase only for separated intervals.
+For the other steps in the table the entire polynomials were identical.
+No step with overlapping intervals and distinct polynomials is accepted
+by the checking program.}
+{对首项系数为正且全实根的多项式 $p$，要夹住最大根，检验 $p(x+v)$ 关于 $v$ 的每个系数是否非负。若 $x$ 不小于最大根，分解成一次因子即得必要性。反过来，若全部系数非负且至少一项为正，则对 $v>0$ 有 $p(x+v)>0$。以下端零起步，上端从一开始按需翻倍，再二分 65 次，清分母后用整数判断符号。仅在两区间分离时计为严格增大。表中其余各步的新旧多项式完全相等。若多项式不同而区间重叠，核验程序不予通过。}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\bi{Graph}{图}&$\lambda_G$&$b_G(t\mathbf1)$&\bi{Strict changes}{严格增大次数}\\
+\midrule
+\bi{Single edge}{单边}&1&1&0\\
+$2\times2$&1.847759065&1.869661860&4\\
+$K_{1,4}$&2&2.020793542&1\\
+$3\times2$&2.205946115&2.246982253&6\\
+$3\times3$&2.544025734&2.610887102&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Here $t=1/60$. Rectangles use row order and the star starts at
+its center. The table displays rounded values. For a separate check
+on the angle, let $b$ be the final upper endpoint. In all five cases
+$tb^2<1$ and $b-tb^3/3+t^2 b^5/5$ is below the lower endpoint for
+$\lambda_G$. The alternating series bounds $\arctan(\sqrt t\,b)/\sqrt t$
+from above by this rational expression. The program stores the
+outward-rounded intervals separately.}
+{此处 $t=1/60$。矩形按行依次调节，星图从中心开始。表中只显示近似值。另验角度时，记最终上端为 $b$。五种情形都满足 $tb^2<1$ 且 $b-tb^3/3+t^2b^5/5$ 小于 $\lambda_G$ 的下端。由交错级数，该有理式是 $\arctan(\sqrt t\,b)/\sqrt t$ 的上界。程序另存向外舍入的区间。}
