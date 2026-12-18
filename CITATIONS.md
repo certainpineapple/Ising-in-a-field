@@ -32,6 +32,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [Double currents and the magnetic error](output/pdf/magnetic-en.pdf) [Hansen, Jiang and Klausen](https://arxiv.org/abs/2506.10765) give the coloring coupling. [Ott](https://arxiv.org/abs/1905.12928) gives the mixing input. The proof uses the error rates and joint analyticity in the three-point and lowest-band manuscripts.
 - [Transfer levels and tilted cylinders](output/pdf/bands-en.pdf) uses [weak mixing](https://arxiv.org/abs/1905.12928) and [planar two-point asymptotics](https://arxiv.org/abs/1810.06869). See [Khrapov](https://doi.org/10.1007/BF01018259) for strong fields and [Bhanot et al.](https://arxiv.org/abs/hep-lat/9303002) for recursive series on helical lattices.
 - [Diagonal half steps and plus strips](output/pdf/halfstep-en.pdf) uses the [two-dimensional square mixing theorem](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=93-154), [planar cone points](https://arxiv.org/abs/1810.06869) and the [row estimates](output/pdf/bands-en.pdf).
+- [Adjacent-pair dispersion](output/pdf/dispersion-en.pdf) takes [Khrapov’s one-particle theorem](https://doi.org/10.1007/BF01018259) as background. The strong-field argument uses the [all-orders cylinder cancellation](output/pdf/bands-en.pdf).
 
 ## 引用说明
 

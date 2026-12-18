@@ -1,0 +1,78 @@
+\section{\bi{Smooth tests on the pair scale}{对第二尺度的测试函数作统一比较}}\label{se93:4}
+\bi{Fix smooth $f$ supported compactly in $(\theta_0,U)$. We construct $Q(k,X;f)$ continuous on real momentum and $X\in[0,X_0]$, with}
+{取支撑在 $(\theta_0,U)$ 的光滑函数 $f$。本节证明存在对 $X\in[0,X_0]$、实 $k$ 连续的函数 $Q(k,X;f)$，满足}
+\begin{equation}\label{e93:5}
+Q(k,0;f)=f(\beta),\qquad
+ \left|\sum_{i\ge2}f(x_i)-Q(k_h,X;f)\right|\le C_{f,D}n^{-D}
+ \quad(0<X\le X_0)
+\end{equation}
+\bi{uniformly for every integer $D$. Enlarge $U$ first so all $x_i$ and $\beta$ are strictly below $U-1$. The test excludes the first band.}
+{对任意整数 $D$ 一致成立。必要时增大 $U$，使所有 $x_i$ 及 $\beta$ 都严格小于 $U-1$。测试函数不作用于单激发的第一条带。}
+
+
+\bi{Take $L=\lceil 3\log(2n)\rceil$, $d=\lfloor n^{1/6}\rfloor$. Approximate $x^{-L}f(x)$ by a truncated cosine series on $[0,U]$, using $x=U(1+\cos t)/2$. Multiply by $x^L$ to get $P_n=\sum_{l=L}^{L+d}c_l x^l$. Throughout $[0,U]$,}
+{\textbf{多项式。} 取 $L=\lceil 3\log(2n)\rceil$、$d=\lfloor n^{1/6}\rfloor$。用余弦级数逼近 $x^{-L}f(x)$，区间改为 $[0,U]$。记所得多项式乘 $x^L$ 为 $P_n=\sum_{l=L}^{L+d}c_l x^l$。在 $[0,U]$ 上}
+\[
+|P_n(x)-f(x)|\le C_{f,D} n^{-D}x^L,\qquad
+ \sum_l|c_l|\le e^{C_f n^{1/6}} .
+\]
+\bi{Each fixed derivative of $x^{-L}f$ grows at most polynomially with the same exponent up to log factors since $f$ vanishes near zero. Repeated integration by parts gives the first bound for every $D$ with the same truncations. The coefficient sum bound follows by the Chebyshev three-term recurrence, costing a fixed factor at each degree. Put}
+{因为 $f$ 离零有固定距离，$x^{-L}f$ 的每阶固定导数至多多项式增长，幂次除对数因子外可与导数阶数无关。第一式对同一列余弦截断和任意 $D$ 都成立。置}
+\[
+Q_n(k,X;f)=\sum_l c_l A_l(k,X).
+\]
+\bi{By \eqref{e93:3} it is bounded by $e^{C n^{1/6}}$ on a fixed complex neighborhood.}
+{由 \eqref{e93:3}，它在固定小复邻域上一致有 $e^{C n^{1/6}}$ 上界。}
+
+
+\bi{For $h_n(l)<1$ put $\sigma_n=\sum_i\delta_{(E_i,k_i)}$ and $\mathcal L_n=\sum_{r\ge1}(-1)^{r+1}\sigma_n^{*r}/r$, adding energy and momentum in convolution. Write $\mathcal L_{n,h}$ for its restriction to momentum $k_h$ and $\eta_{n,s}=n^{-1}\int e^{isk}\mathcal L_n(\cdot,\dd k)$. Thus the Laplace moment of $\eta_{n,s}$ is \eqref{eq:trace}, by absolute convergence with weight $e^{-lE}$. To compare $Q_n$ on the width-$n$ grid with the scaled spectral count, multiply these moments by $c_l X^{-2l}$ and sum. All estimates below are uniform for $0<X\le X_0$.}
+{当 $h_n(l)<1$ 时，取 $\sigma_n=\sum_i\delta_{(E_i,k_i)}$，$\mathcal L_n=\sum_{r\ge1}(-1)^{r+1}\sigma_n^{*r}/r$，卷积同时加能量与动量。记 $\mathcal L_{n,h}$ 为动量 $k_h$ 的部分，$\eta_{n,s}=n^{-1}\int e^{isk}\mathcal L_n(\cdot,\dd k)$。由带权 $e^{-lE}$ 的绝对收敛，$\eta_{n,s}$ 的拉普拉斯矩等于 \eqref{eq:trace}。为在宽度 $n$ 的网格上比较 $Q_n$ 与缩放后的谱计数，将这些矩乘 $c_l X^{-2l}$ 再求和。下列估计对 $0<X\le X_0$ 一致。}
+
+\bi{For $|s|\le n^{3/4}$ each period independent of $(l,s)$ has length at least $nl/\max(l,|s|)$ by the determinant bound. Replacement by $l C(l,s)$ after scaling thus costs a polynomial times $X^{c n^{1/4}-2l}$. Since $2l=O(n^{1/6})$ this remains superpolynomially small after summing coefficients and shifts. The cylinder tail in $F_l$ satisfies the same assertion.}
+{若 $|s|\le n^{3/4}$，由行列式界，独立于 $(l,s)$ 的周期长度至少为 $nl/\max(l,|s|)$。换为 $lC(l,s)$ 的代价经缩放后至多为多项式乘 $X^{c n^{1/4}-2l}$。因为 $2l=O(n^{1/6})$，合计全部系数和横移后仍比任意负幂小。$F_l$ 的其余圆柱尾项同样成立。}
+
+\bi{For $n^{3/4}<|s|\le n/2$, partition the residues of $0,s,\ldots,\lfloor n^{1/3}\rfloor s$ into $\lfloor n^{1/3}\rfloor$ equal intervals. Subtract a pair and reduce to get coprime $(j,a)$ with $1\le j\le n^{1/3}$ and $|t|=|js-an|\le2n^{2/3}$. Here $j\ge2$. In the original lattice and in the sublattice with basis $(0,n),(jl,t)$ the vector $(jl,t)$ is primitive. All independent vectors have length at least $c n^{1/3}$. Thus the scaled moment can be replaced by the moment for length $jl$, shift $t$, divided by $j$ and scaled by $X^{-2l}$, up to polynomial costs times $X^{c n^{1/3}-2l}$. In the new moment push $\eta_{n,t}$ forward by $x=e^{-jE}/X^2$. Its support lies in $[0,\theta_0]$ and after division by $j$ the weighted variation is bounded by}
+{若 $n^{3/4}<|s|\le n/2$，把 $0,s,\ldots,\lfloor n^{1/3}\rfloor s$ 的余数放入 $\lfloor n^{1/3}\rfloor$ 个等长区间。作差并约分得互素 $(j,a)$，满足 $1\le j\le n^{1/3}$ 及 $|t|=|js-an|\le2n^{2/3}$。此时 $j\ge2$。在原周期格和以 $(0,n),(jl,t)$ 为基的子格里，$(jl,t)$ 都是原始的，所有独立周期长度至少为 $c n^{1/3}$。因此可用长度 $jl$、横移 $t$ 的矩除以 $j$ 并同样乘 $X^{-2l}$，代价至多为多项式乘 $X^{c n^{1/3}-2l}$。将 $\eta_{n,t}$ 按 $x=e^{-jE}/X^2$ 推前，支撑落在 $[0,\theta_0]$。除以 $j$ 后其 $x^L$ 加权全变差至多为}
+
+\[
+\frac{-\log(1-h_n(jL))}{n X^{2L}}\le C X^{(j-2)L}\le C .
+\]
+\bi{Pairing with $P_n$ leaves superpolynomial decay, absorbing the extra $n$ from summing shifts.}
+{故用 $P_n$ 配对后为任意负幂小量。最后对 $s$ 求和至多多一个 $n$。}
+
+
+\bi{Fourier inversion over all $s$ pairs $\mathcal L_{n,h}$ with $P_n$ at $x=e^{-E}/X^2$. Terms with at least two copies also lie in $[0,\theta_0]$ with $x^L$-weighted variation at most $C h_n(L)^2/X^{2L}\le C n^2$. They may be dropped at this accuracy.}
+{把全部 $s$ 的离散傅里叶反演合起来，得到的是 $\mathcal L_{n,h}$ 在 $x=e^{-E}/X^2$ 下与 $P_n$ 的配对。卷积对数中两份以上项也支撑于 $[0,\theta_0]$，它们的 $x^L$ 加权全变差至多 $C h_n(L)^2/X^{2L}\le C n^2$。可以删去。}
+
+\bi{Compare the first band in the linear term with $r_1^l$ in \eqref{e93:3} at exactly the same momentum. This large node lies outside our approximation interval. By \eqref{e93:4},}
+{一次项中的第一条带要与 \eqref{e93:3} 扣去的 $r_1^l$ \textbf{在同一个动量上}比较，不能把 $P_n$ 的小区间界用于这个很大的节点。由 \eqref{e93:4}，}
+\[
+X^{-2l}|r_{1,n,h}^l-r_1^l|
+ \le C l (C/X)^l (C_3 X)^{\lfloor n/12\rfloor}.
+\]
+\bi{For small $X_0$ this is exponentially small throughout $l\le L+d$, $0<X\le X_0$. The remaining nodes have total $x_i^L$ at most $4 C_2^L$ by \eqref{e93:4}, only polynomial.}
+{取 $X_0$ 足够小，该上界对 $l\le L+d$ 和 $X\le X_0$ 指数小。余下各节点的 $x_i^L$ 之和由 \eqref{e93:4} 至多 $4 C_2^L$，仅为多项式。}
+
+\bi{Consequently}
+{于是}
+\[
+Q_n(k_h,X;f)=\sum_{i\ge2}f(x_i)+O_{f,D}(n^{-D}).
+\]
+\bi{Every comparison remains valid with $P_{n+1}$ at width $n$. Thus $Q_n-Q_{n+1}$ is uniformly superpolynomially small on this grid for positive real $X$. At zero this follows directly from \eqref{e93:3} and the approximation by $P_n$.}
+{同样，使用 $P_{n+1}$ 而保持\textbf{宽度为 $n$}，每一处比较都成立。故 $Q_n-Q_{n+1}$ 在该网格上对实 $X>0$ 是一致的任意负幂小量。在 $X=0$ 亦成立，由 \eqref{e93:3} 和 $P_n$ 的逼近直接验证。}
+
+
+\bi{In the momentum strip the difference is bounded by $e^{C n^{1/6}}$. Discard frequencies above $n/3$ in absolute value with uniform cost $O(e^{-cn})$ by shifting the Fourier contour. Recover each remaining coefficient by grid averaging, losing at most a factor $n$ in total. Thus $Q_n$ converges uniformly on the real circle and $0\le X\le X_0$ faster than any inverse power. By \eqref{e93:3}, $Q_n(k,0)=P_n(\beta)-\tfrac32P_n(\alpha^2)$, giving $f(\beta)$ in the limit. This proves \eqref{e93:5}.}
+{\textbf{网格以外。} $Q_n-Q_{n+1}$ 在 $k$ 的固定复带中上界为 $e^{C n^{1/6}}$。因此舍去绝对频率大于 $n/3$ 的 Fourier 项只造成 $O(e^{-cn})$ 的一致误差。剩下每一 Fourier 系数都可从 $n$ 点网格平均恢复，总损失至多 $n$ 倍。故 $Q_n$ 在实 $k$ 和 $0\le X\le X_0$ 上一致收敛，且误差小于任意负幂。\eqref{e93:3} 给 $Q_n(k,0)=P_n(\beta)-\tfrac32P_n(\alpha^2)$，所以极限为 $f(\beta)$。这就证明 \eqref{e93:5}。}
+
+\section{\bi{Separation and passage to the limit}{分离与极限}}\label{se93:5}
+\bi{Take $\delta>0$ with $[\beta-2\delta,\beta+2\delta]\subset(\theta,U)$, shrinking it so the interval lies below $U-1$. Choose smooth nonnegative $f$ supported in $(\theta_0,U)$, equal to one on $[\theta,\beta-\delta]\cup[\beta+\delta,U-1]$ and zero at $\beta$. By \eqref{e93:5} and uniform continuity the actual sum is less than $1/2$ for small $X$ and large $n$. Thus the indicated intervals contain no nodes. A smooth function supported in $(\beta-2\delta,\beta+2\delta)$ and one on $[\beta-\delta,\beta+\delta]$ now gives an integer within $1/2$ of one. Hence precisely one node remains.}
+{给定 $\delta>0$ 足够小，使 $[\beta-2\delta,\beta+2\delta]\subset(\theta,U)$。取非负光滑函数支撑于 $(\theta_0,U)$，它在 $[\theta,\beta-\delta]\cup[\beta+\delta,U-1]$ 恒为一，在 $\beta$ 处为零。由 \eqref{e93:5} 和极限的一致连续性，对充分小 $X$ 和充分大 $n$，其实际配对小于 $1/2$。所以这些区间没有任何 $x_i$。再取支撑于 $(\beta-2\delta,\beta+2\delta)$、在 $[\beta-\delta,\beta+\delta]$ 为一的光滑函数。其配对是整数且与一相差小于 $1/2$。由此其中恰有一个节点。}
+
+
+\bi{First fix one $\delta$ to choose $n_0,X_0$. For smaller $\delta$ the required minimum width may increase. Treat the finitely many intervening widths separately by the fixed-width congruence in \cite[Section 24]{IsingBands}. Even widths $n\ge6$ have a shorter antipodal orbit but the adjacent orbit still has length $n$ and gives exactly one $\beta$ per momentum. Other pairs give $\alpha^2$. Taking $n_0\ge6$ proves the uniform quantifiers of \eqref{e93:1}.}
+{这里先取某个固定的 $\delta$ 确定 $n_0,X_0$。要让误差趋零时，对更小的 $\delta$ 重复论证，若所需宽度下限增大，则中间有限多个宽度由\cite[\S 24]{IsingBands} 中的固定宽度合同估计分别处理。偶数 $n\ge6$ 虽有一个对径轨道缩短，但相邻对轨道仍为长 $n$，每个动量恰有一个 $\beta$ 首项，其他对仍为 $\alpha^2$ 首项。$n_0$ 可先取至少六。故 \eqref{e93:1} 的一致量词成立。}
+
+
+\bi{Finally $e^{-2\mu}=(\max_k r_1(k,X))^2<\theta X^2$ by \eqref{e93:4}, density of grids and the full axial gap limit \cite{IsingBands}. Thus both levels lie below twice the gap. Continuity of $a$ and \eqref{e93:5} with $x$ times the pair cutoff give the limiting branches. Each is separated from the remaining spectrum at that momentum, so the fixed-field exponential matching theorem \cite[Section 15]{IsingBands} applies. Taking logarithms yields $4K$ as stated. This does not exclude other bound levels near threshold.}
+{最后，$e^{-2\mu}=(\max_k r_1(k,X))^2<\theta X^2$，这里用 \eqref{e93:4}、网格稠密和\cite{IsingBands} 的谱隙极限。故固定充分小 $X$ 时以上两个比值都严格位于两倍谱隙以下。利用 \eqref{e93:3} 中 $a$ 的连续性和\eqref{e93:5} 对 $f=x$ 乘以相邻对窗口截断的结论，得到极限的两条分支。它们各自与同一动量的其余谱隔开，可由\cite[\S 15]{IsingBands} 得到固定场下的指数配对。取比值的对数给第\ref{se93:1}节的 $4K$。未要求 $\theta$ 能取到 $\alpha^2$，故没有排除阈值附近另有束缚分支。}

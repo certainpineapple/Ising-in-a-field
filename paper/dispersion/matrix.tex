@@ -1,0 +1,131 @@
+\section{\bi{Common subsets and a periodic chain}{有限行上的共同子集和一维链}}\label{se94:4}
+\bi{Compute the first three allowed degrees at finite width, initially $n\ge12$ with either parity. Write $O_{\rm pol}(X^j)$ for a scalar or operator norm at most $Cn^a X^j$ on $0<X<c n^{-b}$ for some fixed finite $a,b$. Section~\ref{se94:7} uses \eqref{e94:3} to pass to infinite width.}
+{下面计算有限宽度下的前三个允许次数。取 $n\ge12$，不分奇偶。为避免将宽度依赖的余项误当成一致解析，下文 $O_{\rm pol}(X^j)$ 表示模或算子范数至多 $C n^a X^j$，在 $0<X<c n^{-b}$ 上成立，其中 $a,b$ 是某些固定有限数。第\ref{se94:7}节再用 \eqref{e94:3} 转到无限宽度。}
+
+
+\bi{Write $D_{SS}=X^{|S|/2}q^{w(S)/2+|S|}$, $I_{S,U}=\ind_{U\subseteq S}$ and $\zeta=(1-Y)/Y$. Expanding $(1+\zeta)^{|S\cap T|}$ gives}
+{令 $D_{SS}=X^{|S|/2}q^{w(S)/2+|S|}$，$I_{S,U}=\ind_{U\subseteq S}$，$\zeta=(1-Y)/Y$。展开 $(1+\zeta)^{|S\cap T|}$ 得}
+\[
+ T=FF^\top,\qquad F=DI\operatorname{diag}(\zeta^{|U|/2}).
+\]
+\bi{All factors commute with translation. Replace $FF^\top$ by $F^\top F$ and divide by $\sum_S D_{SS}^2$, preserving within-sector eigenvalues up to the common normalization. The resulting matrix is}
+{各因子均与平移交换。将 $FF^\top$ 换成 $F^\top F$ 再除以所有 $D_{SS}^2$ 的和，各动量中的本征值只改变同一归一化。所得矩阵为}
+\[
+G_{U,V}=\zeta^{(|U|+|V|)/2}\,\mathbb E(N_U N_V),\qquad
+ N_U=\prod_{i\in U}N_i .
+\]
+\bi{The $N_i$ are indicators of minus spins with expectation taken in the length-$n$ periodic chain}
+{$N_i$ 是第 $i$ 点负自旋的零一变量，期望取自长度 $n$ 的一维周期链}
+\[
+\mathbb P(S)\propto X^{|S|}Y^{|S|+w(S)/2}.
+\]
+\bi{Its site weight is $Y^2 X$ with extra factor $1/Y$ per adjacent occupied pair. Use $G_{i,j}$ for entire blocks of subset sizes $i,j$.}
+{其单点权为 $Y^2 X$，每对相邻负点再乘 $1/Y$。按集合大小分块，$G_{i,j}$ 在本节表示大小 $i,j$ 间的整块。}
+
+
+\bi{To justify the error convention the positive semidefinite block on labels of size at least $r$ has trace bounded by}
+{说明误差约定可用的原因。大小至少 $r$ 的标签对应的正半定主块，迹至多}
+\[
+\sum_{s\ge r}\binom ns X^s(1+\zeta)^s=O_{\rm pol}(X^r)
+\]
+\bi{for fixed $r$ since the chain denominator is at least one and an occupied set of size $s$ allows only its subsets as labels. Between two blocks bound the absolute entry sum by $\sum_{s\ge r}\binom ns X^s(1+\sqrt\zeta)^{2s}$ for any lower bound $r$ on the union size. This also covers high-dimensional off-diagonal blocks. Truncate these positive sums then expand the chain denominator $1+O(nX)$ by a finite geometric sum. For $b$ large and $X\le c n^{-b}$ all fixed-order remainders cost only fixed powers of $n$. The low blocks have polynomial dimension. Subsequent inverses use Neumann expansions once a leading gap is established. Finitely many further restrictions of the interval preserve the convention.}
+{对固定 $r$ 成立，因为链的分母至少为一，给定大小 $s$ 的占据集只允许其子集作为标签。对任何两个块，条目绝对值之和也可用 $\sum_{s\ge r}\binom ns X^s(1+\sqrt\zeta)^{2s}$ 控制，其中 $r$ 是两索引并集的大小下界。这同时控制高维非对角块。固定低阶的余项先截上述正和，再在链分母 $1+O(nX)$ 上用有限几何展开即可。对 $X\le c n^{-b}$ 且 $b$ 足够大，所有固定次数的余项都只损失 $n$ 的固定次幂。固定大小的低阶块维数至多多项式。后面所用 $\lambda$ 附近的逆均在主阶矩阵有间距后用 Neumann 展开，反复缩小这一范围仍符合约定。}
+
+
+\bi{The empty-set diagonal entry is one. Each singleton couples to it by $\sqrt\zeta\,Y^2X+O_{\rm pol}(X^2)$. The other couplings to the empty set total $O_{\rm pol}(X^2)$ and the nonempty block is $O_{\rm pol}(X)$. Eliminating this block gives the Perron root}
+{空集坐标给 $G_{\varnothing,\varnothing}=1$。单点和空集的耦合各为 $\sqrt\zeta\,Y^2 X+O_{\rm pol}(X^2)$。其余标签和空集的耦合总量为 $O_{\rm pol}(X^2)$，非空主块为 $O_{\rm pol}(X)$。消去非空块，得到主根}
+\begin{equation}\label{e94:6}
+\lambda_0(G)=1+n\zeta Y^4 X^2+O_{\rm pol}(X^3).
+\end{equation}
+\section{\bi{The singleton branch}{单点分支}}\label{se94:5}
+\bi{The single-site mean to second order is}
+{单点期望到二阶为}
+\[
+u=Y^2X+(2Y^3-3Y^4)X^2+O_{\rm pol}(X^3).
+\]
+\bi{Among pairs containing the site two are adjacent and $n-3$ separated. The denominator has linear term $nY^2 X$. Pair means have second coefficients $Y^3,Y^4$ respectively. For $\lambda\sim\alpha X$ eliminating the empty set subtracts $\zeta Y^4X^2+O_{\rm pol}(X^3)$ from every singleton entry. Higher blocks couple with $O_{\rm pol}(X^2)$ across a gap of order $X$, contributing $O_{\rm pol}(X^3)$. The second-order correction is thus $\zeta(2Y^3-4Y^4)$ on the diagonal, $\zeta(Y^3-Y^4)=\alpha^2$ for neighbors, zero otherwise. Fourier diagonalization and \eqref{e94:6} give}
+{这是因为含指定点的二点集合中两个相邻，$n-3$ 个不相邻，分母一次项为 $nY^2X$。不同两点同时为负的期望，二阶系数分别为 $Y^3$ 和 $Y^4$。在本征值 $\lambda\sim\alpha X$ 处，消去空集从单点块的每一个元素减去 $\zeta Y^4 X^2+O_{\rm pol}(X^3)$。其它高阶块的耦合至多 $O_{\rm pol}(X^2)$，跨越 $X$ 级间隔，反馈为 $O_{\rm pol}(X^3)$。故二阶修正的对角为 $\zeta(2Y^3-4Y^4)$，最近邻为 $\zeta(Y^3-Y^4)=\alpha^2$，其余为零。循环平移对角化及 \eqref{e94:6} 给出}
+\begin{equation}\label{e94:7}
+r_{1,n,h}=\alpha X+
+       [2\alpha Y(1-2Y)+2\alpha^2\cos k_h] X^2+O_{\rm pol}(X^3).
+\end{equation}
+\section{\bi{The adjacent-pair branch}{相邻对分支}}\label{se94:6}
+\bi{Let $P$ index the empty set and singletons and $Q$ all other labels. For $\lambda\sim\beta X^2$ the reduced eigenproblem uses}
+{令 $P$ 为空集和单点标签，$Q$ 为其余。对 $\lambda\sim\beta X^2$ 写出约化本征方程的矩阵}
+\[
+S(\lambda)=G_{QQ}-G_{QP}(G_{PP}-\lambda)^{-1}G_{PQ}.
+\]
+\bi{Put $C=G_{PP}^{-1}G_{PQ}$. After eliminating the empty coordinate the singleton part is $\alpha X I+O_{\rm pol}(X^2)$ with $I$ here the identity. Thus $\|G_{PP}^{-1}\|=O_{\rm pol}(X^{-1})$ and $\|C\|=O_{\rm pol}(X)$, so}
+{记 $C=G_{PP}^{-1}G_{PQ}$。消去空集后，单点块为 $\alpha X\mathrm{Id}+O_{\rm pol}(X^2)$。因此 $\|G_{PP}^{-1}\|=O_{\rm pol}(X^{-1})$ 且 $\|C\|=O_{\rm pol}(X)$。由此得到}
+\begin{equation}\label{e94:8}
+S(\lambda)=S(0)-\lambda C^\top C+O_{\rm pol}(X^5).
+\end{equation}
+\bi{Here $S(0)$ is the Gram matrix of $\zeta^{|U|/2}N_U$ after removing constants and linear singletons. Leading diagonal entries are $\beta X^2$ for adjacent pairs and $\alpha^2X^2$ for separated ones. The rest and all off-diagonal entries are $O_{\rm pol}(X^3)$. This gives a gap $(\beta-\alpha^2)X^2$ at leading order. In detail the congruence $B=DID^{-1}$ of \cite[Eq.~(24.1)]{IsingBands} obeys $\|B-\mathrm{Id}\|\le(1+C\sqrt X)^n-1$ by summing rows and columns over subsets. Thus the finite pair level in every sector lies within a fixed small fraction of that gap from its leading value on the restricted interval. The leading terms of \eqref{e94:8} now give $\lambda=\beta X^2+O_{\rm pol}(X^3)$.}
+{$S(0)$ 是各个 $\zeta^{|U|/2}N_U$ 在剔除常数与单点线性空间后的 Gram 矩阵。相邻对的对角首项为 $\beta X^2$，不相邻对为 $\alpha^2 X^2$，其余为 $O_{\rm pol}(X^3)$，非对角元也为 $O_{\rm pol}(X^3)$。因 $\beta>\alpha^2$，后续可用 $(\beta-\alpha^2)X^2$ 的主阶间距。具体地，由\cite[式 24.1]{IsingBands} 的合同矩阵 $B=DID^{-1}$，有限宽度下 $\|B-\mathrm{Id}\|\le(1+C\sqrt X)^n-1$，可对行和、列和分别用子集计数。故在本篇的缩小区间中每一动量确有相邻对比值在该间距以内的固定小邻域。再由 \eqref{e94:8} 的主阶展开得 $\lambda=\beta X^2+O_{\rm pol}(X^3)$。}
+
+\subsection{\bi{Projected variance on an edge}{投影后的相邻对方差}}\label{se94:6.1}
+\bi{First use the infinite one-dimensional chain. The symmetric transfer per bond is}
+{先在无限一维链作局部计算。单键对称转移矩阵为}
+\[
+\begin{pmatrix}1&Y\sqrt X\\Y\sqrt X&YX\end{pmatrix}.
+\]
+\bi{Let $\lambda_+$ be the larger eigenvalue, $t$ the ratio of the other to it, $a$ the conditional probability of a minus given a preceding minus, and $u$ the minus marginal. Direct calculation gives}
+{记大根为 $\lambda_+$，另一根与大根之比为 $t$，令 $a$ 是已知本位为负时下一位为负的条件概率，$u$ 为单点负概率。直接计算}
+\[
+\lambda_+^2-(1+YX)\lambda_++\alpha X=0,\quad
+ t=\alpha X/\lambda_+^2,\quad
+ a=YX/\lambda_+,\quad u=\frac{\lambda_+-1}{2\lambda_+-1-YX}.
+\]
+\bi{For the edge $e=(i,i+1)$ put}
+{对相邻对 $e=(i,i+1)$ 定义}
+\[
+R_e=N_iN_{i+1}-u a-\frac{a}{1+t}(N_i+N_{i+1}-2u).
+\]
+\bi{This is orthogonal to the constant and both endpoints. Indeed $\Cov(N_i,N_{i+1})=u(1-u)t$ and $\Cov(N_iN_{i+1},N_i)=ua(1-u)$. Binary conditioning at either endpoint gives mean zero. By the Markov property it is separately orthogonal to each half-chain ending at the respective endpoint. Its variance is}
+{它与常数和两个端点正交。由于一位自旋只有两个值，条件于任一端点时均值为零。由链的 Markov 性，它与整个左半链的任一观测和整个右半链的任一观测分别正交。其方差为}
+\begin{equation}\label{e94:9}
+V=u a(1-u a)-2u(1-u)a^2/(1+t)
+   =Y^3X^2\big[1-4Y^2X+Y^2(15Y^2-6Y+1)X^2\big]+O(X^5).
+\end{equation}
+\bi{For example substitute $\lambda_+=1+Y^2 X+Y^2\alpha X^2+Y^2\alpha(\alpha-Y^2)X^3+O(X^4)$.}
+{例如代入 $\lambda_+=1+Y^2X+Y^2\alpha X^2+Y^2\alpha(\alpha-Y^2)X^3+O(X^4)$ 即可核验。}
+
+
+\bi{On the ring cut at the largest gap between at most five specified sites and replace that long propagation by the Perron projection. From here take $n\ge40$. The gap has at least $n/5$ steps. The two-state spectral expansion bounds the change for these indicator products by $C|t|^{\lfloor n/5\rfloor}$, including the trace denominator $1+t^n$. Summing orthogonality errors against $P$ costs only a polynomial and multiplying by $G_{PP}^{-1}$ loses at most one order. Thus \eqref{e94:9} enters the adjacent block of $S(0)$ multiplied by $\zeta^2$, and distinct adjacent edges have zero covariance through order four.}
+{这些局部关系应用到周期链时，选取涉及的至多五个位点之间最大的未指定间隙，在该处将长传播换成主投影。为保证下列余项可直接使用，本节从现在起取 $n\ge40$。最大间隙的传播距离至少 $n/5$，由二阶矩阵的谱展开，任何这些零一函数的期望改变至多 $C |t|^{\lfloor n/5\rfloor}$。此界包括周期迹分母 $1+t^n$，常数统一。对所有与 $P$ 的正交条件求和仅损失多项式因子，再乘 $G_{PP}^{-1}$ 至多损失一阶。因此在 $S(0)$ 的相邻对块中，\eqref{e94:9} 可直接乘 $\zeta^2$，不同相邻对的协方差至四阶为零。}
+
+\subsection{\bi{Contributions of three intermediate sectors}{三种中间状态的反馈}}\label{se94:6.2}
+\bi{Put $W(k)=2+2\cos k$. Write $e\pm1$ for the translated edge.}
+{以下置 $W(k)=2+2\cos k$。$e$ 与 $e\pm1$ 表示边整体平移一格。}
+
+
+\bi{In the adjacent column of $C$ the empty coefficient is $O_{\rm pol}(X^2)$, the two endpoint coefficients are $\sqrt\zeta\,YX+O_{\rm pol}(X^2)$ and others are smaller by the formula for $R_e$. The term $-\lambda C^\top C$ of \eqref{e94:8} thus contributes}
+{\textbf{空集及单点。} 在 $C$ 的相邻对列中，空集系数为 $O_{\rm pol}(X^2)$，两个端点的系数均为 $\sqrt\zeta\,YX+O_{\rm pol}(X^2)$，其余更小。这由 $R_e$ 的表达式直接给出。因此 \eqref{e94:8} 中的 $-\lambda C^\top C$ 在该块贡献}
+\[
+-\beta \zeta Y^2 W(k) X^4 +O_{\rm pol}(X^5).
+\]
+\bi{For $u_1\le i<i+1\le v_1$, conditioning on the endpoints and propagating outward gives $\mathbb E[R_eN_{u_1}N_{v_1}]=Vt^{v_1-u_1-1}$. Indeed each outward conditional mean is $u+t^d(N-u)$ at distance $d$ and only the bilinear term survives. On the same side the expectation vanishes. Through order three only the two spanning pairs at distance two contribute, by $\zeta^2 Vt=\beta\alpha X^3+O_{\rm pol}(X^4)$. Eliminating separated pairs gives}
+{\textbf{不相邻对。} 设 $u_1\le i<i+1\le v_1$，条件于两个端点再向外传播，得到 $\mathbb E[R_e N_{u_1}N_{v_1}]=V t^{v_1-u_1-1}$。若两个点在同一侧则为零。至三阶，只有跨过 $e$ 且间距为二的两对给 $\zeta^2 V t=\beta\alpha X^3+O_{\rm pol}(X^4)$。因此通过不相邻对的反馈为}
+\[
+\frac{\beta^2\alpha^2}{\beta-\alpha^2}W(k)X^4
+          +O_{\rm pol}(X^5)=\beta Y^2(1-Y)W(k)X^4+O_{\rm pol}(X^5).
+\]
+\bi{At third order only triples containing $e$ contribute. For a third site next to $e$ the coupling is $\sqrt\zeta\,\beta Y X^3$, otherwise $\sqrt\zeta\,\beta Y^2 X^3$. These follow from the leading triple occupation since the singleton coefficient of the edge projection is already $O(X)$. Each edge has two neighboring choices and $n-4$ other choices. Consecutive edges share one triple. Across the leading denominator $\beta X^2$ the contribution is}
+{\textbf{三点集合。} 至三阶，只有包含整个 $e$ 的三点集合参与。若第三点紧邻 $e$，耦合为 $\sqrt\zeta\,\beta Y X^3$，否则为 $\sqrt\zeta\,\beta Y^2 X^3$。这来自三点全占据的首项，相邻对投影的单点系数已为 $O(X)$，不会改动三阶。每条边有两个邻接选法和 $n-4$ 个其它选法。相邻两条边共用一个三点集合。跨越主阶分母 $\beta X^2$ 的反馈为}
+\[
+\beta\zeta\left[Y^2 W(k)+(n-4)Y^4\right]X^4+O_{\rm pol}(X^5).
+\]
+\bi{The last two signs are positive because elimination of smaller levels uses $(\lambda-S_{\rm rest})^{-1}$. The $O_{\rm pol}(X^3)$ perturbation of the remaining block only contributes from order five. Labels of size at least four couple to the pair block by $O_{\rm pol}(X^4)$ in total. Thus no further states enter at order four.}
+{以上后两项都是正号，因为在 $S(\lambda)$ 中继续消去较小比值时出现的是 $(\lambda-S_{\rm rest})^{-1}$。剩余块的 $O_{\rm pol}(X^3)$ 误差只在结果中贡献五阶以上。大小至少四的集合与相邻对的总耦合为 $O_{\rm pol}(X^4)$。这解释了为何计算中没有遗漏能改动四阶的状态。}
+
+
+\bi{The $W$ terms in the first and third contributions cancel. Division by \eqref{e94:6} changes $n-4$ to $-4$ in the triple term. Combining with \eqref{e94:9} gives}
+{第一项与第三项中含 $W$ 的部分完全相消。再由 \eqref{e94:6} 除去主值，三点项的 $n-4$ 变为 $-4$。最后加上 \eqref{e94:9}，得到}
+\begin{equation}\label{e94:10}
+\frac{r_{2,n,h}}{\beta X^2}
+ =1-4Y^2X+
+ \big[Y^2(15Y^2-6Y+1)-4\zeta Y^4+Y^2(1-Y)W(k_h)\big]X^2
+ +O_{\rm pol}(X^3).
+\end{equation}
+\bi{Unprojected adjacent pairs would have a spurious one-step translation at third order. Projecting out the shared singleton removes it by half-chain orthogonality of $R_e$. At fourth order the surviving momentum term comes only from separated pairs of distance two.}
+{在三阶，若直接用未投影的相邻对，会留下平移一步的项。减掉两个相邻对在共用单点上的投影后，该项已由 $R_e$ 的半链正交性消失。到四阶，最后留下的动量项只来自间距二的不相邻对。}

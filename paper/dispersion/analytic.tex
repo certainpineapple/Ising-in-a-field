@@ -1,0 +1,83 @@
+\section{\bi{Dispersion and the binding gap}{色散与束缚间隙}}\label{se94:1}
+\begin{theorem}\label{thm:disp}
+\bi{The scaled ratios $r_1/X$ and $r_2/X^2$ extend jointly holomorphically to a complex neighborhood of $X=0$ and the entire real momentum circle. As $X\downarrow0$ on the real axis, uniformly,}
+{存在 $X=0$ 和全部实动量的一个复邻域，使 $r_1/X$ 和 $r_2/X^2$ 在其中联合全纯。对实 $X\downarrow0$，一致有}
+\begin{equation}\label{e94:1}
+\boxed{\begin{aligned}
+ \frac{r_1(k,X)}{\alpha X}
+  &=1+\left[2Y(1-2Y)+2\alpha\cos k\right]X+O(X^2),\\
+ \frac{r_2(k,X)}{\beta X^2}
+  &=1-4Y^2 X+
+    Y^2\left[19Y^2-12Y+3+2(1-Y)\cos k\right]X^2+O(X^3).
+ \end{aligned}}
+\end{equation}
+\bi{Consequently,}
+{因而}
+\begin{equation}\label{e94:2}
+\begin{aligned}
+ 2\mu-E_2(k,X)&=4K-8\alpha X+O(X^2),\\
+ E_2(\pi,X)-E_2(0,X)&=4Y^2(1-Y)X^2+O(X^3).
+ \end{aligned}
+\end{equation}
+\bi{For small positive $X$ both energies are strictly increasing on $0<k<\pi$. Joint holomorphy gives uniform remainders of the same order for the first two momentum derivatives. The first derivatives of the remainders vanish at $0,\pi$ by evenness and periodicity, giving an extra factor $O(\sin k)$. Momentum dependence enters the second normalized ratio one order later than the first.}
+{两带对充分小的 $X>0$ 在 $0<k<\pi$ 都严格递增，这里指能量。确实，联合全纯给出余项及其一、二阶动量导数的同阶一致界。偶性与周期性使余项导数在 $0,\pi$ 为零，故导数还可提出 $O(\sin k)$。第二带的动量色散比第一带晚一阶出现。}
+
+\end{theorem}
+\section{\bi{Continuing the rescaled determinant}{放大后的行列式能延拓多远}}\label{se94:2}
+\bi{With $A_l$ and $\mathcal R$ of Section~\ref{se93:2} put}
+{沿用\eqref{e93:3} 的 $A_l$ 和 $\mathcal R$，记}
+\[
+b(k,X)=r_2(k,X)/X^2,\qquad b(k,0)=\beta.
+\]
+\bi{All fixed real momentum derivatives of $b$ are uniformly bounded for $0\le X\le X_0$ after shrinking $X_0$. In \eqref{e93:5} take $f$ to be $x$ times the pair cutoff in Section~\ref{se93:5}, giving $Q=b$. In the Fourier truncation of $Q_n-Q_{n+1}$ taking $r$ derivatives on $|j|\le n/3$ costs at most $n^{r+1}$ including summation. The exponentially small tail still sums with any fixed polynomial weight. Thus differentiation is valid at each order. We also get}
+{首先，$b$ 对实 $k$ 的每阶导数在 $0\le X\le X_0$ 一致有界，必要时缩小 $X_0$。取第\ref{se93:5}节的第二带截断函数乘以 $x$，则\eqref{e93:5} 中的 $Q$ 恰为 $b$。在 $Q_n-Q_{n+1}$ 的 Fourier 截断中，$|j|\le n/3$ 的部分求 $r$ 次导数只损失多项式因子 $n^{r+1}$，尾部 $e^{-cn}$ 乘任何固定次幂仍可和。故可逐阶求导。这同时给出}
+\begin{equation}\label{e94:3}
+r_{2,n,h}/X^2=b(k_h,X)+O_D(n^{-D})
+\end{equation}
+\bi{uniformly for sufficiently small real $X>0$, where $r_{2,n,h}$ denotes the second excited ratio in the sector.}
+{对充分小实 $X>0$ 一致。这里 $r_{2,n,h}$ 是该动量的第二激发比值。}
+
+
+\bi{For every $\alpha^2<\theta<\beta$ a short enough real interval satisfies}
+{对任意 $\alpha^2<\theta<\beta$，可取一个小实区间，使}
+\begin{equation}\label{e94:4}
+A_l(k,X)=b(k,X)^l+O_\theta(\theta^l),\qquad 0\le X\le X_0
+\end{equation}
+\bi{uniformly in real momenta. To prove it take $\alpha^2<\theta_0<\theta_1<\theta$ and reduce $X_0$ by Theorem~\ref{thm:pair} so that products of excitations after division by $X^2$, as well as all $x_i$ with $i>2$, are at most $\theta_0$. Choose $n=\lceil e^{\delta l}\rceil$ and $L=\lceil3\log(2n)\rceil$ for $\delta>0$ small so $L<l$.}
+{对所有实动量一致。以下给出误差控制。先取 $\alpha^2<\theta_0<\theta_1<\theta$。按定理\ref{thm:pair}缩小 $X_0$，使两份激发乘积除以 $X^2$ 后至多 $\theta_0$，第二条带以外的所有剩余 $x_i$ 至多 $\theta_0$。取 $n=\lceil e^{\delta l}\rceil$，$L=\lceil3\log(2n)\rceil$，$\delta>0$ 充分小，使 $L<l$。}
+
+
+\bi{Repeat the moment comparison of Section~\ref{se93:4} at $k_h$ with just $x^l$. As $n^{1/4}\gg2l$, geometric replacement errors for both shift ranges remain superexponentially small after division by $X^{2l}$. The reduced labels $j\ge2$ at distant shifts and the multiple-copy terms have total $x^L$-weighted variation at most $C n^2$, giving at most $C n^2\theta_0^{l-L}$. Subtraction of the first band costs a superexponentially small amount by \eqref{e93:4}. Single excitations other than the pair and first band cost at most $4 C_2^L\theta_0^{l-L}$. Choose $\delta$ small so all are $O(\theta_1^l)$. Then take $D$ large in \eqref{e94:3} so that $C l U^{l-1}n^{-D}$ from replacing $x_2^l$ by $b(k_h,X)^l$ is also $O(\theta_1^l)$.}
+{先在网格 $k_h$ 上看第\ref{se93:4}节的矩比较。这次直接用单项 $x^l$。$n^{1/4}\gg 2l$，因此中央横移及远处横移的几何替换误差除以 $X^{2l}$ 后仍小于任意指数。远处既约标签 $j\ge2$ 的项、卷积对数中至少两份的项，其 $x^L$ 加权总变差按该节至多 $C n^2$，在 $x^l$ 上至多 $C n^2\theta_0^{l-L}$。扣除第一条带产生的误差用\eqref{e93:4} 控制，仍超指数小。其余单份激发中除第二条带以外的贡献至多 $4C_2^L\theta_0^{l-L}$。先选 $\delta$ 小到这几项均为 $O(\theta_1^l)$，再在 \eqref{e94:3} 中取 $D$ 足够大，使将 $x_2^l$ 换成 $b(k_h,X)^l$ 所需的 $C l U^{l-1}n^{-D}$ 也为 $O(\theta_1^l)$。}
+
+
+\bi{For any fixed $r$ the $r$-th momentum derivative of $A_l-b^l$ is bounded by $C_r(1+l)^r C^l$ with base independent of $r$, by the strip of \eqref{e93:3} and the preceding derivative bounds with the product rule. Interpolate at the nearest $r$ grid points using real polynomials. The sum of absolute interpolation weights depends only on $r$ and the remainder is at most $C'_r n^{-r}(1+l)^r C^l$. Take $r$ sufficiently large for \eqref{e94:4} and extend to zero by continuity.}
+{对任意固定 $r$，$A_l-b^l$ 的 $r$ 阶动量导数至多 $C_r(1+l)^r C^l$，底数 $C$ 可与 $r$ 无关。前者用\eqref{e93:3} 的复带，后者用上面的导数界及乘积法则。对任一实 $k$ 用最近的 $r$ 个网格点作实多项式插值，插值系数绝对值和只依赖 $r$，余项至多 $C'_r n^{-r}(1+l)^r C^l$。取 $r$ 充分大得到 \eqref{e94:4}。连续性给 $X=0$ 的值。}
+
+
+\bi{Hence the second factor satisfies}
+{于是放大后的第二因子满足}
+\begin{equation}\label{e94:5}
+\mathcal R(v/X^2,e^{-ik})
+ =(1-v b(k,X))\exp\!\left[-\sum_{l\ge1}
+              (A_l(k,X)-b(k,X)^l)\frac{v^l}{l}\right] .
+\end{equation}
+\bi{Initially valid near zero, this gives continuation for real parameters to $|v|<1/\theta$. In particular for fixed $\theta'>\alpha^2$, on shrinking the real interval it is uniformly bounded on $|v|\le1/\theta'$ and tends uniformly as $X\to0$ to}
+{此式先在原点成立，继而对实参数在 $|v|<1/\theta$ 延拓。特别对任何固定 $\theta'>\alpha^2$，缩小实参数区间后，它在 $|v|\le1/\theta'$ 一致有界，并在 $X\to0$ 一致趋于}
+\[
+\frac{1-\beta v}{(1-\alpha^2v)^{3/2}} .
+\]
+\bi{Apply dominated convergence in \eqref{e94:4} with $\theta$ strictly between $\alpha^2$ and $\min(\theta',\beta)$. This reaches $v=1/\beta$ beyond the initial neighborhood of Section~\ref{se93:2}.}
+{证明时在 $\alpha^2$ 与 $\min(\theta',\beta)$ 之间另取 $\theta$，由 \eqref{e94:4} 用支配收敛。这就跨过了第\ref{se93:2}节中尚未到达的 $v=1/\beta$。}
+
+\section{\bi{Joint analyticity through zero}{零活度附近的联合解析性}}\label{se94:3}
+\bi{Let $V_j$ be the $v^j$ coefficient on the left of \eqref{e94:5}. By Section~\ref{se93:2} it is holomorphic on a fixed $X$ disk and momentum strip with bound $C A^j$. Fix $\alpha^2<\theta_1<\theta_2<\theta_3<\beta$. On a short interval $0\le X\le X_0$ and real momenta, \eqref{e94:5} and Cauchy's estimate give $|V_j|\le C\theta_1^j$.}
+{将 \eqref{e94:5} 左边的 $v^j$ 系数记作 $V_j$。由第\ref{se93:2}节，它在固定 $X$ 复盘和 $k$ 复带上解析且至多 $C A^j$。固定 $\alpha^2<\theta_1<\theta_2<\theta_3<\beta$，由 \eqref{e94:5} 在足够小的实线段 $0\le X\le X_0$、所有实 $k$ 有 $|V_j|\le C\theta_1^j$。}
+
+
+\bi{First use the three-lines theorem in momentum to get $C\theta_2^j$ on a narrower strip. Choose $X_0$ below one quarter the original disk radius. On $|X|\le2X_0$ truncate the Taylor series at $N=\lceil cj\rceil$ with $c$ large so the error is at most $C\theta_1^j$. The polynomial is bounded by $C'\theta_2^j$ on $[0,X_0]$. Map this interval to $[-1,1]$. Each Chebyshev coefficient is bounded by $2C'\theta_2^j$. On a Bernstein ellipse of parameter $\rho>1$ this gives $2C'(N+1)\rho^N\theta_2^j$, using $T_i((z+z^{-1})/2)=(z^i+z^{-i})/2$. Take $\rho$ near one with $\rho^c\theta_2<\theta_3$ and the ellipse within $|X|\le2X_0$. Its interior contains a complex neighborhood of the endpoint zero. There and in the narrower momentum strip $V_j$ has bound $C''\theta_3^j$.}
+{先在动量上用三线定理，缩窄复带使界改为 $C\theta_2^j$。再使 $X_0$ 小于原 $X$ 复盘半径四分之一。在 $|X|\le2X_0$ 上将每个 $V_j$ 按 $X$ 截断至 $N=\lceil c j\rceil$ 阶，取 $c$ 足够大使一致误差小于 $C\theta_1^j$。截断多项式在 $[0,X_0]$ 上的模至多 $C'\theta_2^j$。把该区间线性变换到 $[-1,1]$ 后作 Chebyshev 展开，每个系数的模至多 $2C'\theta_2^j$。在对应的参数为 $\rho>1$ 的 Bernstein 椭圆上，该多项式至多 $2C'(N+1)\rho^N\theta_2^j$，因为 $T_i((z+z^{-1})/2)=(z^i+z^{-i})/2$。取 $\rho$ 足够近一，使 $\rho^c\theta_2<\theta_3$ 且椭圆落在 $|X|\le2X_0$。椭圆内部包含端点 $0$ 的复邻域。因而 $V_j$ 在该邻域和窄复带中有 $C''\theta_3^j$ 界。}
+
+
+\bi{Thus the left side of \eqref{e94:5} is jointly holomorphic near $v=1/\beta,\ X=0$. The limiting zero is simple. The implicit function theorem yields a unique nearby analytic root, which equals $1/b(k,X)$ on real parameters by \eqref{e94:5}. Compactness makes the neighborhood uniform in momentum. Section~\ref{se93:2} already gives analyticity of $r_1/X$.}
+{所以 \eqref{e94:5} 左端在 $v=1/\beta,\ X=0$ 附近联合全纯。极限函数在 $1/\beta$ 的零点是简单的。由隐函数定理有唯一附近的解析根，实参数时由 \eqref{e94:5} 即为 $1/b(k,X)$。$k$ 在紧圆上，局部结论可一致选取。$r_1/X$ 的解析性已在第\ref{se93:2}节证明。}
