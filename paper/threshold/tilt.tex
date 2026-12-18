@@ -1,0 +1,143 @@
+\section{\bi{Small fixed slopes}{固定小斜率}}\label{se165:1}
+\bi{Let $v=j/\ell$ be real and sufficiently small, with the same parity restriction on $j$. All limiting statements use parameters in a suitably restricted neighbourhood.}
+{令 $v=j/\ell$ 为充分小的实数，保留对 $j$ 的奇偶约束。极限均在适当缩小的参数邻域内讨论。}
+\bi{Use $\eta=e^\beta$ with complex $\beta$ and continue the angle to $\theta=-i\beta$. Define local analytic functions real on the real axis by}
+{取 $\eta=e^\beta$，将角度延拓至 $\theta=-i\beta$。定义实轴上为实值的局部解析函数}
+\[
+B(\beta)=R_{e^\beta},\qquad S(\beta)=B(\beta/2)^2,\qquad
+ D(\beta)=d_{-i\beta},\qquad Z(\beta)=\frac{S(\beta)}{1-D(\beta)^2}.
+\]
+\bi{For $W=B,S,Z$ let $\beta_W$ be the real solution near zero of $(\log W)'(\beta_W)=v$ with derivatives in $\beta$. Put}
+{对 $W=B,S,Z$ 定义 $\beta_W$ 为 $(\log W)'(\beta_W)=v$ 的近零实解，撇号表示 $\beta$ 导数。记}
+\[
+L_W=(\log W)''(\beta_W),\quad
+ W_v=W(\beta_W)e^{-v\beta_W},\qquad
+ G_W=W_v^\ell\sqrt{\frac{2}{\pi\ell L_W}} .
+\]
+\bi{At the centre $L_B=1$, $L_S=L_Z=1/2$. All remain positive. Divide by $X,X^2,X^2$ before taking logarithms if necessary. We have $\beta_S=2\beta_B$ and $S_v=B_v^2$. Although $I_{\ell,j}\sim G_B$, we continue to subtract the full $I_{\ell,j}$ to separate the second term.}
+{在中心参数处 $L_B=1,L_S=L_Z=1/2$，皆保持严格正。取对数前可以先分别除以 $X,X^2,X^2$。恒有 $\beta_S=2\beta_B$ 和 $S_v=B_v^2$。首项 $I_{\ell,j}\sim G_B$。以下仍扣除完整的 $I_{\ell,j}$，高斯等价式本身不足以分离次项。}
+
+\bi{Define $Y_*(X,v)$ by $D(\beta_S)=0$. With $s=2(1+v^2)/(1-v^2)$ we obtain}
+{定义阈值 $Y_*(X,v)$ 为 $D(\beta_S)=0$ 的局部解。令 $s=2(1+v^2)/(1-v^2)$。本篇给出}
+\begin{equation}\label{e165:1}
+\boxed{\quad
+ Y_*(X,v)=\frac{s^2-1}{s^2+s-1}
+ -X\,\frac{s P(s)}{(s^2-1)(s+2)(s^2+s-1)^4}+O(X^2),\quad}
+\end{equation}
+\[
+P(s)=4s^9+11s^8-12s^7-47s^6+6s^5+70s^4+10s^3-47s^2-8s+12.
+\]
+\bi{Thus the constant term is $(3+10v^2+3v^4)/(5+10v^2+v^4)=3/5+4v^2/5+O(v^4)$, and the linear coefficient is $-152/375-5984v^2/5625+O(v^4)$. This concerns the finite-size correction after subtraction.}
+{因此阈值的零阶为 $(3+10v^2+3v^4)/(5+10v^2+v^4)=3/5+4v^2/5+O(v^4)$，一次系数为 $-152/375-5984v^2/5625+O(v^4)$。描述的是扣除首项后的有限周长修正。}
+
+\bi{Along sequences converging to a threshold point with $v\to v_0$ and $\sqrt\ell D(\beta_S)\to u\in\mathbb R$, evaluate $\lambda=\sqrt{1+2D'(\beta_S)^2/L_S}$ at the limiting point. Then}
+{参数趋于阈值上的一点，且 $v\to v_0$，$\sqrt\ell D(\beta_S)\to u\in\mathbb R$ 时，令$\lambda=\sqrt{1+2D'(\beta_S)^2/L_S}$ 在极限的阈值处取值。则}
+\begin{equation}\label{e165:2}
+\boxed{\displaystyle
+ \frac{A_{\ell,j}}{G_S}\longrightarrow
+ \frac{e^{u^2/\lambda^2}}{2\lambda}
+       \left(1+\operatorname{erf}(u/\lambda)\right)-\frac14 .}
+\end{equation}
+\bi{At $u=0$ the value is $1/(2\lambda)-1/4$, equal to $1/4$ only for $D'(\beta_S)=0$. When $D(\beta_S)$ stays negative and bounded away from zero, $A_{\ell,j}\sim-G_S/4$. When it stays positive and bounded away from zero, $A_{\ell,j}\sim G_Z$ and}
+{特别地 $u=0$ 给 $1/(2\lambda)-1/4$。只有在 $D'(\beta_S)=0$ 时才等于 $1/4$。若 $D(\beta_S)$ 保持严格小于某个负常数，则 $A_{\ell,j}\sim-G_S/4$。若保持严格大于某个正常数，则 $A_{\ell,j}\sim G_Z$，且另有}
+\begin{equation}\label{e165:3}
+A_{\ell,j}-\frac1\pi\int_{-\theta_0}^{\theta_0}
+       Z(\beta_Z+i\theta)^\ell e^{-j(\beta_Z+i\theta)}d\theta
+ \sim-G_S/4 .
+\end{equation}
+\bi{Choose $\theta_0$ sufficiently small and then restrict $X,Y,v$. In the second case $Z_v>S_v$. Indeed $\log S(\beta)-v\beta$ is strictly convex and the nonnegative addition $-\log(1-D^2)$ is positive at its unique minimum.}
+{$\theta_0$ 可取充分小的固定正数，随后再限制 $X,Y,v$。在第二种情况 $Z_v>S_v$，因为 $\log S(\beta)-v\beta$ 严格凸且在唯一极小点 $D\ne0$，非负项 $-\log(1-D^2)$ 在该点严格正。}
+
+\section{\bi{An integral for complex arguments}{复参数的精确积分}}\label{se165:2}
+\bi{Let $T$ have density $e^{-t}t^{\ell-1}/(\ell-1)!$ for $t>0$. For $|d|<1$, the function of \eqref{e155:1} has the representation}
+{\eqref{e155:1} 的 $C_\ell$ 有另一个精确表示。令 $T$ 具有密度 $e^{-t}t^{\ell-1}/(\ell-1)!$，$t>0$。对 $|d|<1$，}
+\begin{equation}\label{e165:4}
+C_\ell(d)=\mathbb E\left[\frac1{\sqrt\pi}\int_0^\infty
+                         e^{-x^2+2d\sqrt T x}dx\right].
+\end{equation}
+\bi{The absolute series is bounded by $\mathbb E e^{|d|^2T}$. The coefficient at $d^{2k}$ is $(\ell)_k/(2\,k!)$ with rising factorial, and at $d^{2k+1}$ it is $\Gamma(\ell+k+1/2)/[2\Gamma(\ell)\Gamma(k+3/2)]$. The recurrence gives $(1-d^2)C_\ell'=2\ell d C_\ell+\ell c_\ell$, $C_\ell(0)=1/2$. Direct differentiation of \eqref{e155:1} gives the same equation by $2(k+1)c_{k+1}=(2k+1)c_k$, proving \eqref{e165:4}.}
+{直接展开右边，绝对值和由 $\mathbb E e^{|d|^2T}$ 控制。偶次 $d^{2k}$ 的系数为 $(\ell)_k/(2\,k!)$，奇次 $d^{2k+1}$ 的系数为$\Gamma(\ell+k+1/2)/[2\Gamma(\ell)\Gamma(k+3/2)]$。它们的初项和递推均满足$(1-d^2)C_\ell'(d)=2\ell d C_\ell(d)+\ell c_\ell$，$C_\ell(0)=1/2$。由 $2(k+1)c_{k+1}=(2k+1)c_k$ 可直接对 \eqref{e155:1} 求导得相同方程。由初值唯一性得到 \eqref{e165:4}。}
+
+\bi{Hence $|C_\ell(d)|\le C_\ell(\Re d)\le(1-(\Re d)_+^2)^{-\ell}$ with $t_+=\max(t,0)$. For $\Re d\le-c<0$, drop $e^{-x^2}$ in the absolute bound and use $\mathbb E T^{-1/2}=\Gamma(\ell-1/2)/\Gamma(\ell)$ to get $O_c(\ell^{-1/2})$. For $\sqrt\ell d$ in a compact complex set, \eqref{e165:4} gives}
+{因此 $|C_\ell(d)|\le C_\ell(\Re d)\le(1-(\Re d)_+^2)^{-\ell}$，其中 $t_+=\max(t,0)$。若 $\Re d\le-c<0$ 则 $|C_\ell(d)|=O_c(\ell^{-1/2})$，只要在 \eqref{e165:4} 去掉 $e^{-x^2}$ 并用 $\mathbb E T^{-1/2}=\Gamma(\ell-1/2)/\Gamma(\ell)$。当 $\sqrt\ell d$ 在复平面紧集时，\eqref{e165:4} 给极限}
+\[
+C_\ell(d)=\frac1{\sqrt\pi}\int_0^\infty
+       e^{-x^2+2\sqrt\ell d\,x}dx+o(1)
+\]
+\bi{uniformly, since $T/\ell\to1$ in probability and $\mathbb E\exp(C T/\ell)$ stays bounded for each fixed $C$ at large $\ell$.}
+{误差在该紧集上一致。这里 $T/\ell$ 依概率趋于一，每个固定 $C$ 对应的 $\mathbb E\exp(C T/\ell)$ 在充分大的 $\ell$ 上一致有界。}
+
+
+\section{\bi{Contour displacement}{移动积分路径}}\label{se165:3}
+\bi{Section~\ref{se162:3} is jointly analytic for small complex angles, including the remaining nonzero factor. The slit disk and estimates are uniform on a smaller neighbourhood. On the central arc}
+{第\ref{se162:3}节的构造在复角度的小邻域联合解析，包括除去两个零点后的非零因子。切开圆盘及各处界可在稍小的复参数邻域统一选取，得到中心段上}
+\[
+U_\ell(e^\beta)-B(\beta)^\ell
+ =S(\beta)^\ell(C_\ell(D(\beta))-1/4+O(\ell^{-1/2})) .
+\]
+\bi{The remainder after multiplication by $S^\ell$ is analytic. Choose $\theta_0$ small enough for strict convexity and uniform quadratic estimates. The rest is $O((a\xi X^2)^\ell)$ by \eqref{e162:3}, with $\xi<4$. The multiplier $|\eta^{-j}|$ costs at most $\exp(C|v|\ell)$, so a strict gap relative to $S_v$ persists at small $|v|$. For $I$ compare $|s|<2$ with $s=2$.}
+{该余项乘 $S^\ell$ 后为解析函数。取 $\theta_0$ 小到严格凸性及二阶 Taylor 界适用。其余轮廓由\eqref{e162:3} 给出 $O((a\xi X^2)^\ell)$，$\xi<4$。现在 $\eta^{-j}$ 的模至多 $\exp(C |v|\ell)$，缩小 $|v|$ 使其和倾斜后的 $S_v$ 之间仍有严格指数差。对 $I$ 也可用同理比较 $|s|<2$ 与中心 $s=2$。}
+
+\bi{Move the central segment to $\beta=\beta_S+i\theta$. On the two connectors both $\Re\log S$ and $\Re\log Z$ have a strict deficit relative to the central value. This follows from the quadratic estimate at zero slope and compactness after rescaling by $X^2$ and restricting $X,|Y-3/5|,|v|$. At these endpoints $(\Re D)_+=O(\theta_0^2)$, so \eqref{e165:4} costs at most $O(\ell\theta_0^4)$ in the exponent, absorbed by the quadratic deficit. This makes connector errors exponentially small. The same displacement for $I$ to $\beta_B$ gives $G_B$ by the real saddle estimate.}
+{将中心积分的 $\beta=i\theta$ 改成 $\beta=\beta_S+i\theta$。在两条短连接线上，$\Re\log S(\beta)$ 与 $\Re\log Z(\beta)$ 相对中心值均有固定负裕量。这由零倾角处的严格二阶界、紧性及缩小 $X,|Y-3/5|,|v|$ 得到，其中 $X$ 先按尺度除去。$C_\ell(D)$ 项用 \eqref{e165:4} 控制，因在这些端点 $(\Re D)_+=O(\theta_0^2)$，其可能损失为 $O(\ell\theta_0^4)$，可以被二次负裕量吸收。由此端点连接的总误差指数小。对 $I$ 使用 $\beta_B$，其积分由实鞍点直接得 $G_B$。}
+
+\bi{Set $\theta=y/\sqrt\ell$. The linear phase cancels at the saddle. For bounded $y$,}
+{令 $\theta=y/\sqrt\ell$。实相位的一次项因鞍点条件消失。对有界 $y$，}
+\[
+\sqrt\ell D(\beta_S+i y/\sqrt\ell)
+  =\sqrt\ell D(\beta_S)+i D'(\beta_S)y+O(y^2/\sqrt\ell).
+\]
+\bi{Throughout the arc $\Re D(\beta_S+i\theta)=D(\beta_S)+O(\theta^2)$. For bounded $\sqrt\ell D(\beta_S)$, \eqref{e165:4} costs at most $C\exp(C\ell\theta^4)$, leaving Gaussian domination on a shorter arc. After division by $G_S$, average the scaled integral over $y\sim N(0,1/L_S)$ and subtract $1/4$. Absolute integrability permits interchange. The average of $e^{2iD'(\beta_S)yx}$ is $e^{-2D'(\beta_S)^2x^2/L_S}$. Substituting $\lambda x$ gives \eqref{e165:2}.}
+{整个中心段有 $\Re D(\beta_S+i\theta)=D(\beta_S)+O(\theta^2)$，故若 $\sqrt\ell D(\beta_S)$ 有界，\eqref{e165:4} 给至多 $C\exp(C\ell\theta^4)$。缩小 $\theta_0$ 后仍有一致的高斯控制。除以 $G_S$，极限为把 \eqref{e165:4} 的缩放极限对 $y\sim N(0,1/L_S)$ 平均再减去 $1/4$。按绝对可积性交换积分，$e^{2iD'(\beta_S)yx}$ 的平均为 $e^{-2D'(\beta_S)^2x^2/L_S}$。代换 $\lambda x$ 得 \eqref{e165:2}。}
+
+\bi{When $D(\beta_S)$ stays strictly negative, \eqref{e165:4} leaves only $-1/4$ near zero, and the same Gaussian bound controls the outer segment. In the positive case use $C_\ell(D)=(1-D^2)^{-\ell}-C_\ell(-D)$ on the whole segment. Apply the negative-side bound to the second term. Move the first to $\beta_Z+i\theta$ separately. The connector error is still exponentially small relative to $G_S$. This yields \eqref{e165:3} with the two saddles kept distinct.}
+{若 $D(\beta_S)$ 保持负且离零有距离，在较小的中心段按 \eqref{e165:4} 只余 $-1/4$，外段的 $O(\theta^2)$ 对实部的影响仍可用同一高斯界控制。若保持正且离零有距离，在整段用精确恒等式 $C_\ell(D)=(1-D^2)^{-\ell}-C_\ell(-D)$。第二项用负侧估计。第一项独立变形到 $\beta_Z+i\theta$，端点误差相对 $G_S$ 仍指数小，鞍点估计给 \eqref{e165:3}。这一步保留了两个不同的鞍点。}
+
+\section{\bi{Moving the branch point and the saddle}{同时移动分支点和主项的鞍点}}\label{se165:4}
+\bi{Write $s=2\cosh\beta$, $b=(1-Y)(s-1/s)/Y$. Since $S/X^2=a(s+2)+O(X)$, the initial saddle is $\beta_S=2\operatorname{artanh}v$ at $X=0$. By Section~\ref{se162:3}, $D|_{X=0}=(b-1)/\sqrt{1+sb+b^2}$. Thus $b=1$ gives $Y_0(s)$, the leading term of \eqref{e165:1}. There $D_Y<0$ and the initial saddle is independent of $Y$, proving local existence and uniqueness.}
+{本节暂记 $s=2\cosh\beta$，$b=(1-Y)(s-1/s)/Y$，$\alpha=Y(1-Y)$，$a=\alpha^2$。由首项 $S/X^2=a(s+2)+O(X)$，零阶 $\beta_S=2\operatorname{artanh}v$。第\ref{se162:3}节的零点为$D|_{X=0}=(b-1)/\sqrt{1+sb+b^2}$，所以 $b=1$ 给 \eqref{e165:1} 的零阶 $Y_0(s)$。此点 $D_Y<0$ 且 $\beta_S|_{X=0}$ 不依赖 $Y$，隐函数定理给所述唯一局部曲线。}
+
+\bi{The $X^3$ coefficient of $U_2(e^{\beta/2})$ gives}
+{从 $U_2(e^{\beta/2})$ 的 $X^3$ 项得}
+\[
+\frac{S}{a(s+2)X^2}=1+A X+O(X^2),\qquad
+ A=-2\frac{4Y^2s+7Y^2-2Ys-2Y-1}{s+2}.
+\]
+\bi{Only the $(2,0),(1,1)$ cylinders and the plane polynomial through order three enter. Differentiate the saddle condition to obtain}
+{只需 $(2,0),(1,1)$ 两种圆柱和 $X^3$ 阶的平面多项式。鞍点条件求导得}
+\[
+[X]\,s(\beta_S)=-\tfrac12(s^2-4)(s+2)\partial_s A
+         =\frac{s^2(s-2)}{(s^2+s-1)^2}
+\]
+\bi{where the last expression is evaluated at $Y_0(s)$.}
+{其中右式已取 $Y=Y_0(s)$。}
+
+
+\bi{Now fix $s$. Take $V=1+sz+z^2$ and $t=z/(aV)$. Denote by $P_9$ the degree-nine numerator $P_1$ of \cite[Theorem 6.1]{IsingLayers}. In this calculation write $F_0,F_1$ for the first two layers multiplied by $\Delta^{1/4}$,}
+{再固定 $s$。用 $V=1+sz+z^2,\ t=z/(aV)$，记 $P_9$ 为\cite[定理 6.1]{IsingLayers} 中的九次分子 $P_1$。乘去旧判别式后，双向生成函数的前两层为}
+\[
+F_0=-s z(1-bz)/(\alpha V),\qquad
+ F_1=P_9/\left(Y^3(1-Y)V^2(1-z^2)^2\right).
+\]
+\bi{Set $\delta^2=1-t S/X^2$. At fixed $\delta$, $[X]z=-AzV/(1-z^2)$. The old squared root $(1-z)^2/V$ becomes $\delta^2+A X(1-\delta^2)+O(X^2)$. Form}
+{新变量为 $\delta^2=1-t S/X^2$。在固定 $\delta$ 下，$[X]z=-AzV/(1-z^2)$。旧根的平方 $(1-z)^2/V$ 变为 $\delta^2+A X(1-\delta^2)+O(X^2)$。因此引入}
+\[
+Q=F_1-\frac{AzV}{1-z^2}\partial_z F_0
+             -\frac{A z(s+2)}{4(1-z)^2}F_0 .
+\]
+\bi{The other endpoint factor is a unit and its derivative multiplies $F_0$ which vanishes at the threshold. The reverse factor is also a unit. With the tabulated numerator the singularity of $Q$ at $z=1$ is removable. At fixed $s$ the linear threshold coefficient is $-Q(1)/(\partial_Y F_0)(1)$ at $Y_0(s)$. Adding $Y_0'(s)[X]s(\beta_S)$ gives \eqref{e165:1}. The rational-function check in SymPy verifies the cancellation, displacement and final numerator. At $s=2$ it gives the independent slope $-152/375$.}
+{另一端的判别因子解析非零，其导数乘上在阈值处消失的 $F_0$。反向因子同样非零。按分子表通分后 $Q$ 在 $z=1$ 可去。固定 $s$ 时阈值一次项等于 $-Q(1)/(\partial_Y F_0)(1)$，在 $Y_0(s)$ 取值。再加上 $Y_0'(s)[X]s(\beta_S)$，化简即得 \eqref{e165:1}。符号程序以 SymPy 有理函数核对消去、移动项及最终分子。代 $s=2$ 给独立算过的 $-152/375$。}
+
+\section{\bi{Finite comparisons}{有限核对范围}}\label{se165:5}
+\bi{At $X=0$ on the threshold, $L_S=(1-v^2)/2$ and $D'(\beta_S)^2=(s-2)((s^2+1)/(s(s^2-1)))^2$. Divide the first residual coefficient of \eqref{e162:5} by $[X^{2\ell}]G_S$. The final column uses \eqref{e165:2} at $u=0$.}
+{在 $X=0$ 的阈值 $Y_0$ 上有 $L_S=(1-v^2)/2$ 和$D'(\beta_S)^2=(s-2)((s^2+1)/(s(s^2-1)))^2$。用\eqref{e162:5} 先取首个剩余系数，再除以相应的 $[X^{2\ell}]G_S$，所得近似数如下，末列为 \eqref{e165:2} 在 $u=0$ 的值。}
+
+\begin{center}\begin{tabular}{cccccc}
+\toprule $v$&$Y_0$&$\ell=64$&256&512&$1/(2\lambda)-1/4$\\\midrule
+0&$3/5$&0.16655&0.20613&0.21842&0.25000\\
+$1/16$&$199171/330241$&0.16122&0.19902&0.21059&0.23973\\
+$1/8$&$12931/21121$&0.14711&0.18074&0.19068&0.21468\\
+$1/4$&$931/1441$&0.10976&0.13579&0.14312&0.15999\\
+\bottomrule\end{tabular}\end{center}
+\bi{These finite strong-field coefficients give no numerical radius for the theorem. In particular inclusion of $v=1/4$ in the table does not establish that it falls within the allowed neighbourhood. The symbolic calculation uses the second numerator.}
+{表格仅为极强场系数的有限对照。未给出定理可用斜率的数值界，尤其未据此证明 $v=1/4$ 落在允许的邻域内。一次项的符号计算使用第二层分子。}

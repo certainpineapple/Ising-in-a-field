@@ -1,0 +1,114 @@
+\section{\bi{Five finite averages}{五个有限的圆柱平均}}\label{se157:1}
+\bi{Put $P=p-2K-|H|$ and $P_v=p(v)-2K-|H|$. For an integer $l\ge1$ take $m=\lceil5l/3\rceil+5$, $L=l+4$, $q=(2m+1-L)L$. For $l\le j\le L$ form five averages}
+{令 $P=p-2K-|H|$，$P_v=p(v)-2K-|H|$。给定正整数 $l$，取 $m=\lceil5l/3\rceil+5$、$L=l+4$、$q=(2m+1-L)L$。定义 $l\le j\le L$ 的五个读数}
+\[
+V_j=\frac{j\sum_{h=j-m}^m P_{(j-h,h)}
+                 +(q-j(2m+1-j))P_{(m,m)}}q.
+\]
+\bi{They are convex combinations of cylinders of maximum width $m$. Let $H_b=(V_{l+i+j})_{0\le i,j<b}$ for $b=2,3$ and define}
+{它们都是最大宽度不超过 $m$ 的凸平均。取 $H_b=(V_{l+i+j})_{0\le i,j<b}$，$b=2,3$，令}
+\[
+\widehat P_b=\det H_b/({\bf1}^\top\operatorname{adj}(H_b){\bf1}).
+\]
+\begin{theorem}
+\bi{For fixed $K>0$ and sufficiently small fixed $X>0$ there is $l_0(K,X)$ such that for $l\ge l_0$ both denominators are nonzero and}
+{对给定 $K$ 和充分小的固定实活度 $X=e^{-2|H|}>0$，存在长度 $l_0(K,X)$，使所有 $l\ge l_0$ 时两个分母都不为零，且}
+\begin{equation}\label{e157:1}
+\begin{array}{ll}
+ d\ge0: & \widehat P_3<P<\widehat P_2,\\[2mm]
+ d<0: & \widehat P_2<P<\widehat P_3 .
+ \end{array}
+\end{equation}
+\bi{Here $d$ is the second zero of \cite[Theorem 1.1]{IsingThreshold}. Near $Y=3/5$ the switch occurs at $Y_*(X)$. Add back $2K+|H|$ for the full pressure. Both estimators converge to the same limit. The starting length is unspecified.}
+{这里 $d$ 为 \cite[定理 1.1]{IsingThreshold} 的第二个零点。在 $Y=3/5$ 附近，切换位置为 $Y_*(X)$。实际压强估计加回 $2K+|H|$。固定参数下两序列均收敛到同一个极限。这里没有给出可核验的统一起始长度。}
+
+\end{theorem}
+\section{\bi{Removing the finite cutoff}{去掉有限截断}}\label{se157:2}
+\bi{Write $A_j=q(V_j-P)$. The omitted periods have lattice length at least $2m+2-j$, and the compensating period has length $2m$. The Lee--Yang coefficient bound \cite[Lemma 3.1]{IsingLayers} gives}
+{写 $A_j=q(V_j-P)$。窗口外周期长度至少 $2m+2-j$，补偿项长度为 $2m$。由 Lee--Yang 系数界 \cite[引理 3.1]{IsingLayers}，}
+\[
+A_j=U_j+O(l^2X^{2m+2-j}).
+\]
+\bi{Here $2m+2-j\ge7l/3+8$. With $R=Xr$, $r(0,Y)=2Y(1-Y)>0$ and $S=R^2$, the error for sufficiently small fixed $X$ is exponentially small relative to $S^j$, even with fixed polynomial factors. Suppress such terms and set}
+{这里 $2m+2-j\ge7l/3+8$。用 $R=Xr$，$r(0,Y)=2Y(1-Y)>0$，$S=R^2$，对充分小的固定 $X$，此误差相对于 $S^j$ 指数小，允许乘任意固定次数的 $l$。从现在起五个量中的这样的误差不另列出。设}
+\[
+D_b=\det(A_{l+i+j})_{0\le i,j<b},\qquad
+ T_b=\det(A_{l+i+j}-2A_{l+i+j+1}+A_{l+i+j+2})_{0\le i,j<b-1}.
+\]
+\bi{Subtract each preceding row from its successor in reverse order, then do the same with columns. A constant added to every entry changes only the top left of the transformed matrix, whose cofactor is the determinant of second differences. Thus $\det(H_b-t\mathbf1\mathbf1^\top)$ is affine in $t$ with slope $-T_b/q^{b-1}$ and value $D_b/q^b$ at $t=P$. Its root satisfies}
+{由后向前逐行减去前一行，再对列同样处理。原矩阵每项加同一常数时，变换后只改左上角，其余子式就是二阶差分行列式。因此 $\det(H_b-t\mathbf1\mathbf1^\top)$ 关于 $t$ 为仿射函数，斜率为 $-T_b/q^{b-1}$，在 $t=P$ 处取值 $D_b/q^b$。其根满足}
+\begin{equation}\label{hk:ratio}q(\widehat P_b-P)=D_b/T_b.\end{equation}
+\section{\bi{Separate exponentials}{存在分离指数的区域}}\label{se157:3}
+\bi{For $d>0$ put $Z=S/(1-d^2)$, so $0<S<Z<R<1$ for small enough $X$. By \cite[Section 6]{IsingThreshold},}
+{若 $d>0$，置 $Z=S/(1-d^2)$，固定参数下 $0<S<Z<R<1$。由 \cite[\S 6]{IsingThreshold} 得}
+\[
+A_j=R^j+Z^j-\tfrac14S^j+O(S^j j^{-1/2}).
+\]
+\bi{Each exponential $x^j$ gives a rank-one matrix $x^l(1,x,\ldots)^\top(1,x,\ldots)$. Use the first two or three exponentials in the corresponding determinant. Second differences insert factors $(1-x)^2$. The Vandermonde formula gives}
+{每个纯指数 $x^j$ 给秩一矩阵 $x^l(1,x,\ldots)^\top(1,x,\ldots)$。二阶、三阶行列式取前两个、前三个指数，额外的二阶差分分别乘 $(1-x)^2$。由 Vandermonde 行列式得}
+\begin{equation}\label{e157:2}
+\begin{aligned}
+ q(\widehat P_2-P)&\sim Z^l\frac{(R-Z)^2}{(1-R)^2},\\
+ q(\widehat P_3-P)&\sim-\frac14 S^l
+      \frac{(R-S)^2(Z-S)^2}{(1-R)^2(1-Z)^2}.
+ \end{aligned}
+\end{equation}
+\bi{Replacing the smallest exponential column by a remainder costs an extra $l^{-1/2}$ and all other surviving error terms are smaller. The leading denominators are nonzero.}
+{误差项只要替换一个最低阶的指数列就多出 $l^{-1/2}$，其余情况更小。分母均有非零首项。}
+
+
+\section{\bi{The sign from the continuous part}{连续部分决定第二个估计的符号}}\label{se157:4}
+\bi{For $d\le0$ take $c=-1/4$ if $d<0$ and $c=1/4$ at $d=0$. With the regular function $\Xi$ of \cite[Eq.~(3.1)]{IsingThreshold}, define}
+{若 $d\le0$，令 $c=-1/4$ 在 $d<0$ 时，$c=+1/4$ 在 $d=0$ 时。记 $\Xi$ 为\cite[式 (3.1)]{IsingThreshold} 的正则函数。定义}
+\[
+A_*=\frac{1}{2\sqrt\pi}
+ \left.\partial_\delta\log\left(\frac{\Xi(X,Y,\delta)}
+ {\delta^{\mathbf1_{d=0}}}\right)\right|_{\delta=0}.
+\]
+\bi{For small enough $X$, $\operatorname{sgn}A_*=-\operatorname{sgn}c$. For fixed $Y>3/5$, at $X=0$ one has $A_*=w_0/(\sqrt\pi(1-w_0))>0$ with $w_0=3(1-Y)/(2Y)$. Near $3/5$ as $d\to0^-$, the logarithmic derivative contains $-1/d\to+\infty$ with bounded remaining terms. At $d=0$, after removing $\delta$ the derivative equals $-1$ at $X=0$ and remains negative nearby.}
+{对充分小 $X$，有 $\operatorname{sgn} A_*=-\operatorname{sgn} c$。若固定 $Y>3/5$，则在 $X=0$ 有 $A_*=w_0/(\sqrt\pi(1-w_0))>0$，其中 $w_0=3(1-Y)/(2Y)$。靠近 $3/5$ 而 $d<0$ 时，对数导数中的 $-1/d$ 趋向正无穷，其余项有界。$d=0$ 时除去一份 $\delta$ 后，对数导数在 $X=0$ 为 $-1$，故在邻域内严格为负。}
+
+\bi{Write $A_j=R^j+S^j f_j$. At fixed parameters}
+{令 $A_j=R^j+S^j f_j$。固定参数下有}
+\[
+f_j=c+A_* j^{-1/2}+a_1 j^{-3/2}+a_2 j^{-5/2}+O(j^{-7/2}).
+\]
+\bi{Remove the simple zero and branch logarithms and expand the remaining logarithm at $\delta=0$. The term $-\frac12\log\delta$ and a possible $\log\delta$ give $c$. The linear term gives $A_*$ by $-j[w^j]\sqrt{1-w}\sim(2\sqrt{\pi j})^{-1}$ with $w=tr^2$. Even powers give polynomials. Use generalized binomial coefficients and Stirling expansion on odd powers through degree six. The differentiated remainder is $O(|1-w|^{5/2})$, hence contributes $O(j^{-7/2})$ by the slit estimate in \cite[Section 5]{IsingThreshold}. Removing the even factor $1-w/R$ has no effect on the linear term.}
+{为证此式，去掉单点和支点的对数项后，在 $\delta=0$ 展开剩余解析函数的对数。$-\frac12\log\delta$ 及可能的一份 $\log\delta$ 给 $c$，一次项给 $A_*$。后者源于 $-j[w^j]\sqrt{1-w}\sim (2\sqrt{\pi j})^{-1}$，此处 $w=tr^2$。偶次幂只给多项式，奇次逐个用广义二项系数和 Stirling 展开。保留至六次，余项求导后为 $O(|1-w|^{5/2})$，\cite[\S 5]{IsingThreshold} 的两岸积分给 $O(j^{-7/2})$。单点零点对应的 $1-w/R$ 是 $\delta$ 的偶函数，移去它不改变支点处的一次项。}
+
+\bi{It follows that}
+{立刻得到}
+\[
+q(\widehat P_2-P)\sim c S^l\frac{(R-S)^2}{(1-R)^2}=c S^{l+1} .
+\]
+\bi{In $D_3$ subtract $R$ times the preceding row from each row in reverse order and repeat for columns. Put $g_j=S^2 f_{j+2}-2RS f_{j+1}+R^2 f_j$. Only the $S$ family remains in the lower right block, giving}
+{对 $D_3$ 从最后的行与列开始，各减去前一行或前一列的 $R$ 倍。记$g_j=S^2 f_{j+2}-2RS f_{j+1}+R^2 f_j$。余下右下角二阶块只有 $S$ 一族的贡献，于是}
+\[
+D_3=R^l S^{2l+2}(g_lg_{l+2}-g_{l+1}^2)+O(S^{3l}).
+\]
+\bi{The second difference has leading term $\tfrac34(R-S)^2A_*l^{-5/2}$ while the squared first difference is $O(l^{-3})$. Thus the bracket is equivalent to $\tfrac34(R-S)^4 cA_*l^{-5/2}$. Also}
+{由上面的三项展式，二阶差分的首项为 $\tfrac34 (R-S)^2 A_* l^{-5/2}$，一阶差分的平方仅 $O(l^{-3})$。故括号等价于 $\tfrac34(R-S)^4 c A_* l^{-5/2}$。另一方面，}
+\[
+T_3\sim R^l S^l(1-R)^2(1-S)^2(R-S)^2c .
+\]
+\bi{Consequently}
+{最终}
+\begin{equation}\label{e157:3}
+\boxed{\quad q(\widehat P_3-P)\sim
+ \frac{3A_*}{4}\frac{R^2 S^{l+2}}{(1-S)^2}l^{-5/2} .\quad}
+\end{equation}
+\bi{This proves \eqref{e157:1}. At fixed $d\ne0$ the coefficients after extracting exponentials can be differentiated in a complex neighbourhood. For $H>0$, $\partial_H=-2X\partial_X$, and $S'/S,Z'/Z=2/X+O(1)$ at fixed $Y$ with primes denoting $X$ derivatives. Thus the magnetic errors eventually have opposite signs to the corresponding pressure errors. This derivative argument excludes the threshold itself.}
+{由此得到 \eqref{e157:1}。固定在 $d\ne0$ 的一侧时，所有局部渐近展开可在参数小复邻域内对已提出指数的系数求导。正场下 $\partial_H=-2X\partial_X$，$S'/S=2/X+O(1)$、$Z'/Z=2/X+O(1)$，撇表示固定 $Y$ 对 $X$ 微分。故充分长时，磁化误差与对应压强误差符号相反。此处没有沿阈值曲线用切向导数替代热力学磁化。}
+
+\section{\bi{Short lengths}{有限长度核验}}\label{se157:5}
+\bi{Take $l=3$, $m=10$, $X=1/64$. Use each cylinder series through degree 41 and the separate degree-46 open-strip plane series with individual Lee--Yang tails. The entries are approximate. Signs use unrounded rational interval endpoints.}
+{取 $l=3$，$m=10$，$X=1/64$。程序用各圆柱的 41 阶多项式和自己的 Lee–Yang 尾界算两个估计，再用开条带的 46 阶多项式和另一份尾界包围平面值。下面各数为有理包围内的近似显示，符号用未舍入的区间端点核验。}
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ccccc}\toprule
+$Y$&$\widehat P_2-P$&$\widehat P_3-P$&$\widehat M_2-M$&$\widehat M_3-M$\\
+\midrule
+$1/4$&$5.8953\,10^{-20}$&$-7.1310\,10^{-30}$&$-9.4419\,10^{-19}$&$1.7182\,10^{-28}$\\
+$2/3$&$-1.3331\,10^{-21}$&$-2.8951\,10^{-31}$&$2.2274\,10^{-20}$&$6.9810\,10^{-30}$\\
+$9/10$&$-7.0298\,10^{-24}$&$2.1\,10^{-37}$&$1.1011\,10^{-22}$&$-5.0\,10^{-36}$\\\bottomrule\end{tabular}\end{center}
+\bi{The middle row has two errors on the same side. The other two samples bracket the plane value. Thus closeness of two estimates at a short length does not certify an interval without a separate error bound or a quantitative length condition.}
+{中间一行给出同侧误差，排除了把渐近结论直接用作所有短读数的严格夹逼。两端样本的符号均相反。即使两个估计很接近，也仍需独立误差界或定量长度条件。}

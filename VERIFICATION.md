@@ -72,6 +72,8 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | filters | 58 | 15 |
 | profiles | 36 | 11 |
 | quadratic | 28 | 7 |
+| threshold | 32 | 3 |
+| hankel | 46 | 5 |
 
 ## Further checks by paper
 
@@ -429,6 +431,30 @@ python -B scripts/positive_pressure.py 5 1 24 1/2 9/10
 python -B scripts/field_series.py 1/4 1/12
 ~~~
 
+### A moving threshold in cylinder pressure
+
+The local derivative and five-layer Taylor calculation use independent inputs for the linear coefficient. Check the cancellations through fourth order at two lengths, 96 exact comparisons of single-period coefficients and the symbolic displacement of the saddle with SymPy. The last command regenerates both cylinder tables and compares all entries. Finite slopes in the table do not give a radius of validity.
+
+~~~sh
+python -B scripts/edge_slope.py
+python -B scripts/edge_series.py
+python -B scripts/single_diagonal.py
+python -B scripts/tilted_threshold.py
+python -B scripts/period_inputs.py
+~~~
+
+### Hankel estimates and threshold equations
+
+Compare three pairs of pressure and magnetization signs with the plane interval. Check ten finite root intervals, including the absence of denominator zeros on each, and twenty pairs of leading determinant coefficients. The last pressure table uses a single window with L = 9 and q = 144. The finite root intervals do not bound the limiting threshold.
+
+~~~sh
+python -B scripts/edge_bracket.py 3 1/4 1/64 --source data/box41.json --order 41 --places 44
+python -B scripts/edge_bracket.py 3 2/3 1/64 --source data/box41.json --order 41 --places 44
+python -B scripts/edge_bracket.py 3 9/10 1/64 --source data/box41.json --order 41 --places 44
+python -B scripts/pressure_detector.py
+python -B scripts/detector_verify.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -459,6 +485,8 @@ python -B scripts/field_series.py 1/4 1/12
 - [环面矩与圆柱级数](output/pdf/filters-zh.pdf)　检验 22 项，复算两种部分和、不同校准下的区间全宽和四组径向与混合矩区间。
 - [短条带的带权选列](output/pdf/profiles-zh.pdf)　15 项单测。复算指定构型与前缀选列的例子，另用宽八、宽十的两迹法核对区间和五环面的偏差。
 - [非零场的正二次型区间](output/pdf/quadratic-zh.pdf)　复算六组全宽、弱场未通过例、正交多项式的驻点、次数选择及反场符号。
+- [圆柱压强的移动阈值](output/pdf/threshold-zh.pdf)　局部列与五层展开分别求一次系数。复算四阶消极点、96 组单周期系数、鞍点位移和两份圆柱表。
+- [圆柱压强的行列式估计](output/pdf/hankel-zh.pdf)　检查三组短长度符号、十个有限方程根区间和二十组行列式首项。末表共用同一窗口，根区间只针对有限方程。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

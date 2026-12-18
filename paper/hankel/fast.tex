@@ -1,0 +1,116 @@
+\section{\bi{Rational weights for exponential convergence}{指数收敛的有理权重}}\label{se160:1}
+\bi{Keep $X>0$ fixed and sufficiently small. Use $d=d(X,Y)$ as local coordinate with $d=0$ at $Y_*(X)$. Write}
+{固定充分小的实 $X>0$，以 $d=d(X,Y)$ 作阈值附近的局部坐标。把 $Y_*(X)$ 对应到 $d=0$。定义}
+\[
+c_n=4^{-n}\binom{2n}n,\quad \Delta a_n=a_{n+1}-a_n,\quad
+ (z)_j=z(z+1)\cdots(z+j-1),\quad (z)_0=1 .
+\]
+\bi{For $l,k\ge1$ use $E_n$ of Section~\ref{se158:1} to form}
+{对 $l,k\ge1$，用第\ref{se158:1}节中的 $E_n$ 定义}
+\begin{equation}\label{e160:1}
+\boxed{\quad
+ F_{l,k}(Y)=\frac1{k!}\Delta^k
+    \left[\frac{(n+1)_{k-1}}{c_n}(E_n-1/4)\right]_{n=l} .
+ \quad}
+\end{equation}
+\bi{Each $E_n$ uses its own window. Weight $i$ is $(-1)^{k-i}\binom ki\binom{l+i+k-1}{k-1}/(k c_{l+i})$. This requires no $R,S,d$ or plane pressure. Choose $\epsilon>0$ sufficiently small and $k=\lfloor\epsilon l\rfloor$. For some $\gamma>0$ and all large enough $l$,}
+{相邻的 $E_n$ 各用自己的窗口。展开后第 $i$ 个权重为$(-1)^{k-i}\binom ki\binom{l+i+k-1}{k-1}/(k c_{l+i})$。不需要已知 $R,S,d$ 或无限平面压强。取足够小的常数 $\epsilon>0$，令 $k=\lfloor\epsilon l\rfloor$。存在 $\gamma>0$，使所有充分大的 $l$ 均有}
+\begin{equation}\label{e160:2}
+F_{l,k}(Y_*)=O(e^{-\gamma l}),\qquad
+ \partial_dF_{l,k}(Y_*)=1+O(e^{-\gamma l}).
+\end{equation}
+\bi{There is a unique real zero of $F_{l,k}$ in $|d|\le e^{-\gamma l/2}$ and it satisfies}
+{在 $|d|\le e^{-\gamma l/2}$ 内方程 $F_{l,k}(Y)=0$ 有唯一实根，满足}
+\begin{equation}\label{e160:3}
+|Y_{l,k}-Y_*(X)|=O(e^{-\gamma l}).
+\end{equation}
+\bi{We may decrease $\gamma$ first. With $k=\lfloor\sqrt l\rfloor$ the root error is $O(\exp(-c\sqrt l\log l))$. Both choices use maximum width $\lceil5(l+k)/3\rceil+5$.}
+{这里可以先缩小 $\gamma$。若不预选 $\epsilon$，取 $k=\lfloor\sqrt l\rfloor$ 得 $O(\exp(-c\sqrt l\log l))$ 的根误差。在这两种选法下，所用最大宽度均为 $\lceil5(l+k)/3\rceil+5$。}
+
+\section{\bi{The part admitting continuation in length}{复长度上可延拓的部分}}\label{se160:2}
+\bi{Let $T f_n=f_{n+1}$, $R=Xr(X,Y)$ and $S=R^2$. For $n\in[l,l+k]$ and the complex disk $|d|\le c/\sqrt l$, keep the four distinct values $f_n=(U_n-R^n)/S^n$ in the calculation of Section~\ref{se158:1}. Then}
+{记 $T f_n=f_{n+1}$，$R=Xr(X,Y)$，$S=R^2$。对 $n\in[l,l+k]$ 及 $|d|\le c/\sqrt l$ 的复圆盘，按第\ref{se158:1}节展开二阶行列式，保留四个不同的 $f_n=(U_n-R^n)/S^n$。有}
+\begin{equation}\label{e160:4}
+E_n=W(T)f_n+O(e^{-a l}),\qquad
+ W(T)=\frac{(1-RT)^2(1-ST)}{(1-R)^2(1-S)},\qquad W(1)=1 .
+\end{equation}
+\bi{The coefficients of $W$ depend on $X,Y$ only. With $b_n=f_n-Sf_{n+1}$ the numerator cross term is $(1-R)R^{3n+2}(b_n-2R b_{n+1}+R^2 b_{n+2})$. Other terms and denominator corrections give uniformly exponentially small errors as above. The leading denominator is nonzero, so the error is analytic on this disk.}
+{特别地，$W$ 的系数依赖 $X,Y$，不依赖 $n$。计算时令 $b_n=f_n-Sf_{n+1}$。分子中交叉项为 $(1-R)R^{3n+2}(b_n-2R b_{n+1}+R^2 b_{n+2})$，其余项与分母修正同样一致指数小。分母首项非零，故误差在该复圆盘内解析。}
+
+\bi{The logarithmic derivative in \cite[Section 5]{IsingThreshold} gives}
+{对每个 $n$，\cite[\S 5]{IsingThreshold} 的对数导数给}
+\begin{equation}\label{e160:5}
+f_n=C_n(d)-\tfrac14+
+ \int_{a_0}^1 x^n H(x,d)\,\frac{dx}{\pi\sqrt{x(1-x)}}+O(e^{-a l}) .
+\end{equation}
+\bi{Take $a_0<1$ sufficiently close to one. The density factor $H$ is analytic in a fixed complex neighbourhood of $x=1,d=0$. After removing both zeros and the branch power, the remaining logarithmic derivative is $\delta^{-1}$ times an analytic function of $\delta$. The jump across $w>1$ retains only odd powers. It equals $(w-1)^{-1/2}$ times an analytic function of $w-1$. Set $x=1/w$. The outer circle and omitted part are exponentially small. Keeping $C_n(d)$ intact leaves no moving pole in $H$.}
+{这里 $a_0<1$ 充分接近一，$H$ 在 $x=1,d=0$ 的一个固定复邻域解析。事实上把两个零点与分支幂单独提出，余下的对数导数是 $\delta^{-1}$ 乘以 $\delta$ 的解析函数。沿 $w>1$ 的两岸相减时仅保留奇次幂，故差为 $(w-1)^{-1/2}$ 乘 $w-1$ 的解析函数。代 $x=1/w$ 即得此式，外圈与截下的部分都指数小。这里全程保留 $C_n(d)$，因此 $H$ 不含随 $d$ 接近端点的极点。}
+
+\bi{Applying $W(T)$ to \eqref{e160:5} multiplies $H$ by $W(x)$. Continue $C_n$ to complex length by}
+{将 \eqref{e160:4} 的 $W$ 施于 \eqref{e160:5}。它把积分中 $H$ 变为 $W(x)H$。对 $C_n$ 取复长度延拓}
+\[
+c_z=\frac{\Gamma(z+1/2)}{\sqrt\pi\,\Gamma(z+1)},\qquad
+ C_z(d)=\frac{1+2z c_z\int_0^d(1-u^2)^{z-1}du}{2(1-d^2)^z}.
+\]
+\bi{For $|z-l|\le l/2$ and shifts by $0,1,2,3$, $|c_z|\le C/\sqrt l$ and $|1/c_z|\le C\sqrt l$ by the arcsine moment integral and $1/c_z=(z+1/2)\int_0^1 x^z(1-x)^{-1/2}dx$. Since $|d|\le c/\sqrt l$, $C_z(d)$ is uniformly bounded. Up to a uniformly exponentially small discrete error, $E_n-1/4$ thus continues to a bounded analytic function $G(z,d)$ on the length disk. We only continue the expansion.}
+{在 $|z-l|\le l/2$ 及另加 $0,1,2,3$ 的平移上，$|c_z|\le C/\sqrt l$、$|1/c_z|\le C\sqrt l$，分别来自弧正弦矩积分与$1/c_z=(z+1/2)\int_0^1 x^z(1-x)^{-1/2}dx$。因 $|d|\le c/\sqrt l$，这里 $C_z(d)$ 一致有界。故 $E_n-1/4$ 除掉一个一致指数小的离散误差后，在上述复长度圆盘中延拓为有界解析函数 $G(z,d)$。不需要把有限宽圆柱本身定义到复长度。}
+
+\bi{At $d=0$, $C_z=1/2$ and $\partial_d C_z=z c_z$. Since $(z+1)c_{z+1}-z c_z=c_z/2$ and $W(1)=1$,}
+{在 $d=0$ 时 $C_z=1/2$，$\partial_d C_z=z c_z$。由$(z+1)c_{z+1}-z c_z=c_z/2$ 及 $W(1)=1$，得}
+\begin{equation}\label{e160:6}
+\begin{aligned}G(z,0)&=\int_{a_0}^1 x^z H_0(x)d\nu(x),\\\qquad
+ \partial_dG(z,0)&=z c_z+\int_{a_0}^1 x^z H_1(x)d\nu(x)+O(e^{-a' l}),
+ \\ d\nu(x)&=\frac{dx}{\pi\sqrt{x(1-x)}} .\end{aligned}
+\end{equation}
+\bi{The $H_j$ are analytic near one. Replacing full moments $c_{z+i}$ by truncated integrals in the second formula costs an exponentially small amount uniformly on the length disk. Differentiating $W$ on constants gives zero.}
+{两项 $H_j$ 均在一的固定邻域解析。上式第二项中，用全区间的 $c_{z+i}$ 改为截断积分时，少去的区间在复长度圆盘上一致指数小。$W$ 的导数作用于常数的贡献为零。}
+
+
+\section{\bi{Cancelling the first moments}{逐阶消去端点矩}}\label{se160:3}
+\bi{Denote the linear operator on $E_n-1/4$ in \eqref{e160:1} by $\mathcal L_{l,k}$. The full moments are}
+{定义 $\mathcal L_{l,k}$ 为 \eqref{e160:1} 作用在 $E_n-1/4$ 这一序列上的线性算子。全区间上的基矩为}
+\[
+\int_0^1x^n(1-x)^j\,d\nu(x)=c_n\frac{(1/2)_j}{(n+1)_j}.
+\]
+\bi{For $0\le j<k$ multiplication by $(n+1)_{k-1}/c_n$ leaves a polynomial of degree below $k$, killed by $\mathcal L_{l,k}$ acting on the original moments. On $n c_n$ the operator gives one since $n(n+1)_{k-1}$ is monic of degree $k$.}
+{对 $0\le j<k$，乘 $(n+1)_{k-1}/c_n$ 后是次数小于 $k$ 的多项式，故 $\mathcal L_{l,k}$ 全部消去。对 $n c_n$ 则给一，因为 $n(n+1)_{k-1}$ 是首一 $k$ 次多项式。}
+
+\bi{Expand $H_j$ through degree $k-1$ at the endpoint. Take $1-a_0$ less than half the radius. Extending the polynomial terms to the full interval costs at most $C^k e^{-a'l}$ on $|z-l|\le l/2$. The integral of the analytic remainder is bounded there by}
+{将 $H_j$ 在端点展开到 $k-1$ 次。取 $1-a_0$ 小于解析半径的一半。把前 $k$ 项延至全区间所引入的误差，在 $|z-l|\le l/2$ 上至多 $C^k e^{-a' l}$。解析余项的积分在这个复长度圆盘上至多}
+\[
+C^{k+1}\int_{a_0}^1 x^{l/2}(1-x)^k d\nu(x)
+ \le C l^{-1/2}(C_1 k/l)^k .
+\]
+\bi{Bound $x^{l/4}(1-x)^k$ by its maximum and integrate the remaining $x^{l/4}$.}
+{最后一步把 $x^{l/4}(1-x)^k$ 取上界，另一份 $x^{l/4}$ 积分。}
+
+\bi{Discrete errors are amplified by at most $C\sqrt l(C l/k)^k$ by summing absolute weights in \eqref{e160:1}. For an error $J(z)$ analytic in length use instead}
+{这里有两种不同的放大系数。对离散误差，把 \eqref{e160:1} 权重取绝对值和，得上界 $C\sqrt l(C l/k)^k$。对复长度解析的误差 $J(z)$，用}
+\[
+\Delta^k h(l)=\int_{[0,1]^k}h^{(k)}(l+t_1+\cdots+t_k)\,dt_1\cdots dt_k .
+\]
+\bi{For $k\le l/4$ take $h(z)=(z+1)_{k-1}J(z)/c_z$. The Cauchy bound with radius $l/4$ gives}
+{若 $k\le l/4$，用半径 $l/4$ 的 Cauchy 导数界，取 $h(z)=(z+1)_{k-1}J(z)/c_z$，得}
+\begin{equation}\label{e160:7}
+|\mathcal L_{l,k}J|\le C^k l^{-1/2}\sup_{|z-l|\le l/2}|J(z)| .
+\end{equation}
+\bi{This avoids the discrete bound on the analytic Taylor remainder. Combine \eqref{e160:4}--\eqref{e160:7} with a Cauchy derivative bound on a small parameter circle for the discrete errors to get}
+{这一步避免了把离散误差的粗界用于端点展开的余项。综合 \eqref{e160:4}–\eqref{e160:7}，用参数小圆上的 Cauchy 界处理离散误差的一次导数，得到}
+\begin{equation}\label{e160:8}
+|F_{l,k}(Y_*)|+|\partial_dF_{l,k}(Y_*)-1|
+ \le C (C_2 k/l)^k+C l^2 (C_3 l/k)^k e^{-a''l}.
+\end{equation}
+\bi{Constants are taken at fixed $X$, with $a''>0$.}
+{所有常数在先固定的 $X$ 上选取，$a''>0$。}
+
+\section{\bi{Local root and input errors}{局部根和读数误差}}\label{se160:4}
+\bi{By boundedness of $G$, \eqref{e160:7} and the discrete bound, for $|d|\le c/(2\sqrt l)$,}
+{由 $G$ 的有界性、\eqref{e160:7} 及离散尾界，对 $|d|\le c/(2\sqrt l)$ 有}
+\[
+|\partial_d^2 F_{l,k}|\le C\sqrt l C_4^k+C l^2(C_3 l/k)^k e^{-a''l} .
+\]
+\bi{Set $k=\lfloor\epsilon l\rfloor$. Since $\log(1/\epsilon)$ is unbounded but $\epsilon\log(1/\epsilon)\to0$, small enough $\epsilon$ allows $\gamma>2\epsilon\log\max(1,C_4)$ with \eqref{e160:8} of order $O(e^{-\gamma l})$. The first derivative is $1+o(1)$ on $|d|\le e^{-\gamma l/2}$. Opposite endpoint signs, the mean value theorem and $\partial_Y d\ne0$ give \eqref{e160:2} and \eqref{e160:3}. The same estimates at $k=\lfloor\sqrt l\rfloor$ give the stated subexponential rate.}
+{取 $k=\lfloor\epsilon l\rfloor$，令 $\epsilon$ 足够小。由于 $\log(1/\epsilon)$ 无界且 $\epsilon\log(1/\epsilon)\to0$，可取 $\gamma>2\epsilon\log\max(1,C_4)$ 使 \eqref{e160:8} 为 $O(e^{-\gamma l})$。在 $|d|\le e^{-\gamma l/2}$ 内一阶导数因而为 $1+o(1)$。在该实区间两端符号相反，由中值定理及 $\partial_Y d\ne0$ 即得 \eqref{e160:2}、\eqref{e160:3}。同样估计取 $k=\lfloor\sqrt l\rfloor$ 直接给前述次指数结果。}
+
+\bi{If each $E_n$ has absolute error at most $\tau$, the additional error is at most $\tau C\sqrt l(C l/k)^k$. Use high-precision intervals in \eqref{e160:1}. The argument supplies no quantitative bound on the starting length or the threshold error at short lengths.}
+{离散输入若已把每个 $E_n$ 算到绝对误差 $\tau$，额外误差至多 $\tau C\sqrt l(C l/k)^k$。实际应对 \eqref{e160:1} 用高精度区间。上面的 $l$ 下界没有数值化，定理没有提供固定短长度下的阈值误差证书。}

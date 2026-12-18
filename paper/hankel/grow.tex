@@ -1,0 +1,119 @@
+\section{\bi{Increasing the determinant order}{增加行列式阶数}}\label{se159:1}
+\bi{Fix $0<Y<1$, then fix $X>0$ sufficiently small. With $R=Xr(X,Y)$, $S=R^2$, choose integers $l,b$ and set}
+{固定 $0<Y<1$，再固定充分小的 $X>0$，令 $R=Xr(X,Y)$，$S=R^2$。取整数 $l,b$，用}
+\[
+L=l+2b,\qquad m=\lceil 5L/3\rceil+1,\qquad q=L(2m+1-L).
+\]
+\bi{Form $V_j$ as in Section~\ref{se157:1} for $l\le j\le L$ with these $m,q$. Use these same data for $\widehat P_b,\widehat P_{b+1}$ with matrices of the corresponding orders.}
+{在 $j=l,\ldots,L$ 上按第\ref{se157:1}节的式子求 $V_j$，其中用上述 $m,q$。从这同一组数据分别求 $\widehat P_b,\widehat P_{b+1}$。对每阶 $k$ 都取 $k$ 行 $k$ 列的 $H_k=(V_{l+i+j})_{0\le i,j<k}$，用 $\widehat P_k=\det H_k/({\bf1}^\top\operatorname{adj}(H_k){\bf1})$。记 $P=p-2K-|H|$。}
+
+\begin{theorem}
+\bi{There exist $\kappa,C,C_1>0$ such that for all sufficiently large $l$ and $4\le b\le\kappa l$ both denominators are nonzero and}
+{存在 $\kappa>0,C,C_1>0$，使足够大的 $l$ 及 $4\le b\le \kappa l$ 时，两个分母均非零，且}
+\begin{equation}\label{e159:1}
+\boxed{\quad
+ |\widehat P_{b+1}-P|\le\tfrac13|\widehat P_b-P|,\qquad
+ (P-\widehat P_b)(P-2\widehat P_{b+1}+\widehat P_b)\le0.
+ \quad}
+\end{equation}
+\bi{With $a_0=2+\mathbf1_{d>0}$ and $h=b-1-a_0\ge0$,}
+{又有 $a_0=2+\mathbf1_{d>0}$，$h=b-1-a_0\ge0$，满足}
+\begin{equation}\label{e159:2}
+q\,|\widehat P_b-P|\le C S^l (C_1 h/l)^{2h} ,
+\end{equation}
+\bi{where the last factor is one for $h=0$. Taking $b=\lfloor\epsilon l\rfloor$ with sufficiently small fixed $\epsilon>0$ improves the rate per length beyond $S$. Even per maximum width,}
+{其中 $h=0$ 时最后一项取一。故取充分小的固定 $\epsilon>0$、$b=\lfloor\epsilon l\rfloor$，在长度指数上严格优于 $S$。即使按最大圆柱宽度 $m$ 比较，同样得到}
+\begin{equation}\label{e159:3}
+\limsup_{l\to\infty}|\widehat P_b-P|^{1/m}<S^{3/5}.
+\end{equation}
+\end{theorem}
+\bi{Here $S^{3/5}$ is the third-order rate per width in Section~\ref{se157:1}. Without choosing $\epsilon$ one can take $b=\lfloor\sqrt l\rfloor$. Then \eqref{e159:1} eventually holds and \eqref{e159:2} improves on $S^l$ by more than any fixed polynomial factor.}
+{这里 $S^{3/5}$ 是第\ref{se157:1}节三阶估计的渐近每宽度指数。式 \eqref{e159:3} 不作跨算法的最优性主张。若不知参数常数，可取 $b=\lfloor\sqrt l\rfloor$，\eqref{e159:1} 最终仍成立，\eqref{e159:2} 给出超过任何固定多项式因子的改进。}
+
+\section{\bi{A fixed sign near the endpoint}{切口积分给定号密度}}\label{se159:2}
+\bi{For $\delta=\sqrt{1-w}$ remove the simple leading zero, also the second zero when $d>0$, or $\delta$ at $d=0$. Put $c=1/4$ at $d=0$ and $-1/4$ otherwise. The logarithmic derivative gives $0<a,\theta<1$, $\sigma=\pm1$, and a positive integrable density $\mu$ such that}
+{用分支变量 $\delta=\sqrt{1-w}$，在 $d>0$ 时提出第二个零点，$d=0$ 时提出 $\delta$，其余情形只提出单点。由上述对数导数，记 $c=1/4$ 若 $d=0$，其余取 $c=-1/4$。存在 $0<a<1$、$0<\theta<1$、$\sigma=\pm1$ 以及正可积函数 $\mu$，使}
+\begin{equation}\label{e159:4}
+U_n=\sum_{x\in\mathcal A}c_x x^n
+       +\sigma\int_{aS}^{S} x^n\mu(x)\,dx+O((S\theta)^n),
+\end{equation}
+\[
+\mathcal A=\{R,S\}\cup\{S/(1-d^2)\mid d>0\},\quad
+ c_S=c,\qquad c_x=1\ (x>S).
+\]
+\bi{On the whole interval $\mu(x)\asymp(S-x)^{-1/2}$ and we may take $\theta>a$. This representation concerns only the neighbourhood of the spectral endpoint.}
+{$\mu(x)$ 与 $(S-x)^{-1/2}$ 在整个积分区间等价到两个正常数。这里的 $\theta$ 可取严格大于 $a$。式 \eqref{e159:4} 只描述谱端附近的系数表示，不要求全部矩有正测度表示。}
+
+\bi{Subtract the atomic poles from $-w\partial_w\log\mathcal D$. At $d>0$ write $\delta-d=(1-d^2-w)/(\delta+d)$ and remove the numerator. At $d\ne0$ the odd term is controlled by $D=\partial_\delta\log\Xi|_0$ since the removed factors involve only $\delta^2$. For $d=0$ replace $\Xi$ by $\Xi/\delta$. Section~\ref{se157:4} gives $D\ne0$ for $d\le0$. At fixed $Y<3/5$ it tends to $2w_0/(1-w_0)<0$ as $X\to0$. As $d\to0^+$ the term $-1/d$ dominates.}
+{证明如下。先把以上各原子对应的简单极点从 $-w\partial_w\log\mathcal D$ 中减去。对 $d>0$，$\delta-d=(1-d^2-w)/(\delta+d)$，提出前一个因子后余下函数在 $\delta=0$ 解析。对 $d\ne0$，与支点相邻的奇次项由 $\partial_\delta\log\Xi|_0$ 控制，因为所除去的纯零点因子只含 $\delta^2$。对 $d=0$ 则用 $\partial_\delta\log(\Xi/\delta)|_0$。统称该实数为 $D$。在 $d\le0$ 情形，它由第\ref{se157:4}节知非零。在固定 $Y<3/5$，$X\to0$ 时其极限为 $2w_0/(1-w_0)<0$。在 $d\to0^+$ 时 $-1/d$ 主导。所以 $d>0$ 一侧亦非零。}
+
+\bi{Near one the remainder equals $D/(2\sqrt{1-w})$ plus a regular function of $\sqrt{1-w}$. The upper minus lower jump divided by $2\pi i$ is $D/(2\pi\sqrt{w-1})+O(\sqrt{w-1})$. Shorten the slit to $1<w<1/a$ for a fixed sign. In the Cauchy integral put $x=S/w$, $dw/w=-dx/x$ to get \eqref{e159:4}. The outer circle is exponentially small. The window error in $q(V_n-P)$ is uniformly $O((S\theta)^l)$ since $2m+2-n\ge7L/3$ and $X^{7/3}<S$ at small $X$. Increase $\theta$ below one if needed.}
+{余下函数在 $w=1$ 旁为 $D/(2\sqrt{1-w})$ 加关于 $\sqrt{1-w}$ 的正则项。沿 $w>1$ 上岸减下岸并除以 $2\pi i$，得到 $D/(2\pi\sqrt{w-1})+O(\sqrt{w-1})$。缩短切口到 $1<w<1/a$ 使其定号。Cauchy 公式沿两岸积分，代入 $x=S/w$，因 $dw/w=-dx/x$，得到 \eqref{e159:4} 的密度。外圈贡献指数小。截断到 $q(V_n-P)$ 引入的误差也可统一压到 $O((S\theta)^l)$，因为 $2m+2-n\ge7L/3$，且 $X^{7/3}<S$ 对小 $X$ 成立。必要时放大 $\theta$，仍取小于一。}
+
+
+\section{\bi{Controlling orders proportional to length}{允许线性增长的阶数}}\label{se159:3}
+\bi{Let $\mathcal P_k$ consist of real polynomials of degree below $k$. Set}
+{令 $\mathcal P_k$ 为实系数次数小于 $k$ 的多项式空间。设}
+\[
+\|f\|_l^2=\sum_{x\in\mathcal A}|c_x|x^l|f(x)|^2+
+                 \int_{aS}^S x^l |f(x)|^2\mu(x)\,dx.
+\]
+\bi{For $k=b,b+1$ view $M_k=(q(V_{l+i+j}-P))_{0\le i,j<k}$ as a bilinear form in monomial coordinates. It equals the polarization of this norm with the appropriate signs assigned, up to entrywise $O((S\theta)^l)$. Fix $\theta<r_0<r_1<1$. On $I=[r_0 S,r_1 S]$,}
+{令 $M_k=(q(V_{l+i+j}-P))_{0\le i,j<k}$，视为按单项式基给出的双线性型。对 $k=b,b+1$，它等于将上式极化并给原子和连续部分加上相应符号所得的型，另有逐元素 $O((S\theta)^l)$ 的误差。为避免阶数增长放大误差，固定 $\theta<r_0<r_1<1$。在 $I=[r_0 S,r_1 S]$，有}
+\[
+\|f\|_l^2\ge C^{-1}(r_0 S)^l\int_I |f|^2,\qquad
+ \|\operatorname{coeff} f\|_1\le C_2^k\left(\int_I |f|^2\right)^{1/2}.
+\]
+\bi{For the second inequality map $I$ to $[-1,1]$ and expand in Legendre polynomials. Orthogonality bounds the coefficient at degree $j$ by $O(\sqrt{j+1})$ times the integral norm. The three-term recurrence bounds the coefficient one-norm of each shifted polynomial by a constant to the power $j+1$. The bilinear error norm is therefore at most}
+{第二式可将 $I$ 仿射移到 $[-1,1]$，以 Legendre 多项式展开。正交性给第 $j$ 个展开系数至多 $O(\sqrt{j+1})$ 乘该二范数。三项递推说明每个移回的多项式的系数一范数至多常数的 $j+1$ 次幂。故在上述范数中，误差的双线性型范数至多}
+\[
+C\,C_2^{2k}(\theta/r_0)^l .
+\]
+\bi{This decays uniformly exponentially for small fixed $\kappa>0$. A fixed-dimensional eigenvalue bound alone would give no such uniformity.}
+{选固定 $\kappa>0$ 充分小，则该数一致指数衰减。本段只使用一个内部子区间作下界，不能把某个固定维度的最小特征值直接用于所有 $k$。}
+
+\section{\bi{Separating the signed atoms}{分离有限个异号原子}}\label{se159:4}
+\bi{For $k\ge a_0+1$ write $f=f_0+f_1$ with $f_0$ the Lagrange interpolant on $\mathcal A$ and $f_1$ vanishing there. Use the squared direct sum norm}
+{在 $k\ge a_0+1$ 时，将 $f$ 写成在 $\mathcal A$ 上的 Lagrange 插值多项式 $f_0$ 加上 $f_1$，后者在所有原子处消失。给这对分量使用直和范数}
+\[
+\sum_{x\in\mathcal A}|c_x|x^l|f_0(x)|^2+
+           \int_{aS}^S x^l |f_1(x)|^2\mu(x)dx.
+\]
+\bi{A fixed number of distinct nodes bounds $|f_0|$ on the interval by a constant times its maximum at the atoms. Since $\int x^l\mu(x)dx=O(S^l/\sqrt l)$ and the smallest atom is $S$, its continuous norm is at most $O(l^{-1/4})$ times its atomic norm. The triangle inequality compares the direct sum and previous norms within a factor $1+O(l^{-1/4})$ uniformly in $k$.}
+{原子个数固定，各点互异，故 $f_0$ 在区间上至多为常数乘 $\max|f_0(x)|$，右边最大值取于原子。由 $\int x^l\mu(x)dx=O(S^l/\sqrt l)$ 且最小原子为 $S$，$f_0$ 的连续部分范数至多为其原子范数的 $O(l^{-1/4})$ 倍。由三角不等式，直和范数和上节范数的比为 $1+O(l^{-1/4})$，一致于所有这些 $k$。}
+
+\bi{In a direct sum orthonormal basis, using normalized cardinal polynomials on the atoms, $M_k$ is diagonal with the atomic signs and the continuous sign $\sigma$, up to $O(l^{-1/4})$ in operator norm. Cross terms are controlled by Cauchy--Schwarz. The Neumann series gives the same approximation for the inverse, also for mixed signs.}
+{在直和正交归一基中，$M_k$ 因而是原子符号和连续符号 $\sigma$ 组成的对角阵，加上算子范数 $O(l^{-1/4})$ 的改动。交叉项由 Cauchy–Schwarz 控制。由 Neumann 级数其逆同样是该符号阵加 $O(l^{-1/4})$。这一步同时处理了正负权重，未要求原矩阵正定。}
+
+\section{\bi{Evaluation at one}{在一处求值}}\label{se159:5}
+\bi{Let $\Lambda_k$ be the squared norm of evaluation at one on $\{f_1\in\mathcal P_k:f_1|_{\mathcal A}=0\}$. Its reciprocal is the minimum squared integral norm under unit evaluation. On the interpolation space the squared evaluation norm is only $O(S^{-l})$. Testing with}
+{令 $\Lambda_k$ 为在连续子空间 $\{f_1\in\mathcal P_k:f_1|_{\mathcal A}=0\}$ 上的求值泛函 $f_1\mapsto f_1(1)$ 的范数平方。其倒数等于求值为一的最小积分范数平方。原子插值部分的求值泛函范数平方仅 $O(S^{-l})$。而试取}
+\[
+B(x)=\prod_{v\in\mathcal A}\frac{x-v}{1-v}
+\]
+\bi{gives $\Lambda_k\ge C^{-1}\sqrt l S^{-l}$. Let $\mathbf e=(1,\ldots,1)^\top$ denote evaluation in the original monomial coordinates. The inverse bound and comparison give}
+{即得 $\Lambda_k\ge C^{-1}\sqrt l S^{-l}$。记 $\mathbf e=(1,\ldots,1)^\top$ 为原单项式基中的求值向量。由上一节逆矩阵的误差界和求值范数比较，}
+\[
+\mathbf e^\top M_k^{-1}\mathbf e=\sigma\Lambda_k(1+O(l^{-1/4})).
+\]
+\bi{In particular the denominator is nonzero and the rank-one identity \eqref{hk:ratio} gives}
+{特别地分母非零，且由秩一恒等式 \eqref{hk:ratio}}
+\begin{equation}\label{e159:5}
+q(\widehat P_k-P)=\frac{1}{\mathbf e^\top M_k^{-1}\mathbf e}
+ =\frac{\sigma}{\Lambda_k}(1+O(l^{-1/4})).
+\end{equation}
+\bi{Multiply the continuous minimizer by $x$. This preserves evaluation and costs at most $S^2$ in squared norm, so $\Lambda_{k+1}^{-1}\le S^2\Lambda_k^{-1}$. Take the field strong enough for $S^2<1/4$. Equation \eqref{e159:5} gives same-sign errors and \eqref{e159:1} by linear extrapolation.}
+{将连续子空间中的极小多项式乘 $x$，在一处的值不变而积分范数平方至多乘 $S^2$。故 $\Lambda_{k+1}^{-1}\le S^2\Lambda_k^{-1}$。取强场使 $S^2<1/4$，由 \eqref{e159:5} 即得 \eqref{e159:1}，实际上两种估计的误差同号。夹逼的另一端使用线性外推。}
+
+\bi{At $k=b$ test with $B(x)((S-x)/(S-1))^h$ of degree $b-1$ and value one at one. With $y=1-x/S$ use $(1-y)^l\le e^{-ly}$ and $\sup_{y\ge0}e^{-ly}y^{2h}=(2h/(el))^{2h}$ to obtain \eqref{e159:2}. The left side of \eqref{e159:3} is thus at most}
+{最后在 $k=b$ 时试取 $B(x)((S-x)/(S-1))^h$，它的次数为 $b-1$ 且在一处取一。令 $y=1-x/S$。由 $(1-y)^l\le e^{-ly}$ 及$\sup_{y\ge0}e^{-ly} y^{2h}=(2h/(el))^{2h}$，即得 \eqref{e159:2}。于是 \eqref{e159:3} 的左边至多}
+\[
+\exp\left(\frac{3}{5(1+2\epsilon)}
+ [\log S+2\epsilon\log(C_1\epsilon)]\right).
+\]
+\bi{Taking also $C_1\epsilon<S$ makes this strictly less than $S^{3/5}$.}
+{选择 $\epsilon$ 还满足 $C_1\epsilon<S$ 就严格小于 $S^{3/5}$。}
+
+\section{\bi{Scope}{限制}}\label{se159:6}
+\bi{The constants may depend on field and temperature. Uniformity as $d\to0$ is unproved. At $d=0$ we use the separate expansion. There is no explicit starting test at arbitrary finite $l$. The orthonormal basis is used for the proof. Monomial matrices can be severely ill-conditioned, calling for verified high precision or rational intervals and increasing cylinder inputs.}
+{证明中 $a,\theta,r_0,C_2,\kappa$ 可以随场和温度变化，尤其在 $d\to0$ 时没有证明统一性。固定 $d=0$ 本身可用另一份支点展开。未给出对任意有限 $l$ 都可验证的启动条件。正交归一基只在证明中使用，实际单项式矩阵可能严重病态，计算应使用可核验的高精度或有理区间。这条结论仍需随长度增加圆柱输入。}
