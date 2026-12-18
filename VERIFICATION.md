@@ -55,6 +55,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | endpoints | 82 | 17 |
 | directional | 109 | 5 |
 | poles | 118 | 7 |
+| responses | 126 | 13 |
 
 ## Further checks by paper
 
@@ -189,6 +190,24 @@ python -B -m unittest discover -s scripts -p "test_axis*.py"
 python -B -m unittest discover -s scripts -p "test_loop*.py"
 ~~~
 
+### Field responses
+
+Run these commands from the repository root. Three rebuilds write to the ignored build directory and compare bytes with the deposited tables. The remaining checks include signed amplitudes, pole cancellations and count bounds. The unit tests check the hashes of 26 and 24 isotropic coefficients. For a direct comparison using pdftotext, `python -B scripts/check_spin_reference.py <path-to-hep-lat-0204007v1.pdf>` takes a local copy of the paper by Butera and Comi.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_spin*.py"
+python -B scripts/spin_cost.py --lie 11 --build 12 --check
+python -B scripts/spin_physical.py --build 12 --check
+python -B scripts/spin_filter.py
+python -B scripts/spin_refine.py
+python -B scripts/spin_even_check.py
+python -B scripts/resonance_chain.py
+python -B scripts/resonance_check.py
+python -B scripts/resonance_response.py --build 10 --check
+python -B scripts/resonance_gap.py
+python -B scripts/resonance_scale.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -202,6 +221,7 @@ python -B -m unittest discover -s scripts -p "test_loop*.py"
 - [角矩阵和温度展开](output/pdf/endpoints-zh.pdf)　核对有限主元、循环拼接、54 个有理矩形枚举及两次模运算，并独立重建低温表，验证六组插值宽度。
 - [分方向级数](output/pdf/directional-zh.pdf)　核对有理函数、极点和大面积系数，分别检验直接求和及反演找根。
 - [两种展开的最简分母](output/pdf/poles-zh.pdf)　重建八阶及九阶整数表，核对主部、矩形收缩、场区间和两种坐标变换。
+- [磁响应的分圆极点](output/pdf/responses-zh.pdf)　重建环展开与场导数表，核对有符号振幅、首项消失后的次高阶及各向同性已知系数。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

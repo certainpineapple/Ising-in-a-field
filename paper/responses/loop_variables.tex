@@ -1,0 +1,235 @@
+\section{\bi{A loop expansion with the field in the vertex tensor}{将外场移入顶点张量的环展开}}\label{sec:loop-variables}
+\bi{We use the generalized loops of Chertkov and Chernyak
+\cite{ChertkovChernyak} in the polynomial form of Watanabe
+and Fukumizu \cite[Thm.~3]{WatanabeFukumizu}. In the loop
+sections $r,s$ denote the two edge parameters of this expansion. Write $\mathcal L$ for the
+loop correction to distinguish it from the full reduced
+pressure $\Psi=p-K_x-K_y-h$. Take $K_x,K_y,h>0$, using
+spin reversal to treat a negative field.}
+{采用 Chertkov 与 Chernyak 的广义环展开\cite{ChertkovChernyak}，使用 Watanabe 与 Fukumizu 的多项式形式\cite[定理 3]{WatanabeFukumizu}。环展开各节中 $r,s$ 表示环展开的两个边参数。用 $\mathcal L$ 表示环修正，保留 $\Psi=p-K_x-K_y-h$ 表示完整约化压强。取 $K_x,K_y,h>0$，负场由自旋反转处理。}
+
+\begin{proposition}\label{prop:loop-physical}
+\bi{There is a unique $U>0$ solving}
+{下列方程有唯一的正解 $U$}
+\[
+ h_i=\operatorname{arsinh}(e^{-2K_i}\sinh U),\qquad
+ h_x+h_y-U=h .
+\]
+\bi{Put $u=e^{-2U}$, $a=\sqrt u$, $c=a^{-1}-a$, $w=c^2$ and
+$(r_x,r_y)=(r,s)$ with $r_i=(e^{-2h_i}-u)/(1-ue^{-2h_i})$.
+Then $u,r,s\in(0,1)$ and}
+{令 $u=e^{-2U}$、$a=\sqrt u$、$c=a^{-1}-a$、$w=c^2$，并记 $(r_x,r_y)=(r,s)$，其中 $r_i=(e^{-2h_i}-u)/(1-ue^{-2h_i})$。则 $u,r,s\in(0,1)$ 且}
+\begin{equation}\label{eq:loop-physical}
+ \begin{aligned}
+ X&=\frac{(u+r)(u+s)}{u(1+ur)(1+us)},\\
+ Y&=\frac{u(1-r)^2}{(1+ur)(u+r)},\qquad
+ Z=\frac{u(1-s)^2}{(1+us)(u+s)} .
+ \end{aligned}
+\end{equation}
+\bi{The positive-field condition is $1-r-s-(3+w)rs>0$.
+On a torus of $V$ sites take independent variables $\xi_i$
+equal to $-a,1/a$ with probabilities $1/(1+u),u/(1+u)$
+respectively. Then}
+{正场条件为 $1-r-s-(3+w)rs>0$。在 $V$ 个点的环面上取独立变量 $\xi_i$，分别以概率 $1/(1+u),u/(1+u)$ 取 $-a,1/a$。则}
+\begin{align}
+ G&=\mathbb E\prod_{ij\parallel x}(1+r\xi_i\xi_j)
+          \prod_{ij\parallel y}(1+s\xi_i\xi_j),\qquad
+ \mathcal L=\lim_{V\to\infty}V^{-1}\log G,\label{eq:loop-G}\\
+ \Psi&=\log\frac{1+u}{(1+ur)(1+us)}+\mathcal L(r,s,w).
+ \label{eq:loop-pressure}
+\end{align}
+\bi{Every $G$ has nonnegative integer coefficients in
+$r,s,w$ and constant term one. In particular $\mathcal L\ge0$
+at the stated real parameters.}
+{各 $G$ 均为 $r,s,w$ 的非负整系数多项式，常数项为一。特别地，在上述实参数下 $\mathcal L\ge0$。}
+\end{proposition}
+\begin{proof}
+\bi{With $d_i=e^{-2K_i}$ each $h_i$ has derivative
+$d_i\cosh U/\sqrt{1+d_i^2\sinh^2 U}$, strictly increasing
+from $d_i$ to one because $d_i<1$. Thus $h_x+h_y-U$
+is strictly convex, vanishes at zero and tends to infinity.
+Its derivative at any positive level on the positive axis
+is positive. This gives existence and uniqueness. Since
+$0<h_i<U$, the claimed ranges follow. Solving for
+$e^{-2h_i}=(u+r_i)/(1+ur_i)$ and using
+$d_i=\sinh h_i/\sinh U$ gives \eqref{eq:loop-physical}.
+Subtracting the numerator of $X$ from its denominator yields
+$u(1-u)(1-r-s-(3+w)rs)$.}
+{记 $d_i=e^{-2K_i}$，则 $h_i$ 的导数为 $d_i\cosh U/\sqrt{1+d_i^2\sinh^2 U}$，因 $d_i<1$ 而从 $d_i$ 严格递增至一。因此 $h_x+h_y-U$ 严格凸，在零点为零且趋于无穷。在正半轴取正值时其导数为正。这给出存在唯一性。由 $0<h_i<U$ 得所述参数范围。解得 $e^{-2h_i}=(u+r_i)/(1+ur_i)$，再用 $d_i=\sinh h_i/\sinh U$ 即得式\eqref{eq:loop-physical}。$X$ 的分母减分子等于 $u(1-u)(1-r-s-(3+w)rs)$。}
+
+\bi{Identify $-a$ with the plus spin. The three edge weights
+for $++,+-,--$ are $1+ur_i,1-r_i,1+r_i/u$.
+After dividing by the first, put
+$\sqrt{(1+r_i/u)/(1+ur_i)}$ at each negative endpoint.
+The remaining factor on a mixed edge is $d_i$. Each site
+meets two edges of each direction. Multiplying these endpoint
+weights together with the probability ratio $u$ gives $X$.
+The all-plus term is $[(1+ur)(1+us)/(1+u)]^V$. Thus the
+finite partition functions agree after multiplication by
+the explicit factor, proving the limit and
+\eqref{eq:loop-pressure}. The resulting $r,s$ are auxiliary
+parameters and do not represent measured spin correlations.}
+{将 $-a$ 对应于正自旋。$++,+-,--$ 三种边权为 $1+ur_i,1-r_i,1+r_i/u$。除以第一种后，在每个负端点放置 $\sqrt{(1+r_i/u)/(1+ur_i)}$，异号边余下的因子为 $d_i$。每点在每方向上有两条边。端点因子与概率比 $u$ 相乘正好给出 $X$。全正项为 $[(1+ur)(1+us)/(1+u)]^V$。因此有限配分函数相差所示显式因子，得到极限及式\eqref{eq:loop-pressure}。这里的 $r,s$ 是辅助参数，不代表实测自旋关联。}
+
+\bi{Finally $\mathbb E\xi=0$, $\xi^2=1+c\xi$. Expanding
+the selected edges gives vertex weights $1,0,1,c,1+w$
+at degrees zero through four. A surviving graph has no
+degree-one vertex and an even number of degree-three
+vertices by the degree sum. This proves the polynomial
+claim including the empty graph.}
+{最后，$\mathbb E\xi=0$、$\xi^2=1+c\xi$。按所选边展开，顶点度从零到四的权为 $1,0,1,c,1+w$。保留的图无度一顶点，由度数和知度三顶点个数为偶数。加上空图即得多项式结论。}
+\end{proof}
+
+\subsection{\bi{A finite height for each field power}{每个场幂次所需的有限高度}}
+\bi{At the origin in $(r,s)$ define the coefficients of
+$\mathcal L$ using the log of the edge polynomial. To justify
+stabilization, mark all edges separately. If the union of
+marked edges is disconnected, setting other edge variables
+to zero factors $G$ over the components and removes the mixed
+log coefficient. At fixed total degree every surviving support
+therefore has bounded diameter. On sufficiently large tori it
+lifts to a planar support and has one translation per site.
+Open rectangles give the same limiting coefficients since
+only a boundary fraction of translations is lost. Moreover,
+$b[s^b]\log G$ has integer coefficients by dividing
+$s\partial_sG$ by $G$. Grouping by the smallest containing
+rectangle preserves integrality, either using marked monomials
+or taking second differences of the box logarithms. Thus
+$b[s^b]\mathcal L$ has integer coefficients in $r,w$.}
+{在 $(r,s)$ 原点用边多项式的对数定义 $\mathcal L$ 的系数。为证明稳定性，分别标记每条边。若所标边的并不连通，将其他边变量置零后，$G$ 按分量分解，混合对数系数消失。因此固定总次数时，所剩支撑的直径有界。在足够大的环面上它可提升到平面支撑，每点有一次平移。开边矩形只损失边界附近的平移，给出相同的极限系数。此外用 $s\partial_sG$ 除以 $G$ 可知 $b[s^b]\log G$ 有整系数。按最小外接矩形归类，直接用带标记的单项式或对盒对数作尺寸二阶差分都保持整性。因此 $b[s^b]\mathcal L$ 关于 $r,w$ 有整系数。}
+
+\bi{These formal coefficients give an analytic germ. For
+$|w|\le W$ let $M=2+W$ bound the vertex factors, and put
+$\epsilon=\max(|r|,|s|)$. In a vertex set $B$ write $G_B$
+for the polynomial on its induced graph. In
+$G_B/G_{B\setminus\{v\}}$ the empty choice at $v$ gives one.
+A connected component through $v$ with $n\ge1$ edges and
+vertex set $A$ contributes its weight times
+$G_{B\setminus A}/G_{B\setminus\{v\}}$. There are at most
+$4^{2n}$ choices, by doubling every edge and tracing an
+Euler tour from $v$. Since $|A|\le n+1$, induction on $|B|$
+bounds each ratio's distance from one by}
+{这些形式系数给出一个解析函数芽。取 $|w|\le W$，以 $M=2+W$ 控制各顶点因子，记 $\epsilon=\max(|r|,|s|)$。用 $G_B$ 表示顶点集 $B$ 的诱导子图上的多项式。在 $G_B/G_{B\setminus\{v\}}$ 中，$v$ 处不选边给出一。经过 $v$、有 $n\ge1$ 条边、顶点集为 $A$ 的连通分量，贡献其权乘 $G_{B\setminus A}/G_{B\setminus\{v\}}$。将边加倍，从 $v$ 出发沿欧拉回路遍历，可知选择至多 $4^{2n}$ 种。由于 $|A|\le n+1$，对 $|B|$ 归纳，每个单点比值与一的距离至多为}
+\[
+ \sum_{n\ge1}16^n\epsilon^n M^{n+1} 2^n \le 1/2
+\]
+\bi{for sufficiently small $\epsilon$. The $2^n$ follows
+by deleting the other vertices of $A$ one at a time using
+the induction hypothesis. Summing the logs of these ratios
+gives a locally uniform bound per site. Cauchy estimates and
+the stabilized coefficients give local uniform convergence
+on a smaller polydisk.}
+{其中取 $\epsilon$ 充分小。逐点删除 $A$ 中其余顶点并用归纳假设即得 $2^n$。这些比值的对数相加给出每点对数的局部一致界。由柯西估计及系数稳定性，在较小的多圆盘上局部一致收敛。}
+
+\bi{Use a strip of $m$ rows. A state $A$ is the subset of
+rows carrying selected horizontal edges at a cut. With $C_i$
+acting in bit $i$, put}
+{用高 $m$ 的条带，状态 $A$ 为切口处选中横边的行集。以 $C_i$ 作用于第 $i$ 位，置}
+\begin{equation}\label{eq:loop-transfer}
+ C=\begin{pmatrix}0&1\\1&c\end{pmatrix},\quad
+ D_{AA}=r^{|A|},\quad
+ V_m=\prod_{i=1}^{m-1}(I+s C_i C_{i+1}),\quad T_m=D V_m .
+\end{equation}
+\bi{Here $D$ is diagonal. In the orthonormal basis $1,\xi$,
+multiplication by $\xi$ has matrix $C$. In particular the
+entry between incoming and outgoing bits $i,j\in\{0,1\}$
+at an incidence of $k$ chosen vertical edges is
+$(C^k)_{ij}=\mathbb E\xi^{i+j+k}$. Contracting the bits
+therefore gives $(T_m^L)_{\varnothing,\varnothing}$ for
+an open $m$ by $L$ rectangle. These polynomial identities
+extend to formal $c$. Let $\lambda_m$ be the branch from one
+at $s=0$, and put $\lambda_0=1$.}
+{其中 $D$ 为对角矩阵。在正交归一基 $1,\xi$ 中，乘以 $\xi$ 的矩阵为 $C$。特别地，若有 $k$ 条选中的竖边入射，输入输出位 $i,j\in\{0,1\}$ 对应的元为 $(C^k)_{ij}=\mathbb E\xi^{i+j+k}$。因此收缩各位即得开边 $m$ 行 $L$ 列矩形的 $(T_m^L)_{\varnothing,\varnothing}$。这些多项式恒等式可延拓至形式变量 $c$。记 $\lambda_m$ 为 $s=0$ 处从一出发的分支，置 $\lambda_0=1$。}
+
+\begin{theorem}\label{thm:loop-height}
+\bi{For $F_b(r,w)=[s^b]\mathcal L$ one has}
+{对 $F_b(r,w)=[s^b]\mathcal L$，有}
+\begin{equation}\label{eq:loop-support}
+ [r^l s^b w^j]\mathcal L\ne0
+   \quad\Longrightarrow\quad 0\le j\le\min(l,b)-2 .
+\end{equation}
+\bi{For $b\ge2$, $0\le j\le b-2$ and $d=b-j$,}
+{对 $b\ge2$、$0\le j\le b-2$ 和 $d=b-j$，}
+\begin{align}
+ [w^j] F_b&=[s^b w^j]\log(\lambda_d/\lambda_{d-1}),
+    \qquad F_b=[s^b]\log(\lambda_b/\lambda_{b-1}),
+     \label{eq:loop-height}\\
+ [w^{b-2}]F_b&=\left(\frac{r^2}{1-r^2}\right)^{b-1}.
+     \label{eq:loop-top}
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{Expand each matrix $C$ separately. It flips a bit or
+stays on an occupied bit at cost $c$. The $b$ vertical edges
+use $2b$ factors, of which $2j$ stay and $2(b-j)$ flip.
+Every used row starts and ends vacant and needs at least two
+flips. This count adds over products in a log coefficient.
+The support is connected, hence occupies consecutive rows.
+At least two rows must be used since no nonempty finite
+horizontal graph avoids degree one. Interchange the axes
+for the second bound in \eqref{eq:loop-support}.}
+{逐个展开矩阵 $C$。它可翻转一位或在占用位上以权 $c$ 停留。$b$ 条竖边共用 $2b$ 个因子，其中 $2j$ 个停留、$2(b-j)$ 个翻转。各用过的行从空位出发并回到空位，至少要两次翻转。对数系数的乘积中该计数相加。支撑连通，故所用行连续。至少要用两行，因为非空有限横边图必有度一顶点。交换坐标轴即得式\eqref{eq:loop-support}的另一方向限制。}
+
+\bi{For $|r|<1$ near $s=0$, the eigenvalue issuing from one
+is simple. Its spectral projection has vacuum entry one at zero.
+The remaining spectrum lies in a uniformly smaller disk on a
+small neighborhood. A contour around that spectrum bounds
+the remainder exponentially in the length. Thus the limiting logarithm
+per column is $\log\lambda_m$, locally uniformly. At fixed
+$r,s$ degrees, a shape of height $h'$ has $(m-h'+1)_+$
+vertical placements. Differencing at any $m\ge b-j$ leaves
+one per shape in the $w^j$ term. This proves
+\eqref{eq:loop-height} and the coefficientwise limit
+$m^{-1}[s^b]\log\lambda_m\to F_b$. The eigenvalue equation
+at a simple root gives rational coefficients by successive
+division, hence these equalities hold as rational identities.}
+{对 $|r|<1$、$s$ 近零，从一出发的特征值单重且谱投影的真空元在零点为一。取小邻域，其余谱在严格较小的圆盘内，用围道积分使余项随长度指数衰减，故每列对数局部一致趋于 $\log\lambda_m$。固定 $r,s$ 次数，高 $h'$ 的形状有 $(m-h'+1)_+$ 个竖向位置。在任意 $m\ge b-j$ 处对高度作差后，$w^j$ 项中的每类只留一个。故得式\eqref{eq:loop-height}及逐系数极限 $m^{-1}[s^b]\log\lambda_m\to F_b$。在单根处逐阶解特征方程只需有理运算，所以这些等式也是有理恒等式。}
+
+\bi{At the highest power only four flips are available.
+Two nonempty factors would require at least eight. Exactly
+two rows are used. The first selected vertical edge creates
+both bits and the last removes them, leaving only $w$ stays
+at the other selected vertical edges. Each of the $b-1$
+horizontal distances independently contributes
+$\sum_{h'\ge1} r^{2h'}$. This proves \eqref{eq:loop-top}.
+For $w=0$ every degree is even. Every line between adjacent
+rows meets an even number of chosen edges by the degree
+sum on one side, so $b$ is even in every nonzero term.
+In particular $F_2=r^2/(1-r^2)$ and
+$F_3=wr^4/(1-r^2)^2$.}
+{在最高幂次只有四次翻转。两个非空因子就至少要八次。因此恰用两行，首条入选竖边产生两位，末条删除两位，其余所选竖边只以权 $w$ 停留。$b-1$ 个水平距离各自独立贡献 $\sum_{h'\ge1} r^{2h'}$，得式\eqref{eq:loop-top}。$w=0$ 时顶点度全为偶数。对任意相邻行间的切线，将一侧的顶点度求和可知穿线的入选边数为偶数，故非零项的 $b$ 必为偶数。特别地 $F_2=r^2/(1-r^2)$、$F_3=wr^4/(1-r^2)^2$。}
+\end{proof}
+
+\begin{corollary}\label{cor:loop-fixed-height}
+\bi{Use local parameters $\sigma=1/w$, $t=sw$. As a formal
+series the fixed-height expansion is}
+{本节局部记 $\sigma=1/w$、$t=sw$。按固定高度重排，作为形式级数有}
+\begin{equation}\label{eq:loop-fixed-height}
+ \mathcal L(r,t\sigma,1/\sigma)
+ =\sum_{d\ge2}\sigma^d A_d(r,t),\qquad
+ A_d(r,t)=\sum_{n\ge d}t^n [w^{n-d}] F_n .
+\end{equation}
+\bi{Each $A_d$ is rational in $r,t$. In particular
+$A_2=r^2t^2/(1-r^2(1+t))$.}
+{每个 $A_d$ 均为 $r,t$ 的有理函数。特别地 $A_2=r^2t^2/(1-r^2(1+t))$。}
+\end{corollary}
+\begin{proof}
+\bi{The support bound makes each term well defined. Use
+\eqref{eq:loop-height} at the same two heights $d,d-1$
+for all $n$. In \eqref{eq:loop-transfer} replace
+$s C_i C_{i+1}$ by $t B_i B_{i+1}$ with}
+{支撑界保证了每项有定义。对所有 $n$ 均用式\eqref{eq:loop-height}中同样的两个高度 $d,d-1$。在式\eqref{eq:loop-transfer}中把 $s C_i C_{i+1}$ 换成 $t B_i B_{i+1}$，其中}
+\[
+ B=\begin{pmatrix}0&\sqrt{\sigma}\\\sqrt{\sigma}&1\end{pmatrix}.
+\]
+\bi{At $\sigma=0$ the transfer is diagonal with entries
+$r^{|A|}(1+t)^{|A|-\#\mathrm{runs}(A)}$, so the vacuum
+is simple over $\mathbb Q(r,t)$. Its expansion is even in
+$\sqrt{\sigma}$ by conjugation with $(-1)^{|A|}$ on states.
+Expanding at this simple root gives the claimed rationality.
+The two expansions commute at the formal origin in
+$(t,\sqrt{\sigma})$ since the root is already simple there.
+Summing the geometric series from \eqref{eq:loop-top}
+gives $A_2$.}
+{在 $\sigma=0$ 处，转移矩阵为对角阵，对角元为 $r^{|A|}(1+t)^{|A|-\#\mathrm{runs}(A)}$，故真空在 $\mathbb Q(r,t)$ 上为单根。对各状态以 $(-1)^{|A|}$ 作对角共轭可知真空分支关于 $\sqrt{\sigma}$ 为偶函数。在单根处展开即得有理性。由于在 $(t,\sqrt{\sigma})$ 的形式原点处根已为单重，两种展开次序可交换。对式\eqref{eq:loop-top}给出的几何级数求和即得 $A_2$。}
+\end{proof}

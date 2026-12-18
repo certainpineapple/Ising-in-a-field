@@ -1,0 +1,107 @@
+\section{\bi{Joint relations between two field responses}{两种场响应的联合关系}}\label{sec:spin-independence}
+
+\bi{Let $\mathcal K$ consist of the Laurent series
+$\sum_{b\ge b_0} f_b(r)s^b$ in $\C(r)((s))$ for which
+the poles of all $f_b$ lie in one finite subset of the
+Riemann sphere. The set may depend on the series.
+This is a differential field for $D_r=r\partial_r$ and
+$D_s=s\partial_s$. Sums, products and derivatives use
+only the old poles. The inverse recursion may add only
+the zeros of the first nonzero coefficient. Thus $\mathcal K$
+contains $\C(r,s)$ and, by Theorem~\ref{thm:spin-selection}
+at $j=0$, the zero-field loop correction
+$\mathcal L(r,s,0)$. Set $\chi_{2j}=(2j)!B_j$.}
+{令 $\mathcal K$ 由 $\C(r)((s))$ 中的 Laurent 级数 $\sum_{b\ge b_0} f_b(r)s^b$ 组成，要求所有 $f_b$ 的极点落在黎曼球面的同一个有限子集内。该集合可随级数改变。这是关于 $D_r=r\partial_r$、$D_s=s\partial_s$ 的微分域。和、积及导数只用原有极点，求逆递推最多再引入首个非零系数的零点。因此 $\mathcal K$ 包含 $\C(r,s)$，并由定理\ref{thm:spin-selection}在 $j=0$ 时的结论包含零场环修正 $\mathcal L(r,s,0)$。记 $\chi_{2j}=(2j)!B_j$。}
+
+\begin{theorem}\label{thm:spin-independence}
+\bi{For independent $r,s$ on the zero-field high-temperature
+branch the family}
+{在零场高温支上，取 $r,s$ 相互独立，则函数族}
+\[
+ \{D_r^aD_s^i\chi_{2j}\mid a,i\ge0,\ j=1,2\}
+\]
+\bi{is algebraically independent over $\mathcal K$.
+After taking the derivatives, fixing a transcendental real
+$r_0\in(0,1)$ leaves the family algebraically independent
+over $\C(s)$. The corresponding statement holds with the
+axes exchanged. Ordinary derivatives can replace the Euler
+derivatives.}
+{在 $\mathcal K$ 上代数独立。先求导再固定超越实数 $r_0\in(0,1)$，所得函数族仍在 $\C(s)$ 上代数独立。换轴后的相应命题也成立。Euler 导数可换为普通偏导数。}
+\end{theorem}
+
+\begin{proof}
+\bi{We give the linearization argument for this coefficient field. For a series $A$ with
+coefficients $A_b\in\C(r)$, suppose one has a nonzero
+polynomial relation $P$ in finitely many $D_r^aD_s^i A$.
+Allow Laurent series coefficients in a subring of
+$\C(r)((s))$ containing $\mathcal K$. Choose a relation
+of least total degree in these variables, and multiply
+by a power of $s$ so the coefficients have no negative
+powers. At least one formal partial derivative of $P$
+is nonzero, and every such derivative is nonzero upon
+substitution by minimality. Let $l$ be their smallest
+order in $s$. Write $P_{ai}$ for these evaluated partials,
+including the zero ones, and $U=\sum_{d<b}A_ds^d$.
+For $b>l$ the coefficient at $b+l$ gives}
+{下面给出适用于这个系数域的线性化论证。设级数 $A$ 的系数 $A_b\in\C(r)$，若有限多个 $D_r^aD_s^i A$ 之间有非零多项式关系 $P$，允许其系数在包含 $\mathcal K$ 的 $\C(r)((s))$ 子环内。取关于这些变量总次数最小的关系，再乘 $s$ 的幂使系数无负次。至少一个形式偏导非零，由最小性，任一非零形式偏导在代入后也非零。取它们的最低 $s$ 阶为 $l$。以 $P_{ai}$ 表示代入后的偏导，包括零项，令 $U=\sum_{d<b}A_ds^d$。当 $b>l$ 时取 $b+l$ 次系数得到}
+\begin{equation}\label{eq:spin-linear}
+ \sum_a Q_a(b,r) D_r^a A_b=-[s^{b+l}]P(U),\qquad
+ Q_a(b,r)=\sum_i b^i [s^l]P_{ai}.
+\end{equation}
+\bi{Here $P(U)$ substitutes the truncation and all its
+derivatives. Two tails have order at least $2b$, and
+the linear terms see the same derivatives of $P$ through
+$l$ with the truncated or full series. At least one
+$Q_a$ is a nonzero polynomial in $b$. After multiplying
+by a common polynomial in $r$, the coefficients on the
+left have bounded degree in $r$ independently of $b$.}
+{$P(U)$ 表示连同导数一起代入截断。两段尾项相乘至少为 $2b$ 阶，线性项用到的 $P$ 的偏导至 $l$ 阶在截断前后相同。至少一个 $Q_a$ 是关于 $b$ 的非零多项式。乘一个关于 $r$ 的公分母后，左侧各乘子的 $r$ 次数有与 $b$ 无关的上界。}
+
+\bi{First take $A=\chi_2$ and coefficients in $\mathcal K$.
+Use large odd primes $q$ and $b=(q^2-1)/2$. At each
+primitive root all earlier coefficients are regular
+by Theorem~\ref{thm:spin-odd}. The finitely many Laurent
+series in $P$ avoid all these roots for sufficiently large
+$q$, hence the right side is regular there. The largest
+$a$ with nonzero $Q_a$ gives a derivative of pole order
+$a+1$ at each such root because $A_b$ has a simple pole
+and the root is nonzero. Its multiplier must therefore
+vanish at $q-1$ distinct points. The fixed degree bound
+forces identical vanishing in $r$ for infinitely many $b$,
+a contradiction.}
+{先取 $A=\chi_2$，系数在 $\mathcal K$ 中。取充分大的奇素数 $q$ 和 $b=(q^2-1)/2$。由定理\ref{thm:spin-odd}，在每个本原根处所有较早系数正则。对充分大的 $q$，$P$ 中有限多个 Laurent 级数的系数极点避开这些根，故右侧在这些根处正则。取 $Q_a$ 非零的最大 $a$，因 $A_b$ 有简单极点且这些根非零，相应导数在各根都有 $a+1$ 阶极点。其乘子必须在 $q-1$ 个不同点消失。由固定次数界，它对无穷多个 $b$ 关于 $r$ 恒为零，矛盾。}
+
+\bi{Now use $A=\chi_4$ and the ring of polynomials in
+the derivatives of $\chi_2$ over $\mathcal K$. The previous
+step ensures a nonzero joint relation stays a nonzero
+polynomial in the second family. No division by the first
+family is needed. Take $q=4h$ through powers of two and
+$b=4h(h+1)-2$. Every coefficient at every order of each
+derivative of $\chi_2$ is regular at all primitive roots
+by Theorem~\ref{thm:spin-odd}. Theorem~\ref{thm:spin-even}
+gives a first simple pole of $A_b$ at all $q/2$ of them.
+The same argument with \eqref{eq:spin-linear} yields
+the contradiction for the joint family.}
+{再取 $A=\chi_4$，系数环为 $\mathcal K$ 上关于 $\chi_2$ 各导数的多项式环。上一步保证非零联合关系代入第一族后仍为第二族的非零多项式。无需对第一族求逆。令 $q=4h$ 沿二的幂增长，取 $b=4h(h+1)-2$。定理\ref{thm:spin-odd}保证 $\chi_2$ 各导数的所有阶系数均在这些本原根处正则。由定理\ref{thm:spin-even}，$A_b$ 在全部 $q/2$ 个根处首次出现简单极点。对式\eqref{eq:spin-linear}重复上述论证即得联合情形的矛盾。}
+
+\bi{Finally a putative specialized relation over $\C(s)$
+gives, after clearing denominators, a finite linear
+dependence among distinct products of derivative monomials
+and powers of $s$. Before specialization their coefficient
+columns have entries in $\mathbb Q(r)$ by the strip
+recursion. A full column rank minor exists, since otherwise
+the finite-dimensional row span over $\mathbb Q(r)$ would
+have a nonzero annihilator, contradicting independence
+over $\mathcal K$. A nonzero rational minor can neither
+vanish nor have a pole at $r_0$. Exchange axes for the
+other case. The two derivative conventions are related
+by invertible triangular matrices with diagonal powers
+of $r,s$, still invertible after this specialization.}
+{最后，假设特化后存在 $\C(s)$ 上的关系。清分母后，将导数单项式和 $s$ 幂相乘，得到有限个不同乘积之间的线性相关性。特化前由条带递推知其系数列的元素属于 $\mathbb Q(r)$。必存在满列秩子式，否则 $\mathbb Q(r)$ 上有限维的行空间存在非零零化向量，与 $\mathcal K$ 上的独立性矛盾。非零有理函数子式在 $r_0$ 既不为零也无极点。换轴得另一情形。两种导数约定由对角元为 $r,s$ 幂的可逆三角矩阵相连，在该特化后仍可逆。}
+\end{proof}
+
+\bi{The specialization does not set $r=s$. The question
+about a differential equation for the isotropic
+susceptibility discussed in \cite{GJMP} is outside
+this argument.}
+{上述特化没有令 $r=s$。文献\cite{GJMP}讨论的各向同性磁化率的微分方程问题不在本论证的范围内。}

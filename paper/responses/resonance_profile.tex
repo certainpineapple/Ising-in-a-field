@@ -1,0 +1,183 @@
+\section{\bi{The positions and multiplicities of the shortest transitions}{最短跃迁的位置与逐键次数}}\label{sec:resonance-profile}
+
+\bi{We now keep every vertical edge and every site field
+separate. This retains information lost by specializing
+to constant field before the expansion. Fix $q\ge3$
+and a primitive $q$th root $\rho$. On $q$ rows put}
+{现在分别保留每条竖边和每个格点的场，以便追踪展开前就取均匀场会丢失的信息。固定 $q\ge3$ 和本原 $q$ 次单位根 $\rho$。在 $q$ 行上置}
+\begin{equation}\label{eq:resonance-strip}
+ V=\sum_{i=1}^{q-1}(\atanh s_i)X_i X_{i+1}
+          +\sum_{i=1}^q H_i X_i,\qquad S=e^{V/2}r^N e^{V/2}.
+\end{equation}
+\bi{Take the orthogonal transformation as in
+Lemma~\ref{lem:spin-diagonal}, with a skew logarithm
+supported off the blocks of $N\bmod q$. Denote its
+matrix by $O$, the transformed matrix by $S'=O^\top S O$
+and its entry with full row and empty column by
+$\mathcal U=S'_{F0}$. This construction applies with
+all $s_i,H_i$ as small parameters, since the derivative
+in the skew logarithm at the origin is unchanged. In
+particular $O=I$ when all of them vanish. Put}
+{采用引理\ref{lem:spin-diagonal}中的正交变换，反对称对数只支撑在 $N\bmod q$ 所分各块之外。记变换为 $O$，变换后的矩阵为 $S'=O^\top S O$，全占据行、真空列条目为 $\mathcal U=S'_{F0}$。把全部 $s_i,H_i$ 作为小参数，原点处关于反对称对数的导数不变，故这一构造仍适用。特别地，所有这些变量为零时 $O=I$。置}
+\[
+ 1\le\ell\le q-2,\quad \ell\equiv q\pmod2,\quad
+ L=(q+\ell-2)/2=h\ell+z,\qquad 0\le z<\ell .
+\]
+\bi{Take a distinct ordering $(h_1,\ldots,h_\ell)$ of
+$z$ copies of $h+1$ and $\ell-z$ copies of $h$. Define}
+{将 $z$ 个 $h+1$ 和 $\ell-z$ 个 $h$ 排为 $(h_1,\ldots,h_\ell)$，相同排列只计一次。定义}
+\begin{equation}\label{eq:resonance-parts}
+ d_i=2h_i-1,\qquad a_i=1+\sum_{j<i}d_j,\qquad
+ b_i=q-a_i-d_i,\qquad x_i=a_i+h_i .
+\end{equation}
+\bi{Thus $a_1=b_\ell=1$ and $\sum d_i=q-2$. Define the
+bond vector $J$ of length $q-1$ by starting with a single
+one, then for each $k=h_i$ in order appending}
+{于是 $a_1=b_\ell=1$ 且 $\sum d_i=q-2$。定义长度为 $q-1$ 的键向量 $J$，从一个一开始，对每个 $k=h_i$ 依次接上}
+\[
+ (2,3,\ldots,k,\ k,k-1,\ldots,1).
+\]
+\bi{The increasing list is empty at $k=1$. In particular
+$J_{a_i}=J_{a_i+d_i}=1$. The appended sum is $k(k+1)-1$,
+so $\sum J_j=P(q,\ell)$. For $q=11,\ell=3$ the insertion
+rows are $3,6,9$ and $J=(1,2,2,1,2,2,1,2,2,1)$.}
+{当 $k=1$ 时上升部分为空。特别地 $J_{a_i}=J_{a_i+d_i}=1$。每段接上的和为 $k(k+1)-1$，故 $\sum J_j=P(q,\ell)$。例如 $q=11,\ell=3$ 时插入行为 $3,6,9$，且 $J=(1,2,2,1,2,2,1,2,2,1)$。}
+
+\begin{theorem}\label{thm:resonance-profile}
+\bi{As identities for $r$ near $\rho$, terms of field
+degree $\ell$ in $\mathcal U$ vanish below total bond
+degree $P(q,\ell)$. At that degree the only possible
+monomials are}
+{对 $\rho$ 附近的 $r$，$\mathcal U$ 的场次数 $\ell$ 项在总键次数 $P(q,\ell)$ 以下恒为零。在该次数上只可能出现以下单项式}
+\begin{equation}\label{eq:resonance-monomial}
+ \prod_{i=1}^{\ell} H_{x_i}\prod_{j=1}^{q-1}s_j^{J_j}.
+\end{equation}
+\bi{The insertion rows uniquely determine the ordering.
+When $s_i=s$, $H_i=H$, write $R_\ell^{\rm phys}$ for
+$[s^{P(q,\ell)}H^\ell]\mathcal U$ at $r=\rho$. The
+amplitude in \eqref{eq:spin-amplitude} satisfies}
+{插入行唯一确定排列。令 $s_i=s$、$H_i=H$，以 $R_\ell^{\rm phys}$ 表示在 $r=\rho$ 时的 $[s^{P(q,\ell)}H^\ell]\mathcal U$。式\eqref{eq:spin-amplitude}中的振幅满足}
+\begin{equation}\label{eq:resonance-convert}
+ R_\ell=\left(\frac{\rho-1}{2(\rho+1)}\right)^\ell R_\ell^{\rm phys}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\bi{For $D=r^N$ start with}
+{令 $D=r^N$，从下式出发}
+\[
+ \log(D^{-1/2}S D^{-1/2})
+ =\log\left(e^{D^{-1/2}V D^{1/2}/2}e^{D^{1/2}V D^{-1/2}/2}\right).
+\]
+\bi{In the proof of Lemma~\ref{lem:spin-diagonal} take
+total degree in all small variables and keep their
+individual degrees in each bracket. Each $H_i$ gives
+one field at row $i$ and each occurrence of $\atanh s_i$
+one bond at $i$. Conjugations and multipliers in
+$\operatorname{ad}_N$ supply only free diagonal actions.
+Thus a monomial in the transformed logarithm has as
+many field leaves at each site as its field exponent,
+and at most the indicated number of bonds at each edge.
+A nonlinear power in $\atanh s_i$ spends extra degree.
+Going back to $S'$ requires at least one logarithm
+entry between empty and full states. Its field count
+cannot be zero and has the parity of $q$. By strict
+decrease of $P$ up to $q-2$ this gives the claimed
+lower bound. Equality uses a single such entry with
+all the field leaves, no extra positive-degree factors
+and no nonlinear bond powers.}
+{在引理\ref{lem:spin-diagonal}的证明中按全部小变量的总次数递推，在各括号中保留各自的次数。每个 $H_i$ 给出第 $i$ 行一个场，每个 $\atanh s_i$ 给出第 $i$ 条键一次。共轭和 $\operatorname{ad}_N$ 的乘子只提供免费的对角作用。于是变换后的对数中，各个单项式在每个格点的场叶数等于场指数，每条边上的键数不超过该边的指数。$\atanh s_i$ 中的非线性幂要额外消耗次数。回到 $S'$ 时至少要有一个对数条目连接真空和全占据态。其场数不能为零，且与 $q$ 同奇偶。由 $P$ 到 $q-2$ 为止严格递减，即得所述下界。取等时只有一个这样的条目，用尽所有场叶，不含额外正次因子或非线性键幂。}
+
+\bi{Recall $n_i,N_i,L_i,D_i,e_i,t_i,\widetilde L_i,z_i$
+from the proof of Theorem~\ref{thm:spin-cost}, temporarily
+numbering the initial prefixes by decreasing size.
+All rows have odd total multiplicity $m_j$, already sorted
+in decreasing order. Equality in the supporting line at
+\eqref{eq:spin-parity} gives $2h+1\le z_i\le2h+3$,
+with the lower endpoint at least three. The summation
+by parts there forces}
+{沿用定理\ref{thm:spin-cost}证明中的 $n_i,N_i,L_i,D_i,e_i,t_i,\widetilde L_i,z_i$，暂按初始前缀大小非增编号。各行总重数 $m_j$ 都是奇数且已按非增排序。式\eqref{eq:spin-parity}中支撑线取等，故 $2h+1\le z_i\le2h+3$，下端至少为三。该处的分部求和要求}
+\[
+ |t_i-t_{i-1}|\le1,\qquad t_i>0\ \Longrightarrow\ n_i=n_{i+1}.
+\]
+\bi{Indeed each squared difference must attain the parity
+lower bound and each product $t_i(n_i-n_{i+1})$ must vanish.
+Since there are no even rows, $L_i-L_{i+1}=N_i+N_{i+1}$.
+For an interior cut this gives}
+{这是因为每个差值平方须达到奇偶下界，每个乘积 $t_i(n_i-n_{i+1})$ 都须为零。没有偶数行，故 $L_i-L_{i+1}=N_i+N_{i+1}$。在内部切口处得}
+\[
+ \widetilde L_i-\widetilde L_{i+1}=z_i+z_{i+1}-4\ge2.
+\]
+\bi{If $t_i>0$, this difference equals
+$(t_i-t_{i-1})-(t_{i+1}-t_i)$, hence must be two.
+Then $z_i=z_{i+1}=3$ but $\widetilde L_i=n_i+1$
+is even, contradicting the parity of $z_i$.
+Thus $D_i=1$ at every interior cut,
+$\widetilde L_i=n_i$, and all $z_i$ are odd.}
+{若 $t_i>0$，此差等于 $(t_i-t_{i-1})-(t_{i+1}-t_i)$，故只能为二。于是 $z_i=z_{i+1}=3$，而 $\widetilde L_i=n_i+1$ 为偶数，与 $z_i$ 的奇偶性矛盾。因此每个内部切口处 $D_i=1$，且 $\widetilde L_i=n_i$，所有 $z_i$ 均为奇数。}
+
+\bi{Reverse the indexing so the prefixes increase.
+The $z_i$ in this order are $2h_i+1$ with the specified
+multiset, by their sum. Rows with multiplicities
+$2\ell-1,2\ell-3,\ldots,1$ come in successive groups of sizes}
+{把编号反过来使前缀递增。在此次序下，$z_i=2h_i+1$，由总和知各取值重数如前所述。重数为 $2\ell-1,2\ell-3,\ldots,1$ 的行按顺序分组，长度为}
+\begin{equation}\label{eq:resonance-groups}
+ g_i=d_i+\ind_{i=1}+\ind_{i=\ell}.
+\end{equation}
+\bi{Indeed these are the $N$ values after subtracting
+the two neighboring $e$'s from $z_i$. In this order
+$L$ for group $i$ is $2\sum_{j<i}g_j+g_i$.
+Subtract $\ind_{i>1}$ and add $\ind_{i<\ell}$ to get
+$\widetilde L$, equal to $2(a_i+h_i)-1$. This fixes
+$x_i$. Since $x_1=h_1+1$ and
+$x_{i+1}-x_i=h_i+h_{i+1}-1>0$, the set of insertion
+rows recovers all $h_i$ uniquely.}
+{这些正是从 $z_i$ 减去相邻两个 $e$ 后所得的 $N$ 值。按此顺序第 $i$ 组的层宽和 $L$ 为 $2\sum_{j<i}g_j+g_i$。减 $\ind_{i>1}$ 再加 $\ind_{i<\ell}$ 得到 $\widetilde L$，等于 $2(a_i+h_i)-1$，从而确定 $x_i$。因 $x_1=h_1+1$ 且 $x_{i+1}-x_i=h_i+h_{i+1}-1>0$，插入行集合唯一恢复全部 $h_i$。}
+
+\bi{The initial row multiplicity is
+$m_j^0=\sum_i(2\ind_{j<x_i}+\ind_{j=x_i})$.
+Every crossing moves right, so the number across edge $j$
+is $\sum_{k\le j}(m_k^0-m_k)$. In group $i$ the increments
+are $1,0,-1$ respectively before, at and after $x_i$.
+There are $h_i-1$ rows on either side of the center
+plus an extra initial row in the first group and an extra
+final row in the last. This gives the stated $J$, returning
+to zero after the final row.}
+{初始行重数为 $m_j^0=\sum_i(2\ind_{j<x_i}+\ind_{j=x_i})$。全部跨键移动都向右，故第 $j$ 条键上的次数为 $\sum_{k\le j}(m_k^0-m_k)$。在第 $i$ 组内，$x_i$ 之前、该行及之后的增量分别为 $1,0,-1$。中心两边各有 $h_i-1$ 行，首组前面及末组后面各多一行。这给出所述 $J$，末行后回到零。}
+
+\bi{For the conversion, first work at generic $r$. In
+the two-dimensional block write the right eigenvector
+as $(1,x)^\top$. Its equation is}
+{为证明换算关系，先取一般 $r$。在二维块内写右特征向量为 $(1,x)^\top$。其方程为}
+\[
+ (1-r^q)x=\mathcal U+(S'_{FF}-r^q-S'_{00}+1)x-\mathcal U x^2 .
+\]
+\bi{In the rectangle of total bond and field degrees
+bounded by $P(q,\ell),\ell$, respectively, $\mathcal U$
+can have only the upper corner by parity and strict
+decrease of $P$. The factor multiplying $x$ has zero
+constant term. Thus in the same rectangle $x$ is
+$\mathcal U/(1-r^q)$. Returning to the original basis
+and renormalizing the empty component gives only regular
+terms elsewhere in this rectangle. The full component
+at the corner, multiplied by $1-r^q$ and evaluated at
+$\rho$, is unchanged since $O$ starts at the identity.}
+{在总键次数、总场次数分别不超过 $P(q,\ell),\ell$ 的矩形内，由奇偶性及 $P$ 严格下降知 $\mathcal U$ 只有右上角可能非零。乘 $x$ 的因子常数项为零。因此在同一矩形内 $x$ 等于 $\mathcal U/(1-r^q)$。撤销基变换并重新归一化真空分量后，矩形内其余系数均为正则项。因 $O$ 从单位阵出发，右上角全占据分量乘 $1-r^q$ 后在 $\rho$ 的取值不变。}
+
+\bi{The loop transfer $DV_q$ has the analogous property
+by Corollary~\ref{cor:spin-jet}. The local rotation and
+symmetrization in Lemma~\ref{lem:spin-effective} take
+it to \eqref{eq:resonance-strip} up to a scalar, by a
+similarity equal to the identity at $s=c=0$. Here}
+{由推论\ref{cor:spin-jet}，环转移矩阵 $DV_q$ 有同样性质。引理\ref{lem:spin-effective}中的局部旋转和对称化把它变为式\eqref{eq:resonance-strip}的标量倍，相似变换在 $s=c=0$ 为恒等。此时}
+\[
+ r'=r+O(c^2),\quad s_i'=s+O(sc^2),\quad
+ H_i'=c\,\frac{r-1}{2(r+1)}+O(sc)+O(c^3).
+\]
+\bi{Substitution cannot bring a degree outside the rectangle
+into the corner. Derivatives of the lower regular terms
+remain regular, and the corner itself uses only the
+displayed leading terms. Taking its pole coefficient
+gives \eqref{eq:resonance-convert}.}
+{代换不会使矩形外的次数进入右上角。较低阶正则项的导数仍正则，右上角本身只用所列首项。取其极点系数即得式\eqref{eq:resonance-convert}。}
+\end{proof}

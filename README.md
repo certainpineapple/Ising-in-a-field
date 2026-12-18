@@ -19,6 +19,7 @@ Research manuscripts for independent review. Each paper contains its own assumpt
 | How do the two temperature endpoints control corner and row spectra? | Joint orders of minors, a strip uniform across cyclic covers and two endpoint orders at a common storage bound. | [English](output/pdf/endpoints-en.pdf) · [中文](output/pdf/endpoints-zh.pdf) | [TeX](paper/endpoints/main.tex) |
 | What does one directional coefficient determine? | Nearest poles, anisotropic mixed derivatives, a large-area band and a summation with error bounds. | [English](output/pdf/directional-en.pdf) · [中文](output/pdf/directional-zh.pdf) | [TeX](paper/directional/main.tex) |
 | Which poles survive cancellation in the two directional expansions? | Exact denominators, leading Laurent coefficients, minimal recurrences and finite tensor calculations. | [English](output/pdf/poles-en.pdf) · [中文](output/pdf/poles-zh.pdf) | [TeX](paper/poles/main.tex) |
+| How do magnetic responses separate at different orders? | First directional poles, signed amplitudes and joint algebraic independence for independent couplings. | [English](output/pdf/responses-en.pdf) · [中文](output/pdf/responses-zh.pdf) | [TeX](paper/responses/main.tex) |
 
 The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The verification guide describes the scope of the other calculations.
 

@@ -1,0 +1,53 @@
+\newcommand{\shortTitle}{\bi{Anisotropic Ising responses}{各向异性 Ising 场响应}}
+\input{preamble}
+
+\title{\bi{Cyclotomic poles and algebraic independence of magnetic responses in the anisotropic Ising model}{各向异性 Ising 模型磁响应的分圆极点与代数独立性}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Let the two nearest-neighbor couplings of the square lattice vary independently. For each even field derivative of the pressure at zero field on the high-temperature branch we find the first occurrence and leading coefficient of poles at primitive roots of unity of order at least three. We prove joint algebraic independence of the responses and all their coupling derivatives. We also treat several positive multiples of a variable field. The proof counts the least number of bonds in a spin commutator, factors the amplitudes at bonds used once and evaluates the resulting spin matrix elements.}{令正方晶格的两种最近邻耦合独立变化。在高温支上对压强的每个偶阶零场响应，我们确定三阶及以上本原单位根处极点的首次出现位置与最高阶系数，证明这些响应及其全部耦合导数联合代数独立。还讨论同一可变外场的多个正倍数。证明先求自旋对易子所需的最少键数，再沿只用一次的键分解振幅并计算自旋矩阵元。}
+\end{abstract}
+\tableofcontents
+\section{\bi{Scope and main results}{范围与主要结果}}
+\bi{Let $p(K_x,K_y,H)$ be the thermodynamic log partition function per
+site with spins $\pm1$, horizontal and vertical couplings $K_x,K_y$
+and uniform field $H$, all dimensionless. Our main result
+(Theorem~\ref{thm:response-independence}) concerns the coefficients
+$[H^{2j}]p$ for $j\ge1$, as functions of two independent variables
+$\tanh K_x,\tanh K_y$. Theorem~\ref{thm:resonance-response} gives
+the pole formula and Theorem~\ref{thm:resonance-gap} treats the
+next order under a parity restriction. Corollary~\ref{cor:response-real}
+gives the positive-field consequence. No specialization to the line
+$K_x=K_y$ follows.}
+{令 $p(K_x,K_y,H)$ 为热力学极限每点对数配分函数，自旋取 $\pm1$，横、竖耦合 $K_x,K_y$ 和均匀场 $H$ 均无量纲。主要结论定理\ref{thm:response-independence}讨论 $j\ge1$ 的 $[H^{2j}]p$，其两个独立自变量为 $\tanh K_x,\tanh K_y$。定理\ref{thm:resonance-response}给出极点公式，定理\ref{thm:resonance-gap}在奇偶限制下处理下一阶。推论\ref{cor:response-real}给出正场结论。这些独立性结论不能直接限制到 $K_x=K_y$。}
+
+\bi{We begin with the auxiliary loop variables of \cite{SeriesPoles},
+including the proofs of the pole bounds needed below. Set
+$h=|H|$, $X=e^{-2h}$, $Y=e^{-4K_x}$ and $Z=e^{-4K_y}$.
+We distinguish the field at fixed loop parameters from differentiation
+at fixed physical couplings in Section~\ref{sec:spin-odd}.}
+{先引入文献\cite{SeriesPoles}的辅助环变量，并给出下文所用极点界的证明。记 $h=|H|$、$X=e^{-2h}$、$Y=e^{-4K_x}$、$Z=e^{-4K_y}$。在第\ref{sec:spin-odd}节区分固定环参数的场与固定物理耦合时的场微分。}
+\input{responses/loop_variables}
+\input{responses/loop_poles}
+\input{responses/spin_cost}
+\input{responses/spin_selection}
+\input{responses/spin_odd}
+\input{responses/spin_even}
+\input{responses/spin_physical}
+\input{responses/spin_independence}
+\input{responses/resonance_profile}
+\input{responses/resonance_segment}
+\input{responses/resonance_factor}
+\input{responses/resonance_response}
+\input{responses/resonance_gap}
+\input{responses/analytic}
+\input{responses/resonance_independence}
+\input{responses/conditions}
+\input{responses/spin_filter}
+\input{responses/checks}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

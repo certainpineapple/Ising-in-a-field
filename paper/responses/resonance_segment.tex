@@ -1,0 +1,197 @@
+\section{\bi{A spin matrix element with unequal endpoint couplings}{端点耦合不等的自旋矩阵元}}\label{sec:resonance-segment}
+\bi{The middle factors in the shortest transitions will
+require a single spin with two modified end rows. On an
+open strip of $2k+1$ rows, $k\ge1$, take zero fields in
+\eqref{eq:resonance-strip} and replace $r^N$ by the diagonal
+whose entry on $A$ is $\prod_{i\in A}r_i$, with}
+{最短跃迁的中间因子需要处理两端行经过修改的单自旋。在 $2k+1$ 行的开边条带上，$k\ge1$，令式\eqref{eq:resonance-strip}中场为零，将 $r^N$ 改为第 $A$ 项为 $\prod_{i\in A}r_i$ 的对角阵，其中}
+\[
+ (r_i)_{i=1}^{2k+1}=(u,\underbrace{r,\ldots,r}_{2k-1},v).
+\]
+\bi{Assume all parameters nonzero and every nonempty
+proper subset product different from one. The empty
+and full states continue to analytic eigenvectors
+$|0\rangle,|F\rangle$ with transpose norm one, fixed
+by the original coordinate vectors at zero bonds.
+They are simple within their separate parity spaces
+since the length is odd. This includes the case
+$uvr^{2k-1}=1$.}
+{假设各参数非零，且任意非空真子集的参数之积均不等于一。真空与全占据态延拓为按转置双线性型归一的解析特征向量 $|0\rangle,|F\rangle$，在零键处取原坐标向量。因长度为奇数，它们各自在不同奇偶子空间为单根。这包含 $uvr^{2k-1}=1$ 的情形。}
+
+\begin{theorem}\label{thm:resonance-segment}
+\bi{The matrix element $\langle F|X_{k+1}|0\rangle$
+is divisible in power series by}
+{矩阵元 $\langle F|X_{k+1}|0\rangle$ 在幂级数中被下式整除}
+\[
+ M_k(\mathbf s)=\prod_{i=1}^{2k}s_i^{\min(i,\,2k+1-i)}.
+\]
+\bi{For $r^2\ne1$ the coefficient of that monomial is}
+{当 $r^2\ne1$ 时，该单项式系数为}
+\begin{equation}\label{eq:resonance-segment}
+ \begin{aligned}
+ \mathcal B_k(u,v;r)&=2^k\left(\frac{r}{1-r^2}\right)^{k(k+1)}
+           \frac{f(u)^k f(v)^k}{1-t(u)t(v)},\\
+ t(y)&=\frac{y-r}{yr-1},\qquad
+ f(y)=\frac{y(1-r^2)^2}{r(1-yr)^2}.
+ \end{aligned}
+\end{equation}
+\bi{For $k=1$ a removable value with $r^2=1$ is understood
+by cancellation. The symbol $\mathcal B_k$ denotes a
+matrix element and is distinct from the response $B_k$.}
+{对 $k=1$，若遇到 $r^2=1$ 的可去情形，先约分再取值。此处 $\mathcal B_k$ 是矩阵元系数，与响应 $B_k$ 分开。}
+\end{theorem}
+
+\begin{proof}
+\bi{Take $u,v,r>1$ first. In the one-particle construction
+of Section~\ref{sec:spin-odd} set
+$C_i=(r_i+r_i^{-1})/2$, $V_i=(r_i-r_i^{-1})/2$.
+Denote by $B,E$ the upper right and lower right blocks
+of the conjugation matrix. At zero vertical bonds the
+positive square root of $B^\top B=E^2-I$ has diagonal
+$V_i$. Thus the change on the $P$ indices is}
+{先取 $u,v,r>1$。在第\ref{sec:spin-odd}节的单粒子构造中置 $C_i=(r_i+r_i^{-1})/2$、$V_i=(r_i-r_i^{-1})/2$。以 $B,E$ 表示共轭矩阵的右上、右下块。竖键为零时 $B^\top B=E^2-I$ 的正平方根为以 $V_i$ 为对角元的对角阵。因此 $P$ 指标上的变换为}
+\[
+ U=B\,g(E),\qquad g(x)=(x^2-1)^{-1/2}.
+\]
+\bi{The proof using $AB=BE$ works without constant diagonal.
+The resulting exterior-power representation identifies
+the two transformed endpoint states, including the sign
+by continuation from zero bonds.}
+{使用 $AB=BE$ 的证明无需对角元相等。所得外幂表示确定变换后的两个端点态，符号由零键延拓固定。}
+
+\bi{Each entry joining rows $i,j$ contains every intervening
+edge variable at least once. For the layer matrices this
+is immediate, and a product must cross each cut separating
+the endpoints. For the inverse of a matrix invertible at
+zero bonds and diagonal there, expand around its constant
+diagonal. This gives the same property, hence also for
+analytic functions by the resolvent integral. Extract for
+$j\ge i$ the coefficient of $\prod_{a=i}^{j-1}s_a$ with
+all other powers zero, setting entries below the diagonal
+to zero. Denote this upper triangular matrix by a superscript
+$\uparrow$. The extraction commutes with products since
+an intermediate index outside $[i,j]$ requires a repeated
+crossing. It therefore commutes with inversion and the
+analytic functional calculus as well. The two half layers
+give}
+{每个连接 $i,j$ 两行的条目至少含中间每条边的变量一次。对层矩阵这直接成立，乘积中的路径也必须跨过分隔端点的各个切口。若矩阵在零键处为可逆对角阵，从该常数阵展开其逆，同样有此性质。由预解式积分，解析函数也满足。对 $j\ge i$ 取 $\prod_{a=i}^{j-1}s_a$ 的系数，其余幂均为零，下三角部分置零。所得上三角矩阵用上标 $\uparrow$ 表示。此提取与乘法交换，因为中间指标若在 $[i,j]$ 外就需重复跨键。于是也与求逆和解析函数演算交换。两个半层给出}
+\[
+ B^\uparrow=\operatorname{diag}(V_i),\qquad
+ E^\uparrow_{ii}=C_i,\quad E^\uparrow_{i,i+1}=V_{i+1},
+ \quad E^\uparrow_{ij}=0\quad(j>i+1).
+\]
+\bi{In row-to-column order $Q_i$ can reach $P_{i+1}$
+in the first half layer and then $Q_{i+1}$ via $V_{i+1}$.
+A $P_i$ can cross only to the preceding row in a half
+layer. These are all the rightward possibilities in the
+indicated blocks. For $x>1$ the substitution
+$\tan(\theta/2)$ gives
+$g(x)=\int_0^\pi(x-\cos\theta)^{-1}\dd\theta/\pi$.
+Inverting the upper bidiagonal matrix in this integral
+yields}
+{按从行到列的次序，$Q_i$ 可经第一个半层到 $P_{i+1}$，再由 $V_{i+1}$ 到 $Q_{i+1}$。而 $P_i$ 在半层中只能跨到前一行。这穷尽了所列块向右移动的可能。对 $x>1$，以 $\tan(\theta/2)$ 换元得 $g(x)=\int_0^\pi(x-\cos\theta)^{-1}\dd\theta/\pi$。在该积分中求上双对角阵的逆即得}
+\begin{equation}\label{eq:resonance-integral}
+ U^\uparrow_{ij}=(-1)^{j-i}
+     \int_0^\pi\prod_{a=i}^j\frac{V_a}{C_a-\cos\theta}
+        \frac{\dd\theta}{\pi}.
+\end{equation}
+\bi{No distinctness of the $C_i$ was used.}
+{此处未要求各 $C_i$ 互异。}
+
+\bi{In $X_{k+1}$ the fixed $Q$ indices are $1,\ldots,k$,
+so the $P$ minor must connect $1,\ldots,k+1$ to
+$k+1,\ldots,2k+1$. Counting starts minus ends to the
+left of each edge gives exactly the exponents of $M_k$.
+Thus every determinant term is divisible by $M_k$.
+At equality every start lies weakly to the left of its
+assigned end, and only \eqref{eq:resonance-integral}
+enters. As in Lemma~\ref{lem:spin-minor}, reversing rows
+accounts for the reordering sign, giving}
+{在 $X_{k+1}$ 中固定的 $Q$ 指标是 $1,\ldots,k$，故 $P$ 子式必须从 $1,\ldots,k+1$ 连到 $k+1,\ldots,2k+1$。在每条边左侧数起点数减终点数，恰为 $M_k$ 中相应的指数。故行列式逐项均被 $M_k$ 整除。取等时每个起点都不在其终点右边，只用式\eqref{eq:resonance-integral}。同引理\ref{lem:spin-minor}，用倒置行序计入重排符号，得到}
+\[
+ [M_k]\langle F|X_{k+1}|0\rangle
+       =\det\big(U^\uparrow_{k+1-a,k+1+b}\big)_{a,b=0}^k .
+\]
+
+\bi{Use $C=(r+r^{-1})/2$, $V=(r-r^{-1})/2$ and the
+corresponding $C_y,V_y$ at argument $y$. Define}
+{用 $C=(r+r^{-1})/2$、$V=(r-r^{-1})/2$，自变量为 $y$ 时记为 $C_y,V_y$。定义}
+\[
+ x=-\frac{V}{C-\cos\theta},\qquad
+ \dd\mu=\frac{V}{C-\cos\theta}\frac{\dd\theta}{\pi}.
+\]
+\bi{This is a probability measure. The distribution of
+$x$ equals that of $(-C+\cos\varphi)/V$ for uniform
+$\varphi$ on $[0,\pi]$. Indeed both have the same
+generating function for moments,}
+{这是概率测度。$x$ 的分布与 $\varphi$ 在 $[0,\pi]$ 上均匀时的 $(-C+\cos\varphi)/V$ 相同。事实上，两者具有同一矩生成级数}
+\[
+ \int\frac{\dd\mu}{1-zx}=
+ \frac{V}{\sqrt{(C+Vz)^2-1}}=
+ \frac{1}{\sqrt{1+2(C/V)z+z^2}}.
+\]
+\bi{The same one-dimensional integral gives the right
+side for the second variable. Both are bounded, so
+polynomial approximation identifies their laws.
+The matrix in the determinant now consists of inner
+products between the two lists}
+{相同的一维积分给出第二个变量对应的右式。两个变量均有界，故多项式逼近确定分布。于是行列式内的矩阵由以下两组函数的内积组成}
+\[
+ (1,x,\ldots,x^{k-1},L_y(x)),\quad y=u,v,\qquad
+ L_y(x)=\frac{V_y}{V}\frac{x^k}{1-(C_y-C)x/V}.
+\]
+\bi{Indeed replacing one endpoint replaces the last
+factor $x$ by $-V_y/(C_y-\cos\theta)$.
+Project both last entries off the common polynomials
+of degree less than $k$. The determinant then factors
+as the common Gram determinant times the inner product
+of the two residuals. For $u=v=r$ the full determinant
+is $2^k(r/(1-r^2))^{k(k+1)}$ by the monic norms in
+Lemma~\ref{lem:spin-minor}.}
+{改变一个端点就是把末个因子 $x$ 换成 $-V_y/(C_y-\cos\theta)$。从两个末项减去它们在公共的低于 $k$ 次多项式空间上的正交投影，行列式就等于公共 Gram 行列式乘两个余项的内积。对 $u=v=r$，由引理\ref{lem:spin-minor}中的首一范数，完整行列式为 $2^k(r/(1-r^2))^{k(k+1)}$。}
+
+\bi{For $\eta=(C_y-C)/V\ne0$, the functions
+$x^k/(1-\eta x)$ and $\eta^{-k}/(1-\eta x)$ differ by a
+polynomial of degree below $k$. The geometric series for
+the two conjugate exponentials gives}
+{当 $\eta=(C_y-C)/V\ne0$ 时，$x^k/(1-\eta x)$ 与 $\eta^{-k}/(1-\eta x)$ 只差低于 $k$ 次的多项式。将两个共轭指数的几何级数相加得}
+\[
+ \frac{1}{1-\eta x}
+ =\frac{V^2}{C C_y-1-(C_y-C)\cos\varphi}
+ =\frac{V}{V_y}\left(1+2\sum_{m\ge1}t(y)^m\cos(m\varphi)\right).
+\]
+\bi{Here $t(y)=(C_y-C)/(C C_y-1+V V_y)$ has modulus
+less than one for $r,y>1$, and
+$(C C_y-1)^2-(C_y-C)^2=V^2V_y^2$. The coefficient of
+$\cos(m\varphi)$ in $L_y$ for $m\ge k$ is therefore}
+{这里 $t(y)=(C_y-C)/(C C_y-1+V V_y)$ 在 $r,y>1$ 时模小于一，且 $(C C_y-1)^2-(C_y-C)^2=V^2V_y^2$。因此 $L_y$ 中 $m\ge k$ 的 $\cos(m\varphi)$ 系数为}
+\[
+ 2\left(\frac{V}{C C_y-1+V V_y}\right)^k t(y)^{m-k}.
+\]
+\bi{This extends continuously to $y=r$. Dividing by the
+coefficient at $m=k,y=r$ gives $f(y)^k t(y)^{m-k}$
+since $2V^2/(C C_y-1+V V_y)=f(y)$. These modes are
+precisely the orthogonal complement needed here, all
+with squared norm $1/2$. The ratio of the residual inner
+products is the geometric sum in \eqref{eq:resonance-segment}.}
+{上式连续延拓到 $y=r$。因 $2V^2/(C C_y-1+V V_y)=f(y)$，除以 $m=k,y=r$ 处系数得 $f(y)^k t(y)^{m-k}$。这些模式恰为所需的正交补，平方范数均为 $1/2$。故余项内积之比就是式\eqref{eq:resonance-segment}中的几何级数和。}
+
+\bi{Finally the coefficients of the two eigenvectors are
+rational functions of the horizontal parameters.
+Within the relevant parity space one divides by differences
+from the endpoint eigenvalue at zero bonds, then normalizes
+by a square root of constant one. The subset condition
+ensures regularity at the desired values. The coefficient
+identities thus extend there from the real open set.
+In particular}
+{最后，两个特征向量的系数是水平参数的有理函数。在相应奇偶空间内，递推除以零键处的端点特征值与其他特征值之差，再以常数项为一的平方根归一化。子集条件保证在所需点正则。故系数恒等式从实开集延拓到这些点。特别地}
+\[
+ 1-t(u)t(v)=\frac{(1-r^2)(1-uv)}{(1-ur)(1-vr)} .
+\]
+\bi{This is nonzero under the assumptions when $r^2\ne1$.
+For $k=1$ the factor $1-r^2$ cancels from the denominator
+after combining the terms of \eqref{eq:resonance-segment}.
+There is no need to invert the one-particle square root
+at a specialized endpoint such as $u=-1$.}
+{在所列条件及 $r^2\ne1$ 下这不为零。对 $k=1$，合并式\eqref{eq:resonance-segment}各项后，分母中的 $1-r^2$ 可约去。无需在 $u=-1$ 等特殊端点上对单粒子平方根求逆。}
+\end{proof}

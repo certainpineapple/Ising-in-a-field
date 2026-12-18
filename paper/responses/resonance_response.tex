@@ -1,0 +1,121 @@
+\section{\bi{The first pole at any field order}{任意场次数的首次极点}}\label{sec:resonance-response}
+
+\bi{Keep $A_{b,j}$ for the derivative coefficients used
+in Section~\ref{sec:spin-physical}. For the proof use the
+ordinary Taylor coefficient}
+{保留第\ref{sec:spin-physical}节中导数系数的记号 $A_{b,j}$。证明中使用普通 Taylor 系数}
+\begin{equation}\label{eq:response-normalization}
+ C_{b,j}=[s^b]B_j=\frac{A_{b,j}}{(2j)!}.
+\end{equation}
+\bi{The corresponding magnetization coefficient at
+$s^b H^{2j-1}$ is $2jC_{b,j}$. Fix a primitive $q$th
+root $\rho$, $q\ge3$. For $1\le m\le q-2$ with
+$n(q,m)<\infty$ write}
+{磁化中对应的 $s^b H^{2j-1}$ 系数为 $2jC_{b,j}$。固定本原 $q$ 次单位根 $\rho$，$q\ge3$。对满足 $n(q,m)<\infty$ 的 $1\le m\le q-2$，写}
+\begin{equation}\label{eq:response-pairs}
+ \begin{aligned}
+ \mathcal P_{q,m}&=\{(\ell,\ell')\mid
+ 1\le\ell,\ell'\le q-2,\ \ell\equiv\ell'\equiv q\pmod2,\\
+ &\hspace{30mm}\ell+\ell'=2m,\quad P(q,\ell)+P(q,\ell')=n(q,m)\},\\
+ W_{q,m}(\rho)&=\sum_{(\ell,\ell')\in\mathcal P_{q,m}}
+ R_\ell^{\rm phys} R_{\ell'}^{\rm phys}.
+ \end{aligned}
+\end{equation}
+\bi{By Corollary~\ref{cor:resonance-positive} these weights
+are nonzero. They use the ordered pairs, including both
+orders for unequal endpoints.}
+{由推论\ref{cor:resonance-positive}，这些权重非零。这里使用有序对，两个端点不等时两种次序都计入。}
+
+\begin{theorem}\label{thm:resonance-response}
+\bi{If $q$ is even and $j=1$, all coefficients $C_{b,j}$
+are regular at $\rho$. Otherwise let $m=\min(j,q-2)$,
+$n=n(q,m)$ and $v=(\rho-1)/(\rho+1)$. The first pole
+occurs at $b=n$ with order $1+j-m$. For $b=n+d$, $d\ge0$,
+the order is at most $e=d+1+j-m$, with}
+{若 $q$ 为偶数且 $j=1$，所有 $C_{b,j}$ 在 $\rho$ 正则。其余情形令 $m=\min(j,q-2)$、$n=n(q,m)$、$v=(\rho-1)/(\rho+1)$。首次极点出现在 $b=n$，重数为 $1+j-m$。对 $b=n+d$、$d\ge0$，重数至多为 $e=d+1+j-m$，且}
+\begin{equation}\label{eq:resonance-response}
+ \left.(1-r^q)^e C_{b,j}(r)\right|_{r=\rho}
+  =\binom{d+j-m}{j-m}
+     \left(\frac{q}{v}\right)^{j-m} W_{q,m}(\rho)\,m_{q,d}(0).
+\end{equation}
+\bi{The order equals $e$ precisely when $d$ is even or
+when $q$ is odd and $d\ge q$.}
+{重数等于 $e$ 当且仅当 $d$ 为偶数，或 $q$ 为奇数且 $d\ge q$。}
+\end{theorem}
+
+\begin{proof}
+\bi{The exceptional case follows from Theorem~\ref{thm:spin-odd}.
+For $m<q-2$ the loop coefficient at the highest allowed
+order is given by \eqref{eq:spin-leading}. At $m=q-2$
+the same expression applies by taking $[w^{q-2}]$ in
+\eqref{eq:loop-return} and using Corollary~\ref{cor:spin-jet}.
+There is then just one pair, $(q-2,q-2)$. In either case
+\eqref{eq:resonance-convert} shows the multiplier for
+$F_{b,m}$ is}
+{例外情形见定理\ref{thm:spin-odd}。对 $m<q-2$，环系数的最高允许阶由式\eqref{eq:spin-leading}给出。对 $m=q-2$，在式\eqref{eq:loop-return}中取 $[w^{q-2}]$ 并用推论\ref{cor:spin-jet}，同一表达式仍成立，此时只有 $(q-2,q-2)$ 一对。两种情形由式\eqref{eq:resonance-convert}知 $F_{b,m}$ 的乘子为}
+\[
+ (v/2)^{2m} W_{q,m}(\rho)\,m_{q,d}(0).
+\]
+
+\bi{For finite $n(q,a)$ up to $a=q-2$, increasing $a$
+by one decreases $n$ by at least two. Indeed successive
+allowed values of $P$ drop by at least two, and
+\eqref{eq:spin-frequency} inserts their sum between the
+two doubled costs. Beyond this range $n=2q-2$ is constant.
+In the inverse rotation of Theorem~\ref{thm:physical-orders}
+a term with loop indices $t,a$ can produce a pole only
+for $t\le b$, $1\le a\le j$, $t\ge n(q,a)$.
+Its order is then at most $t-n(q,a)+1+j-a$ by the
+same differentiation count. Hence $b<n$ is regular.
+For $b\ge n$ only $t=b,a=m$ can attain $e$, since
+decreasing $a$ below $m$ loses at least two orders per
+unit while gaining only one derivative, and increasing
+$a$ above $m$ loses derivatives.}
+{在 $a\le q-2$ 的范围内，对有限的 $n(q,a)$，$a$ 每增加一，$n$ 至少下降二。事实上，$P$ 的相邻容许值至少相差二，而式\eqref{eq:spin-frequency}在两个加倍值之间插入它们的和。超过此范围后 $n=2q-2$ 不变。在定理\ref{thm:physical-orders}的逆旋转中，环指标为 $t,a$ 的项要产生极点必须有 $t\le b$、$1\le a\le j$、$t\ge n(q,a)$。按同一微分计数，极点阶至多为 $t-n(q,a)+1+j-a$。故 $b<n$ 时正则。对 $b\ge n$，只有 $t=b,a=m$ 可能达到 $e$，因为 $a$ 从 $m$ 每降一至少损失两阶却只多一次微分，而超过 $m$ 只会减少可用的微分次数。}
+
+\bi{Write $\hat r,\hat s,c$ for the loop parameters.
+At zero vertical coupling the one-row physical matrix
+$e^{HX/2}\operatorname{diag}(1,r)e^{HX/2}$ has trace
+$(1+r)\cosh H$ and determinant $r$. Its eigenvalue from
+one is $1+(1+r)H^2/(2(1-r))+O(H^4)$ by the quadratic
+equation. The ratio of the other eigenvalue to this
+one is $\hat r$, giving $[H^2]\hat r=r(r+1)/(r-1)$
+at $s=0$. Thus, near the root,}
+{用 $\hat r,\hat s,c$ 表示环参数。竖向耦合为零时，单行物理矩阵 $e^{HX/2}\operatorname{diag}(1,r)e^{HX/2}$ 的迹为 $(1+r)\cosh H$，行列式为 $r$。由二次方程，从一出发的特征值为 $1+(1+r)H^2/(2(1-r))+O(H^4)$。另一个特征值与它的比为 $\hat r$，故在 $s=0$ 有 $[H^2]\hat r=r(r+1)/(r-1)$。因此在该根附近有}
+\[
+ 1-\hat r^q=(1-r^q)-\frac{q}{v}H^2+
+       O\big((|r-\rho|+|s|)|H|^2+|H|^4\big).
+\]
+\bi{To attain order $e$ every one of the remaining
+$j-m$ powers of $H^2$ must differentiate the polar
+denominator. Hence $\hat s$ contributes just $s$, and
+the linear field coefficient $2/v$ at $r=\rho,s=0$
+cancels the conversion factor in the two amplitudes.
+Taking $[H^{2(j-m)}]$ of the leading denominator
+$(1-\hat r^q)^{-d-1}$ by the binomial formula gives
+\eqref{eq:resonance-response}. The walk criterion in
+Theorem~\ref{thm:spin-selection} identifies exactly
+when the right side is nonzero. At $d=0$ the walk
+count is one.}
+{要达到 $e$ 阶，余下的 $j-m$ 个 $H^2$ 都须用于微分极点分母。因此 $\hat s$ 只取 $s$，而 $r=\rho,s=0$ 处场的一次系数 $2/v$ 正好抵消两个振幅的转换因子。对最高阶分母 $(1-\hat r^q)^{-d-1}$ 用二项式公式取 $[H^{2(j-m)}]$，得到式\eqref{eq:resonance-response}。定理\ref{thm:spin-selection}证明中的路径判据确定右侧何时非零。在 $d=0$ 处回返数为一。}
+\end{proof}
+
+\bi{The first indices $n$ are displayed below, with a
+dash for the forbidden case. The poles concern individual
+directional coefficients. No singularity at fixed nonzero
+$s$ is inferred.}
+{下表列出首次指标 $n$，禁戒情形以短横线标出。极点只涉及各个方向展开系数，不能据此断定固定非零 $s$ 时的奇点。}
+\begin{center}
+\begin{tabular}{c*{6}{r}}
+\toprule
+$q\backslash j$ & 1&2&3&4&5&6\\
+\midrule
+3&4&4&4&4&4&4\\
+4&--&6&6&6&6&6\\
+5&12&10&8&8&8&8\\
+6&--&14&12&10&10&10\\
+7&24&20&16&14&12&12\\
+8&--&22&20&18&16&14\\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,65 @@
+\section{\bi{Continuation in positive fields}{正场的解析延拓}}
+\bi{For this estimate return to $X=e^{-2h}$, $Y=e^{-4K_x}$,
+$Z=e^{-4K_y}$, and write $\Psi=p-K_x-K_y-h$. The polynomial
+$P_V(\xi)$ is the partition sum divided by the weight of the
+all-plus state, with $\xi$ replacing $X$.}
+{本节估计回到 $X=e^{-2h}$、$Y=e^{-4K_x}$、$Z=e^{-4K_y}$，
+记 $\Psi=p-K_x-K_y-h$。$P_V(\xi)$ 是除以全正构型权重、用 $\xi$ 代替 $X$ 后的配分多项式。}
+\begin{lemma}\label{lem:directional-disk}
+\bi{Let $0<R_x,R_y\le1$, and allow complex $Y,Z$ with}
+{设 $0<R_x,R_y\le1$，允许 $Y,Z$ 为复数并满足}
+\[
+ |Y|+|1-Y|\le(R_x+R_x^{-1})/2,\qquad
+ |Z|+|1-Z|\le(R_y+R_y^{-1})/2 .
+\]
+\bi{For an even torus with $V$ sites its normalized polynomial
+$P_V(\xi)$ has no zeros for $|\xi|<R_x R_y$. On this disk the
+logarithm per site taken from $\xi=0$ converges locally uniformly
+to $\Psi(\xi,Y,Z)$, analytically in all variables in the interior.
+In particular $\Psi(\xi,0,Z)=0$ there.}
+{设 $0<R_x,R_y\le1$，在上述两个椭圆条件下，$V$ 点偶环面的归一多项式 $P_V(\xi)$ 在 $|\xi|<R_x R_y$ 无零点。
+在该圆盘内，自 $\xi=0$ 取分支的每点对数局部一致趋于 $\Psi(\xi,Y,Z)$，在条件的内部对全部变量解析。特别地 $\Psi(\xi,0,Z)=0$。}
+\end{lemma}
+\begin{proof}
+\bi{For one horizontal bond introduce independent leg variables
+$a,b$ and the matrix}
+{对一条水平键引入独立腿变量 $a,b$ 及矩阵}
+\[
+ O=\sqrt{R_x}
+ \begin{pmatrix}\sqrt Y&\sqrt{1-Y}\\-\sqrt{1-Y}&\sqrt Y\end{pmatrix},
+ \quad
+ \det(I+\operatorname{diag}(a,b)O)
+ =1+\sqrt{R_x}\sqrt Y(a+b)+R_x ab .
+\]
+\bi{For $A=|Y|+|1-Y|$ the trace and determinant of $O^*O$
+are $2R_x A$ and $R_x^2$. Its largest eigenvalue is
+$R_x(A+\sqrt{A^2-1})\le1$ by the hypothesis. Hence for
+$|a|,|b|<1$ the matrix added to the identity has norm less
+than one. Use the same construction vertically with $R_y,Z$,
+choosing a common square root in each direction. Products are
+nonvanishing in the open unit polydisk.}
+{置 $A=|Y|+|1-Y|$。$O^*O$ 的迹和行列式为 $2R_x A$ 和 $R_x^2$。由假设，其最大特征值 $R_x(A+\sqrt{A^2-1})\le1$。因此在 $|a|,|b|<1$ 时，加到单位矩阵的矩阵范数小于一。竖直方向对 $R_y,Z$ 同样处理，每个方向选择共同的平方根。乘积在开单位多圆盘中无零点。}
+
+\bi{At a vertex contract two legs by
+$A_0+B_0a+C_0b+D_0ab\mapsto A_0+D_0z$. Fix all other variables
+in their disks. The diagonal $a=b$ gives a polynomial nonzero in
+the disk, so $A_0\ne0$ and $|D_0|\le|A_0|$ by the product of its
+roots if it is quadratic, trivially otherwise. This proves the
+same property after contraction. Iterating forces all four legs
+of a site to be chosen together or all omitted. Each chosen
+site acquires $R_xR_y$ from its four incident ends, and each
+unlike bond contributes the square root of its directional
+parameter. The counts of unlike bonds in each direction are
+even. Putting $z=\xi/(R_xR_y)$ gives $P_V(\xi)$ and proves
+the zero exclusion.}
+{在一个顶点将两条腿收缩为 $A_0+B_0a+C_0b+D_0ab\mapsto A_0+D_0z$。其余变量固定在各自圆盘内。取 $a=b$，所得多项式在盘内无零点，故 $A_0\ne0$，若为二次则由根的乘积得 $|D_0|\le|A_0|$，否则显然。这证明收缩后性质不变。反复执行，迫使每点四条腿一同选中或全不选。每个选中点从所接四个端点获得 $R_xR_y$，每条异号键给出相应方向参数的平方根。每个方向的异号键数均为偶数。置 $z=\xi/(R_xR_y)$ 即得 $P_V(\xi)$ 和无零点结论。}
+
+\bi{The root bound gives $|[\xi^n]\log P_V/V|\le(R_xR_y)^{-n}/n$.
+A monomial in the logarithm needs connected site support by
+factorization across components. At each fixed degree the coefficients
+per site stabilize on large tori, since the support has bounded diameter.
+This proves local uniform convergence and joint analyticity. A negative
+spin at $Y=0$ needs a full row, impossible at fixed degree as the width
+increases.}
+{根的模下界给出 $|[\xi^n]\log P_V/V|\le(R_xR_y)^{-n}/n$。因分量间因式分解，对数的单项式要求点支撑连通，固定次数的支撑直径有界，在大环面上每点系数稳定，故局部一致收敛且联合解析。$Y=0$ 时负自旋要求整行取负，随宽度增加在固定次数下不可能。}
+\end{proof}

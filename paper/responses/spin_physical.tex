@@ -1,0 +1,264 @@
+\section{\bi{Directional denominators for physical responses}{物理场响应的方向分母}}\label{sec:spin-physical}
+\bi{Write $A_{b,j}(r)=[s^b]\chi_{2j}=(2j)![s^b]B_j$
+for $j\ge1$, $b\ge0$. The variables are those of
+\eqref{eq:spin-physical}.}
+{对 $j\ge1$、$b\ge0$ 记 $A_{b,j}(r)=[s^b]\chi_{2j}=(2j)![s^b]B_j$，使用式\eqref{eq:spin-physical}中的变量。}
+
+\begin{theorem}\label{thm:physical-orders}
+\bi{The rational function $A_{b,j}$ is bounded at infinity,
+has only roots of unity as possible finite poles and satisfies}
+{有理函数 $A_{b,j}$ 在无穷远有界，有限极点只可能为单位根，且满足}
+\begin{equation}\label{eq:physical-inverse}
+ A_{b,j}(1/r)=(-1)^{b+1}A_{b,j}(r).
+\end{equation}
+\bi{At $1$ the order is at most $b+2j-1$. At $-1$ it is
+at most $(b-1)_+$ for even $b$ and $(b-3)_+$ for odd $b$.
+At primitive $q$th roots with $q\ge3$ the order is at most}
+{在 $1$ 处的极点阶至多为 $b+2j-1$。在 $-1$ 处，偶数 $b$ 至多为 $(b-1)_+$，奇数 $b$ 至多为 $(b-3)_+$。在本原 $q$ 次单位根处，$q\ge3$ 时极点阶至多为}
+\begin{equation}\label{eq:physical-order}
+ \max\left(\{0\}\cup\{b-n(q,a)+1+j-a\mid
+                   1\le a\le j,\ n(q,a)\le b\}\right).
+\end{equation}
+\bi{The total denominator degree is $O((1+bj)(b+j))$.}
+{分母总次数为 $O((1+bj)(b+j))$。}
+\end{theorem}
+\begin{proof}
+\bi{The strip argument after \eqref{eq:spin-transfer}
+gives rationality and the possible finite poles. We can
+always take one difference of sufficiently large strip
+heights after taking the coefficient. The inverse of
+$T_H$ there equals the transfer with $(r,s,H)$ replaced
+by $(1/r,-s,-H)$. The eigenvalue at the empty state
+is paired with its reciprocal by analytic continuation
+from generic $r$ at $s=H=0$. Logarithms near one change
+sign. Factors removed from the horizontal bonds are
+independent of $H$. This proves \eqref{eq:physical-inverse},
+hence boundedness at infinity by regularity at zero.}
+{式\eqref{eq:spin-transfer}后的条带论证给出有理性及可能的有限极点。取系数后总可在足够大的条带高度上作一次差分。该式中 $T_H$ 的逆就是将 $(r,s,H)$ 换为 $(1/r,-s,-H)$ 的转移矩阵。从 $s=H=0$ 处的一般 $r$ 解析延拓，真空特征值与其倒数配对。一附近的对数变号。去掉的横边因子与 $H$ 无关，故得式\eqref{eq:physical-inverse}，再由零点正则得到无穷远有界。}
+
+\bi{Near a primitive root other than $\pm1$, invert the bulk
+rotation at the end of Section~\ref{sec:spin-odd}. At
+$s=H=0$ the two coupling derivatives on the diagonal
+are one and the field derivative is $(r-1)/(2(r+1))\ne0$.
+The vertical variable stays zero when the vertical edges
+vanish. Thus the loop arguments as functions of physical
+parameters have the form}
+{在不同于 $\pm1$ 的本原根附近，将第\ref{sec:spin-odd}节末的体内旋转反解。在 $s=H=0$，两个耦合的对角导数为一，场的对角导数为 $(r-1)/(2(r+1))\ne0$。竖边消失时竖向变量保持为零。故环变量作为物理参数的函数具有形式}
+\[
+ r_{\rm L}=r+O(H^2),\qquad s_{\rm L}=s+O(sH^2),
+ \qquad c_{\rm L}=O(H).
+\]
+\bi{The first two are even, the last odd. Boundary fields
+disappear in the bulk by finite vertical support. Scalar
+and zero-field terms are regular. A contribution from
+$F_{v,a}$ thus uses $v\le b$, $a\le j$ and at most
+$j-a$ derivatives in $r$, each increasing a pole order
+by at most one. Theorem~\ref{thm:spin-selection} now gives
+\eqref{eq:physical-order}. If $a<q-2$ we need $q^2-1\le2ba$.
+Otherwise $q\le a+2$ and $b\ge 2q-2$. Hence
+$q=O(1+\sqrt{bj})$ in either case. Each order is bounded
+by $b+2j$ and $\varphi(q)\le q$, giving the total degree.}
+{前两个为偶函数，最后一个为奇函数。竖向支撑有限，端部场在体内极限中消失。标量与零场项正则。来自 $F_{v,a}$ 的贡献须有 $v\le b$、$a\le j$，关于 $r$ 的微分至多 $j-a$ 次，每次至多使极点阶增加一。应用定理\ref{thm:spin-selection}即得式\eqref{eq:physical-order}。若 $a<q-2$，须有 $q^2-1\le2ba$。否则 $q\le a+2$ 且 $b\ge 2q-2$。两者均得 $q=O(1+\sqrt{bj})$。各重数不超过 $b+2j$ 且 $\varphi(q)\le q$，故得总次数界。}
+
+\bi{For $r=1-\delta$ take $s=\delta y$, $H=\delta z$.
+The matrix $(T_H-I)/\delta$ in \eqref{eq:spin-transfer}
+is regular and equals $-N$ at $\delta=y=z=0$.
+Thus its vacuum eigenvalue is analytic there, so
+$\log\lambda(T_H)$ is $\delta$ times an analytic function.
+Extracting $y^bz^{2j}$ proves the bound at one.}
+{对 $r=1-\delta$ 取 $s=\delta y$、$H=\delta z$。式\eqref{eq:spin-transfer}中 $(T_H-I)/\delta$ 正则，在 $\delta=y=z=0$ 等于 $-N$。故其真空特征值在此解析，$\log\lambda(T_H)$ 是 $\delta$ 乘一个解析函数。提取 $y^bz^{2j}$ 即得一点处的界。}
+
+\bi{For $r=-1+\delta$ take $s=\delta y$ with $H$ unscaled.
+At $\delta=0$ the transfer is $(-1)^N$ because
+$e^{HX/2}Ze^{HX/2}=Z$. Use $\lambda=1+\delta u$
+and eliminate the odd subspace. Both off-diagonal blocks
+are $O(\delta)$ and the odd inverse is regular, so this
+correction has order at least two. In the even subspace
+divide the eigenvalue equation by $\delta$. At zero
+$\delta$ the operator for $u$ is}
+{对 $r=-1+\delta$ 取 $s=\delta y$，不缩放 $H$。因 $e^{HX/2}Ze^{HX/2}=Z$，在 $\delta=0$ 转移矩阵等于 $(-1)^N$。写 $\lambda=1+\delta u$ 并消去奇子空间。两个非对角块皆为 $O(\delta)$ 且奇块的逆正则，故修正项至少二阶。在偶子空间将特征方程除以 $\delta$。当 $\delta=0$ 时决定 $u$ 的算符为}
+\begin{equation}\label{eq:physical-minus}
+ \frac{m}{2}(\cosh H-1)I-\cosh H\, N+
+ y\sum_{i=1}^{m-1}X_iX_{i+1}.
+\end{equation}
+\bi{Indeed the derivative on a single horizontal factor
+is $(\cosh H\,I+\sinh H\,X-Z)/2$ times the product of
+the remaining $Z$'s. The flip term projects to zero.
+The two half layers give the last sum since each bond
+preserves parity. The simple vacuum at $y=H=0$ gives
+an analytic $u$ by the implicit function theorem applied
+to the divided determinant. Hence $\log\lambda$ has a
+factor $\delta$, giving the bound $b-1$ when positive.
+Conjugation by $Z$ on alternating rows changes $y$ to
+$-y$ in \eqref{eq:physical-minus}. Thus odd $b$ loses
+the highest term. A pole of positive order $l$ at $-1$
+must have $(-1)^l=(-1)^{b+1}$ by \eqref{eq:physical-inverse}
+since inversion has derivative $-1$ there. This removes
+one more order for odd $b$.}
+{事实上，单个水平因子的导数为 $(\cosh H\,I+\sinh H\,X-Z)/2$，还要乘其余各行的 $Z$。翻转项投影后为零。两个半层产生末项，因为每条键保持奇偶性。$y=H=0$ 时真空为单根，对除法后的特征方程行列式用隐函数定理得到解析的 $u$。故 $\log\lambda$ 有因子 $\delta$，给出上界 $(b-1)_+$。在交错行用 $Z$ 共轭，式\eqref{eq:physical-minus}中 $y$ 变成 $-y$。故奇数 $b$ 时最高次项消失。反演在 $-1$ 处导数为 $-1$，由式\eqref{eq:physical-inverse}知若有正阶极点 $l$，须有 $(-1)^l=(-1)^{b+1}$。因此奇数 $b$ 时还能再降一阶。}
+\end{proof}
+
+\subsection{\bi{Exactly which poles occur in the linear response?}{线性响应在哪些位置有极点}}
+
+\begin{proposition}\label{prop:physical-odd}
+\bi{For $q\ge3$ the pole order of $A_{b,1}$ is zero
+for even $q$. For odd $q$ set $d=b-(q^2-1)/2$. It is
+zero if $d<0$ or $d$ is odd with $d<q$. In all other
+odd-$q$ cases it is exactly $d+1$.}
+{对 $q\ge3$，若 $q$ 为偶数，$A_{b,1}$ 无极点。若 $q$ 为奇数，令 $d=b-(q^2-1)/2$。当 $d<0$ 或 $d$ 为小于 $q$ 的奇数时无极点。其余奇数 $q$ 情形下极点阶恰为 $d+1$。}
+\end{proposition}
+\begin{proof}
+\bi{Theorem~\ref{thm:spin-odd} and the explicit walks
+following \eqref{eq:spin-leading} settle every case
+except odd $0<d<q$. To exclude even a lower pole in
+this range, consider the two spin locations in
+\eqref{eq:spin-resolvent}. The $ij$ entries of $U,G$
+have powers of $s$ of parity $i-j$ and order at least
+$|i-j|$. Indeed the middle layer acts at the same row,
+and each half layer has even diagonal and odd adjacent
+entries. Products, transpose and power series at a
+scalar preserve both properties.}
+{定理\ref{thm:spin-odd}及式\eqref{eq:spin-leading}后构造的路径已处理除奇数 $0<d<q$ 外的全部情形。为在此范围排除低阶极点，考虑式\eqref{eq:spin-resolvent}中两处自旋位置。$U,G$ 的 $ij$ 元所含 $s$ 次数与 $i-j$ 同奇偶且至少为 $|i-j|$。事实上，中层在同一行作用，半层对角元为偶函数，相邻条目为奇函数。乘积、转置及标量附近的幂级数均保持这两种性质。}
+
+\bi{For $k=2h+1$ let $A=(a_1<\cdots<a_k)$ be produced
+at row $i$. As in Lemma~\ref{lem:spin-minor}, exactly
+$h$ of its sites lie below index $i$. The column indices
+of the $P$ minor are $A\triangle[1,i-1]$, so the net
+right displacement equals $\sum_t|a_t-i|$. This is
+a lower bound on degree, with equality of parities.
+For another set $B=(b_1<\cdots<b_k)$, the $A,B$ entry of
+$G_k$ costs at least $\sum_t|a_t-b_t|$ with that parity.
+Uncrossing two partners never increases the sum of
+distances on the line, and the sum modulo two is independent
+of the pairing. The bound and parity survive products by
+the triangle inequality and hence survive inversion of
+$I-G_k$ by expansion about $(1-r^k)I$.}
+{令 $k=2h+1$，设第 $i$ 行插入产生 $A=(a_1<\cdots<a_k)$。同引理\ref{lem:spin-minor}，其中恰有 $h$ 个位置小于 $i$。$P$ 子式的列指标为 $A\triangle[1,i-1]$，故净右移等于 $\sum_t|a_t-i|$。它是次数下界，奇偶性与次数相同。对另一集合 $B=(b_1<\cdots<b_k)$，$G_k$ 的 $A,B$ 元代价至少为 $\sum_t|a_t-b_t|$，且同奇偶。直线上消去交叉配对不增加距离之和，其模二值与配对无关。由三角不等式，此界及奇偶性在乘法下保持，故从 $(1-r^k)I$ 展开求 $I-G_k$ 的逆也保持。}
+
+\bi{Order the two insertions so that $i'\ge i$ by
+symmetry. Their total degree has parity $k(i'-i)$ and
+is at least}
+{由对称性可取第二处插入 $i'\ge i$。总次数与 $k(i'-i)$ 同奇偶，且至少为}
+\[
+ \sum_{t=1}^k\big(|a_t-i|+|a_t-b_t|+|b_t-i'|\big)
+ \ge 2h(h+1)+k(i'-i).
+\]
+\bi{For $t\le h$ the path visits $a_t\le i-(h+1-t)$,
+adding a detour of at least $2(h+1-t)$ to the direct
+distance. For $t\ge h+1$ use $b_t\ge i'+t-h-1$ on the
+other side. Summation gives the inequality. For odd $b$
+one needs $i'-i\ge1$. A pole needs $q\mid k$, so
+$b\ge(q^2-1)/2+q$, proving the remaining exclusion.}
+{当 $t\le h$，路径经过 $a_t\le i-(h+1-t)$，比直接距离多走至少 $2(h+1-t)$。当 $t\ge h+1$，在另一侧用 $b_t\ge i'+t-h-1$。累加得到上述不等式。奇数 $b$ 需要 $i'-i\ge1$，而极点需要 $q\mid k$，故 $b\ge(q^2-1)/2+q$，得到所需的排除。}
+\end{proof}
+
+\begin{corollary}\label{cor:physical-four}
+\bi{For $A_{b,2}$ at $q=3$ the bound is zero for $b<4$
+and $b-2$ thereafter, improved to two at $b=5$.
+For $q\ge4$ it is zero below $n=n(q,2)$. For $b\ge n$
+one may take}
+{对 $A_{b,2}$，在 $q=3$ 时，$b<4$ 的上界为零，此后为 $b-2$，在 $b=5$ 处可降为二。对 $q\ge4$，在 $n=n(q,2)$ 以下为零。当 $b\ge n$ 时可取}
+\[
+ b-n+1-\ind_{\{2\nmid (b-n),\, (2\mid q\ \text{\bi{or}{或}}\ b-n<q)\}}.
+\]
+\end{corollary}
+\begin{proof}
+\bi{For $q=3$ use \eqref{eq:physical-order}. At $b=5$
+use the forward rotation in Section~\ref{sec:spin-odd}
+through degree four in $c$. The first derivative in $r$
+of $A_{5,1}$ is regular by Proposition~\ref{prop:physical-odd}.
+The derivative of $A_{4,1}$ has order at most two, and
+$s$ derivatives carry the compensating $s$ from the
+variation $O(sc^2)$. Both $F_{5,2}$ and the earlier
+fourth response terms have pole order at most two
+at this root. Division by the invertible
+field prefactor proves the improvement. For even $q$
+use Theorem~\ref{thm:spin-even}. For odd $q\ge5$,
+$P(q,3)\le P(q,1)-2$ by strict decrease with slope
+at most $-1$ up to $q-2$. Hence
+$n(q,2)\le n(q,1)-2$. Even after one derivative,
+the lower response has order at most $(b-n(q,2))_+$.
+The $j=2$ terms obey Theorem~\ref{thm:spin-selection},
+where the highest possible order can only come from
+the current $b$.}
+{对 $q=3$ 用式\eqref{eq:physical-order}。当 $b=5$，对第\ref{sec:spin-odd}节的正向旋转取至 $c$ 四次。由命题\ref{prop:physical-odd}，$A_{5,1}$ 对 $r$ 的一阶导数正则。$A_{4,1}$ 的导数极点阶至多为二，而对 $s$ 微分时由耦合变化 $O(sc^2)$ 补回一个 $s$。$F_{5,2}$ 及更早的四阶响应项在该根处极点阶都至多为二。除以可逆的场前因子得改进界。对偶数 $q$ 用定理\ref{thm:spin-even}。若 $q\ge5$ 为奇数，因 $P$ 到 $q-2$ 为止以至多 $-1$ 的斜率下降，$P(q,3)\le P(q,1)-2$。故 $n(q,2)\le n(q,1)-2$。低阶响应即使求一次导数，极点阶仍至多为 $(b-n(q,2))_+$。$j=2$ 的项服从定理\ref{thm:spin-selection}，只有当前 $b$ 才能贡献最高可能阶。}
+\end{proof}
+
+\subsection{\bi{A polynomial bound for each fixed response order}{固定响应次数的多项式复杂度界}}
+\begin{proposition}\label{prop:physical-complexity}
+\bi{For each fixed $j$ there is a deterministic algorithm
+for $A_{b,j}$ with bit cost polynomial in $b+1$.
+The exponent may depend on $j$.}
+{对每个固定的 $j$，存在计算 $A_{b,j}$ 的确定性算法，位复杂度关于 $b+1$ 为多项式。其指数可依赖 $j$。}
+\end{proposition}
+\begin{proof}
+\bi{Use the denominator $Q$ from Theorem~\ref{thm:physical-orders}
+of degree $D$. Compute the series through $r^D$ and
+multiply by $Q$. Boundedness at infinity makes this enough.
+Each cyclotomic coefficient has bit length at most linear
+in its degree plus one, by expansion over unit roots, and
+the same bound applies to $Q$. The required finite
+rectangles have side lengths at most $D+1$ and $b+1$.
+Indeed, in the expansion in separate couplings, a
+disconnected monomial has zero pressure coefficient
+by factorization. A connected support of horizontal
+and vertical degrees at most $D,b$ fits in such a rectangle.
+One backward difference in each side length leaves one
+copy per translation class since a span of $u$ sites has
+$(L-u+1)_+$ placements in length $L$. An empty rectangle
+contributes zero log.}
+{用定理\ref{thm:physical-orders}所给的分母 $Q$，记次数为 $D$。将级数算到 $r^D$ 再乘 $Q$，由无穷远有界知已足够。将分圆多项式按单位根展开，各系数位长至多为次数加一的线性量，$Q$ 也如此。所需矩形边长至多为 $D+1$ 和 $b+1$。事实上，分开各耦合展开时，由分解性知不连通单项式在压强中的系数为零。横、纵次数至多为 $D,b$ 的连通支撑可放入该矩形。跨度为 $u$ 个格点的物体在长度 $L$ 内有 $(L-u+1)_+$ 个位置，故对每个边长各作一次后向差分，便使每个平移类留下一份。空矩形的对数贡献为零。}
+
+\bi{For a free rectangle let $x_e$ be $r$ or $s$ and
+$z=\tanh H$. Divide the partition function by
+\[
+ 2^{|V|}(\cosh H)^{|V|}\prod_e\cosh K_e .
+\]
+Expanding every factor and summing spins selects the
+field sources at precisely the odd-degree sites of the
+selected edges. The resulting polynomial is}
+{对自由边界矩形，令 $x_e$ 为 $r$ 或 $s$，$z=\tanh H$。将配分函数除以下式
+\[
+ 2^{|V|}(\cosh H)^{|V|}\prod_e\cosh K_e .
+\]
+逐因子展开再求自旋和，选中的场源恰是所选边的奇度点，得到多项式}
+\begin{equation}\label{eq:physical-source}
+ \mathcal P(z)=\sum_{i\ge0}z^{2i}P_i,\qquad
+ P_i=\sum_{|S|=2i}\ \sum_{A\subseteq E:\,\partial A=S}
+             \prod_{e\in A}x_e .
+\end{equation}
+\bi{For $i\le j$ there are $O_j(|V|^{2j})$ possible $S$.
+Pair its vertices, take paths and let $L$ be their symmetric
+difference. Then $\partial L=S$ and $A=L\triangle B$
+runs over the required sets exactly once as $B$ runs over
+even subgraphs. Hence the inner sum is $\prod_{e\in L}x_e$
+times the even-subgraph polynomial with $x_e$ inverted
+on $L$. At positive integer samples the latter is positive.
+By the planar Kac--Ward identity
+\cite[Thm.~4.1]{AizenmanWarzel}, its square is a determinant
+on oriented edges with weights and half-turn phases. The
+identity holds polynomially, so inverted weights and samples
+outside the physical interval are allowed.}
+{对 $i\le j$ 有 $O_j(|V|^{2j})$ 个可能的 $S$。配对其中的顶点，取连接路径并令 $L$ 为这些路径的对称差。则 $\partial L=S$，当 $B$ 遍历偶图时 $A=L\triangle B$ 恰各遍历一次所需边集。故内和为 $\prod_{e\in L}x_e$ 乘以在 $L$ 上把 $x_e$ 取倒数后的偶图多项式。在正整数样点后者为正。由平面 Kac--Ward 恒等式\cite[定理 4.1]{AizenmanWarzel}，它的平方是有向边上的一个带权及半转角相位的行列式。此恒等式是多项式恒等式，故可用倒数权及物理区间外的样点。}
+
+\bi{Choose successive positive integers in each direction,
+one more than the number of edges of that type. The phases
+are in the fixed eighth cyclotomic field. Clearing
+denominators leaves entries of polynomial bit length.
+All minors have polynomial bit length by the determinant
+expansion, so exact elimination with pivoting, using ratios
+of minors, costs polynomial time. Take the positive rational
+square root by integer square roots of numerator and
+denominator in lowest terms. Interpolation in the two
+variables has polynomial cost as well, since products of
+sample differences have polynomial bit length. Finally
+take the log of $\mathcal P$ truncated to the required
+degrees, substitute $\tanh H$, and restore the site factor.
+The log uses at most $D+b+2j$ positive-degree factors
+with coefficients bounded by $2^{|E|}$ and polynomially
+many available monomials per factor. The common denominator
+from the log divides $(D+b+2j)!$. These bounds keep
+the bit lengths polynomial through differencing and
+multiplication by $Q$.}
+{在每个方向取连续正整数，样点数为该方向边数加一。相位属于固定的八次分圆域。清分母后条目位长为多项式量。由行列式展开，全部子式位长均为多项式量，故用子式之比作带选主元的精确消元可在多项式时间完成。将最简分数的分子分母分别取整数平方根，得到正有理平方根。样点差的乘积位长为多项式量，故两变量插值的开销也为多项式。最后将 $\mathcal P$ 的对数截断至所需次数，代入 $\tanh H$，恢复格点因子。对数至多用 $D+b+2j$ 个正次因子，各系数不超过 $2^{|E|}$，每个因子可选单项式数为多项式量。对数的公共分母整除 $(D+b+2j)!$。因此至差分并乘回 $Q$ 为止，位长保持在多项式范围内。}
+\end{proof}
