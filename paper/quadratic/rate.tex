@@ -1,0 +1,144 @@
+\section{\bi{A schedule and its convergence exponent}{次数选择与收敛指数}}\label{se164:1}
+\bi{Recall $R=e^{-2\nu |H|}$. Using natural logarithms set}
+{设 $R=X^\nu=e^{-2\nu |H|}$，其中 $\nu=1,2$ 分别指普通、对角整步。用自然对数，令}
+\[
+H_2(t)=-t\log t-(1-t)\log(1-t),\qquad
+ b(a)=(1+a)\log(1+a)-a\log a,\qquad a>0,
+\]
+\bi{with $0\log0=0$. Fix any $a>0$ such that}
+{约定 $0\log0=0$。取满足}
+\begin{equation}\label{e164:1}
+2b(a)<-\log R
+\end{equation}
+\bi{Starting at $a=1$, halve until this holds. This terminates since $b(a)\to0$. For $a=1/j$, test $R^j(j+1)^{2(j+1)}<j^{2j}$.}
+{的任意固定 $a$。例如从 $a=1$ 开始每次减半直到通过。因 $b(a)\to0$，对任意固定的 $K>0,H\ne0$ 可行。若 $a=1/j$，只须比较 $R^j(j+1)^{2(j+1)}<j^{2j}$。}
+
+\bi{Take}
+{取}
+\[
+d=\lfloor a l\rfloor,\qquad m=l+2d+1,\qquad n=m^2,\qquad
+ r=R,\quad T=(1+R)/2 .
+\]
+\bi{In Section~\ref{se163:1} put $h=v/(1-v)$, $v=2nR^l/(1+R^l)$. Eventually $h<1$ and $r<T(1-\alpha_0)$.}
+{在第\ref{se163:1}节中取 $h=v/(1-v)$，$v=2nR^l/(1+R^l)$。充分大的 $l$ 一定有 $h<1$、$r<T(1-\alpha_0)$，从而通过有限检验。}
+
+\bi{Define}
+{令}
+\[
+\begin{aligned}F(a,s)&=\max_{0\le t\le a}\left[
+ aH_2(t/a)+(1+a)H_2(t/(1+a))+t\log(1-s)\right],\\
+ \mathcal E(a,s)&=-\log s+\frac{2 F(a,s)}{1+2a}.\end{aligned}
+\]
+\bi{For $0<s<1$ the maximum is strictly positive since the right derivative at zero is infinite. The unique maximizer satisfies $t^2=(1-s)(a-t)(1+a-t)$. With separately optimized forms both full widths on the plane are at most}
+{对 $0<s<1$，最大值严格正，因为零处的右导数为正无穷。极值唯一，满足$t^2=(1-s)(a-t)(1+a-t)$。用最优二次型时，平面压强和磁化的区间全宽都至多}
+\begin{equation}\label{e164:2}
+\boxed{\displaystyle \exp[-m\mathcal E(a,R)+o(m)] .}
+\end{equation}
+\bi{This improves the direct guarantee $-\log R$ at maximum row width. The bound only needs the finite comparison of Section~\ref{se86:2}.}
+{特别地该保证严格超过直接用最大宽度的 $-\log R$ 指数。这部分只依赖第\ref{se86:2}节的有限比较，不使用无限体积谱识别。}
+
+\bi{The largest excited ratio $\rho_n$ tends to some $s_*\in(0,1)$ by Section~\ref{se164:5}. It also equals $e^{-\xi(e)}$ in the limit by \cite[Theorem 1.1]{IsingBands}, where $\xi(e)$ is the inverse correlation length for a full translation $e$. With exact torus inputs, denote the minimum upper and maximum lower endpoints of \eqref{e163:2} by $U_*,L_*$. Then}
+{第\ref{se164:5}节证明 $\rho_n\to s_*\in(0,1)$。由 \cite[定理 1.1]{IsingBands}，$s_*=\exp[-\xi(e)]$，其中 $\xi(e)$ 是一个整步平移向量 $e$ 的逆关联长度。对精确环面输入，将 \eqref{e163:2} 上端的最小值和下端的最大值记作 $U_*,L_*$。则}
+\begin{equation}\label{e164:3}
+\boxed{\displaystyle
+ \lim_{l\to\infty}-\frac1m\log(U_*-p)=
+ \lim_{l\to\infty}-\frac1m\log(p-L_*)=
+ \mathcal E(a,s_*).}
+\end{equation}
+\bi{The magnetic interval has the same exponent. A matching lower bound on the error of its centre is open. The optimization is restricted to the stated polynomial forms.}
+{磁化区间有相同指数，其中心值实际误差的下界尚未求出。最优性限于给定的多项式二次型。}
+
+\section{\bi{Reduction to a single integral}{压强误差与一维积分等价}}\label{se164:2}
+\bi{Since $\binom{l+d}d=\exp(l b(a)+o(l))$, \eqref{e164:1} implies $\alpha_0\le\exp(-cl)$ for some $c>0$. Thus $T-r-T\alpha_0$ and $1-T$ are eventually bounded below by positive constants. Equations \eqref{e163:5}--\eqref{e163:7} yield}
+{由 $\binom{l+d}d=\exp(l b(a)+o(l))$ 和 \eqref{e164:1} 得 $\alpha_0\le\exp(-c l)$，其中 $c>0$ 可随参数变化。因此 $T-r-T\alpha_0$ 和 $1-T$ 最终都有固定正下界。\eqref{e163:5}--\eqref{e163:7} 给出}
+\[
+U_*-p_n\asymp A_*,\qquad p_n-L_*\asymp A_*,\qquad
+ A_*=\min_{\deg f\le d,\ f(1)=1}\frac1{\nu n}
+            \sum_{i>0}\int_0^{r_i} x^{l-1} f(x)^2dx .
+\]
+\bi{Choose $j_0=O(\log n)$ with $h_{j_0}\le1$ by \eqref{e86:3}. For $x>0$, $\#\{i>0:r_i\ge x\}\le x^{-j_0}$, and the count is at least one for $0<x\le\rho_n$. Set}
+{可取 $j_0=O(\log n)$ 使 $h_{j_0}\le1$，由 \eqref{e86:3}直接算出。对 $x>0$，$\#\{i>0:r_i\ge x\}\le x^{-j_0}$，而 $0<x\le \rho_n$ 时计数至少一。记}
+\[
+B_{L,d}(s)=\min_{\deg f\le d,\ f(1)=1}\int_0^s x^{L-1}f(x)^2dx .
+\]
+\bi{For large $l$ it follows that}
+{于是充分大 $l$ 有}
+\begin{equation}\label{e164:4}
+B_{l,d}(\rho_n)\le\nu n A_*
+ \le B_{l-j_0,d}(\rho_n)\le B_{l-j_0,d}(R).
+\end{equation}
+\bi{Only one largest excitation is needed for the lower estimate. For the upper estimate use the last minimizing polynomial for both endpoints. This avoids inversion of an ill-conditioned pressure matrix.}
+{这里的积分下界只需至少一个最大激发。上界所用的实际多项式也可直接取最右一项的极小多项式，将同一份用于上下端，无须求病态的压强矩阵之逆。}
+
+\section{\bi{The minimizing polynomial}{积分极小值的显式计算}}\label{se164:3}
+\bi{Use the $J_j$ of Section~\ref{se163:2}, replacing $l$ by $L$. Applying Cauchy--Schwarz with equality to evaluation at $1/s$ in the orthonormal basis gives the Christoffel variational formula \cite{SimonCD},}
+{采用第\ref{se163:2}节的 $J_j$，把该式的 $l$ 换成 $L$。在正交归一基中对求值泛函使用 Cauchy–Schwarz，等号可取，得 Christoffel 变分公式 \cite{SimonCD}}
+\begin{equation}\label{e164:5}
+B_{L,d}(s)=\frac{s^L}{\sum_{j=0}^d(L+2j)J_j(1/s)^2},\qquad
+ f(x)=\frac{\sum_{j=0}^d(L+2j)J_j(1/s)J_j(x/s)}
+                {\sum_{j=0}^d(L+2j)J_j(1/s)^2}.
+\end{equation}
+\bi{By the product rule in the Rodrigues formula,}
+{对 Rodrigues 公式用乘积求导，}
+\[
+J_j(1/s)=s^{-j}\sum_{i=0}^j\binom ji\binom{L+j-1}i(1-s)^i .
+\]
+
+\bi{All terms are nonnegative, and increasing $j$ does not decrease any old term. The denominator in \eqref{e164:5} lies between $(L+2d)J_d(1/s)^2$ and $d+1$ times that value. For $L=l+O(\log l)$ and $s_l\to s\in(0,1)$, the log factorial estimate approximates each log summand divided by $l$ by the entropy expression, uniformly up to $o(1)$. There are only $O(l)$ summands. Thus}
+{每项非负，且随着 $j$ 增加旧项不减，故 \eqref{e164:5} 分母介于 $(L+2d)J_d(1/s)^2$ 与 $(d+1)$ 乘该量之间。若 $L=l+O(\log l)$，$s_l\to s\in(0,1)$，用阶乘的对数估计，每项的对数除以 $l$ 与相应的熵式之差一致趋零，求和项数 $O(l)$。由此}
+\[
+\log J_d(1/s_l)=l[-a\log s+F(a,s)]+o(l),\qquad
+ -m^{-1}\log B_{L,d}(s_l)\to\mathcal E(a,s).
+\]
+\bi{The far right of \eqref{e164:4} yields \eqref{e164:2} and the two bounds at $\rho_n$ give \eqref{e164:3} relative to $p_n$. Since $\delta_p(n),\delta_M(n)\le\exp(-cm^2)$, replacing the centre by the plane value preserves signs and exponents eventually. The multiplier in \eqref{e163:3} is only polynomial. Spin reversal preserves widths.}
+{在 \eqref{e164:4} 中先用最右界即得 \eqref{e164:2}，用左右同一 $\rho_n$ 的界夹住即得 \eqref{e164:3} 中关于 $p_n$ 的结论。因 $\delta_p(n),\delta_M(n)$ 至多 $\exp(-c m^2)$，把中心换为平面值后误差和符号在充分大 $l$ 时保持。\eqref{e163:3} 的磁化区间系数只增加多项式因子。负场翻转不改变区间宽度。}
+
+\section{\bi{Finite precision}{有限精度}}\label{se164:4}
+\bi{For \eqref{e164:2} and rational $R$, \eqref{e164:5} with $s=R$ and $L=l-j_0$ gives rational weights. Expanding the derivatives in Section~\ref{se163:2} bounds the coefficient one-norm of $J_j(x/R)$ by $\exp(O(m))$. The denominator is at least one, so $f^2$ has at most exponential coefficient growth. Logarithm intervals of $m^2$ bits suffice. The same amplification applies when using infinite cylinders in place of short rectangles, preserving \eqref{e164:2}.}
+{若只要求 \eqref{e164:2}，对有理 $R$ 用 \eqref{e164:5} 的 $s=R,L=l-j_0$ 即可给出有理权重。在固定参数下，$J_j(x/R)$ 的单项式系数绝对值和至多 $\exp(O(m))$，由第\ref{se163:2}节的导数公式直接展开即见。分母至少一，故 $f^2$ 的系数绝对值和也至多指数增长。对数区间精度取 $m^2$ 比特便足够。用无限圆柱替换短边矩形时也只有这一量的额外放大，故 \eqref{e164:2} 仍成立。}
+
+\bi{For \eqref{e164:3}, assume $\rho_n\to s_*>0$ and work on $I=[s_*/4,s_*/2]$. For any polynomial $f$ of degree at most $d$, the lower bound before minimizing in \eqref{e164:4} controls $\int_I f^2$ up to a factor $\exp(O(m))$. To control the coefficient vector, expand $f$ in the orthonormal Legendre basis on $I$. The Rodrigues formula above at $L=1$ bounds each basis polynomial's coefficient sum by $\exp(O(m))$ even after the fixed affine substitution and normalization. Cauchy--Schwarz on the $d+1$ basis coefficients now gives}
+{为达到 \eqref{e164:3}，设 $\rho_n\to s_*>0$，取 $I=[s_*/4,s_*/2]$。对任意次数至多 $d$ 的多项式 $f$，\eqref{e164:4} 极小化前的下界可在 $\exp(O(m))$ 倍因子内控制 $\int_I f^2$。将 $f$ 在 $I$ 上的标准正交 Legendre 基中展开。用 $L=1$ 的 Rodrigues 公式，作固定仿射代换并归一化，每个基多项式的系数绝对值和仍至多为 $\exp(O(m))$。对 $d+1$ 个展开系数使用 Cauchy--Schwarz 得}
+\[
+\|\operatorname{coef}f\|_2^2\le e^{O(m)}\int_I f^2\le e^{O(m)} A_1(f).
+\]
+\bi{Both forms centred at $p_n f(1)^2$, with the lower form negated, retain this coercivity by Section~\ref{se163:3}. A midpoint perturbation has norm $O((d+1)2^{-m^2})$, hence vanishing relative size uniformly in $f$. The centring is constant on $f(1)=1$. Comparison with $f=1$ bounds the midpoint minimizers' coefficient norms by $\exp(O(m))$. Substitution into the intervals still costs only a superexponentially small error.}
+{由第\ref{se163:3}节，减去 $p_n f(1)^2$ 的上端型和下端型的相反数均保留此下界。中点扰动的矩阵范数至多为 $O((d+1)2^{-m^2})$，因此相对误差一致趋零。归一化 $f(1)=1$ 后中心项为常数。与 $f=1$ 比较知中点极小多项式的系数范数至多 $\exp(O(m))$。代回区间仍只产生超指数小的误差。}
+
+\section{\bi{Convergence of the spectral edge from a common reading}{用两个宽度的共同读数证明谱边缘收敛}}\label{se164:5}
+\bi{We now prove edge convergence without identifying the limit as an inverse correlation length. The only inputs are Sections~\ref{se86:1}--\ref{se86:2} and ferromagnetic association \cite{FKG}.}
+{下面仅用第\ref{se86:1}、\ref{se86:2}节和铁磁正关联 \cite{FKG} 证明谱边缘收敛，无须预先识别极限。}
+
+\bi{First $\rho_n\ge c_0>0$ uniformly in $n$. Take corresponding spins one full step apart in a stationary infinite cylinder. They are connected by one edge axially or by two via the middle layer diagonally. Their covariance is at most $\rho_n$. Indeed the joint weight of successive sections is $v(x)(T_n)_{xy}v(y)/\lambda_0$ with $v$ the unit Perron vector. Multiplying it by a centred spin gives a vector orthogonal to $v$ with norm at most one.}
+{先说明有与宽度无关的 $c_0>0$ 使 $\rho_n\ge c_0$。在宽度 $n$ 的平稳无限圆柱上取相邻两个整步截面的对应自旋。普通方向由一条键相连，对角方向经中间层的一个自旋以两条键相连。从两截面间的协方差算子范数，二者的协方差至多 $\rho_n$。确实，平稳相邻截面联合权为 $v(x)(T_n)_{xy}v(y)/\lambda_0$，其中 $v$ 是单位主向量。中心化自旋乘 $v$ 得到的向量垂直于主向量，二范数不超过一。}
+
+\bi{For a lower bound first take a long finite periodic cylinder. Condition on all spins off that path. An open chain of $b=\nu$ edges remains with fields of absolute value at most $D=|H|+4K$. The unnormalized endpoint weight matrix is an ordered product of $b$ factors $(e^{K\sigma\tau})_{\sigma,\tau=\pm1}$ and $b+1$ diagonal field matrices. Its determinant is $(e^{2K}-e^{-2K})^b$ and the total weight is at most $2^{b+1}e^{bK+(b+1)D}$. The endpoint covariance equals four times the normalized determinant, hence is at least}
+{下界先在长而有限的周期柱上做。把选定短路之外的自旋全部条件化。余下是 $b=\nu$ 条边的开链，各场的绝对值至多 $D=|H|+4K$。未归一化的两端权矩阵是 $b$ 个 $(e^{K\sigma\tau})_{\sigma,\tau=\pm1}$ 和 $b+1$ 个对角场矩阵的有序乘积。行列式为 $(e^{2K}-e^{-2K})^b$，总权至多 $2^{b+1}e^{bK+(b+1)D}$。两端协方差等于归一化后行列式的四倍，故至少}
+\[
+c_0=4(e^{2K}-e^{-2K})^b\,2^{-2b-2}\exp(-2bK-2(b+1)D)>0.
+\]
+\bi{Both conditional means increase with the exterior spins, so their covariance is nonnegative. For completeness, association follows by induction on the spin count. Given the last spin the remaining law is ferromagnetic with fields increasing in the fixed spin. The derivative of the expectation of any increasing function in a field is its covariance with the corresponding spin, nonnegative by induction. Apply the two-point association inequality to the last spin and use total covariance. Passage to an infinite cylinder yields the bound.}
+{两个条件均值都随外部自旋递增，因此全协方差公式的第二项非负。这个正关联也可按自旋数归纳。固定最后一位后其余条件分布铁磁，其余场随固定值增大，单调函数的期望对任一场的导数为与相应自旋的协方差，由归纳假设非负。再用最后一位的二点分布正关联即得归纳步。令有限柱长度趋于无穷给上述下界。}
+
+\bi{For large $n$, let $n\le N\le2n$. Choose $0<\varepsilon<1$ with $c_0^\varepsilon>R$, and $j=\lfloor\varepsilon n\rfloor$. The excitation trace $h_N(j)$ has $h_N(j_0)\le1$ for some $j_0=O(\log n)$ by \eqref{e86:3}, so}
+{给定充分大的 $n$，任取 $n\le N\le 2n$。选常数 $0<\varepsilon<1$ 使 $c_0^\varepsilon>R$，取 $j=\lfloor\varepsilon n\rfloor$。用 $h_N(j)$ 表示宽度 $N$ 上的激发迹。\eqref{e86:3} 给 $j_0=O(\log n)$ 使 $h_N(j_0)\le1$，且}
+\[
+\rho_N^j\le h_N(j)\le \rho_N^{j-j_0}.
+\]
+\bi{Exchanging the periods in \eqref{e86:1} and using \eqref{e86:2} gives}
+{在 \eqref{e86:1} 中交换两周期，再用 \eqref{e86:2}，}
+\[
+\left|p_j-p-\frac{\log(1+h_N(j))}{\nu N j}\right|\le2\delta_p(N).
+\]
+\bi{Since $h_N(j)\to0$ uniformly, the principal term is at least $c_0^j/(2\nu N j)$, exponentially larger than $\delta_p(N)$. Taking logarithms,}
+{因 $h_N(j)\to0$ 一致成立，主项至少 $c_0^j/(2\nu N j)$，而 $\delta_p(N)$ 小于此量的指数小倍数。取对数得}
+\[
+\log(p_j-p)=j\log\rho_N+O(\log n),\qquad n\le N\le2n .
+\]
+\bi{The left side is common to all $N$, hence $|\log\rho_N-\log\rho_n|\le C\log n/n$. Sum along $2^k n$ and compare intermediate widths to obtain a unique limit $s_*\in[c_0,R]$ with $|\log\rho_n-\log s_*|=O(\log n/n)$. For each sufficiently large $j$, take $n=\lceil j/\varepsilon\rceil$, giving}
+{同一个左边与 $N$ 无关。故 $|\log\rho_N-\log\rho_n|\le C\log n/n$。先沿 $2^k n$ 求和，再在相邻二倍间比较，得到唯一极限 $s_*\in[c_0,R]$ 及 $|\log\rho_n-\log s_*|=O(\log n/n)$。还可对每个充分大的 $j$ 选 $n=\lceil j/\varepsilon\rceil$，故}
+\[
+\log(p_j-p)=j\log s_*+O(\log j).
+\]
+\bi{This proves the actual single-cylinder exponent. Thus \eqref{e164:3} improves on the cylinder at maximum width in the same orientation, independently of the correlation-length identification.}
+{这同时给了单条圆柱的实际误差指数。于是式 \eqref{e164:3} 所得的严格改进可直接相对于同一取向的最大宽度圆柱表述，不需要把谱边缘先识别为某个关联函数的衰减率。}

@@ -71,6 +71,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | dispersion | 33 | 3 |
 | filters | 58 | 15 |
 | profiles | 36 | 11 |
+| quadratic | 28 | 7 |
 
 ## Further checks by paper
 
@@ -418,6 +419,16 @@ python -B scripts/five_correction.py --places 34
 python -B scripts/check_profiles.py
 ~~~
 
+### Quadratic pressure bounds
+
+Recompute six pairs of full widths, check intersection with degree-46 series bounds, and test rejection at a weaker field. Exact rational checks also cover stationarity, the degree schedule and spin reversal.
+
+~~~sh
+python -B scripts/check_quadratic.py
+python -B scripts/positive_pressure.py 5 1 24 1/2 9/10
+python -B scripts/field_series.py 1/4 1/12
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -447,6 +458,7 @@ python -B scripts/check_profiles.py
 - [相邻对的强场色散](output/pdf/dispersion-zh.pdf)　核对投影协方差，独立检验 6 组精确系数和 27 组有限宽度数值。
 - [环面矩与圆柱级数](output/pdf/filters-zh.pdf)　检验 22 项，复算两种部分和、不同校准下的区间全宽和四组径向与混合矩区间。
 - [短条带的带权选列](output/pdf/profiles-zh.pdf)　15 项单测。复算指定构型与前缀选列的例子，另用宽八、宽十的两迹法核对区间和五环面的偏差。
+- [非零场的正二次型区间](output/pdf/quadratic-zh.pdf)　复算六组全宽、弱场未通过例、正交多项式的驻点、次数选择及反场符号。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 
