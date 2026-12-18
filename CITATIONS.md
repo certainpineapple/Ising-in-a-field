@@ -18,6 +18,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [Zero-field reconstruction](output/pdf/reconstruction-en.pdf) We use the [planar determinant identity](https://arxiv.org/abs/1709.06052) for zero-field sources and [contour methods](https://arxiv.org/abs/math-ph/0312041) for the complex temperature disk. The contour proof for real edge weight is shared with the chain paper.
 - [Corner spectra and temperature expansions](output/pdf/endpoints-en.pdf) [Sharpness on the plane](https://arxiv.org/abs/1502.03050), [FK comparison](https://arxiv.org/abs/1111.0144) and [correlation bounds with fields](https://arxiv.org/abs/2107.09243) supply the real estimates. The extension to covers uses a single branch face.
 - [Directional series](output/pdf/directional-en.pdf) The large-area calculation uses the weighted-polygon estimate of [Prellberg and Owczarek](https://arxiv.org/abs/cond-mat/9809156) and the absolute cluster bound in [Luo and Tian](https://arxiv.org/abs/2611.08033). The coefficient identities, including the multiple-return correction, have finite proofs.
+- [Two directional denominators](output/pdf/poles-en.pdf) The transfer inversion is related to [Jaekel and Maillard](https://www.lptmc.jussieu.fr/files/maillard/Inverse_jav16i9p1975.pdf). The loop expansion follows [Chertkov and Chernyak](https://arxiv.org/abs/cond-mat/0601487) and [Watanabe and Fukumizu](https://arxiv.org/abs/0808.1155). The auxiliary particle calculation uses the XXZ product state of [Fischbacher and Stolz](https://arxiv.org/abs/1309.1858).
 
 ## 引用说明
 

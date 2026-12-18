@@ -1,0 +1,284 @@
+\section{\bi{Cyclotomic denominators and a particle return formula}{分圆分母与粒子回返公式}}\label{sec:loop-poles}
+\bi{For $b\ge2$ and $q\ge1$ use the constant-one convention
+for $\mathcal C_q$ as in \eqref{eq:axis-factor}. Define}
+{对 $b\ge2$、$q\ge1$，沿用式\eqref{eq:axis-factor}中 $\mathcal C_q$ 的常数项归一化。定义}
+\begin{equation}\label{eq:loop-den}
+ p_q=\max(1,q-1),\qquad E_b(q)=b-2p_q+1,\qquad
+ \mathcal D_b(r)=\prod_{q=1}^{\lfloor b/2\rfloor+1}
+                         \mathcal C_q(r)^{E_b(q)} .
+\end{equation}
+\bi{For $q\ge3$ start $q$ particles on consecutive integers.
+A step moves one particle to a vacant neighboring site with
+weight one, or stays with weight $w$ times the number of
+adjacent pairs. Write $m_{q,n}(w)$ for the sum of weights
+of $n$-step paths ending in any translate of the starting
+set, with $m_{q,0}=1$.}
+{对 $q\ge3$，使 $q$ 个粒子从连续的整数位置出发。每一步可以权一把一个粒子移至相邻空位，也可原位停留，权为 $w$ 乘相邻粒子对数。用 $m_{q,n}(w)$ 表示走 $n$ 步回到初始集合任一平移位置的路径权之和，$m_{q,0}=1$。}
+
+\begin{theorem}\label{thm:loop-den}
+\bi{Over $\mathbb Q(w)[r]$ the reduced denominator of $F_b$
+is $\mathcal D_b$. Moreover}
+{在 $\mathbb Q(w)[r]$ 上，$F_b$ 的最简分母为 $\mathcal D_b$。并且}
+\begin{equation}\label{eq:loop-num}
+ bF_b=\frac{\mathcal N_b(r,w)}{\mathcal D_b(r)},\quad
+ \mathcal N_b\in\mathbb Z[r,w],\qquad
+ (\deg_r,\deg_w)\mathcal N_b=(\deg\mathcal D_b,b-2).
+\end{equation}
+\bi{At a primitive $q$th root $\rho$, $q\ge3$, for $b\ge2q-2$,}
+{设 $\rho$ 为本原 $q$ 次单位根，$q\ge3$，则对 $b\ge2q-2$，}
+\begin{equation}\label{eq:loop-return}
+ \left.(1-r^q)^{b-2q+3} F_b\right|_{r=\rho}
+    =\frac{w^{q-2}(1-\rho)^{2q}}{q^4}\,m_{q,b-2q+2}(w).
+\end{equation}
+\bi{The denominator degree is $b^3/(4\pi^2)+O(b^2\log b)$.
+Specializing the field parameter may reduce the denominator,
+in particular at $w=0$.}
+{分母次数为 $b^3/(4\pi^2)+O(b^2\log b)$。特化场参数时分母可能进一步约分，尤其在 $w=0$ 时。}
+\end{theorem}
+
+\subsection{\bi{How early can a divisor appear?}{一个除数最早能在哪一阶出现}}
+\begin{lemma}\label{lem:loop-divisor}
+\bi{Give the $m$ rows independent weights $r_i$ and the
+vertical bonds between consecutive rows independent weights
+$s_i$. Write $h_A=\prod_{i\in A}r_i$, $D_{AA}=h_A$, and
+$S=D^{1/2}V_m D^{1/2}$ using $s_i$ in
+\eqref{eq:loop-transfer}. Normalize the eigenvector $v$ from
+the vacuum by $v_{\varnothing}=1$. For nonempty $A$ a
+divisor $1-h_A$ can enter the eigenvalue or vector only at
+total vertical degree at least $\max(1,\max A-\min A)$.
+At the first degree where it occurs it appears simply and
+only in $v_A$.}
+{给 $m$ 行独立权 $r_i$，相邻行间的竖键各用独立权 $s_i$。记 $h_A=\prod_{i\in A}r_i$、$D_{AA}=h_A$，在式\eqref{eq:loop-transfer}中用 $s_i$，置 $S=D^{1/2}V_m D^{1/2}$。从真空出发的特征向量 $v$ 按 $v_{\varnothing}=1$ 归一化。对非空 $A$，除数 $1-h_A$ 在特征值或向量中出现的总竖向次数至少为 $\max(1,\max A-\min A)$。在首次出现的阶数，它只在 $v_A$ 中以一次幂出现。}
+\end{lemma}
+\begin{proof}
+\bi{Set $v_A=\sqrt{h_A}\,u_A$. The recursion becomes
+$\lambda u_A=\sum_B (V_m)_{AB}h_B u_B$.
+In each positive degree the vacuum equation
+determines the eigenvalue coefficient from lower orders,
+and the other equations use a single division by $1-h_A$.
+The divisors for distinct nonempty sets are relatively
+prime, each irreducible by linearity in any one of its row
+variables with constant term one in that variable. This
+proves the first-occurrence assertion.}
+{写 $v_A=\sqrt{h_A}\,u_A$ 后，递推式 $\lambda u_A=\sum_B (V_m)_{AB}h_B u_B$ 不含平方根。每个正次数先用真空方程由低阶求特征值系数，其余方程各只除一次 $1-h_A$。不同非空集合的除数互素，每个除数关于任一所含行变量为常数项一的一次式，故不可约。这证明首次出现的位置和重数。}
+
+\bi{If a monomial omits the variable on a bond separating
+two parts of $A$, set that variable to zero. The transfer
+becomes a tensor product, with vacuum eigenvalue and
+normalized eigenvector equal to the products of the two
+branches by simplicity. No divisor involving both parts can
+occur. Every separating bond must therefore occur in a
+monomial carrying the divisor. At degree zero the vacuum
+vector is constant.}
+{若单项式没有用到把 $A$ 分成两部分的某条行间键变量，将该变量置零。转移矩阵成为张量积，由单重性知真空特征值和归一化向量都是两侧分支的乘积，不会出现跨越两侧的除数。因此含该除数的单项式必须用到每条分隔键。零阶真空向量为常向量。}
+\end{proof}
+
+\subsection{\bi{Merging the row variables at a root of unity}{在单位根附近合并行变量}}
+\bi{Set all $r_i=r$, $s_i=s$. At a primitive $q$th root
+$\rho$ let $\delta=1-r^q$ and $p=p_q$ locally. Nonempty
+resonant sets form the class $\mathfrak R$ with $|A|=jq$,
+$j\ge1$. The other nonempty sets form $\mathfrak N$.
+By Lemma~\ref{lem:loop-divisor}, coefficients of $v$ below
+degree $p$ are regular at $\rho$. The recursion gives no
+other candidate poles except roots of unity. Choose local
+square roots of $h_A$ equal to one at $\rho$ on the resonant
+sets. Changes of their signs are diagonal conjugations.}
+{令所有 $r_i=r$、$s_i=s$。在本原 $q$ 次单位根 $\rho$ 附近记 $\delta=1-r^q$，局部记 $p=p_q$。非空共振集合组成 $\mathfrak R$，其 $|A|=jq$，$j\ge1$。其余非空集合组成 $\mathfrak N$。由引理\ref{lem:loop-divisor}，$v$ 在低于 $p$ 阶时的各系数在 $\rho$ 正则。递推式表明单位根外没有其他候选极点。在共振集合上选 $h_A$ 的局部平方根使其在 $\rho$ 处为一。改变符号只给出对角共轭。}
+
+\begin{lemma}\label{lem:loop-schur}
+\bi{The pole order of $[s^b]\log\lambda_m$ at $\rho$ is
+at most $\max(0,E_b(q))$. For $q\ge3$ and $b\ge2p$ its
+coefficient after multiplication by $\delta^{E_b(q)}$ and
+evaluation at $\rho$ equals}
+{在 $\rho$ 处，$[s^b]\log\lambda_m$ 的极点阶至多为 $\max(0,E_b(q))$。对 $q\ge3$、$b\ge2p$，乘以 $\delta^{E_b(q)}$ 后在 $\rho$ 的值为}
+\begin{equation}\label{eq:loop-schur}
+ [y^{b-2p}](R^0)^\top(J-yB)^{-1}R^0 .
+\end{equation}
+\bi{Here $J_{AA}=|A|/q$ is diagonal on $\mathfrak R$,
+$B$ is the restriction of $\sum_i C_iC_{i+1}$ to this block,
+and $R_A^0=\left.(1-h_A)[s^p]v_A\right|_{r=\rho}$. An empty
+block gives zero.}
+{其中 $J_{AA}=|A|/q$ 为 $\mathfrak R$ 上的对角阵，$B$ 为 $\sum_i C_i C_{i+1}$ 在此块的限制，$R_A^0=\left.(1-h_A)[s^p]v_A\right|_{r=\rho}$。空块贡献零。}
+\end{lemma}
+
+\begin{proof}
+\bi{Truncate $v$ just before degree $p$. Normalize this
+polynomial vector to $u_0$ using transpose, with the square
+root of its bilinear norm starting at one. Apply orthogonal
+subtraction and the same normalization successively to the
+remaining coordinate vectors. All operations are analytic
+near $(\rho,0)$ since the basis starts at the identity.
+In this basis write $\alpha=u_0^\top S u_0=1+O(s^2)$,
+where the linear term vanishes because $C_{00}=0$ and
+the derivative of $u_0$ has no vacuum component. The
+remaining entries of the first column are $O(s^p)$ by
+the truncated eigenvector equation. At degree $p$ in a
+nonempty coordinate the residual $S u_0-\alpha u_0$
+has coefficient $(1-h_A)[s^p]v_A$. Indeed the missing
+degree-$p$ vector would contribute $(D-I)[s^p]v$, while
+both a change of normalization at this order and the
+change in eigenvalue act along the vacuum. The identity
+holds first for generic $r$ and then by regularity of the
+residual.}
+{截断 $v$，只保留低于 $p$ 阶的项。用转置双线性型将此多项式向量归一化为 $u_0$，平方根取从一出发的分支。其余坐标向量逐个作正交扣除和同样的归一化。由于基在初始点为标准基，这些运算在 $(\rho,0)$ 附近解析。在此基中写 $\alpha=u_0^\top S u_0=1+O(s^2)$。一次项为零，因为 $C_{00}=0$ 且 $u_0$ 的一阶变化无真空分量。由截断特征方程，首列其余项为 $O(s^p)$。在非空坐标上，残差 $S u_0-\alpha u_0$ 的 $p$ 阶系数为 $(1-h_A)[s^p]v_A$。事实上，被截去的 $p$ 阶向量原应贡献 $(D-I)[s^p]v$，该阶的归一化修正与特征值修正仅沿真空方向。此式先在一般 $r$ 下成立，再由残差的正则性延拓。}
+
+\bi{Set $s=\delta y$, $\lambda=\alpha+\delta z$. In
+$\lambda I-S$ eliminate $\mathfrak N$ using its inverse
+analytic near $\delta=y=z=0$. The block between
+$\mathfrak R$ and $\mathfrak N$ was $O(s)$. Hence the
+correction in the resonant block is $O(s^2)$, that in its
+vacuum coupling is $O(s^{p+1})$ and that in the vacuum
+diagonal is $O(s^{2p})$. Before the correction, the first
+change of basis contributes a commutator with $D$ that
+vanishes within the resonant block at $\delta=0$. Since
+$h_A=(1-\delta)^{|A|/q}$ there, the three blocks after
+elimination are}
+{令 $s=\delta y$、$\lambda=\alpha+\delta z$。在 $\lambda I-S$ 中用 $\mathfrak N$ 块在 $\delta=y=z=0$ 附近解析的逆消去该块。原来 $\mathfrak R$ 与 $\mathfrak N$ 间的块为 $O(s)$。故共振块中的修正为 $O(s^2)$，其真空耦合的修正为 $O(s^{p+1})$，真空对角元的修正为 $O(s^{2p})$。修正前，基的一阶变化贡献与 $D$ 的对易子，在 $\delta=0$ 时的共振块内为零。共振块上 $h_A=(1-\delta)^{|A|/q}$，故消元后三种块分别为}
+\begin{align*}
+ RR &: \quad \delta\big(J+zI-yB+O(\delta)\big),\\
+ R0 &: \quad -\delta^p y^p\big(R^0+O(\delta)\big),\\
+ 00 &: \quad \delta z+O(\delta^{2p}y^{2p}) .
+\end{align*}
+\bi{For $p=1$ the same formulas define $R^0$ by the
+residual. The matrix after factoring out $\delta$ in the
+first line is invertible at the origin. Taking its Schur
+complement and dividing by $\delta$ gives}
+{在 $p=1$ 时也按残差定义 $R^0$。首行提出 $\delta$ 后的矩阵在原点可逆。取其舒尔补并除以 $\delta$，得}
+\[
+ z=\delta^{2p-2}y^{2p}H(\delta,y,z),\qquad
+ H(0,y,z)=(R^0)^\top(J+zI-yB)^{-1}R^0
+\]
+\bi{with $H$ analytic. The implicit derivative of the
+equation in $z$ at the origin is one, even for $p=1$.
+The solution is the vacuum branch by uniqueness away from
+$\delta=0$. Thus $\log\lambda-\log\alpha$ is divisible by
+$\delta^{2p-1}y^{2p}$, proving the upper bound after reading
+$[y^b]$. For $p\ge2$, $z$ vanishes at $\delta=0$. Dividing
+the log difference by $\delta^{2p-1}$ and setting $\delta=0$
+therefore gives $y^{2p}H(0,y,0)$. The analytic term
+$[y^b]\log\alpha$ carries $\delta^b$, proving
+\eqref{eq:loop-schur}.}
+{其中 $H$ 解析。将方程移至一侧，在原点关于 $z$ 的导数为一，$p=1$ 也成立。由 $\delta\ne0$ 时的唯一性，隐函数解正是真空分支。因此 $\log\lambda-\log\alpha$ 被 $\delta^{2p-1}y^{2p}$ 整除，取 $[y^b]$ 即得上界。当 $p\ge2$ 时，$z$ 在 $\delta=0$ 消失。故将对数差除以 $\delta^{2p-1}$ 再令 $\delta=0$ 得 $y^{2p}H(0,y,0)$。解析项 $[y^b]\log\alpha$ 带有 $\delta^b$，从而得式\eqref{eq:loop-schur}。}
+\end{proof}
+
+\subsection{\bi{The amplitude for a consecutive block}{连续粒子块的振幅}}
+\begin{lemma}\label{lem:loop-amplitude}
+\bi{For $q\ge3$ the vector $R^0$ is supported on consecutive
+blocks of $q$ particles and has the common value}
+{对 $q\ge3$，向量 $R^0$ 支撑在连续 $q$ 粒子块上，其共同取值为}
+\begin{equation}\label{eq:loop-amplitude}
+ R_A^0=c^{q-2}\frac{(1-\rho)^q}{q^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{At $p=q-1$ the only possible resonant divisor belongs
+to a consecutive block of size $q$, by
+Lemma~\ref{lem:loop-divisor}. In any term with such a
+divisor every internal bond occurs exactly once. At this
+first order no other state can supply a resonant divisor
+to $v_A$. Relabel the block by $1,\ldots,q$ and return
+to independent row variables. For small $|r_i|$, iterate
+$S$ from the vacuum and divide by its vacuum component.
+The simple dominant projection gives convergence in a
+neighborhood of the vertical origin, so coefficients can
+be extracted before the limit. No nonempty squarefree
+subset of the internal bonds contributes to the vacuum
+component since an extreme row is touched just once.
+Normalization thus leaves the coefficient of
+$s_1\cdots s_{q-1}$ unchanged.}
+{由引理\ref{lem:loop-divisor}，在 $p=q-1$ 时只有连续 $q$ 粒子块能给出共振除数。含此除数的项必须将每条内部键恰用一次。在这个首次出现的次数，其他状态不能向 $v_A$ 传递共振除数。将该块重标为 $1,\ldots,q$ 并回到独立行变量。取 $|r_i|$ 充分小，从真空迭代 $S$，除以真空分量。单重主谱投影保证在竖向变量原点的一个邻域内收敛，故可在极限前取系数。内部键的任意非空无重复子集都有最外行只被触及一次，因而不能贡献到真空分量。故归一化不改变 $s_1\cdots s_{q-1}$ 的系数。}
+
+\bi{Each row flips on its first contact. An interior row
+must stay at its second contact, contributing $c$, even
+for contacts in the same column by the entry of $C^2$.
+Let $n_j\ge0$ be the number of steps from application of
+bond $j$ to the output, and $n_0=n_q=0$. Row $i$ stays
+occupied for $\max(n_{i-1},n_i)$ full intervening weights.
+The symmetric transfer also contributes $\sqrt{h_A}$ at
+the output. After removing $\sqrt{h_A}c^{q-2}$, the sum is}
+{每行在首次接触时翻转。内部行在第二次接触时必须停留并给出 $c$，即使两次接触同列，由 $C^2$ 的矩阵元也得到此值。记第 $j$ 条键作用后到输出有 $n_j\ge0$ 步，置 $n_0=n_q=0$。第 $i$ 行占用期间得到 $\max(n_{i-1},n_i)$ 个完整的中间权。对称转移还在输出处给出 $\sqrt{h_A}$。提出 $\sqrt{h_A}c^{q-2}$ 后，和为}
+\begin{align*}
+ W&=\sum_{n_1,\ldots,n_{q-1}\ge0}
+      \prod_i r_i^{\max(n_{i-1},n_i)}\\
+  &=\prod_i(1-r_i)\sum_{m_1,\ldots,m_q\ge0}
+     \prod_i r_i^{m_i}\prod_{j<q}(1+\min(m_j,m_{j+1})).
+\end{align*}
+\bi{Indeed $r_i^l=(1-r_i)\sum_{m_i\ge l}r_i^{m_i}$, after
+which $0\le n_j\le\min(m_j,m_{j+1})$ independently. The sums
+converge absolutely here. Split each link factor as
+$1+m_{j+1}-(m_{j+1}-m_j)_+$. Choosing the first two terms
+as a group on even one link separates the corresponding
+left and right sums. These sums are rational, with divisors
+only from nonempty subsets of the respective side. To
+check this, partition by the ordered groups of equal $m_i$.
+On each part the weight apart from the $r_i$ is polynomial
+in the common minimum and successive positive differences.
+Each difference has a geometric weight with ratio the
+product of the variables above that level, and powers of
+the difference follow by logarithmic differentiation.
+Thus a separated term has no $1-h_A$ divisor and stays
+regular at the homogeneous primitive root.}
+{事实上 $r_i^l=(1-r_i)\sum_{m_i\ge l}r_i^{m_i}$，代入后各 $n_j$ 独立满足 $0\le n_j\le\min(m_j,m_{j+1})$。此处绝对收敛。将每个连接因子拆为 $1+m_{j+1}-(m_{j+1}-m_j)_+$。只要有一处选取前两项组成的整体，求和就分成左右两侧的乘积。这些和是有理函数，除数只来自各侧的非空子集。为此按 $m_i$ 相等的分组及组间次序分类。每类中除去 $r_i$ 后，权是共同最小值与相邻正差的多项式。每个差的几何权之比为该层以上各变量的乘积，差的幂由对数微分产生。故分离项无 $1-h_A$ 除数，且在齐次本原根处正则。}
+
+\bi{Only the strict ordering $m_1<\cdots<m_q$ in the product
+of negative parts remains after multiplication by $1-h_A$
+and restriction to $h_A=1$. The sum over $m_1$ cancels
+that factor. Put $Q_j=\prod_{i>j}r_i$. The sum over the
+$j$th positive difference is $-\sum_{l\ge1}lQ_j^l
+=-Q_j/(1-Q_j)^2$. Continuing the rational expression and
+setting $r_i=\rho$ now gives}
+{各连接因子全取负的正部时只剩严格次序 $m_1<\cdots<m_q$，其余项在乘以 $1-h_A$ 并限制到 $h_A=1$ 后消失。对 $m_1$ 求和消去该因子。记 $Q_j=\prod_{i>j}r_i$，第 $j$ 个正差求和给出 $-\sum_{l\ge1}lQ_j^l=-Q_j/(1-Q_j)^2$。作有理延拓并取 $r_i=\rho$ 得}
+\[
+ R_A^0=c^{q-2}(1-\rho)^q
+      \prod_{j=1}^{q-1}\frac{-\rho^j}{(1-\rho^j)^2}.
+\]
+\bi{The products of $1-\rho^j$ and $-\rho^j$ over the
+indicated indices equal $q$ and one, respectively, by
+evaluating $(x^q-1)/(x-1)$ at one and zero.}
+{将 $(x^q-1)/(x-1)$ 在一和零处求值可知，所列下标上 $1-\rho^j$ 和 $-\rho^j$ 的乘积分别为 $q$ 和一。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:loop-den}}{定理\ref{thm:loop-den}的证明}]
+\bi{The upper bound of Lemma~\ref{lem:loop-schur} passes
+to the two-height difference. At $q=1,2$ it is attained
+in \eqref{eq:loop-top} by the highest power of $w$.
+For $q\ge3$, a term $C_i C_{i+1}$ changes particle number
+by at most two. Hence different resonant layers cannot
+communicate. In \eqref{eq:loop-schur} the accessible layer
+has $J=I$ by Lemma~\ref{lem:loop-amplitude}. There $B$
+allows exactly a swap $01\leftrightarrow10$ of weight one
+or a stay on $11$ of weight $c^2=w$. The inverse therefore
+gives $b-2q+2$ steps starting and ending at consecutive
+blocks. The coefficients at fixed $b$ are affine in height
+for $m\ge b$, by the placement count in
+Theorem~\ref{thm:loop-height}. The same is true after
+multiplication by the prescribed pole factor and evaluation.
+Divide by $m$ and take the limit. At fixed step count only
+boundedly many starting translates can encounter an end.
+The common amplitude occurs twice, proving
+\eqref{eq:loop-return}. For real $w>0$ all terms are
+nonnegative and the path staying throughout contributes
+$[w(q-1)]^{b-2q+2}>0$. Thus every required factor occurs
+over $\mathbb Q(w)$.}
+{引理\ref{lem:loop-schur}的上界传到两高度之差。$q=1,2$ 时式\eqref{eq:loop-top}中 $w$ 的最高幂已取到此界。对 $q\ge3$，每项 $C_i C_{i+1}$ 改变粒子数至多为二，故不同的共振层无法连通。由引理\ref{lem:loop-amplitude}，式\eqref{eq:loop-schur}可达的层上 $J=I$。在此层中 $B$ 恰允许权一的交换 $01\leftrightarrow10$ 或 $11$ 上权 $c^2=w$ 的停留。故逆矩阵展开给出从连续块出发又回到连续块的 $b-2q+2$ 步。由定理\ref{thm:loop-height}中的平移计数，固定 $b$ 的系数在 $m\ge b$ 时为高度的仿射函数，乘以指定的极点因子并求值后仍如此。除以 $m$ 取极限，固定步数下只有有界多个初始平移位置能碰到边缘。共同振幅出现两次，得到式\eqref{eq:loop-return}。实 $w>0$ 时各项非负，全程停留已贡献 $[w(q-1)]^{b-2q+2}>0$。故在 $\mathbb Q(w)$ 上每个所列因子都出现。}
+
+\bi{At $r=\infty$ use $T_m^{-1}=V_m^{-1}D^{-1}$. At
+$1/r=s=0$ this has the simple eigenvalue one, and its
+analytic branch pairs with $1/\lambda_m$ by uniqueness
+for large finite $r$ at $s=0$. Thus $F_b$ stays bounded
+at infinity, with nonzero highest $w$ coefficient there
+by \eqref{eq:loop-top}. This proves both degrees. The
+integral series $b F_b$ times the integral denominator
+gives the integer polynomial in \eqref{eq:loop-num}.}
+{在 $r=\infty$ 处用 $T_m^{-1}=V_m^{-1}D^{-1}$。在 $1/r=s=0$ 时它有单重特征值一，由充分大有限 $r$ 在 $s=0$ 处的唯一性，其解析分支对应 $1/\lambda_m$。故 $F_b$ 在无穷远有界，且由式\eqref{eq:loop-top}，其最高 $w$ 幂的系数在那里非零。这证明两个次数。整系数级数 $b F_b$ 乘整系数分母即得式\eqref{eq:loop-num}的整系数多项式。}
+
+\bi{Finally $\sum_{q\le x}\varphi(q)
+=\sum_{d\le x}\mu(d)\sum_{i\le x/d} i
+=3x^2/\pi^2+O(x\log(2x))$, using
+$\sum_d\mu(d)/d^2=6/\pi^2$. For $Q=\lfloor b/2\rfloor+1$
+the degree is $\sum_{q\le Q}(b+3-2q)\varphi(q)-2$.
+Summing the cumulative totient function with weight two
+up to $Q-1$ and adding the last weight times the full sum
+gives $2Q^3/\pi^2+O(Q^2\log Q)$, as claimed.}
+{最后，由 $\sum_d\mu(d)/d^2=6/\pi^2$ 得 $\sum_{q\le x}\varphi(q)=\sum_{d\le x}\mu(d)\sum_{i\le x/d}i=3x^2/\pi^2+O(x\log(2x))$。记 $Q=\lfloor b/2\rfloor+1$，则分母次数为 $\sum_{q\le Q}(b+3-2q)\varphi(q)-2$。将欧拉函数的部分和乘二累加到 $Q-1$，再加末项权乘完整部分和，得 $2Q^3/\pi^2+O(Q^2\log Q)$，即所述结果。}
+\end{proof}

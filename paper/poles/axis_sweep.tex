@@ -1,0 +1,251 @@
+\section{\bi{Eliminating the two ends of a finite strip}{消去有限条带的两端}}\label{sec:axis-sweep}
+\bi{One can recover directional coefficients without computing
+an eigenvector or knowing the reduced denominator. Keep the
+boxes of \eqref{eq:axis-boxes}. Let $E$ advance the length
+$L$ by one and put}
+{沿用式\eqref{eq:axis-boxes}的矩形，下面给出直接计算分方向系数的方法，无须计算特征向量或预知最简分母。记 $E$ 为将长度 $L$ 增加一的平移算子，设}
+\begin{equation}\label{eq:axis-filter}
+ W_j(E)=\prod_{k=1}^j\prod_{l=1}^k
+   \left(\frac{E-X^kZ^l}{1-X^kZ^l}\right)^{j-k+1},
+ \qquad n_j=\deg W_j=\binom{j+2}3 .
+\end{equation}
+
+\begin{theorem}\label{thm:axis-filter}
+\bi{For every $1\le j\le b$ the directional coefficient equals}
+{对每个 $1\le j\le b$，分方向系数满足}
+\begin{equation}\label{eq:axis-cancel}
+ f_j=\left.W_j(E)(E-1)[Y^j]\log
+          \frac{P_{b,L}}{P_{b-1,L}}\right|_{L=0}.
+\end{equation}
+\bi{This requires lengths only up to $1+n_b$. The identity
+holds at all real $0<X,Z<1$, and after reduction in fields
+of characteristic greater than $2b$ wherever the displayed
+divisors are nonzero.}
+{所需长度至多为 $1+n_b$。等式对所有实数 $0<X,Z<1$ 成立，在特征大于 $2b$ 的域中，只要所示除数不为零，也可约化使用。}
+\end{theorem}
+\begin{proof}
+\bi{First take independent $X,Z$. For fixed $m$ write the
+negative sets of successive columns of a configuration with
+$j$ horizontal starts. Put an extra empty column at either
+end. There are $j$ additions and $j$ removals of individual
+bits, so compressing equal successive columns gives only
+finitely many possible lists. Mark the actual length by $z$.
+A nonempty block of equal columns, with size $k$ and $l$
+runs in each column, sums to $zh/(1-zh)$ with $h=X^k Z^l$.
+An interior block of empty columns gives $z/(1-z)$, and the
+two end blocks independently give $1/(1-z)$ since each may
+have zero actual length. The all-empty case gives a single
+$1/(1-z)$. These products are strictly proper rational
+functions, so their partial fractions give the sequence
+starting at $L=0$.}
+{先取独立的 $X,Z$。固定 $m$，依次写出有 $j$ 个横段起点的构型中各列的负点集合，两端各补一空列。总共增加 $j$ 位、删除 $j$ 位，故压缩相同相邻列后只有有限多种列表。用 $z$ 标记实际长度。一个非空等列块若每列大小为 $k$、段数为 $l$，对正长度求和得 $zh/(1-zh)$，其中 $h=X^k Z^l$。内部空列块给 $z/(1-z)$，首尾两块的实际长度均可为零，故各给 $1/(1-z)$。全空情形只有一个 $1/(1-z)$。这些乘积都是严格真分式，故部分分式给出的序列从 $L=0$ 起有效。}
+
+\bi{Reaching size $k>0$ uses at least $k$ additions.
+Between any two separate blocks of size $k$ at least one
+more addition is needed, even if the two sets coincide.
+There are at most $j-k+1$ such blocks. At most $j+1$ empty
+blocks occur since each departure from an empty column uses
+an addition. By $[z^L](1-zh)^{-r}=\binom{L+r-1}{r-1}h^L$,
+the order-$j$ sequence is a polynomial of degree at most
+$j$ plus terms}
+{到达大小 $k>0$ 至少需要增加 $k$ 位。两次不同块出现大小 $k$ 的列之间，即使两个集合相同，也至少要再增加一位。故这种块至多有 $j-k+1$ 个。每次离开空列要增加一位，所以空列块至多 $j+1$ 个。由 $[z^L](1-zh)^{-r}=\binom{L+r-1}{r-1}h^L$，$j$ 阶序列为次数至多 $j$ 的多项式与下列项之和}
+\[
+ p(L)(X^kZ^l)^L,\qquad
+ 1\le l\le k\le j,\quad\deg p\le j-k .
+\]
+\bi{Under multiplication the series orders, exponents and
+polynomial degree bounds all add, taking $k=l=0$ for the
+polynomial part. This proves the same form for
+$[Y^j]\log P_{m,L}$.}
+{相乘时，令普通多项式部分的 $k=l=0$，则级数阶、两指数和多项式次数界都相加。故 $[Y^j]\log P_{m,L}$ 具有同样的形式。}
+
+\bi{For real $0<X,Z<1$ the column transfer at $Y=0$ is
+triangular in subset order and the diagonal has a single
+one. All other diagonal entries have modulus below one.
+A small spectral circle around one therefore defines an
+analytic projection and an eigenvalue $\lambda_m(Y)$.
+The boundary amplitude is one at zero because $P_{m,L}(0)=1$
+with $Y$ the varying argument. A second contour around the
+remaining eigenvalues gives}
+{对实数 $0<X,Z<1$，$Y=0$ 时的列转移矩阵按子集序排列成三角形，只有一个对角元为一，其余对角元的模均小于一。在一附近取小圆得到解析的谱投影与特征值 $\lambda_m(Y)$。以 $Y$ 为自变量时 $P_{m,L}(0)=1$，故真空支的边界振幅在零点为一。用另一条路径围住其余谱得}
+\[
+ P_{m,L}=\lambda_m^L\big(C_m(Y)+O(\rho^L)\big),\qquad
+ C_m(0)=1,\quad \rho<1
+\]
+\bi{uniformly on a small disk. Taking a log and extracting
+coefficients by Cauchy's formula shows that the ordinary
+polynomial is exactly $L[Y^j]\log\lambda_m+[Y^j]\log C_m$ because its difference
+from this expression tends to zero. At height
+zero take $\lambda_0=C_0=1$. A first difference removes the
+constant. Each $E-h$ lowers the polynomial degree of a term
+$p(L)h^L$ by one, and $W_j(1)=1$. The degree follows by
+summing $k(j-k+1)$ over $k$. Subtract heights and use
+\eqref{eq:rod-strip}. Clearing the filter denominators and
+the integers in the log expansion proves the rational
+identity also at coinciding frequencies and gives the
+asserted reduction. In fact \eqref{eq:axis-cancel} itself
+provides a representation over the localized coefficient ring.}
+{在某个小盘上一致成立。取对数并用柯西公式取系数，普通多项式与 $L[Y^j]\log\lambda_m+[Y^j]\log C_m$ 之差趋于零，故两者相等。高度零时取 $\lambda_0=C_0=1$。先作一次差消去常数。每个 $E-h$ 将 $p(L)h^L$ 中的多项式次数降低一次，且 $W_j(1)=1$。将 $k(j-k+1)$ 对 $k$ 求和得所述次数。两高度相减，再用式\eqref{eq:rod-strip}。清除滤波因子的分母和对数展开中的整数除数后，此有理恒等式也适用于不同频率相合的情形，并给出所述约化。式\eqref{eq:axis-cancel}本身就给出局部化系数环上的表示。}
+\end{proof}
+
+\subsection{\bi{Counting horizontal flips across a cut}{切口两侧的水平翻转计数}}
+\bi{Write $\theta^2=Y$. Assign $\theta$ to each change along
+a row including both fixed ends. Keep $X^{|A|}Z^{c(A)}$
+as the full column weight. Contract $L\ge1$ columns from the
+left, leaving their last spins free and omitting their bonds
+to the next column. Split these output bits at any row into
+a top string and a bottom string, making a matrix $F$. For
+an integer $T\ge1$ let $J$ count its Smith factors over
+$\mathbb F[[\theta]]$ of order below $T$.}
+{令 $\theta^2=Y$。在每行包括两个固定端点的相邻位之间，每次翻转付 $\theta$。整列权仍为 $X^{|A|}Z^{c(A)}$。从左侧收缩 $L\ge1$ 列，保留末列自旋，不计它们与下一列之间的键。沿任一切口将输出位分为上、下两串，排成矩阵 $F$。取整数 $T\ge1$，记 $J$ 为其在 $\mathbb F[[\theta]]$ 上次数低于 $T$ 的 Smith 不变因子个数。}
+
+\begin{theorem}\label{thm:axis-cut}
+\bi{For any field and column weights as above,}
+{在任意域及上述列权下，}
+\begin{equation}\label{eq:axis-cut}
+ J\le \exp\big(1+\sqrt{T\log 2\,\log(L+1)}\big).
+\end{equation}
+\bi{If a terminal index also records the three weights
+$1,n,n^2$ for total occupied area $n$, the right hand side
+can be multiplied by three.}
+{若另用末端指标记录总占据面积 $n$ 的三种权 $1,n,n^2$，则右端可乘三。}
+\end{theorem}
+\begin{proof}
+\bi{Take a nonzero minor of size $j$ and replace $\theta$
+in each row $i$ by an independent $\theta_i$. Let $s=1$
+for the ordinary matrix, $s=3$ for the marked matrix.
+For a row at distance $d$ on either side of the cut, counting
+the nearest row as one, factor the matrix through the entire
+length-$L$ spin history of this row and the $d-1$ output
+bits between it and the cut. Indeed, conditioning on the
+history separates all interactions on opposite sides of
+this row. Include the row weight once and copy its final bit
+and the intervening output bits to their prescribed side.
+If the terminal mark is present, send the area power on the
+side without the terminal index, leaving the binomial sum
+$(n_1+n_2)^a=\sum_{h=0}^a\binom ah n_1^h n_2^{a-h}$ for
+$a\le2$ on the other side. This costs at most $s$ choices.}
+{取一个 $j$ 阶非零子式，将各行 $i$ 的 $\theta$ 换为独立变量 $\theta_i$。普通情形记 $s=1$，带计数时记 $s=3$。在切口任一侧取第 $d$ 行，最近的一行为第一行。让矩阵通过该行长 $L$ 的完整自旋历史和该行到切口之间的 $d-1$ 个输出位分解。固定此历史后，行两侧的相互作用分离。该行的权只付一次，把它的末位及中间各输出位复制到指定一侧。若有末端计数指标，传递无末端指标一侧的面积幂次，在另一侧按 $(n_1+n_2)^a=\sum_{h=0}^a\binom ah n_1^h n_2^{a-h}$ 合并，其中 $a\le2$。这至多花费 $s$ 种选择。}
+
+\bi{From a fixed plus bit, choosing $r$ of the $L$ possible
+flip positions specifies the history. Thus at most
+$s2^{d-1}\binom Lr$ intermediate indices have this value of
+$r$, each carrying a factor $\theta_i^r$. Cauchy--Binet
+selects $j$ distinct intermediate indices in each minor term.
+Writing $\bar r$ for their average, convexity gives}
+{从固定正位出发，在 $L$ 个可能位置中选出 $r$ 个翻转点就确定了历史。因此有此 $r$ 值的中间指标至多 $s2^{d-1}\binom Lr$ 个，每个带因子 $\theta_i^r$。由 Cauchy--Binet 公式，子式的每项选择 $j$ 个不同的中间指标。记平均翻转数为 $\bar r$，由凸性有}
+\[
+ j e^{-\lambda\bar r}\le
+  \sum_{\text{\bi{selected}{选中}}}e^{-\lambda r}
+     \le s\,2^{d-1}(1+e^{-\lambda})^L \qquad (\lambda>0).
+\]
+\bi{Put $\lambda=\log(L+1)$, so $L\log(1+e^{-\lambda})<1$.
+For each row this proves divisibility of the whole minor
+by a power of $\theta_i$ whose exponent divided by $j$
+is at least}
+{取 $\lambda=\log(L+1)$，则 $L\log(1+e^{-\lambda})<1$。因此对每一行，整个子式都被 $\theta_i$ 的某个幂整除，该幂次除以 $j$ 至少为}
+\[
+ \frac{(\log(j/s)-1-(d-1)\log2)_+}{\log(L+1)}.
+\]
+\bi{Each side has at least $\log_2(j/s)$ rows by the output
+dimensions. The variables are independent, so every monomial
+satisfies all the divisibility conditions simultaneously.
+Sum on both sides and bound each decreasing sum below by
+the integral from zero to infinity. Upon identifying all
+variables, cancellation can only increase the order. Hence}
+{由输出维数，两侧各至少有 $\log_2(j/s)$ 行。变量独立，故每个单项式同时满足各行的整除条件。两侧相加，以从零到无穷的积分作为每侧递减函数左端和的下界。令所有变量相同后，相消只会提高次数。故}
+\[
+ j^{-1}\operatorname{ord}_{\theta}\det F_{I,J'}
+ \ge \frac{(\log(j/s)-1)_+^2}{\log 2\,\log(L+1)}
+ \qquad(|I|=|J'|=j).
+\]
+\bi{For $J>0$ the minimum order among size-$J$ minors is the
+sum of the first $J$ Smith orders, hence less than $JT$.
+This follows by diagonalization, since invertible row and
+column operations preserve the ideal generated by minors
+of a given size. The bound follows, and $J=0$ is immediate.}
+{对 $J>0$，所有 $J$ 阶子式的最低次数等于前 $J$ 个 Smith 次数之和，故小于 $JT$。这是因为可逆行列变换保持同阶子式生成的理想，对角化后即可读取。代入即得结论，$J=0$ 时显然。}
+\end{proof}
+
+\begin{corollary}\label{cor:axis-cost}
+\bi{At a regular input of Theorem~\ref{thm:axis-filter} one
+can compute $f_1,\ldots,f_b$ in at most}
+{在定理\ref{thm:axis-filter}的正则输入点上，计算 $f_1,\ldots,f_b$ 所需的底域运算次数至多为下式所示的量。}
+\begin{equation}\label{eq:axis-cost}
+ \operatorname{poly}(b)
+ \exp\!\left(3\sqrt{(b+1)\log2\,
+             \log\left(2+\tbinom{b+2}3\right)}\right)
+\end{equation}
+\bi{field operations. The entire integer polynomial $N_b$
+can be reconstructed in $\exp(O(\sqrt{b\log b}))$ bit
+operations.}
+{整个整系数多项式 $N_b$ 可在 $\exp(O(\sqrt{b\log b}))$ 次位运算内重建。}
+\end{corollary}
+\begin{proof}
+\bi{An update acts on each bit by
+$\left(\begin{smallmatrix}1&\theta\\\theta&1\end{smallmatrix}\right)$
+and then applies the new column weights. To pay $Z$ at a
+vertical start it suffices to remember one preceding bit,
+so the local matrix sizes at most double. In the ring modulo
+$\theta^T$ apply the two factorizations of
+Theorem~\ref{thm:sweep} along the column. Their proof uses
+only that the first pass retains a primitive basis on one
+side and the second counts generators of the image of the
+actual cut matrix. Each nonzero diagonal ideal in the reduced
+Smith form needs exactly one generator, so the number retained
+is bounded by \eqref{eq:axis-cut}. This argument uses the
+exact state reduced to the ring, which agrees with successive
+exact updates and reductions. A direct calculation uses
+$T=2b+1$.}
+{一次更新先以 $\left(\begin{smallmatrix}1&\theta\\\theta&1\end{smallmatrix}\right)$ 作用于各位，再付新列权。要在竖段起点付 $Z$，只须记住前一位，故局部矩阵尺寸至多翻倍。在模 $\theta^T$ 的环上，沿列执行定理\ref{thm:sweep}中的两遍分解。该证明只用到第一遍在一侧保留可扩充为基的向量，第二遍计算实际切口矩阵像模的生成元个数。约化后的 Smith 形每个非零对角理想需要一个生成元，故保留的个数由式\eqref{eq:axis-cut}控制。这里用的是精确状态在环中的约化，与逐次精确更新再约化相同。直接计算可用 $T=2b+1$。}
+
+\bi{For unmarked weights use $T=b+1$. By symmetry of the
+horizontal bond the opposite state of a given length is
+the same. Apply \eqref{eq:correct} along the length, keeping
+the exact bond and column operators modulo $\theta^{2T}$.
+Each column contributes a contraction with its exact update
+between the approximate left and right prefixes. Subtract
+the contraction across each internal bond. With exact prefixes
+this counts each configuration $L-(L-1)=1$ time. The error
+linear in any one prefix cancels between its neighboring
+column and bond by the exact recursion on the other side.
+Every remaining error is divisible by $\theta^{2T}$, which
+suffices through $Y^b$. For all lengths up to $1+n_b$
+there are polynomially many cuts and updates. Elimination
+and contracting a pair of matrix products each cost at most
+a polynomial in $b$ times the cube of the bound on the
+matrix size, by multiplication from one end. This gives
+\eqref{eq:axis-cost}.}
+{对无计数的权取 $T=b+1$。水平键对称，故给定长度的反向状态也可复用。沿长度方向应用式\eqref{eq:correct}，保留模 $\theta^{2T}$ 的精确键及列算子。每列在近似左右前缀之间插入该列的精确更新并收缩，再减去每条内部列间切口的收缩。前缀精确时每个构型计 $L-(L-1)=1$ 次。任一前缀的一次误差，由另一侧的精确递推在相邻的列项与切口项之间抵消。其余误差均被 $\theta^{2T}$ 整除，足以求到 $Y^b$。对所有不超过 $1+n_b$ 的长度，切口数与更新数均为多项式量。消元和从一端逐步收缩两个矩阵乘积的代价，均至多为 $b$ 的多项式乘以矩阵尺寸界的三次方。这就给出式\eqref{eq:axis-cost}。}
+
+\bi{For the integer computation, use these evaluations in
+Corollary~\ref{cor:axis-crt}. There are $O(b^8)$ grid points
+by \eqref{eq:axis-degrees}. For each nonzero $X$ the number
+of forbidden $Z$ is at most $\sum_{k\le b}\sum_{l\le k}l
+=\binom{b+2}3$. Thus a prime of polynomial size above
+$(c_b+1)\binom{b+2}3+d_b+c_b+2b+4$ suffices for a common
+grid by exclusion. The bit length of $2H_b$ is $O(b^4)$.
+For example, the prime number theorem supplies more than
+$b^5$ primes in $[b^{10},2b^{10}]$ for sufficiently large $b$.
+Trial division, finding the grid, making $D_b$ by polynomial
+multiplication, interpolation and combining residues take
+polynomial bit cost outside the evaluations. Each field
+operation costs polynomially many bits. This proves the claim
+without a bound on the intermediate sizes of direct rational
+elimination.}
+{计算整数时，用此方法为推论\ref{cor:axis-crt}取样。由式\eqref{eq:axis-degrees}，网格共有 $O(b^8)$ 个点。对每个非零 $X$，禁用的 $Z$ 至多有 $\sum_{k\le b}\sum_{l\le k}l=\binom{b+2}3$ 个。故取大于 $(c_b+1)\binom{b+2}3+d_b+c_b+2b+4$ 的多项式大小的素数，即可通过排除法找到公共网格。$2H_b$ 的位数为 $O(b^4)$。例如由素数定理，充分大的 $b$ 在 $[b^{10},2b^{10}]$ 内有超过 $b^5$ 个素数。试除、选网格、多项式乘法构造 $D_b$、插值和合并余数，在求值之外只需多项式位代价。各底域运算也只需多项式位代价。此证明无须控制直接分数消元中的中间数大小。}
+\end{proof}
+
+\bi{For the first two responses propagate the three terminal
+weights of Theorem~\ref{thm:axis-cut}, updating the powers by
+the binomial rule. The resulting components are the value and
+the first two $X\partial_X$ derivatives. Differentiate also
+$W_j$ in \eqref{eq:axis-cancel}, applying the product and
+quotient rules to these triples. At positive physical parameters
+substitute $Y=\eta/(1+\eta)$, compose with the frozen-direction map and apply the direct tail
+bounds of \cite{SeriesDirectional}.
+The field derivatives here are taken before the change of
+variable. This gives converging intervals for $p,M,\chi$.
+Change the sign of $M$ for a negative field. The free energy
+per site is $-k_{\rm B}T_{\rm phys}p$.}
+{对前两阶响应，传递定理\ref{thm:axis-cut}的三种末端权，按二项式规则更新幂次。所得三个分量为函数值及前两阶 $X\partial_X$ 导数。式\eqref{eq:axis-cancel}中的 $W_j$ 也要同步求导，对三元组应用乘积和商法则。正的物理参数下代入 $Y=\eta/(1+\eta)$，复合单方向冻结映射，再用文献\cite{SeriesDirectional}中直接求和的尾界。此处先求场导数再换元。这样给出 $p,M,\chi$ 的收敛区间。负场时将 $M$ 变号。每点自由能为 $-k_{\rm B}T_{\rm phys}p$。}

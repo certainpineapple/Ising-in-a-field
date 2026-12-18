@@ -54,6 +54,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | reconstruction | 69 | 5 |
 | endpoints | 82 | 17 |
 | directional | 109 | 5 |
+| poles | 118 | 7 |
 
 ## Further checks by paper
 
@@ -169,6 +170,25 @@ python -B scripts/check_high_area.py
 python -B -m unittest discover -s scripts -p "test_rod*.py"
 ~~~
 
+### Two directional denominators
+
+The first two commands regenerate both integer tables from the strip transfers and compare them with the deposited coefficients. Further checks compare principal parts, evaluate physical intervals, count numerator constraints and compare the change of variables through 450 coefficients. The last column of the dimension calculation is an upper bound.
+
+~~~sh
+python -B scripts/axis_recurrence.py --n 8 --check
+python -B scripts/loop_core.py --check
+python -B scripts/check_axis_poles.py
+python -B scripts/check_loop.py
+python -B scripts/axis_boxes.py
+python -B scripts/axis_sweep.py --n 6 --correct
+python -B scripts/axis_field.py --check
+python -B scripts/loop_sweep.py --n 7
+python -B scripts/numerator_freedom.py
+python -B scripts/loop_bridge.py
+python -B -m unittest discover -s scripts -p "test_axis*.py"
+python -B -m unittest discover -s scripts -p "test_loop*.py"
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -181,6 +201,7 @@ python -B -m unittest discover -s scripts -p "test_rod*.py"
 - [零场响应与活度多项式](output/pdf/reconstruction-zh.pdf)　小盒重建分别复至五阶与三阶。四十六阶只测整数解码，复温度常数采用有理界。
 - [角矩阵和温度展开](output/pdf/endpoints-zh.pdf)　核对有限主元、循环拼接、54 个有理矩形枚举及两次模运算，并独立重建低温表，验证六组插值宽度。
 - [分方向级数](output/pdf/directional-zh.pdf)　核对有理函数、极点和大面积系数，分别检验直接求和及反演找根。
+- [两种展开的最简分母](output/pdf/poles-zh.pdf)　重建八阶及九阶整数表，核对主部、矩形收缩、场区间和两种坐标变换。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

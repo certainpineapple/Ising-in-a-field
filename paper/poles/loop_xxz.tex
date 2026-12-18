@@ -1,0 +1,117 @@
+\section{\bi{Growth of the leading loop multipliers}{环展开极点首项的增长率}}\label{sec:loop-xxz}
+\bi{The return in \eqref{eq:loop-return} concerns an
+auxiliary one-dimensional system. Its threshold below does
+not locate a two-dimensional phase transition. The gap
+coordinates and the zero-momentum product state occur in
+the XXZ chain, see Fischbacher and Stolz
+\cite[Sec.~5, Eq.~(5.48)]{FischbacherStolz}. We derive the
+normalization for the present return observable.}
+{式\eqref{eq:loop-return}中的回返对应一个辅助一维系统。以下阈值不能用来定位二维相变。间隙坐标和零动量乘积态见 XXZ 链的研究，如 Fischbacher 与 Stolz\cite[第 5 节，式 (5.48)]{FischbacherStolz}。下面推导当前回返量的归一化。}
+
+\begin{theorem}\label{thm:loop-xxz}
+\bi{Fix $q\ge3$ and $w>0$. For $w>2$ take
+$w=2\cosh\gamma$, $\gamma>0$, and put}
+{固定 $q\ge3$ 和 $w>0$。当 $w>2$ 时取 $w=2\cosh\gamma$、$\gamma>0$，置}
+\[
+ x_j=\frac{\cosh((q/2-j)\gamma)}{\cosh(q\gamma/2)}
+        \qquad(0\le j\le q).
+\]
+\bi{Writing $m_n=m_{q,n}(w)$, one has}
+{记 $m_n=m_{q,n}(w)$，则}
+\begin{align}
+ \lim_{n\to\infty}m_n^{1/n}=\Lambda
+  &=\begin{cases}2q,&0<w\le2,\\
+                  (q-1)w+2x_1,&w>2,\end{cases}\label{eq:loop-growth}\\
+ \lim_{n\to\infty}\frac{m_n}{\Lambda^n}
+  &=\begin{cases}0,&0<w\le2,\\
+                  \prod_{j=1}^{q-1}(1-x_j^2),&w>2.
+      \end{cases}\label{eq:loop-atom}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+\bi{For particle positions $z_1<\cdots<z_q$ let
+$g_j=z_{j+1}-z_j-1$. This identifies translation classes
+with $\mathbb N_0^{q-1}$. Put the move multiplicities in
+the off-diagonal entries of $B$ and $w$ times the number
+of zero gaps on its diagonal. Moves reverse with equal
+multiplicity and the row sums are bounded by $2q+(q-1)w$.
+Hence $B$ is bounded self-adjoint on $\ell^2$ and
+$m_n=\langle e_0,B^n e_0\rangle$. The graph is connected
+even in any box $[0,L]^{q-1}$ with $L\ge1$. Move one empty
+site from the first nonzero gap to the left through the
+preceding zero gaps, send it out of the left end and repeat.}
+{将粒子位置按 $z_1<\cdots<z_q$ 排列，记 $g_j=z_{j+1}-z_j-1$。整体平移类与 $\mathbb N_0^{q-1}$ 一一对应。矩阵 $B$ 的非对角元取移动重数，对角元取 $w$ 乘零间隙数。逆向移动重数相同，行和至多为 $2q+(q-1)w$。故 $B$ 在 $\ell^2$ 上有界自伴，且 $m_n=\langle e_0,B^n e_0\rangle$。图在任意 $L\ge1$ 的盒 $[0,L]^{q-1}$ 内仍连通。可从第一个非零间隙取一个空位，经前面的零间隙向左移动，送出左端，反复操作即可。}
+
+\bi{Set $x_j=1$ for all $j$ if $w\le2$. In both cases
+$x_0=x_q=1$. For $\psi(g)=\prod_{j=1}^{q-1}x_j^{g_j}$,
+an outer move increases one end gap, and each positive
+gap can send a vacancy either way, including out of the
+system. Hence}
+{若 $w\le2$，令全部 $x_j=1$。两种情形均有 $x_0=x_q=1$。取 $\psi(g)=\prod_{j=1}^{q-1}x_j^{g_j}$。向外移动会增加一个端部间隙，每个正间隙可向任一侧送出一个空位，包括送到系统外。因此}
+\begin{equation}\label{eq:loop-ratio}
+ \frac{(B\psi)(g)}{\psi(g)}=x_1+x_{q-1}
+    +\sum_{j=1}^{q-1}
+      \begin{cases}
+       w,&g_j=0,\\
+       (x_{j-1}+x_{j+1})/x_j,&g_j>0.
+      \end{cases}
+\end{equation}
+\bi{For $w>2$ the hyperbolic addition identity gives
+$x_{j-1}+x_{j+1}=w x_j$ and $0<x_j<1$ in the interior.
+Thus $B\psi=\Lambda\psi$ and
+$\|\psi\|^2=\prod_j(1-x_j^2)^{-1}$ over the internal gaps.
+For $w\le2$, \eqref{eq:loop-ratio} gives $B\psi\le2q\psi$.}
+{当 $w>2$ 时，双曲函数加法公式给出 $x_{j-1}+x_{j+1}=w x_j$，内部有 $0<x_j<1$。于是 $B\psi=\Lambda\psi$ 且 $\|\psi\|^2=\prod_j(1-x_j^2)^{-1}$，其中乘积取全部内部间隙。$w\le2$ 时式\eqref{eq:loop-ratio}给出 $B\psi\le2q\psi$。}
+
+\bi{Expanding squares gives}
+{展开平方得}
+\begin{align*}
+ \langle f,(\Lambda I-B)f\rangle
+ &=\tfrac12\sum_{g,h} B_{gh}\psi(g)\psi(h)
+  \left|\frac{f(g)}{\psi(g)}-\frac{f(h)}{\psi(h)}\right|^2\\
+ &\quad+\sum_g\left(\Lambda-\frac{(B\psi)(g)}{\psi(g)}\right)|f(g)|^2.
+\end{align*}
+\bi{The two squared terms before forming the cross product
+each sum to at most $\Lambda\|f\|^2$ by \eqref{eq:loop-ratio},
+so the expansion is absolutely summable for $f\in\ell^2$.
+Both terms on the right are nonnegative. Also
+$|\langle f,Bf\rangle|\le\langle |f|,B|f|\rangle$ by
+nonnegativity of the entries. Thus the spectrum
+lies in $[-\Lambda,\Lambda]$. Equality at the positive end
+requires $f/\psi$ constant by connectedness. For $w\le2$
+a nonzero constant is not square summable. For $w>2$ the
+positive endpoint is simple, with spectral mass
+$|\psi(0)|^2/\|\psi\|^2$ in $e_0$. An eigenvector at the
+negative endpoint would give a positive-end eigenvector
+after taking absolute values. This is impossible also when
+$w>2$, since then $f(0)\ne0$ and the term
+$B_{00}|f(0)|^2>0$ precludes equality with a negative
+quadratic form of the same magnitude. Bounded convergence
+of $(x/\Lambda)^n$ in the spectral measure proves
+\eqref{eq:loop-atom} and the growth when $w>2$.}
+{在展开交叉项前，两项平方和分别由式\eqref{eq:loop-ratio}控制在 $\Lambda\|f\|^2$ 以内，故对 $f\in\ell^2$ 展开绝对可和。右侧两项均非负。又因矩阵元非负，$|\langle f,Bf\rangle|\le\langle |f|,B|f|\rangle$。故谱在 $[-\Lambda,\Lambda]$ 内。在正端点取等号要求 $f/\psi$ 由连通性为常数。$w\le2$ 时非零常数不平方可和。$w>2$ 时正端点单重，$e_0$ 中的谱质量为 $|\psi(0)|^2/\|\psi\|^2$。若负端点存在特征向量，取绝对值后即得正端点特征向量。即使 $w>2$ 这也不可能，因为此时 $f(0)\ne0$，而 $B_{00}|f(0)|^2>0$ 阻止负二次型取到相同绝对值。对谱测度中的 $(x/\Lambda)^n$ 用有界收敛，即证式\eqref{eq:loop-atom}及 $w>2$ 时的增长率。}
+
+\bi{For $0<w\le2$ restrict the matrix to $[0,L]^{q-1}$.
+The constant trial vector has Rayleigh quotient tending to
+$2q$ since every fully interior row has this sum and the
+boundary fraction tends to zero. The Perron roots therefore
+tend to $2q$. Each finite graph is connected with a positive
+loop at zero, so its return has $n$th root tending to its
+Perron root by primitivity. All return weights are nonnegative
+and the unrestricted sum dominates every finite sum. Take
+the lower limit in $n$ before $L\to\infty$. The spectral
+upper bound proves \eqref{eq:loop-growth}.}
+{对 $0<w\le2$ 将矩阵限制到 $[0,L]^{q-1}$。常数试探向量的 Rayleigh 商趋于 $2q$，因为全部内部行的行和均为此值且边界比例趋于零。故 Perron 根趋于 $2q$。各有限图连通，零点有正自环，矩阵本原，故回返权的 $n$ 次方根趋于相应 Perron 根。各路径权非负，无限制的和大于等于每个有限和。先对 $n$ 取下极限，再令 $L\to\infty$。结合谱上界即证式\eqref{eq:loop-growth}。}
+\end{proof}
+
+\bi{By the root test the radius of $\sum m_n z^n$ is
+$1/\Lambda$. On the positive axis the limit of
+$(1-\Lambda z)\sum m_n z^n$ there equals
+\eqref{eq:loop-atom}, since the weights
+$(1-\Lambda z)(\Lambda z)^n$ sum to one and the mass of
+every fixed prefix tends to zero. For $q=w=3$ one has
+$x_1=x_2=1/2$, $\Lambda=7$, limiting mass $9/16$ and
+initial returns $1,6,38,248$. These limits concern the
+highest pole coefficients in \eqref{eq:loop-return} only.}
+{由根值判别，$\sum m_n z^n$ 的收敛半径为 $1/\Lambda$。在正轴上趋向此点时，$(1-\Lambda z)\sum m_n z^n$ 的极限等于式\eqref{eq:loop-atom}，因为权 $(1-\Lambda z)(\Lambda z)^n$ 的和为一，每个固定前缀的质量趋于零。$q=w=3$ 时 $x_1=x_2=1/2$，$\Lambda=7$，极限质量 $9/16$，前四项为 $1,6,38,248$。这些极限只涉及式\eqref{eq:loop-return}的最高次极点系数。}

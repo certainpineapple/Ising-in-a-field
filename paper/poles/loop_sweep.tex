@@ -1,0 +1,134 @@
+\section{\bi{Finite-length cancellation in the loop variables}{环变量下的有限长度相消}}\label{sec:loop-sweep}
+\bi{The strip formula \eqref{eq:loop-height} also admits
+a direct algorithm without the denominator or a stored table.
+Use $G_{m,L}=(T_m^L)_{\varnothing,\varnothing}$ and the
+length shift $E$ of Section~\ref{sec:axis-sweep}. In this
+section let}
+{式\eqref{eq:loop-height}也有无须预知分母或数表的直接算法。用 $G_{m,L}=(T_m^L)_{\varnothing,\varnothing}$ 和第\ref{sec:axis-sweep}节的长度平移算子 $E$。本节记}
+\begin{equation}\label{eq:loop-filter}
+ W_j(E)=\prod_{k=1}^j
+ \left(\frac{E-r^k}{1-r^k}\right)^{(j-2\lceil k/2\rceil+1)_+}.
+\end{equation}
+\begin{theorem}\label{thm:loop-sweep}
+\bi{For $2\le j\le b$, $r\ne0$ and $r^k\ne1$ for $1\le k\le b$,}
+{若 $2\le j\le b$、$r\ne0$ 且对 $1\le k\le b$ 有 $r^k\ne1$，则}
+\begin{equation}\label{eq:loop-sweep}
+ F_j(r,c^2)=\left.W_j(E)(E-1)[s^j]\log
+                   \frac{G_{b,L}}{G_{b-1,L}}\right|_{L=0},
+ \qquad \deg W_j=\lfloor j^2/2\rfloor .
+\end{equation}
+\bi{Over the rationals or a prime field of characteristic
+greater than $b$, the first $b$ coefficients can be obtained
+with $\operatorname{poly}(b)\exp(O(\sqrt{b\log b}))$ field
+operations.}
+{在有理数域或特征大于 $b$ 的素域上，可用 $\operatorname{poly}(b)\exp(O(\sqrt{b\log b}))$ 次底域运算求前 $b$ 个系数。}
+\end{theorem}
+\begin{proof}
+\bi{In a vacuum return path keep the $l$ columns using
+vertical edges and delete all others. Each deleted column
+preserves its state, contributing $r^k$ for $k$ occupied
+horizontal bonds there. If the successive gaps have
+occupancies $k_0,\ldots,k_l$ with $k_0=k_l=0$, the length
+generating function apart from the retained column weights is}
+{在一次真空回返路径中保留使用了竖边的 $l$ 列，删去其余列。每个被删列保持状态不变，若有 $k$ 个横向占用位则给出 $r^k$。若相继各间隙的占用数为 $k_0,\ldots,k_l$ 且 $k_0=k_l=0$，则除所留列的权外，长度生成函数为}
+\[
+ z^l\prod_{i=0}^l(1-zr^{k_i})^{-1}.
+\]
+\bi{It is strictly proper. For generic $r$ its coefficients
+starting at length zero are sums of $(r^k)^L$ times
+polynomials in $L$. For $k>0$, reaching its first occurrence
+and returning after its last each require at least
+$\lceil k/2\rceil$ vertical edges since each edge can change
+at most two bits. Consecutive occurrences cost at least
+one more edge between them. At vertical order $j$ this
+bounds the polynomial degree by $j-2\lceil k/2\rceil$.
+For $k=0$ the degree is at most $j$ since $l\le j$.
+Products preserve these bounds by subadditivity of the
+ceiling, so they apply to the logarithm.}
+{这是严格真分式。对一般的 $r$，从长度零起各系数均为 $(r^k)^L$ 乘 $L$ 的多项式之和。对 $k>0$，到首次出现及从末次出现回到真空各至少需要 $\lceil k/2\rceil$ 条竖边，因为每条边至多改变两位。每两次连续出现之间还至少用一条边。在竖向次数 $j$ 处，多项式次数因此至多为 $j-2\lceil k/2\rceil$。对 $k=0$，由 $l\le j$ 知次数至多为 $j$。由上取整的次可加性，乘积保持这些界，所以对数也满足。}
+
+\bi{For $0<r<1$ the separated vacuum projection of
+\eqref{eq:loop-transfer} gives
+$\log G_{m,L}=L\log\lambda_m+\log P_{00}+O(\alpha^L)$
+for $s$ near zero, where $P_{00}$ is the vacuum entry
+of the projection and $\alpha<1$ is uniform on a small
+disk. As in Theorem~\ref{thm:axis-filter}, this identifies
+the polynomial for $k=0$. Apply $E-1$ and then $W_j$.
+All other modes vanish and $W_j(1)=1$. The difference of
+the two heights now gives \eqref{eq:loop-sweep}.
+From $j-1$ to $j$ the degree increases by $2\lfloor j/2\rfloor$,
+giving the stated formula by induction. Clearing denominators
+extends the identity and gives reduction modulo the indicated
+primes. The log only divides by integers at most $b$.}
+{对 $0<r<1$，式\eqref{eq:loop-transfer}中分离的真空投影在 $s$ 近零时给出 $\log G_{m,L}=L\log\lambda_m+\log P_{00}+O(\alpha^L)$，其中 $P_{00}$ 为投影的真空元，$\alpha<1$ 可在小盘内一致选取。如定理\ref{thm:axis-filter}的证明，这就确定了 $k=0$ 的多项式。先用 $E-1$ 再用 $W_j$，其余模式全部消失且 $W_j(1)=1$。两个高度之差给出式\eqref{eq:loop-sweep}。从 $j-1$ 到 $j$ 次数增加 $2\lfloor j/2\rfloor$，归纳即得次数公式。清除分母后恒等式延拓且可按所述素数约化。对数只需除以至多为 $b$ 的正整数。}
+
+\bi{\emph{Cuts of the column state.} Let $A_L=T_m^L e_0$
+and consider a size-$j$ nonzero minor of a flattening at a
+cut between two rows. Use independent variables $s_i$ for
+the different vertical bond positions. Choose the central
+bond or a parallel bond at distance $d$. Its binary selection
+history over $L$ columns and the $d$ output bits between the
+cuts separate the two subnetworks. For each selected bond
+the endpoint matrices are $C$ on each side, so a history
+with $p$ selections carries $s_i^p$. It has at most
+$2^d\binom Lp$ possible indices at this order. Applying
+Cauchy--Binet and convexity as in Theorem~\ref{thm:axis-cut}
+gives for the average of the $j$ distinct selected indices}
+{\emph{列状态的切口。}令 $A_L=T_m^L e_0$，考察两行之间切口处展平矩阵的 $j$ 阶非零子式。各竖键位置用独立变量 $s_i$。选中央键或相距 $d$ 的平行键。其在 $L$ 列中的选取历史及两切口间的 $d$ 个输出位将两侧子网络分离。每条选中的键在两端各作用 $C$，故入选 $p$ 次的历史带有 $s_i^p$，该次数的指标至多为 $2^d\binom Lp$ 个。如定理\ref{thm:axis-cut}用 Cauchy--Binet 公式和凸性，对 $j$ 个不同选中指标的平均次数得}
+\[
+ j e^{-\lambda\bar p}\le 2^d(1+e^{-\lambda})^L\le e\,2^d,
+ \qquad \lambda=\log(L+1).
+\]
+\bi{For $a=(\log j-1)_+$ this gives order divided by $j$
+at least $f(d)/\lambda$, $f(x)=(a-x\log2)_+$. Both sides
+have at least $\lceil\log_2 j\rceil$ rows. Thus all distances
+$d$ with $f(d)>0$ are available. Summing independent orders
+and setting $s_i=s$ gives a lower bound on the order per
+selected index of}
+{取 $a=(\log j-1)_+$、$f(x)=(a-x\log2)_+$，则次数除以 $j$ 至少为 $f(d)/\lambda$。两侧各至少有 $\lceil\log_2 j\rceil$ 行，故所有满足 $f(d)>0$ 的距离都可用。相加独立次数并令 $s_i=s$ 后，每个选中指标的平均次数下界为}
+\[
+ \frac{f(0)+2\sum_{d\ge1}f(d)}{\lambda}
+ \ge\frac{2}{\lambda}\int_0^\infty f(x)\,\dd x
+ =\frac{a^2}{\lambda\log2}.
+\]
+\bi{The middle bound is the trapezoidal inequality for
+a convex function, counting the central bond only once.
+Using just the central bond and one side gives half this
+lower bound by a left sum. As in \eqref{eq:axis-cut},
+the number of Smith factors below order $T$ is at most
+$\exp(1+\sqrt{T\log2\,\log(L+1)})$.}
+{中间用到凸函数的梯形不等式，中央键只算一次。仅取中央键和一侧时，左端和给出此下界的一半。如式\eqref{eq:axis-cut}，低于 $T$ 阶的 Smith 因子个数至多为 $\exp(1+\sqrt{T\log2\,\log(L+1)})$。}
+
+\bi{\emph{Reduced precision.} Since $D^{-1}T_m=V_m$ is
+symmetric, $T_m$ is self-adjoint for the bilinear form with
+matrix $D^{-1}$. With $\widehat A_i=A_i+O(s^T)$ and
+$\widehat A_0=e_0$, for $L\ge1$ one has}
+{\emph{降低截断精度。}因 $D^{-1}T_m=V_m$ 对称，$T_m$ 对矩阵为 $D^{-1}$ 的双线性型自伴。令 $\widehat A_i=A_i+O(s^T)$ 且 $\widehat A_0=e_0$，则对 $L\ge1$，}
+\begin{equation}\label{eq:loop-correct}
+ \sum_{i=0}^{L-1}\widehat A_i^\top D^{-1}T_m\widehat A_{L-1-i}
+ -\sum_{i=1}^{L-1}\widehat A_i^\top D^{-1}\widehat A_{L-i}
+ = G_{m,L}+O(s^{2T}).
+\end{equation}
+\bi{The exact terms give $L$ copies minus $L-1$ copies of
+$G_{m,L}$. A linear error in one factor cancels by
+$T_m A_{L-1-i}=A_{L-i}$ or its transpose in this form.
+Products of errors have order at least $2T$. Hence
+$T=\lfloor b/2\rfloor+1$ suffices. For neighboring vertical
+selection bits $i,j$ use the local update
+$\operatorname{diag}(1,r)C^{i+j}s^j$, with exterior selection
+zero. It doubles matrix sizes at most. The two eliminations
+of Theorem~\ref{thm:sweep} restore the cut bound. For
+$L\le1+\lfloor b^2/2\rfloor$ the same cubic operation
+count as for \eqref{eq:axis-cost} gives the stated complexity.
+The length estimates for the two parameter choices compare
+fixed orders, which may give different physical errors.}
+{精确项给出 $L$ 份减去 $L-1$ 份 $G_{m,L}$。任一因子的一次误差由 $T_m A_{L-1-i}=A_{L-i}$ 或相应双线性型下的转置抵消。误差乘积至少为 $2T$ 阶，故取 $T=\lfloor b/2\rfloor+1$ 即可。对相邻竖边选取位 $i,j$，用局部更新 $\operatorname{diag}(1,r)C^{i+j}s^j$，外部选取位为零。矩阵尺寸至多翻倍，再用定理\ref{thm:sweep}的两遍消元恢复切口界。长度 $L\le1+\lfloor b^2/2\rfloor$，按式\eqref{eq:axis-cost}相同的三次代价计算即得复杂度。两组参数下的长度界只比较固定阶，对应的物理误差可能不同。}
+\end{proof}
+
+\bi{At $r=5,c=7$ modulo $1000003$ the corrected calculation
+through $b=7$ used maximum length 25 and maximum retained
+size four. Both this calculation and the eigenvalue recurrence gave}
+{取 $r=5,c=7$，模 $1000003$ 的双向修正算至 $b=7$，最长 25 列，实测最大保留维数四。这一算法和特征值递推均给出}
+\[
+ (F_2,\ldots,F_7)=(791668,758736,223300,698353,570755,144925).
+\]
