@@ -1,0 +1,61 @@
+\section{\bi{Phase at the spectral edge}{谱边缘的相位}}\label{se96:1}
+\bi{Let $\xi$ be the inverse correlation length norm of the truncated planar spin correlation, $\kappa=\xi(1,1)$, $\delta=\kappa/2$ and $R_*=e^{-\kappa}$. A full step is $LL^*$, up to ground normalization. The gap identification in \cite[Theorem 1.1]{IsingBands} gives $\rho^2=R_*$. Write $z_{n,i}$ to display the width. In this part $P_n$ will denote a transition operator, and $\rho_n$ its centered norm.}
+{令 $\xi$ 为平面自旋截断关联的逆关联长度范数，$\kappa=\xi(1,1)$，$\delta=\kappa/2$，$R_*=e^{-\kappa}$。整步为 $LL^*$，只相差全正归一化。由 \cite[定理 1.1]{IsingBands} 的谱隙识别，$\rho^2=R_*$。显式标出宽度时记 $z_{n,i}$。本部分以 $P_n$ 表示转移算子，$\rho_n$ 为其在中心化空间上的范数。}
+\begin{theorem}\label{thm:edge}
+\bi{If $n\to\infty$, $i=i(n)>0$ and $|z_{n,i}|^2\to R_*$ then}
+{若 $n\to\infty,\ i=i(n)>0$ 且 $|z_{n,i}|^2\to R_*$，则}
+\begin{equation}\label{e96:1}
+\boxed{\qquad z_{n,i}\longrightarrow +\sqrt{R_*} .\qquad}
+\end{equation}
+\bi{More precisely, there exist $k_1,\eta,c>0$ and a real analytic even function $E(k)$ with $E(0)=\delta$, $E''(0)>0$ such that at large widths every sector of $U$ with eigenvalue $e^{ik}$, $|k|\le k_1$, has one simple excited branch}
+{更具体地，存在 $k_1,\eta,c>0$ 及实解析偶函数 $E(k)$，$E(0)=\delta,E''(0)>0$，使每个 $U$ 的本征值为 $e^{ik}$、$|k|\le k_1$ 的扇区内，剔除主根后有一条简单分支}
+\begin{equation}\label{e96:2}
+z_{n}(k)=e^{-ik/2}e^{-E(k)}+O(e^{-cn}).
+\end{equation}
+\bi{All other excitations have modulus at most $e^{-\delta-\eta}$. For nonzero eigenvalues the phase can only be $\pm e^{-ik/2}$ because $\bar z=ze^{ik}$. The displayed branch takes the positive sign.}
+{其余全部激发模至多 $e^{-\delta-\eta}$。因为 $\bar z=ze^{ik}$，非零谱上的相位只允许 $\pm e^{-ik/2}$。上述分支取正号。}
+\end{theorem}
+
+\section{\bi{Planar time and transverse phase}{平面上的半步时间和相位}}\label{se96:2}
+\bi{The physical site $x=(t+j,-j)$ has time $t=x_1+x_2$, label $j=-x_2$ and centered transverse coordinate $u=j+t/2$ possibly half integral. Each edge changes $t$ by one and $u$ by half a unit in absolute value. For the planar spin covariance $U_{\rm pl}(t,j)$ use \cite[Theorems 1.2 and 1.3]{OttOZ} and square symmetry to obtain}
+{记物理格点 $x=(t+j,-j)$，所以 $t=x_1+x_2,\ j=-x_2$。居中横坐标为 $u=j+t/2$，可为半整数。每条边改变 $t$ 恰一步，同时改变 $u$ 半步。平面单自旋协方差记 $U_{\rm pl}(t,j)$。由 \cite[定理 1.2、1.3]{OttOZ} 及正方格反射对称，}
+\[
+U_{\rm pl}(t,j)\le e^{-\xi(t+j,-j)},\qquad
+ \xi(t+j,-j)\ge\delta t\quad(t>0).
+\]
+\bi{Outside $|u|\le\epsilon t$ the norm is at least $\delta t+c_\epsilon(t+|u|)$ by strict convexity and compactness of directions. Equality along a flat segment would also contradict directional analyticity and norm growth. For even $t$ at $j=-t/2$ the covariance is $e^{-\delta t+o(t)}$.}
+{离开 $|u|\le\epsilon t$ 的任意固定小角区，右端范数至少为 $\delta t+c_\epsilon(t+|u|)$。这是严格凸性在紧方向集上的结论，严格性也可由非零方向解析性和范数的增长得到。$t$ 偶数且 $j=-t/2$ 时，协方差为 $e^{-\delta t+o(t)}$。}
+
+
+\bi{Let $f,g$ be bounded functions on one row, supported on $[-D,D]$, and translate $g$ by $(t+j,-j)$ to get $g_{t,j}$. We show that there are $k_0,c,C>0$ and two linear functionals independent of $t$ such that}
+{对支撑在一行 $[-D,D]$ 上的有界函数 $f,g$，$g_{t,j}$ 表示平移至 $(t+j,-j)$。以下证明有 $k_0,c,C>0$ 及两个不随 $t$ 变化的线性泛函满足}
+\begin{equation}\label{e96:3}
+\sum_{j\in\mathbb Z}e^{ikj}\operatorname{Cov}(f_{0,0},g_{t,j})
+ ={\bf1}_{|k|\le k_0}
+   \left(e^{-ik/2-E(k)}\right)^t a_k(f)b_k(g)
+ + O(e^{CD-(\delta+c)t}\|f\|_\infty\|g\|_\infty).
+\end{equation}
+\bi{For single spins the coefficient at zero momentum is strictly positive. The phase keeps track of the half-site shift per layer.}
+{单自旋在 $k=0$ 的系数严格正。相位中特别保留了每走一层产生的半格偏移。}
+
+\subsection{\bi{Cutting at cone points}{锥点切割}}\label{se96:2.1}
+\bi{We give the diagonal version of the argument in \cite[Sections 2--6]{IsingRenewal}. For a connected component $D=(V,F,\eta)$ on the disagreement set of two replicas, write $\eta$ for its odd edges and $F\setminus\eta$ for the occupied even edges. Set}
+{下面给出 \cite[第 2 至 6 节]{IsingRenewal} 中论证的斜向版本。在两副本自旋不同的点上，连通分量记为 $D=(V,F,\eta)$，其中 $\eta$ 为奇边，$F\setminus\eta$ 为已占偶边。令}
+\[
+ w(D)=\prod_{e\in\eta}\sinh(2K)\prod_{e\in F\setminus\eta}(\cosh(2K)-1),
+ \qquad d_G(V)=2^{|V|}(Z_{G-V}/Z_G)^2 .
+\]
+\bi{The covariance is $2\sum_D w(D)d_G(V)$ over components with odd boundary the two sources. This follows by expanding $e^{2K\sigma_i\sigma_j}$ on disagreements and summing the remaining spins as two copies of $G-V$. The comparison with the source and sourceless currents in \cite[Section 2]{IsingRenewal} allows the use of \cite[Theorem 6.1]{OttOZ} for this weight. Take a forward cone $t>0,\ |u|\le bt$ with large $b>1$. A cone point has all other component vertices in the forward or opposite cone based there. The supporting dual vector in the diagonal direction is $(\delta,\delta)$. Hence by compactness the cones of the cited theorem for a small sector around the diagonal fit inside ours after increasing $b$. Except for weight $O(e^{-\delta t-c(t+|u|)})$, components in that sector have at least $c_0t$ cone points, each alone in its layer.}
+{协方差为 $2\sum_D w(D)d_G(V)$，其中奇边的边界为两源。这由在不同自旋处展开 $e^{2K\sigma_i\sigma_j}$、剩余点按两份 $G-V$ 求和得到。由 \cite[第 2 节]{IsingRenewal} 中与有源及无源双流的逐项比较，此权可以使用 \cite[定理 6.1]{OttOZ}。取前锥 $t>0,\ |u|\le bt$，其中 $b>1$ 充分大。若分量其余顶点都在从该点出发的前锥或反锥内，就称其为锥点。斜向支撑对偶向量为 $(\delta,\delta)$。由紧性，缩小斜向角区并增大 $b$ 后，所引定理的锥包含在这里的锥中。角区内除去总权 $O(e^{-\delta t-c(t+|u|)})$ 的分量外，有至少 $c_0t$ 个锥点，每个在所在层上都是唯一顶点。}
+
+\bi{A cut may have two neighbors on each side. A cone point strictly between the two sources splits the component into connected subgraphs meeting only there, since no edge skips a layer. Each side has one other source so the cut has odd degree in the odd edges on each side by parity. At most two incident edges lie on a given side, so exactly one is odd. Additional occupied even edges are allowed.}
+{这里同一切点可能有两个向前邻点和两个向后邻点。处于两源严格中间的切点将分量拆成左右两个连通子图，只共用这个顶点。因为没有跨层跳跃，左侧每个点通往右侧的路径均经过它。左右子图的端点奇偶由握手引理确定。每侧仅有另一个源，因此切点在每一侧的奇度均为一。可有额外正偶边，不要求它们消失。}
+
+
+\bi{If at least $c_0t/4$ cone points lie strictly before both sources take the latest, $v$, retaining it on each side. The left graph $D_-$ is sourceless, $D_+$ carries both sources, and both odd degrees at $v$ are even. The weight without the common factor two is}
+{若在两源之外左侧有至少 $c_0t/4$ 个锥点，取其中时间最大者 $v$，保留左右两侧的 $v$。左子图 $D_-$ 无源，右子图 $D_+$ 含两源，左右在 $v$ 的奇度都为偶。去掉共同因子二后，权恰为}
+\[
+w(D_+)d_G(V_+)\, w(D_-)d_{G-V_+}(V_-\setminus\{v\}).
+\]
+\bi{The final deletion factor differs from deleting all of $V_-$ in $G-(V_+\setminus\{v\})$ by an inverse single-site factor bounded by finite energy. For fixed $D_+,v$ the sourceless size tail \cite[Section 2.1]{IsingRenewal} bounds the left sum by $O(e^{-ct})$. Sum over at most $|V_+|$ choices of $v$ after truncating at $|V_+|\le Bt$. The remaining sourced size tail suffices for large $B$. Use the same argument on the other side. At most two cone points lie at the source times. Thus weight with fewer than $\gamma t$ cuts strictly between sources still has exponential slack. No bridge edge was required.}
+{最后一个删点因子与在 $G-(V_+\setminus\{v\})$ 中删除整个 $V_-$ 的因子相差一个删单点的倒数，后者由有限能量一致有界。对固定 $D_+,v$，\cite[\S 2.1]{IsingRenewal} 的无源大分量估计给左部总和 $O(e^{-ct})$。$v$ 的选择至多 $|V_+|$，先截 $|V_+|\le Bt$，再用有源大分量尾取 $B$ 充分大。右侧同理。源所在层各至多一个锥点。由此，位于两源严格中间的切点少于 $\gamma t$ 的总权仍有上述指数余量。这一步不假定存在单条桥边。}

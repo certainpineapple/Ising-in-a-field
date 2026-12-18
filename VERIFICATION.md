@@ -67,6 +67,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | renewal | 60 | 12 |
 | magnetic | 44 | 7 |
 | bands | 75 | 14 |
+| halfstep | 41 | 10 |
 
 ## Further checks by paper
 
@@ -362,6 +363,15 @@ python -B scripts/helical_bounds.py 5 1/4 1/100 --radius 1/3 --reference 6 --pla
 python -B scripts/helical_bounds.py 3 1/4 1/4 --radius 1/2 --places 9
 ~~~
 
+### Diagonal half steps and plus strips
+
+Direct spin enumeration checks twisted closures in integer arithmetic. Other tests check the cell geometry, sector rotations and finite plus moments. The rational table encloses finite estimates only.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_halfstep.py"
+python -B scripts/halfstep_ratios.py 1/4 1/3
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -387,6 +397,7 @@ python -B scripts/helical_bounds.py 3 1/4 1/4 --radius 1/2 --places 9
 - [关联长度、最低转移能带与有限尺寸修正](output/pdf/renewal-zh.pdf)　精确复算删点增量重组，并核对转移核、动量及平移接缝的迹。
 - [双流与环面压强估计的磁响应](output/pdf/magnetic-zh.pdf)　独立复算条件矩、能量协方差和磁化误差比值，并核对小宽度反号例。
 - [能级计数与斜周期圆柱](output/pdf/bands-zh.pdf)　核对中间行概率和逐动量反演，精确复算 21 组级数、实场误差及直接区间。
+- [斜向半步与全正边界](output/pdf/halfstep-zh.pdf)　核验扭转闭合、单元几何、扇区相位及有限条带读数。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

@@ -1,0 +1,26 @@
+\newcommand{\shortTitle}{\bi{Diagonal half steps and plus strips}{斜向半步与全正条带}}
+\input{preamble}
+
+\title{\bi{Signed decay rates, the edge phase and plus boundary data for diagonal Ising transfer}{斜向 Ising 转移的带符号衰减率、谱边缘相位与全正边界数据}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{A diagonal half step has real signed eigenvalue ratios after a momentum-dependent rotation. At fixed rational momentum, joint shift moments of cylinder pressures recover a locally finite list above the squared limiting spectral radius of the excitations. We identify the phase of every sequence approaching the spectral edge and prove that the slowest rate has strictly positive weight in differences of plus-strip pressures. Four consecutive even boundary separations then recover the diagonal inverse correlation length with exponentially small error at each fixed nonzero field.}{斜向半步的本征值比经动量旋转后成为带符号实数。在固定有理动量下，由圆柱压强的共同横移矩恢复模长高于极限激发谱半径平方的局部有限列表。我们确定趋近谱边缘的任意序列的相位，并证明全正条带压强差中最慢衰减率的权重严格为正。在每个固定非零外场下，连续四个偶数边界间距即可给出指数精度的斜向逆关联长度。}
+\end{abstract}
+\tableofcontents
+\section*{\bi{Three questions about diagonal transfer}{斜向转移的三个问题}}
+\bi{Squaring a half step to a positive full-step operator loses a sign. Keeping one translation for all tensor factors recovers signed moments. We prove bounded counts directly with binomial polynomials. For the axial convolution-logarithm argument see \cite{IsingBands}. The phase at the edge requires planar correlations and a comparison of two consecutive powers. For recovery from plus strips only the squared moduli matter, but the boundary must have nonzero overlap. The strong-field expansions in \cite{Khrapov84,IsingDiagonal} provide context for the transfer spectrum. We assume no specific number of separated branches.}
+{合成正半定整步会丢失半步的一个符号。让所有张量因子共用一个横移可恢复带符号矩。格轴方向的卷积对数方法见 \cite{IsingBands}，本文直接用二项式多项式证明计数有界。谱边缘的相位需要平面关联及相邻两次幂的比较。全正条带只涉及模平方，但必须证明边界投影非零。转移谱的强场研究见 \cite{Khrapov84,IsingDiagonal}。本文不预先规定分离分支的条数。}
+\input{halfstep/mom}
+\input{halfstep/list}
+\input{halfstep/edge}
+\input{halfstep/kernel}
+\input{halfstep/row}
+\input{halfstep/plus}
+\input{halfstep/amp}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
