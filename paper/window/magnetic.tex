@@ -1,0 +1,65 @@
+\section{\bi{Numerical scope and a magnetic polynomial comparison}{计算范围与磁多项式对照}}\label{sec:compare}
+\bi{At $m=10$ there are 65 cylinders. For each, the finite height difference in \cite[Section 9]{IsingLayers} computes the polynomial input independently of the plane. It uses the last $l$ bits for a period $(l,s)$, $0\le s\le l$, with one possible extra bit for closing an end. To verify the implementation, rotate the oldest bits onto their targets. For a pair of old values with weights $u,v$ and other predecessor bit $b$, the new weights are $u+v$ and $XY^{1-b}(Yu+v)$. In a diagonal row retain the first old bit to the last step. On the axis sum over an initial guess of the first new bit and require agreement at closure. The positive counts at activity order $j$ use at most $\binom{A}j$ choices for $A$ sites in the strip. Packing rows with $2D+1$ temperature positions and bit width larger than $\log_2\binom{A}{\min(D,\lfloor A/2\rfloor)}+1$ prevents carries for orders through $D$.}
+{当 $m=10$ 时共有 65 条圆柱。每条圆柱用\cite[第九节]{IsingLayers}的有限高度差独立算出输入，无需平面值。对周期 $(l,s)$、$0\le s\le l$ 保留最近 $l$ 位，闭合时可能额外一位。为核对实现，将最旧的位旋转到目标位置。旧位两种值权为 $u,v$，另一前驱位为 $b$ 时，新权为 $u+v$ 与 $XY^{1-b}(Yu+v)$。斜行中把首个旧位保留到最后一步。轴向则先猜首个新位，闭合时要求吻合并求和。条带有 $A$ 个点时活度 $j$ 阶的正计数至多有 $\binom{A}j$ 种选择。温度每行留 $2D+1$ 格，每格比特宽大于 $\log_2\binom{A}{\min(D,\lfloor A/2\rfloor)}+1$ 即可在保留至 $D$ 阶时避免进位。}
+\bi{The corner correction at degree 36 is $210 f_{11,0}\alpha^{15}$. For the full system the table gives the number of equations after the weight cutoff, with 28 sources, rank seven, and zero projection of the nullspace onto all pressure coordinates at every sampled temperature. Each row agrees coefficient by coefficient with the indicated prefix of \path{data/pressure46.json}, obtained separately from open strips.}
+{第 36 阶的角点修正为 $210 f_{11,0}\alpha^{15}$。对完整系统，下表给出权截断后的方程数。每个温度点均有 28 个源、秩七，零空间在所有压强坐标上的投影均为零。各行与另由开条带求得的 \path{data/pressure46.json} 对应前缀逐系数相符。}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$b$&$N_b$&\bi{temperatures}{温度点数}&\bi{equations}{方程数}&\bi{integer entries}{整数位置数}\\\midrule
+1&37&75&229&1443\\
+2&38&77&264&1520\\
+3&39&79&299&1599\\
+5&41&83&379&1763\\\bottomrule
+\end{tabular}
+\end{center}
+\bi{For $b=2$ we used the finite projection of \cite[Section 11]{IsingLayers}. For $b=3,5$ the layer table uses smaller cylinders as well as local columns. As a separate test the square without any prescribed layer suffices through 21 by the starting recursion in \cite{IsingLayers}. Comparing at fifteen values of $Y$ and excluding starting lengths $d\le j+1$ gives $480,450,315,270$ agreements for $j=1,2,3,4$, respectively. The number of directions increases with $m$ and the cost of the extra layers is separate from the cylinder transfers.}
+{当 $b=2$ 时使用\cite[第十一节]{IsingLayers}的有限投影。$b=3,5$ 时的分层表使用更短圆柱和局部列。另作核对时，按\cite{IsingLayers}的初始递推，未指定任何层的方窗已足够算到第 21 阶。在十五个 $Y$ 值上排除起始长度 $d\le j+1$ 后，对 $j=1,2,3,4$ 分别有 $480,450,315,270$ 个一致的值。方向数随 $m$ 增长，额外各层还需圆柱转移以外的计算。}
+
+\subsection{\bi{A triangular change of variable}{三角换元}}\label{sec:magnetic}
+\bi{Use the normalization of Meissner et al.~\cite[Eqns.~(16)--(17)]{MIORSv1}, $X=z^{-2}$, $Y=x^4$. Write $G=e^P=\sum G_j X^j$, $a_k=\lfloor k/2\rfloor+1$, $\ell_k=\lfloor\sqrt{4k+3}\rfloor+1$. Define $M_k$ by}
+{采用 Meissner 等\cite[式 (16)--(17)]{MIORSv1}的归一化 $X=z^{-2}$、$Y=x^4$。写 $G=e^P=\sum G_j X^j$、$a_k=\lfloor k/2\rfloor+1$、$\ell_k=\lfloor\sqrt{4k+3}\rfloor+1$。按下式定义 $M_k$}
+\[
+ G=1+Y^2X+X\sum_{k\ge1}(1-Y)^{a_k}Y^{\ell_k}M_k(Y)
+ \left(\frac X{1+Y^2X}\right)^k .
+\]
+\bi{Changing variables by $t=X/(1+Y^2X)$, $X=t/(1-Y^2t)$ in $(G-1-Y^2X)/X$ gives}
+{在 $(G-1-Y^2X)/X$ 中用 $t=X/(1+Y^2X)$、$X=t/(1-Y^2t)$ 换元得到}
+\begin{equation}\label{eq:mag}
+ (1-Y)^{a_k}Y^{\ell_k}M_k(Y)
+ =\sum_{j=2}^{k+1}\binom{k-1}{j-2}Y^{2(k+1-j)}G_j(Y).
+\end{equation}
+\bi{For completeness, factor out $(1+Y^2 X)^A$ in a torus of $A$ sites and expand the extra edge rewards. A selected edge set with $r$ distinct endpoints and $e$ edges gives $t^rY^{2r-e}(1-Y)^e$ since the independent occupation parameter is $Y^2t$. We have $e\ge\lceil r/2\rceil$. On tori with shortest period larger than the target order each component lifts by a spanning tree. A connected component of $r'$ sites in $i$ rows and $j$ columns has at most $2r'-i-j$ edges, with $i+j\ge2\sqrt{r'}$. Hence $2r-e\ge\lceil2\sqrt r\rceil$. Both bounds persist under products, thus also for each coefficient after taking the $A$th root. Since $\lceil2\sqrt{k+1}\rceil=\ell_k$, this proves the stated factors. To see integrality choose arbitrarily large tori with $A$ coprime to any specified prime. The recursion for the root divides only by $A$, and the stabilized rational coefficient is integral at every prime. Dividing by the displayed polynomial factors preserves integrality.}
+{为说明各因子，在 $A$ 个点的环面上先提出 $(1+Y^2 X)^A$ 再展开额外的边奖励。独立占据参数为 $Y^2t$，故有 $r$ 个不同端点、$e$ 条边的选中边集给 $t^rY^{2r-e}(1-Y)^e$。有 $e\ge\lceil r/2\rceil$。当最短周期大于目标次数，每个分量都可沿生成树提升。一个含 $r'$ 个点、占 $i$ 行 $j$ 列的连通分量至多有 $2r'-i-j$ 条边，且 $i+j\ge2\sqrt{r'}$，故 $2r-e\ge\lceil2\sqrt r\rceil$。两界对乘法保持，开 $A$ 次根后也逐系数成立。由 $\lceil2\sqrt{k+1}\rceil=\ell_k$ 得所写因子。对于任意指定素数，选任意大且 $A$ 与该素数互素的环面。求根递推只除以 $A$，逐阶稳定的有理系数因而在每个素数处均为整。再除以所示多项式因子仍保持整系数性。}
+
+\bi{The file \path{data/magnetic27_45.csv} gives rows $27,\ldots,45$ in descending powers. For comparison with the appendix of \cite{MIORSv1}, the 385 entries of rows 1 to 26 agree. In each of rows 27 to 29 the first 19 entries differ and all others agree. The comparison uses a digest of the appendix rows and a factored difference in \path{scripts/magnetic_table.py}. The table itself is computed from $jG_j=\sum_{i=1}^j B_iG_{j-i}$ and \eqref{eq:mag}. Reversing the transformation recovers the original 46 pressure rows. The independent cylinder tests above only reach order 41.}
+{文件 \path{data/magnetic27_45.csv} 给出第 27 至 45 行，按降幂排列。与\cite{MIORSv1}附录对照，第 1 至 26 行的 385 项一致。第 27 至 29 行各自从最高次起前 19 项不同，其余均相合。对照使用附录各行的摘要值及 \path{scripts/magnetic_table.py} 中因式分解后的差。表本身由 $jG_j=\sum_{i=1}^j B_iG_{j-i}$ 及式\eqref{eq:mag}计算，反向变换复原全部 46 行压强数据。上述独立圆柱检验只到第 41 阶。}
+
+\subsection{\bi{An independent highest-coefficient check}{最高次项的独立检验}}\label{sec:hard}
+\bi{Set $\kappa_j=[Y^{2j}]G_j$ and $n_k=2(k+1)-a_k-\ell_k$. From \eqref{eq:mag}}
+{置 $\kappa_j=[Y^{2j}]G_j$、$n_k=2(k+1)-a_k-\ell_k$。由式\eqref{eq:mag}得}
+\[
+ [Y^{n_k}]M_k=(-1)^{a_k}\sum_{j=2}^{k+1}\binom{k-1}{j-2}\kappa_j .
+\]
+\bi{As in the relation to hard-core lattice gases \cite{BPhard}, substitute $X=s/Y^2$ in the normalized partition polynomial and take the constant term in $Y^{-1}$. Only independent sets remain. Since no negative powers of $Y^{-1}$ occur, taking this constant term commutes with products and the normalized root. Thus $\kappa_j$ is the order-$j$ coefficient of the hard-square partition function per site. The logarithm must be exponentiated before applying the formula.}
+{按照与硬核格气的关系\cite{BPhard}，在归一化配分多项式中代入 $X=s/Y^2$，取 $Y^{-1}$ 的常数项，只留下独立集。因不含 $Y^{-1}$ 的负次幂，取该常数项与乘法及归一化开根交换。故 $\kappa_j$ 是硬方格每点配分函数的 $j$ 阶系数。若输入是对数，须先取指数再用上式。}
+\bi{For an independent integer calculation take the independence polynomial $Z_{w,h}$ of a free rectangle. Scan sites in row order, storing the last $w$ bits and permitting occupation only when the upper and left neighbors, if present, are empty. To degree $D$ use}
+{独立整数计算采用自由矩形的独立集多项式 $Z_{w,h}$。逐行扫描，保留最近 $w$ 位，存在的上方及左方邻点均空时才允许占据。到 $D$ 阶使用}
+\[
+ h_j=[s^j]\!\!\sum_{\substack{w,h\ge1\\0\le i=D+1-w-h\le3}}\!\!
+ (-1)^i\binom3i s\partial_s\log Z_{w,h},\qquad
+ j\kappa_j=\sum_{l=1}^j h_l\kappa_{j-l},\quad \kappa_0=1 .
+\]
+\bi{Indeed a connected term of order $j$ has a bounding rectangle $r\times t$ with $r+t\le j+1$ by adding vertices along a tree. The translation counts $(w-r+1)_+(h-t+1)_+$ have generating function $u^{r+t}/(1-u)^4$ in $w+h$. Multiplying by $(1-u)^3$ and extracting $u^{D+1}$ counts it once. The resulting $\kappa_0,\ldots,\kappa_{46}$ agree with the corresponding low-density data of Chan \cite{ChanSeries,ChanTable}. They reproduce the top coefficients of all 45 rows. For the three differing rows the direct calculation gives}
+{由沿树逐点添加，$j$ 阶连通项的包围矩形 $r\times t$ 满足 $r+t\le j+1$。平移数 $(w-r+1)_+(h-t+1)_+$ 按 $w+h$ 的生成函数为 $u^{r+t}/(1-u)^4$，乘 $(1-u)^3$ 再取 $u^{D+1}$ 恰好计一次。所得 $\kappa_0,\ldots,\kappa_{46}$ 与 Chan 的低密度数据\cite{ChanSeries,ChanTable}对应项相符，复现全部 45 行的最高次系数。对三行差异，直接计算给出}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $n_k$ & $[Y^{n_k}] M_k$ & \bi{value minus appendix}{本值减附录}\\\midrule
+27 & 31 & $-518387340273522496152$ & $10907524830$\\
+28 & 32 & $-3590108426628837936484$ & $5994113398814$\\
+29 & 34 & $24916719234727693875816$ & $-1606393578459639$\\\bottomrule
+\end{tabular}
+\end{center}
+\bi{This hard-square calculation tests one coefficient per row. It gives no information on the other powers of $Y$.}
+{硬方格计算每行只检验一个系数，不涉及其它 $Y$ 次幂。}

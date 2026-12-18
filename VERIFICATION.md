@@ -59,6 +59,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | corners | 261 | 15 |
 | diagonal | 50 | 6 |
 | layers | 54 | 8 |
+| window | 33 | 10 |
 
 ## Further checks by paper
 
@@ -260,6 +261,22 @@ python -B scripts/family_closed.py
 python -B scripts/test_layers.py
 ~~~
 
+### Square of periods and magnetic polynomials
+
+The commands share one width-ten input. They check the corner correction through degree 36 and solve the full square systems through 37, 38, 39 and 41. The last uses five layers, with an independent check inside the square through order 21. The magnetic CSV contains rows 27 to 45 computed from the open-strip data. The hard-square calculation checks only their highest coefficients. Optional `--chan` takes Chan’s original 92-term file. To replicate the appendix digest, transcribe each vector in descending powers as comma-separated signed decimal integers, omitting positive signs and spaces, with LF after each of the 29 rows. The test compares the digest after subtracting the stored differences from the computed coefficients.
+
+~~~sh
+python -B scripts/test_window.py
+python -B scripts/box_strips.py 10 41 build/box41.json
+python -B scripts/correct_front.py 10 build/square36.json --input build/box41.json --compare data/pressure46.json
+python -B scripts/pole_table.py 10 build/box41.json build/square37.json --workers 3 --check data/pressure46.json
+python -B scripts/layer_table.py 10 build/box41.json build/projection19.json build/square38.json --workers 4 --check data/pressure46.json
+python -B scripts/family_pressure.py 10 build/box41.json --layers 3 --out build/square39.json --workers 4 --check data/pressure46.json
+python -B scripts/family_pressure.py 10 build/box41.json --direct --out build/square41.json --workers 4 --check data/pressure46.json
+python -B scripts/magnetic_table.py data/pressure46.json --out build/magnetic27_45.csv
+python -B scripts/audit_magnetic.py --D 46 --table data/pressure46.json
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -277,6 +294,7 @@ python -B scripts/test_layers.py
 - [角方程与边界概率](output/pdf/corners-zh.pdf)　第一个命令重建 47 阶压强和 23 阶边界表。其余命令核验小矩阵、区间和递推。无限维三次方程的分类依赖稠密值域，证明见正文。
 - [斜条带与端点数据](output/pdf/diagonal-zh.pdf)　最短长度 21 的修正法重建至 46 阶的全表。端点首返法在两种有理温度参数上分别比较 46 个系数。小行列式按素数取模，实场估计用有理区间。补充检验覆盖全正条带的偏差方向、双点间距矩阵及五个圆柱均值。
 - [圆柱压强的代数分层](output/pdf/layers-zh.pdf)　用宽六圆柱与局部条件概率重建前五层的全部分子，反向逐项取系数，再以独立循环投影和小圆柱核对。
+- [由方窗内的圆柱周期恢复压强](output/pdf/window-zh.pdf)　宽十圆柱输入的角点修正到第 36 阶，五层消元到第 41 阶。磁多项式以第 46 阶开条带表生成，各行最高次项另用硬方格复核。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

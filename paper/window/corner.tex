@@ -1,0 +1,63 @@
+\section{\bi{A single corner equation and its first correction}{单个角点方程与首次修正}}\label{sec:corner}
+\bi{Use $Z^v=z^{v_1}w^{v_2}$, $|v|=|v_1|+|v_2|$ and $\sigma(v)=v_1+v_2$. The square $Q=[-m,m]^2\cap\Z^2$ has corner $M=(m,m)$ and projection $\Pi$ onto its frequencies. Take $m\ge2$ and put}
+{记 $Z^v=z^{v_1}w^{v_2}$、$|v|=|v_1|+|v_2|$、$\sigma(v)=v_1+v_2$。方窗 $Q=[-m,m]^2\cap\Z^2$ 的角点为 $M=(m,m)$，$\Pi$ 为投到窗内频率的投影。取 $m\ge2$ 并置}
+\[
+ L=\lfloor(m+1)/3\rfloor,\qquad D=\min(4m-L,3m+2L)=\lfloor 11m/3\rfloor,\qquad
+ \alpha=Y(1-Y).
+\]
+\bi{The input comprises $P_v$ through the requested degree for $v\in Q\setminus\{0\}$, or $m(m+3)/2$ series by symmetry. Define $F(U)$ for a trial series $U=O(X)$ by}
+{输入是 $v\in Q\setminus\{0\}$ 的 $P_v$ 到所需阶数，由对称性只需 $m(m+3)/2$ 个级数。对试探级数 $U=O(X)$，由下式定义 $F(U)$}
+\begin{equation}\label{eq:Q}
+ F|_{X=0}=1,\quad \Pi F=F,\qquad
+ \Pi\log F=\sum_{v\in Q\setminus\{0\}}(U-P_v)Z^v .
+\end{equation}
+\bi{At each activity order the log coefficient equals the coefficient of $F$ plus known products of lower degrees. This solves \eqref{eq:Q} uniquely. In particular the constant spatial coefficient of the logarithm is fixed, but its values outside the square are free.}
+{逐个活度次数，对数系数为 $F$ 当阶系数加已知低阶乘积，因而式\eqref{eq:Q}唯一可解。特别地，对数的空间常数已指定，窗外值则不受这一条件约束。}
+\bi{Give a term $X^e Z^v$ weight $\delta=e-\sigma(v)$. Subscripts $+$ and $<a$ denote keeping respectively both coordinates nonnegative and weight below $a$. Set}
+{给单项 $X^e Z^v$ 赋权 $\delta=e-\sigma(v)$。下标 $+$ 和 $<a$ 分别表示保留两个坐标都非负的项和保留权小于 $a$ 的项。令}
+\[
+ R=\Phi_+-\Phi,\quad G_*=\sum_{j=0}^{L-1}\Phi_+^{L-1-j}R^j,\qquad
+ G=(G_*)_{<2L}.
+\]
+\bi{Write $f_{ih}=[X^{2(i+h)-1}]\Phi_{i,h}$ for nonnegative coordinates of positive sum and $f=\sum f_{ih} z^i w^h$. For explicit evaluation \cite[Section 6]{IsingLayers} gives, with $a=\alpha^2$, $A=1-a(z+w)$ and $\Delta=A^2-4a^2 zw$,}
+{对非负且和为正的坐标记 $f_{ih}=[X^{2(i+h)-1}]\Phi_{i,h}$、$f=\sum f_{ih} z^i w^h$。实际求值使用\cite[第六节]{IsingLayers}，令 $a=\alpha^2$、$A=1-a(z+w)$、$\Delta=A^2-4a^2 zw$，则}
+\[
+ f=-\alpha\Delta^{-1/4}\left(z+w-
+ Y(1-Y)^3(z^2+zw+w^2)\frac2{A+\sqrt\Delta}\right).
+\]
+\begin{theorem}\label{thm:corner}
+\bi{The weight $G$ is determined by the input alone. Equating $[Z^M]G F(U)$ to zero through degree $D$ determines $U$ through $D$. One has}
+{仅由输入即可确定权重 $G$。令 $[Z^M]G F(U)$ 至 $D$ 阶为零，唯一确定 $U$ 到 $D$ 阶。有}
+\begin{align}
+ P-U&=X^D\big(\ind_{D=4m-L}B_m+\ind_{D=3m+2L}S_m\big)+O(X^{D+1}),\label{eq:defect}\\
+ B_m&=\sum_{r+s\le3L-2,\ r,s\ge0}([z^rw^s]f^{L-1}) f_{m-r,m-s},\notag\\
+ S_m&=2 f_{m+1,0}\,\alpha^{m+2L-1}\binom{m+2L-1}{L-1}.\notag
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{Put $F=F(P)$, $E=F-\Phi$ and $B=E/\Phi$. The support condition $e\ge|v|$ is closed under products, projections, logarithms and inverses of units starting at one. Both $\Phi$ and $F$ have it by Section~\ref{sec:project} and the degree recursion. Outside $Q$, $E=-\Phi$ so $\nu E_v\ge\max(2m+1,m+|v|)$. Inside, induct on degree in $\Pi(\log F-\log\Phi)=0$. Every nonlinear difference contains a lower-degree $E$ times factors satisfying the support condition, which propagates both bounds. The bounds pass to $B$, and $\Pi\log(1+B)=0$ gives $\nu\Pi B\ge4m+2$.}
+{置 $F=F(P)$、$E=F-\Phi$、$B=E/\Phi$。支撑条件 $e\ge|v|$ 对乘法、投影以及常数为一的级数取对数和求逆封闭。由第\ref{sec:project}节和逐阶递推，$\Phi,F$ 均满足它。在 $Q$ 外 $E=-\Phi$，故 $\nu E_v\ge\max(2m+1,m+|v|)$。在窗内对 $\Pi(\log F-\log\Phi)=0$ 按次数归纳。每个非线性差项含低阶 $E$ 乘满足支撑条件的因子，因此两个界都传下去。它们也传给 $B$，且由 $\Pi\log(1+B)=0$ 得 $\nu\Pi B\ge4m+2$。}
+\bi{All weights are nonnegative. In $\Phi$ one has $|v|\le\delta+1$, $e\le2\delta+1$. Hence $G$ uses only $|v|\le2L\le m$, $e\le4L-1<2m$. Here $F(P_M)$ suffices because $\nu(P-P_M)\ge2m$. The product $\Phi G$ uses $L$ factors of $\Phi$ and its corner costs at least $4m-L$. Moreover $\Phi G_*=\Phi_+^L-R^L$ and every term of $R$ costs at least two units of weight. Thus at any frequency with a negative coordinate $\Phi G$ has weight at least $2L$.}
+{所有权非负。在 $\Phi$ 中有 $|v|\le\delta+1$、$e\le2\delta+1$。故 $G$ 只需 $|v|\le2L\le m$、$e\le4L-1<2m$。因 $\nu(P-P_M)\ge2m$，可用 $F(P_M)$ 求得。$\Phi G$ 使用 $L$ 个 $\Phi$ 因子，角点至少付 $4m-L$ 次。又 $\Phi G_*=\Phi_+^L-R^L$，而 $R$ 每项至少付两份权。故任一含负坐标的频率在 $\Phi G$ 中权至少 $2L$。}
+\bi{In $[Z^M](\Phi G)B$ let $v$ come from $B$. For $v\in Q$ use $4m+2$. If some $v_i>m$ the total degree is at least $3m+2L+|v|-\sigma(v)$. In the remaining case $|M-v|+m+|v|\ge5m+2$. This proves vanishing below $D$. In $[X^d Z^M]G F(U)$ the multiplier of $[X^d]U$ is one by \eqref{eq:Q} and $G|_{X=0}=1$. Thus the first possible error coefficient is $[X^D Z^M]GF(P)$.}
+{在 $[Z^M](\Phi G)B$ 中设 $v$ 来自 $B$。若 $v\in Q$ 用界 $4m+2$。若某个 $v_i>m$，总次数至少 $3m+2L+|v|-\sigma(v)$。剩余情形 $|M-v|+m+|v|\ge5m+2$。故低于 $D$ 的项全为零。在 $[X^d Z^M]G F(U)$ 中，由式\eqref{eq:Q}和 $G|_{X=0}=1$，$[X^d]U$ 的乘子为一。因此首个可能的误差系数为 $[X^D Z^M]GF(P)$。}
+\bi{Equality at $4m-L$ in $\Phi G$ forces all $L$ factors to use their first allowed order at nonzero frequencies with both coordinates nonnegative. Then $G$ must have $r+s-(L-1)<2L$, giving $B_m$. To compute the other term use angle brackets for a weight slice after dropping $X$. At weight zero $\Phi_{\langle0\rangle}=1-\alpha(z+w)=:P_0$. At the minimal weight $m$ of $B$ only nonnegative exterior frequencies can occur by the two bounds on $B$. Multiplication by $P_0$ cannot return them inside. At this weight $E=-\Phi$ outside can contribute only at $(m+1,0),(0,m+1)$. Therefore}
+{在 $\Phi G$ 中取等 $4m-L$ 迫使全部 $L$ 个因子在非零且坐标非负的频率上取首个允许阶数。此时 $G$ 必有 $r+s-(L-1)<2L$，给出 $B_m$。为计算另一项，用尖括号表示取指定权后去掉 $X$。权零时 $\Phi_{\langle0\rangle}=1-\alpha(z+w)=:P_0$。由 $B$ 的两个界，其最低可能权 $m$ 上只能有非负窗外频率，乘 $P_0$ 不能返回窗内。该权上窗外 $E=-\Phi$ 只有 $(m+1,0),(0,m+1)$ 可能贡献。因此}
+\[
+ B_{\langle m\rangle}=-f_{m+1,0}(z^{m+1}+w^{m+1})/P_0.
+\]
+\bi{The required correction at $3m+2L$ is $-2 f_{m+1,0}$ times $[z^{-1}w^m]$ of}
+{在 $3m+2L$ 阶所需修正为 $-2 f_{m+1,0}$ 乘以下表达式的 $[z^{-1}w^m]$}
+\[
+ \frac{(\Phi G)_{\langle2L\rangle}}{P_0}
+ =\frac{(\Phi_+^L)_{\langle2L\rangle}-(R^L)_{\langle2L\rangle}}{P_0}
+ -(G_*)_{\langle2L\rangle}.
+\]
+\bi{The first numerator has no negative powers. At $(-1,m)$ the last term would need weight at least $m+4-L>2L$ by the $L-1$ factors. Since $R_{\langle2\rangle}=\alpha(z^{-1}+w^{-1})$, the surviving coefficient including the sign is}
+{第一项分子没有负幂。末项在 $(-1,m)$ 处由 $L-1$ 个因子给出权至少 $m+4-L>2L$。因 $R_{\langle2\rangle}=\alpha(z^{-1}+w^{-1})$，余下系数连同符号为}
+\[
+ 2 f_{m+1,0}\alpha^{m+2L-1}\sum_{j=1}^L\binom Lj\binom{m+L-1}{j-1}=S_m .
+\]
+\bi{The last equality is Vandermonde's identity. Both contributions enter when $3$ divides $m$.}
+{末式用 Vandermonde 恒等式。若 $3$ 整除 $m$ 则两项同时贡献。}
+\end{proof}
