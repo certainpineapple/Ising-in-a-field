@@ -56,6 +56,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | directional | 109 | 5 |
 | poles | 118 | 7 |
 | responses | 126 | 13 |
+| corners | 261 | 15 |
 
 ## Further checks by paper
 
@@ -208,6 +209,24 @@ python -B scripts/resonance_gap.py
 python -B scripts/resonance_scale.py
 ~~~
 
+### Corner equations and boundary probabilities
+
+The first command reconstructs the complete order 47 pressure and order 23 boundary tables in prime fields. The next checks cover small matrices, rational intervals, the two boundary rays and the angular recursion. The comparison with an order 46 polynomial table stops at 46. The operator classification requires dense range and is proved analytically.
+
+~~~sh
+python -B scripts/check_corner_tables.py
+python -B -m unittest discover -s scripts -p "test_corner*.py"
+python -B scripts/check_activity.py
+python -B scripts/check_step.py
+python -B scripts/corner_series.py --t 6 --check
+python -B scripts/corner_series.py --leading --t 12 --check
+python -B scripts/corner_scalar.py --check
+python -B scripts/corner_words.py --k 5 --crt --check
+python -B scripts/corner_values.py
+python -B scripts/corner_boundary.py --file data/corner_boundary23.json --check
+python -B scripts/corner_root.py
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -222,6 +241,7 @@ python -B scripts/resonance_scale.py
 - [分方向级数](output/pdf/directional-zh.pdf)　核对有理函数、极点和大面积系数，分别检验直接求和及反演找根。
 - [两种展开的最简分母](output/pdf/poles-zh.pdf)　重建八阶及九阶整数表，核对主部、矩形收缩、场区间和两种坐标变换。
 - [磁响应的分圆极点](output/pdf/responses-zh.pdf)　重建环展开与场导数表，核对有符号振幅、首项消失后的次高阶及各向同性已知系数。
+- [角方程与边界概率](output/pdf/corners-zh.pdf)　第一个命令重建 47 阶压强和 23 阶边界表。其余命令核验小矩阵、区间和递推。无限维三次方程的分类依赖稠密值域，证明见正文。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

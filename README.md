@@ -20,6 +20,7 @@ Research manuscripts for independent review. Each paper contains its own assumpt
 | What does one directional coefficient determine? | Nearest poles, anisotropic mixed derivatives, a large-area band and a summation with error bounds. | [English](output/pdf/directional-en.pdf) · [中文](output/pdf/directional-zh.pdf) | [TeX](paper/directional/main.tex) |
 | Which poles survive cancellation in the two directional expansions? | Exact denominators, leading Laurent coefficients, minimal recurrences and finite tensor calculations. | [English](output/pdf/poles-en.pdf) · [中文](output/pdf/poles-zh.pdf) | [TeX](paper/poles/main.tex) |
 | How do magnetic responses separate at different orders? | First directional poles, signed amplitudes and joint algebraic independence for independent couplings. | [English](output/pdf/responses-en.pdf) · [中文](output/pdf/responses-zh.pdf) | [TeX](paper/responses/main.tex) |
+| What do corner equations and boundary probabilities determine? | A classification under a dense range condition, coefficient algorithms and a renewal equation whose shifted errors recover the bulk correlation length. | [English](output/pdf/corners-en.pdf) · [中文](output/pdf/corners-zh.pdf) | [TeX](paper/corners/main.tex) |
 
 The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The verification guide describes the scope of the other calculations.
 

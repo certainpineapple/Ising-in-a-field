@@ -1,0 +1,186 @@
+\section{\bi{A scalar equation on finite words}{有限字上的标量方程}}\label{sec:angular}
+\bi{One may compute the plane pressure without first finding
+any operator in Sections~\ref{sec:half} and \ref{sec:cubic}.
+A single scalar function on words of unbounded length suffices.
+Its recursion closes at each prescribed order in the activity.
+We derive it from finite corners and then identify its real
+values with traces of the constructed operators.}
+{不必先求出第\ref{sec:half}、\ref{sec:cubic}节中的算子也能计算平面压强。只需一个定义在任意长度有限字上的标量函数。在活度的每个指定阶数，递推都只需有限步。先由有限角导出递推，再将其实值与所构造算子的迹联系起来。}
+
+\bi{Fix $0<q<1$, $Y=q^2$, $|x|<1$. Let $w=w_1\cdots w_t$ be a
+binary word, possibly empty, with $|w|=\sum_i w_i$.
+For a ring $s=(s_0,\ldots,s_t)$ use the conventions}
+{固定 $0<q<1$、$Y=q^2$ 和 $|x|<1$。设 $w=w_1\cdots w_t$ 为允许为空的二元字，记 $|w|=\sum_i w_i$。对环 $s=(s_0,\ldots,s_t)$，约定}
+\[
+ s_{t+1}=s_0,\qquad k=\sum_{i=0}^t s_i,\qquad
+ b=\tfrac12\sum_{i=0}^t |s_i-s_{i+1}|,\qquad s'=s_0s_1\cdots s_t s_0 .
+\]
+\bi{Thus $b$ is an integer and the output word repeats the first
+bit. On families of functions indexed by words put}
+{因此 $b$ 为整数，输出字将首位再写一次。对按字编号的函数族定义}
+\begin{equation}\label{eq:angular-update}
+ \mathcal L_w(g)=\sum_{s\in\{0,1\}^{t+1}}
+ x^k Y^{k+b-\sum_{i=1}^t w_i s_i}\,g(s';x).
+\end{equation}
+
+\begin{theorem}\label{thm:angular}
+\bi{The following equations have a unique analytic solution on
+the disk, with all denominators nonzero,}
+{以下方程在单位圆盘内有唯一解析解，全部分母均非零，}
+\begin{equation}\label{eq:angular}
+ G(w;x)=\frac{\mathcal L_w(G)}{\rho_t(x)},\qquad
+ \rho_t(x)=\mathcal L_{0^t}(G),\qquad G(w;0)=1 .
+\end{equation}
+\bi{Starting at $G_0=1$, apply the quotient update $m$ times to
+obtain $G_m$. Then}
+{从 $G_0=1$ 出发，将比值更新迭代 $m$ 次得到 $G_m$。则}
+\begin{align}
+ |G(w;x)|&\le q^{-|w|},&
+ |G(w;x)-G_m(w;x)|&\le2q^{-|w|}|x|^{m+1},\label{eq:angular-tail}\\
+ (1-|x|)^{t+1}&\le|\rho_t(x)|\le(1+|x|)^{t+1},&
+ |[x^n]\log\rho_t|&\le2(t+1)\log2\qquad(n\ge1).\label{eq:angular-rho}
+\end{align}
+\bi{Take logarithms vanishing at zero. For $t\ge n\ge1$, the
+coefficients of \eqref{eq:pressure} satisfy}
+{对数取零点处为零的分支。对 $t\ge n\ge1$，式\eqref{eq:pressure}中的系数满足}
+\begin{equation}\label{eq:angular-slope}
+ c_n=[x^n]\log\frac{\rho_{t+1}(x)}{\rho_t(x)} .
+\end{equation}
+\bi{Thus $n$ iterations suffice through degree $n$. The absolute
+errors in $p$ and $M$ from stopping the respective sums at $n$ are
+at most $X^{n+1}/((n+1)(1-X))$ and $2X^{n+1}/(1-X)$.}
+{因此迭代 $n$ 次足以算至 $n$ 阶。将 $p$ 和 $M$ 的级数分别截至 $n$ 阶时，绝对误差至多为 $X^{n+1}/((n+1)(1-X))$ 和 $2X^{n+1}/(1-X)$。}
+\end{theorem}
+
+\subsection{\bi{The finite sector and its inner ring}{有限扇区及其内环}}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:angular}, finite identities}{定理\ref{thm:angular}的证明，有限恒等式}]
+\bi{Use the unnormalized corner $L_m$ and half-row
+$C^{(m)}$ of \eqref{eq:half-square}, now with activity $x$.
+Start from $L_0=1$, $C^{(0)}=(1,0)$.
+With open legs numbered outwards from the corner,}
+{采用式\eqref{eq:half-square}中的未归一化角 $L_m$ 和半行 $C^{(m)}$，将活度换为 $x$。取 $L_0=1$、$C^{(0)}=(1,0)$。开口指标从角点向外编号，则}
+\begin{align}
+ L_{m+1}&=\sum_{s=0}^1 x^s\Pi_s\otimes
+ \big(C^{(m)}(v_s)L_m C^{(m)}(v_s)\big),\nonumber\\
+ C^{(m+1)}(v_a)&=\sum_{s=0}^1 x^s q^{|a-s|}
+ \Pi_s\otimes C^{(m)}(v_s).\label{eq:angular-peel}
+\end{align}
+\bi{Indeed, remove the nearest row and column of the larger square.
+Their shared site $s$ contributes one activity and two open legs.
+The two remaining arms each contribute $C^{(m)}(v_s)$, since
+their near bond ends at $s$ and their far bond at a plus spin.
+The second formula follows from \eqref{eq:half-update} by
+$v_a^\top v_s=q^{|a-s|}$. Define}
+{从大方角切下最近的一行一列。公共点 $s$ 只贡献一次活度，留出两条开腿。余下的两条臂各贡献 $C^{(m)}(v_s)$，因为近端接 $s$，远端接正自旋。第二式由式\eqref{eq:half-update}及 $v_a^\top v_s=q^{|a-s|}$ 得到。定义}
+\[
+ Z_m(w)=\operatorname{tr}\!\left[
+ L_m\prod_{i=1}^t q^{-w_i} C^{(m)}(v_{w_i})\right].
+\]
+\bi{Here $Z_0(w)=1$. Substitution yields}
+{这里 $Z_0(w)=1$。代入得到}
+\begin{equation}\label{eq:angular-Z}
+ Z_{m+1}(w)=\sum_s x^k Y^{k+b-\sum_i w_i s_i} Z_m(s'),
+ \qquad G_m(w;x)=\frac{Z_m(w)}{Z_m(0^t)} .
+\end{equation}
+\bi{For the first identity, the trace of the new bit contributes
+$\operatorname{tr}(\Pi_{s_0}\cdots\Pi_{s_t})=q^{2b}$.
+Cyclically move $L_m$ to the front. The two arms supply the
+repeated letter $s_0$ and rescaling the remaining factors gives}
+{第一式中新增位的迹为 $\operatorname{tr}(\Pi_{s_0}\cdots\Pi_{s_t})=q^{2b}$。将 $L_m$ 循环移到最前面，两条臂给出重复的字母 $s_0$，其余因子经缩放给出}
+\[
+ q^{2s_0+\sum_{i=1}^t(s_i+|w_i-s_i|-w_i)}
+ =Y^{k-\sum_{i=1}^t w_i s_i}.
+\]
+\bi{Dividing by $Z_m(0^{t+2})$ makes the right side the update
+applied to the previous ratios. Dividing again by the result
+for $0^t$ proves the second identity by induction and gives}
+{除以 $Z_m(0^{t+2})$，右侧即对前一步的比值施加更新。再除以 $0^t$ 的相应结果，归纳即得第二个恒等式，并有}
+\begin{equation}\label{eq:angular-ratio}
+ \rho_{m,t}:=\mathcal L_{0^t}(G_m)
+ =Z_{m+1}(0^t)/Z_m(0^{t+2}).
+\end{equation}
+\end{proof}
+
+\begin{proof}[\bi{Analytic estimates and uniqueness}{解析估计与唯一性}]
+\bi{For $m\ge1$, $Z_m(0^t)$ inserts a strip of $t$ columns
+of height $m$ between the two open edges of the corner and
+glues the seams. The two outer edges of the square and both
+ends of each inserted column have plus boundary. For $t=0$
+the corner edges are glued directly. Self-loops have weight
+one, and parallel edges retain their multiplicities.
+Lemma~\ref{lem:disk} applies since its bond argument also
+works on these finite graphs. A letter $w_i=1$ replaces the
+near factor $q$ of a minus spin by $1/q$. Remove this factor
+at all marked sites and multiply their activities by $z$.
+Call the resulting polynomial $Q(z)$. It has degree at most
+$|w|$ and no zeros for $|z|\le1$, since $|x|<1$. Thus}
+{当 $m\ge1$ 时，$Z_m(0^t)$ 在角的两条开边之间插入 $t$ 列高为 $m$ 的条带，再缝合接边。方角的两条外边和每个插入列的两端均接正边界。若 $t=0$ 就直接缝合角的两条边。自环权为一，平行边保留重数。引理\ref{lem:disk}的逐键证明也适用于这些有限图。字母 $w_i=1$ 将近端负自旋的因子 $q$ 换为 $1/q$。在全部标记点去掉该因子，再将其活度乘以 $z$，记所得多项式为 $Q(z)$。其次数至多为 $|w|$，由于 $|x|<1$，在 $|z|\le1$ 无零点。因此}
+\[
+ G_m(w;x)=\frac{Q(1/q)}{Q(q)}
+ =\prod_{j=1}^{\deg Q}\frac{1-u_j/q}{1-q u_j},
+ \qquad |G_m(w;x)|\le q^{-|w|}.
+\]
+\bi{Here $u_j$ are reciprocal roots and
+$|1-q u_j|^2-|q-u_j|^2=(1-q^2)(1-|u_j|^2)\ge0$.
+The numerator may vanish. In \eqref{eq:angular-ratio} the
+denominator is the contribution of the all-plus inner ring
+by \eqref{eq:angular-Z}. Releasing its $t+1$ sites successively
+gives factors of modulus between $1-|x|$ and $1+|x|$ by
+Lemma~\ref{lem:disk}. This gives the claimed bounds for
+$\rho_{m,t}$ uniformly in $m$.}
+{这里 $u_j$ 是倒根，且 $|1-q u_j|^2-|q-u_j|^2=(1-q^2)(1-|u_j|^2)\ge0$。分子允许有零点。由式\eqref{eq:angular-Z}，式\eqref{eq:angular-ratio}的分母就是内环全正的贡献。逐个放开内环的 $t+1$ 个点，由引理\ref{lem:disk}，每步所得因子的模介于 $1-|x|$ 与 $1+|x|$ 之间。这就给出一致于 $m$ 的 $\rho_{m,t}$ 上下界。}
+
+\bi{Each iterate equals one on every all-zero word, so the
+$k=0$ term is identically one. Two normalized families agreeing
+through degree $d$ have updates agreeing through degree $d+1$,
+because all other terms have a factor $x$ and the divisors have
+constant term one. Thus $G_{m'}-G_m$ vanishes to order at least
+$m+1$ for $m'\ge m$. The maximum modulus principle on circles
+approaching radius one, applied after dividing by $x^{m+1}$,
+bounds the difference by $2q^{-|w|}|x|^{m+1}$. This proves local
+uniform convergence for each word. Passing to the finite sums
+proves \eqref{eq:angular} and the bounds, with nonzero denominators.
+The same coefficient argument proves uniqueness. Finally the real
+part of $f=(t+1)\log2-\log\rho_t$ is nonnegative. For $n\ge1$
+the $n$th Fourier coefficient of $\Re f$ on a circle of radius
+$r$ equals $r^n[x^n]f/2$ and has modulus at most the mean
+$(t+1)\log2$. Let $r$ tend to one.}
+{每次迭代在全零字上都等于一，所以 $k=0$ 的项恒为一。若两个归一化函数族到 $d$ 阶相同，更新后便到 $d+1$ 阶相同，因为其余各项均含因子 $x$，除数的常数项为一。因此 $m'\ge m$ 时，$G_{m'}-G_m$ 至少消失到 $m+1$ 阶。除以 $x^{m+1}$ 后在半径趋于一的圆上用最大模原理，得到差的模至多为 $2q^{-|w|}|x|^{m+1}$。故每个字都有局部一致收敛。对有限和取极限即得式\eqref{eq:angular}和所列界，且分母非零。同样的逐阶论证给出唯一性。最后 $f=(t+1)\log2-\log\rho_t$ 的实部非负。对 $n\ge1$，$\Re f$ 在半径 $r$ 的圆上的第 $n$ 个 Fourier 系数为 $r^n[x^n]f/2$，其模至多为平均值 $(t+1)\log2$。令 $r$ 趋于一即可。}
+\end{proof}
+
+\subsection{\bi{Why a difference gives the plane coefficient}{一次差分为何得到平面系数}}
+\begin{proof}[\bi{Proof of \eqref{eq:angular-slope}}{式\eqref{eq:angular-slope}的证明}]
+\bi{Expand $\log Z_m(0^t)$ in separate activities and consider
+total degree $n\ge1$ for $t\ge n$. By Lemma~\ref{lem:clusters}
+each support is connected and contains at most $n$ sites.
+If it meets the corner, at most $n-1$ columns of the inserted
+strip are occupied. These columns are a prefix and a suffix,
+either possibly empty. An intermediate component separated
+from both seams by unused columns would be disconnected.
+Varying the positive number of middle empty columns gives
+a bijection preserving the induced graph, multiplicities and
+all incident boundary weights. The occupied prefix and suffix
+determine this bijection without a choice of a distinguished
+empty column. Thus the contribution meeting the corner is
+independent of $t$.}
+{将 $\log Z_m(0^t)$ 按各点独立活度展开，在 $t\ge n$ 时考察总次数 $n\ge1$。由引理\ref{lem:clusters}，每个支撑连通且至多含 $n$ 个点。若它与角相交，则至多占据插入条带的 $n-1$ 列。这些列只能组成一个前缀和一个后缀，两者均允许为空。若中间部分与两条缝都隔着未用列，支撑就不连通。任意改变中间空列的正数目给出双射，保持诱导图、重数和全部相接的边界权。已占据的前后缀就确定了双射，无须指定某个空列。因此与角相交部分的贡献与 $t$ 无关。}
+
+\bi{A support contained in the strip has the weight of a
+plus-boundary rectangle because all corner sites are pinned
+to plus outside the support. A shape of horizontal span $d$
+counted in columns has $t-d+1$ translates across the strip.
+Thus $[x^n]\log Z_m(0^t)=a_{m,n}+t b_{m,n}$, where $b_{m,n}$
+counts these terms modulo horizontal translations. For $m\ge n$
+each shape of height at most $n$ gains exactly one vertical
+placement when $m$ increases by one. Hence
+$b_{m+1,n}-b_{m,n}=c_n$ by Proposition~\ref{prop:plane}.
+Now \eqref{eq:angular-ratio} gives}
+{完全在条带中的支撑与全正边界矩形中同权，因为支撑外的角点均固定为正。横向占据跨度为 $d$ 列的形状有 $t-d+1$ 个横向平移位置。因此 $[x^n]\log Z_m(0^t)=a_{m,n}+t b_{m,n}$，其中 $b_{m,n}$ 是对横向平移归类后的权重和。当 $m\ge n$ 时，$m$ 增加一使高度至多为 $n$ 的每个形状恰好多一个竖直位置。因此由命题\ref{prop:plane}知 $b_{m+1,n}-b_{m,n}=c_n$。式\eqref{eq:angular-ratio}给出}
+\[
+ [x^n]\log\rho_{m,t}=a_{m+1,n}-a_{m,n}-2b_{m,n}+t c_n .
+\]
+\bi{Difference in $t$ and use coefficient stabilization.
+Finally $M=\sgn(H)(1-2\sum_{k\ge1}k c_k X^k)$ and
+$|k c_k|\le1$ give both asserted tails by geometric summation.}
+{对 $t$ 差分并利用系数稳定性。最后由 $M=\sgn(H)(1-2\sum_{k\ge1}k c_k X^k)$ 和 $|k c_k|\le1$ 对几何级数求和，即得两个余项界。}
+\end{proof}
