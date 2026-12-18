@@ -1,0 +1,76 @@
+\section{\bi{A plane estimate for row observables}{平面上的行观测量估计}}\label{se63:1}
+\bi{Write $U(x)=\langle\sigma_0\sigma_x\rangle-\langle\sigma_0\rangle^2$ for the truncated two-point function on the infinite plane. Let $\xi$ be its inverse correlation length norm and put $\tau=\xi(1,0)>0$. Let $f,g$ be real functions of one row supported on $[-L,L]$. Subscripts denote translates to $(0,0),(r,y)$, with $r\ge1$. Set}
+{无限面两点截断关联记作 $U(x)=\langle\sigma_0\sigma_x\rangle-\langle\sigma_0\rangle^2$。令 $\xi$ 为逆关联长度范数，$\tau=\xi(1,0)>0$。一行上两个实函数 $f,g$ 分别支撑在 $[-L,L]$ 内，$f_{0,0},g_{r,y}$ 表示平移后的观测，$r\ge1$。置}
+\[
+C_{fg}(r,k)=\sum_{y\in\mathbb Z} e^{iky}
+                 \operatorname{Cov}(f_{0,0},g_{r,y}),\qquad -\pi\le k\le\pi .
+\]
+\begin{theorem}\label{thm:rowobs}
+\bi{There are $k_0,c,C>0$ and an even real analytic energy $E(k)$ near $[-k_0,k_0]$, with $E(0)=\tau,\ E''(0)>0$, such that}
+{下面证明存在 $k_0,c,C>0$ 和偶实解析函数 $E(k)$，$E(0)=\tau,\ E''(0)>0$，使}
+\begin{equation}\label{e63:1}
+\boxed{\quad C_{fg}(r,k)=
+ \mathbf1_{\{|k|\le k_0\}}\, e^{-rE(k)}\,a_k(f)b_k(g)
+ +O\!\left(e^{CL-(\tau+c)r}\|f\|_\infty\|g\|_\infty\right).\quad}
+\end{equation}
+\bi{Here $a_k,b_k$ are linear functionals independent of $r$. For $f=g=\sigma_0$ their product is real and bounded below by a positive constant on the small interval. One may decrease $k_0$ and reduce $c$ accordingly. The energy is locally real analytic also in $K,H$, and the estimates hold uniformly in a real neighborhood.}
+{$a_k,b_k$ 为线性泛函，与 $r$ 无关。对 $f=g=\sigma_0$，两因子之积在小区间内为实正且有正下界。可在证明后缩小 $k_0$ 并相应减小 $c$。函数 $E$ 对 $K,H$ 也局部实解析，实参数邻域内各界一致。}
+
+\end{theorem}
+\bi{Summing over exponentially many cylinder modes requires joint control of the rank, exponential remainder and dependence on $L$ in \eqref{e63:1}. Use lattice spacing one and count each undirected bond once, with exponent $K\sum_{e=ij}\sigma_i\sigma_j+H\sum_v\sigma_v$.}
+{只知道单个自旋的两点渐近，不足以把有限圆柱上指数多个模式的贡献加起来。式 \eqref{e63:1} 中的秩一结构、指数余项和对 $L$ 的依赖要同时得到。以下取格距一，每条无向键计一次，哈密顿量在指数中写成 $K\sum_{e=ij}\sigma_i\sigma_j+H\sum_v\sigma_v$。}
+
+\section{\bi{Two replicas and vertex deletion}{两份自旋的共同分量与删点权}}\label{se63:2}
+\bi{Start with a free finite graph $G$, allowing deletions and uniformly bounded nonnegative inhomogeneous bonds. Write}
+{有限图 $G$ 先用自由边界，允许删去部分点及使用有统一上界的非负非均匀键。定义}
+\[
+d_G(V)=2^{|V|}\left(\frac{Z_{G-V}}{Z_G}\right)^2,\qquad
+ d_G(B\mid A)=d_G(A\cup B)/d_G(A)=d_{G-A}(B)
+\]
+\bi{for disjoint $A,B$. Deletion removes fields and incident bonds. In a connected marked subgraph $D=(V,F,\eta)$, write $\eta\subseteq F$ for odd edges. The remaining edges have positive even multiplicity. Set}
+{其中 $A,B$ 不交。删点同时删去其场和所有接触键。对连通的带标记子图 $D=(V,F,\eta)$，$\eta\subseteq F$ 指奇边，其他边为正偶边，令}
+\[
+w(D)=\prod_{e\in\eta}\sinh(2K_e)
+            \prod_{e\in F\setminus\eta}(\cosh(2K_e)-1).
+\]
+\bi{Only occupied edges belong to $F$. Sum over the edge sets and marks, allowing singleton components. With $\partial\eta$ the odd-degree set,}
+{$F$ 只列已占的边。以下求和包括不同的边集和标记，孤点也允许作为分量。}
+\begin{equation}\label{e63:2}
+U_G(x,x')=2\!\!\sum_{D:\ \partial\eta=\{x,x'\}}w(D)d_G(V)
+                   \quad(x\ne x').
+\end{equation}
+\bi{Indeed take two independent spin configurations $\sigma,\sigma'$ and mark disagreement sites by the first spin. The covariance equals $\tfrac12\langle(\sigma_x-\sigma'_x)(\sigma_{x'}-\sigma'_{x'})\rangle$. Interactions across the two types of sites cancel, as do fields on disagreements. Between disagreements expand $e^{2K\sigma_i\sigma_j}=1+(\cosh 2K-1)+\sigma_i\sigma_j\sinh 2K$. Summing the signs enforces the stated parities component by component. Both sources must be together. Removing their component leaves two independent spin systems on the remaining graph, proving \eqref{e63:2}. Without sources the sum of $w(D)d_G(V)$ over components through any specified site is at most one.}
+{取两份独立自旋 $\sigma,\sigma'$，在 $\sigma_i\ne\sigma'_i$ 的点上标记第一份的符号。用 $\tfrac12\langle(\sigma_x-\sigma'_x)(\sigma_{x'}-\sigma'_{x'})\rangle$。不同类点之间的两份键能抵消，不同自旋的点上场能抵消。两端皆在不同自旋点的键上，把 $e^{2K\sigma_i\sigma_j}$ 展成 $1+(\cosh 2K-1)+\sigma_i\sigma_j\sinh 2K$。求和符号后每个分量只保留所需奇偶条件，故两个源必须在同一分量。该分量取出后，余下系统是两份独立的删点系统。这给出 \eqref{e63:2}。无源时固定 $v$，所有含 $v$ 的无源分量的 $w(D)d_G(V)$ 之和至多一。}
+
+\bi{To apply the cone estimate, add a ghost vertex with coupling $H$ to every site. Take one sourceless current and one with sources $x,x'$, requiring the component through the sources in their union to avoid the ghost. At fixed positive total multiplicities $n_e$ in this component label all copies of each edge. There are $2^{\sum n_e-|V|+1}$ ways to give the first current even degrees, by the binary incidence rank $|V|-1$. The second parity is then fixed by the total. The exterior sourceless sums divided by the two full sourceless sums give $2^{2|V|}(Z_{G-V}/Z_G)^2$. Summing the odd and positive even multiplicities separately gives exactly the summands in \eqref{e63:2}. Thus event weights there are the corresponding double-current probabilities of \cite[Section 2.4]{OttOZ} multiplied by $\langle\sigma_x\sigma_{x'}\rangle$.}
+{为应用 Ott 的锥点估计，还要核对分量的分布。在加鬼点的表示中取一份无源、一份有源的随机流，要求含 $x,x'$ 的并流分量不接鬼点。对该分量每边固定总重数 $n_e>0$，把每条边的 $n_e$ 份区分标号。分配到第一份流并使其处处偶的选择数是 $2^{\sum n_e-|V|+1}$，因为连通图在二元域的关联矩阵秩为 $|V|-1$。另一份的源由总奇边确定。分量外两份流的和与全图无源归一化之比为 $2^{2|V|}(Z_{G-V}/Z_G)^2$。合并并对奇、正偶重数分别求和，所得正是 \eqref{e63:2} 的每项。因此 \eqref{e63:2} 中任意分量事件的权等于 \cite[第 2.4 小节]{OttOZ} 的相应双流事件概率乘 $\langle\sigma_x\sigma_{x'}\rangle$。}
+
+\bi{Here a current has weight $\prod_e J_e^{n_e}/n_e!$ with $J_e$ the corresponding coupling. The source constraint imposes odd degree at the listed sites and even elsewhere. Expanding all exponentials and summing the spins gives the sourceless sum $Z_G/2^{|G|}$, counting real sites. Source insertion multiplies it by the spin moment.}
+{流的权为 $\prod_e J_e^{n_e}/n_e!$，$J_e$ 为相应耦合。源点度数为奇，其余点度数为偶。展开指数并求和自旋即得无源总权 $Z_G/2^{|G|}$，其中只计实点。加入源相当于乘以相应自旋矩。}
+\subsection{\bi{Large components and interaction of deletions}{大分量与删点的相互影响}}\label{se63:2.1}
+\bi{If fields are at least $h>0$, lower them simultaneously by $h/2$. When raising them back by $t$ the GKS inequalities give $\partial_t\log d_G(V)\le-2|V|\tanh(h/2)$. Magnetization on the remaining sites decreases under deletion. By \eqref{e63:2} and the sourceless sum, the weight through a fixed site of components of size at least $s$ with these sources or without sources is at most $Ce^{-cs}$. In particular $0\le U_G(x,x')\le C e^{-c|x-x'|}$ uniformly on all these graphs. This tail allows passage to infinite volume.}
+{若各点场至少 $h>0$，把各场同时下调 $h/2$。由 GKS，$\partial_t\log d_G(V)$ 在从较低场向原场上调 $t$ 时至多 $-2|V|\tanh(h/2)$。未删除点的磁化只会因删点减少。由 \eqref{e63:2} 或上述无源求和，含指定点、大小至少 $s$ 的源分量或无源分量的总权至多 $C e^{-c s}$。特别，在所有子图和所有这些场上有 $0\le U_G(x,x')\le C e^{-c|x-x'|}$。取极限时大分量可一致截掉。}
+
+\bi{For disjoint finite sets we have}
+{以下是任意不交有限点集的估计}
+\begin{equation}\label{e63:3}
+0\le \log\frac{d_G(B\mid A)}{d_G(B)}
+       \le C\sum_{v\in A,\ u\in B} e^{-c|u-v|}.
+\end{equation}
+\bi{Set all incident couplings to zero and divide out the isolated factors $2\cosh H_v$. The log cost of deleting $B$ is given by integrating as its incident bonds are opened. After deleting $A$, some bonds are absent and other correlations only decrease by GKS. This gives the first inequality. For the upper bound charge shared bonds directly and use two bond derivatives elsewhere. The absolute covariance of two bond products is bounded by the sum of the four spin covariances between their endpoints. Indeed the sum of the endpoint spins plus or minus their product is increasing. Add the two equal-sign and the two opposite-sign FKG inequalities separately. The bounds hold throughout interpolation. Fixed deletion ratios have limits by monotonicity and finite energy, or as expectations of local bond factors. Suppress the graph subscript below.}
+{可先将删点改为令所有接触键耦合为零，再除掉孤立自旋的 $2\cosh H_v$。删 $B$ 所需的对数代价通过从零打开接触键的积分给出。删掉 $A$ 后，部分键已不存在，其他键的实相关由 GKS 只减不增，给出左侧。为得右侧，共用键直接计有界项，其余用两次键导数。两键自旋乘积的协方差绝对值至多为两端各选一点所得四个 $U_G$ 之和。事实上分别用端点自旋之和加减其乘积可得递增函数，FKG 对两种同号和两种异号的协方差分别相加即得。以上估计在逐步开键过程中统一有效。有限个点的删点比在图增大时由单调性和有限能量下界有极限，亦可在无限面直接对局部删键因子取期望。今后省略图下标。}
+
+\bi{We use the correlation inequalities in \cite{KS,FKG} throughout. For $\xi(v)=-\lim_{n\to\infty}n^{-1}\log U(\lfloor nv\rfloor)$ we use the norm and directional analyticity theorems of \cite{OttOZ}.}
+{下文沿用关联不等式\cite{KS,FKG}。对 $\xi(v)=-\lim_{n\to\infty}n^{-1}\log U(\lfloor nv\rfloor)$ 使用\cite{OttOZ}的范数与方向解析性定理。}
+\subsection{\bi{Locality for complex parameters}{复参数下的局部性}}\label{se63:2.2}
+\bi{The upper bound in \eqref{e63:3} extends to the absolute value for complex perturbations. Near each real $K,H>0$ there is a uniformly bounded holomorphic branch of each one-site $\log d(v)$ fixed from the real axis, for all subgraphs. Two subgraphs agreeing to distance $s$ around $v$ give values differing by at most $Ce^{-cs}$. Only maximum degree four is needed.}
+{为随后证明参数解析性，说明 \eqref{e63:3} 右侧对复扰动仍成立，此时左侧改取绝对值。具体地，在任意固定 $K,H>0$ 的一个复邻域，任意子图上的单点 $\log d(v)$ 有按实轴固定的全纯分支，模有统一界。相隔距离 $s$ 才有区别的两个子图，其 $\log d(v)$ 相差至多 $C e^{-cs}$。以下证明只需最大度数四。}
+
+\bi{Divide by the all-plus weight to obtain a multiaffine polynomial in minus activities $q_i$. At real $K>0$ the bond polynomial $1+e^{-2K}(x+y)+xy$ is nonzero in the open bidisk by $|(a+x)/(1+ax)|\le1$ for $0<a<1$. Choose $e^{-2H}<R_1<R_2<1$. For nearby complex $K$ every bond remains nonzero in the closed bidisk of radius $R_2^{1/4}$. Contract ports at each site by the Asano rule to obtain nonvanishing for $|q_i|<R_2$. Indeed rescale two ports by their radii and put both equal to $t$. The resulting quadratic has constant coefficient of modulus at least that of its leading quadratic coefficient. Keeping just the constant and the joint term with the product radius thus preserves nonvanishing. Isolated sites use $1+q_i$. This includes real base couplings weakened down to zero.}
+{将配分函数除去全正构型后写成关于负自旋活度 $q_i$ 的多仿射多项式。在实 $K>0$ 时，单键符号 $1+e^{-2K}(x+y)+xy$ 在开双单位盘无零点，可由 $|(a+x)/(1+ax)|\le1$ 对 $0<a<1$ 得出。取 $e^{-2H}<R_1<R_2<1$。当复 $K$ 足够接近原值，每个单键在半径 $R_2^{1/4}$ 的闭双盘仍无零点。把同点端口作 Asano 收缩，得所有 $|q_i|<R_2$ 时无零。收缩一步可将两个变量按各自半径归一后同置为 $t$，比较这个二次多项式常数和最高系数的模。孤点用 $1+q_i$ 即可。此推导也允许把部分键的基准耦合降至零。}
+
+\bi{For $|q_i|\le R_1$ the normalized partition ratio after fixing a spin to plus is $1/(1+u)$ with $|u|\le R_1/R_2$, so its logarithm is bounded. To delete the site, first pin it, then remove the extra positive fields on its neighbors. Change at most four activities from $q_j e^{-2K}$ back to $q_j$, comparing each to the system at zero activity there. All-plus constants are explicit local terms. Hence $\log d(v)$ is uniformly bounded on a smaller neighborhood. Set all activities equal to $q$ after extracting the explicit all-plus field term. Disconnected supports vanish in the log series by factorization when outside activities are set to zero. Deletion changes only coefficients touching the site or its neighbors. Graphs agreeing to radius $s$ therefore agree at least through order $s-2$. Cauchy's estimate on a smaller disk with $|e^{-2H}|<R_1$ gives exponential locality. Deleting $A,B$ point by point and applying this estimate to each pair gives the complex version of \eqref{e63:3}. Finite deletion ratios have locally uniform thermodynamic limits.}
+{在 $|q_i|\le R_1$ 时固定一个点为正，归一化配分函数的比值为 $1/(1+u)$，其中 $|u|\le R_1/R_2$，故对数一致有界。删点可先钉正该点，再撤销邻点所受的附加正场。后一步只需将至多四个活度从 $q_j e^{-2K}$ 改回 $q_j$，逐个以该点活度为零的系统为参照比较。全正构型常数为显式有限局部因子。故 $\log d(v)$ 在更小参数邻域有统一界。令所有活度为共同变量 $q$，将 $H$ 带来的全正构型常数先分出。在余下的对数幂级数中，非连通支撑的系数为零，因为支撑外活度置零时不同分量因子相乘。删点差只涉及碰到该点或邻点的支撑。因此在半径 $s$ 内一致时，至少 $s-2$ 阶以内的系数相同。在 $|e^{-2H}|<R_1$ 的较小闭盘用 Cauchy 估计即得指数界。逐点删去 $A,B$ 并对每对点用此界，得 \eqref{e63:3} 的复版本。各有限集合删点比的体极限在复邻域局部一致。}
+
+\bi{For bonds of base strength zero the same comparison works by first leaving slack between the inner and outer activity radii, so that a small complex perturbation still keeps each shifted activity inside. See \cite{LeeYang,BB} for the disk method.}
+{基准强度为零的键可先在内外活度半径之间留出余量，令小复扰动后的各个平移活度仍留在盘内。圆盘方法见\cite{LeeYang,BB}。}

@@ -1,0 +1,28 @@
+\newcommand{\shortTitle}{\bi{The lowest transfer band}{最低转移能带}}
+\input{preamble}
+
+\title{\bi{Correlation lengths, the lowest transfer band and finite-size corrections in a field}{有场关联长度、最低转移能带与有限尺寸修正}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We construct a positive renewal expansion for spin covariance on the square lattice at positive field. It gives joint analyticity of the directional inverse correlation length in direction, coupling and field, and an exponential remainder for a factored row correlation. We use this remainder and a local approximation of the row kernel to isolate one mode per small momentum on a wide cylinder. We compute the leading pressure and magnetic corrections and give combinations that cancel them with exponential gain.}{对正场正方晶格的自旋协方差构造正权更新展开，得到方向逆关联长度关于方向、耦合和外场的联合解析性，以及行关联因子分解的指数余项。由此余项和行条件概率核的局部近似，在宽圆柱每个小动量扇区分离出一个模式。我们计算压强与磁化的首项修正，并给出消去这些修正后具有额外指数衰减的组合。}
+\end{abstract}
+\tableofcontents
+
+\bi{This paper treats the nearest-neighbor square lattice at unit spacing and fixed positive coupling $K$ and field $H$. It starts from the cone estimate of Ott \cite{OttOZ}. The estimate there is uniform in direction at fixed parameters. We keep the geometry fixed while varying $K,H$, and sum the interactions of deleted sites in consecutive pieces. Section~\ref{sec:angle} proves joint analyticity. Sections~\ref{se64:1}--\ref{se64:7} use the resulting estimate for two arbitrary row observables to control the full trace.}
+{本文研究固定正耦合 $K$ 和正外场 $H$ 下、格距为一的最近邻正方晶格。起点是 Ott 在固定参数下对方向一致的锥点估计\cite{OttOZ}。我们在改变 $K,H$ 时保持几何切法不变，并对连续段间的删点相互作用求和。第\ref{sec:angle}节证明联合解析性。第\ref{se64:1}至第\ref{se64:7}节利用两个任意行观测量的估计控制完整的迹。}
+\bi{For mass shells above the zero-field critical temperature see \cite{CIV03}. Analytic dependence in FK and Potts models is studied in \cite{DGanalytic}. For finite-size mass corrections in field theory and numerical work see \cite{CHcorrections,GrinzaRago}. We keep the lattice model throughout and do not estimate the widths at which the asymptotic bounds become effective.}
+{零场临界温度以上的单粒子能量见\cite{CIV03}。FK 与 Potts 模型中质量的解析性见\cite{DGanalytic}。场论与数值工作中质量对有限尺寸修正的作用见\cite{CHcorrections,GrinzaRago}。本文始终在格点模型上工作，未估计渐近界开始起效的宽度。}
+
+\input{renewal/components}
+\input{renewal/renewal}
+\input{renewal/ends}
+\input{renewal/angle}
+\input{renewal/kernel}
+\input{renewal/spectral}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

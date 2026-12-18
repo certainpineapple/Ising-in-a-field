@@ -64,6 +64,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | purity | 39 | 17 |
 | branches | 38 | 14 |
 | bessel | 26 | 7 |
+| renewal | 60 | 12 |
 
 ## Further checks by paper
 
@@ -326,6 +327,14 @@ python -B scripts/bessel_three.py --width 3 4 5 --order 2
 python -B scripts/bessel_check.py --width 3 4 5 --z 1
 ~~~
 
+### Analyticity and the first transfer band
+
+On a two-row box rational deletion increments reassemble the full deletion ratio. Dense floating-point calculations check the stationary kernel, the momentum sectors and ordinary and shifted traces against independent transfer sums. The low-band separation is an asymptotic theorem.
+
+~~~sh
+python -B -m unittest discover -s scripts -p "test_renewal.py"
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -348,6 +357,7 @@ python -B scripts/bessel_check.py --width 3 4 5 --z 1
 - [四副本、有限迹与两个逆关联长度](output/pdf/purity-zh.pdf)　局部矩与四层配分和独立核验。条带协方差和递推界在小图上逐项比较。
 - [三点关联与环面组合的误差指数](output/pdf/branches-zh.pdf)　用有限自旋和复核带源恒等式，复算秩二比值与小宽度反例。
 - [强场下三自旋关联与绕行修正的贝塞尔极限](output/pdf/bessel-zh.pdf)　分别复算环面与平面系数，直接代入外场包住有限迹比值。
+- [关联长度、最低转移能带与有限尺寸修正](output/pdf/renewal-zh.pdf)　精确复算删点增量重组，并核对转移核、动量及平移接缝的迹。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 
