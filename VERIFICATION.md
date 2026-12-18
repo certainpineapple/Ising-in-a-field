@@ -69,6 +69,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | bands | 75 | 14 |
 | halfstep | 41 | 10 |
 | dispersion | 33 | 3 |
+| filters | 58 | 15 |
 
 ## Further checks by paper
 
@@ -385,6 +386,24 @@ python -B scripts/check_dispersion.py --power 8
 python -B scripts/check_dispersion.py --y 2/3
 ~~~
 
+### Torus moments and cylinder series
+
+Run 22 tests of the trace, spin and polynomial identities. Compare four radial and mixed enclosures to independent width-nine bounds and reproduce the partial sums and full widths. The final command uses six inverse steps with a long period of 36. All inputs are rational. The reported factors compare interval widths.
+
+~~~sh
+python -B -m unittest discover -s scripts -p test_filter.py -q
+python -B -m unittest discover -s scripts -p test_joint_moments.py -q
+python -B scripts/check_joint_table.py
+python -B scripts/pole_series.py 4 1/2 1/12 --places 27
+python -B scripts/pole_series.py 3 1/2 3/5 --places 16
+python -B scripts/pair_bounds.py 6 1/2 1/12 --places 30
+python -B scripts/filter_bounds.py 6 1/2 1/12 --places 30
+python -B scripts/filter_bounds.py 6 1/2 1/12 --places 30 --adjacent
+python -B scripts/pair_bounds.py 9 1/2 1/3 --places 34
+python -B scripts/filter_bounds.py 9 1/2 1/3 --places 34
+python -B scripts/joint_moments.py 6 36 1/4 1/12 --places 37 --rounds 6
+~~~
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -412,6 +431,7 @@ python -B scripts/check_dispersion.py --y 2/3
 - [能级计数与斜周期圆柱](output/pdf/bands-zh.pdf)　核对中间行概率和逐动量反演，精确复算 21 组级数、实场误差及直接区间。
 - [斜向半步与全正边界](output/pdf/halfstep-zh.pdf)　核验扭转闭合、单元几何、扇区相位及有限条带读数。
 - [相邻对的强场色散](output/pdf/dispersion-zh.pdf)　核对投影协方差，独立检验 6 组精确系数和 27 组有限宽度数值。
+- [环面矩与圆柱级数](output/pdf/filters-zh.pdf)　检验 22 项，复算两种部分和、不同校准下的区间全宽和四组径向与混合矩区间。
 
 在仓库根目录执行上方命令。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

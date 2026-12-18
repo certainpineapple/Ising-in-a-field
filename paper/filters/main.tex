@@ -1,0 +1,27 @@
+\newcommand{\shortTitle}{\bi{Torus moments and cylinder series}{环面矩与圆柱级数}}
+\input{preamble}
+
+\title{\bi{Torus moments and cylinder series for the pressure and magnetization of the square-lattice Ising model}{正方格 Ising 模型压强与磁化的环面矩和圆柱级数}}
+\author{\textsf{certainpineapple}\thanks{\bi{AI-assisted research manuscript. The repository describes the human and AI contributions.}{AI 参与研究及撰稿。人与 AI 的分工见仓库说明。}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{For fixed positive coupling and nonzero real field, we bound the plane pressure and magnetization by combining tori of maximum row width $m$. Two calibrations give a Chebyshev exponent $2\operatorname{arcosh}(e^{\mu/2})$, with $\mu$ the inverse correlation length per step. We locate the first singularity of the cylinder error series and recover the local transfer spectrum from the pressure jump. On diagonal tori, a common complex moment representation yields a strictly larger guaranteed exponent at the same maximum width.}{固定正耦合和非零实场，将最大行宽为 $m$ 的环面组合起来，给出平面压强与磁化的双侧界。两种校准法都达到切比雪夫指数 $2\operatorname{arcosh}(e^{\mu/2})$，其中 $\mu$ 是每个转移步的逆关联长度。我们确定圆柱误差级数的第一个奇点，并从压强生成函数的跳跃恢复局部转移谱。在斜向环面上，共同复矩表示在同一最大行宽下给出严格更高的保证指数。}
+\end{abstract}
+\tableofcontents
+
+\bi{How accurately do traces of bounded row width determine a plane observable? We first keep one period fixed and vary the other along a single direction. This gives finite bounds and a series in the circumference of an infinite cylinder. On the diagonal we can also vary the inclination. The resulting mixed moments retain the phase of transfer eigenvalues, which improves the guaranteed exponent.}
+{限定转移矩阵的行宽后，从有限个迹能多准确地确定平面热力学量？我们先固定一个周期，沿同一方向改变另一周期的长度，得到有限区间和按无限长圆柱周长构造的级数。斜向转移还允许改变周期的倾角。由此得到的混合矩保留了转移本征值的相位，可以提高有保证的收敛指数。}
+\bi{Strip approximations to pressure were studied by Marcus and Pavlov \cite{MarcusPavlov}. Bailas, Hashimoto and Ishikawa \cite{BHI} use Chebyshev expansions for smeared spectra from Euclidean two-point functions. Here a logarithm and a reciprocal generate products of eigenvalue ratios of all orders. For the mixed moments we use a generalized eigenvalue problem and a variance bound. Related approaches include support recovery from moments \cite{Lasserre} and Lanczos estimates of transfer energies and matrix elements \cite{Wagman,HW}.}
+{Marcus 和 Pavlov \cite{MarcusPavlov} 研究了压强的条带逼近。Bailas、Hashimoto 和 Ishikawa \cite{BHI} 利用切比雪夫展开从欧氏二点函数求平滑谱。这里的对数与倒数会产生各阶本征值比的乘积。处理混合矩时我们使用广义本征值问题和方差界。相关方法包括从矩恢复支撑 \cite{Lasserre}，以及用 Lanczos 算法估计转移能量和矩阵元 \cite{Wagman,HW}。}
+
+\input{filters/mom}
+\input{filters/cal}
+\input{filters/pole}
+\input{filters/joint}
+\input{filters/rate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

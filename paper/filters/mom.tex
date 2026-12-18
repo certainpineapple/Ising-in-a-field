@@ -1,0 +1,149 @@
+\section{\bi{The two transfer directions}{模型与两个方向}}\label{se86:1}
+\bi{Count each undirected nearest-neighbour edge once. Use weights and pressure per site}
+{无向最近邻边每条计一次，有限图权重和每点压强为}
+\[
+W(\sigma)=\exp(K\sum_{\langle i,j\rangle}\sigma_i\sigma_j+
+ H\sum_i\sigma_i),\qquad p_G=|V|^{-1}\log\sum_{\sigma\in\{-1,1\}^V}W(\sigma).
+\]
+\bi{On the square lattice let $K,H>0$, $X=e^{-2H}$, $q=e^{-2K}$. Write $p$ for the square thermodynamic limit and $M=\partial_Hp$ for the limiting spin mean. The local convergence in $|X|<1$ below also proves this identification. For negative field use $|H|$ and reverse the sign of $M$. The physical free energy per site is $-k_BT p$.}
+{取正方格、$K,H>0$，$X=e^{-2H},\ q=e^{-2K}$。$p$ 是正方形热力学极限，$M=\partial_Hp$。后者等于极限自旋均值，下文由 Lee–Yang 圆定理在 $|X|<1$ 的局部一致收敛也可得出。负场把 $H$ 换成 $|H|$，磁化再取反号。物理自由能密度为 $-k_BT p$。}
+
+\[
+\begin{array}{lccc}
+ &a& b&\nu\\ \hline
+ \bi{\text{axial}}{\text{轴向}}&(1,0)&(0,1)&1\\
+ \bi{\text{diagonal}}{\text{斜向}}&(1,1)&(1,-1)&2
+\end{array}
+\]
+\bi{Denote the partition function with periods $nb,la$ by $Z(n,l)$, with $\nu nl$ sites and $n,l\ge3$. Symmetry gives $Z(n,l)=Z(l,n)$. With period $nb$ along a row, take real symmetric transfer $T_n$ along $a$, so $Z(n,l)=\operatorname{tr}T_n^l$. On cyclic spin rows $x,y\in\{-1,1\}^n$ the axial choice is}
+{$Z(n,l)$ 取周期 $nb,la$，共 $\nu nl$ 点，$n,l\ge3$。旋转或反射对称给 $Z(n,l)=Z(l,n)$。$T_n$ 是以 $nb$ 为行周期，沿 $a$ 转移的实对称矩阵，满足 $Z(n,l)=\operatorname{tr} T_n^l$。具体地，行自旋 $x,y\in\{-1,1\}^n$ 取循环下标。普通方向取}
+\[
+T_n(x,y)=D(x)^{1/2}D(y)^{1/2}e^{K\sum_i x_i y_i},
+ \qquad D(x)=e^{K\sum_i x_i x_{i+1}+H\sum_i x_i}.
+\]
+\bi{A full diagonal step uses two layers, $T_n=LL^\top$ with}
+{斜向一个整步含两层，取 $T_n=LL^\top$，}
+\[
+L(x,y)=\exp\{K\sum_i y_i(x_i+x_{i+1})+\tfrac H2\sum_i(x_i+y_i)\}.
+\]
+\bi{Both matrices are entrywise positive and positive semidefinite. Axially use diagonal congruence and the tensor power of $(e^{Kxy})_{x,y=\pm1}$. Diagonally use the displayed factorization.}
+{两种矩阵均逐元素正且半正定。普通方向用二阶矩阵 $(e^{Kxy})_{x,y=\pm1}$ 的张量幂和对角合同，斜向用上述分解。}
+
+\bi{For fixed $n$, take an orthonormal eigenbasis $v_i$ with $\lambda_0>\lambda_1\ge\cdots\ge0$. The Perron root is simple. Set}
+{固定 $n$。取正交单位本征基 $v_i$，本征值按降序 $\lambda_0>\lambda_1\ge\cdots\ge0$，主值单重。置}
+\[
+r_i=\lambda_i/\lambda_0,\quad \rho_n=r_1,\quad
+ h_n(l)=\sum_{i>0}r_i^l,\quad m_i=v_i^\top O v_i,\quad O(x,x)=x_1,
+\]
+\bi{with $O$ diagonal. Zero eigenvalues can be dropped. Write}
+{其中 $O$ 对角。零谱可以删去。记}
+\[
+p_{n,l}=\frac{\log Z(n,l)}{\nu nl},\quad
+ M_{n,l}=\partial_Hp_{n,l},\quad
+ p_n=\frac{\log\lambda_0}{\nu n},\quad M_n=\partial_Hp_n .
+\]
+\bi{A single subscript denotes an infinite cylinder and two subscripts a torus. Transitivity gives $M_{n,l}=\operatorname{tr}(OT_n^l)/Z(n,l)$. Near a positive real field the simple leading eigenvalue stays isolated in modulus. The normalized log trace converges locally uniformly, so differentiation gives $M_n=m_0$ and}
+{$n$ 下标为无限长圆柱，$n,l$ 下标为环面。有限环面上各点等价，磁化等于单点插入 $\operatorname{tr}(OT_n^l)/Z(n,l)$。在正场紧邻域，主值简单，迹的对数除以 $l$ 局部一致收敛到主值的对数，可对场求导。也可先对有限图使用下节的解析界再取极限。于是 $M_n=m_0$，且}
+\begin{equation}\label{e86:1}
+\begin{aligned}
+ p_{n,l}-p_n&=\frac{\log(1+h_n(l))}{\nu nl},\\
+ M_{n,l}-M_n&=\frac{\sum_{i>0}(m_i-m_0)r_i^l}{1+h_n(l)} .
+ \end{aligned}
+\end{equation}
+\bi{Any orthonormal basis in a multiple eigenspace works. The derivatives of individual excited levels never enter.}
+{重根内任选正交基均成立。没有逐个求激发本征值的导数。}
+
+\section{\bi{Bounds from the field}{通用的有限场界}}\label{se86:2}
+\bi{Let $R=X^\nu$ and define}
+{令 $R=X^\nu$，并定义}
+\[
+\delta_p(k)=\frac{2R^k}{\nu k(1+R^k)},\qquad
+ \delta_M(k)=\frac{4R^k}{(1+R^k)^2}.
+\]
+\begin{lemma}
+\bi{For either $Y=p$ or $Y=M$,}
+{$Y$ 取 $p$ 或 $M$ 时，均有}
+\begin{equation}\label{e86:2}
+|Y_{n,l}-Y_l|\le\delta_Y(n),\qquad
+ |Y_n-Y|\le\delta_Y(n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{After removing the all-plus weight, the log per site has zero constant term and coefficients bounded in modulus by $1/j$ at order $j\ge1$, by the Lee--Yang circle theorem \cite{LeeYang}. This gives compact control in the open disk. The two geometries in each comparison agree through order $\nu n-1$. Indeed expand the logarithm in connected graphs of labelled negative spins, fixing a root and lifting along a tree \cite[\S 1]{IsingWindings}. A discrepancy in the $nb$ period requires a fundamental cycle with at most $j$ steps, each zero or nearest neighbour, of displacement $inb+j'la$, $i\ne0$. Its Manhattan length is $|i|n+|j'|l$ axially and $2\max(|i|n,|j'|l)$ diagonally, at least $\nu n$ in both cases. Set $j'=0$ if the other direction is infinite. Thus each coefficient stabilizes and compact convergence permits differentiation.}
+{除去全正态权后，每点对数的零次项为零。由 Lee--Yang 圆定理 \cite{LeeYang}，第 $j\ge1$ 阶系数模至多 $1/j$，在单位开盘有一致的紧集控制。两项比较中，系数到 $\nu n-1$ 阶均相同。按带标号负自旋的连通图展开每点对数，固定根点，沿树提升到平面 \cite[\S 1]{IsingWindings}。改变 $nb$ 周期时，若图项不同，须有一条至多 $j$ 步的基本回路产生 $inb+j'la$ 的位移，$i\ne0$。每步为零或最近邻。该位移的曼哈顿长度在轴向为 $|i|n+|j'|l$，斜向为 $2\max(|i|n,|j'|l)$，都至少为 $\nu n$。另一轴无周期时令 $j'=0$。故所有固定阶最终稳定，可在紧子盘逐项取极限和求导。}
+\bi{Both magnetizations $U(z),V(z)$ have positive real part for $|z|<1$. On finite graphs they average $(\zeta+z)/(\zeta-z)$ over the unit-circle roots $\zeta$, and the limit equals one at zero. At the physical point $0<U(X),V(X)\le1$. With $c=\sqrt{U(X)V(X)}$ consider}
+{两种磁化 $U(z),V(z)$ 在 $|z|<1$ 都有正实部，因为有限图时是 $(\zeta+z)/(\zeta-z)$ 对单位圆根 $\zeta$ 的平均，极限在零点取一。正实点处 $0<U(X),V(X)\le1$。取 $c=\sqrt{U(X)V(X)}$，对}
+\[
+\frac12\left(\frac{U(z)-c}{U(z)+c}-\frac{V(z)-c}{V(z)+c}\right)
+\]
+\bi{This has modulus at most one and vanishes to order at least $\nu n$. The higher-order Schwarz lemma gives $|\sqrt{U(X)}-\sqrt{V(X)}|/(\sqrt{U(X)}+\sqrt{V(X)})\le R^n$. The smaller value is thus at least $((1-R^n)/(1+R^n))^2$ times the larger, giving $\delta_M(n)$. Integrate the reduced pressure difference from zero using $\partial_H=-2X\partial_X$ to get $\delta_p(n)$.}
+{用高阶 Schwarz 引理。此函数模至多一，且在零点至少消失 $\nu n$ 阶。故 $|\sqrt{U(X)}-\sqrt{V(X)}|/(\sqrt{U(X)}+\sqrt{V(X)})\le R^n$，从而 $|U(X)-V(X)|\le\delta_M(n)$。由 $\partial_H=-2X\partial_X$ 对约化压强积分得 $\delta_p(n)$。}
+
+\end{proof}
+\bi{Exchanging the axes in \eqref{e86:2} and using \eqref{e86:1} gives}
+{交换两轴并用 \eqref{e86:1}、\eqref{e86:2} 得}
+\begin{equation}\label{e86:3}
+\log(1+h_n(l))\le \nu nl\,\delta_p(l)=\frac{2nR^l}{1+R^l}.
+\end{equation}
+\bi{Since $h_n(l)\ge\rho_n^l$, letting $l\to\infty$ at fixed $n$ yields $\rho_n\le R$. This supplies a spectral interval directly from the field.}
+{因 $h_n(l)\ge\rho_n^l$，固定 $n$ 令 $l\to\infty$ 即得 $\rho_n\le R$。特别地，无需输入真实关联长度即可选择谱区间。}
+
+\section{\bi{Polynomial control on the common product spectrum}{同一组张量积模式上的多项式估计}}\label{se86:3}
+\begin{theorem}
+\bi{Fix integers $3\le L\le m$, a bound $\rho_n\le r\le1$ with $r>0$, and assume $h=h_n(L)<1$. Write}
+{取整数 $3\le L\le m$。取 $0<r\le1$ 满足 $\rho_n\le r$，并要求 $h=h_n(L)<1$。设}
+\[\begin{gathered}
+P(x)=\sum_{l=L}^m c_l x^l=x^L F(x),\quad
+ U=\max_{0\le x\le r}|F(x)|,\quad D=P(1),\\
+ b_p(h)=\frac{-\log(1-h)}{\nu n L},\quad b_M(h)=\frac{2h}{1-h}.\end{gathered}
+\]
+\bi{For arbitrary real coefficients, including $D=0$,}
+{对任意实系数，甚至 $D=0$，都有}
+\begin{equation}\label{e86:4}
+\boxed{\quad \left|\sum_{l=L}^m c_l(Y_{n,l}-Y_n)\right|\le U b_Y(h).\quad}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Combine all lengths on one spectrum before taking absolute values.}
+{这个估计的关键是先在同一个谱上组合所有 $l$，最后取绝对值。}
+
+\bi{\textbf{Pressure.} Expand $\log(1+h_n(l))$ in its absolutely convergent series. In term $k$ use ordered excited indices $I=(i_1,\ldots,i_k)$ with products $y_I=\prod_j r_{i_j}$, the eigenvalues of the tensor power on the excited subspace. The index set is common to every $l$. Termwise,}
+{\textbf{压强。} 将 $\log(1+h_n(l))$ 展成绝对收敛的级数。在第 $k$ 项中展开有序的 $k$ 份激发指标 $I=(i_1,\ldots,i_k)$，其共同乘积 $y_I=\prod_j r_{i_j}$ 是激发空间张量幂的一个本征值。每一种 $l$ 使用的 $I$ 完全相同。逐项有}
+\[
+\left|\sum_l c_l\frac{y_I^l}{l}\right|
+ =\left|\int_0^1 t^{L-1}y_I^L F(ty_I)\,dt\right|
+ \le U y_I^L/L .
+\]
+\bi{Sum over $I$ to get $\sum_I y_I^L=h^k$. Summing with weight $1/k$ for $k\ge1$ gives \eqref{e86:4}. All exchanges involve finitely many $l$ and absolutely convergent log series at each length.}
+{对 $I$ 求和得 $\sum_I y_I^L=h^k$。按 $1/k$ 加权再对 $k\ge1$ 求和得 \eqref{e86:4}。原求和交换只涉及有限个 $l$ 及对每个 $l$ 都绝对收敛的对数级数。}
+
+\bi{\textbf{Magnetization.} Expand the denominator in \eqref{e86:1} geometrically. In tensor degree $k\ge1$ the first index bears the spin mark and the combined term is}
+{\textbf{磁化。} 对 \eqref{e86:1} 的分母展开几何级数。第 $k\ge1$ 份张量项的第一指标有自旋标记，合并后为}
+\[
+(-1)^{k-1}\sum_I (m_{i_1}-m_0)P(y_I).
+\]
+\bi{Its modulus is at most $2U h^k$ since $|m_i|\le1$. Summing gives \eqref{e86:4}. Coefficients may be chosen at the current parameters, with no derivatives of those coefficients or spectral bounds.}
+{取绝对值得 $2U h^k$。求和即为 \eqref{e86:4}。这里利用 $|m_i|\le1$。即使系数在不同热力学参数下分别选取，也可在当前参数直接使用这条公式，无需对系数或谱界求导。}
+
+\end{proof}
+\section{\bi{From finite graphs to the plane}{从有限图取平面值}}\label{se86:4}
+\bi{If $D\ne0$, \eqref{e86:4} gives}
+{若 $D\ne0$，\eqref{e86:4} 立即给}
+\begin{equation}\label{e86:5}
+\left|\frac{\sum_l c_l Y_{n,l}}{D}-Y\right|
+ \le \delta_Y(n)+\frac{U b_Y(h)}{|D|}.
+\end{equation}
+\bi{Sharing the same $n$ avoids a factor $\sum|c_l|/|D|$ in the long-direction error. Evaluate each $Z(n,l)=\operatorname{tr}T_l^n$ with the same one-point mean. The largest row has only $2^m$ states even for $n\gg m$.}
+{在所有项共用同一 $n$ 时，长方向的误差没有乘上 $\sum|c_l|/|D|$。对每个 $l$ 可按 $Z(n,l)=\operatorname{tr}T_l^n$ 实际计算，读出的自旋仍是同一环面的单点均值。因而最大的行索引数仅 $2^m$，即使 $n$ 远大于 $m$。}
+
+\bi{For cylinder data let $W=\sum_l|c_l|$. By \eqref{e86:2} and \eqref{e86:4},}
+{若给定的是圆柱值，令 $W=\sum_l |c_l|$。由 \eqref{e86:2}、\eqref{e86:4} 得}
+\begin{equation}\label{e86:6}
+\left|\sum_l c_l(Y_l-Y)\right|
+ \le U b_Y(h)+(W+|D|)\delta_Y(n).
+\end{equation}
+\bi{Here $n$ is auxiliary and may vary with the polynomial degree.}
+{这里 $n$ 只用于证明，可以随多项式次数调整。两式适用的输入不同。}
+
+\bi{In the pressure the logarithm forces all tensor powers to enter. In the magnetization the reciprocal adds a marked index. Both expansions use $h_n(L)<1$, so sending $n$ to infinity at fixed $L$ would require further control. Section~\ref{se88:2} treats the short lengths separately.}
+{压强中的对数引入了所有张量幂，磁化的分母展开还要保留一个带标记的指标。两种展开都用到 $h_n(L)<1$。若固定 $L$ 就让 $n$ 趋于无穷，还需要额外估计。第\ref{se88:2}节单独处理短周长。}

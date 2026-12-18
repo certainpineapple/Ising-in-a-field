@@ -1,0 +1,254 @@
+\section{\bi{A series in cylinder circumference}{公式}}\label{se88:1}
+\bi{Now use the infinite cylinders $Y_l$ from the leading transfer eigenpair. Fix $\ell_0=3$ and choose}
+{现在取由转移矩阵主本征对给出的无限长圆柱值 $Y_l$。固定 $\ell_0=3$，取}
+\[
+r_*=e^{-\mu}\le r<1,\qquad
+ A=2/r-1,\quad g=\operatorname{arcosh}A,\quad
+ w=e^{-g}=\frac{1-\sqrt{1-r}}{1+\sqrt{1-r}} .
+\]
+\bi{Here $\mu=\xi(a)$, and $r=R$ always works without knowledge of $\mu$. With the first-kind Chebyshev polynomials put}
+{$\mu=\xi(a)$。默认取 $r=R=e^{-2\nu H}$，此时不需要知道 $\mu$。用第一类 Chebyshev 多项式定义}
+\[
+T_d(2x/r-1)=\sum_{j=0}^d t_{dj}x^j,\quad
+ B_d=\sum_{j=0}^d t_{dj}Y_{\ell_0+j},\qquad
+ C_d=B_d-2A B_{d-1}+B_{d-2},
+\]
+\bi{with $B_{-1}=B_{-2}=0$. Then}
+{并置 $B_{-1}=B_{-2}=0$。则}
+\begin{equation}\label{e88:1}
+\boxed{\quad
+ Y=\frac{2}{1-w^2}\sum_{d=0}^\infty C_d w^d,\qquad
+ S_N=\frac{2w^N}{1-w^2}(B_N-w B_{N-1}) .\quad}
+\end{equation}
+\bi{Here $S_N$ denotes the partial sum through $N$. The series converges absolutely with}
+{$S_N$ 是截至 $N$ 的部分和。级数绝对收敛，并且}
+\begin{equation}\label{e88:2}
+|Y-S_N|\le\exp[-gN+O(\log^2(N+2))].
+\end{equation}
+\bi{Both observables use the same coefficients, without differentiating the transform parameters. Each $C_d$ uses only widths $3,\ldots,3+d$. Section~\ref{se88:4} gives computable truncation bounds for both orientations.}
+{压强与磁化用相同系数。每个 $C_d$ 只需宽度 $3,\ldots,3+d$。不把求导移到含 $H$ 的变换参数上。第\ref{se88:4}节给出无需大 $O$ 常数的截断误差。普通及斜向可任选。}
+
+\section{\bi{Coefficient bounds over the full spectrum}{不截去高能谱的系数控制}}\label{se88:2}
+\bi{Write $E_d=B_d-T_d(A)Y$. We claim}
+{记 $E_d=B_d-T_d(A)Y$。将证}
+\begin{equation}\label{e88:3}
+|E_d|\le \exp[C\log^2(d+2)] .
+\end{equation}
+\bi{Take $n=(d+3)^2$ and the least $L\ge\ell_0$ with $2nR^L/(1+R^L)\le1/4$. Then $L=O(\log n)$ and $h_n(L)\le1/3$ by \eqref{e86:3}. For large $d$, $k=L-\ell_0\le d$. Set}
+{取辅助整数 $n=(d+3)^2$，选 $L\ge\ell_0$ 最小使 $2nR^L/(1+R^L)\le1/4$。则 $L=O(\log n)$，$h_n(L)\le1/3$，见\eqref{e86:3}。对充分大 $d$ 有 $k=L-\ell_0\le d$。令}
+\[
+Q_d(x)=T_d(2x/r-1),\qquad
+ Q_d(x)=\sum_{j<k} t_{dj}x^j+x^k F_{d,k}(x),\qquad
+ s=\max(r,\rho_n).
+\]
+\bi{If $r\ge R$ take $s=r$. Otherwise \eqref{e87:6} gives $s/r\le\exp(O(\log n/n))$. Hence}
+{若 $r\ge R$，可直接取 $s=r$。否则由 \eqref{e87:6} 有 $s/r\le\exp(O(\log n/n))$。因此}
+\[
+\sup_{0\le x\le s}|Q_d(x)|\le T_d(2s/r-1)
+                 \le\exp[O(\sqrt{\log(d+2)})].
+\]
+
+\bi{This uses $\operatorname{arcosh}(1+t)\le\sqrt{2t}$. To control division by $x^k$ after subtraction of the first $k$ terms we use derivatives.}
+{这里用 $\operatorname{arcosh}(1+t)\le\sqrt{2t}$。接下来要控制去掉前 $k$ 项再除以 $x^k$ 的代价，不能将所有系数的绝对值相加。}
+
+\bi{Differentiating $T_i(\cos\theta)=\cos(i\theta)$ expresses $T_i'$ as a nonnegative combination of first-kind polynomials. Indeed $i\sin(i\theta)/\sin\theta$ is a sum of cosines with total coefficient $i^2$. At each differentiation the sum grows by at most a factor $d^2$. On $[-1,2s/r-1]$ each term of degree at most $d$ is bounded by $T_d(2s/r-1)$. Apply Taylor's theorem at zero, using the rescaling factor $2/r$ per derivative.}
+{由 $T_i(\cos\theta)=\cos(i\theta)$，$T_i'$ 是第一类切比雪夫多项式的非负线性组合，因为 $i\sin(i\theta)/\sin\theta$ 展开为一列余弦，系数和为 $i^2$。反复求导，每次系数和至多乘 $d^2$。在 $[-1,2s/r-1]$ 上，每个次数不超过 $d$ 的切比雪夫多项式的模至多为 $T_d(2s/r-1)$。在零点用泰勒公式，每次求导再乘缩放因子 $2/r$，可得}
+
+\begin{equation}\label{e88:4}
+|t_{dj}|\le \frac{(2d^2/r)^j}{j!}T_d(2s/r-1),\quad
+ \max_{[0,s]}|F_{d,k}|\le
+ \frac{(2d^2/r)^k}{k!}T_d(2s/r-1).
+\end{equation}
+\bi{For $k=0$ use the original polynomial. Take the zeroth power to be one even at $d=0$.}
+{$k=0$ 用原多项式。$d=0$ 的零次幂取一。}
+
+\bi{For $j<k$ apply $|Y_{\ell_0+j}-Y|\le\delta_Y(\ell_0+j)$ termwise in $E_d$. By \eqref{e88:4} this costs only $\exp[O(\log^2(d+2))]$. For the rest apply \eqref{e86:6} to $x^L F_{d,k}$ on $[0,s]$. The absolute coefficient sum is bounded by}
+{$E_d$ 的 $j<k$ 部分逐项用 $|Y_{\ell_0+j}-Y|\le\delta_Y(\ell_0+j)$，由 \eqref{e88:4} 只损失 $\exp[O(\log^2(d+2))]$。其余部分用\eqref{e86:6}，取 $P=x^L F_{d,k}$、谱区间 $[0,s]$。剩余系数绝对值和至多}
+\[
+W_d=\sum_{j=0}^d |t_{dj}|=T_d(1+2/r).
+\]
+\bi{Indeed the roots lie in $(0,r)$ and the signs alternate. Replacing the long side costs at most $2W_d\delta_Y(n)=\exp[-2\nu H n+O(d)]$. As $n$ is quadratic in $d$, \eqref{e88:4} proves \eqref{e88:3} after enlarging the constant for finitely many small $d$. The split avoids expanding the logarithm in infinitely many tensor powers at fixed short circumference.}
+{这是因为 $Q_d$ 的根都在 $(0,r)$，故系数交替。长边替换误差至多 $2W_d\delta_Y(n)=\exp[-2\nu H n+O(d)]$ 的量级或更小。由于 $n$ 为二次增长，结合 \eqref{e88:4} 即得 \eqref{e88:3}。有限个小 $d$ 由增大常数涵盖。这里把低次数项跟高次数项分开，避免了在固定短周长对无穷多份激发谱直接展开对数。}
+
+\section{\bi{Extracting the plane value}{平面值的提取}}\label{se88:3}
+\bi{By the recurrence $C_d=E_d-2A E_{d-1}+E_{d-2}$ for $d\ge2$, so $\sum C_du^d$ converges absolutely in the disk. As formal series,}
+{由三项递推，$d\ge2$ 时 $C_d=E_d-2A E_{d-1}+E_{d-2}$。故 $\sum C_du^d$ 在单位盘绝对收敛。先作为形式幂级数计算}
+\begin{equation}\label{e88:5}
+\begin{aligned}
+ \sum_{d\ge0}C_du^d
+ &= (1-2Au+u^2)\sum_{d\ge0} B_du^d\\
+ &= (1-Au)Y+(1-2Au+u^2)\sum_{d\ge0}E_du^d .
+ \end{aligned}
+\end{equation}
+\bi{The last line converges throughout the disk. Since $2Aw=1+w^2$, evaluation at $w$ gives \eqref{e88:1}. Telescoping gives $S_N$ there, and for $N\ge1$,}
+{第二行已在整个单位盘收敛。因 $2Aw=1+w^2$，代 $u=w$ 得 \eqref{e88:1}。对有限项相消，得到其中的 $S_N$。对于 $N\ge1$，}
+\begin{equation}\label{e88:6}
+S_N-Y=\frac{2w^N}{1-w^2}(E_N-w E_{N-1}).
+\end{equation}
+\bi{This proves \eqref{e88:2}. The simpler estimate $B_N/T_N(A)$ has error at most $|E_N|/T_N(A)$. With $r=R$ neither proof requires the gap asymptotics.}
+{故有 \eqref{e88:2}。同样 $B_N/T_N(A)$ 的误差上界为 $|E_N|/T_N(A)$，不必计算 $B_{N-1}$。取 $r=R$ 的上述论证只用有限场界和多项式估计，独立于精细的渐近定理。}
+
+
+\section{\bi{Finite truncation bounds}{只用有限个数的误差证书}}\label{se88:4}
+\bi{Take $n,L,k$ as in Section~\ref{se88:2} and any $\max(r,\rho_n)\le s\le1$. The choice $s=\max(r,R)$ always works. If $k>d$ let $B^{\rm err}_d=\sum_{j=0}^d|t_{dj}|\delta_Y(\ell_0+j)$. Otherwise put}
+{按第\ref{se88:2}节取 $n,L,k$。给定 $s\ge\max(r,\rho_n)$ 且 $s\le1$。总可取 $s=\max(r,R)$，特别地 $r=R$ 时 $s=r$。若 $k>d$，置 $B^{\rm err}_d=\sum_{j=0}^d|t_{dj}|\delta_Y(\ell_0+j)$。否则令}
+\[
+B^{\rm err}_d=\sum_{j<k}|t_{dj}|\delta_Y(\ell_0+j)
+  +\frac{(2d^2/r)^k}{k!}T_d(2s/r-1)b_Y(1/3)+2W_d\delta_Y(n).
+\]
+\bi{Evaluate $b_Y$ at the current $n,L$. By Section~\ref{se88:2}, $|E_d|\le B^{\rm err}_d$. Thus \eqref{e88:6} gives}
+{这里 $b_Y$ 使用当前 $n,L$。第\ref{se88:2}节已经证明 $|E_d|\le B^{\rm err}_d$。代到 \eqref{e88:6} 得}
+\[
+|S_N-Y|\le\frac{2w^N}{1-w^2}(B^{\rm err}_N+wB^{\rm err}_{N-1}),\qquad N\ge1.
+\]
+\bi{A dyadic multiple satisfying \eqref{e87:4} with $n\asymp (d+3)^2$ can tighten the spectral bound. Keeping $s=R$ when $r<R$ can reduce the guaranteed rate. Replacing $Y_l$ by $Y_{a_l,l}$ costs at most $\delta_Y(a_l)$ times the absolute coefficient, arbitrarily small for fixed $N$ and large $a_l$. Alternatively use \eqref{e87:1} to avoid separating the short circumferences.}
+{也可取满足 \eqref{e87:4} 且 $n\asymp (d+3)^2$ 的二倍数以收紧谱界。取 $r<R$ 却始终用 $s=R$ 可能损失部分指数。以 $Y_{a_l,l}$ 替代 $Y_l$，误差至多为 $\delta_Y(a_l)$ 乘相应系数的绝对值，固定 $N$ 时可任意小。也可直接用 \eqref{e87:1} 避开短周长的分离。}
+
+\section{\bi{The slit plane and the first singularity}{周长生成函数的割线和第一个奇点}}\label{se88:5}
+\bi{With $z$ marking circumference independently of the field, put}
+{令 $z$ 是与场活度无关的周长变量。定义}
+\[
+\mathcal A_Y(z)=\sum_{j\ge0}Y_{\ell_0+j}z^j,\qquad
+ \mathcal F_Y(z)=\mathcal A_Y(z)-\frac{Y}{1-z}.
+\]
+\begin{theorem}
+\bi{The function $\mathcal F_Y$ extends holomorphically to $\mathbb C\setminus[e^\mu,\infty)$, with a singularity at $e^\mu$. In the slit plane $\mathcal A_Y$ has exactly one pole, simple at $z=1$ with residue $-Y$.}
+{$\mathcal F_Y$ 在 $\mathbb C\setminus[e^\mu,\infty)$ 上有单值解析延拓，在 $e^\mu$ 处有奇点。故 $\mathcal A_Y$ 在割平面上恰有一个极点，为 $z=1$ 处的单极点，留数为 $-Y$。}
+
+\end{theorem}
+\begin{proof}
+\bi{Comparing coefficients using the Chebyshev generating function gives}
+{先证延拓。由 Chebyshev 的生成函数，系数逐项比较有}
+\begin{equation}\label{e88:7}
+\sum_{d\ge0} E_d u^d=\frac{Y_{\ell_0}-Y}{2}
+ +\frac{1-u}{2(1+u)}\,
+      \mathcal F_Y\!\left(\frac{4u}{r(1+u)^2}\right).
+\end{equation}
+\bi{Indeed}
+{确实，对 $Q_d(x)$ 求和得到}
+\[
+\sum_{d\ge0}Q_d(x)u^d
+ =\frac12+\frac{1-u}{2(1+u)}
+       \sum_{j\ge0}x^j\left(\frac{4u}{r(1+u)^2}\right)^j .
+\]
+\bi{Near zero the comparison is direct. Now apply \eqref{e88:3}. The map $z=4u/[r(1+u)^2]$ sends the disk biholomorphically onto $\mathbb C\setminus[1/r,\infty)$ with inverse $u=(1-\sqrt{1-rz})/(1+\sqrt{1-rz})$, the root one at zero. Take $r=r_*$ for the claimed extension or $r=R$ for an extension independent of the gap.}
+{只需在原点附近比较，再用 \eqref{e88:3}。映射 $z=4u/[r(1+u)^2]$ 将单位盘双全纯映到 $\mathbb C\setminus[1/r,\infty)$，逆为 $u=(1-\sqrt{1-rz})/(1+\sqrt{1-rz})$，根号在原点为一。取 $r=r_*$ 即得所需延拓。取 $r=R$ 的较短延拓仍不依赖真实谱隙。}
+
+
+\bi{For the singularity let $\gamma=-\log R$, $n=\lceil c l\rceil$ with $c>\max(1,\mu/\gamma)$. As in Section~\ref{se87:3}, take $s=O(\log n)$ with $h_n(s)\le1/2$. Then $\rho_n^l\le h_n(l)\le\rho_n^{l-s}/2$ gives}
+{再证奇点。记 $\gamma=-\log R$。取 $n=\lceil c l\rceil$，$c>\max(1,\mu/\gamma)$。与第\ref{se87:3}节同样，取 $s=O(\log n)$ 使 $h_n(s)\le1/2$，由 $\rho_n^l\le h_n(l)\le\rho_n^{l-s}/2$ 得}
+\[
+h_n(l)=\exp[-\mu l+O(\log l)] .
+\]
+\bi{Equations \eqref{e86:1}--\eqref{e86:2} give $p_l-p=\log(1+h_n(l))/(\nu nl)+O(e^{-\gamma n})$ and $|M_l-M|\le2h_n(l)+O(e^{-\gamma n})$. We need a lower bound for the latter.}
+{\eqref{e86:1}、\eqref{e86:2} 得 $p_l-p=\log(1+h_n(l))/(\nu nl)+O(e^{-\gamma n})$，磁化差的绝对值也至多 $2h_n(l)+O(e^{-\gamma n})$。还需磁化下界。}
+
+\bi{Let $A_0$ denote the $(n,l)$ torus with $V=\nu nl$ sites and $A_1$ its $(n,2l)$ double cover. Apply the positive deletion expansion \cite[Eq.~(9.1)]{IsingPurity}}
+{取有 $V=\nu nl$ 个点的 $(n,l)$ 环面 $A_0$，取其 $(n,2l)$ 二重覆盖 $A_1$。对它们使用删点展开 \cite[式 (9.1)]{IsingPurity}}
+\[
+z_l=\frac{Z(n,l)^2}{Z(n,2l)}-1
+ =\frac{(1+h_n(l))^2}{1+h_n(2l)}-1
+ =\sum_{S\ne\varnothing}a_S\frac{Z_{A_1-S}}{Z_{A_1}},\quad a_S\ge0.
+\]
+\bi{The $a_S$ are independent of $H$. In the two-copy expansion the field cancels at disagreement sites. On each complete active component there, decompose the untwisted factor one into the cover character plus twice the indicator of negative character. The components chosen for the second term lift to $S$. Summation over the remainder gives the deleted cover with nonnegative coefficients, independently of aspect ratio \cite{Watanabe}. By the Griffiths--Kelly--Sherman inequalities \cite{KS} deletion cannot increase remaining means, and each deleted site had mean at least $\tanh H$. Thus $-z_l'\ge(\tanh H)z_l$. Since $h_n(2l)\le h_n(l)^2$, $z_l\sim2h_n(l)$ and}
+{$a_S$ 与 $H$ 无关。简述其适用性。两份自旋在分歧点上外场项抵消。按分歧点上的完整活动分量展开，覆盖符号逐分量取 $\pm1$。将平凡接缝的每个因子 $1$ 写成覆盖符号加两倍负号指示数，选中后者的分量在两层的原像合为 $S$。对剩余分量求和恰给删点图 \cite{Watanabe}。因而所有非空选择有非负系数。该论证不要求两个周期相等。删点使其余自旋均值不增，删去的各点均值至少 $\tanh H$，所以由 Griffiths--Kelly--Sherman 不等式 \cite{KS} 有 $-z_l'\ge(\tanh H)z_l$。又 $h_n(2l)\le h_n(l)^2$，故 $z_l\sim2h_n(l)$。于是}
+\[
+M_{n,2l}-M_{n,l}=-\frac{z_l'}{2V(1+z_l)}
+ \ge\frac{(\tanh H)z_l}{2V(1+z_l)}.
+\]
+\bi{The lower bound follows from $M\ge M_{n,2l}$ and $|M_{n,l}-M_l|\le\delta_M(n)$. Together these estimates give}
+{由 $M\ge M_{n,2l}$ 和 $|M_{n,l}-M_l|\le\delta_M(n)$ 得下界。合起来}
+\begin{equation}\label{e88:8}
+p_l-p=\exp[-\mu l+O(\log l)],\qquad
+ M-M_l=\exp[-\mu l+O(\log l)] .
+\end{equation}
+\bi{Both differences are nonnegative by \eqref{e87:3}, and $\mathcal F_p,-\mathcal F_M$ have radius $e^\mu$. If either were regular at the positive endpoint, all derivatives there would be the termwise nonnegative sums by monotone convergence from the left. Expanding at that point by a small positive increment and interchanging nonnegative sums would yield convergence beyond the radius, a contradiction.}
+{两种差均非负，见\eqref{e87:3}。因此 $\mathcal F_p,-\mathcal F_M$ 的收敛半径都是 $e^\mu$，正实端点均是奇点。可直接证明最后一步。若非负系数级数在收敛半径处能解析延拓，则从左趋近该点，各阶导数的非负项求和等于延拓导数。在端点正向取足够小的 Taylor 增量，交换非负双和会给出原级数在半径之外的收敛，矛盾。}
+
+\end{proof}
+
+\section{\bi{Sharpness away from the endpoint}{外推指数在何时恰好达到}}\label{se88:6}
+\bi{For fixed $r_*<r<1$,}
+{对固定 $r_*<r<1$，有}
+\begin{equation}\label{e88:9}
+\limsup_{N\to\infty}|Y-S_N|^{1/N}
+ =\limsup_{N\to\infty}|Y-B_N/T_N(A)|^{1/N}=w .
+\end{equation}
+\bi{In \eqref{e88:7} the two preimages of $e^\mu$ are $u=\exp(\pm2i\arccos\sqrt{r_*/r})$. Neither is $\pm1$, so both the prefactor and the derivative of the map are nonzero there. A continuation of $\sum E_du^d$ at such a point would continue the original function through its first singularity by local inversion. Thus the radius is exactly one. The same holds for $\sum C_du^d$ by \eqref{e88:5} since $1-2Au+u^2$ has no unit-circle root. Now $T_N(A)^{1/N}\to1/w$ proves the second claim. A strictly smaller factor for $Y-S_N$ would persist for successive differences, contradicting $\limsup|C_d|^{1/d}=1$. At $r=r_*$ the preimages merge at the critical point $u=1$, leaving the bound \eqref{e88:2}.}
+{因为 $z=e^\mu$ 在 \eqref{e88:7} 中对应单位圆上的 $u=\exp(\pm 2i\arccos\sqrt{r_*/r})$。这两点不是 $\pm1$，变换的导数和前因子都不为零。若 $\sum E_du^d$ 能在该处延拓，局部逆映射将延拓原函数越过第一个奇点。于是该级数收敛半径恰为一。由 \eqref{e88:5}，$\sum C_du^d$ 的半径也恰为一，因为 $1-2Au+u^2$ 的两个根都不在单位圆上。于是 $B_N/T_N(A)$ 的结论由 $T_N(A)^{1/N}\to1/w$ 得到。若 $|Y-S_N|$ 的上极限指数因子严格小于 $w$，相邻部分和之差也如此，这与 $\limsup|C_d|^{1/d}=1$ 矛盾。故 \eqref{e88:9} 成立。端点 $r=r_*$ 时前像为分歧点 $u=1$，只保留 \eqref{e88:2}，不从该论证推导等号。}
+
+\section{\bi{Recovering finite spectral windows from pressure}{从压强恢复所有固定的谱窗}}\label{se88:7}
+\bi{We use \cite[Theorem 1.1]{IsingBands}. In energy coordinates $E_i=-\log r_i$, let $\eta$ denote the local distributional limit of $n^{-1}\log_*(\delta_0+\sum_{i>0}\delta_{E_i})$, omitting zero ratios. The convolution logarithm uses the ordinary log series with convolution powers. Only finitely many terms contribute on a fixed window for large $n$, by the gap. Its limit has support in $[\mu,\infty)$. Define}
+{用 \cite[定理 1.1]{IsingBands}。在能量坐标 $E_i=-\log r_i$ 下略去零比值，记 $\eta$ 为 $n^{-1}\log_*(\delta_0+\sum_{i>0}\delta_{E_i})$ 的局部分布极限。卷积对数用通常对数级数，将乘幂换成卷积幂。由谱隙，宽度充分大时每个固定窗口上只有有限项贡献。极限支撑在 $[\mu,\infty)$。定义}
+\[
+D(z)=\nu(\ell_0+z\partial_z)\mathcal F_p(z).
+\]
+\bi{Then as distributions on $1<t<\infty$,}
+{则在开区间 $1<t<\infty$ 的分布意义下，}
+\begin{equation}\label{e88:10}
+\boxed{\qquad
+ \frac{D(t+i0)-D(t-i0)}{2\pi i}
+  =(E\mapsto e^E)_*\big[e^{-(\ell_0-1)E}\eta\big].
+ \qquad}
+\end{equation}
+\bi{The pushforward acts on $\varphi$ by $\langle\eta,e^{-(\ell_0-1)E}\varphi(e^E)\rangle$. Using $\mathcal A_p$ instead of $\mathcal F_p$ changes $D$ by a rational function with poles only at one, hence no jump on this interval.}
+{右端推前的含义是对测试函数 $\varphi$ 给出 $\langle\eta,e^{-(\ell_0-1)E}\varphi(e^E)\rangle$。可把 $D$ 中的 $\mathcal F_p$ 换成 $\mathcal A_p$，差是只在 $1$ 有极点的有理函数，在所取开区间上没有跳跃。}
+
+\bi{Fix $\varphi\in C_c^\infty((1,\infty))$ and $B>\mu$ with $\sup\supp\varphi<e^B$. Choose $\chi$ smooth and compactly supported, one on $[0,B+\epsilon]$ for some $\epsilon>0$. By \cite[Eq.~(1.3)]{IsingBands}, in the slit disk $|z|<e^B$,}
+{证明时固定 $\varphi\in C_c^\infty((1,\infty))$，取 $B>\mu$ 使其支撑上端严格小于 $e^B$。取光滑紧支撑 $\chi$，在 $[0,B+\epsilon]$ 恒为一，$\epsilon>0$。由\cite[式 (1.3)]{IsingBands} 的局部展开，在 $|z|<e^B$ 的割盘中有}
+\[
+D(z)=
+ \left\langle\eta,\frac{\chi(E)e^{-(\ell_0-1)E}}{e^E-z}\right\rangle+D_B(z),
+\]
+
+\bi{Here $D_B$ is holomorphic on the full disk. Expand the kernel near zero. Its $j$th coefficient pairs with $\eta$ as $\chi(E)e^{-(\ell_0+j)E}$, differing from $\nu(\ell_0+j)(p_{\ell_0+j}-p)$ by $O(e^{-B(\ell_0+j)})$. Finitely many initial terms do not affect the radius. Continue by uniqueness and subtract upper and lower boundary values. The normalized kernel difference at height $\delta$ is $\delta/(\pi((e^E-t)^2+\delta^2))$. Integrated against $\varphi(t)$ it tends to $\varphi(e^E)$ with all fixed derivatives uniformly on compact energy sets, by the Poisson approximate identity. After multiplication by $\chi$, pair with the finite-order distribution there to obtain \eqref{e88:10}. Varying the support recovers every finite window.}
+{$D_B$ 在整个圆盘解析。确实，先在原点附近将右侧核函数展开并逐项比较，系数差是 $O(e^{-B(\ell_0+j)})$，有限个初项不影响收敛半径。由解析唯一性可延拓到割盘。作上、下边界之差除以 $2\pi i$，解析部分相消。核函数差经归一化后为 $\delta/(\pi((e^E-t)^2+\delta^2))$，$\delta\downarrow0$。与 $\varphi(t)$ 积分后是 Poisson 核逼近，在 $E$ 的任意紧集上连同任意有限阶导数一致收敛到 $\varphi(e^E)$。乘 $\chi$ 后可与有限阶分布配对，即得 \eqref{e88:10}。由于测试支撑任取，此式逐个恢复每段有限能量的 $\eta$。}
+
+\bi{The cutoff stays fixed in the circumference limit. The jump determines the local distribution, whereas the reconstruction in \eqref{e88:1} also uses the analytic part through the cylinder values.}
+{取周长极限时固定能量截断。跳跃决定局部分布，\eqref{e88:1} 的重建还通过圆柱值用到解析部分。}
+\section{\bi{Rational partial sums}{只给有理活度的部分和核验}}\label{se88:8}
+\bi{Given $N\ge1$, \path{pole_series.py} takes by default}
+{给定 $N\ge1$，\path{pole_series.py} 默认取}
+\[
+w=\frac{R}{4-3R},\qquad r=\frac{4w}{(1+w)^2}\ge R .
+\]
+\bi{Indeed $(1+\sqrt{1-R})^2\ge4-3R$, and $4w/(1+w)^2$ increases on $(0,1)$. Thus all weights are rational for rational activities. For a supplied rational $w$ the code checks $r\ge R$.}
+{确实 $(1+\sqrt{1-R})^2\ge4-3R$，且 $4w/(1+w)^2$ 在 $(0,1)$ 递增。因此不需要数值开平方。这个选择略微放宽了默认的谱区间，使所有权重严格为有理数。若输入其他有理 $w$，程序也会检查 $r\ge R$。}
+
+\bi{Put}
+{令}
+\[
+P_N(x)=\sum_{j=0}^N c_j x^j
+ =\frac{2w^N}{1-w^2}(Q_N(x)-w Q_{N-1}(x)).
+\]
+\bi{Then $P_N(1)=1$ and $S_N=\sum c_jY_{3+j}$. Apply Section~\ref{se88:4} directly to $P_N$ with $n=(N+3)^2$. If $L>3+N$ use short-length bounds throughout. Otherwise take $k=L-3$ and $u=v/(1-v)$ with $v=2nR^L/(1+R^L)\le1/4$. Bound the remaining polynomial by}
+{则 $P_N(1)=1$，$S_N=\sum c_jY_{3+j}$。程序将第\ref{se88:4}节的估计直接用于整个 $P_N$，取 $n=(N+3)^2$。若 $L>3+N$，所有项都用短周长误差。否则置 $k=L-3$，取 $u=v/(1-v)$，其中 $v=2nR^L/(1+R^L)\le1/4$。余项多项式的最大模可取以下两个上界中较小的一个}
+\[
+U=\min\left\{\frac{2w^N}{1-w}\frac{(2N^2/r)^k}{k!},
+                \ \sum_{j\ge k}|c_j|r^{j-k}\right\}.
+\]
+\bi{The first entry follows from \eqref{e88:4} and the second by the triangle inequality. Put $W_{\ge k}=\sum_{j\ge k}|c_j|$, $D_{\ge k}=\sum_{j\ge k}c_j$. Equation \eqref{e86:6} gives}
+{第一项来自 \eqref{e88:4}，第二项来自逐项估计。记 $W_{\ge k}=\sum_{j\ge k}|c_j|$、$D_{\ge k}=\sum_{j\ge k}c_j$。由\eqref{e86:6} 得}
+\[
+|S_N-Y|\le\sum_{j<k}|c_j|\delta_Y(3+j)+
+ U b_Y(u)+(W_{\ge k}+|D_{\ge k}|)\delta_Y(n).
+\]
+\bi{Replace cylinders by rectangles and enlarge each end by $\delta_Y(n)\sum_j|c_j|$ to enclose the partial sum. Then add the truncation error to enclose the plane value.}
+{实际计算 $S_N$ 时，先用矩形替代各个圆柱，再向两端各扩大 $\delta_Y(n)\sum_j |c_j|$，单独得到部分和区间。最后再加上述截断界。即使截断界过宽，部分和区间也仍然有效。}
+
+\bi{At $(q,X)=(1/2,1/12)$ on the diagonal with $N=4$, $n=49$, $w=1/573$, $r=573/82369$ and $k=0$, we get}
+{斜向取 $(q,X)=(1/2,1/12)$，$N=4$，$n=49$，$w=1/573$，$r=573/82369$，$k=0$，得到}
+
+{\small
+
+\[
+\begin{aligned}
+ S_4(p)&\in[1.940964382535537629393545781,\ 1.940964382535537629393545782],\\
+ S_4(M)&\in[0.988947687785044063087219542,\ 0.988947687785044063087219543],\\
+ |S_4(p)-p|&\le2.075\cdot10^{-18},\qquad
+ |S_4(M)-M|\le1.221\cdot10^{-15}.
+ \end{aligned}
+\]
+}
+\bi{At $(q,X)=(1/2,3/5)$ with $N=3$ the split is $k=3$. The partial sum for $M$ is between $0.8643303098219622$ and $0.8643303098219652$, but the truncation bound of $0.971$ leaves the entire physical interval $[0,1]$.}
+{取 $(q,X)=(1/2,3/5)$ 和 $N=3$ 时，$k=3$。磁化部分和介于 $0.8643303098219622$ 与 $0.8643303098219652$ 之间，但截断界为 $0.971$，只能给出整个物理区间 $[0,1]$。}

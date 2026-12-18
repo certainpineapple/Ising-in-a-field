@@ -33,6 +33,7 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 - [Transfer levels and tilted cylinders](output/pdf/bands-en.pdf) uses [weak mixing](https://arxiv.org/abs/1905.12928) and [planar two-point asymptotics](https://arxiv.org/abs/1810.06869). See [Khrapov](https://doi.org/10.1007/BF01018259) for strong fields and [Bhanot et al.](https://arxiv.org/abs/hep-lat/9303002) for recursive series on helical lattices.
 - [Diagonal half steps and plus strips](output/pdf/halfstep-en.pdf) uses the [two-dimensional square mixing theorem](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=93-154), [planar cone points](https://arxiv.org/abs/1810.06869) and the [row estimates](output/pdf/bands-en.pdf).
 - [Adjacent-pair dispersion](output/pdf/dispersion-en.pdf) takes [Khrapov’s one-particle theorem](https://doi.org/10.1007/BF01018259) as background. The strong-field argument uses the [all-orders cylinder cancellation](output/pdf/bands-en.pdf).
+- [Torus moments and cylinder series](output/pdf/filters-en.pdf) uses [the spectral window expansion](output/pdf/bands-en.pdf) and [the edge phase](output/pdf/halfstep-en.pdf). Compare [Lasserre’s moment bounds](https://arxiv.org/abs/1011.0138) and [Chebyshev reconstruction](https://arxiv.org/abs/2001.11779).
 
 ## 引用说明
 

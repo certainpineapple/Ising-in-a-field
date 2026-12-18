@@ -1,0 +1,154 @@
+\section{\bi{Tilted periods on one complex spectrum}{从一族环面得到同一张谱}}\label{se95:1}
+\bi{For the rest of the paper use the diagonal orientation. The scalar $Y$ now denotes $q^2=e^{-4K}$, and $a,b$ index the components of a period. We use the phases of a diagonal half step to combine data from unequal periods.}
+{下文固定斜向，标量 $Y$ 改表示 $q^2=e^{-4K}$，$a,b$ 为一个周期的两个坐标。借助斜向半步的相位，可以将不同倾斜周期的数据放到同一谱上。}
+\bi{Fix the long period $(n,-n)$, $n\ge3$. The second period $(a,b)$ has nonnegative integer coordinates with $a+b>0$. Let $Z_{ab}$ be the partition function divided by the all-plus weight $\exp((2K+H)n(a+b))$, and $W_{ab}$ its product with the mean spin. Retain loops and parallel edges with multiplicity. For the identity matrix alone set $Z_{00}=2^n,W_{00}=0$.}
+{取长边周期 $(n,-n)$，$n\ge3$。另一个周期为 $(a,b)$，$a,b$ 为非负整数，$a+b>0$。令 $Z_{ab}$ 是除去全正态权 $\exp((2K+H)n(a+b))$ 后的配分函数，$W_{ab}$ 是 $Z_{ab}$ 乘每点磁化。对商图的平行边计重数，自环照常计入。再规定 $Z_{00}=2^n,W_{00}=0$，只对应单位矩阵。}
+
+\bi{On layer $t=x+y$, position $j$ is $(t+j,-j)$ with $j$ modulo $n$. Encode negative spins as ones. For binary rows write $|x|$ for the number of ones, $d(x,y)$ for Hamming distance and $(Sx)_j=x_{j+1}$. Put $Uf(x)=f(S^{-1}x)$ and take the reduced half step $L$ and diagonal spin observable $O$ given by}
+{以 $t=x+y$ 为层号，第 $t$ 层位置 $j$ 对应物理点 $(t+j,-j)$，$j$ 模 $n$。点的自旋为负时用位值一。行字 $x$ 的占据数记 $|x|$，两字的 Hamming 距离记 $d(x,y)$，$(Sx)_j=x_{j+1}$。对行函数定义 $U f(x)=f(S^{-1}x)$。取实矩阵与自旋读数}
+\[
+L_{xy}=X^{(|x|+|y|)/2}q^{d(x,y)+d(Sx,y)},\qquad
+ O_{xx}=1-2|x|/n .
+\]
+\bi{We have $LU=UL$ and $L^\top=LU$, as $(LU)(x,y)=L(x,Sy)$. Thus $L$ is normal. The two predecessors of $y_j$ are $x_j,x_{j+1}$. Closing by $(a,b)$ requires final row $S^b x$. Therefore}
+{有 $LU=UL,\ L^\top=LU$。第二式的右边矩阵元为 $L(x,Sy)$。故 $L$ 正规，可酉对角化。新层 $y_j$ 的两个前驱是 $x_j,x_{j+1}$，沿 $(a,b)$ 闭合要求末行为 $S^b x$。因此}
+\begin{equation}\label{e95:1}
+Z_{ab}=\operatorname{tr} L^{a+b}U^b
+       =\operatorname{tr} L^a (L^*)^b,\qquad
+ W_{ab}=\operatorname{tr} O L^a (L^*)^b .
+\end{equation}
+\bi{Transitivity gives the marked trace, and the convention at zero agrees.}
+{每点等价给第二式。$a=b=0$ 也符合约定。}
+
+
+\bi{In this section $\lambda_i,v_i$ denote eigenvalues and orthonormal eigenvectors of $L$, $r_i=|\lambda_i|^2$, $m_i=v_i^*O v_i\in[-1,1]$. The positive Perron root $\lambda_0$ is simple. As $LL^*$ is the all-plus normalized full diagonal step, \eqref{e86:3} gives}
+{本节用 $\lambda_i,v_i$ 表示 $L$ 的本征值和标准正交本征向量，令 $r_i=|\lambda_i|^2$，$m_i=v_i^*O v_i\in[-1,1]$。正主值 $\lambda_0$ 单重。因 $LL^*$ 为斜向整步矩阵除去全正权，由 \eqref{e86:3} 得}
+\begin{equation}\label{e95:2}
+Z_{ab}=\sum_i\lambda_i^a\bar\lambda_i^b,\quad
+ W_{ab}=\sum_i m_i\lambda_i^a\bar\lambda_i^b,\quad
+ \frac{r_i}{r_0}\le X^2 \quad (i>0) .
+\end{equation}
+\bi{Interpret $0^0$ through the identity. For the infinite cylinder of period $(n,-n)$,}
+{$0^0$ 依单位矩阵解释。长边为 $(n,-n)$ 的无限圆柱有}
+\[
+p_n=2K+H+\frac{\log r_0}{2n},\qquad M_n=m_0 .
+\]
+\bi{Take $a=b\to\infty$ in the two traces.}
+{沿 $a=b\to\infty$ 的迹和带标记的迹取极限即可。}
+
+\bi{For a nonzero eigenvalue, $U$ acts by $\bar\lambda_i/\lambda_i$. Equal exponents retain only the modulus, whereas unequal periods give mixed moments of the same points in the complex plane.}
+{非零本征值对应的 $U$ 本征值为 $\bar\lambda_i/\lambda_i$。两指数相等时只保留模长，不等边周期给出同一组复平面节点的混合矩。}
+\section{\bi{Positive forms from bounded rows}{从有限宽度构造正矩阵}}\label{se95:2}
+\bi{For $m\ge3$ write $m-2=2d+\ell$, $\ell=0,1$. Let $r=z\bar z$ and take real linear combinations $P$ of}
+{取任意 $m\ge3$，写 $m-2=2d+\ell$，$\ell=0$ 或 $1$。令 $r=z\bar z$。使用下列实函数的线性组合 $P$，}
+\[
+f_{ij}(z)=\frac{z^i\bar z^j+z^j\bar z^i}{2},
+ \qquad 0\le j\le i\le d .
+\]
+\bi{Define real Gram matrices $A,B,C$ and a marked form $D$ respectively by the four insertions in}
+{为 $\psi=1,r,r^2$ 分别构造三张实 Gram 矩阵 $A,B,C$，另构造带自旋的矩阵 $D$。用双线性形式定义}
+\[
+G_\psi(P,Q)=\sum_i r_i^\ell P(\lambda_i)Q(\lambda_i)\psi_i ,
+ \qquad \psi_i=1,\ r_i,\ r_i^2,\ m_i .
+\]
+\bi{Then $A,B,C$ are positive semidefinite and $-A\preceq D\preceq A$. Without forming $L$, take $c=\ell+t$ for $t=0,1,2$. We have}
+{$A,B,C$ 半正定，$-A\preceq D\preceq A$。不必形成 $L$。若 $\psi=r^t$，$t=0,1,2$，记 $c=\ell+t$，则}
+\begin{equation}\label{e95:3}
+G_{r^t}(f_{ij},f_{kh})=
+ \frac{Z_{c+i+k,c+j+h}+Z_{c+i+h,c+j+k}}2 .
+\end{equation}
+\bi{This uses $Z_{ab}=Z_{ba}$ by reality in \eqref{e95:1}. For $D$ take $c=\ell$ and replace $Z$ by $W$. Both exponents are at most $m$, requiring at most $(m+1)(m+2)/2$ data pairs. Null vectors of $A$ vanish on its weighted support, so all forms descend to its positive definite quotient.}
+{用了 $Z_{ab}=Z_{ba}$，它由 \eqref{e95:1} 的实性得到。$D$ 用 $c=\ell$ 及 $W$ 代替 $Z$。两指数最大为 $m$，所以只用至多 $(m+1)(m+2)/2$ 种数据。对任意 $P$，$A(P,P)=0$ 推出其它三个矩阵也将该向量送到零，故可在 $A$ 的正定商空间工作。}
+
+\section{\bi{Bounds for any trial polynomial}{任意试探多项式的有限证书}}\label{se95:3}
+\bi{Choose $A(P,P)>0$ and write}
+{选 $A(P,P)>0$，令}
+\[
+R=\frac{B(P,P)}{A(P,P)},\quad
+ V=\frac{C(P,P)}{A(P,P)}-R^2,\quad
+ m_P=\frac{D(P,P)}{A(P,P)} .
+\]
+\bi{Under $\pi_i=r_i^\ell P(\lambda_i)^2/A(P,P)$, the mean and variance of $r_i$ are $R,V$ and the mean mark is $m_P$. Require $R>0$ and choose}
+{在概率 $\pi_i=r_i^\ell P(\lambda_i)^2/A(P,P)$ 下，$R,V$ 是 $r_i$ 的均值、方差，$m_P$ 是 $m_i$ 的期望。以下计算要求 $R>0$。置}
+\[
+h=\frac{Z_{mm}}{R^m}-1,\qquad
+ \min\{h^{1/m},X^2(1+h)^{1/m}\}\le\gamma<1 .
+\]
+\bi{If the lower bound reaches one the test fails. Since $R\le r_0$, we have $h\ge0$. Every $i>0$ satisfies}
+{若下界不小于一则本次无证书。因为 $R\le r_0$，有 $h\ge0$。每个 $i>0$ 满足}
+\[
+r_i^m\le Z_{mm}-r_0^m\le Z_{mm}-R^m,\qquad
+ r_i\le X^2 Z_{mm}^{1/m}.
+\]
+\bi{Thus $r_i\le\gamma R$, with upward rational rounding allowed.}
+{因此 $r_i\le\gamma R$。可以用有理数向上包住两个根中更小的那个。}
+
+
+\bi{Taking expectations of $(r_0-r_i)(r_i-\gamma R)\le0$ yields $(r_0-R)(1-\gamma)R\le V$. Also $(r_i-R)^2\ge(1-\gamma)^2R^2$ on excited nodes. Hence}
+{在所有节点上 $(r_0-r_i)(r_i-\gamma R)\le0$，取期望给出$(r_0-R)(1-\gamma)R\le V$。另一方面，$i>0$ 时 $(r_i-R)^2\ge (1-\gamma)^2R^2$，故}
+\begin{equation}\label{e95:4}
+R\le r_0\le R(1+\epsilon),\qquad
+ \sum_{i>0}\pi_i\le\frac{\epsilon}{1-\gamma},\qquad
+ \epsilon=\frac{V}{R^2(1-\gamma)} .
+\end{equation}
+\bi{The bound $|m_i-m_0|\le2$ now controls magnetization without differentiating $P$ or assuming simple excited levels. Put}
+{第二式连同 $|m_i-m_0|\le2$ 就能同时控制磁化，不需求 $\partial_H P$，也无需假定某个激发根简单。令}
+\[
+p_R=2K+H+\frac{\log R}{2n},\quad
+ t=X^{2n},\quad e_p=\frac t{n(1+t)},\qquad e_M=\frac{4t}{(1+t)^2}.
+\]
+\bi{By the diagonal cylinder bound \eqref{e86:2},}
+{由\eqref{e86:2} 的斜向圆柱界，得到}
+\begin{equation}\label{e95:5}
+\boxed{\begin{aligned}
+ p_R-e_p&\le p\le p_R+\frac{\log(1+\epsilon)}{2n}+e_p,\\
+ |M-m_P|&\le \frac{2\epsilon}{1-\gamma}+e_M .
+ \end{aligned}}
+\end{equation}
+\bi{Intersect the magnetization interval with $[0,1]$. For rational $X,Y$ and a rational trial, integers, fractions and rational logarithm bounds suffice, even if the trial came from a numerical search. For general real inputs one may refine enclosures to verify strict separation and evaluate at a fixed trial by interval arithmetic.}
+{磁化另与 $[0,1]$ 取交。全部有限量可在有理 $X,Y$ 上用整数、有理数及对数的有理包围计算。只要给出 $P$ 的有理系数即可独立验证，哪怕选取 $P$ 时使用了浮点搜索。实输入可以逐步收紧 $X,Y$ 的有理区间来验证严格分离条件，并在原始 $P$ 固定时用区间算术计算各量。}
+
+\section{\bi{Short-side evaluation}{只在短边上转移}}\label{se95:4}
+\bi{By reflection take $a\ge b\ge0,a>0$. Use integer coordinates as in \cite[Section 20]{IsingBands}. Write $g=\gcd(a,b)$, $A_0=a/g,B_0=b/g$ and choose $A_0d_0-B_0c_0=1$. Use $u$ for the short-side layer index and $j$ for position within it.}
+{由反射取 $a\ge b\ge0,a>0$。采用 \cite[第 20 节]{IsingBands} 的整数坐标，写 $g=\gcd(a,b)$，$A_0=a/g,B_0=b/g$，选取 $A_0d_0-B_0c_0=1$。以下用 $u$ 表示短边层号，$j$ 表示层内坐标。}
+\[
+(x,y)=(A_0 j+c_0 u,B_0 j+d_0 u),\qquad
+ u=A_0y-B_0x,\quad j=d_0x-c_0y\bmod g .
+\]
+\bi{Keep $A_0$ consecutive $g$-bit words. Predecessors in directions $+e_1,-e_2$ have coordinates $(j+d_0,u-B_0)$ and $(j+c_0,u-A_0)$. The first lies on the same layer if $B_0=0$. Each new negative spin contributes $X$ and a further $Y$ per positive predecessor. Each family of directed periodic edges has equal numbers of changes of either sign, giving weight $q$ per disagreement in the product.}
+{新字有 $g$ 位，保存最近 $A_0$ 个字。沿 $+e_1,-e_2$ 找前驱，坐标分别为 $(j+d_0,u-B_0)$ 和 $(j+c_0,u-A_0)$。$B_0=0$ 时前者在同一层。每个新负点乘 $X$，它的两个前驱中每有一个正点再乘 $Y$。在每一族定向周期边上，由正到负和由负到正的次数相等，故每族异号键的总权正好为 $q$ 的相应次幂。}
+
+\bi{The reversed long period $(-n,n)$ increments these coordinates by $(-n(c_0+d_0),n(A_0+B_0))$. After $n(A_0+B_0)$ steps read bit $j$ in each final word from initial position $j+n(c_0+d_0)$. Sum over starts for $Z_{ab}$, weighting by the mean spin in the most recent initial word for $W_{ab}$. This twist is essential. The state count is $2^{gA_0}=2^a\le2^m$ and direct summation uses all starts. At fixed rational inputs, bit lengths grow polynomially in $m,n$, since each path has $O(mn)$ factors with common denominators and there are at most exponentially many paths in the volume.}
+{取长边的反向周期 $(-n,n)$，其坐标增量为 $(-n(c_0+d_0),n(A_0+B_0))$。走 $n(A_0+B_0)$ 层后，终态的每个字在 $j$ 处取初态 $j+n(c_0+d_0)$ 的位。对所有初态求和即为 $Z_{ab}$，再乘初态最新字的平均自旋求和得 $W_{ab}$。这种闭合保留扭转，单纯取无扭迹一般不对。状态数 $2^{gA_0}=2^a\le2^m$，直接实现需要逐个初态求和。所有矩阵元和累计量的位数对固定有理输入至多随 $m,n$ 多项式增长。行宽相同不意味着运行时间或用到的图数相同。}
+
+
+\bi{For diagonal transfer with $a=b\ge3$ and rational $q$, the implementation uses \path{filter_bounds.py}. The identity moment never enters this change of coordinates.}
+{当 $a=b\ge3$ 且 $q$ 为有理数时，程序调用 \path{filter_bounds.py} 加速。单位矩不送入坐标变换。}
+
+\section{\bi{Trial selection and finite comparisons}{试探向量及复算}}\label{se95:5}
+\bi{On the positive quotient let $T=A^{-1}B$ in the $A$ inner product. Start at $P_0=r^d$ with fixed shift $b_0=B(P_0,P_0)/A(P_0,P_0)=Z_{m-1,m-1}/Z_{m-2,m-2}$. Solve repeatedly}
+{在 $A$ 的正定商空间中，记 $T=A^{-1}B$，用 $A$ 内积。以 $P_0=r^d$ 起步，取固定移位 $b_0=B(P_0,P_0)/A(P_0,P_0)=Z_{m-1,m-1}/Z_{m-2,m-2}$。每次求解}
+\begin{equation}\label{e95:6}
+(B-b_0 A)P_{j+1}=A P_j .
+\end{equation}
+\bi{Rescaling does not affect \eqref{e95:4}. The implementation clears denominators and content after each step. On singularity or a decrease in the quotient retain the previous vector and stop. Only the final vector enters certification. The radial space uses $i=j$ alone. Both columns below use one iteration and report upper bounds for full widths rounded up to three significant figures.}
+{非零倍数不影响 \eqref{e95:4}。程序每步清分母、约去公因数。若移位奇异或商下降，则保留上一步向量并停止。只用最终向量核验区间。取 $i=j$ 得到径向子空间。下表两种方法均迭代一次，区间全宽向上取三位有效数字。}
+
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\toprule
+$(Y,X)$&$(m,n)$&\bi{Radial}{径向} $p$&\bi{Mixed}{混合} $p$&\bi{Radial}{径向} $M$&\bi{Mixed}{混合} $M$\\
+\midrule
+$(1/4,1/12)$&$(6,18)$&$8.09\cdot10^{-15}$&$6.34\cdot10^{-22}$&$1.18\cdot10^{-12}$&$9.15\cdot10^{-20}$\\
+$(1/4,1/3)$&$(7,19)$&$1.21\cdot10^{-11}$&$3.07\cdot10^{-16}$&$1.95\cdot10^{-9}$&$4.78\cdot10^{-14}$\\
+$(9/25,3/5)$&$(6,25)$&$3.78\cdot10^{-6}$&$8.40\cdot10^{-9}$&$1.10\cdot10^{-3}$&$2.00\cdot10^{-6}$\\
+$(9/25,3/5)$&$(7,30)$&$1.04\cdot10^{-7}$&$8.15\cdot10^{-11}$&$3.23\cdot10^{-5}$&$2.31\cdot10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{In the first row the dimensions are three and six. From the unrounded endpoints, both widths decrease by factors exceeding $10^7$. Both methods intersect the width-nine pair bounds in all four rows and contain those reference intervals in the first. This comparison concerns interval widths only.}
+{首行两空间的维数分别是三与六。由未舍入的有理端点，两个区间的全宽均缩小超过一千万倍。四组中两种方法均与宽度九的双迹参考区间相交，第一组还都包含对应参考区间。这里比较的是区间全宽。}
+
+\bi{Tests in \path{test_joint_moments.py} cover direct spin sums, twists in both coordinate systems, singular Gram matrices, comparison with the pair method and failure of separation.}
+{\path{test_joint_moments.py} 检验直接自旋枚举、两种坐标下的扭转、奇异 Gram 商空间、双迹参考结果与分离失败时的停止。}
