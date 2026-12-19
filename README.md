@@ -2,6 +2,8 @@
 
 Research manuscripts for independent review. Each paper contains its own assumptions, proofs, references and limitations. The Chinese and English editions share the same mathematics and numbering.
 
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
+
 | Question | Main result in the manuscript | Editions | Source |
 | --- | --- | --- | --- |
 | How well can two matrices approximate the pressure? | Strict growth at every matrix size. At fixed nonzero real field the optimal error is $\exp[-\Theta((\log D)^2)]$. | [English](output/pdf/matrices-en.pdf) · [中文](output/pdf/matrices-zh.pdf) | [TeX](paper/matrices/main.tex) |
@@ -46,12 +48,16 @@ Research manuscripts for independent review. Each paper contains its own assumpt
 
 The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The verification guide describes the scope of the other calculations.
 
-The project was initiated and directed by [certainpineapple](https://github.com/certainpineapple). AI systems contributed to the proofs, computations, verification programs and writing. See [human and AI contributions](AI_CONTRIBUTIONS.md), [verification and reproduction](VERIFICATION.md) and [citations and related work](CITATIONS.md).
+AI systems contributed to the proofs, computations, verification programs and writing. See [human and AI contributions](AI_CONTRIBUTIONS.md), [verification and reproduction](VERIFICATION.md) and [citations and related work](CITATIONS.md).
 
 ## 二维正方晶格有场 Ising 模型
 
 各篇按数学问题独立成文。上表可直接打开中英文全文。每篇独立给出假设、证明、参考文献与适用范围。
 
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
+
 双矩阵公式需要让矩阵维数趋于无穷。链表示只涉及压强与磁化，正权能否覆盖中间温区仍待确定。这里没有给出一般有场模型的闭式解。链表示的区间结论使用计算辅助证明，其他计算的用途见核验说明。各稿均待独立审阅。
+
+AI 系统参与了数学证明、计算、核验程序的编写和论文撰写。
 
 [复算与编译说明](VERIFICATION.md) · [引用及文献关系](CITATIONS.md) · [人与 AI 的分工](AI_CONTRIBUTIONS.md)
