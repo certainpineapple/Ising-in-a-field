@@ -2,6 +2,12 @@
 
 Use the title of the manuscript, the language, and the exact revision consulted. To make a permanent link, open the PDF on GitHub and use the commit identifier in place of the branch name. Each paper has a bibliography, with source entries in [references.bib](paper/references.bib).
 
+## Origins of the pressure series
+
+[Bessis, Drouffe and Moussa (1976)](https://doi.org/10.1088/0305-4470/9/12/015) studied the expansion of the magnetization in $x=1-\tanh^2h$ and tabulated its coefficients. [Moussa (1983, pp. 315–316)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) related $M/\tanh h$ to moments of the Lee-Yang zeros. Equation (28) also gives the isotropic divisibility factor for regular lattices of even coordination. In our notation this factor is $(1-y)^n$ with $y=e^{-4K}$.
+
+Integration with respect to the field gives the pressure series. The coefficient comparisons in paper 05, finite-moment quadrature in paper 10 and graph limits in paper 40 use this earlier representation.
+
 ## Related work
 
 - [A two-matrix variational formula for the Ising pressure and the error at finite dimension](output/pdf/matrices-en.pdf) uses the corner transfer framework of [Baxter](https://doi.org/10.1016/0378-4371(81)90203-X). [Okunishi, Hieida and Akutsu](https://arxiv.org/abs/cond-mat/9810239) studied the spectral scale. We compare the optimized pressure error with the discarded spectral mass. The weighted cut argument was motivated by [Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex).
@@ -46,6 +52,10 @@ Use the title of the manuscript, the language, and the exact revision consulted.
 - [Local expansions and positive-temperature order](output/pdf/carpets-en.pdf) extends the [finite-graph coefficient comparison](output/pdf/positive-en.pdf) and [quadrature](output/pdf/spectral-en.pdf). The cubic normalization and the threshold in Proposition 3.2 follow [Li, Li, Qi and Sun](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf), in particular Eq. (1.9) and Theorem 8.1 for the threshold. For the contour and isoperimetric inputs see [Vezzani](https://arxiv.org/abs/cond-mat/0212497) and [Hartarsky, Severo and Teixeira](https://arxiv.org/abs/2609.07768). The periodic upper bound uses [Cimasoni and Duminil-Copin](https://arxiv.org/abs/1209.0951). [Ben Alì Zinati, Gori and Codello](https://arxiv.org/abs/2512.20295) give numerical periodic temperatures and an extrapolation.
 
 ## 引用说明
+
+[Bessis、Drouffe 和 Moussa（1976）](https://doi.org/10.1088/0305-4470/9/12/015) 已研究磁化在 $x=1-\tanh^2h$ 中的展开并列出系数。[Moussa（1983，第 315–316 页）](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) 将 $M/\tanh h$ 表为 Lee-Yang 零点矩的生成函数。其式 (28) 还给出偶配位规则晶格各向同性情形的整除因子，用本文记号为 $(1-y)^n$，其中 $y=e^{-4K}$。
+
+将磁化对外场积分即可得到压强级数。第 05 篇的系数逐项比较、第 10 篇的有限矩求积和第 40 篇的图极限均以这一已有表示为基础。
 
 引用时请注明论文题名、所读语种及对应的 Git 提交版本。各篇正文分别说明所用定理和本文论证的区别，完整书目见各篇文末。复用计算结果时请同时注明所用的[脚本](scripts)和[数据](data)。
 

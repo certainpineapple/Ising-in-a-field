@@ -2,6 +2,8 @@
 
 **[Results from all 40 papers (3-page PDF)](output/pdf/overview/Ising-results-en.pdf) · [40 篇论文成果总览（中文，3 页）](output/pdf/overview/Ising-results-zh.pdf)**
 
+[Bessis, Drouffe and Moussa (1976)](https://doi.org/10.1088/0305-4470/9/12/015) expanded the magnetization in $x=1-\tanh^2 h$. [Moussa (1983, pp. 315–316)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) described the corresponding moments of the Lee-Yang zeros. Here “exact series solution” refers to the convergent pressure series. We use the first $N$ moments to bound the pressure error on hypercubic lattices.
+
 Research manuscripts for independent review. Each paper contains its own assumptions, proofs, references and limitations. The Chinese and English editions share the same mathematics and numbering.
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
@@ -54,6 +56,8 @@ The papers concern the nearest-neighbor ferromagnet. The variational formula inv
 AI systems contributed to the proofs, computations, verification programs and writing. See [human and AI contributions](AI_CONTRIBUTIONS.md), [verification and reproduction](VERIFICATION.md) and [citations and related work](CITATIONS.md).
 
 ## 二维正方晶格有场 Ising 模型
+
+[Bessis、Drouffe 和 Moussa（1976）](https://doi.org/10.1088/0305-4470/9/12/015) 已用 $x=1-\tanh^2 h$ 展开磁化。[Moussa（1983，第 315–316 页）](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) 给出了相应的 Lee-Yang 零点矩表示。这里的“精确级数解”专指压强的收敛级数。我们用前 $N$ 阶矩给出超立方格上的压强误差界。
 
 各篇按数学问题独立成文。上表可直接打开中英文全文。每篇独立给出假设、证明、参考文献与适用范围。
 
