@@ -1,5 +1,7 @@
 # The square-lattice Ising model in a field
 
+**[Results from all 40 papers (3-page PDF)](output/pdf/overview/Ising-results-en.pdf) · [40 篇论文成果总览（中文，3 页）](output/pdf/overview/Ising-results-zh.pdf)**
+
 Research manuscripts for independent review. Each paper contains its own assumptions, proofs, references and limitations. The Chinese and English editions share the same mathematics and numbering.
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
