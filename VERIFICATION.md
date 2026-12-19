@@ -79,6 +79,7 @@ The [build script](scripts/build.py) compiles each edition in a clean directory 
 | crossover | 48 | 10 |
 | disk | 38 | 7 |
 | fisher | 44 | 11 |
+| carpets | 69 | 19 |
 
 ## Further checks by paper
 
@@ -500,6 +501,18 @@ Compare spin enumeration with cyclic row transfer for sides 3 and 4. Isolate all
 python -B scripts/fisher_checks.py
 ~~~
 
+### Lattices and carpets
+
+[The paper](output/pdf/carpets-en.pdf) uses two finite calculations in the temperature proof. [The verifier](scripts/check_carpets.py) runs in temporary directories with the [saved records](data/carpets). The default run checks the positive vector by integer inequalities on 290,220 states and recomputes periodic Pfaffian signs through level four. It reads the two larger levels as records. Use `--full` to recompute both, including the 419,722 positive pivot intervals at level six. The optional `--build` flag repeats the floating-point search for the vector with NumPy before the integer test.
+
+~~~sh
+python -B scripts/build.py carpets
+python -B scripts/check_carpets.py
+python -B scripts/check_carpets.py --full
+~~~
+
+The same commands for finite checks also cover the cubic pressure and marked correlations, fixed-rule frequencies, 304 comparisons under extension, 1,104 prefix comparisons, 4,832 strip obstructions and 180 junction configurations. The infinite-volume comparison, dual path bound and crossing recursion require the proofs in the manuscript.
+
 ## 中文复算说明
 
 - [强场逐项不等式](output/pdf/positive-zh.pdf)　复算有理表、删边递推、有限图导数和两个环面区间。
@@ -537,6 +550,7 @@ python -B scripts/fisher_checks.py
 - [高阶热响应与双变量标度极限](output/pdf/crossover-zh.pdf)　对照五元组树分层、差分恒等式和零场背景的两侧数值积分。
 - [二次项相减和无零圆盘](output/pdf/disk-zh.pdf)　精确复算配对系数、带缓冲的条件平均重组和归纳常数。
 - [Fisher 零点与有限尺寸误差](output/pdf/fisher-zh.pdf)　逐态计数与逐行转移交叉核对，严格包围四组最近零点距离。对边长 3 至 6 核对强场展开到首个绕行项。
+- [任意维晶格与分形地毯](output/pdf/carpets-zh.pdf)　用 `python -B scripts/check_carpets.py --full` 重算三维压强与两点函数、图案频率、初段误差和通道阻断，并用整数核对低温证书和前六代周期图的符号。省略 `--full` 时只重算到第四代，第五、六代读取存档。有限检验的范围与所需的无限体积论证分见附录和正文。
 
 在仓库根目录执行上方命令。全套复算需安装 NumPy、mpmath 和 SymPy。`verify.py` 默认使用已存的整数系数表，重放有限恒等式与链正性、排除区间的计算证书。加 `--strips both` 会先用两组不同宽度的斜条带分别重建到 36 阶和 46 阶。两次重建均与存档一致。区间证明还依赖论文中对无限余项的估计。
 

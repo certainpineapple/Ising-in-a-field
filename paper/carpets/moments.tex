@@ -1,0 +1,95 @@
+\section{\bi{Local moments and pressure bounds}{局部矩与压强界}}\label{sec:moments}
+
+\bi{We give the finite-graph identities needed below, following the coefficient comparison of \cite{PosLaw} and the quadrature in \cite{SeriesSpectral}. Write $\kappa_G=|V|^{-1}\sum_e K_e$. For $h>0$ set}
+{下文所需的有限图恒等式采用文献 \cite{PosLaw} 的逐项比较与文献 \cite{SeriesSpectral} 的求积方法。记 $\kappa_G=|V|^{-1}\sum_e K_e$。对 $h>0$ 置}
+\[
+ u=\tanh h,\quad z=e^{-2h},\quad x=\sech^2h=\frac{4z}{(1+z)^2},
+ \quad q_e=e^{-2K_e},\quad \beta_n=4^{-n}\binom{2n}{n}.
+\]
+\bi{Let $\dE A$ consist of edges with exactly one endpoint in $A$. Mark the negative spins by independent activities and then specialize them to $z$.}
+{用 $\dE A$ 表示恰有一个端点在 $A$ 内的边集。先用独立活动度标出负自旋，再统一取值 $z$。}
+\begin{equation}\label{eq:activity}
+ Q_G(\mathbf z)=\sum_{A\subseteq V}\prod_{i\in A}z_i\prod_{e\in\dE A}q_e,\qquad
+ P_G(x)=\frac{Q_G(z)}{(1+z)^{|V|}}=\frac{Z_G e^{-|V|\kappa_G}}{(2\cosh h)^{|V|}}.
+\end{equation}
+\bi{Spin inversion makes $P_G$ a polynomial in $x$ with $P_G(0)=1$. By the circle theorem \cite{LeeYang} the zeros of $Q_G$ are $e^{\ii\theta_\alpha}$. Pairing conjugate zeros gives}
+{自旋反演使 $P_G$ 成为 $x$ 的多项式，且 $P_G(0)=1$。由圆定理 \cite{LeeYang}，$Q_G$ 的零点为 $e^{\ii\theta_\alpha}$。共轭配对给出}
+\[
+ P_G(x)^2=\prod_\alpha(1-\lambda_\alpha x),\qquad
+ \lambda_\alpha=\tfrac12(1+\cos\theta_\alpha)<1,\qquad
+ a_{n,G}=|V|^{-1}\sum_\alpha\lambda_\alpha^n .
+\]
+\bi{Use $\succeq$ for coefficientwise comparison in $x$. Write $F_i=\av{\sigma_i}/u$ and $U_{ij}=\Cov(\sigma_i,\sigma_j)$. Appendix~\ref{sec:rep} proves $F_i\succeq1$, $\partial_{K_e}F_i\succeq0$ and $U_{ij}\succeq0$.}
+{用 $\succeq$ 表示关于 $x$ 的逐项比较。记 $F_i=\av{\sigma_i}/u$，$U_{ij}=\Cov(\sigma_i,\sigma_j)$。附录 \ref{sec:rep} 证明 $F_i\succeq1$、$\partial_{K_e}F_i\succeq0$ 与 $U_{ij}\succeq0$。}
+
+\begin{lemma}\label{lem:root}
+\bi{The normalized coefficient $\ell_{n,i}=[x^n]F_i/\beta_n$ is determined by the weighted rooted ball of radius $n$. It lies in $[0,1]$, decreases weakly with $n$ and increases weakly with each coupling. Its vertex average is $\ell_{n,G}=a_{n,G}/\beta_n$.}
+{归一化系数 $\ell_{n,i}=[x^n]F_i/\beta_n$ 由半径 $n$ 的有根带权邻域决定。它介于零和一之间，随 $n$ 不增，随每条边的耦合不减。其点平均为 $\ell_{n,G}=a_{n,G}/\beta_n$。}
+\end{lemma}
+\begin{proof}
+\bi{The average follows by differentiating \eqref{eq:activity}. With $a_{i,n}=[x^n]F_i$ one has}
+{平均公式来自对式 \eqref{eq:activity} 求导。记 $a_{i,n}=[x^n]F_i$，则}
+\[
+ (2n+1)a_{i,n}-2(n+1)a_{i,n+1}=[x^{n+1}]\sum_j U_{ij}\ge0 .
+\]
+\bi{Use $2(n+1)\beta_{n+1}=(2n+1)\beta_n$ and $a_{i,0}=1$. For locality, $uF_i=1-2z_i\partial_{z_i}\log Q_G$ after specialization. A monomial in the logarithm must have connected support. Setting the remaining activities to zero factors $Q_G$ over the components of the support. Degree $j$ uses at most $j$ vertices including the root, plus their incident edges. Since $z=x/4+O(x^2)$, orders through $n$ use only the stated ball.}
+{使用 $2(n+1)\beta_{n+1}=(2n+1)\beta_n$ 和 $a_{i,0}=1$。对局域性，统一活动度后有 $uF_i=1-2z_i\partial_{z_i}\log Q_G$。对数中的单项式须有连通支撑，因为将支撑外活动度置零后，$Q_G$ 按支撑的分量因子化。第 $j$ 阶至多使用包括根在内的 $j$ 个顶点以及关联边。因 $z=x/4+O(x^2)$，前 $n$ 阶只需所述邻域。}
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+\bi{Suppose degrees are uniformly bounded, couplings take finitely many values and the frequencies of all finite rooted balls converge. Then $\kappa_G,a_{n,G},\ell_{n,G}$ have limits $\kappa,a_n,\ell_n$, and}
+{设图列的度数一致有界，耦合取有限种值，所有有限有根邻域的出现频率收敛。则 $\kappa_G,a_{n,G},\ell_{n,G}$ 有极限 $\kappa,a_n,\ell_n$，且}
+\begin{align}
+ p(K,h)&=\kappa+\log(2\cosh h)-\tfrac12\sum_{n\ge1}a_n x^n/n,\qquad h\in\R,\label{eq:px}\\
+ M(h)&=\partial_h p=u\sum_{n\ge0}\beta_n\ell_n x^n,\qquad h>0,\quad
+ \ell_n\downarrow\Msp .\label{eq:tail}
+\end{align}
+\end{proposition}
+\begin{proof}
+\bi{Apply Lemma~\ref{lem:root} and the zero factorization. Since $\sum_{n\ge1}\beta_n/n<\infty$, the pressure series passes to the limit uniformly for real fields. Differentiate on compact positive field intervals. The weights $u\beta_n x^n$ sum to one and the mass of every finite set vanishes as $h\downarrow0$. Convexity identifies the limit with the right derivative. Spin inversion covers negative fields.}
+{由引理 \ref{lem:root} 和零点分解得到各阶极限。因 $\sum_{n\ge1}\beta_n/n<\infty$，压强级数可在全实场上一致取极限。在正场紧区间内逐项求导。权重 $u\beta_n x^n$ 之和为一，且任一有限集的质量在 $h\downarrow0$ 时趋零。凸性将所得极限识别为右导数。负场由自旋反演得到。}
+\end{proof}
+
+\bi{In particular, $\ell_{j-1}-\ell_j$ for $j\ge1$ and the mass $\Msp$ at infinity give a probability law. The summand $u\sum_{n<j}\beta_n x^n$ in the resulting mixture is the mean sign of a majority of $2j-1$ independent votes of mean $u$. Both expressions vanish at zero and their derivatives in $u$ equal $(2j-1)\beta_{j-1}x^{j-1}$. The mass at infinity contributes one times its weight for $h>0$.}
+{特别地，$j\ge1$ 处的权重 $\ell_{j-1}-\ell_j$ 与无穷远处的质量 $\Msp$ 构成概率分布。相应混合中，$u\sum_{n<j}\beta_n x^n$ 等于 $2j-1$ 张独立、均值为 $u$ 的票的多数符号期望。两式在零处均为零，对 $u$ 的导数都为 $(2j-1)\beta_{j-1}x^{j-1}$。正场下无穷远项贡献其全部权重。}
+
+\subsection{\bi{Two enclosures from the same moments}{同一组矩给出的两个区间}}
+\bi{Write $p_N$ for \eqref{eq:px} through degree $N\ge1$. By monotonicity and $\beta_n\le1/\sqrt{\pi n}$,}
+{将式 \eqref{eq:px} 截到 $N\ge1$ 阶，记为 $p_N$。由单调性及 $\beta_n\le1/\sqrt{\pi n}$，}
+\begin{align}
+ \Msp R_N\le p_N-p&\le\ell_N R_N\le\frac{\ell_N x^{N+1}}{\sqrt{\pi N}},
+ & R_N&=\log\frac2{1+\sqrt{1-x}}-\frac12\sum_{n=1}^N\frac{\beta_n x^n}n .\label{eq:raw}
+\end{align}
+\bi{This follows by integrating the binomial series. The corresponding magnetization remainder is between zero and $\ell_N(1-u\sum_{n=0}^N\beta_n x^n)$. For direct computation set}
+{积分二项式级数即得。磁化余项介于零与 $\ell_N(1-u\sum_{n=0}^N\beta_n x^n)$ 之间。计算时可置}
+\begin{equation}\label{eq:triangular}
+ D_{j,G}=\frac j{|V|}[z^j]\log Q_G(z),\qquad
+ a_{n,G}=4^{-n}\left(\binom{2n}n-2\sum_{j=1}^n\binom{2n}{n+j}D_{j,G}\right).
+\end{equation}
+\bi{Indeed $D_{j,G}=-|V|^{-1}\sum_\alpha\cos(j\theta_\alpha)$, and the second formula is the Fourier expansion of $\lambda^n$. The triangular change gives limits $D_j$ with $|D_j|\le1$.}
+{实际上 $D_{j,G}=-|V|^{-1}\sum_\alpha\cos(j\theta_\alpha)$，第二式来自 $\lambda^n$ 的傅里叶展开。三角变换给出极限 $D_j$，且 $|D_j|\le1$。}
+
+\begin{proposition}\label{prop:quad}
+\bi{Put $L=N+1$, $z=e^{-2|h|}$. The finite graph and limiting versions of the following formula both hold.}
+{取 $L=N+1$、$z=e^{-2|h|}$。下式对有限图及极限都成立。}
+\begin{align}
+ P_L^+(h)&=\kappa+|h|+\frac{\log(1+z^L)}L+
+ \sum_{j=1}^{L-1}D_j\int_0^z\frac{s^{j-1}-s^{2L-j-1}}{(1+s^L)^2}\dd s,\label{eq:quad}\\
+ 0&\le P_L^+(h)-p(h)\le \frac{1-\tanh(L|h|)}L.\label{eq:error}
+\end{align}
+\end{proposition}
+\begin{proof}
+\bi{The empirical laws of $\lambda_\alpha$ converge weakly to a probability measure $\nu$ by compactness and polynomial density. For $v>0$ let $x_v=\sech^2v$, $C_L=\cosh(2Lv)$ and let $T_L$ be the Chebyshev polynomial of the first kind. In the integral for $M(v)$ replace the resolvent by the polynomial}
+{由紧性和多项式稠密性，$\lambda_\alpha$ 的经验分布弱收敛到概率测度 $\nu$。对 $v>0$，令 $x_v=\sech^2v$、$C_L=\cosh(2Lv)$，$T_L$ 为第一类切比雪夫多项式。在 $M(v)$ 的积分中作多项式替换}
+\[
+ (1-x_v\lambda)^{-1}\ \longmapsto\
+ \frac{C_L-T_L(2\lambda-1)}{(1+C_L)(1-x_v\lambda)}.
+\]
+\bi{The numerator vanishes at $1/x_v$. The relative error lies in $[0,\sech^2(Lv)]$. Multiply by $\tanh v$ and integrate in $\nu$ to get $M_L^-(v)$. Substitution of $T_L(\cos\theta)=\cos L\theta$ gives}
+{分子在 $1/x_v$ 处为零。相对余项在 $[0,\sech^2(Lv)]$ 内。乘 $\tanh v$ 并对 $\nu$ 积分得 $M_L^-(v)$。代入 $T_L(\cos\theta)=\cos L\theta$ 得}
+\[
+ (1+C_L)M_L^-=\sinh(2Lv)-2\sum_{j=1}^{L-1}D_j\sinh(2(L-j)v).
+\]
+\bi{Integrating $1-M_L^-$ from $|h|$ to infinity yields \eqref{eq:quad} after adding $\kappa+|h|$. Use $M\le1$ to integrate the remainder. At zero field the sharper bound is $L^{-1}\int_0^\infty M(v/L)\sech^2 v\dd v$. This is $o(L^{-1})$ when $\Msp=0$, and at most $C\log(2)/L^2$ when $M(v)\le Cv$.}
+{将 $1-M_L^-$ 从 $|h|$ 积到无穷，补上 $\kappa+|h|$ 得式 \eqref{eq:quad}。用 $M\le1$ 积分余项。零场时可保留较强的界 $L^{-1}\int_0^\infty M(v/L)\sech^2v\dd v$。在 $\Msp=0$ 时它为 $o(L^{-1})$，若 $M(v)\le Cv$ 则至多为 $C\log(2)/L^2$。}
+\end{proof}

@@ -1,0 +1,93 @@
+\section{\bi{Pressure and contours on variable frames}{变尺度外框的压强与轮廓}}\label{sec:frames}
+\begin{proposition}\label{prop:bridge}
+\bi{For every sequence in Definition~\ref{def:frame} the limits in Proposition~\ref{prop:local} exist. Put $\delta_m=L_m/V_m\le(3/8)^m$ and use $m$ as a subscript for the free graph $C_m$. Then}
+{定义 \ref{def:frame} 中的任意序列均有命题 \ref{prop:local} 所述的各项极限。置 $\delta_m=L_m/V_m\le(3/8)^m$，以下标 $m$ 表示自由边界图 $C_m$。则}
+\begin{equation}\label{eq:bridge}
+ 0\le p-p_m\le4K\delta_m,\qquad
+ 0\le\ell_n-\ell_{n,m}\le\min(1,4n\delta_m).
+\end{equation}
+\bi{The first bound holds uniformly for $h\in\R$. If $n\delta_{m(n)}\to0$, then $\ell_{n,m(n)}\to\Msp$.}
+{第一式对 $h\in\R$ 一致。若 $n\delta_{m(n)}\to0$，则 $\ell_{n,m(n)}\to\Msp$。}
+\end{proposition}
+\begin{proof}
+\bi{In $C_j$, $j>m$, delete all edges between copies of $C_m$. Each copy meets at most $4L_m$ such edges. Restoring one increases $\log Z$ by an amount in $[0,K]$, by ferromagnetic correlation inequalities and spin inversion. The rooted coefficients can only increase. For a root at coordinate distance at least $n$ from its outer row, no vertex across a seam lies in the ball of radius $n$. The other roots occupy at most $4nL_m$ sites per copy. Apply Lemma~\ref{lem:root}. The same count makes each ball frequency Cauchy. Passing to the limit gives \eqref{eq:bridge}. Finally}
+{在 $C_j$ 中删去 $C_m$ 副本之间的边，其中 $j>m$。每份副本至多接触 $4L_m$ 条这样的边。由铁磁关联不等式和自旋反演，每加回一条边，$\log Z$ 的增量介于 $0$ 与 $K$ 之间。有根系数只能增大。根离外圈的坐标距离若至少为 $n$，其半径 $n$ 的球就不包含接缝另一侧的顶点。其余根每块至多有 $4nL_m$ 个，应用引理 \ref{lem:root}。同一计数表明各邻域频率构成柯西列。取极限得到式 \eqref{eq:bridge}。最后，}
+\[
+ |\ell_{n,m(n)}-\Msp|\le 4n\delta_{m(n)}+\ell_n-\Msp\longrightarrow0
+\]
+\bi{by \eqref{eq:tail}. For example, $m(n)=\lceil2\log_2(n+1)\rceil$ works for all sequences.}
+{由式 \eqref{eq:tail} 即得。比如 $m(n)=\lceil2\log_2(n+1)\rceil$ 对所有序列都适用。}
+\end{proof}
+\bi{In particular, for any continuation beyond level $m$, \eqref{eq:error} gives}
+{特别地，无论第 $m$ 层以后如何延拓，式 \eqref{eq:error} 都给出}
+\[
+ P_{L,m}^+(h)-\frac{1-\tanh(L|h|)}L\le p(K,h)\le P_{L,m}^+(h)+4K\delta_m .
+\]
+\bi{The order bound does not bound $V_m$. At $q=e^{-2K}=1/2$ the first moments for the successive prefixes of $(3,9,3)$ are $3/4,863/1024,7055/8192$. The accompanying program tests 304 extension inequalities and 1,104 comparisons for common prefixes among 34 hierarchies through order four.}
+{阶数界没有限制 $V_m$ 的大小。取 $q=e^{-2K}=1/2$，倍率 $(3,9,3)$ 的各初段依次给出一阶矩 $3/4,863/1024,7055/8192$。随文程序对 34 组层序列的前四阶检验了 304 个延拓不等式和 1,104 个共同初段的比较式。}
+
+\subsection{\bi{Boundary conditions and the spatial mean}{边界条件与空间平均}}
+\bi{Fixing the outer row to plus changes $\log Z$ by $O_{K,h}(L_m)$ by bounding the number of preimages and the affected bonds. The pressure limit is unchanged. Convexity gives}
+{将外圈固定为正，计数原像与受影响的键可知 $\log Z$ 的改变量为 $O_{K,h}(L_m)$，压强极限不变。由凸性，}
+\begin{equation}\label{eq:convex}
+ p_m^+(h)-p_m^+(0)\ge \frac h{V_m}\sum_{v\in C_m}\av{\sigma_v}_{m,0}^+,\qquad h>0 .
+\end{equation}
+\bi{Thus $\Msp$ dominates the upper limit of the means. In the zero-field random-cluster representation with wired boundary, $\av{\sigma_v}^+$ equals the probability of reaching that boundary. Conditional open probabilities are $\tanh K$ or $1-e^{-2K}$, according as the endpoints are disconnected or connected without the edge. This gives independent lower and upper comparisons. If independent bonds at $\tanh K$ percolate with probability at least $\eta>0$ from every vertex, any infinite path must first hit the outer row. Hence the local plus magnetizations and $\Msp$ are at least $\eta$.}
+{故 $\Msp$ 不小于这些平均值的上极限。零场接线边界随机簇表示中，$\av{\sigma_v}^+$ 等于连到边界的概率。给定其他边，两端未连通或已连通时，开边条件概率分别为 $\tanh K$ 和 $1-e^{-2K}$，由此得到上下两个独立渗流比较。若开边概率 $\tanh K$ 下各点的无穷连接概率均至少为 $\eta>0$，由于无穷路必先触及外圈，各点正边界磁化及 $\Msp$ 都至少为 $\eta$。}
+
+\subsection{\bi{Separation of large holes}{大孔的分离}}
+\bi{In the square dual contract the grid corners in the closure of each hole to a single face vertex. Retain parallel edges and discard loops. A level $i$ hole has side $(b_i-2)L_{i-1}$ and degree at most $4L_i$. With constant outer spins, duals of disagreeing bonds form an even graph avoiding the unbounded face. Decompose it into simple circuits, allowing two parallel edges.}
+{在方格对偶中将每个洞闭包内的网格角点收缩为一个面顶点，保留平行边，去掉自环。第 $i$ 级洞的边长为 $(b_i-2)L_{i-1}$，度数至多 $4L_i$。外圈自旋相同时，异号键的对偶边构成不经过无界面的偶图。将它分解为简单回路，允许两条平行边成环。}
+\begin{lemma}\label{lem:span}
+\bi{On a circuit of length $k$, let $N_r$ count holes of level at least $r$. If $N_r\ge2$ then $N_r2^{r-1}\le k$. A realization of the circuit has both coordinate spans at most}
+{在长 $k$ 的回路上，记等级至少为 $r$ 的洞数为 $N_r$。若 $N_r\ge2$ 则 $N_r2^{r-1}\le k$。回路可实现为两个坐标跨度均不超过下列量的曲线}
+\[
+ D_k=2k(1+L_{j(k)}),\qquad j(k)=1+\lfloor\log_2 k\rfloor .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Two such holes are separated in some coordinate by at least one aligned band of width $L_{r-1}$, since each is enclosed by a ring of subblocks. The band contains $2^{r-1}$ cell-center lines whose lowest $r-1$ mixed-radix digits are each $0$ or $b_i-1$. Smaller holes miss these lines. Between consecutive large holes the dual must cross every one of them by ordinary edges. Sum over the segments. Except for one highest hole all levels are therefore at most $j(k)$. Join entrance and exit by a chord in each contracted hole. The remaining path bounds the span of the chord in the highest hole. All other chords have span at most $L_{j(k)}$. This proves the bound, with infinitesimal displacements at corners if needed. No spin lies in a hole.}
+{两个这样的洞至少在一个方向相隔一条宽 $L_{r-1}$ 的对齐带，因为每个洞外都围有一圈子块。带内有 $2^{r-1}$ 条格心线，其最低 $r-1$ 位混合进制数字分别为 $0$ 或 $b_i-1$。较小的洞碰不到这些线。在相继两个大洞之间，对偶路必须用普通边穿过每条线。对各段求和即得第一式。因此除一个最高洞外，其余洞的等级至多为 $j(k)$。在各收缩洞内用弦连接进出口。最高洞内弦的跨度受余下路径的跨度约束，其他弦的跨度至多 $L_{j(k)}$。这给出所需界，必要时在角点作无穷小移位。洞内没有自旋。}
+\end{proof}
+
+\bi{For a finite nonempty $A\subset G$ color just $A$ minus inside a sufficiently large $C_m$. Every component is enclosed by a circuit. A path to the exterior crosses an odd number of disagreeing bonds, and no such bond lies inside a component. Thus for $k=|\dE A|$ there are at most $k$ components and}
+{在充分大的 $C_m$ 中只把有限非空集 $A\subset G$ 染成负号。每个分量都被某个回路围住，因为通向外圈的路穿过奇数条异号键，而分量内没有异号键。故若 $k=|\dE A|$，则分量数至多为 $k$，且}
+\begin{equation}\label{eq:iso}
+ |A|\le k(D_k+2)^2,\qquad
+ 2^{r-1}\le k<2^r\ \Longrightarrow\ \log |A|\le C(r+\log L_r).
+\end{equation}
+\bi{Let $\Phi(n)=\min_{n\le |A|<\infty}|\dE A|$. Group the integers $l\ge0$ by the dyadic interval containing $\Phi(2^l)$. By \eqref{eq:iso} there are at most $C'(1+r+\log L_r)$ in group $r$. Hence}
+{记 $\Phi(n)=\min_{n\le |A|<\infty}|\dE A|$。把整数 $l\ge0$ 按 $\Phi(2^l)$ 所在的二进区间分组。由式 \eqref{eq:iso}，第 $r$ 组至多含 $C'(1+r+\log L_r)$ 个整数。故}
+\[
+ \sum_{l\ge0}\frac1{\Phi(2^l)}
+ \le C''\sum_{r\ge1}2^{-r}(1+r+\log L_r),\qquad
+ \sum_{r\ge1}2^{-r}\log L_r=S .
+\]
+\bi{For $S<\infty$ take constant edge weights $\lambda>625\sum_l1/\Phi(2^l)$. Every nonempty finite cut has weight at least $\lambda$. Theorem 1.1(ii) and Remark 1.2 of \cite{CarHST} give a uniform positive probability of percolation at $t=1-e^{-\lambda}$. This proves the sufficient direction of Theorem~\ref{thm:criterion}. We next obtain a stronger numerical bound directly.}
+{当 $S<\infty$ 时，取常边权 $\lambda>625\sum_l1/\Phi(2^l)$。每个非空有限割的权至少为 $\lambda$。文献 \cite{CarHST} 的定理 1.1(ii) 与注 1.2 给出 $t=1-e^{-\lambda}$ 下的一致正渗流概率。这证明了定理 \ref{thm:criterion} 的充分性。下面直接计数以改善温度界。}
+
+\subsection{\bi{A quantitative Peierls bound}{定量 Peierls 界}}
+\bi{Start a circuit at a highest hole $v_0$, or anywhere if there are no holes. Let $i(v)$ be the level, with $i=0$ on ordinary faces. Lemma~\ref{lem:span} gives}
+{从回路的一个最高洞 $v_0$ 出发，无洞时任取起点。令 $i(v)$ 为洞的等级，普通面取 $i=0$。由引理 \ref{lem:span}，}
+\[
+ \sum_{v\ne v_0}\log L_{i(v)}
+ =\sum_{r\ge1}(N_r-1)_+\log b_r\le kS .
+\]
+\bi{Fix the first directed edge, then choose each next edge uniformly, counting parallel edges separately. Each specified circuit has probability at least $4^{1-k}e^{-kS}$. Distinct sequences are disjoint, so at most $(4e^S)^k$ circuits occur per first edge. For circuits surrounding a given site there are $O((D_k+2)^2)$ possible physical first edges. Since $2^{-j}\log L_j\to0$ for finite $S$, we have $\log D_k=o(k)$. If $2K>\log4+S$, choose $N$ with}
+{固定第一条有向边，随后每步等概率选择出边，平行边分别计数。每条指定回路的概率至少为 $4^{1-k}e^{-kS}$。不同边序列互斥，故每条首边至多对应 $(4e^S)^k$ 条回路。围住给定点时，实际首边有 $O((D_k+2)^2)$ 种选择。由 $S$ 有限可知 $2^{-j}\log L_j\to0$，从而 $\log D_k=o(k)$。若 $2K>\log4+S$，选 $N$ 使}
+\[
+ C\sum_{k\ge N}(D_k+2)^2(4e^{S-2K})^k<1/2 .
+\]
+\bi{Choose $l$ with $L_l-1>\max_{k<N}D_k$. If a copy $B$ of $C_l$ is all minus under plus boundary conditions, a disagreeing circuit of length at least $N$ surrounds it. For a fixed circuit flipping the interior injects the event into the all-plus event on $B$ with weight ratio $e^{-2Kk}$. Summation gives $\Prob^+(B-)\le\Prob^+(B+)/2$. By a monotone coupling of the two boundaries, spin inversion and successive positive conditioning,}
+{选 $l$ 使 $L_l-1>\max_{k<N}D_k$。正边界下若一份 $C_l$ 副本 $B$ 全负，就有长至少 $N$ 的异号回路围住它。对指定回路翻转内部自旋，将该事件单射到 $B$ 全正事件，权重比为 $e^{-2Kk}$。求和得 $\Prob^+(B-)\le\Prob^+(B+)/2$。由两种边界的单调耦合、自旋反演和逐点正条件化，}
+\begin{equation}\label{eq:blockmag}
+ \sum_{v\in B}\av{\sigma_v}^+
+ \ge\Prob^+(B+)-\Prob^-(B+)\ge\tfrac12\Prob^+(B+)\ge 2^{-V_l-1}.
+\end{equation}
+\bi{The plus and minus limits exist by stochastic monotonicity and satisfy the Gibbs condition as boundaries recede. Fixing one old block distinguishes these limits. Averaging over blocks and using \eqref{eq:convex} gives $\Msp\ge2^{-V_l-1}/V_l$. Conversely on any graph of maximum degree $\Delta$, for $s=\tanh K$ with $(\Delta-1)s<1$,}
+{外圈远离时，由随机单调性得到正负边界极限，且二者满足 Gibbs 条件。固定一个旧块即可区分两个极限。对各块平均并用式 \eqref{eq:convex} 得 $\Msp\ge2^{-V_l-1}/V_l$。反之，在任意最大度为 $\Delta$ 的图上，对满足 $(\Delta-1)s<1$ 的 $s=\tanh K$，}
+\begin{equation}\label{eq:path}
+ \av{\sigma_v}_h\le\tanh h\left(1+\frac{\Delta s}{1-(\Delta-1)s}\right),\qquad h>0 .
+\end{equation}
+\bi{Indeed in the high-temperature expansion with a positive ghost site, remove a self-avoiding path to the ghost from each numerator graph. The remaining even graphs have total weight at most the denominator for each path. Count paths by their first step and nonbacktracking continuations. Integration in $h$ gives $\Msp=0$. For $\Delta=4$ this completes \eqref{eq:coarse}.}
+{在带正幽灵点的高温展开中，从每个分子图删去一条到幽灵点的自避路径。固定路径后，剩余偶图的总权至多为分母。按第一步和其后不立即折返的步数计数即可。对 $h$ 积分得 $\Msp=0$。取 $\Delta=4$ 即完成式 \eqref{eq:coarse}。}

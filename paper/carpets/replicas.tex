@@ -1,0 +1,56 @@
+\section{\bi{Coefficient comparison by two replicas}{双副本的逐项比较}}\label{sec:rep}
+\subsection{\bi{Nonvanishing in the polydisk}{多圆盘内的无零性}}
+\bi{Here is the finite zero-location argument for \eqref{eq:activity}. Starting with $\prod_i(1+z_i)$, insert disagreement weights one bond at a time. Fix the other activities in the open unit disk and write the two endpoint variables as $a,b$. If $A+Ba+Cb+Dab$ has no zero in the bidisk, then $A+Ba\ne0$ and $|A+Ba|\ge|C+Da|$ for $|a|<1$, and likewise with endpoints exchanged. Average the squared inequalities at the boundary by continuity to get}
+{这里给出式 \eqref{eq:activity} 所需的有限图零点论证。从 $\prod_i(1+z_i)$ 出发逐边引入异号权重。将其他活动度固定在开单位盘内，记两端变量为 $a,b$。若 $A+Ba+Cb+Dab$ 在双开盘无零，则当 $|a|<1$ 时有 $A+Ba\ne0$ 且 $|A+Ba|\ge|C+Da|$，交换两端也成立。用连续性将两式延至边界，平方平均得}
+\[
+ |A|^2-|D|^2\ge\big||B|^2-|C|^2\big|.
+\]
+\bi{Multiplying the two disagreement coefficients by $q$ gives the difference $\Delta_q=|A+qBa|^2-|qC+Da|^2$. On $|a|=1$,}
+{将两个异号系数乘 $q$，记差为 $\Delta_q=|A+qBa|^2-|qC+Da|^2$。在 $|a|=1$ 上，}
+\[
+ \Delta_q-q\Delta_1=(1-q)\big[|A|^2-|D|^2-q(|B|^2-|C|^2)\big]\ge0 .
+\]
+\bi{For $q<1$ the ratio $(qC+Da)/(A+qBa)$ is analytic on the closed disk, bounded by one on its boundary and strictly below one in modulus at zero. The maximum principle preserves nonvanishing in the open bidisk. For $q=1$ nothing changes. At equal activities $Q_G(z)=z^{|V|}Q_G(1/z)$, so every zero has modulus one. Positivity at $z=1$ excludes that endpoint.}
+{若 $q<1$，比值 $(qC+Da)/(A+qBa)$ 在闭盘上正则，边界模至多为一，原点模严格小于一。最大模原理保证双开盘内仍无零点。若 $q=1$ 则原式不变。统一活动度后 $Q_G(z)=z^{|V|}Q_G(1/z)$，故全部零点模为一。由 $z=1$ 处的正性排除该点。}
+
+\subsection{\bi{Components of the replica difference}{副本差的连通分量}}
+\bi{We recall the finite-graph argument of \cite{PosLaw} to make explicit the input to Lemma~\ref{lem:root} and Theorem~\ref{thm:pair}. For related questions on Ursell functions see \cite{CJN-U,CJN-E}. Define}
+{这里复述文献 \cite{PosLaw} 的有限图论证，明确引理 \ref{lem:root} 和定理 \ref{thm:pair} 的依据。关于 Ursell 函数的相关问题见文献 \cite{CJN-U,CJN-E}。定义}
+\[
+ B_{i;e}=\partial_{K_e}F_i,\qquad L_{ab}=1-\av{\sigma_a\sigma_b},\qquad
+ R_D=P_{G-D}/P_G .
+\]
+\bi{Deletion of $D$ removes its incident bonds. Spin inversion and the zero factorization ensure expansions at $x=0$. For two independent replicas $\sigma,\tau$ set $s_i=(\sigma_i+\tau_i)/2$ and $d_i=(\sigma_i-\tau_i)/2$. Their joint weight is}
+{删除 $D$ 时一并去掉关联边。自旋反演与零点分解保证在 $x=0$ 可展开。取两个独立副本 $\sigma,\tau$，置 $s_i=(\sigma_i+\tau_i)/2$、$d_i=(\sigma_i-\tau_i)/2$。联合权为}
+\[
+ e^{2h\sum_i s_i}\prod_{ab\in E}e^{2K_{ab}s_as_b}
+ [1+(e^{2K_{ab}d_ad_b}-1)] .
+\]
+\bi{Select terms from the brackets and extract the component $D$ of a difference insertion at $i$, including a singleton for an isolated insertion. On $D$ we have $s=0,d=\pm1$. With $E(D)$ the internal edges, put}
+{展开方括号并抽取差变量插入点 $i$ 所在的分量 $D$，孤立插入点也算单点分量。在 $D$ 上有 $s=0,d=\pm1$。记 $E(D)$ 为内部边，置}
+\begin{align}
+ T_D(i,j)&=2^{-|D|}\sum_{\epsilon\in\{\pm1\}^D}\epsilon_i\epsilon_j
+ \sum_{\substack{A\subseteq E(D)\\(D,A)\ \bi{\text{connected}}{\text{连通}}}}
+ \prod_{ab\in A}(e^{2K_{ab}\epsilon_a\epsilon_b}-1),\notag\\
+ W_D(i,j)&=2(x/2)^{|D|}T_D(i,j)R_D^2\prod_{e\cap D\ne\varnothing}q_e,\qquad
+ U_{ij}=\sum_{D\supseteq\{i,j\}}W_D(i,j).\label{eq:W}
+\end{align}
+\bi{Indeed each factor is $\cosh(2K_{ab})-1+\epsilon_a\epsilon_b\sinh(2K_{ab})$. Every term surviving the sign average is nonnegative. If the other difference insertion is outside, a simultaneous sign flip on $D$ cancels the term. The remaining outside sum is $Z_{G-D}^2$ and the inside sum is $2^{|D|}T_D$. Use $U_{ij}=2\E d_i d_j$. In the same way $u B_{i;ab}=2\E d_i(d_a s_b+d_b s_a)$ gives}
+{每一因子可写成 $\cosh(2K_{ab})-1+\epsilon_a\epsilon_b\sinh(2K_{ab})$，符号平均后每个幸存项非负。若另一个差变量插入点在外部，分量内同时反号使该项抵消。外部求和得 $Z_{G-D}^2$，内部求和得 $2^{|D|}T_D$。再用 $U_{ij}=2\E d_i d_j$ 即得上式。同理由 $u B_{i;ab}=2\E d_i(d_a s_b+d_b s_a)$ 得}
+\[
+ B_{i;ab}=\sum_{\substack{D\ni i,a\\b\notin D}}W_D(i,a)F_b^{G-D}
+ +\sum_{\substack{D\ni i,b\\a\notin D}}W_D(i,b)F_a^{G-D}.
+\]
+\bi{The identities $-2x\partial_x\log P_G=\sum_i(F_i-1)$ and $-\partial_{K_e}\log P_G=L_e$, together with the disagreement probability $L_e/2$, imply}
+{由 $-2x\partial_x\log P_G=\sum_i(F_i-1)$、$-\partial_{K_e}\log P_G=L_e$ 以及异号概率 $L_e/2$ 得}
+\[
+ 2n[x^n]L_e=\sum_i[x^n]B_{i;e},\qquad
+ P_{G\setminus e}/P_G=1+(q_e^{-1}-1)L_e/2 .
+\]
+\bi{Induct in degree simultaneously for all finite graphs. At zero order $F_i=R_D=1$ and $U,B,L$ vanish. Since $W_D$ contains $x^{|D|}$, lower orders give nonnegative degree $n$ coefficients of $U,B$ and then $L$. Multiply the edge-deletion ratios until $D$ is isolated to obtain $R_D$. Integrate $B$ from zero coupling to obtain $F_i$. If $G'$ isolates $D$ while retaining all vertices, then}
+{对全部有限图同时按次数归纳。零阶有 $F_i=R_D=1$，而 $U,B,L$ 为零。因 $W_D$ 含 $x^{|D|}$，低阶结果先给出 $U,B$ 第 $n$ 阶非负，进而得到 $L$。逐边删除至 $D$ 孤立，将各比值相乘得 $R_D$。从零耦合积分 $B$ 得 $F_i$。若 $G'$ 保留顶点而使 $D$ 孤立，则}
+\begin{equation}\label{eq:deletion}
+ 2n[x^n]\log R_D=\sum_i[x^n](F_i^G-F_i^{G'})\ge0,\qquad n\ge1 .
+\end{equation}
+\bi{This proves $F_i,R_D\succeq1$ and $U,B,L,\log R_D\succeq0$. A zero-coupling probe edge permits any pair in $L_{ij}$. Since $x$ decreases with $h>0$, the full two-point function increases weakly with the field.}
+{这证明 $F_i,R_D\succeq1$ 以及 $U,B,L,\log R_D\succeq0$。添加零耦合探测边即可在 $L_{ij}$ 中考察任意点对。因 $x$ 随 $h>0$ 递减，完整两点函数随场不减。}

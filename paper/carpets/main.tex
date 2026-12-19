@@ -1,0 +1,42 @@
+\newcommand{\shortTitle}{\bi{Ising pressure and order on carpets}{地毯上的 Ising 压强与有序性}}
+\input{preamble}
+
+\title{\bi{Local expansions and positive-temperature order\\for the Ising model on lattices and carpets}
+{任意维晶格与分形地毯上\\Ising 模型的局部展开与正温有序}}
+\author{}
+\date{\bi{Candidate proof for review, 19 December 2026}{供复核的候选稿，2026年12月19日}}
+\newcommand{\Msp}{M_{\rm sp}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dE}{\partial_{\!E}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We study the nearest-neighbor Ising ferromagnet on hypercubic lattices and deterministic carpets. On a square carpet built from a single outer row of blocks at each scale, with integer side ratios $b_r\ge3$, we prove that positive-temperature order exists exactly when $\sum_r2^{-r}\log b_r<\infty$. The same condition characterizes whether the limiting pressure per retained site has a positive right derivative at zero field for some finite coupling. We construct graphs of uniform volume growth exponent one whose pressures converge uniformly in the field while their spontaneous magnetizations stay apart. The associated compact carpets have Hausdorff and box dimension one. The proof relates a local strong-field expansion to cutsets and to crossings of pairs of adjacent strips. For the central deletion rule in dimension $d$, we recover each fixed pressure moment from $d+1$ successive generations. For the standard square carpet a computer-assisted proof gives $1.200474<k_BT_c/J<1.493317$.}
+{本文研究任意维超立方格与确定性分形地毯上的最近邻铁磁 Ising 模型。对每层只保留一圈子块、边长倍率为整数 $b_r\ge3$ 的方形地毯，我们证明存在正温有序的充要条件为 $\sum_r2^{-r}\log b_r<\infty$。按保留点数归一化的极限压强在零场的右导数也满足同一存在性判据。我们构造体积增长指数一致为一的图，使压强在全实场上一致收敛，而自发磁化仍有正的差距。相应紧致地毯的 Hausdorff 维数与盒维数均为一。证明联系强场展开的局域性、割集和相邻双排的横穿概率。对 $d$ 维中心删块规则，连续 $d+1$ 代可恢复任意固定阶压强矩。标准方形地毯的计算辅助证明给出 $1.200474<k_BT_c/J<1.493317$。}
+\end{abstract}
+\tableofcontents
+
+\bi{How much of a phase diagram can one read from finite neighborhoods? A coefficient of order $n$ sees a ball of radius $n$. The zero-field magnetization is a tail limit of the same coefficients. The distinction matters even at fixed volume growth exponent. Theorems~\ref{thm:criterion} and \ref{thm:prefix} give an exact geometric criterion and a limitation on uniform recovery from finite data.}
+{从有限邻域可以读出多少相图信息？第 $n$ 阶系数只需半径 $n$ 的球，零场自发磁化却是同一组归一化系数的尾极限。即使固定体积增长指数，两种信息仍有差别。定理 \ref{thm:criterion} 与 \ref{thm:prefix} 给出相变的几何判据，以及从有限数据一致恢复磁化的限制。}
+
+\input{carpets/model}
+\input{carpets/moments}
+\input{carpets/lattices}
+\input{carpets/rules}
+\input{carpets/frames}
+\input{carpets/crossings}
+\input{carpets/dimension}
+\input{carpets/temperature}
+\input{carpets/discussion}
+
+\appendix
+\input{carpets/replicas}
+\input{carpets/examples}
+\input{carpets/periodic}
+\input{carpets/witness}
+
+\input{contributions}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

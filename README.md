@@ -45,8 +45,9 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 | What fixes the joint thermal and magnetic scaling limit? | Fixed-order cumulant integrals and a unique crossover pressure from zero-field moments, including mixed derivatives on compact sets. | [English](output/pdf/crossover-en.pdf) · [中文](output/pdf/crossover-zh.pdf) | [TeX](paper/crossover/main.tex) |
 | How large a complex temperature disk survives in a weak field? | Quadratic subtraction gives a radius of order $H^{8/15}$ and an analytic expansion of the crossover function at zero. | [English](output/pdf/disk-en.pdf) · [中文](output/pdf/disk-zh.pdf) | [TeX](paper/disk/main.tex) |
 | How close are Fisher zeros, and how fast do periodic tori approach the plane? | The nearest distance is of order $\max(n^{-1},H^{8/15})$ at small positive field and large side. The pressure error decays exponentially in $nH^{8/15}$ in a fixed critical window. | [English](output/pdf/fisher-en.pdf) · [中文](output/pdf/fisher-zh.pdf) | [TeX](paper/fisher/main.tex) |
+| When can a carpet of growth exponent one order at positive temperature? | Local expansions on $\mathbb Z^d$, exact moment recovery for central deletion, and the criterion $\sum_r2^{-r}\log b_r<\infty$ for square frames of one-block thickness. | [English](output/pdf/carpets-en.pdf) · [中文](output/pdf/carpets-zh.pdf) | [TeX](paper/carpets/main.tex) |
 
-The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The chain paper includes a computer-assisted proof. The verification guide describes the scope of the other calculations.
+The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The last paper extends the analysis to hypercubic lattices and deterministic fractals. The chain bounds and the temperature interval for the standard carpet use computer-assisted proofs. The verification guide describes the scope of the other calculations.
 
 AI systems contributed to the proofs, computations, verification programs and writing. See [human and AI contributions](AI_CONTRIBUTIONS.md), [verification and reproduction](VERIFICATION.md) and [citations and related work](CITATIONS.md).
 
@@ -56,7 +57,7 @@ AI systems contributed to the proofs, computations, verification programs and wr
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-双矩阵公式需要让矩阵维数趋于无穷。链表示只涉及压强与磁化，正权能否覆盖中间温区仍待确定。这里没有给出一般有场模型的闭式解。链表示的区间结论使用计算辅助证明，其他计算的用途见核验说明。各稿均待独立审阅。
+双矩阵公式需要让矩阵维数趋于无穷。链表示只涉及压强与磁化，正权能否覆盖中间温区仍待确定。这里没有给出一般有场模型的闭式解。最后一篇将研究推广到任意维超立方格和确定性分形。链表示的区间结论与标准地毯的临界温度区间使用计算辅助证明，其他计算的用途见核验说明。各稿均待独立审阅。
 
 AI 系统参与了数学证明、计算、核验程序的编写和论文撰写。
 

@@ -1,0 +1,66 @@
+\section{\bi{Obstructions in one and two rows}{单排与双排的阻断}}\label{sec:block}
+\bi{Fix an independent bond parameter $0<t<1$. Let $A_r$ be the probability of no left-to-right open path in one isolated $C_r$. Let $B_r$ be the same failure probability in two vertically adjacent copies, including all independent seam bonds. For $r\ge1$ both probabilities are positive by closing one vertical cut. For $r\ge2$ put}
+{固定独立键开边概率 $0<t<1$。记 $A_r$ 为孤立 $C_r$ 内没有从左到右开路的概率，$B_r$ 为上下紧贴的两份副本内同一事件的概率，包含接缝处所有独立键。对 $r\ge1$，关闭一条纵截面上的键即知二者均为正。对 $r\ge2$ 置}
+\[
+ m_r=b_r-2,\quad f_r(x)=1-(1-x)^{m_r},\quad
+ w_r=\max\{-\log A_r,-\tfrac12\log B_r\}.
+\]
+\begin{lemma}\label{lem:strip}
+\bi{With $d_r=\log m_r$ and $c=-\log(1-e^{-1})$,}
+{记 $d_r=\log m_r$、$c=-\log(1-e^{-1})$，则}
+\begin{align}
+ A_r&\ge f_r(A_{r-1})^2,\qquad
+ B_r\ge f_r(A_{r-1})^2f_r(B_{r-1}),\label{eq:strip}\\
+ w_r&\le(2w_{r-1}-d_r)_++2c .\label{eq:w}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{Remove the two end columns of subblocks. A crossing, between its last exit from the left column and its first entry to the right, must traverse one remaining strip. In a single frame the two strips each have one row of $m_r$ subblocks. One internally blocked subblock suffices to stop a row. For two stacked frames, the outer strips are single rows but the middle strip has two rows. A blocked column in the middle must prevent a crossing even using the seam. Failures in the individual rows alone would allow detours. Different columns within a strip, and the three strips, use disjoint internal bond sets. This proves \eqref{eq:strip}.}
+{去掉两端的整列子块。横穿路径在首次进入右端列前，取最后一次离开左端列后的部分，必完整穿过一条剩下的通道。单框有两条单排通道，各含 $m_r$ 个子块。一个子块内部不能横穿就能阻断该排。上下两框紧贴时，外侧两条仍是单排，中间却有两排。在中间通道，阻断的一列必须连同接缝仍不能横穿。若只要求两排各自阻断，路径可能换排绕行。同一通道内不同列的内部键互不相交，三条通道的内部键也互不相交。故得式 \eqref{eq:strip}。}
+
+\bi{Since $f_r(x)\ge(1-e^{-1})\min(m_rx,1)$, writing $w=w_{r-1}$ gives}
+{因 $f_r(x)\ge(1-e^{-1})\min(m_rx,1)$，记 $w=w_{r-1}$，得}
+\[
+ \begin{aligned}
+ -\log A_r&\le2(w-d_r)_++2c,\\
+ -\tfrac12\log B_r&\le(w-d_r)_++\tfrac12(2w-d_r)_++\tfrac32 c .
+ \end{aligned}
+\]
+\bi{Now use $2(w-d_r)_+\le(2w-d_r)_+$.}
+{再用 $2(w-d_r)_+\le(2w-d_r)_+$ 即可。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of necessity in Theorem~\ref{thm:criterion}}{定理 \ref{thm:criterion} 必要性的证明}]
+\bi{Suppose $S=\infty$. Since $0\le\log b_r-d_r\le\log3$, the sum $\sum_{r\ge2}2^{-r}d_r$ diverges. Then $\Delta_r=d_r-2w_{r-1}$ is unbounded above. Indeed an upper bound $M\ge0$ would imply by \eqref{eq:w} that}
+{设 $S=\infty$。由 $0\le\log b_r-d_r\le\log3$，级数 $\sum_{r\ge2}2^{-r}d_r$ 发散。此时 $\Delta_r=d_r-2w_{r-1}$ 无上界。否则设上界为 $M\ge0$，由式 \eqref{eq:w} 得}
+\[
+ 2^{-r}w_r\le2^{1-r}w_{r-1}-2^{-r}d_r+2^{-r}(M+2c).
+\]
+\bi{Summation contradicts nonnegativity. Along a subsequence with $\Delta_r\to\infty$, the probability of traversing a single or double strip is bounded above by}
+{累加后与非负性矛盾。沿 $\Delta_r\to\infty$ 的子列，走通任一单排或双排通道的概率至多为}
+\[
+ \varepsilon_r=(1-\min(A_{r-1},B_{r-1}))^{m_r}
+ \le\exp(-e^{\Delta_r})\longrightarrow0 .
+\]
+
+\bi{Partition the plane into aligned squares of side $L_r$. Each occupied square contains one frame. Group at most four corner subblocks at each grid vertex into a junction. Between junctions each grid side carries zero, one or two rows. These strips can meet only through junctions, also when $b_r=3$. For a starting point in a junction retain this junction. For one in a strip retain the strip and both endpoints. Even if all retained junctions are internally connected, reaching another junction requires traversing one of at most eight outgoing strips. Without this, the cluster stays within the retained region and its incident strips. For the coordinate square $Q(v,R)$ of radius $R$, a union bound gives}
+{按边长 $L_r$ 的对齐方格划分平面。每个有点的方格内恰有一圈外框。网格交点处把至多四个角子块合为一个交叉区。两个交叉区之间每段格边可为空、单排或双排。各通道只通过交叉区相接，$b_r=3$ 时也成立。若起点在交叉区，保留该区。若在通道，保留该通道和两端交叉区。即使把所保留的交叉区内部完全连通，到达另一个交叉区仍须走通至多八条外接通道之一。否则连通簇只能留在保留区域及与之相接的通道内。以 $Q(v,R)$ 表示半径 $R$ 的坐标方盒，并集界给出}
+\begin{equation}\label{eq:escape}
+ \sup_{v\in G}\Prob_t(v\leftrightarrow G\setminus Q(v,4L_r))\le8\varepsilon_r .
+\end{equation}
+\bi{This excludes percolation for every $t<1$. Taking $t=1-e^{-2K}$ bounds wired connections from any fixed vertex as the outer row recedes. The extremal plus and minus states agree by monotone coupling, hence the Gibbs state is unique. With free boundary and $h>0$, an edge to a positive ghost has conditional probability at most $2h$. A cluster reaching the ghost either exits the square or uses a field edge inside. Uniformly in the finite graph,}
+{这排除了每个 $t<1$ 的渗流。取 $t=1-e^{-2K}$，外圈远离后，式 \eqref{eq:escape} 控制固定点到接线边界的连接。正负极端态由单调耦合相同，故 Gibbs 态唯一。自由边界且 $h>0$ 时，连至正幽灵点的边的条件开边概率至多为 $2h$。到达幽灵点的簇或走出方盒，或使用盒内场边。对各有限图一致有}
+\[
+ 0\le\av{\sigma_v}_h\le8\varepsilon_r+2h(8L_r+1)^2 .
+\]
+\bi{Average and integrate, take the thermodynamic limit, let $h\downarrow0$, then let $r$ increase along the subsequence. This gives $\Msp=0$.}
+{平均并积分，先取热力学极限，再令 $h\downarrow0$，最后沿子列增大 $r$，得到 $\Msp=0$。}
+\end{proof}
+\begin{corollary}
+\bi{Within this family, $\sum_l1/\Phi(2^l)<\infty$ is equivalent to $S<\infty$.}
+{在本图族内，$\sum_l1/\Phi(2^l)<\infty$ 与 $S<\infty$ 等价。}
+\end{corollary}
+\begin{proof}
+\bi{Use \eqref{eq:iso} in one direction and \cite[Theorem 1.1(ii)]{CarHST} followed by \eqref{eq:escape} in the other.}
+{一个方向用式 \eqref{eq:iso}，另一方向依次用文献 \cite[定理 1.1(ii)]{CarHST} 和式 \eqref{eq:escape}。}
+\end{proof}

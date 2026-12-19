@@ -1,0 +1,30 @@
+\section{\bi{Temperature bounds for central deletion}{中心删块模型的温度界}}\label{sec:temp}
+\bi{We return to the fixed rule that removes just the central subblock from a $3^d$ array. Let $C_m^{(d)}$ denote its cell-center graph. At $d=2$ this gives the standard square carpet.}
+{回到在 $3^d$ 个子块中只删除一个中心块的固定规则，记其格心图为 $C_m^{(d)}$。当 $d=2$ 时即标准方形地毯。}
+\begin{theorem}[\bi{Computer-assisted bounds}{计算辅助界}]\label{thm:temp}
+\bi{For the spatial mean in \eqref{eq:tc}, the square carpet satisfies}
+{按式 \eqref{eq:tc} 的空间平均定义，方形地毯满足}
+\begin{equation}\label{eq:temp}
+ \atanh(2339/4000)\le K_c\le\tfrac12\log(1000/189),\qquad
+ 1.200474<\tau_c<1.493317 .
+\end{equation}
+\bi{In all dimensions $d\ge2$,}
+{对任意 $d\ge2$，}
+\begin{equation}\label{eq:tempd}
+ \frac{2}{\log(1000/189)}\le\tau_c^{(d)}
+ \le\frac1{\atanh(1/(2d-1))}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Appendix~\ref{sec:periodic} proves the lower bound on $K_c$ by a periodic supergraph. Appendix~\ref{sec:witness} proves the upper bound by counting paths in a periodic dual background. To pass to \eqref{eq:tempd}, fix the last $d-2$ coordinates and remove all bonds between slices. At a given ternary digit the planar slice loses its center exactly if every fixed coordinate has digit one. Otherwise all nine positions remain. The choice is common to every block at that level within the slice.}
+{附录 \ref{sec:periodic} 用周期超图证明 $K_c$ 下界。附录 \ref{sec:witness} 在周期对偶背景中计数路径，证明其上界。为推出式 \eqref{eq:tempd}，固定末 $d-2$ 个坐标，删去各片之间的键。在某一三进制位上，恰当所有固定坐标在该位都为一时，平面切片删去中心，否则保留全部九个位置。同一切片内各块在该层使用相同规则。}
+
+\bi{For $m\ge5$ impose central deletion in the lowest five digits in each slice by isolating any extra sites. At least a fraction $c_0=(8/9)^5$ of sites remain active. The small holes in Appendix~\ref{sec:witness} are unchanged. Larger holes may be absent at some levels. Their remaining separations, available marked lines, degree bounds and enclosed-area estimates still hold, since filling an entire level introduces no shorter dual passage. Thus for $q=e^{-2K}<189/1000$ the proof in that appendix chooses the same $N,l$ for all slices. All level $l$ blocks in a slice have equal volumes between $8^l$ and $9^l$. The mean plus magnetization per active site is at least $m_0=2^{-9^l}/(2\cdot9^l)$.}
+{对 $m\ge5$，把多余点孤立，使每片最低五位都执行中心删除。活动点比例至少为 $c_0=(8/9)^5$。附录 \ref{sec:witness} 的小洞分布保持不变，大洞只在某些层出现。填回某一整层的洞不会缩短对偶通路，剩余大洞仍满足原来的分离、标记线、度数及包围面积估计。故对 $q=e^{-2K}<189/1000$，该附录证明中可统一选取 $N,l$。同片内各 $l$ 级块等大，体积在 $8^l$ 与 $9^l$ 之间。每个活动点的平均正边界磁化至少为 $m_0=2^{-9^l}/(2\cdot9^l)$。}
+
+\bi{The outer row has at most $4\cdot3^m$ sites and the slice has at least $8^m$ active sites. By \eqref{eq:convex} the free pressure increment per active site is at least $hm_0-O_{K,h}((3/8)^m)$. Isolated sites have nonnegative increment. Restoring bonds increases the positive-field magnetization, hence also its integral from zero. Summing by volume and taking the limit gives $p(h)-p(0)\ge c_0hm_0$. This proves the lower temperature bound. The upper one follows from \eqref{eq:path} with $\Delta=2d$.}
+{外圈至多有 $4\cdot3^m$ 个点，每片至少有 $8^m$ 个活动点。由式 \eqref{eq:convex}，每个活动点的自由边界压强增量至少为 $hm_0-O_{K,h}((3/8)^m)$。孤立点的增量非负。恢复边使正场磁化不减，从零起的积分也不减。按体积求和取极限得 $p(h)-p(0)\ge c_0hm_0$，证明温度下界。上界来自式 \eqref{eq:path} 中的 $\Delta=2d$。}
+\end{proof}
+
+\bi{A single ordered slice could have zero density, which explains the need for $c_0$. The argument covers the 26-block three-dimensional rule and leaves the 20-block Menger sponge open. Ben Al\`i Zinati, Gori and Codello \cite[Table 1]{CarZin} report periodic temperatures $1.4933058$ and $1.4804210$ at levels six and ten, and an extrapolation $1.4782927(26)$. Our interval uses two independent inequalities. It gives no error certification of the extrapolation.}
+{单独一张有序切片可能只占零密度，这解释了为何需要 $c_0$。此论证覆盖三维保留二十六块的规则，保留二十块的孟格海绵须另行讨论。Ben Al\`i Zinati、Gori 与 Codello \cite[表 1]{CarZin} 报告的第六代和第十代周期温度分别为 $1.4933058$ 和 $1.4804210$，外推值为 $1.4782927(26)$。本文区间使用两个独立的不等式，未对外推值的误差作认证。}

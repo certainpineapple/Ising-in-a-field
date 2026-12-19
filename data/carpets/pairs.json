@@ -1,0 +1,11 @@
+{
+  "simple_labeled_graphs": 64,
+  "connected_pair_tests": 576,
+  "ring_pairs": 28,
+  "q": [
+    "1/2",
+    "2/3"
+  ],
+  "z": "1/4",
+  "order": 8
+}
