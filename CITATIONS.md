@@ -4,7 +4,7 @@ Use the title of the manuscript, the language, and the exact revision consulted.
 
 ## Origins of the pressure series
 
-[Bessis, Drouffe and Moussa (1976)](https://doi.org/10.1088/0305-4470/9/12/015) studied the expansion of the magnetization in $x=1-\tanh^2h$ and tabulated its coefficients. [Moussa (1983, pp. 315–316)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) related $M/\tanh h$ to moments of the Lee-Yang zeros. Equation (28) also gives the isotropic divisibility factor for regular lattices of even coordination. In our notation this factor is $(1-y)^n$ with $y=e^{-4K}$.
+[Bessis, Drouffe and Moussa (1976)](https://doi.org/10.1088/0305-4470/9/12/015) studied the expansion of the magnetization in $x=1-\tanh^2h$ and tabulated its coefficients. [Moussa (1983, pp. 315–316)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) related $M/\tanh h$ to moments of the Lee-Yang zeros. [Equation (43)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=9) also gives the isotropic divisibility factor for regular lattices of even coordination. In our notation this factor is $(1-y)^n$ with $y=e^{-4K}$.
 
 Integration with respect to the field gives the pressure series. The coefficient comparisons in paper 05, finite-moment quadrature in paper 10 and graph limits in paper 40 use this earlier representation.
 
@@ -53,7 +53,7 @@ Integration with respect to the field gives the pressure series. The coefficient
 
 ## 引用说明
 
-[Bessis、Drouffe 和 Moussa（1976）](https://doi.org/10.1088/0305-4470/9/12/015) 已研究磁化在 $x=1-\tanh^2h$ 中的展开并列出系数。[Moussa（1983，第 315–316 页）](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) 将 $M/\tanh h$ 表为 Lee-Yang 零点矩的生成函数。其式 (28) 还给出偶配位规则晶格各向同性情形的整除因子，用本文记号为 $(1-y)^n$，其中 $y=e^{-4K}$。
+[Bessis、Drouffe 和 Moussa（1976）](https://doi.org/10.1088/0305-4470/9/12/015) 已研究磁化在 $x=1-\tanh^2h$ 中的展开并列出系数。[Moussa（1983，第 315–316 页）](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) 将 $M/\tanh h$ 表为 Lee-Yang 零点矩的生成函数。其[式 (43)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=9) 还给出偶配位规则晶格各向同性情形的整除因子，用本文记号为 $(1-y)^n$，其中 $y=e^{-4K}$。
 
 将磁化对外场积分即可得到压强级数。第 05 篇的系数逐项比较、第 10 篇的有限矩求积和第 40 篇的图极限均以这一已有表示为基础。
 
