@@ -1,6 +1,6 @@
 # Citing the manuscripts
 
-Use the title of the manuscript, the project account **certainpineapple**, the language, and the exact revision consulted. To make a permanent link, open the PDF on GitHub and use the commit identifier in place of the branch name. Each paper has a bibliography, with source entries in [references.bib](paper/references.bib).
+Use the title of the manuscript, the language, and the exact revision consulted. To make a permanent link, open the PDF on GitHub and use the commit identifier in place of the branch name. Each paper has a bibliography, with source entries in [references.bib](paper/references.bib).
 
 ## Related work
 
@@ -46,4 +46,4 @@ Use the title of the manuscript, the project account **certainpineapple**, the l
 
 ## 引用说明
 
-引用时请注明论文题名、项目账号、所读语种及对应的 Git 提交版本。各篇正文分别说明所用定理和本文论证的区别，完整书目见各篇文末。复用计算结果时请同时注明所用的[脚本](scripts)和[数据](data)。
+引用时请注明论文题名、所读语种及对应的 Git 提交版本。各篇正文分别说明所用定理和本文论证的区别，完整书目见各篇文末。复用计算结果时请同时注明所用的[脚本](scripts)和[数据](data)。
