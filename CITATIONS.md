@@ -10,9 +10,9 @@ The notes below identify a few inputs and the question addressed in each paper. 
 
 关于 1976 年强场矩展开的历史归属，本文依据 Moussa 1983 年原刊第 315–316 页和参考文献 7，未直接查阅 1976 年论文全文。偶配位数时的整除性见第 316 页式（43）。
 
-**A02.** [Luo and Tian, p. 16 and Ref. 49](https://arxiv.org/pdf/2611.08033v1#page=16) announce a treatment of the remaining higher-dimensional fugacities. A02 follows that outline and explains the role of equations (34) and (47) of their [earlier paper](https://arxiv.org/abs/2610.20569v1). It also uses the linearization step in [Li, Li, Qi and Sun, §2.4 and Lemma 3.7](https://arxiv.org/abs/2612.02396) and discusses Theorems 6.6 and 6.8 of their [field manuscript](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf).
+**A02.** [Luo and Tian, p. 16 and Ref. 49](https://arxiv.org/pdf/2611.08033v1#page=16) announce a treatment of the remaining higher-dimensional fugacities. A02 follows that outline and explains how the argument extends equations (34) and (47) of the same paper, [arXiv:2611.08033v1](https://arxiv.org/abs/2611.08033v1). It also uses the linearization step in [Li, Li, Qi and Sun, §2.4 and Lemma 3.7](https://arxiv.org/abs/2612.02396) and discusses Theorems 6.6 and 6.8 of their [field manuscript](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf).
 
-Luo 与 Tian 在第 16 页和参考文献 49 预告了对高维剩余逸度的处理。A02 沿用该思路，标明与其前文式（34）、（47）的关系，并注明 Li、Li、Qi 和 Sun 第 2.4 节及引理 3.7 中的线性化步骤和外场稿定理 6.6、6.8 的适用范围。
+Luo 与 Tian 在[第二篇论文](https://arxiv.org/abs/2611.08033v1)的第 16 页和参考文献 49 中预告了对高维剩余逸度的处理。A02 沿用该思路，说明如何推广该文的式（34）和式（47），并注明 Li、Li、Qi 和 Sun 第 2.4 节及引理 3.7 中的线性化步骤和外场稿定理 6.6、6.8 的适用范围。
 
 ## A01
 
