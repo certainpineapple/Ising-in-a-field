@@ -1,0 +1,76 @@
+\section{\bi{Fixed measures and the number of angles}{固定测度和角变量的个数}}\label{sec:angles}
+\bi{In the remainder of the paper let $x=(\lambda,H)$ and $n=k+1$ as in Theorem~\ref{joint}. The variables range over an open set with $A\lambda>0$ and $H\ne0$. Our statements about formulas on open sets do not exclude identities at a fixed parameter value or along a prescribed curve.}
+{以下记 $x=(\lambda,H)$，$n=k+1$，假设同定理 \ref{joint}。各变量在 $A\lambda>0$、$H\ne0$ 的开集内变化。关于开集上公式的结论不排除特定参数点或给定曲线上的恒等式。}
+
+\subsection{\bi{Counting independent derivatives}{独立导数的计数}}
+\bi{For a finite tuple $f$ of analytic germs at a common point put}
+{对同一点处有限个解析函数芽组成的向量 $f$，记}
+\[
+ T_N(f)=\operatorname{trdeg}_{\C}
+ \C\bigl(\partial^\alpha f_j:|\alpha|\le N,\ \text{\bi{all}{所有}}~j\bigr).
+\]
+\bi{The entries here are functions, with real analytic germs complexified. Write $\mathcal W_k$ for those germs, in any number of variables, with $T_N(f)=O((N+1)^k)$. This includes every analytic function of at most $k$ variables. It also includes functions of arbitrarily many variables whose partial derivatives together generate a field of finite transcendence degree over the constants. By Theorem~\ref{joint}, each fixed derivative of the pressure, including order zero, satisfies}
+{这里各项是函数，实解析芽先作复化。用 $\mathcal W_k$ 表示满足 $T_N(f)=O((N+1)^k)$ 的解析芽，变量个数不限。任意至多 $k$ 元的解析函数都在其中。若一个函数的所有偏导共同生成的域在常数域上具有有限超越次数，则无论变量有多少也属于此类。由定理 \ref{joint}，压强的每一个指定偏导（包括零阶）都满足}
+\begin{equation}\label{eq:jetcount}
+ T_N(\partial^\beta p)=\binom{N+n}{n}.
+\end{equation}
+\bi{Ostrowski used the corresponding count for two variables to exclude finite compositions of unary analytic and multivariate algebraic functions \cite[Section 3, before Theorem 4]{Ost}. Li, Li, Qi and Sun compare the sizes of fields of derivatives in \cite[Lemma 2.3]{Li0}. Their Theorem 2.1 already implies the analogous composition obstruction for the two couplings of their anisotropic zero-field model in its high-temperature domain.}
+{Ostrowski 对二元函数使用了相应计数，排除一元解析函数与多元代数函数的有限复合 \cite[Section 3, before Theorem 4]{Ost}。Li、Li、Qi 与 Sun 在 \cite[Lemma 2.3]{Li0} 中比较导数生成的域的大小。他们的定理 2.1 已蕴含各向异性零场模型高温域内关于两个耦合参数的相应复合表示限制。}
+
+\begin{lemma}\label{lem:jetops}
+\bi{The class $\mathcal W_k$ is closed under arithmetic wherever defined, partial differentiation, composition among its members and regular implicit solution of finite systems.}
+{$\mathcal W_k$ 对有定义的四则运算、偏导、类内复合及有限方程组的正则隐式求解封闭。}
+\end{lemma}
+\begin{proof}
+\bi{The bound adds for finite tuples. Differentiating once costs at most one extra order. Substitution does not increase the transcendence degree of a finite tuple of analytic germs. Indeed the generated algebra after substitution is a quotient of the original finitely generated algebra. This also works when the image is contained in a lower dimensional set. The chain rule now gives $T_N(g\circ h)\le T_N(g)+T_N(h)$. For $F(x,u(x))=0$ with invertible $F_u$, every positive-order derivative of $u$ through order $N$ is rational in the derivatives of $F$ through order $N$ evaluated on the graph. This follows inductively by solving with the same matrix $F_u$ at each order. Adding the finitely many entries of $u$ gives the bound.}
+{有限组函数的界可以相加。求一次导数至多多用一阶。有限个解析芽代入解析映射后，所得有限生成代数是原代数的商，因而超越次数不增。即使像包含在低维集合内也成立。链式法则给出 $T_N(g\circ h)\le T_N(g)+T_N(h)$。对 $F(x,u(x))=0$ 且 $F_u$ 可逆的情形，$u$ 从一阶至 $N$ 阶的所有导数均为 $F$ 至 $N$ 阶偏导在图像上取值的有理函数，因为每阶均可用同一矩阵 $F_u$ 递推求解。再计入 $u$ 的有限个分量即可。}
+\end{proof}
+
+\bi{Consequently $p$ and each $\partial^\beta p$ admit no local expression built in finitely many such steps from algebraic functions and analytic functions of at most $k$ variables. One can work on a regular branch of an algebraic function, or use that its derivatives are in a finite algebraic extension of the rational function field. In the isotropic model this allows even arbitrary analytic functions of a single argument as building blocks. The conclusion concerns analytic compositions, with no assertion for arbitrary continuous building blocks.}
+{因此，$p$ 及任一 $\partial^\beta p$ 均不能在局部由代数函数与至多 $k$ 元解析函数经上述有限步构成。对代数函数可取正则解析分支，或利用其导数均在有理函数域的有限代数扩张中。各向同性时，即使容许任意一元解析函数作为基本函数，仍有这一限制。这里讨论解析复合，对任意连续基本函数不作结论。}
+
+\subsection{\bi{A sharp bound for logarithmic integrals}{对数积分的最优界}}
+\bi{The distinction between fixed Haar measure and an arbitrary fixed measure matters. For the zero-field square lattice, Mahler measures provide familiar logarithmic integrals \cite[Section III, (14)--(17)]{Vis}. In a field, Luo and Tian \cite[Supplement S3]{LT1} and Li, Li, Qi and Sun \cite[Theorem 6.8]{LiH} exclude classes of torus formulas in their respective settings. The latter theorem allows arbitrarily many angles with Haar measure and analytic conditions on an algebraic kernel at fixed transcendental thermal weight. We allow a freely chosen fixed measure and impose a condition on the frequency support.}
+{此处须区分 Haar 测度和任意固定测度。零场正方格的 Mahler 测度给出了熟悉的对数积分 \cite[Section III, (14)--(17)]{Vis}。有场时，Luo 与 Tian \cite[Supplement S3]{LT1} 和 Li、Li、Qi 与 Sun \cite[Theorem 6.8]{LiH} 分别在各自条件下排除了一些环面积分。后一项定理固定超越热权重，使用 Haar 测度，允许任意有限个角，并对代数核设有解析条件。下面允许自由选择固定测度，对频率支集加以限制。}
+
+\bi{For $z_j=e^{\ii\theta_j}$ let a permitted integral be}
+{令 $z_j=e^{\ii\theta_j}$，考虑如下积分}
+\begin{equation}\label{eq:logtorus}
+ I(a)=\int_{\mathbb T^r}\log P(a,z)\dd\mu(z),\qquad
+ P(a,z)=\sum_{\ell\in F}a_\ell z^\ell,\qquad
+ h(F)=\operatorname{rank}_{\Z}\langle F-F\rangle .
+\end{equation}
+\bi{Here $F\subset\Z^r$ is finite and nonempty, $\mu$ is a finite positive measure independent of the parameters, and $P$ is real and strictly positive on its support. The coefficients can be described by real and imaginary parts. Each call may use a different fixed measure. The rank counts independent frequency differences.}
+{这里 $F\subset\Z^r$ 为非空有限集，$\mu$ 为与参数无关的有限正测度，$P$ 在其支集上取严格正实值。系数可用实部和虚部表示。每次积分允许各自选择固定测度。秩表示独立频率差的个数。}
+
+\begin{theorem}\label{thm:angles}
+\bi{Start with functions in $\mathcal W_k$ and allow the operations of Lemma~\ref{lem:jetops} and finitely many calls to \eqref{eq:logtorus}, with inputs constructed by the same rules. For any local representation of $\partial^\beta p$, at least one call must have $h(F)\ge n$. Conversely one integral with $r=h(F)=n$ and an additive constant suffice locally, with a strictly positive real analytic probability density relative to normalized Haar measure.}
+{从 $\mathcal W_k$ 中的函数出发，允许引理 \ref{lem:jetops} 的运算与有限次调用 \eqref{eq:logtorus}，输入按同一规则构造。要在局部表示 $\partial^\beta p$，至少一次积分须有 $h(F)\ge n$。反过来，局部只需一个满足 $r=h(F)=n$ 的积分加常数，其测度相对归一化 Haar 测度可有严格正的实解析概率密度。}
+\end{theorem}
+\begin{proof}
+\bi{Near each allowed coefficient vector one can vary the coefficients independently in a complex polydisc with $\operatorname{Re}P>0$ on the support, by compactness. Differentiation under the integral is valid. On putting all positive-order derivatives through order $N$ over $P^N$, the numerator frequencies lie in the $N$-fold sumset $NF$. Fix $\ell_0\in F$. In a lattice basis of $\langle F-F\rangle$, each coordinate of $NF-N\ell_0$ is $O(N)$. Thus the derivatives are rational in the coefficients and at most $O((N+1)^{h(F)})$ moments}
+{由紧性，每个允许的系数向量都有一个复多圆盘邻域，在其中可独立改变各系数且保持支集上 $\operatorname{Re}P>0$，可在积分号内求导。将一至 $N$ 阶偏导通分到 $P^N$，分子频率落在 $N$ 重和集 $NF$ 中。固定 $\ell_0\in F$，在 $\langle F-F\rangle$ 的格基下，$NF-N\ell_0$ 的每个坐标均为 $O(N)$。故各导数可写成系数与至多 $O((N+1)^{h(F)})$ 个如下矩的有理函数}
+\[
+ \int z^v P(a,z)^{-N}\dd\mu(z),\qquad v\in NF.
+\]
+\bi{Counting also $I$ itself and restricting to real inputs gives $I\in\mathcal W_k$ if $h(F)\le k$. Lemma~\ref{lem:jetops} and \eqref{eq:jetcount} give the lower bound.}
+{计入 $I$ 本身，再限制到实输入，若 $h(F)\le k$ 则 $I\in\mathcal W_k$。由引理 \ref{lem:jetops} 与式 \eqref{eq:jetcount} 得下界。}
+
+\bi{For the converse, translate the centre to zero and take any real analytic germ $f(x)=f(0)+\sum_{\alpha\ne0}c_\alpha x^\alpha$ in $n$ variables. For $m=|\alpha|$ choose}
+{为证反向结论，将中心移到原点，取任意 $n$ 元实解析芽 $f(x)=f(0)+\sum_{\alpha\ne0}c_\alpha x^\alpha$。对 $m=|\alpha|$ 令}
+\[
+ b_\alpha=-\frac{m c_\alpha}{2L^m\binom{m}{\alpha}},\qquad
+ \rho(\theta)=1+2\sum_{\alpha\ne0}b_\alpha\cos(\alpha\cdot\theta).
+\]
+\bi{For large $L$ the coefficients decay exponentially and $2\sum|b_\alpha|<1$. Thus $\rho$ is real analytic, positive and of mean one. For $L\sum|x_i|<1$,}
+{取充分大的 $L$，系数指数衰减且 $2\sum|b_\alpha|<1$，故 $\rho$ 实解析、严格为正且均值为一。当 $L\sum|x_i|<1$ 时有}
+\begin{equation}\label{eq:logupper}
+ f(x)=f(0)+\int_{\mathbb T^n}\log\left|1-L\sum_{j=1}^n x_jz_j\right|^2
+                  \rho(\theta)\,\frac{\mathrm d^n\theta}{(2\pi)^n}.
+\end{equation}
+\bi{Indeed the logarithm is twice the real part of its holomorphic expansion. The coefficient of $x^\alpha$ after integration is $-2L^m\binom{m}{\alpha} b_\alpha/m$. The squared modulus has frequencies including $0$ and all $\pm e_j$ in its family, giving rank $n$.}
+{因为对数是相应全纯对数展开实部的两倍，积分后的 $x^\alpha$ 系数即为 $-2L^m\binom{m}{\alpha} b_\alpha/m$。平方模核的频率族包含 $0$ 与所有 $\pm e_j$，秩为 $n$。}
+\end{proof}
+
+\bi{The kernel in \eqref{eq:logupper} is related to logarithmic Fantappi\`e transforms \cite[Section 1.1]{Doub}. The density encodes all Taylor coefficients of the answer. The construction clarifies the scope of the lower bound and gives no independent way to calculate these coefficients. In particular, the result places no lower bound on the number of integration variables if arbitrary measurable changes of spectral coordinates are allowed.}
+{式 \eqref{eq:logupper} 的核与对数型 Fantappi\`e 变换相关 \cite[Section 1.1]{Doub}。密度编码了答案的全部 Taylor 系数。这项构造说明了下界的适用范围，未给出独立计算这些系数的办法。特别地，若允许对谱坐标作任意可测变换，该结论不给出积分变量个数的下界。}

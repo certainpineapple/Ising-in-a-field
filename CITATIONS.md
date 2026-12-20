@@ -1,8 +1,8 @@
 # Sources and scope · 文献与结论范围
 
-The notes below identify a few inputs and the question addressed in each paper. The links use local bibliography keys. The [full index](catalogue/references.tsv) locates 244 entries across 24 papers, including repeated sources, at their definitions and uses in the TeX files. B07 also cites an unpublished project note. For precise hypotheses and proof dependencies see the manuscripts.
+The notes below identify a few inputs and the question addressed in each paper. The links use local bibliography keys. The [full index](catalogue/references.tsv) locates 255 entries across 24 papers, including repeated sources, at their definitions and uses in the TeX files. B07 also cites an unpublished project note. For precise hypotheses and proof dependencies see the manuscripts.
 
-下列短注列出各篇的主要文献和讨论范围，链接名沿用各篇的引文键。[完整索引](catalogue/references.tsv)给出 24 篇中 244 条书目及正文引用的源码位置，同一文献在不同论文中分别计数。B07 含一条未发表的项目笔记。完整假设和证明所依赖的结果见各篇正文。
+下列短注列出各篇的主要文献和讨论范围，链接名沿用各篇的引文键。[完整索引](catalogue/references.tsv)给出 24 篇中 255 条书目及正文引用的源码位置，同一文献在不同论文中分别计数。B07 含一条未发表的项目笔记。完整假设和证明所依赖的结果见各篇正文。
 
 ## Two points of attribution · 两处文献说明
 
@@ -26,13 +26,19 @@ Earlier work gives the high-field moments and a one-sided estimate. A01 uses the
 
 ## A02
 
-[Mixed derivatives and differential transcendence](output/pdf/algebra-en.pdf) · [混合偏导与微分超越性](output/pdf/algebra-zh.pdf) · [TeX](papers/algebra/main.tex)
+[Mixed derivatives and spectral representations](output/pdf/algebra-en.pdf) · [混合偏导与谱表示](output/pdf/algebra-zh.pdf) · [TeX](papers/algebra/main.tex)
 
 The fixed-field argument follows the higher-dimensional approach announced by Luo and Tian. Li, Li, Qi and Sun treat differential transcendence in the field at a transcendental thermal weight. A02 also studies mixed derivatives and the common coupling scale at fixed nonzero dimensionless field in three dimensions, with positive rational coupling ratios. It makes no priority claim for the approach or overlapping results.
 
 固定场部分沿用 Luo 与 Tian 预告的高维思路。Li、Li、Qi 和 Sun 已研究热权重为超越数时关于外场的微分超越性。A02 还讨论混合偏导，以及三维中固定非零无量纲外场、各方向耦合比为正有理数时对公共耦合尺度的微分超越性。对这一路线和可能重合的结论均不主张优先权。
 
+Moussa gives the classical moment and Stieltjes formulas on pp. 314–315. A02 asks how many reference measures are needed to recover the Lee–Yang measure and a finite list of coupling derivatives by a specified linear procedure. It also studies the rank of the frequencies in logarithmic integrals and the limits of fitting field responses with a fixed definable family.
+
+Moussa 在原刊第 314–315 页给出经典的矩表示和 Stieltjes 表示。A02 考察在指定的线性重建规则下，恢复 Lee–Yang 测度及其有限阶耦合导数至少需要几个基准测度。另讨论对数积分中的频率秩和用固定可定义族拟合外场响应的限制。
+
 [LT1](https://arxiv.org/abs/2610.20569v1) · [LT2](https://arxiv.org/abs/2611.08033v1) · [LT2 (2)](https://arxiv.org/pdf/2611.08033v1#page=16) · [Li0](https://arxiv.org/abs/2612.02396) · [LiH](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf) · [Mixed](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/mixed-en.pdf) · [Tu](https://arxiv.org/abs/2611.37518)
+
+[Ost](https://arxiv.org/abs/2211.02088) · [Vis](https://doi.org/10.1103/PhysRevE.95.062138) · [Doub](https://doi.org/10.1017/S0004972710000031) · [Moussa](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=7) · [vdD](https://doi.org/10.2307/2274572) · [EK](https://arxiv.org/abs/2002.07739) · [Rand](https://arxiv.org/abs/1303.4419) · [Kaiser](https://doi.org/10.1007/s00208-024-02802-2) · [Speis](https://doi.org/10.1515/crll.1999.508.189) · [LS](https://arxiv.org/abs/math/0602196)
 
 ## A03
 
@@ -238,11 +244,11 @@ E22 uses Wu’s product formula and earlier exponential-sum approximation result
 
 [Two-matrix error at criticality](output/pdf/critical-matrix-en.pdf) · [临界压强的双矩阵误差](output/pdf/critical-matrix-zh.pdf) · [TeX](papers/critical-matrix/main.tex)
 
-E23 gives two power bounds for a particular ratio of operator norms in the critical variational problem. Their exponents differ. The estimates leave the predicted finite-entanglement exponent open.
+E23 gives two power bounds for a particular ratio of operator norms in the critical variational problem. Their exponents differ. The estimates leave the predicted finite-entanglement exponent open. For a cyclic cut, a binary matrix records the fermionic signs and gives a Schmidt rank bound for every choice of starting site.
 
-对临界变分问题中特定的算子范数商给出两侧幂律界。两端指数仍有差距，有限纠缠标度预言的指数尚未确定。
+对临界变分问题中特定的算子范数商给出两侧幂律界。两端指数仍有差距，有限纠缠标度预言的指数尚未确定。对环上的分割，用二元矩阵记录费米重排符号，给出适用于任意排序起点的 Schmidt 秩界。
 
-[base](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/matrices) · [poll](https://arxiv.org/abs/0812.2903) · [tnr](https://arxiv.org/abs/1412.0732) · [fc](https://arxiv.org/abs/1003.1110) · [fedele](https://arxiv.org/abs/1903.11572)
+[base](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/matrices) · [poll](https://arxiv.org/abs/0812.2903) · [tnr](https://arxiv.org/abs/1412.0732) · [cv](https://arxiv.org/abs/0907.3184) · [fc](https://arxiv.org/abs/1003.1110) · [fedele](https://arxiv.org/abs/1903.11572)
 
 ## E24
 

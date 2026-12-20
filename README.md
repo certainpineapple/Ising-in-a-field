@@ -19,7 +19,7 @@ These are working papers with proposed proofs for review. AI systems contributed
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
 | [A01](CITATIONS.md#a01) | [Bracketing the transition from one coefficient](output/pdf/interval-en.pdf) | [由单个系数多项式估计临界点](output/pdf/interval-zh.pdf) | [TeX](papers/interval/main.tex) · [Checks](checks/interval/) |
-| [A02](CITATIONS.md#a02) | [Mixed derivatives and differential transcendence](output/pdf/algebra-en.pdf) | [混合偏导与微分超越性](output/pdf/algebra-zh.pdf) | [TeX](papers/algebra/main.tex) · [Checks](checks/algebra/) |
+| [A02](CITATIONS.md#a02) | [Mixed derivatives and spectral representations](output/pdf/algebra-en.pdf) | [混合偏导与谱表示](output/pdf/algebra-zh.pdf) | [TeX](papers/algebra/main.tex) · [Checks](checks/algebra/) |
 | [A03](CITATIONS.md#a03) | [Winding rank and cyclic covers](output/pdf/covers-en.pdf) | [绕行秩与多素数覆盖](output/pdf/covers-zh.pdf) | [TeX](papers/covers/main.tex) · [Checks](checks/covers/) |
 | [A04](CITATIONS.md#a04) | [Rooted coefficients on rings of split graphs](output/pdf/rings-en.pdf) | [拆点环接后的逐点系数](output/pdf/rings-zh.pdf) | [TeX](papers/rings/main.tex) · [Checks](checks/rings/) |
 | [A05](CITATIONS.md#a05) | [Finite information in positive chain mixtures](output/pdf/chain-width-en.pdf) | [正链混合中的有限信息](output/pdf/chain-width-zh.pdf) | [TeX](papers/chain-width/main.tex) |

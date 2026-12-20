@@ -4,7 +4,7 @@
 \newcommand{\diag}{\operatorname{diag}}
 \title{\bi{Polynomial bounds on a matrix variational error for the critical square-lattice Ising pressure}{正方晶格临界 Ising 压强的矩阵变分误差的双侧幂律界}}
 \author{}
-\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的候选稿，2026年12月21日}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -116,8 +116,17 @@
 \end{proof}
 
 \section{\bi{One interval and many cuts}{单区间与多切口}}
-\bi{For a subset $I$ of sites, move its fermionic modes to the front in their original order, preserving the complementary order too. This unitary reordering permutes occupation bits and multiplies by $-1$ per inverted pair of occupied bits, as follows by commuting the creation operators $(a_j-\ii b_j)/2$ on the all-up vacuum. For a prefix no sign occurs. For $m$ alternating intervals and $m$ gaps the sign depends only on the $2m$ individual parities. Hence a spin vector of Schmidt rank $r$ across this division has rank at most $2^{2m}r$ after reordering, by splitting into these parity sectors. This distinction matters for disjoint spin intervals \cite{fc}.}
-{给定格点集 $I$，把其中的费米模按原序移到最前，其余模也保持原序。此酉变换排列占据位，每对同时占据且次序逆转的位产生一个负号，可由全上真空上的产生算符 $(a_j-\ii b_j)/2$ 交换得出。前缀没有符号。交替排列的 $m$ 个区间和 $m$ 个间隙下，符号仅依赖这 $2m$ 段各自的宇称。逐个投影到这些宇称组合可见，原自旋向量对此二分的 Schmidt 秩若为 $r$，重排后至多为 $2^{2m}r$。对分离的自旋区间，此处的区别很重要 \cite{fc}。}
+\bi{For a subset $I$ of sites, move its fermionic modes to the front, retaining the original order within $I$ and $I^c$. Commuting the creation operators $(a_j-\ii b_j)/2$ on the all-up vacuum gives one minus sign per inverted pair of occupied modes \cite[Section III.B]{cv}. See also \cite{fc} for disjoint spin intervals. Write $x_i,y_j$ for the occupation bits on $I,I^c$, respectively. In the fixed linear order the sign is}
+{给定格点集 $I$，把其中的费米模移到最前，分别保持 $I$ 与 $I^c$ 内的原有次序。在全上真空上交换产生算符 $(a_j-\ii b_j)/2$，每一对同时占据且次序逆转的模产生一个负号 \cite[Section III.B]{cv}。不相邻自旋区间的背景参见 \cite{fc}。分别记两侧的占据位为 $x_i,y_j$。对固定线性顺序，符号为}
+\[
+ S(x,y)=(-1)^{x^\top B y},\qquad
+ B_{ij}=\mathbf 1_{\{j<i\}},\quad i\in I,\ j\in I^c .
+\]
+\bi{For a prefix $B=0$. For $m$ cyclic intervals alternating with $m$ gaps, the $2m$ arc parities determine the sign if the linear order starts at an arc boundary. An interior cut may split an arc into two runs whose parities must be distinguished. In the order $0,1,2,3$ take $I=\{0,3\}$. The occupied sets $\{0,1\}$ and $\{3,1\}$ have the same two arc parities and signs $+1$ and $-1$, respectively.}
+{前缀情形有 $B=0$。若环上 $m$ 个区间与 $m$ 个间隙交替，且线性排序从弧边界开始，则 $2m$ 段弧各自的占据奇偶性确定符号。若从弧内切开，可能需要分别记录该弧两段的奇偶性。例如在顺序 $0,1,2,3$ 下取 $I=\{0,3\}$，占据集 $\{0,1\}$ 与 $\{3,1\}$ 在两弧上的奇偶性相同，符号却分别为 $+1$ 与 $-1$。}
+
+\bi{For any origin, rows of $B$ agree within a linear run of $I$, and columns agree within a linear run of $I^c$. At most one side is split, so one side has just $m$ runs. Thus $b=\operatorname{rank}_{\mathbb F_2} B\le m$. The rows of $S$ are sign characters on the complementary bits indexed by $B^\top x$. Distinct characters are orthogonal, giving real matrix rank $2^b$. Reordering multiplies the spin coefficient matrix entrywise by $S$. Expanding both matrices into rank-one terms proves that Schmidt rank $r$ becomes at most $2^b r\le 2^m r$ for every origin.}
+{任意起点下，$I$ 的同一线性连续段对应 $B$ 的相同行，$I^c$ 的同一线性连续段对应相同列。至多一侧有弧被切开，故至少一侧只有 $m$ 段。因此 $b=\operatorname{rank}_{\mathbb F_2} B\le m$。符号矩阵 $S$ 的行是由 $B^\top x$ 标记的互补侧占据位上的字符。不同字符正交，故 $S$ 的实矩阵秩为 $2^b$。重排使自旋系数矩阵与 $S$ 逐项相乘。将两矩阵分别分解为秩一项之和可知，对任意起点，原 Schmidt 秩 $r$ 重排后至多为 $2^b r\le 2^m r$。}
 
 \bi{Let $S_\alpha(I)=(1-\alpha)^{-1}\log\sum_j p_j^\alpha$ for the squared Schmidt coefficients $p_j$ of the reordered $w_L$, with fixed $\alpha>0$, $\alpha\ne1$.}
 {记重排后 $w_L$ 的 Schmidt 系数平方为 $p_j$，令 $S_\alpha(I)=(1-\alpha)^{-1}\log\sum_j p_j^\alpha$，固定 $\alpha>0$，$\alpha\ne1$。}
@@ -161,8 +170,11 @@
 \bi{On rows $a\le i<2a$ for dyadic $a$, expand the kernel at $i=3a/2$ in $d$ geometric series terms. The error is bounded entrywise by $2^{-d}H_n$ and the rank is at most $d$ per block. Entrywise domination by a nonnegative kernel bounds the operator norm as well, proving \eqref{tail}. By polynomial approximation of $f(s)/s$ on a common bounded spectral interval, \eqref{moments} holds with $s^\ell$ replaced on both sides by any continuous $f$ vanishing near zero. In particular the corresponding normalized counts above every positive threshold converge, since the limiting measure has no atoms there.}
 {对二进尺度 $a$ 的行块 $a\le i<2a$，以 $i=3a/2$ 为中心取几何级数前 $d$ 项。误差逐元受 $2^{-d}H_n$ 控制，每块秩至多 $d$。非负核的逐元控制也给出算子范数控制，即得式 \eqref{tail}。在共同的有界谱区间上用多项式逼近 $f(s)/s$，可将式 \eqref{moments} 两侧的 $s^\ell$ 换成任意零点附近消失的连续函数 $f$。特别地，任意正阈值以上的归一化计数都收敛，因为极限测度在正半轴没有原子。}
 
-\bi{\emph{Separating the corners.} For a prefix write $n$ for the length of the shorter arc, using the complement if needed (the pure-state entropies agree). Empty cuts are trivial. For alternating arcs write $n=L/(2m)$. Up to separate row and column permutations and signs, $C$ is a direct sum of two, respectively $2m$, copies of $H_{\lfloor n/2\rfloor}$ padded with zeros, plus a remainder $R$ satisfying for every positive integer $N$}
-{\emph{分离各角。} 前缀情形取较短弧长为 $n$，必要时换成补集（纯态两侧熵相同），空切口无需考虑。交替弧情形取 $n=L/(2m)$。在行列分别置换及调整符号后，$C$ 是两份或 $2m$ 份 $H_{\lfloor n/2\rfloor}$ 的直和补零，再加余项 $R$。对任意正整数 $N$ 有}
+\bi{\emph{Rotating the arcs.} The singular values are unchanged by a simultaneous cyclic translation of the partition. Indeed the antiperiodic shift $U e_j=e_{j+1}$ for $0\le j<L-1$, $U e_{L-1}=-e_0$, is diagonal in the Fourier basis of \eqref{symbol}. Hence $U O U^\top=O$. A translation changes each restricted matrix only by signed row and column permutations. The entropy formula above therefore allows us to put an arc boundary at the origin before estimating $C$, independently of the Schmidt rank bound for a general spin vector.}
+{\emph{弧的循环平移。} 同时循环平移整个分割不改变奇异值。事实上，反周期移位 $U e_j=e_{j+1}$（$0\le j<L-1$），$U e_{L-1}=-e_0$，在式 \eqref{symbol} 的 Fourier 基中对角化，故 $U O U^\top=O$。平移后的各限制矩阵只相差行列的带符号置换。因此由上面的熵公式，估计 $C$ 前可把弧边界移到起点。这一步独立于一般自旋向量的 Schmidt 秩界。}
+
+\bi{\emph{Separating the corners.} For a prefix write $n$ for the length of the shorter arc, using the complement if needed. Indeed $O_{I,I^c}$ and $O_{I^c,I}$ have the same nonzero singular values. With $A=O_{I,I}$ the relevant Gram matrices are $\mathrm{Id}-AA^\top$ and $\mathrm{Id}-A^\top A$, and $h_\alpha(0)=0$. Empty cuts are trivial. For alternating arcs write $n=L/(2m)$. Up to separate row and column permutations and signs, $C$ is a direct sum of two, respectively $2m$, copies of $H_{\lfloor n/2\rfloor}$ padded with zeros, plus a remainder $R$ satisfying for every positive integer $N$}
+{\emph{分离各角。} 前缀情形取较短弧长为 $n$，必要时换成补集。事实上，$O_{I,I^c}$ 与 $O_{I^c,I}$ 的非零奇异值相同。记 $A=O_{I,I}$，对应的 Gram 矩阵分别为 $\mathrm{Id}-AA^\top$ 与 $\mathrm{Id}-A^\top A$，且 $h_\alpha(0)=0$。空切口无需考虑。交替弧情形取 $n=L/(2m)$。在行列分别置换及调整符号后，$C$ 是两份或 $2m$ 份 $H_{\lfloor n/2\rfloor}$ 的直和补零，再加余项 $R$。对任意正整数 $N$ 有}
 \begin{equation}\label{rem}
  s_j(R)\le C_{N,m} j^{-N}.
 \end{equation}
@@ -231,12 +243,12 @@
 \bi{Fix $b>12$. Choose $\alpha>1$ sufficiently close to one that $bc_\alpha>2$. For a fixed integer $m$ to be chosen, take $L$ the least multiple of $2m$ at least $D^b$. Suppose $\delta_D\le\pi/(48L^2)$. Then for large $D$, \eqref{gap} gives $L\delta_D+f_L\le\pi/(8L)$ and $\Delta_L\ge\pi/(5L)$. Taking $j=\lceil24L\log D\rceil$ in \eqref{overlap} gives a lower bound $D^{-11}$, since $3\pi<11<24\pi/5-2$.}
 {固定 $b>12$。取充分接近一的 $\alpha>1$，使得 $bc_\alpha>2$。对待选的固定整数 $m$，取不小于 $D^b$ 的最小 $2m$ 倍数为 $L$。设 $\delta_D\le\pi/(48L^2)$。当 $D$ 足够大，由式 \eqref{gap} 有 $L\delta_D+f_L\le\pi/(8L)$ 和 $\Delta_L\ge\pi/(5L)$。在式 \eqref{overlap} 中取 $j=\lceil24L\log D\rceil$ 即得下界 $D^{-11}$，因为 $3\pi<11<24\pi/5-2$。}
 
-\bi{Across the alternating partition of Proposition~\ref{entropy}, cutting the trace of $\psi$ costs $2m$ indices of dimension $D$. Local rotations preserve this rank bound, and fermionic reordering gives rank at most $(2D)^{2m}$. Reorder both vectors so the overlap is unchanged. For any rank $r$ vector of norm at most $D$, the squared overlap is at most $D^2\sum_{j\le r}p_j$ for the decreasing squared Schmidt coefficients of the target, by projection onto the left Schmidt space of the trial. H\"older's inequality thus gives}
-{在命题 \ref{entropy} 的交替分割下，切断 $\psi$ 的迹需要固定 $2m$ 个 $D$ 维指标。逐点旋转保留秩界，费米重排后的秩至多 $(2D)^{2m}$。同时重排两个向量不改变重叠。对任意范数至多为 $D$、秩为 $r$ 的向量，投影到试探向量左侧 Schmidt 空间可知，重叠平方至多为 $D^2\sum_{j\le r}p_j$，其中目标态的 Schmidt 系数平方按降序排列。故由 H\"older 不等式得}
+\bi{Across the alternating partition of Proposition~\ref{entropy}, cutting the trace of $\psi$ costs $2m$ indices of dimension $D$. Local rotations preserve this rank bound, and fermionic reordering gives rank at most $2^m D^{2m}$. Reorder both vectors so the overlap is unchanged. For any rank $r$ vector of norm at most $D$, the squared overlap is at most $D^2\sum_{j\le r}p_j$ for the decreasing squared Schmidt coefficients of the target, by projection onto the left Schmidt space of the trial. H\"older's inequality thus gives}
+{在命题 \ref{entropy} 的交替分割下，切断 $\psi$ 的迹需要固定 $2m$ 个 $D$ 维指标。逐点旋转保留秩界，费米重排后的秩至多 $2^m D^{2m}$。同时重排两个向量不改变重叠。对任意范数至多为 $D$、秩为 $r$ 的向量，投影到试探向量左侧 Schmidt 空间可知，重叠平方至多为 $D^2\sum_{j\le r}p_j$，其中目标态的 Schmidt 系数平方按降序排列。故由 H\"older 不等式得}
 \[
  |\langle w_L,\psi\rangle|^2
  \le D^2\exp\left(\frac{\alpha-1}{\alpha}
-   [2m\log(2D)-S_\alpha(I)]\right)
+   [2m\log D+m\log 2-S_\alpha(I)]\right)
  = D^{2-m(\alpha-1)(bc_\alpha-2)/\alpha+o(1)}.
 \]
 \bi{Choose $m$ so the limiting exponent is less than $-11$. This contradiction gives $\delta_D>\pi/(48L^2)$ eventually. Sending $b$ down to $12$ gives the upper limit in Theorem~\ref{main}. Monotonicity by zero padding gives strict positivity for every $D$.}
@@ -309,6 +321,9 @@
 \bibitem{loop} K. Homma, T. Okubo and N. Kawashima, \href{https://arxiv.org/abs/2306.17479}{Nuclear norm regularized loop optimization for tensor network}, arXiv:2306.17479.
 \bibitem{ihu} N. Sh. Izmailian and C.-K. Hu,
 \href{https://arxiv.org/abs/cond-mat/0009102}{Exact Universal Amplitude Ratios for Two-Dimensional Ising Models and a Quantum Spin Chain}, Phys. Rev. Lett. \textbf{86}, 5160 (2001).
+\bibitem{cv} P. Corboz and G. Vidal,
+Fermionic multi-scale entanglement renormalization ansatz,
+\href{https://arxiv.org/abs/0907.3184}{Phys. Rev. B 80 (2009), 165129}.
 \bibitem{fc} M. Fagotti and P. Calabrese,
 \href{https://arxiv.org/abs/1003.1110}{Entanglement entropy of two disjoint blocks in XY chains}, J. Stat. Mech. (2010) P04016.
 \bibitem{fedele} E. Fedele, \href{https://arxiv.org/abs/1903.11572}{The spectral density of Hankel operators with piecewise continuous symbols}, arXiv:1903.11572.

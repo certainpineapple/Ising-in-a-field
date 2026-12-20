@@ -1,6 +1,6 @@
 专题	稿号	中文短题	英文短题	导读	英文导读
 A	interval	由单个系数多项式估计临界点	Bracketing the transition from one coefficient	各维数下，阶数增加能把区间缩短多少？	How quickly does a certified temperature interval shrink with the order?
-A	algebra	混合偏导与微分超越性	Mixed derivatives and differential transcendence	Luo 与 Tian 的液滴方法如何用于三维固定场？	How does the droplet method of Luo and Tian apply at fixed field in three dimensions?
+A	algebra	混合偏导与谱表示	Mixed derivatives and spectral representations	重建 Lee–Yang 测度及其耦合导数，最少需要几个基准测度？	How many reference measures recover the Lee–Yang measure and its coupling derivatives?
 A	covers	绕行秩与多素数覆盖	Winding rank and cyclic covers	组合小覆盖怎样消掉越过周期边界的图？	How many series coefficients can a family of small covers recover?
 A	rings	拆点环接后的逐点系数	Rooted coefficients on rings of split graphs	增加一份图，哪个格点在哪一阶最先改变？	At which order can a marked site detect a longer ring?
 A	chain-width	正链混合中的有限信息	Finite information in positive chain mixtures	给定有限个强场系数后，磁化还可变化多少？	How much uncertainty remains after matching the first coefficients?

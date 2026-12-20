@@ -19,20 +19,20 @@ python -B -X utf8 tools/run_checks.py
 
 - [references.py](tools/references.py) checks citation keys against bibliography entries and their locations in [references.tsv](catalogue/references.tsv). Running it without `--check` rewrites the index. Links are extracted from the TeX files. The tool does not query external sites.
 - [verify.py](tools/verify.py) compares each article with the text in its volume and checks guide targets, article links, the credit line and the blank PDF author fields.
-- [run_checks.py](tools/run_checks.py) runs 28 scripts on copies in `tmp/`. It regenerates five JSON files and compares the parsed values against the checked-in data. Individual outputs and exit codes go to `logs/checks.json`.
+- [run_checks.py](tools/run_checks.py) runs 29 scripts on copies in `tmp/`. It regenerates five JSON files and compares the parsed values against the checked-in data. Individual outputs and exit codes go to `logs/checks.json`.
 
-引文脚本按篇核对引文键、书目和源码位置。省略 `--check` 会重新生成索引。工具只核对链接在文档中的对应关系，外部网页的可用性需另查。文档核查脚本逐页比对合订本与单篇正文，检查导读目标、文献链接、贡献句和作者字段。复算脚本在 `tmp/` 的副本中运行 28 个程序，重新生成五份 JSON，并逐项比较解析后的数据。各程序输出和退出码记录在 `logs/checks.json`。
+引文脚本按篇核对引文键、书目和源码位置。省略 `--check` 会重新生成索引。工具只核对链接在文档中的对应关系，外部网页的可用性需另查。文档核查脚本逐页比对合订本与单篇正文，检查导读目标、文献链接、贡献句和作者字段。复算脚本在 `tmp/` 的副本中运行 29 个程序，重新生成五份 JSON，并逐项比较解析后的数据。各程序输出和退出码记录在 `logs/checks.json`。
 
 ## Scope of the calculations · 计算范围
 
 | Papers | Selected checks | 复算内容 |
 | --- | --- | --- |
 | [A01](checks/interval/) | Coefficient rows, displayed bounds and finite graph identities | 系数行、表中界值及有限图恒等式 |
-| [A02](checks/algebra/) · [A03](checks/covers/) · [A04](checks/rings/) | Box counts, cover interpolation and rooted increments | 长方体计数、覆盖插值和逐点增量 |
+| [A02](checks/algebra/) · [A03](checks/covers/) · [A04](checks/rings/) | Box counts, Fourier reconstruction, spectral moments, derivative counts, cover interpolation and rooted increments | 长方体计数、Fourier 重建、谱矩、导数计数、覆盖插值和逐点增量 |
 | [A06](checks/recurrence/) · [B08](checks/critical/) · [B09](checks/jump/) | Product cuts, carpet geometry and embeddings | 乘积图割边、地毯几何和嵌入 |
 | [C12](checks/agler/) · [C13](checks/trees/) · [C14](checks/slopes/) | Finite responses, chain cumulants and directional coefficients | 有限图响应、链累积量和方向系数 |
 | [C15](checks/layer-edge/) · [C16](checks/shear/) · [D18](checks/droplet/) | Transfer derivatives, short periods and moment identities | 转移矩阵导数、短周期及矩恒等式 |
-| [E20](checks/grid/) · [E21](checks/layer-spectrum/) · [E23](checks/critical-matrix/) | Window ranks, layer correlations and finite matrix tests | 窗口秩、层关联和有限矩阵检验 |
+| [E20](checks/grid/) · [E21](checks/layer-spectrum/) · [E23](checks/critical-matrix/) | Window ranks, layer correlations, fermionic signs and finite Schmidt spectra | 窗口秩、层关联、费米重排符号及有限系统的 Schmidt 谱 |
 | [fixed](checks/fixed/) · [hankel](checks/hankel/) | Supplementary tests on digit patterns and earlier Hankel tables | 数字规则图案与早期 Hankel 数据的补充核查 |
 
 Some programs check exact identities. Others report floating-point comparisons on small systems. The supplementary programs concern earlier calculations and do not add papers to this edition. Their presence implies no change in the [status of the earlier manuscripts](ARCHIVE.md).

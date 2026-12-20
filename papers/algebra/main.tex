@@ -1,4 +1,4 @@
-\newcommand{\shortTitle}{\bi{Ising droplets and differential transcendence}{Ising 液滴与微分超越性}}
+\newcommand{\shortTitle}{\bi{Mixed derivatives and spectral representations}{混合偏导与谱表示}}
 \input{preamble}
 \newcommand{\NN}{\mathbb N}
 \newcommand{\QQ}{\mathbb Q}
@@ -6,15 +6,14 @@
 \newcommand{\yv}{\mathbf Y}
 \newcommand{\kv}{\mathbf K}
 \newcommand{\eps}{\varepsilon}
-\title{\bi{Near-extremal Ising droplets, independent mixed derivatives and differential transcendence in three dimensions}{近极值 Ising 液滴、混合偏导的代数独立性\\与三维微分超越性}}
+\title{\bi{Mixed derivatives and spectral representations of the Ising pressure in a magnetic field}{有场 Ising 压强的混合偏导与谱表示}}
 \author{}
-\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\date{\bi{Revised candidate proof for review, 21 December 2026}{供复核的修订稿，2026年12月21日}}
 \begin{document}
 \maketitle
 \begin{abstract}
-\bi{We study mixed derivatives of the Ising pressure on $\Z^d$, $d\ge2$, in a nonzero uniform field. For a real linear family of couplings containing a strictly positive point, we give an argument for algebraic independence in the field and the independent coupling parameters. The fixed-field question requires a separate argument. We follow the approach proposed by Luo and Tian for the remaining algebraic-integer fugacities in higher dimensions. We count droplets close to a box and bound the contributions of all volume deficits. In three dimensions the resulting estimates yield differential transcendence in the common coupling scale for positive rational coupling ratios at each fixed nonzero dimensionless field. This applies separately to the pressure and to each of its field derivatives. We also discuss several models at a common temperature under explicit nonresonance assumptions.}
-{本文研究 $\Z^d$（$d\ge2$）上非零均匀场中 Ising 压强的混合偏导。对含有严格正点的实线性耦合族，我们给出外场与独立耦合参数的混合偏导代数独立性论证。固定外场后需要另作分析。对于高维尚余的代数整数逸度，我们沿用 Luo 与 Tian 提出的研究思路，计数接近长方体的液滴，并估计各个体积亏量的贡献。三维中，若各方向耦合比为正有理数，在每个固定的非零无量纲外场下，所得估计给出压强及其各阶场导数分别关于公共耦合尺度的微分超越性。文中还讨论了满足给定非共振条件的多个模型共用同一温度的情形。}
-
+\bi{We study the nearest-neighbour Ising pressure on $\Z^d$, $d\ge2$, with $k$ independent coupling parameters in a linear family and a nonzero uniform field. We give an argument for algebraic independence of all mixed derivatives. We use it to bound representations of the pressure and its responses. For logarithmic integrals with a fixed measure and finite Fourier support, the least possible maximum rank of the frequency differences is $k+1$ under the composition rules stated here. A local construction attains the bound by encoding the Taylor coefficients in the density. At a generic coupling point, linear reconstruction of the Lee--Yang measure and all its coupling derivatives through order $N$ by rational weights and spectral differentiation requires exactly $\binom{N+k}{k}$ reference probability measures. We also give a finite sampling obstruction for fixed definable families. Separately, following an approach proposed by Luo and Tian, we study differential transcendence at each fixed nonzero dimensionless field in three dimensions for positive rational coupling ratios.}
+{研究 $\Z^d$（$d\ge2$）上的最近邻 Ising 压强，耦合取自具有 $k$ 个独立参数的线性族，均匀外场非零。我们给出全部混合偏导代数独立性的论证，并据此限制压强及其响应的表示。在文中规定的复合规则下，对使用固定测度和有限 Fourier 支集的对数积分，所需最大频率差秩的最小值为 $k+1$。局部构造将 Taylor 系数编码进密度，达到此界。在一般位置的耦合点，若通过有理权重和谱变量微分线性重建 Lee--Yang 测度及其至 $N$ 阶的全部耦合导数，则恰需 $\binom{N+k}{k}$ 个基准概率测度。另给出固定可定义模型族的有限测点限制。对于三维正有理耦合比下每个固定非零无量纲场的微分超越性问题，我们沿用 Luo 与 Tian 提出的思路另作研究。}
 \end{abstract}
 \tableofcontents
 
@@ -42,6 +41,9 @@
 \end{theorem}
 \bi{Thus a polynomial in finitely many distinct derivatives, including order zero, can vanish identically only if its coefficients vanish as functions. The coefficient field accounts for any identities between the $Y_i$. Taking $A=I$ gives independent directional couplings. Taking one column gives the derivatives along an arbitrary positive ray and in the field. Restricting all ambient derivatives afterwards to equal couplings would retain permutation identities.}
 {因此，含有限个不同导数（包括零阶）的多项式恒等于零，只能是它的系数作为函数全部为零。系数域已计入 $Y_i$ 之间可能存在的恒等式。取 $A=I$ 得各方向独立耦合的情形。只取一列则为沿任意正射线及外场的导数。若先求全部环境偏导再限制到等耦合，仍会有置换恒等式。}
+
+\bi{Three consequences concern possible forms of a solution. First, Section~\ref{sec:angles} excludes finite compositions of algebraic functions and arbitrary analytic functions of at most $k$ arguments. In the isotropic case, logarithms of finite trigonometric polynomials averaged against fixed measures need at least two independent angular frequencies in one term, and two suffice locally under the rules of Theorem~\ref{thm:angles}. Second, the classical Lee--Yang integral has a coupling-dependent measure. Section~\ref{sec:spectra} counts the measures needed to recover its derivatives in the linear scheme \eqref{eq:recover}. Third, Section~\ref{sec:models} treats implicit formulas and finite-dimensional optimization. A fixed definable family with $m$ parameters has a positive error on almost every sample of $m+1$ fields at a generic coupling, even for a single response. The error is family dependent. These results leave open representations outside the specified classes.}
+{以下三个推论方向涉及解的形式。首先，第 \ref{sec:angles} 节排除代数函数与任意至多 $k$ 元解析函数的有限复合。在等耦合情形，若把有限三角多项式的对数对固定测度取平均，则至少一项须有两个独立角频率。按定理 \ref{thm:angles} 的规则，两个局部足够。其次，经典 Lee--Yang 积分使用随耦合变化的测度。第 \ref{sec:spectra} 节在式 \eqref{eq:recover} 的线性方案下计数恢复其导数所需的测度。最后，第 \ref{sec:models} 节处理隐式公式与有限维优化。固定一个有 $m$ 个参数的可定义族，在一般位置的耦合点，即使只拟合一个响应，几乎任取 $m+1$ 个外场也会留下正误差。误差依赖所选模型族。这些结果未排除指定类别以外的表示。}
 
 \bi{We next fix the field. This is the setting of Luo and Tian \cite{LT1,LT2}. The argument below follows their proposed extension to near-cube droplets \cite[p.~16]{LT2}.}
 {下面固定外场，考察 Luo 与 Tian \cite{LT1,LT2} 研究的问题。论证沿用他们提出的近立方液滴推广思路 \cite[第 16 页]{LT2}。}
@@ -469,6 +471,13 @@
 \bi{At an algebraic field fugacity the minors argument no longer applies. Theorem~\ref{fixed} supplies a different conclusion there.}
 {在代数场逸度处子式论证不再适用，定理 \ref{fixed} 在该处提供了另一种结论。}
 \input{paths}
+\input{angles}
+\input{spectra}
+\input{models}
+
+\subsection*{\bi{Finite checks}{有限复核}}
+\bi{The accompanying script \texttt{checks/algebra/spectral.py} checks the normalization of \eqref{eq:specmag} on a four-site cycle, tests the positive-density construction against monomials through degree 32 for coupling orders zero through four, and verifies a polynomial example of \eqref{eq:logupper}. These finite calculations do not test the algebraic independence theorem in infinite volume.}
+{配套脚本 \texttt{checks/algebra/spectral.py} 在四格点环上复核式 \eqref{eq:specmag} 的归一化，对零至四阶耦合导数用至多 32 次的单项式检验正密度构造，并验证式 \eqref{eq:logupper} 的一个多项式例子。这些有限计算不能验证无限体积下的代数独立性定理。}
 
 \input{contributions}
 \begin{thebibliography}{99}
@@ -513,5 +522,36 @@ R. Ait El Manssour, A.-L. Sattelberger and B. Teguia Tabuguia, D-algebraic funct
 \href{https://arxiv.org/abs/2301.02512v3}{arXiv:2301.02512v3}.
 \bibitem{Carlson}
 F. Carlson, Über Potenzreihen mit ganzzahligen Koeffizienten, Math. Z. 9 (1921), 1--13. \href{https://people.math.ethz.ch/~airibar/Polya_Carlson.pdf}{\bi{English translation in the appendix}{英译见附录}}.
+\bibitem{Ost}
+A. Ostrowski, On Dirichlet series and algebraic differential equations (1920),
+\href{https://arxiv.org/abs/2211.02088}{English translation by E. C. Hansen, Y. Stone and J. Wolfson}.
+\bibitem{Vis}
+G. M. Viswanathan, Correspondence between spanning trees and the Ising model on a square lattice,
+\href{https://doi.org/10.1103/PhysRevE.95.062138}{Phys. Rev. E 95 (2017), 062138}.
+\bibitem{Doub}
+E. Doubtsov, Families of fractional Fantappi\`e transforms,
+\href{https://doi.org/10.1017/S0004972710000031}{Bull. Aust. Math. Soc. 82 (2010), 62--78}.
+\bibitem{Moussa}
+P. Moussa, Probl\`eme diophantien des moments et mod\`ele d'Ising,
+\href{https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf\#page=7}{Ann. Inst. H. Poincar\'e A 38 (1983), 309--348}.
+\bibitem{vdD}
+L. van den Dries, On the elementary theory of restricted elementary functions,
+\href{https://doi.org/10.2307/2274572}{J. Symbolic Logic 53 (1988), Section 5.4}.
+\bibitem{EK}
+P. Ehrlich and E. Kaplan, Surreal ordered exponential fields,
+\href{https://arxiv.org/abs/2002.07739}{arXiv:2002.07739}, Section 10.3, before Corollary 10.4.
+\bibitem{Rand}
+S. Randriambololona, O-minimal structures: low arity versus generation,
+\href{https://arxiv.org/abs/1303.4419}{Illinois J. Math. 49 (2005), 547--558}.
+\bibitem{Kaiser}
+T. Kaiser, Periods, power series, and integrated algebraic numbers,
+\href{https://doi.org/10.1007/s00208-024-02802-2}{Math. Ann. 390 (2024), 2043--2074}.
+\bibitem{Speis}
+P. Speissegger, The Pfaffian closure of an o-minimal structure,
+\href{https://doi.org/10.1515/crll.1999.508.189}{J. Reine Angew. Math. 508 (1999), 189--211}.
+\bibitem{LS}
+J.-M. Lion and P. Speissegger, The theorem of the complement for nested subpfaffian sets,
+\href{https://arxiv.org/abs/math/0602196}{arXiv:math/0602196}.
+\bi{Numbering follows the arXiv version.}{文中定理编号按 arXiv 版本。}
 \end{thebibliography}
 \end{document}

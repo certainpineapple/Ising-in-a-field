@@ -1,0 +1,127 @@
+\section{\bi{Finite parameter families and tests at a common temperature}{有限参数族与同一温度下的检验}}\label{sec:models}
+\bi{A formula may specify its value by maximizing over auxiliary variables, even if no individual optimizer varies smoothly. To include such formulas we work with definable functions. The main application is Theorem~\ref{thm:sample}. Only this section needs the results from o-minimal geometry.}
+{一个公式可能通过对辅助变量取最大值来指定函数值，即使最优解本身无法光滑选取。为包括此类公式，本节使用可定义函数。主要应用为定理 \ref{thm:sample}。只有本节需要 o-极小几何的结果。}
+
+\subsection{\bi{Closure under division and definable selection}{除法与可定义选取}}
+\bi{We first check that the derivative growth condition of Section~\ref{sec:angles} is compatible with Weierstrass division. For the bounded case $k=0$ compare van den Dries \cite{vdD} as discussed in \cite[Section 10.3]{EK}. For definability with functions of bounded arity see Randriambololona \cite[Theorem 4.1 and Proposition 4.3]{Rand}. We give the argument for the growth condition used here.}
+{先验证第 \ref{sec:angles} 节的导数增长条件与 Weierstrass 除法相容。超越次数有界的 $k=0$ 情形参见 van den Dries \cite{vdD} 及 \cite[Section 10.3]{EK} 的说明。关于限制基本函数元数的可定义性，见 Randriambololona \cite[Theorem 4.1 and Proposition 4.3]{Rand}。下面给出适用于本稿增长条件的论证。}
+
+\begin{lemma}\label{lem:division}
+\bi{The real analytic germs in $\mathcal W_k$ at zero, in all arities, form a convergent Weierstrass system over $\R$ in the sense of \cite[Definition 2.10]{Kaiser}.}
+{所有元数的 $\mathcal W_k$ 在零点处的实解析芽组成系数域为 $\R$ 的收敛 Weierstrass 系统，定义见 \cite[Definition 2.10]{Kaiser}。}
+\end{lemma}
+\begin{proof}
+\bi{The systems contain the polynomials and are compatible with permutations, adding or removing unused variables, and translation inside the domain of convergence. For the last assertion, constant-coefficient polynomial identities among derivatives extend throughout a connected domain by analytic continuation. Lemma~\ref{lem:jetops} handles arithmetic and units.}
+{这些系统包含多项式，允许变量置换、增删未使用的变量及在收敛域内平移。后一项成立是因为各阶导数间的常系数多项式恒等式可沿连通域解析延拓。四则运算与单位求逆由引理 \ref{lem:jetops} 处理。}
+
+\bi{Let $f(x,t),g(x,t)\in\mathcal W_k$ with $f$ regular of order $d_0>0$ in $t$. Perform ordinary analytic division $g=hf+r$, $\deg_t r<d_0$. Work on a small complex polydisc where all germs are represented, the fibre circle is free of zeros of $f$, and there are $d_0$ roots inside counted with multiplicity. Choose a base point maximizing the number of distinct roots. Separate these roots by disjoint circles. The number in each circle counted with multiplicity is locally constant by Rouch\'e's theorem, and maximality precludes splitting. Each root of multiplicity $e$ is locally a regular implicit solution of $\partial_t^{e-1}f=0$. Hence it satisfies the same growth bound by the proof of Lemma~\ref{lem:jetops} over $\C$.}
+{取 $f(x,t),g(x,t)\in\mathcal W_k$，其中 $f$ 关于 $t$ 正则且阶数为 $d_0>0$。先在解析芽中作除法 $g=hf+r$，$\deg_t r<d_0$。选取足够小的复多圆盘，使各芽均有解析代表，纤维圆周上 $f$ 无零点，内部按重数计有 $d_0$ 个根。选取互异根数最大的基点，用互不相交的小圆隔离各根。由 Rouch\'e 定理，每圆内带重数的根数局部不变，极大性阻止分裂。每个重数为 $e$ 的根在局部是 $\partial_t^{e-1}f=0$ 的正则隐式解，故由引理 \ref{lem:jetops} 在复数域的证明得到同一增长界。}
+
+\bi{At each root the derivatives in $t$ of $r$ and $g$ agree through order $e-1$. Hermite interpolation expresses the coefficients of $r$ rationally in the roots and those values of the derivatives of $g$. This proves the bound for $r$ on the chosen open piece, then for $h=(g-r)/f$ away from the zeros of $f$. For each $N$ the polynomial identities giving these bounds continue back to zero. Uniqueness gives real germs. No individual root needs to extend through a collision.}
+{在每个根上，$r$ 与 $g$ 关于 $t$ 的零至 $e-1$ 阶导数一致。由 Hermite 插值，$r$ 的系数是各根及 $g$ 这些导数取值的有理函数。因此在所选开片上得到 $r$ 的界，在 $f\ne0$ 处再得到 $h=(g-r)/f$ 的界。对每个 $N$，给出这些界的多项式恒等式可延拓回零点。唯一性保证所得为实解析芽，无须将单个根延拓过碰撞处。}
+\end{proof}
+
+\bi{Let $\mathcal B_k$ be the ordered real field expanded by functions in $\mathcal W_k$ analytic near compact boxes, restricted to the boxes and set to zero outside. This gives the same structure as the normalized restrictions of \cite[Definition 4.1]{Kaiser}. Indeed one may cover the box by finitely many smaller closed boxes contained in the corresponding local Taylor domains and rescale each. Let $\mathcal P_k$ be its Pfaffian closure. This is o-minimal by Speissegger \cite{Speis} and contains the global exponential and the logarithm on positive arguments. In this section definability allows real parameters and finite first-order formulas, including real quantifiers.}
+{令 $\mathcal B_k$ 为在实有序域中加入如下函数所得的结构。取紧盒邻域内解析且属于 $\mathcal W_k$ 的函数，限制在盒上，盒外置零。所得结构与 \cite[Definition 4.1]{Kaiser} 中规范化的限制相同，因为可用有限个小闭盒覆盖原盒，各小盒落在相应的局部 Taylor 收敛域中，再逐个仿射归一化。以 $\mathcal P_k$ 表示其 Pfaffian 闭包。由 Speissegger \cite{Speis}，该结构为 o-极小，含全局实指数函数和正数上的对数。本节的可定义性允许实参数及含实数量词的有限一阶公式。}
+
+\begin{lemma}\label{lem:lift}
+\bi{A $\mathcal P_k$-definable function on an open set is locally analytic and in $\mathcal W_k$ on a $\mathcal P_k$-definable dense open subset.}
+{在开集上 $\mathcal P_k$ 可定义的函数，在某个 $\mathcal P_k$ 可定义的稠密开子集上局部解析且属于 $\mathcal W_k$。}
+\end{lemma}
+\begin{proof}
+\bi{For the base structure $\mathcal B_k$, a reduct of $\R_{\rm an}$, use \cite[Corollary 4.7 and Remark 4.8]{Kaiser}. Its functions are piecewise terms in the restricted functions, field operations and rational powers. Refine by all switches at the faces of boxes and at the zero branch of a power. At each point of each piece the term now agrees on that piece locally with an analytic $\mathcal W_k$ germ by Lemma~\ref{lem:jetops}. This also gives analytic cell decomposition in the base structure. In the usual cylindrical decomposition refine the base cells inductively to respect the finitely many pieces of their boundary functions. The restrictions of these functions to the refined analytic cells are then analytic.}
+{对 $\R_{\rm an}$ 的约化 $\mathcal B_k$ 使用 \cite[Corollary 4.7 and Remark 4.8]{Kaiser}。其可定义函数分片由受限函数、域运算与有理幂复合给出。按各中间运算的盒内外及幂函数零分支再作细分。在每一片上的任一点，所得表达式在该片内局部与一个解析的 $\mathcal W_k$ 芽相符，这是引理 \ref{lem:jetops} 的推论。由此也得到底结构的解析胞腔分解。在通常的柱状分解中，归纳细分底胞腔，使之与各边界函数的有限个分片相容。各边界函数限制到细分所得的解析胞腔上便解析。}
+
+\bi{We use Lion and Speissegger \cite[Main Theorem, Corollaries 1, 3.4 and 3.5]{LS}, with analytic regularity in Corollary 3.5. A graph definable in the closure is a finite union of projections of basic nested Pfaffian sets over the base. After parametrizing the intersections with the base sets, each piece is of the form $(g,h)(V)$, where $(g,h)=\pi\circ\psi$ is a coordinate projection after a base-definable analytic chart. Here $V$ is a nested Rolle leaf with tangent spaces given by the last base-definable analytic distribution $D(u)$. Such integral manifolds are locally analytic, as is seen in graph coordinates by successive local flows along an analytic tangent frame.}
+{使用 Lion 与 Speissegger \cite[Main Theorem, Corollaries 1, 3.4 and 3.5]{LS}，其中推论 3.5 取解析正则性。闭包中的可定义图像是底结构上基本嵌套 Pfaffian 集的投影的有限并。对叶和底结构可定义集合的交作参数化后，各片具有形式 $(g,h)(V)$，其中 $(g,h)=\pi\circ\psi$ 是底结构可定义的解析坐标映射再接坐标投影。$V$ 是嵌套 Rolle 叶，其切空间由底结构可定义的最后一级解析分布 $D(u)$ 给出。这类积分流形局部解析，可在图坐标中沿解析切标架依次取局部流看出。}
+
+\bi{The union of the images of the submersion points of $g|_V$ (rank equal to the dimension of the input space) is definable and open, with null complement by Sard's theorem. Near any such point augment $g$ with a coordinate projection $c$ so that $(g,c)|_V$ is a local diffeomorphism. Fixing $c$ gives a definable analytic lift $u=z(x)$ with $g(z(x))=x$. If $E(u)$ is a local base-definable frame for $D(u)$, then}
+{各片上 $g|_V$ 的微分向自变量空间满射的点的像的并为可定义开集，由 Sard 定理，其补集为零测集。在任一此类点附近，给 $g$ 增添坐标投影 $c$，使 $(g,c)|_V$ 为局部微分同胚。固定 $c$ 得可定义解析提升 $u=z(x)$，满足 $g(z(x))=x$。若 $E(u)$ 是 $D(u)$ 的底结构可定义局部标架，则}
+\[
+ z'(x)=B(z(x)),\qquad
+ B(u)=E(u)\bigl(\mathrm d(g,c)_u E(u)\bigr)^{-1}
+ \begin{pmatrix}\mathrm{Id}\\0\end{pmatrix}.
+\]
+\bi{The functions $B,h$ are base-definable. On some smaller open ball the lift stays in one simultaneous piece of their term representations, by o-minimality. Shrink again to use the local $\mathcal W_k$ extensions there. All derivatives of $z$ through order $N$ are generated by $z$ and the partial derivatives of $B$ through order $N-1$ evaluated at $z$. The substitution argument in Lemma~\ref{lem:jetops} gives the growth bound, including after composition with $h$. The identities on the smaller ball extend across the connected analytic lift neighbourhood. Thus the conclusion holds at the originally chosen point.}
+{$B,h$ 在底结构中可定义。由 o-极小性，在某个更小的开球上提升落入二者表达式的同一组分片。再缩小即可使用该处的局部 $\mathcal W_k$ 延拓。$z$ 至 $N$ 阶的导数由 $z$ 本身和 $B$ 至 $N-1$ 阶偏导在 $z$ 处的取值生成。引理 \ref{lem:jetops} 的代入论证给出增长界，与 $h$ 复合后仍然如此。小球上的恒等式沿连通解析提升邻域延拓，因此原选点也满足结论。}
+\end{proof}
+
+\begin{corollary}\label{cor:var}
+\bi{No $\partial^\beta p$, including $p$ itself, agrees on a nonempty open set with a finite-valued supremum $\sup_{u\in D(x)}F(x,u)$ for a fixed finite number of real auxiliary variables, when the domain and objective are $\mathcal P_k$-definable.}
+{包括 $p$ 本身在内的任一 $\partial^\beta p$，均不能在非空开集上等于有限实值的上确界 $\sup_{u\in D(x)}F(x,u)$，其中实辅助变量数固定且有限，可行域与目标函数均为 $\mathcal P_k$ 可定义。}
+\end{corollary}
+\begin{proof}
+\bi{The graph of the supremum is definable using the least upper bound property, even without attainment or a unique optimizer. Apply Lemma~\ref{lem:lift} and \eqref{eq:jetcount}.}
+{由最小上界性质可定义上确界的图像，无须假设达到上确界或最优解唯一。再用引理 \ref{lem:lift} 和式 \eqref{eq:jetcount}。}
+\end{proof}
+\bi{For example, the corollary applies to a fixed finite set of probabilities with polynomial constraints and an objective built from polynomials and finitely many entropy terms $q\log q$, extended by zero at $q=0$. Compare the nondegenerate elementary self-consistency equations at generic fixed field in Luo and Tian \cite[Supplement S3]{LT1}. The present assertion uses a joint open set. It allows degenerate optima and does not address sequences with an increasing number of variables.}
+{例如，推论涵盖固定有限个概率变量、多项式约束及由多项式和有限项 $q\log q$ 熵构成的目标函数，其中 $q=0$ 时熵项取零。一般固定场下的非退化初等自洽方程已有 Luo 与 Tian \cite[Supplement S3]{LT1} 的研究。这里考察联合开集，允许最优点退化，未涉及变量个数逐步增加的序列。}
+
+\subsection{\bi{A finite set of field values}{有限个外场取值}}
+\bi{Fix a compact box $B\times I$ with nonempty interior inside the parameter domain, with $\lambda\in B$ and $H\in I$. Write $U$ for any $s\ge1$ distinct derivatives of $p$, possibly including order zero. For $L\ge1$ put}
+{取参数域内有内点的紧盒 $B\times I$，其中 $\lambda\in B$ 且 $H\in I$。以 $U$ 表示 $p$ 的任意 $s\ge1$ 个不同偏导组成的向量，可包括零阶。对 $L\ge1$ 令}
+\[
+ Z_L(\lambda,H_1,\ldots,H_L)=
+ \bigl(\lambda,H_1,\ldots,H_L,U(\lambda,H_1),\ldots,U(\lambda,H_L)\bigr).
+\]
+\begin{lemma}\label{lem:thin}
+\bi{If $E\subset\R^{k+L+sL}$ is $\mathcal P_k$-definable and has dimension less than $k+L+sL$, then $Z_L^{-1}(E)$ has empty interior.}
+{若 $E\subset\R^{k+L+sL}$ 在 $\mathcal P_k$ 中可定义且维数小于 $k+L+sL$，则 $Z_L^{-1}(E)$ 无内点。}
+\end{lemma}
+\begin{proof}
+\bi{We will select open pieces in the larger o-minimal structure $\mathcal P(\R_{\rm an})$. It contains all the relevant restricted pressure derivatives by analyticity and contains $\mathcal P_k$ by the construction of the Pfaffian closure. Thus a preimage here with empty interior has closure with empty interior. All sets imposing constraints on the graph will still be definable in the smaller structure.}
+{选取开片时使用较大的 o-极小结构 $\mathcal P(\R_{\rm an})$。由解析性，它含有所需的受限压强偏导，由 Pfaffian 闭包的构造也含有 $\mathcal P_k$。因此这里无内点的原像取闭包后仍无内点。对图像施加约束的集合仍须在较小结构中可定义。}
+
+\bi{First let $L=1$. Order the derivatives in $U$ by total degree and then lexicographically. If the conclusion fails, choose the shortest prefix whose graph on some open piece lies in a lower dimensional $\mathcal P_k$-definable set. Decompose the latter into cells over the variables preceding the last coordinate. A cell with interval fibres must have a lower dimensional base. Such bases, and lower dimensional bases of graph cells, can be avoided on a smaller open piece by minimality. Among the remaining graph cells one holds on a nonempty open piece since finitely many definable sets cover the domain. By Lemma~\ref{lem:lift} we may avoid the lower dimensional exceptional base of this graph as well. We obtain locally}
+{先取 $L=1$。把 $U$ 中的导数按总阶数再按字典序排列。若结论不成立，取最短前缀，使其在某开片上的图像落入一个 $\mathcal P_k$ 可定义的低维集合。对该集合按最后坐标之前的各变量作胞腔分解。具有区间纤维的胞腔的底部必低维。由最短性，缩小开片可以避开这些底部以及图像胞腔的低维底部。剩余的图像胞腔中必有一个在非空开片上适用，因为有限个可定义集合覆盖所考察的定义域。由引理 \ref{lem:lift}，对应图像的低维例外底部也可避开。在局部得到}
+\begin{equation}\label{eq:leader}
+ \partial^\beta p=f(x,\partial^{\beta_1}p,\ldots,\partial^{\beta_{j-1}}p),
+ \qquad \beta_i\prec\beta,\qquad f\in\mathcal W_k .
+\end{equation}
+\bi{Differentiating with index $\gamma$ expresses $\partial^{\beta+\gamma}p$ in terms of earlier derivatives of $p$ and partials of $f$ evaluated on the indicated graph. Indeed $\beta_i+\delta\prec\beta+\gamma$ for every $\delta\le\gamma$ componentwise. Eliminate in increasing order. For $N\ge|\beta|$ the number of indices of order at most $N$ left after elimination is at most}
+{按指标 $\gamma$ 求导，可将 $\partial^{\beta+\gamma}p$ 写成更早的压强导数及 $f$ 在上述图像处的偏导的表达式。因为只要逐分量有 $\delta\le\gamma$，就有 $\beta_i+\delta\prec\beta+\gamma$。按顺序递推消元。在 $N\ge|\beta|$ 阶以内，未消去的指标数至多为}
+\[
+ \binom{N+n}{n}-\binom{N-|\beta|+n}{n}=O((N+1)^{n-1}).
+\]
+\bi{The additional partials of $f$ have order at most $N$ and contribute at most $O((N+1)^k)$ to transcendence degree by substitution. This contradicts \eqref{eq:jetcount} since $k=n-1$.}
+{另外用到的 $f$ 的偏导至多为 $N$ 阶，根据代入论证，它们对超越次数至多贡献 $O((N+1)^k)$。因 $k=n-1$，这与式 \eqref{eq:jetcount} 矛盾。}
+
+\bi{For $L>1$, suppose a whole open box maps into $E$. Project away $(H_L,U_L)$, where $U_L$ denotes the last $s$ output coordinates. The base where the last fibre has dimension $1+s$ is lower dimensional by the fibre dimension theorem. Induction allows us to shrink the box in the first $k+L-1$ variables to avoid this base. Fix the first $L-1$ fields in that box. Their $U$ values are now analytic functions of $\lambda$ alone. Restrict to a smaller closed box with interior, so these functions of $k$ variables are available in $\mathcal B_k$. Substitution gives a $\mathcal P_k$-definable constraint on $(\lambda,H_L,U_L)$ of dimension at most $k+s$, contrary to the one-point case.}
+{对 $L>1$，反设某个开盒整体映入 $E$。投影时删去 $(H_L,U_L)$，其中 $U_L$ 表示末尾 $s$ 个输出坐标。由纤维维数定理，末纤维维数为 $1+s$ 的底部必低维。归纳假设允许在前 $k+L-1$ 个变量中缩小开盒以避开该底部。在盒内固定前 $L-1$ 个外场。相应 $U$ 值便是单独关于 $\lambda$ 的解析函数。缩到更小的有内点闭盒后，这些 $k$ 元函数可在 $\mathcal B_k$ 中使用。代入后得到关于 $(\lambda,H_L,U_L)$ 的 $\mathcal P_k$ 可定义约束，其维数至多为 $k+s$，与单点情形矛盾。}
+\end{proof}
+
+\begin{theorem}\label{thm:sample}
+\bi{Let $F:\Theta\times B\times I\to\R^s$ be a fixed jointly $\mathcal P_k$-definable function, with $\Theta$ nonempty and definable of dimension at most $m$. If $sL>m$, then for almost every $(\lambda,H_1,\ldots,H_L)\in B\times I^L$,}
+{固定在 $\mathcal P_k$ 中联合可定义的函数 $F:\Theta\times B\times I\to\R^s$，其中 $\Theta$ 为非空可定义集，维数至多为 $m$。若 $sL>m$，则对几乎所有 $(\lambda,H_1,\ldots,H_L)\in B\times I^L$，有}
+\begin{equation}\label{eq:sample}
+ \inf_{\theta\in\Theta}\max_{1\le i\le L}
+ \norm{U(\lambda,H_i)-F(\theta,\lambda,H_i)}_\infty>0.
+\end{equation}
+\bi{For $k=1$ this holds for almost every field tuple at each coupling in $B$ except at most finitely many. The positive bound depends on the family and sample.}
+{若 $k=1$，则除 $B$ 中至多有限个耦合值外，在每个耦合值下几乎所有外场组都满足上式。正下界依赖于模型族和具体取样。}
+\end{theorem}
+\begin{proof}
+\bi{Take the closure of the joint evaluation set with coordinates $\lambda,H_1,\ldots,H_L$ and the $L$ outputs of $F$ using the same $\theta$. Its dimension is at most $k+L+m<k+L+sL$, even for unbounded $\Theta$. Its preimage under $Z_L$ has empty interior by Lemma~\ref{lem:thin}, hence measure zero in the larger o-minimal structure. Outside the closure the distance is positive. For $k=1$ the base of fibres of full field dimension has dimension zero, so is finite.}
+{取含 $\lambda,H_1,\ldots,H_L$ 及共用同一 $\theta$ 的 $L$ 组 $F$ 输出的联合取值集合的闭包。即使 $\Theta$ 无界，闭包维数也至多为 $k+L+m<k+L+sL$。由引理 \ref{lem:thin}，其在 $Z_L$ 下的原像无内点，在较大的 o-极小结构中可定义，故为零测集。闭包外的点与闭包距离严格为正。对 $k=1$，外场纤维具有完整维数的底部为零维，故为有限集。}
+\end{proof}
+
+\bi{For any $\lambda$ with the almost-everywhere field conclusion, writing $|\cdot|$ for Lebesgue measure, we also have}
+{对任一满足外场几乎处处结论的 $\lambda$，以 $|\cdot|$ 表示 Lebesgue 测度，还可得到}
+\[
+ \lim_{\delta\downarrow0}\sup_{\theta\in\Theta}
+ \left|\{H\in I:\norm{F(\theta,\lambda,H)-U(\lambda,H)}_\infty\le\delta\}\right|=0.
+\]
+\bi{The $L$-fold product of each such set lies in the measurable set where the left side of \eqref{eq:sample} is at most $\delta$. The measure of this containing set tends to zero. No numerical rate is supplied. For $U=(p,\partial_H p,\ldots,\partial_H^{s-1}p)$ and $sL\le m$, Hermite interpolation by a polynomial in $H$ with $m$ coefficients fits any such data at $L$ distinct fields. This shows the threshold is sharp as a general guarantee.}
+{每个这样的集合的 $L$ 重直积都包含于式 \eqref{eq:sample} 左端至多为 $\delta$ 的可测集合中，后者的测度趋于零。这里没有给出数值速率。若 $U=(p,\partial_H p,\ldots,\partial_H^{s-1}p)$ 且 $sL\le m$，用具有 $m$ 个系数的 $H$ 多项式作 Hermite 插值即可匹配任意 $L$ 个不同外场处的这些数据。故该阈值作为普遍保证不可改进。}
+
+\bi{Joint definability is essential. Fixing a separate analytic function for each parameter need not give a definable family. For instance $H\mapsto\sin(tH)$ with unbounded $t$ can fit any finitely many values in $[-1,1]$ arbitrarily closely at rationally independent fields by Kronecker's density theorem. The global oscillatory family is excluded. Changing the basic functions or increasing the number of parameters with accuracy is also outside Theorem~\ref{thm:sample}.}
+{联合可定义性十分重要。逐个参数指定解析函数未必给出可定义族。例如，由 Kronecker 稠密定理，当外场值在有理数域上线性独立时，无界参数 $t$ 下的 $H\mapsto\sin(tH)$ 可任意逼近有限个处于 $[-1,1]$ 的给定读数。这一全局振荡族不满足条件。随精度改变基本函数或增加参数个数也不在定理 \ref{thm:sample} 范围内。}
+
+\begin{corollary}\label{cor:countable}
+\bi{Fix a countable list of finite positive measures on $[0,1]$. In the isotropic model, the set of $K>0$ for which $\nu_K$ is a finite linear combination of rational images of measures from this list is at most countable. The choice of measures, real coefficients and rational maps may be made separately at each $K$. Each map must have no poles on its source support and map that support into $[0,1]$.}
+{固定可数个 $[0,1]$ 上的有限正测度。在等耦合模型中，使 $\nu_K$ 能表示为其中若干个测度经有理映射推前后的有限线性组合的 $K>0$ 至多可数。允许在每个 $K$ 单独选择测度、实系数与有理映射。每个映射须在源支集上无极点，并将其映入 $[0,1]$。}
+\end{corollary}
+\begin{proof}
+\bi{Fix the finite list used, a degree bound, and a compact interval of positive fields with interior. Use reduced quotients of real polynomials and regard all coefficients as parameters. At each admissible parameter value, $Q$ and $Q-wP$ in the proof of Corollary~\ref{cor:push} are uniformly separated from zero on the relevant support throughout the field interval. Thus a neighbourhood in coefficient space has this property too. Cover that domain by countably many compact boxes with rational endpoints inside it. The squared kernels are positive throughout each box even if some parameter choices there fail to map the support into $[0,1]$. On each box the two squared kernels yield restricted $\mathcal W_1$ functions by the proof of Theorem~\ref{thm:angles}. With the background in \eqref{eq:specpress}, we obtain a jointly definable family for the pressure. Take $s=1$ and more field values than parameters. A match on the whole interval can occur at only finitely many $K$ per compact coupling box by Theorem~\ref{thm:sample}. All boxes, lists and degree bounds require only a countable union.}
+{固定使用的有限清单、次数上界和一个有内点的正外场紧区间。采用约分后的实多项式之商，将所有系数视为参数。在任一合格参数值处，推论 \ref{cor:push} 证明中的 $Q$ 和 $Q-wP$ 在相应支集及整个外场区间上一致远离零，故系数空间中有邻域保持这一性质。用开域内可数个有理端点闭盒覆盖它。即使盒内某些参数未将支集映入 $[0,1]$，平方核在整个盒上仍为正。在每个盒上，由定理 \ref{thm:angles} 的证明，两个平方核的对数积分都是受限的 $\mathcal W_1$ 函数。加上式 \eqref{eq:specpress} 中的背景项后，得到压强的联合可定义模型族。取 $s=1$，使外场点数大于参数个数。由定理 \ref{thm:sample}，每个紧耦合盒内至多有限个 $K$ 能在整个外场区间上匹配。对所有盒、清单和次数上界只需取可数并。}
+\end{proof}

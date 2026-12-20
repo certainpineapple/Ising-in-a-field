@@ -1,0 +1,139 @@
+\section{\bi{Coupling derivatives of the Lee--Yang measure}{Lee--Yang 测度的耦合导数}}\label{sec:spectra}
+\subsection{\bi{A measure that varies with the couplings}{随耦合变化的测度}}
+\bi{An important one-angle description uses a measure that depends on the couplings. We give its normalization to specify the object of our counting problem. Take $H>0$, $M=\partial_H p$ and $w=\sech^2 H=4X/(1+X)^2$. Push the normalized limiting Lee--Yang zero measure on $z=e^{\ii\theta}$ forward by $s=(1+\cos\theta)/2$, obtaining a probability measure $\nu_\lambda$ on $[0,1]$. Then}
+{一个重要的单角表示使用依赖耦合的测度。为明确下文计数的对象，先给出归一化。取 $H>0$，$M=\partial_H p$，$w=\sech^2 H=4X/(1+X)^2$。将 $z=e^{\ii\theta}$ 上归一化的 Lee--Yang 零点极限分布经 $s=(1+\cos\theta)/2$ 推前，得到 $[0,1]$ 上的概率测度 $\nu_\lambda$。于是}
+\begin{align}
+ p&=\sum_i K_i+\log(2\cosh H)+\frac12\int_0^1\log(1-ws)\dd\nu_\lambda(s),\label{eq:specpress}\\
+ G(\lambda,w)&=\frac{M}{\tanh H}=\int_0^1\frac{\mathrm d\nu_\lambda(s)}{1-ws}.\label{eq:specmag}
+\end{align}
+\bi{These moment and Stieltjes representations are classical. See Moussa \cite[pp.~314--315, (23), (26)--(32), (34)--(36)]{Moussa}, who introduces the variable $4s$ between (32) and (34) and whose measure in (36) has mass $1/2$. In the isotropic cubic setting see also Li, Li, Qi and Sun \cite[Section 7.2, (7.7)--(7.9)]{LiH}.}
+{这些矩表示与 Stieltjes 表示已有经典文献。见 Moussa \cite[pp.~314--315, (23), (26)--(32), (34)--(36)]{Moussa}，该文在式 (32) 与 (34) 之间引入区间变量 $4s$，式 (36) 的测度总质量为 $1/2$。三维等耦合情形另见 Li、Li、Qi 与 Sun \cite[Section 7.2, (7.7)--(7.9)]{LiH}。}
+
+\bi{Indeed, in a finite free box, average over conjugation using $|1-Xe^{\ii\theta}|^2=(1+X)^2(1-ws)$. Writing $\mathsf T_j(\cos\theta)=\cos(j\theta)$, the limiting moments satisfy}
+{在有限自由边界盒中，对零点与其共轭作平均，使用 $|1-Xe^{\ii\theta}|^2=(1+X)^2(1-ws)$。写 $\mathsf T_j(\cos\theta)=\cos(j\theta)$，极限矩满足}
+\begin{equation}\label{eq:cosmom}
+ a_0=1,\qquad a_j(\lambda)=\int_0^1\mathsf T_j(2s-1)\dd\nu_\lambda(s)=-j[X^j]\Phi,\quad j\ge1 .
+\end{equation}
+\bi{The finite-box identities follow by expanding the logarithms using the circle theorem \cite{LY}. Lemma~\ref{series} gives convergence for each coefficient. Compactness and polynomial density give existence and uniqueness of the weak limit. Conjugation symmetry determines the original zero measure from its image. Since $w<1$, taking the limit of the logarithm and differentiating in $H$ give \eqref{eq:specpress}--\eqref{eq:specmag}.}
+{有限盒上的恒等式由圆定理 \cite{LY} 及对数展开给出。引理 \ref{series} 给出逐系数收敛。由紧性与多项式稠密性，弱极限存在且唯一。共轭对称性使推前测度也确定原零点测度。因 $w<1$，对数积分取极限后再对 $H$ 求导即得式 \eqref{eq:specpress}--\eqref{eq:specmag}。}
+
+\begin{corollary}\label{cor:push}
+\bi{In the isotropic model, $\nu_K$ cannot on an open interval of $K$ be a finite linear combination with real analytic weights of images of fixed finite positive measures on $[0,1]$ under maps $P_K(s)/Q_K(s)$ given by real polynomials of bounded degree with coefficients real analytic in $K$. Each denominator must be nonzero on the source support and each image must lie in $[0,1]$.}
+{等耦合时，$\nu_K$ 不能在一个 $K$ 开区间上表示成有限个固定有限正测度经有理映射推前后的线性组合。这里源测度在 $[0,1]$ 上，组合权重与有理映射 $P_K(s)/Q_K(s)$ 的系数均随 $K$ 实解析，次数有界，分母在源测度支集上无零点，像包含于 $[0,1]$。}
+\end{corollary}
+\begin{proof}
+\bi{In \eqref{eq:specpress} write the transformed logarithm as $\tfrac12\log[(Q_K-wP_K)^2]-\tfrac12\log[Q_K^2]$. Lift each fixed measure by $\theta=\arccos(2s-1)$. Both squared kernels use one angle with coefficients in $\mathcal W_1$. This contradicts Theorem~\ref{thm:angles}.}
+{在式 \eqref{eq:specpress} 中将变换后的对数写为 $\tfrac12\log[(Q_K-wP_K)^2]-\tfrac12\log[Q_K^2]$。经 $\theta=\arccos(2s-1)$ 将各固定测度提升到圆上。两个平方核都只用一个角，系数属于 $\mathcal W_1$，与定理 \ref{thm:angles} 矛盾。}
+\end{proof}
+
+\subsection{\bi{Several coupling points at a common field}{同一外场下的多组耦合}}
+\bi{Take $b\ge1$ points $\lambda^{(1)},\ldots,\lambda^{(b)}$ with $A\lambda^{(u)}>0$. Write $E_\xi(t)=e^{-4\xi\cdot t}$ for $\xi\in A^\top\Z_{\ge0}^d$. Our hypothesis is that evaluation at these points is injective on the following ring of functions of $b$ independent vector variables $t_u$}
+{取 $b\ge1$ 个点 $\lambda^{(1)},\ldots,\lambda^{(b)}$，满足 $A\lambda^{(u)}>0$。对 $\xi\in A^\top\Z_{\ge0}^d$ 记 $E_\xi(t)=e^{-4\xi\cdot t}$。假设在这些点求值对下列由 $b$ 个独立向量变量 $t_u$ 构成的函数环为单射}
+\begin{equation}\label{eq:genericpts}
+ \QQ(A)[E_\xi(t_u):1\le u\le b,\ \xi\in A^\top\Z_{\ge0}^d].
+\end{equation}
+\bi{As in Corollary~\ref{generalspec}, only a countable union of proper real analytic zero sets is excluded. For $A=(1,\ldots,1)^\top$ and $\lambda=K$ this is joint algebraic independence of the $e^{-4K_u}$ over $\QQ$. Individual transcendence alone does not imply this hypothesis.}
+{与推论 \ref{generalspec} 一样，仅排除了可数多个真解析零集的并。取 $A=(1,\ldots,1)^\top$ 且 $\lambda=K$，该条件即各个 $e^{-4K_u}$ 在 $\QQ$ 上联合代数独立。只要求它们各自超越并不足以推出此假设。}
+
+\begin{lemma}\label{lem:points}
+\bi{Under \eqref{eq:genericpts}, all functions $G_{u,\alpha}(w)=(\partial_\lambda^\alpha G)(\lambda^{(u)},w)$, $1\le u\le b$, $\alpha\in\Z_{\ge0}^k$, and all their $w$ derivatives are algebraically independent together over $\C(w)$ on $0<w<1$.}
+{在式 \eqref{eq:genericpts} 的单射条件下，所有函数 $G_{u,\alpha}(w)=(\partial_\lambda^\alpha G)(\lambda^{(u)},w)$，$1\le u\le b$，$\alpha\in\Z_{\ge0}^k$，连同它们的所有 $w$ 导数，在 $0<w<1$ 上关于 $\C(w)$ 联合代数独立。}
+\end{lemma}
+\begin{proof}
+\bi{First work with $\partial_\lambda^\alpha D_X^j M$, where $D_X=X\partial_X=-\partial_H/2$. In a single block take a finite list of distinct monomials $U_a$ in these derivatives, allowing the constant monomial. Since $M=1-2D_X\Phi$, each coefficient of $X$ belongs to the one-block ring in \eqref{eq:genericpts}. Conversely, at fixed exponential index $\xi$, the coefficient as a function of $X$ is a polynomial. Indeed a vector $z$ with $Az>0$ bounds the total directional run count at fixed $\xi\cdot z$, and \eqref{LW} then bounds total volume. This applies to finite products as well.}
+{先考虑 $\partial_\lambda^\alpha D_X^j M$，其中 $D_X=X\partial_X=-\partial_H/2$。在单组变量中取有限批由这些导数组成的不同单项式 $U_a$，允许常数单项式。因 $M=1-2D_X\Phi$，每个 $X$ 次数的系数均属于式 \eqref{eq:genericpts} 的单组环。反过来，在固定指数指标 $\xi$ 处，系数是 $X$ 的多项式。取 $Az>0$，固定 $\xi\cdot z$ 便控制了各方向连续段总数，再由式 \eqref{LW} 控制总体积。此论证也适用于有限乘积。}
+
+\bi{In each block the coefficient columns of any finite family of distinct $E_\eta U_a$, with rows indexed by $\xi$, are independent over $\C(X)$. Otherwise clear denominators in $X$ and regroup by its powers. This would give an identity of analytic functions contrary to Theorem~\ref{joint}, since distinct exponentials are linearly independent over the constants and the coefficient field there includes $X$ and every $E_\eta$.}
+{在每组中，任意有限批不同的 $E_\eta U_a$ 按 $\xi$ 排列的系数列在 $\C(X)$ 上线性独立。否则在 $X$ 中清分母，按其次数重组，就会得到解析函数恒等式。不同指数函数在常数域上线性独立，且定理 \ref{joint} 的系数域包含 $X$ 与每个 $E_\eta$，故这与该定理矛盾。}
+
+\bi{Take products of these columns across the $b$ blocks. The rows now have $b$ independent exponential indices, while $X$ is shared. For each finite set of columns in each block choose a nonsingular square row minor. Their Kronecker product proves independence over $\C(X)$ for the product columns.}
+{将各组的列相乘。行指标现在是 $b$ 个独立的指数指标，而 $X$ 共用。对每组中用到的有限列选取非奇异方形行子式。这些子矩阵的 Kronecker 积给出乘积列在 $\C(X)$ 上的独立性。}
+
+\bi{Now form columns of the distinct expressions $X^r\prod_{u=1}^b U_{u,a_u}$, with rows indexed by powers of $X$. A relation over $\C(X)$ after specialization gives, upon clearing denominators, a finite list of such columns dependent over $\C$. All full column minors vanish, hence vanish identically by \eqref{eq:genericpts}. The original columns are therefore dependent over the fraction field of that ring. Clearing denominators and expanding in the distinct exponentials in each block gives a relation among the preceding product columns. It is nonzero since combining the distinct $X^r$ with fixed exponential and monomial indices yields a nonzero polynomial for at least one choice. This is impossible.}
+{现在对不同的 $X^r\prod_{u=1}^b U_{u,a_u}$ 按 $X$ 次数排成列。特化后若有关于 $\C(X)$ 的关系，清分母就给出有限批这样的列在 $\C$ 上相关。所有满列子式为零，由式 \eqref{eq:genericpts} 得它们恒为零。因此原来的列在该环的分式域上相关。清分母并按各组不同指数函数展开，得前述乘积列间的关系。固定指数与单项式指标合并不同的 $X^r$ 时，至少有一组给出非零多项式，故此关系非平凡，矛盾。}
+
+\bi{Finally $w$ is rational in $X$ with nonvanishing derivative on $0<X<1$, and $\tanh H=(1-X)/(1+X)$. The change of derivative coordinates is triangular and invertible over $\C(X)$, which proves the result.}
+{最后 $w$ 是 $X$ 的有理函数，在 $0<X<1$ 导数非零，且 $\tanh H=(1-X)/(1+X)$。各阶导数的变换在 $\C(X)$ 上三角可逆，结论得证。}
+\end{proof}
+
+\subsection{\bi{The minimum number of reference measures}{基准测度的最少数目}}
+\bi{We take coupling derivatives at fixed dimensionless field. For smooth test functions $\varphi$ on $[0,1]$ put}
+{固定无量纲场求耦合导数。对 $[0,1]$ 上的光滑测试函数 $\varphi$ 令}
+\[
+ T_{u,\alpha}[\varphi]=
+ \left.\partial_\lambda^\alpha\int\varphi(s)\dd\nu_\lambda(s)
+ \right|_{\lambda=\lambda^{(u)}} .
+\]
+\bi{We ask how many common probability measures $\sigma_a$ on $[0,1]$ suffice for the identities}
+{考虑至少需要多少个 $[0,1]$ 上的共同概率测度 $\sigma_a$，才能使下列恒等式成立}
+\begin{equation}\label{eq:recover}
+ T_{u,\alpha}[\varphi]=\sum_{a=1}^q\sum_{j=0}^J
+ \int R_{u,\alpha,a,j}(s)\varphi^{(j)}(s)\dd\sigma_a(s),
+ \qquad |\alpha|\le N,\quad 1\le u\le b .
+\end{equation}
+\bi{Here $J$ can be any finite nonnegative integer, and the $R$ are real rational functions without poles on $[0,1]$. All choices can depend on the points and $N$, but must be fixed for all tests.}
+{这里 $J$ 可取任意有限非负整数，$R$ 为在 $[0,1]$ 上无极点的实有理函数。允许依所选点和 $N$ 选择这些对象，对全部测试函数须使用同一组选择。}
+
+\begin{theorem}\label{thm:measures}
+\bi{The derivatives $T_{u,\alpha}$ exist as distributions. Under the injectivity assumption \eqref{eq:genericpts}, the minimum in \eqref{eq:recover} equals}
+{$T_{u,\alpha}$ 作为分布存在。在式 \eqref{eq:genericpts} 的单射条件下，式 \eqref{eq:recover} 所需的最少测度数为}
+\[
+ q_{\min}=b\binom{N+k}{k}.
+\]
+\bi{The lower bound holds even for arbitrary distributions in place of the reference measures. The upper bound holds at all points, with $J\le2(N+1)$, polynomial weights and continuous strictly positive densities relative to $\mathrm ds/(\pi\sqrt{s(1-s)})$.}
+{即使允许基准测度换成任意分布，下界仍成立。上界适用于所有点，可取 $J\le2(N+1)$ 和多项式权重，基准测度相对 $\mathrm ds/(\pi\sqrt{s(1-s)})$ 的密度可取为连续严格正函数。}
+\end{theorem}
+\begin{proof}
+\bi{By Lemma~\ref{series} and \eqref{eq:cosmom}, $a_j$ is a polynomial of degree at most $j$ in each $Y_i$, bounded by one in modulus on $[0,1]^d$. The one-variable Markov polynomial inequality in each coordinate and the chain rule give}
+{由引理 \ref{series} 和式 \eqref{eq:cosmom}，$a_j$ 为各变量 $Y_i$ 次数至多为 $j$ 的多项式，在 $[0,1]^d$ 上模至多为一。逐坐标应用一元 Markov 多项式导数不等式，再用链式法则，得}
+\begin{equation}\label{eq:markovmom}
+ |\partial_\lambda^\alpha a_j|\le C_{\alpha,A}(1+j)^{2|\alpha|}.
+\end{equation}
+\bi{The Fourier coefficients of $\varphi((1+\cos\theta)/2)$ decay faster than any inverse power. Integration by parts bounds each decay estimate by a finite smooth seminorm of $\varphi$. This justifies differentiation term by term to every fixed order, locally uniformly in $\lambda$, and proves continuity on $C^\infty[0,1]$. No density of $\nu_\lambda$ is assumed.}
+{$\varphi((1+\cos\theta)/2)$ 的 Fourier 系数比任意逆幂衰减得快，分部积分使各衰减估计均由 $\varphi$ 的有限阶光滑半范数控制。因此任意固定阶的导数均可在 $\lambda$ 的局部一致地逐项求取，且所得泛函在 $C^\infty[0,1]$ 上连续。这里没有假定 $\nu_\lambda$ 有密度。}
+
+\bi{Test \eqref{eq:recover} with $\varphi=(1-ws)^{-1}$. Each $S_a(w)=\langle\sigma_a,(1-ws)^{-1}\rangle$ is holomorphic on $|w|<1$, even for distributions, by local convergence of the geometric series in every smooth seminorm. In partial fractions with respect to $s$, fixed poles and polynomial parts contribute rational functions of $w$ times constants. The moving pole $1/w$ contributes derivatives of $S_a$ of order at most $J$, since}
+{取 $\varphi=(1-ws)^{-1}$ 代入式 \eqref{eq:recover}。几何级数在每个光滑半范数下局部一致收敛，故即使对分布，$S_a(w)=\langle\sigma_a,(1-ws)^{-1}\rangle$ 也在 $|w|<1$ 全纯。对 $s$ 作部分分式分解，固定极点和多项式部分给出 $w$ 的有理函数乘常数。移动极点 $1/w$ 对应至多 $J$ 阶的 $S_a$ 导数，因为}
+\[
+ (1-ws)^{-\ell}=\sum_{j=0}^{\ell-1}
+ \binom{\ell-1}{j}\frac{w^j s^j}{(1-ws)^{j+1}},
+ \qquad 1\le\ell\le J+1 .
+\]
+\bi{One may avoid the finitely many pole collisions. Thus all $L=b\binom{N+k}{k}$ target functions $G_{u,\alpha}$ and their derivatives through order $r$ belong to the field over $\C(w)$ generated by the $S_a$ and their derivatives through order $r+J$. Lemma~\ref{lem:points} gives $L(r+1)\le q(r+J+1)$. Let $r\to\infty$.}
+{可避开有限个极点重合值。于是 $L=b\binom{N+k}{k}$ 个目标函数 $G_{u,\alpha}$ 及其至 $r$ 阶导数都在 $S_a$ 及其至 $r+J$ 阶导数在 $\C(w)$ 上生成的域中。引理 \ref{lem:points} 给出 $L(r+1)\le q(r+J+1)$。令 $r\to\infty$ 即得下界。}
+
+\bi{For the upper bound fix one target. Let $d_j=\partial_\lambda^\alpha a_j(\lambda^{(u)})$, $r=|\alpha|+1$ and define}
+{为证上界，固定一个目标，令 $d_j=\partial_\lambda^\alpha a_j(\lambda^{(u)})$，$r=|\alpha|+1$，定义}
+\[
+ \mathcal L=-s(1-s)\partial_s^2+(s-\tfrac12)\partial_s,\qquad
+ B(t)=d_0+C t^r,\qquad
+ \rho(\theta)=1+2\sum_{j\ge1}\frac{d_j}{B(j^2)}\cos(j\theta).
+\]
+\bi{Here $d_0$ is one in order zero and zero otherwise. By \eqref{eq:markovmom}, the absolute sum of the nonconstant terms is bounded by a constant times $C^{-1}\sum_{j\ge1}j^{-2}$. Choose $C>0$ so this is less than one and push $\rho(\theta)\dd\theta/(2\pi)$ forward under $s=(1+\cos\theta)/2$ to form $\sigma$. Its density relative to the stated arcsine measure is $\rho(\arccos(2s-1))$. In this coordinate $\mathcal L$ acts as $-\partial_\theta^2$, so}
+{这里零阶目标有 $d_0=1$，其余有 $d_0=0$。由式 \eqref{eq:markovmom}，非常数项的绝对值之和至多为常数乘 $C^{-1}\sum_{j\ge1}j^{-2}$。取 $C>0$ 足够大使之小于一。将 $\rho(\theta)\dd\theta/(2\pi)$ 经 $s=(1+\cos\theta)/2$ 推前为 $\sigma$，相对上述反正弦测度的密度为 $\rho(\arccos(2s-1))$。在该坐标下 $\mathcal L$ 作用为 $-\partial_\theta^2$，故}
+\[
+ T_{u,\alpha}[\varphi]=\int B(\mathcal L)\varphi(s)\dd\sigma(s).
+\]
+\bi{This follows on each cosine mode including the constant and extends by the smooth Fourier expansion. The operator has polynomial coefficients and order $2r$. One measure for each target suffices.}
+{逐个余弦模式检验即得此式，包括常数模式，再由光滑 Fourier 展开推广。算子有多项式系数且阶数为 $2r$。每个目标配一个测度即可。}
+\end{proof}
+
+\bi{For the isotropic model at one $K$ with $e^{-4K}$ transcendental, the count is $N+1$. With three independent couplings, at a point with algebraically independent thermal weights, ten measures are necessary and sufficient through total order two. The construction uses the target moments and is an existence statement. It does not apply the lower bound to nonlinear reconstructions or to arbitrary changes of the spectral variable.}
+{在等耦合模型中，取一个 $e^{-4K}$ 超越的 $K$，所需数目为 $N+1$。三个独立耦合时，在热权重代数独立的点，恢复至总阶数二恰需十个测度。上界构造使用了目标矩，属于存在性结论。下界不适用于任意非线性重建或任意谱变量变换。}
+
+\begin{corollary}\label{cor:evolution}
+\bi{In the isotropic case $\nu_K$ cannot be a component of a finite system of smooth distribution-valued curves satisfying on an open interval, for every smooth test function,}
+{在等耦合情形，$\nu_K$ 不能是一个有限分布族的分量，使各分布随 $K$ 光滑变化且在开区间上对所有光滑测试函数满足}
+\begin{equation}\label{eq:evolution}
+ \frac{\mathrm d}{\mathrm dK}\langle\sigma_{a,K},\varphi\rangle
+ =\sum_{b,j}\langle\sigma_{b,K},R_{abj}(K,s)\varphi^{(j)}(s)\rangle .
+\end{equation}
+\bi{Here the sum is finite, each coefficient is a quotient of polynomials in $s$ with smooth coefficients in $K$ and denominator nonvanishing on $[0,1]$, and smoothness is in the strong dual of $C^\infty[0,1]$.}
+{这里求和有限，每个系数是关于 $s$ 的多项式之商，多项式系数随 $K$ 光滑且分母在 $[0,1]$ 上无零点。分布的光滑性按 $C^\infty[0,1]$ 的强对偶理解。}
+\end{corollary}
+\begin{proof}
+\bi{Choose a point of the interval with $e^{-4K}$ transcendental. The product rule iterated in \eqref{eq:evolution} gives \eqref{eq:recover} at that point for all $N$ using the same finitely many distributions. Rational weights of the stated type are preserved by products and by both derivatives. This contradicts Theorem~\ref{thm:measures}.}
+{在区间内选取 $e^{-4K}$ 超越的点。对式 \eqref{eq:evolution} 反复使用乘积法则，在该点对所有 $N$ 都可用同一有限组分布得到式 \eqref{eq:recover}。规定的有理权重对乘积及两种求导均封闭，与定理 \ref{thm:measures} 矛盾。}
+\end{proof}
+\bi{This rules out, for example, transport by a rational velocity or a rational-coefficient diffusion when its weak equation has the indicated form. Extra unknown boundary sources and general nonlocal evolution are outside this conclusion.}
+{例如，有理速度的输运或有理系数扩散若具有上述弱方程形式，便受到排除。另含未知边界源的方程与一般非局域演化不在此结论之内。}
