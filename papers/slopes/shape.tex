@@ -1,0 +1,77 @@
+\section{\bi{The two angular scales}{两个角度尺度}}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:shape}}{定理 \ref{thm:shape} 的证明}]
+\bi{At fixed $p$ the terms containing the derivative of $h$ in \eqref{eq:xi} cancel by \eqref{eq:normal}. At fixed $h$, $X\partial_X V=V$. Thus}
+{固定 $p$ 时，式 \eqref{eq:xi} 中含 $h$ 的导数的项由 \eqref{eq:normal} 相消。固定 $h$ 时有 $X\partial_X V=V$。因而}
+\[
+ \tfrac12\partial_H\xi(v_p)=
+ -(1-p)X\partial_X t\big|_h
+ =\frac{R-XR_X+VB}{T+WB},
+\]
+\bi{where $R_X$ holds $V$ fixed. Set}
+{其中 $R_X$ 固定 $V$。置}
+\begin{equation}\label{eq:aux}
+ L=V-W=\frac{a^2}{V+W},\qquad
+ A=\frac{(R-T)/X-R_X}{T+VB},\qquad C=\frac{B}{T+VB}.
+\end{equation}
+\bi{We obtain the exact formula}
+{得到精确表达式}
+\begin{equation}\label{eq:exact}
+ S=\frac{A+CL/X}{1-CL}.
+\end{equation}
+\bi{Since $R-T=a^2/(R+T)$, both $A,C$ are analytic on a fixed neighborhood of $0\le V\le3/5$, $X=0$, with}
+{因 $R-T=a^2/(R+T)$，$A,C$ 在 $0\le V\le3/5$、$X=0$ 的固定邻域中解析，且}
+\begin{equation}\label{eq:AC}
+ A=c+dV(1-V)+O(X),\qquad C=1+O(X).
+\end{equation}
+\bi{As $0<L\le a$, \eqref{eq:exact} gives $S=c+dV(1-V)+L/X+O(X)$. Also $p=CW/(1-CL)=W(1+O(X))$, so $V=p+O(X)$. The function $\ell(w)=\sqrt{w^2+a^2}-w$ satisfies $|w\ell'(w)|\le\ell(w)\le a$ for $w\ge0$. Consequently $L=\ell(W)=\ell(p)+O(X^2)$, including $p=W=0$. This proves \eqref{eq:S}.}
+{由 $0<L\le a$ 及 \eqref{eq:exact} 得 $S=c+dV(1-V)+L/X+O(X)$。又有 $p=CW/(1-CL)=W(1+O(X))$，故 $V=p+O(X)$。函数 $\ell(w)=\sqrt{w^2+a^2}-w$ 在 $w\ge0$ 时满足 $|w\ell'(w)|\le\ell(w)\le a$。因此 $L=\ell(W)=\ell(p)+O(X^2)$，包括 $p=W=0$ 的情形。这就证明了 \eqref{eq:S}。}
+
+\medskip
+\noindent\textbf{\bi{Away from the axis.}{离开格轴。}}
+\bi{On $1/4\le V\le3/5$, $L=O(X^2)$ with two derivatives. Therefore $S_{VV}=-2d+O(X)<0$. At $V_{\sd}$, $S_V=0$ by the symmetry $p\leftrightarrow1-p$ and the smooth parametrization across that point. Hence $S$ increases strictly from $1/4$ to $V_{\sd}$ in the $V$ coordinate.}
+{在 $1/4\le V\le3/5$ 上，$L$ 及其前两阶导数均为 $O(X^2)$，故 $S_{VV}=-2d+O(X)<0$。在 $V_{\sd}$ 处，由 $p\leftrightarrow1-p$ 对称性及穿过该点的光滑参数化有 $S_V=0$。因此按 $V$ 坐标，$S$ 从 $1/4$ 到 $V_{\sd}$ 严格增加。}
+
+\medskip
+\noindent\textbf{\bi{Approaching the axis.}{接近格轴。}}
+\bi{On $a<V\le1/4$ the sign of $S_V$ equals that of}
+{在 $a<V\le1/4$ 上，$S_V$ 的符号与下式相同，}
+\begin{equation}\label{eq:N}
+ N=A_V(1-CL)+(A+1/X)L(C_V-C/W),
+\end{equation}
+\bi{because $L_V=-L/W$. The first term is bounded above and below by positive constants. The second is negative with magnitude comparable to $L/(XW)$, since $C_V=O(X)$ and $C$ stays near one. Using $a=2\alpha X$ we have}
+{因为 $L_V=-L/W$。第一项有正的常数上下界。第二项为负，绝对值与 $L/(XW)$ 同阶，因为 $C_V=O(X)$ 且 $C$ 接近一。用 $a=2\alpha X$ 有}
+\[
+ \frac L{XW}=\frac{4\alpha^2 X}{W(V+W)}
+ \ge \frac{2\alpha^2 X}{V^2},\qquad
+ \frac L{XW}\le \frac{8\alpha^2 X}{V^2}\quad(V\ge 2a).
+\]
+\bi{Thus there are constants $0<b_1<b_2$ such that $N<0$ below $b_1\sqrt X$ and $N>0$ above $b_2\sqrt X$ within this interval. These choices are uniform since $\alpha,d$ stay bounded away from zero.}
+{故存在常数 $0<b_1<b_2$，使得在本区间内 $V<b_1\sqrt X$ 时 $N<0$，$V>b_2\sqrt X$ 时 $N>0$。由于 $\alpha,d$ 有正下界，常数可统一选取。}
+
+\medskip
+\noindent\textbf{\bi{The remaining interval.}{余下的区间。}}
+\bi{Put $\epsilon=\sqrt X$ and $V=\epsilon b$, $b_1\le b\le b_2$. Substitute}
+{令 $\epsilon=\sqrt X$、$V=\epsilon b$，其中 $b_1\le b\le b_2$。代入}
+\[
+ W=\epsilon\sqrt{b^2-4\alpha^2\epsilon^2},\qquad
+ L=\frac{4\alpha^2\epsilon^3}{b+\sqrt{b^2-4\alpha^2\epsilon^2}} .
+\]
+\bi{Formula \eqref{eq:N} extends analytically in $\epsilon$ through zero, and uniformly with one $b$ derivative,}
+{式 \eqref{eq:N} 关于 $\epsilon$ 解析穿过零点，且下式连同关于 $b$ 的一阶导数一致成立，}
+\[
+ N=d-\frac{2\alpha^2}{b^2}+O(\epsilon).
+\]
+\bi{The derivative in $b$ is strictly positive. There is a unique zero, analytic in $\epsilon,Y$, with $b=\sqrt{2/d}\,\alpha+O(\epsilon)=\sqrt2\,Y+O(\epsilon)$. By \eqref{eq:normal} this gives \eqref{eq:pmin}. Substituting in \eqref{eq:exact} gives $S=c+\epsilon(db+2\alpha^2/b)+O(\epsilon^2)$ and \eqref{eq:smin}. Continuity at $V=a$ completes the strict monotonicity claim.}
+{对 $b$ 的导数严格为正。因此恰有一个零点，关于 $\epsilon,Y$ 解析，且 $b=\sqrt{2/d}\,\alpha+O(\epsilon)=\sqrt2\,Y+O(\epsilon)$。由 \eqref{eq:normal} 即得 \eqref{eq:pmin}。代入 \eqref{eq:exact}，得 $S=c+\epsilon(db+2\alpha^2/b)+O(\epsilon^2)$ 及 \eqref{eq:smin}。再用 $V=a$ 处的连续性即得完整的严格单调性。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Corollary~\ref{cor:sign}}{推论 \ref{cor:sign} 的证明}]
+\bi{At the minimum the preceding parametrization gives analyticity in $\epsilon,Y$. At the axis $V=L=a$ in \eqref{eq:exact}, so $S$ there is analytic in $X,Y$ through $X=0$. The diagonal has the same analyticity since $V_{\sd}$ stays away from zero. In the order minimum, diagonal, axis, the limiting functions are}
+{前面的参数化给出最小值关于 $\epsilon,Y$ 的解析性。在格轴处，式 \eqref{eq:exact} 中 $V=L=a$，故此处 $S$ 关于 $X,Y$ 解析穿过 $X=0$。对角处有同样的解析性，因为 $V_{\sd}$ 远离零点。按最小值、对角值、轴向值的次序，极限函数为}
+\[
+ 2Y(1-2Y),\qquad (1+6Y-15Y^2)/4,\qquad 2Y(2-3Y).
+\]
+\bi{Each has exactly one zero in $(0,1)$, with negative derivative there. Outside small neighborhoods of these zeros the signs persist by uniform convergence on the stated compact interval. Inside those neighborhoods the implicit function theorem and convergence of the first $Y$ derivatives give the unique crossings. At $Y=1/2$, $c'=-2$ and $2\sqrt{2d}\,\alpha=\sqrt2/4$, which gives the first shift in \eqref{eq:thresholds}. The direction counts follow from Theorem~\ref{thm:shape}.}
+{每个函数在 $(0,1)$ 内恰有一个零点，且该处导数为负。在这些零点的小邻域外，由所述紧区间上的一致收敛可知符号保持。在小邻域内，由隐函数定理及关于 $Y$ 的一阶导数收敛知过零点唯一。在 $Y=1/2$ 处 $c'=-2$ 且 $2\sqrt{2d}\,\alpha=\sqrt2/4$，给出 \eqref{eq:thresholds} 中首个阈值的偏移。方向数由定理 \ref{thm:shape} 得到。}
+\end{proof}

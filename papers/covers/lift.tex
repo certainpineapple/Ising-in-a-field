@@ -1,0 +1,39 @@
+\section{\bi{Which connected terms lift?}{哪些连通项能提升？}}
+\bi{Use the connected-graph form of the Mayer expansion \cite[Sec.~2]{Ler}. At order $n$ take connected simple graphs on $n$ labels, fix the first label at the origin, and sum over placements of the others with repetitions allowed. The weight is $1/n!$ times the product of bond factors}
+{用 Mayer 展开的连通图形式 \cite[第 2 节]{Ler}。在 $n$ 阶取 $n$ 个标号上的连通简单图，固定第一个标号在原点，对其余点的放置求和，允许重合。权重为 $1/n!$ 乘所有图边因子的积，因子为}
+\[
+ f(v)=
+ \begin{cases}-1&v=0,\\ u_i&v=\pm e_i,\\0&\bi{\text{otherwise}}{\text{其他}}.\end{cases}
+\]
+\bi{Indeed before taking the logarithm each pair contributes $1+f$, excluding repeated sites. Expansion and the labeled exponential formula leave exactly connected graphs in the logarithm. Translation invariance cancels the volume factor. Because $m_i\ge3$, each contributing oriented edge on the base carries a unique step in $\{0,\pm e_i\}$ before reduction. For a closed walk the step sum is $Mw$. The vectors $w$ generate a subgroup $\W\le\Z^d$, called the winding subgroup of this term.}
+{取对数前，每对标号贡献 $1+f$，从而排除重复点。展开后用带标号的指数公式，取对数恰好留下连通图。平移不变性消去体积因子。因 $m_i\ge3$，每条有贡献的基底有向边在约化前都对应唯一的 $\{0,\pm e_i\}$ 中的步。闭路步向量之和形如 $Mw$，这些 $w$ 生成子群 $\W\le\Z^d$，称为该项的绕行子群。}
+
+\begin{lemma}\label{le:lift}
+\bi{A base term contributes with the same weight to $P_L$ if $\W\subseteq L$, and otherwise contributes zero. On the infinite lattice the test is $\W=0$.}
+{若 $\W\subseteq L$，该基底项按原权计入 $P_L$，否则贡献为零。无限晶格上的条件为 $\W=0$。}
+\end{lemma}
+\begin{proof}
+\bi{Starting at the fixed first label, lift along a spanning tree. The remaining edges have the required steps exactly when the displacements of the fundamental cycles are periods in $ML$. These cycles generate all integral cycles. The argument tests only the edges chosen in the expansion. An additional coincidence between unjoined labels does not affect the lift.}
+{从固定的第一个标号出发沿生成树提升。其余边保持所需步向量的充要条件是各基本圈位移都属于 $ML$。基本圈生成所有整数圈。此论证只检验展开中选出的边，未由图边连接的标号有额外重合不影响提升。}
+\end{proof}
+
+\bi{On tori whose shortest period tends to infinity the coefficients therefore stabilize. The Lee--Yang theorem \cite{LY} puts the zeros of the reduced partition polynomial on $|X|=1$. Thus $|[X^n]P_L|\le1/n$ for $n\ge1$, by expanding the logarithm per site. This justifies the bulk series for $|X|<1$ and the same bound for $P_0$.}
+{最短周期趋于无穷时，各阶系数因而稳定。Lee--Yang 定理 \cite{LY} 将约化配分多项式的零点放在 $|X|=1$ 上。展开每点对数可得 $n\ge1$ 时 $|[X^n]P_L|\le1/n$。这就证明了 $|X|<1$ 内的体相级数表示和 $P_0$ 的同一界。}
+
+\subsection{\bi{A volume bound for a lost rank}{绕行秩降低所需的体积}}
+\begin{lemma}\label{le:minor}
+\bi{Suppose $\W$ has rank $s>0$ and its reduction modulo $p$ has smaller rank. For some set $I$ of $s$ coordinates,}
+{设 $\W$ 秩为 $s>0$ 且模 $p$ 约化后秩降低。则存在 $s$ 个坐标组成的集合 $I$ 使}
+\[
+ n-1+s\ge s\Big(p\prod_{i\in I}m_i\Big)^{1/s}.
+\]
+\end{lemma}
+\begin{proof}
+\bi{Choose $s$ fundamental cycles with linearly independent winding vectors and $s$ coordinates with a nonzero minor. All such minors are multiples of $p$. The graph consisting of the spanning tree and the chosen chords has $n-1+s$ edges. Write $C$ for its edge-by-cycle matrix and $A$ for the matrix whose columns are edge steps restricted to the selected coordinates. Then}
+{选取绕行向量线性无关的 $s$ 条基本圈，并选取使对应子式非零的 $s$ 个坐标。所有这些子式均被 $p$ 整除。生成树及所选弦构成的图有 $n-1+s$ 条边。记 $C$ 为以边为行、圈为列的矩阵，$A$ 为各边步向量限制在所选坐标后排成的列矩阵。于是}
+\[
+ p\prod_{i\in I}m_i\le|\det AC|\le\prod_{i\in I}t_i,
+\]
+\bi{where $t_i$ counts steps in direction $i$ of either sign. For the upper bound, a maximal minor of $C$ on rows $S$ is zero if the complementary edges contain a cycle, as restriction to $S$ then kills a nonzero cycle. Otherwise the complement is a spanning tree and the minor has determinant $\pm1$, since in the fundamental basis of this new tree it is a signed identity and both bases generate the integral cycle group. In Cauchy--Binet only sets $S$ containing one edge of each selected direction contribute. Each such term has absolute value at most one. Apply the arithmetic-geometric mean inequality.}
+{其中 $t_i$ 计方向 $i$ 的正反两种步。为证上界，考察 $C$ 在行集 $S$ 上的极大阶子式。若其补边集有圈，则限制到 $S$ 时一个非零圈映为零，故子式为零。否则补边集是生成树，子式为 $\pm1$，因为在这棵新树的基本圈基下它是带符号的单位阵，而两个基都生成整圈群。Cauchy--Binet 公式中只有每个所选方向各取一条边的 $S$ 能有贡献，每项绝对值至多为一。再用算术几何平均不等式。}
+\end{proof}

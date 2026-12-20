@@ -1,0 +1,56 @@
+\section{\bi{Two comparisons of finite volumes}{两种有限体积比较}}
+\subsection{\bi{Averaged infrared bound}{平均红外界}}
+\bi{Let $T$ be an even torus at $K>0$ and $h=0$. If $B$ is a fixed cube of side $L$ in $d\ge3$, then}
+{令 $T$ 为 $K>0$、$h=0$ 时的偶边长环面。在 $d\ge3$ 时，对固定边长 $L$ 的方盒 $B$，有}
+\begin{equation}\label{eq:ir}
+ \limsup_{T\uparrow\Z^d}|B|^{-2}\sum_{x,y\in B}\mean{\sigma_x\sigma_y}_T
+ \le \M(K)^2+\frac{C_d}{KL^{d-2}} .
+\end{equation}
+\bi{We give the normalization of the reflection-positivity argument \cite{FSS,Qiu}. For real shifts $f$ maximize}
+{为固定反射正性论证 \cite{FSS,Qiu} 的归一化，对实平移 $f$ 最大化}
+\[
+ Z(f)=\sum_\sigma\exp\left[-\frac K2\sum_{ij}
+       \big((\sigma_i-f_i)-(\sigma_j-f_j)\big)^2\right].
+\]
+\bi{The maximum exists modulo constants by connectedness. Choose a maximizer with fewest bonds on which $f$ changes. A reflection through two opposite layers of bonds gives $Z(f)^2\le Z(f^+)Z(f^-)$, where each $f^\pm$ copies one half onto its mirror. Indeed across the cut the kernel is a product of positive-semidefinite Gaussian kernels in the shifted spins, so one applies Cauchy--Schwarz to the two weighted half-box sums. If a crossing bond had different shifts, copying the half with fewer internal changes would give another maximizer with strictly fewer changes. Thus constants maximize $Z$.}
+{由于连通性，去掉常数自由度后最大值可以达到。取一个 $f$ 发生变化的键数最少的极大化函数。关于两层相对的键作镜面反射，可得 $Z(f)^2\le Z(f^+)Z(f^-)$，其中 $f^\pm$ 将各自半边复制到镜像。跨切口的核是平移自旋变量上半正定高斯核的乘积，对两侧带权和应用 Cauchy--Schwarz 即可。若某条跨界键两端平移不同，复制内部变化较少的一半就得到变化键更少的极大化函数，矛盾。故常数使 $Z$ 最大。}
+
+\bi{Differentiating twice along $tf$ at zero yields $K\mean{(\sigma^{\mathsf T}\mathcal L f)^2}\le f^{\mathsf T}\mathcal L f$, where $\mathcal L$ is the graph Laplacian. Thus for the Fourier transform of $C_T(x)=\mean{\sigma_0\sigma_x}_T$, using $k=\pi t$ and $t\in[-1,1]^d$,}
+{在零点沿 $tf$ 求二阶导得 $K\mean{(\sigma^{\mathsf T}\mathcal L f)^2}\le f^{\mathsf T}\mathcal L f$，其中 $\mathcal L$ 为图拉普拉斯算子。因此对 $C_T(x)=\mean{\sigma_0\sigma_x}_T$ 的傅里叶变换，写 $k=\pi t$、$t\in[-1,1]^d$，得}
+\[
+ \widehat C_T(k)\le\frac{1}{2K\sum_i(1-\cos k_i)}
+ \le\frac{1}{K\|t\|_\infty^2},\qquad k\ne0.
+\]
+\bi{In the block average the Fourier multiplier is the squared modulus of the transform of the uniform probability on $B$. It is at most one and has normalized integral $L^{-d}$. Inside $\|t\|_\infty\le L^{-1}$ integrate $1/(K\|t\|_\infty^2)$ against $2^{-d}\dd t$ to get $dL^{2-d}/((d-2)K)$. Outside use $L^2/K$ and the integral of the multiplier. The Riemann sums omitting zero converge since a dyadic shell of radius $r$ containing a nonzero mode contributes at most $O_d(r^{d-2}/K)$.}
+{在分块平均中，傅里叶乘子是 $B$ 上均匀概率测度的变换的模平方。它至多为一，归一化积分为 $L^{-d}$。在 $\|t\|_\infty\le L^{-1}$ 内对 $1/(K\|t\|_\infty^2)$ 按 $2^{-d}\dd t$ 积分，得 $dL^{2-d}/((d-2)K)$。外部用 $L^2/K$ 和乘子的积分。略去零点的黎曼和收敛，因为含非零模式的半径 $r$ 二进壳层贡献至多 $O_d(r^{d-2}/K)$。}
+
+\bi{The zero mode contributes the mean square of the torus magnetization per site. For any $m>\M(K)$ choose $h>0$ with $p(K,h)-p(K,0)<hm$. Exponential Markov inequality gives a vanishing probability that the absolute magnetization per site exceeds $m$, by spin symmetry. Sending $m$ down gives \eqref{eq:ir}.}
+{零模的贡献是环面每点磁化的二阶矩。任取 $m>\M(K)$，选择 $h>0$ 使 $p(K,h)-p(K,0)<hm$。由指数 Markov 不等式和自旋对称性，每点磁化绝对值超过 $m$ 的概率趋零。令 $m$ 下降得到式 \eqref{eq:ir}。}
+
+\subsection{\bi{Paying for a field through a change in coupling}{利用耦合变化控制外场效应}}
+\bi{In the zero-field free random-cluster measure of cluster weight two on $\Z^d$, write $\pi_K(r)$ for the probability of connecting $0$ to the inner boundary of $[-r,r]^d$.}
+{在 $\Z^d$ 上簇权重为二的零场自由随机簇测度中，记 $0$ 连至 $[-r,r]^d$ 内边界的概率为 $\pi_K(r)$。}
+
+\begin{lemma}\label{lem:transfer}
+\bi{For $K\ge0$, $h>0$, integer $r\ge1$ and $\delta>0$,}
+{对 $K\ge0$、$h>0$、整数 $r\ge1$ 及 $\delta>0$，}
+\begin{equation}\label{eq:transfer}
+ M(K,h)\le\pi_{K+\delta}(r)+(2r+1)^d h\left(2+\frac{1}{2\delta}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{In a free box $V$, adjoin a fixed positive ghost with coupling $h$ to each vertex. Under Edwards--Sokal \cite{ES} the probability of a connection to the ghost equals the magnetization. Couple ordinary bonds at fields $0$ and $h$ monotonically at the same coupling $k$. Such a coupling follows by common heat-bath updates since the ordinary open probability is $p_b=1-e^{-2k}$ for endpoints already connected and $p_b/(2-p_b)$ otherwise. Ghost bonds open with probability at most $2h$. For each ordinary bond $e=ij$ the probability of a change is exactly}
+{在自由盒 $V$ 中加入取正的虚点，以键强 $h$ 连接每个顶点。依 Edwards--Sokal 表示 \cite{ES}，连至虚点的概率等于磁化。在同一耦合 $k$ 下对外场 $0$ 与 $h$ 的普通边作单调耦合。若两端已连通，普通边的条件开边概率是 $p_b=1-e^{-2k}$，否则是 $p_b/(2-p_b)$，故可用共同热浴更新实现。虚边开启概率至多 $2h$。每条普通边 $e=ij$ 发生变化的概率恰为}
+\[
+ \tfrac12 p_b\big(\mean{\sigma_i\sigma_j}_{V,k,h}
+                 -\mean{\sigma_i\sigma_j}_{V,k,0}\big).
+\]
+\bi{For sites at least $r$ from the boundary, a ghost connection requires a ghost edge in the translated cube of radius $r$, a changed internal edge there, or an arm in the zero-field configuration. The latter probability is at most $\pi_k(r)$ by domain monotonicity. Average over the origin. Each edge is charged at most $(2r+1)^d$ times, and the exceptional boundary fraction is $o(1)$ at fixed $r$. Denoting the per-site pressure by $p_V$ gives}
+{对距边界至少 $r$ 的点，连至虚点要求其半径 $r$ 的平移方盒内有虚边开启，有内部边发生变化，或者零场构型已有通向盒边界的路。最后一个事件由区域单调性知概率至多 $\pi_k(r)$。对起点平均，每条边至多计入 $(2r+1)^d$ 次，固定 $r$ 后例外边界比例为 $o(1)$。以 $p_V$ 表示每点压强，得到}
+\[
+ \partial_h p_V(k,h)\le\pi_k(r)+(2r+1)^d
+ \left(2h+\tfrac12\partial_k[p_V(k,h)-p_V(k,0)]\right)+o(1).
+\]
+\bi{Average over $K\le k\le K+\delta$. The left side dominates its value at $K$ by GKS \cite{GKS}. The pressure difference belongs to $[0,h]$ by spin symmetry and boundedness. Use monotonicity of $\pi$ and take the free volume limit.}
+{在 $K\le k\le K+\delta$ 上平均。由 GKS \cite{GKS}，左边平均值不小于它在 $K$ 的值。由自旋对称性和有界性，压强差属于 $[0,h]$。用 $\pi$ 的单调性并取自由盒极限即得结论。}
+\end{proof}

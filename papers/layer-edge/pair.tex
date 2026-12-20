@@ -1,0 +1,54 @@
+\section{\bi{Contribution of a pair and free particles}{粒子对和其余自由粒子的贡献}}
+\begin{lemma}\label{lem:count}
+\bi{For fixed $u>0$ and $j\ge2$,}
+{固定 $u>0$、$j\ge2$，有}
+\[
+ \lim_{n\to\infty}n^{1-j}\Neg_+(u C_j-D_j)= I_j(u)/(j-2)! .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Fix an integer $R\ge4$ and let $n> 2j(R+2)$. Split $\mathcal A_j$ into the inner part $\dc(A)\le R$ and the outer part. For a lower bound use the principal matrix on the inner part. For an upper bound remove the squared differences in $D_j$ across the cut, keeping all penalties for forbidden moves. On the outer part $C_j=0$ and the remaining Laplacian contributes only one zero. Indeed the graph of subsets with consecutive spacings at least $R+1$ is connected. After labeling particles cyclically, a move transfers one excess unit of spacing to a neighbouring gap. These transfers connect all lists of gaps, and a unit of slack can be carried once around the ring to translate every particle one step.}
+{固定整数 $R\ge4$，取 $n>2j(R+2)$。将 $\mathcal A_j$ 分为 $\dc(A)\le R$ 的内区和其余外区。下界取内区主矩阵。上界在 $D_j$ 中去掉跨切口的差分平方，保留所有禁止移动的惩罚。外区 $C_j=0$，剩下的拉普拉斯算子只贡献一个零本征值。事实上相继间距至少 $R+1$ 的子集图连通。将粒子循环编号后，每次移动把一个多余的间距单位转给相邻间隙。这样能连通所有间距列表，还可以让一个多余单位绕环一圈，从而把所有粒子平移一格。}
+
+\bi{In either inner matrix discard configurations with two distinct unordered pairs at distance $\le R+2$. Their number is $O_{R,j}(n^{j-2})$: the two pairs impose two bounded separations, even if they share a site. Principal deletion changes the count by at most that number. Each remaining set has a unique short pair. Write its endpoints as $x,x+r$ along the shorter positive arc, $2\le r\le R$. The other $m=j-2$ sites form an unordered set. On these indices the matrix is exactly the restriction of a product model with the following independent coordinates:}
+{对两种内区矩阵均删去有两对不同无序点对距离 $\le R+2$ 的构型。其数为 $O_{R,j}(n^{j-2})$，因为即使两对共用一点，也会施加两个有界距离限制。删主行列对计数的影响至多为此数。每个剩余集合恰有一对短距离点。将该对沿正向短弧写成 $x,x+r$，其中 $2\le r\le R$。其余 $m=j-2$ 点组成无序集合。在这些指标上，矩阵恰为下列独立坐标乘积模型的限制。}
+\begin{itemize}
+\item \bi{The marked pair moves by single steps of either endpoint, subject to $2\le r\le R$, with diagonal $-4+u\ind_{r=2}+b\ind_{r=R}$. Here $b=0$ for the lower and $b=2$ for the upper bound.}
+{标记点对每次移动一个端点一格，保持 $2\le r\le R$，对角元为 $-4+u\ind_{r=2}+b\ind_{r=R}$。下界取 $b=0$，上界取 $b=2$。}
+\item \bi{The other coordinates carry the negative sum of $m$ independent cycle Laplacians on the symmetric tensor power, allowing coincident sites.}
+{其余坐标携带对称张量幂上的 $m$ 个独立环拉普拉斯算子的负和，允许重合点。}
+\end{itemize}
+\bi{Indeed a step between retained sets cannot change the identity of the marked pair. At $r=R$ exactly two moves leave the inner part, giving the stated diagonal change. On distinct spectator sites each valid move has matrix element one in the normalized symmetric basis. Restoring the omitted product indices costs $O_{R,j}(n^{j-2})$ again: every discrepancy requires a further coincidence or bounded separation. Thus interlacing compares both bounds to the corresponding product counts to this accuracy.}
+{事实上在保留集合间走一步不会改变标记对的身份。$r=R$ 时恰有两种移动离开内区，给出上述对角改变量。其余点互异时每个有效移动在归一化对称基中的矩阵元为一。补回所缺乘积指标仍只花费 $O_{R,j}(n^{j-2})$，因为每个差异都需要额外的重合或有界距离。故由交错性，上下界均可以此精度同相应乘积计数比较。}
+
+\bi{Fourier transformation in $x$ with momentum $q$ gives hoppings $1+e^{\pm\ii q}$, reduced by a diagonal phase to $a=2\cos(q/2)$ for $-\pi\le q\le\pi$. Fourier transformation of the spectators adds $-2\sum_i(1-\cos k_i)$ to the diagonal. Let $c=4+2\sum_i(1-\cos k_i)$ and let $A_R$ join consecutive sites in $\{2,\ldots,R\}$. The fibre is}
+{对 $x$ 作动量 $q$ 的 Fourier 变换得到跃迁 $1+e^{\pm\ii q}$，在 $-\pi\le q\le\pi$ 内用对角相位化为 $a=2\cos(q/2)$。其余点的 Fourier 变换给对角元再加 $-2\sum_i(1-\cos k_i)$。记 $c=4+2\sum_i(1-\cos k_i)$，$A_R$ 为连接 $\{2,\ldots,R\}$ 内相继点的邻接矩阵。所得纤维为}
+\[
+ u\,|2\rangle\langle2|-B_R,\qquad
+ B_R=cI-a A_R-b\,|R\rangle\langle R| .
+\]
+\bi{Here $B_R>0$: at the worst values $c=4,a=2,b=2$ its form is twice the sum of nearest-neighbour squared differences plus twice the left endpoint square, and for smaller hopping one can apply this comparison to absolute values. Hence each fibre contributes the indicator of}
+{这里 $B_R>0$。在最不利的 $c=4,a=2,b=2$ 情形，二次型为最近邻差分平方和的两倍加左端点平方的两倍。跃迁较小时可对绝对值作这一比较。因此每个纤维贡献下式的示性函数}
+\[
+ u\,\langle2|B_R^{-1}|2\rangle\ge1.
+\]
+\bi{This criterion follows by congruence with $B_R^{-1/2}$. For fixed $R$ the equality set has measure zero: the inverse entry is strictly increasing in $a$ on $0<a<2$ by the positive walk expansion about the diagonal. Consequently the normalized grid sums converge to the uniform integral. The symmetric spectator momenta supply the factor $1/m!$, since repeated momenta account for only $O_j(n^m)$ grid points including $q$ when $m\ge1$; the convention for $m=0$ is one empty list.}
+{此判据由 $B_R^{-1/2}$ 合同变换得到。固定 $R$ 时等号集合为零测集。以对角部分为基准的正游走展开表明逆矩阵左端元在 $0<a<2$ 上随 $a$ 严格递增。因此归一化网格和收敛到均匀积分。其余粒子的对称动量给出因子 $1/m!$，因为 $m\ge1$ 时重复动量连同 $q$ 至多占 $O_j(n^m)$ 个网格点；$m=0$ 时约定有一个空列表。}
+
+\bi{For $a<2$ row sums of the walk transition weights are uniformly less than one, bounded by $\max(2a/c,a/(c-b))$. Thus the inverse entry has the same limit for both cuts as $R\to\infty$, since walks reaching the far end have diverging length. By the Schur complement on the half-line this limit is}
+{当 $a<2$ 时，游走步权重的行和由 $\max(2a/c,a/(c-b))$ 控制，一致小于一。因此在 $R\to\infty$ 时，两种切割所得逆矩阵元有相同极限，因为到达远端的游走长度趋于无穷。在半线上作 Schur 补得到此极限为}
+\[
+ g=\frac{2}{c+\sqrt{c^2-4a^2}},
+ \qquad g=(c-a^2 g)^{-1}.
+\]
+\bi{The smaller root follows by continuity from $a=0$. The equality $u g=1$ has measure zero again, and $u g>1$ is exactly \eqref{eq:I}. Equivalently the relative coordinate decays by the factor $a/u$ per step, with eigenvalue $u+a^2/u-c$. Dominated convergence now squeezes the two bounds to the same integral.}
+{从 $a=0$ 连续延拓选出较小根。等式 $u g=1$ 再次只有零测集的解，$u g>1$ 正是式 \eqref{eq:I}。等价地，相对坐标每步按因子 $a/u$ 衰减，本征值为 $u+a^2/u-c$。由控制收敛，上下界遂夹到同一个积分。}
+\end{proof}
+
+\begin{proof}[\bi{Completion of Theorem~\ref{th:main}}{定理 \ref{th:main} 的证明续}]
+\bi{For $u>2$ the pair alone has the decay modulus of \cite[Eq.~(5.45)]{XXZ} with $\Delta=u/2$ and separation index $r-1$. Its shifted eigenvalue here is $2u-4-uE_2(q)$. Counting only the part above the global threshold also requires the spectator energies.}
+{当 $u>2$ 时，单独一对的衰减因子模与文献 \cite[式~(5.45)]{XXZ} 在 $\Delta=u/2$、间距指标 $r-1$ 时相同。这里平移并缩放后的本征值为 $2u-4-uE_2(q)$。只计越过全局阈值的部分还需考虑其余粒子的能量。}
+
+\bi{The same null-set argument gives continuity of $I_j(u)$ for $u>0$. Fix $0<\epsilon<\alpha$ and in \eqref{eq:sand} replace $CX$ by $\epsilon$ once $CX\le\epsilon$. Apply Lemma~\ref{lem:count} at the two fixed parameters $V/(\alpha\pm\epsilon)$, then let $\epsilon\downarrow0$. This proves \eqref{eq:limit} without a relation between width and field. The case $j=1$ mentioned after the theorem follows from the discrete symbol estimate and the quadratic minimum of $h(0,X)-h(k,X)$, of curvature comparable to $X$.}
+{同一零测集论证给出 $I_j(u)$ 在 $u>0$ 的连续性。固定 $0<\epsilon<\alpha$，一旦 $CX\le\epsilon$ 即在式 \eqref{eq:sand} 中用 $\epsilon$ 替代 $CX$。对两个固定参数 $V/(\alpha\pm\epsilon)$ 使用引理 \ref{lem:count}，再令 $\epsilon\downarrow0$。这就证明了式 \eqref{eq:limit}，无需规定宽度与场的关系。定理后提到的 $j=1$ 情形由离散符号估计和 $h(0,X)-h(k,X)$ 曲率与 $X$ 同阶的二次极小值得到。}
+\end{proof}

@@ -1,0 +1,61 @@
+\section{\bi{Reading spontaneous order from the coefficients}{从系数读取自发有序}}
+\begin{lemma}\label{lem:coef}
+\bi{For $d\ge2$ and $n\ge1$, $a_n(y)=2\cdot4^{-n}(1-y)^n P_{d,n}(y)$, with $P_{d,n}\in\Z[y]$ of degree at most $(d-1)n$. Each $\ell_n$ with $n>0$ increases strictly from zero to one as $K$ runs from zero to infinity. For $0<K<\infty$,}
+{对 $d\ge2$、$n\ge1$，有 $a_n(y)=2\cdot4^{-n}(1-y)^n P_{d,n}(y)$，其中 $P_{d,n}\in\Z[y]$，次数至多 $(d-1)n$。当 $K$ 从零增至无穷时，每个正阶 $\ell_n$ 都从零严格增至一。对 $0<K<\infty$ 有}
+\[
+ 1=\ell_0(K)>\ell_1(K)>\cdots\downarrow \M(K).
+\]
+\end{lemma}
+
+\subsection{\bi{The finite row}{有限阶多项式}}
+\bi{Here are the details of the normalization in \cite{Mou,Li,previous}. On a torus, put $z=e^{-2h}$, $x=4z/(1+z)^2$. A minus set $A$ has weight $z^{|A|}y^{d|A|-e(A)}$ relative to all plus, where $e(A)$ counts internal edges. Let $Q$ sum these weights and let $D$ be the sum restricted to $0\in A$, divided by $Q$. Then}
+{先给出文献 \cite{Mou,Li,previous} 所用归一化的细节。环面上取 $z=e^{-2h}$、$x=4z/(1+z)^2$。负自旋集 $A$ 相对全正的权为 $z^{|A|}y^{d|A|-e(A)}$，$e(A)$ 计内部边。记 $Q$ 为总权，$D$ 为限制到 $0\in A$ 的权和除以 $Q$。于是}
+\[
+ F=\mean{\sigma_0}/u=(1-2D)(1+z)/(1-z).
+\]
+\bi{The coefficient of $z^j$ in $D$ has integer coefficients in $y$ and degree at most $dj$. Only connected supports containing $0$ remain. Indeed give the sites separate activities, set those outside a proposed support to zero, and cancel all factors for components away from $0$. Thus coefficients through order $n$ stabilize on tori of side greater than $2n+1$. Inverting $z=(x/4)(1+z)^2$ recursively gives integer coefficients in $x/4$. The nonconstant coefficients of $F$ in that variable are even. To see the factor at $y=1$, consider a finite graph $G$ with couplings $K_e\ge0$, $q_e=e^{-2K_e}$, and set}
+{在 $D$ 中，$z^j$ 的系数是次数不超过 $dj$ 的整系数多项式。仅余含 $0$ 的连通支撑。事实上，给各格点不同的活动度，令候选支撑外的活动度为零，所有不含 $0$ 的分量都在分子分母间消去。因此边长大于 $2n+1$ 的环面上前 $n$ 阶已经稳定。递推求解 $z=(x/4)(1+z)^2$ 得到关于 $x/4$ 的整系数级数，$F$ 在此变量下的非常数项都是偶数倍。为看清 $y=1$ 处的因子，取耦合 $K_e\ge0$ 的有限图 $G$，记 $q_e=e^{-2K_e}$，并置}
+\[
+ P_G=\frac{Z_G\,e^{-\sum_eK_e}}{(2\cosh h)^{|V|}}
+ =\E_u\prod_{ij\in E}(1-(1-q_{ij})\ind_{\sigma_i\ne\sigma_j}),
+\]
+\bi{where the expectation uses independent spins of mean $u$. At total order $k$ in $1-q_e$, inversion symmetry and the use of at most $2k$ spins imply degree at most $k$ in $x$. The same filtration holds for $\log P_G$. Use $-2x\partial_x\log P_G=\sum_i(F_i-1)$ with $F_i=\mean{\sigma_i}/u$ and substitute $q_e=\sqrt y$ near one. Translation invariance gives the asserted divisibility.}
+{期望取均值为 $u$ 的独立自旋。关于 $1-q_e$ 的总阶 $k$ 至多涉及 $2k$ 个自旋，由反演对称性，关于 $x$ 次数至多为 $k$。取 $\log P_G$ 保持这个约束。置 $F_i=\mean{\sigma_i}/u$，用 $-2x\partial_x\log P_G=\sum_i(F_i-1)$，在一附近代入 $q_e=\sqrt y$，由平移不变性即得整除性。}
+
+\bi{By the Lee--Yang theorem \cite{LY}, the zeros of $Q$ are $e^{\ii\theta}$. Pairing conjugates in its logarithmic derivative shows that $F$ is the empirical mean of $(1-\lambda x)^{-1}$ with $\lambda=(1+\cos\theta)/2$. In particular $0\le a_n\le1$. This justifies passage to the limit for $x<1$ and gives \eqref{eq:row}. The same limit of magnetizations holds for free boxes after spatial averaging. Indeed their pressures differ from periodic ones by a vanishing boundary term, and the periodic derivatives converge locally uniformly at $h>0$, so convexity gives the assertion.}
+{由 Lee--Yang 定理 \cite{LY}，$Q$ 的零点形如 $e^{\ii\theta}$。在对数导数中将共轭零点配对，得 $F$ 是 $(1-\lambda x)^{-1}$ 的经验平均，其中 $\lambda=(1+\cos\theta)/2$。特别地 $0\le a_n\le1$，故 $x<1$ 时可取极限，得到式 \eqref{eq:row}。自由盒的空间平均磁化也有相同极限。其压强与周期压强之差是趋零的边界项，周期情形的导数在 $h>0$ 局部一致收敛，故可用凸性。}
+
+\subsection{\bi{Why normalization preserves the order}{归一化后为何仍有单调性}}
+\bi{Ordinary moment monotonicity does not suffice to compare the quotients by $b_n$. We include the replica argument from \cite{previous}. For two independent copies put $d_i=(\sigma_i-\tau_i)/2$, $s_i=(\sigma_i+\tau_i)/2$. Write $V_{ij}=\Cov(\sigma_i,\sigma_j)$, $R_D=P_{G-D}/P_G$ and}
+{普通矩的单调性不足以比较除以 $b_n$ 后的商。这里给出文献 \cite{previous} 的双副本论证。取独立副本，置 $d_i=(\sigma_i-\tau_i)/2$、$s_i=(\sigma_i+\tau_i)/2$。记 $V_{ij}=\Cov(\sigma_i,\sigma_j)$、$R_D=P_{G-D}/P_G$，定义}
+\begin{align*}
+ T_D(i,j)&=2^{-|D|}\sum_{\eta\in\{\pm1\}^D}\eta_i\eta_j
+ \sum_{\substack{A\subseteq E(D)\\ (D,A)\ \bi{\text{connected}}{\text{连通}}}}
+ \prod_{ab\in A}(e^{2K_{ab}\eta_a\eta_b}-1),\\
+ W_D(i,j)&=2(x/2)^{|D|}T_D(i,j)R_D^2\prod_{e:e\cap D\ne\varnothing}q_e .
+\end{align*}
+\bi{Here $E(D)$ is the set of internal edges, and a singleton is connected. The sign average gives $T_D\ge0$ by splitting each factor into $\cosh(2K_{ab})-1$ and $\eta_a\eta_b\sinh(2K_{ab})$. For $B_{i;ab}=\partial_{K_{ab}}F_i$ we have}
+{这里 $E(D)$ 表示内部边，单点也算连通。将每个因子拆成 $\cosh(2K_{ab})-1$ 和 $\eta_a\eta_b\sinh(2K_{ab})$，符号平均后可知 $T_D\ge0$。记 $B_{i;ab}=\partial_{K_{ab}}F_i$，则有}
+\[
+ V_{ij}=\sum_{D\supseteq\{i,j\}}W_D(i,j),\qquad
+ B_{i;ab}=\sum_{\substack{D\ni i,a\\b\notin D}}W_D(i,a)F_b^{G-D}
+ +\sum_{\substack{D\ni i,b\\a\notin D}}W_D(i,b)F_a^{G-D}.
+\]
+\bi{Indeed $V_{ij}=2\E d_i d_j$ and $uB_{i;ab}=2\E d_i(d_a s_b+d_b s_a)$. Expand the difference interactions as $1+(e^{2K_{ab}d_a d_b}-1)$, keeping sum interactions intact. In the component $D$ selected by $i$, $s$ vanishes, and the other difference insertion must be present by the sign flip on $D$. The outside contributes $Z_{G-D}^2$ with the indicated insertion if any. Dividing by $Z_G^2$ gives the formulas.}
+{事实上 $V_{ij}=2\E d_i d_j$，$uB_{i;ab}=2\E d_i(d_a s_b+d_b s_a)$。将差变量相互作用展开为 $1+(e^{2K_{ab}d_a d_b}-1)$，和变量相互作用不展开。点 $i$ 选出的分量 $D$ 中 $s$ 为零，对 $D$ 反号说明其中必须含另一个差变量插入点。外部给出 $Z_{G-D}^2$ 及相应插入。除以 $Z_G^2$ 即得两式。}
+
+\bi{Set $L_e=1-\mean{\sigma_a\sigma_b}=-\partial_{K_e}\log P_G$. Differentiation and edge deletion give}
+{置 $L_e=1-\mean{\sigma_a\sigma_b}=-\partial_{K_e}\log P_G$。求导和删边分别给出}
+\[
+ 2n[x^n]L_e=\sum_i[x^n]B_{i;e},\qquad P_{G\setminus e}/P_G=1+(q_e^{-1}-1)L_e/2.
+\]
+\bi{For all graphs simultaneously, start with $F_i(0)=R_D(0)=1$ at $x=0$ and zero constant terms in $V,B,L$. The factor $x^{|D|}$ gives positivity at the next degree for $V,B$, hence for $L$ (positivity here includes zero). Multiply deletion ratios until $D$ is isolated to obtain it for $R_D$, and integrate $B$ from zero couplings for $F_i$. This proves the induction.}
+{对所有图同时归纳。在 $x=0$ 处从 $F_i(0)=R_D(0)=1$ 和 $V,B,L$ 常数项为零开始。由因子 $x^{|D|}$ 得到 $V,B$ 下一阶非负，进而 $L$ 这一阶也非负。将删边比值相乘直至 $D$ 孤立，得到 $R_D$ 的非负性。从零耦合起对 $B$ 积分则得到 $F_i$ 的非负性，归纳完成。}
+
+\bi{On the torus compare coefficients in $\partial_h M=\sum_j V_{0j}$, using $M$ here for the finite mean. At every stabilized order}
+{在环面上以 $M$ 暂记有限体积均值，比较 $\partial_h M=\sum_j V_{0j}$ 的系数。在每个已稳定的阶数上有}
+\[
+ (2n+1)b_n(\ell_n-\ell_{n+1})=[x^{n+1}]\sum_j V_{0j}>0.
+\]
+\bi{Strictness follows by taking $j=ne_1$ and $D$ the intervening path including both endpoints. The product of all its $\sinh$ terms contributes positively, including the empty product at $n=0$. Monotonicity in $K$ follows from $B$. The endpoints follow by independence at zero and by $D\to0$ coefficientwise in the minus-set quotient at infinite coupling, since every nonempty finite set has a boundary. A nonconstant monotone polynomial is strictly monotone. Finally $ub_nx^n$ sum to one and escape every finite set as $h\downarrow0$. Their mean of $\ell_n$ tends to the tail limit, proving Lemma~\ref{lem:coef}.}
+{取 $j=ne_1$，令 $D$ 为包含端点的中间路径。路径上所有 $\sinh$ 项的乘积给出严格正贡献，$n=0$ 时为空积。关于 $K$ 的单调性由 $B$ 得出。端点值分别由零耦合时的独立性和无穷耦合时负自旋集之商 $D$ 逐项趋零得出，后者用到每个非空有限集都有边界。非常数的单调多项式必严格单调。最后，权 $ub_nx^n$ 之和为一，且在 $h\downarrow0$ 时逃离任何有限集。其对 $\ell_n$ 的平均趋于尾极限，引理 \ref{lem:coef} 得证。}

@@ -1,0 +1,86 @@
+\section{\bi{An arbitrary infinite set of orders}{任意无穷阶数集}}
+\bi{The next elementary argument is the positive real case of the orbit test for hypergeometric products. Compare the sequence-ring statement in \cite[Theorems 9.1--9.2]{Sch}. We need a conclusion even on a sparse set of indices.}
+{下面的初等论证使用超几何乘积的轨道检验，限于正实乘积。序列环中的相应结论见文献 \cite[定理 9.1--9.2]{Sch}。这里还要处理稀疏的指标集。}
+\begin{lemma}\label{beta}
+\bi{A nontrivial finite sum $\sum_d f_d(n)\bt_n^d$ with distinct integer powers and nonzero rational functions $f_d\in\C(X)$ has only finitely many zeros on the positive integers where it is defined.}
+{有限和 $\sum_d f_d(n)\bt_n^d$ 若指数为互异整数，系数为非零有理函数 $f_d\in\C(X)$，且至少有一项，则在有定义的正整数中只可能有有限多个零点。}
+\end{lemma}
+\begin{proof}
+\bi{Take a nontrivial real or imaginary part on the real axis. For real coefficients prove eventual strict sign by induction on the number of terms. One term is immediate. Divide by one term to make it $1$, then take a forward difference. Each remaining term $g(n)\bt_n^e$, $e\ne0$, becomes}
+{在实轴上取非平凡的实部或虚部。对实系数按项数归纳证明最终严格同号。单项时显然。除以一项使其变为 $1$，再作前向差分。其余各项 $g(n)\bt_n^e$，$e\ne0$，变成}
+\[
+ \left(g(n+1)\left(\frac{n+1/2}{n+1}\right)^e-g(n)\right)\bt_n^e .
+\]
+\bi{The coefficient cannot vanish identically. The orders of zeros and poles of $g(X+1)/g(X)$ sum to zero on each orbit modulo $\Z$. The required quotient has nonzero sums on the integer and half-integer orbits. Thus the difference has one fewer term and eventually has strict sign. The normalized sum is eventually strictly monotone and hence eventually of strict sign. Multiplying back preserves the conclusion.}
+{系数不可能恒零。$g(X+1)/g(X)$ 的零极点阶数在模 $\Z$ 的每条轨道上求和为零，所需的商却在整数与半整数轨道上各有非零和。因此差分恰少一项，最终严格同号。归一化和最终严格单调，因而最终严格同号。乘回后结论保持。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{main}}{定理 \ref{main} 的证明}]
+\bi{Suppose an identity holds on an infinite set $I$. For the normalized coefficients, each power of $s$ after substituting $U_j$ has a rational coefficient in $X$ vanishing on $I$, contradicting Proposition~\ref{formal}. For the original coefficients substitute $a_{n+j}=\bt_n R_j(n) U(n+j,s)$, where $R_j(n)=\bt_{n+j}/\bt_n$ is rational and nonzero. Group by total degree in the $Y_j$. At each power of $s$ the resulting sum has exactly the form of Lemma~\ref{beta} after zero coefficients are discarded. Each degree must vanish separately. Any nonzero homogeneous part of $P$, after the invertible rescaling by $R_j$, contradicts Proposition~\ref{formal}.}
+{设恒等式在无穷集 $I$ 上成立。对归一化系数，代入 $U_j$ 后每个 $s$ 幂的系数都是在 $I$ 上为零的 $X$ 的有理函数，与命题 \ref{formal} 矛盾。对原系数代入 $a_{n+j}=\bt_n R_j(n) U(n+j,s)$，其中 $R_j(n)=\bt_{n+j}/\bt_n$ 是非零有理函数。按 $Y_j$ 总次数分组。固定 $s$ 的幂并去掉零系数后，所得和正是引理 \ref{beta} 的形式。因此各次分别为零。取 $P$ 任一非零齐次部分，对变量作 $R_j$ 的可逆缩放，便与命题 \ref{formal} 矛盾。}
+
+\bi{For fixed $s_0$ use the finitely many distinct monomials of a proposed relation, now in $X,Y$ alone, as column headings. Evaluate on rows $n\in I$, keeping $s$ symbolic. Entries belong to $\mathbb Q[s]$. Specialization at $s_0$ makes every full column minor zero, hence each vanishes identically by transcendence. A maximal independent set of rows over $\mathbb Q(s)$ is finite and yields a nonzero common column relation, already excluded.}
+{对固定的 $s_0$，以假设关系中关于 $X,Y$ 的有限多个不同单项式为列，取 $n\in I$ 为行，保留 $s$ 为变量求值。矩阵元属于 $\mathbb Q[s]$。代入 $s_0$ 后所有满列阶子式均为零，由超越性知它们恒零。在 $\mathbb Q(s)$ 上取极大线性无关行组，它是有限的，给出所有行共有的非零列关系，已被排除。}
+\end{proof}
+
+\section{\bi{From one tree to a product of trees}{从单棵树到两树乘积}}\label{examples}
+\bi{The lattice $\Z^d$ for $d\ge2$ has $\io=0$ by boxes. Projections dropping the first and the second coordinate have sizes with product at least $k$. Each occupied line costs two edges, hence $B(k)\ge4\sqrt{k}$. For a regular hyperbolic tiling with face size $p$ and degree $q$, the edge constant is \cite[Theorem 4.1]{HJL}}
+{对 $d\ge2$ 的 $\Z^d$，由方盒知 $\io=0$。分别删去第一、第二坐标所得的两个投影大小之积至少为 $k$，每条非空直线至少花费两条边，故 $B(k)\ge4\sqrt{k}$。对面边数 $p$、顶点度数 $q$ 的正则双曲镶嵌，边等周常数为 \cite[定理 4.1]{HJL}}
+\[
+ \io=(q-2)\sqrt{1-4/m},\qquad m=(p-2)(q-2)>4.
+\]
+\bi{It is irrational since $(m-3)^2<m(m-4)<(m-2)^2$.}
+{由 $(m-3)^2<m(m-4)<(m-2)^2$ 知其无理。}
+
+\begin{lemma}\label{excess}
+\bi{In every infinite connected locally finite vertex-transitive graph, every nonempty finite $A$ satisfies}
+{在任意无限连通、局部有限的顶点传递图中，每个非空有限集 $A$ 都满足}
+\[
+ E(A):=|\bd A|-\io|A|\ \ge 2 .
+\]
+\end{lemma}
+\begin{proof}
+\bi{If not, take a counterexample $A$ of smallest size, set $\delta=2-E(A)>0$ and start with $U=A$. Given finite $U$ choose a vertex just outside $U$ adjacent to it. Move a copy $A'$ of $A$ onto that vertex, meaning that the copy contains it. If $A'$ misses $U$, their union saves at least two boundary edges. Otherwise $U\cap A'$ is a nonempty proper subset of $A'$ and has excess at least two by minimality. Submodularity of the cut and additivity of size give in both cases}
+{否则取基数最小的反例 $A$，令 $\delta=2-E(A)>0$，从 $U=A$ 出发。给定有限集 $U$，取其外部一个与之相邻的顶点。用自同构把 $A$ 移成包含该顶点的副本 $A'$。若 $A'$ 与 $U$ 不相交，合并至少省两条割边。否则 $U\cap A'$ 为 $A'$ 的非空真子集，由最小性其超额至少为二。由割函数次模性及体积可加性，两种情况都给出}
+\[
+ E(U\cup A')\le E(U)+E(A)-2=E(U)-\delta.
+\]
+\bi{Repeating gives a negative excess in finitely many steps, contrary to the definition of $\io$.}
+{反复合并，有限步后即得负超额，与 $\io$ 的定义矛盾。}
+\end{proof}
+
+\begin{corollary}\label{prod}
+\bi{The Cartesian product of any two infinite connected locally finite vertex-transitive graphs satisfies Theorem~\ref{main}. For infinite regular trees of degrees $p,q\ge2$, including lines,}
+{任意两张无限连通、局部有限、顶点传递图的笛卡尔积均满足定理 \ref{main}。特别地，对度数 $p,q\ge2$ 的无限正则树，含直线在内，有}
+\begin{equation}\label{tree}
+ B_{T_p\square T_q}(k)=(p+q-4)k+2\lceil 2\sqrt k\rceil .
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{Slicing in each factor gives the sum of the two constants as a lower bound for the product constant. Rectangular products of near-minimizers give the reverse. Each nonempty fiber has excess at least two by Lemma~\ref{excess}. With $m_i$ such fibers in direction $i$, $m_1m_2\ge k$. The excess is at least $2(m_1+m_2)\ge2\lceil 2\sqrt k\rceil$.}
+{按两因子切片，得乘积常数至少为两常数之和。取逼近下确界的两个集合之积得反向不等式。由引理 \ref{excess}，每个非空纤维的超额至少为二。第 $i$ 个方向有 $m_i$ 个这样的纤维时，$m_1m_2\ge k$，故总超额至少为 $2(m_1+m_2)\ge2\lceil 2\sqrt k\rceil$。}
+
+\bi{The tree case is also a consequence of the reduction to paths in \cite[Corollary 3]{Bez} and the grid theorem \cite[Theorem 1]{AB}. Enclose each projection in a finite subtree of size at least $k$ and maximize the number of induced edges. Here is a direct verification. In a tree of degree $p$, a finite set of size $a$ with $b$ components has $(p-2)a+2b$ outgoing edges. Thus the two families of fibers together pay at least $2(m_1+m_2)$ in excess. To attain \eqref{tree}, put $u=\lfloor\sqrt k\rfloor$, $v=\lceil k/u\rceil$, so $u+v=\lceil 2\sqrt{k}\rceil$ by splitting at $k=u(u+1)$. In two bi-infinite paths fill a $u$ by $v$ rectangle and remove the last $uv-k<u$ sites from its last column. All nonempty fibers remain connected.}
+{树的情形也来自文献 \cite[推论 3]{Bez} 的路径归约和格点定理 \cite[定理 1]{AB}。把两个投影分别包在至少含 $k$ 个点的有限子树中，求最大诱导内边数即可。这里直接验证。度数为 $p$ 的树中，含 $a$ 个顶点、$b$ 个连通分支的有限集有 $(p-2)a+2b$ 条出边。故两族纤维总超额至少为 $2(m_1+m_2)$。令 $u=\lfloor\sqrt k\rfloor$，$v=\lceil k/u\rceil$，以 $k=u(u+1)$ 分情形即得 $u+v=\lceil 2\sqrt{k}\rceil$。在两条双无限路径的乘积中取 $u$ 行 $v$ 列矩形，从最后一列末端删去 $uv-k<u$ 个点。所有非空纤维仍连通，故达到式 \eqref{tree}。}
+\end{proof}
+
+\bi{In contrast the cavity odds $w$ for a single tree of degree $p$ obey}
+{单棵度数为 $p$ 的树则不同。删去父边后的负正权重比 $w$ 满足}
+\[
+ w=z\left(\frac{s+w}{1+sw}\right)^{p-1},\qquad
+ \frac{1-M}{1+M}=z\left(\frac{s+w}{1+sw}\right)^p .
+\]
+\bi{These follow by summing each child independently and selecting the solution vanishing at $z=0$. Hence $M/\tanh h$ is algebraic in $x$ over $\C(s)$. Its successive derivatives lie in one finite extension of $\C(s,x)$, giving a linear differential equation, hence a finite recurrence. This example explains the role of the growing excess in \eqref{tree}. We have no converse for bounded excess.}
+{逐个独立求和子树并取 $z=0$ 时为零的解即得。因此 $M/\tanh h$ 关于 $x$ 在 $\C(s)$ 上代数。逐次导数都落在 $\C(s,x)$ 的同一个有限扩张中，产生线性微分方程，继而有有限递推。此例说明了式 \eqref{tree} 中超额增长的作用。一般有界超额情形尚无逆命题。}
+
+\section{\bi{Finite registers}{固定数量的寄存器}}
+\begin{corollary}\label{regs}
+\bi{Fix $s_0$ as in Theorem~\ref{main}. Suppose $d$ scalar registers and finite control generate $a_n$ or $\ell_n$ in order by a finite instruction table of rational operations. The only numerical inputs beyond the registers are fixed constants and the current output index. Branch choices may be arbitrary, with no extra numerical input. Count emitting a value as an instruction. For each fixed $b$, only finitely many blocks of $d+1$ consecutive outputs can be emitted in at most $b$ instructions. Thus the average instruction count per output diverges.}
+{固定定理 \ref{main} 所述的 $s_0$。设用 $d$ 个标量寄存器及有限控制，以一张有限的有理运算指令表依次产生 $a_n$ 或 $\ell_n$。寄存器外只可读取固定常数和当前输出序号。分支可以任意选取，但不能传入额外数值。输出一次也算一条指令。对任意固定 $b$，能在至多 $b$ 条指令内输出的连续 $d+1$ 项块只有有限多个。因此每项的平均指令数趋于无穷。}
+\end{corollary}
+\begin{proof}
+\bi{Apply the elimination argument of \cite[Theorem 7.1]{Cad}, recalled in \cite[Theorem 5]{Cle}, along each possible path from just before the first output through the last. On the path the outputs are rational functions of $d$ starting values over $\C(n)$, hence algebraically dependent. Clear denominators in the identity using the actual divisors, all nonzero on a valid run. Multiply the nonzero relations for the finitely many valid paths of length at most $b$. Theorem~\ref{main} excludes infinitely many starting indices. Partition into disjoint blocks and then let $b$ increase.}
+{沿从首次输出前到最后一次输出的每条可能路径应用文献 \cite[定理 7.1]{Cad} 的消元论证，另见文献 \cite[定理 5]{Cle} 的转述。路径上各输出均为 $d$ 个起始值在 $\C(n)$ 上的有理函数，故代数相关。清分母时使用实际的除数，它们在有效运行中都非零。长度至多 $b$ 的有效路径只有有限条，将其非零关系相乘。由定理 \ref{main}，起始序号只能有有限多个。分成互不相交的块，再让 $b$ 增大即可。}
+\end{proof}
+\bi{The statement does not address growing storage, floor operations, table lookup, approximation or bit complexity. A constant-time symbolic program using the same rational operations would give a forbidden relation over $\C(n,s)$ by the same argument.}
+{上述结论不涉及可增长的存储、取整、查表、近似计算或位复杂度。同一论证在 $\C(n,s)$ 上也排除了每项恒定步数的同类符号有理程序。}

@@ -1,0 +1,40 @@
+\section{\bi{How much does one cover remember?}{一张覆盖能保留多少信息？}}
+\bi{A short connected cluster on a finite torus looks as it does in the bulk until it winds around a period. Enlarging the torus delays this obstruction. Our question fixes the maximum volume of each input and allows several different identifications of the boundary. Can a linear combination recover orders beyond the best single identification?}
+{有限环面上的一个小连通簇，在绕过周期之前与体相中的局部构型相同。放大环面能推迟这类偏差。这里固定单张输入的最大体积，允许使用多种边界识别。它们的线性组合能否超过任意单种识别所能恢复的阶数？}
+
+\bi{Helical lattices and signed cancellation of short loops were used by Bhanot, Creutz and Lacki \cite[p.~5]{BCL} and developed further in \cite[pp.~6--8]{BCH}. The latter explicitly discuss diagrams that wrap in several ways. Finite-lattice subtraction also removes classes of missing clusters \cite{AT}. In the planar calculation of \cite[Sec.~2]{old} a projective average at one prime removes rank one. We use that test in arbitrary dimension and interpolate in the reciprocal of the prime, with a bound on when a simultaneous winding can be lost. We also solve a different, single-prime inversion problem.}
+{Bhanot、Creutz 和 Lacki \cite[第 5 页]{BCL} 已使用螺旋晶格及带符号的短圈抵消，文献 \cite[第 6--8 页]{BCH} 进一步发展这种方法，并明确讨论多重绕行的图。有限晶格减法也能消去某些遗漏的簇 \cite{AT}。在文献 \cite[第 2 节]{old} 的平面计算中，单个素数上的射影平均消去了秩一项。我们在任意维使用此检验，对素数的倒数插值，并定量限制多重绕行何时会丢失。另求解单一素数下的反演问题。}
+
+\subsection{\bi{Parameters and data}{参数和数据}}
+\bi{Fix $d\ge2$, integers $m_i\ge3$, and $M=\mathrm{diag}(m_i)$. Every finite-index subgroup $L\le\Z^d$ gives a torus $\Z^d/ML$ covering the base $\Z^d/M\Z^d$ with $[\Z^d:L]$ sheets. Only these translation covers are used. The spin weight is}
+{固定 $d\ge2$、整数 $m_i\ge3$，置 $M=\mathrm{diag}(m_i)$。每个有限指数子群 $L\le\Z^d$ 给出一个环面 $\Z^d/ML$，它是基环面 $\Z^d/M\Z^d$ 的 $[\Z^d:L]$ 层覆盖。本文只使用这种平移覆盖。自旋权重为}
+\[
+ \exp\left(\sum_{x,i}K_i\sigma_x\sigma_{x+e_i}+H\sum_x\sigma_x\right),
+ \quad K_i>0,\quad H>0.
+\]
+\bi{Write $P_L$ for the logarithm of the partition function per site, $P_0$ for its infinite-lattice limit and $P_{\rm b}=P_{\Z^d}$ for the base value. Remove $H+\sum K_i$ from all pressures when expanding them. The remaining gas has activity $a$ per negative site and a factor $1+u_i$ per internal bond of direction $i$, where}
+{记 $P_L$ 为每格点对数配分函数，$P_0$ 为无限晶格极限，$P_{\rm b}=P_{\Z^d}$ 为基底值。展开时所有压强先扣除 $H+\sum K_i$。余下的格气中，每个负格点给出活动度 $a$，每条方向 $i$ 的内部键贡献 $1+u_i$，其中}
+\[
+ X=e^{-2H},\qquad a=Xe^{-4\sum K_i},\qquad u_i=e^{4K_i}-1 .
+\]
+\bi{For a prime $p$ and a subspace $W\le\F_p^d$ let $P[W;p]$ denote $P_L$ with $L=\{z:z\bmod p\in W\}$. For a nonzero form $c$ write $P_c=P[\ker c;p]$ and sum once per line of forms. Define}
+{取素数 $p$ 及子空间 $W\le\F_p^d$，以 $P[W;p]$ 表示 $L=\{z:z\bmod p\in W\}$ 时的 $P_L$。对非零线性形式 $c$ 记 $P_c=P[\ker c;p]$，每条射影直线只取一个代表。定义}
+\begin{equation}\label{eq:ap}
+ \A_p=\frac{p^{1-d}}{p-1}\left(P_{\rm b}+(p-1)\sum_{[c]}P_c\right)
+       -\frac{P_{\rm b}}{p-1}.
+\end{equation}
+
+\begin{theorem}\label{th:main}
+\bi{Let all $m_i=m$. Choose distinct primes $p_1,\ldots,p_d$, write $q=\min p_i$, and set}
+{设所有 $m_i=m$。选互异素数 $p_1,\ldots,p_d$，记 $q=\min p_i$，置}
+\begin{equation}\label{eq:mix}
+ \B=\sum_{i=1}^d \lambda_i\A_{p_i},
+ \qquad\lambda_i=\prod_{j\ne i}\frac{p_i}{p_i-p_j},\qquad
+ D=\min_{1\le s\le d}\left\lceil sm q^{1/s}-s+1\right\rceil .
+\end{equation}
+\bi{Then $\B-P_0=O(a^D)$. Under a sheet budget $P$ for each input, primes can be chosen so that $D\sim dmP^{1/d}$ as $P\to\infty$ for fixed $d,m$. For every single translation cover of at most $P$ sheets the first nonzero coefficient of $P_L-P_0$ occurs by order $m(d!P)^{1/d}$.}
+{则 $\B-P_0=O(a^D)$。若每张输入至多有 $P$ 层，固定 $d,m$ 令 $P\to\infty$，可选择素数使 $D\sim dmP^{1/d}$。任意一张至多 $P$ 层的平移覆盖，$P_L-P_0$ 的第一个非零系数至晚出现在 $m(d!P)^{1/d}$ 阶。}
+\end{theorem}
+
+\bi{There are $1+\sum_i(p_i^d-1)/(p_i-1)$ input tori before symmetries. The comparison in Theorem~\ref{th:main} is about the largest input, and does not imply a speedup at fixed total work. For $d=2,m=3$ and primes $5,7$, the combination $(7\A_7-5\A_5)/2$ is correct through degree twelve. A single cover with at most seven sheets already errs by degree nine.}
+{未利用对称性时共有 $1+\sum_i(p_i^d-1)/(p_i-1)$ 张输入环面。定理 \ref{th:main} 比较的是最大单张输入，不能据此推断总算力固定时有加速。取 $d=2,m=3$、素数 $5,7$，组合 $(7\A_7-5\A_5)/2$ 正确到十二阶，而单张至多七层的覆盖最迟在九阶已有误差。}

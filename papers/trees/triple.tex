@@ -1,0 +1,55 @@
+\section{\bi{Selection of a junction by a local response}{局部响应选择分支点}}\label{sec:triple}
+
+\bi{For distinct sites $x,y,z$, differentiation of \eqref{eq:pair} gives a positive representation of the negative response,}
+{对互异的 $x,y,z$，式~\eqref{eq:pair} 求导给出负响应的正权表示}
+\begin{equation}\label{eq:response}
+ -T_G(x,y,z)=4\sum_{F:\partial\eta=\{x,y\}}
+ W_{G,h}(F)\,\Delta_z(F),\qquad
+ \Delta_z(F)=m_G(z)-m_{G-V_F}(z).
+\end{equation}
+\bi{The formula passes to the full lattice by the size tail. For any $v\in V_F$, set just the field at $v$ to zero and then delete $V_F$. The latter step decreases magnetization by GKS. During the first step the covariance is bounded below by its initial value by GHS. This includes $v=z$, since the variance $1-m_z^2$ increases as the field decreases to zero. Thus}
+{由大小尾界，该式可过渡到全晶格。对任意 $v\in V_F$，先只将 $v$ 的场降为零，再删去 $V_F$。后一步由 GKS 可知磁化不增。由 GHS，第一步中协方差不低于初值。$v=z$ 时也成立，因为外场降至零时方差 $1-m_z^2$ 增大。故}
+\begin{equation}\label{eq:lastarm}
+ 0\le h U_G(z,v)\le \Delta_z(F)\le 1 .
+\end{equation}
+
+\subsection{\bi{Confining a pair}{限制双源分量}}
+\bi{For points whose scaled limits $X,Y$ differ, the full sum of pair weights has rate $\xi(X-Y)$. Indeed the two-point asymptotic in \cite[Theorems 1.2, 1.3]{Ott} applies, or one may compare with $[m(Y-X)]$ by the supermultiplicative inequality \cite[Lemma 3.1, (8)]{Ott}. Moving an endpoint by $o(m)$ lattice steps costs at most $\exp(o(m))$ in either direction, since the nearest-neighbor covariance is strictly positive. For every fixed positive tube radius in rescaled units, the weights outside the tube about the segment $[X,Y]$ have a strictly larger rate. Any limiting connected support containing the two points has length at least $\xi(X-Y)$. Equality forces the simple arc to be the segment by strict convexity. Any point off it costs positive additional length, by joining to the first contact. Apply the strict part of Lemma~\ref{le:geo} to the complement of the open tube. This also proves Hausdorff concentration since projection of the connected set covers the interval between the projected endpoints.}
+{若两点缩放后的极限 $X,Y$ 不同，则全晶格双源权重和的衰减率为 $\xi(X-Y)$。可用 \cite[定理 1.2、1.3]{Ott} 的两点渐近式，或用超乘不等式 \cite[引理 3.1，式 (8)]{Ott} 将位移与 $[m(Y-X)]$ 比较。由于最近邻协方差严格为正，将端点移动 $o(m)$ 步在两个方向上的代价都至多为 $\exp(o(m))$。对缩放后任意固定正半径，越出线段 $[X,Y]$ 管状邻域的权重有严格更大的衰减率。任何包含两点的连通极限支撑，长度至少为 $\xi(X-Y)$。取等时，由严格凸性，简单弧只能是该线段。若有线段外点，从它连到首次接触点会增加正长度。对开管的补事件应用引理~\ref{le:geo} 的严格部分即可。连通集的投影覆盖两端投影之间的区间，故也得到 Hausdorff 集中。}
+
+\begin{proof}[\bi{Proof of \eqref{eq:sharp}}{式~\eqref{eq:sharp} 的证明}]
+\bi{It remains to give the lower bound on $-T$. Write $X,Y,Z$ for the limiting points after a possible permutation and $b$ for the minimizer. For a noncollinear triple it is unique since equality in convexity for two distinct minimizers would put every mark on the line through them. In the collinear case uniqueness follows from the one-dimensional median rule and the triangle inequality. If $b=X$, apply \eqref{eq:lastarm} with $v=x$ to obtain}
+{只需给 $-T$ 下界。容许重排后记三个极限点为 $X,Y,Z$，极小点为 $b$。若三点不共线，两个不同极小点会使凸性取等，迫使三个标记点都在连接两极小点的直线上，故极小点唯一。若三点共线，由一维中位数规则和三角不等式知极小点也唯一。若 $b=X$，在式~\eqref{eq:lastarm} 中取 $v=x$，得}
+\[
+ -T(x,y,z)\ge 2h\, U(x,y)U(x,z).
+\]
+\bi{This has the required rate. Otherwise no two minimizing arms overlap away from $b$, since moving the junction along a common initial segment would decrease the cost. Trim the arms to $X,Y$ at Euclidean distance $\epsilon$ from $b$. Choose sites $v_1,v_2$ rounding these two new tips at scale $m$, and $v$ rounding $mb$. Put the trimmed segments inside disjoint closed tubes of sufficiently small fixed radius. The two pair sums, restricted to their own tubes and evaluated on the original lattice, have product}
+{这正是所需指数。其余情形中任意两条极小臂除 $b$ 外没有公共线段，否则沿公共初段移动分支点会减少代价。把通往 $X,Y$ 的两臂在距 $b$ 的欧氏距离 $\epsilon$ 处截短。按尺度 $m$ 将新端点取整为 $v_1,v_2$，将 $mb$ 取整为 $v$。用半径足够小且固定的两个不交闭管包住截短的线段。在原晶格上分别限制到各自管内的两个双源权重和之积为}
+\[
+ \exp\{-m(\xi(X-b)+\xi(Y-b)+O(\epsilon))+o(m)\}.
+\]
+\bi{Fix a lattice walk from $v_1$ to $v_2$ through $v$ of length $l=O(\epsilon m+1)$. Take one component from each tube. Traverse the walk, toggling odd parity on each traversal, keeping every traversed edge active even if its final parity is even. The resulting single component contains $v$ and has sources $x,y$. By \eqref{eq:super}, positivity of $A,B$ and bounded one-site deletion costs it has weight at least the original product times $e^{-C l}$. Outside the walk the two initial edge states are recovered by their tubes. On the walk at most a constant number of choices per step is lost, hence the preimage count is at most $e^{C'l}$. Apply \eqref{eq:lastarm} at $v$ for the third arm, then send $m$ to infinity and $\epsilon$ to zero.}
+{固定一条从 $v_1$ 经 $v$ 到 $v_2$、长度 $l=O(\epsilon m+1)$ 的晶格游走。每管取一个分量。沿游走每经过一条边就翻转其奇偶性，所有走过的边均保持活跃，即使最终为偶。所得单个分量包含 $v$，源为 $x,y$。由式~\eqref{eq:super}、$A,B$ 的正性和单点删去代价有界，所得权重至少为原乘积乘 $e^{-C l}$。游走之外可按所在管恢复原来两组边的状态，游走之上每步至多损失常数个选择，故原像数至多为 $e^{C'l}$。在 $v$ 处用式~\eqref{eq:lastarm} 加入第三臂，先令 $m$ 趋于无穷，再令 $\epsilon$ 趋零。}
+\end{proof}
+
+\subsection{\bi{Which pair components carry the derivative?}{哪些双源分量承担导数？}}
+\bi{In infinite volume normalize the weights $W(F)$ in \eqref{eq:pair} to a probability $\pps_{xy}$. Tilt this law by $\Delta_z(F)$ and normalize again to obtain $\pps_{xy;z}$. Set $\Tt=[X,b]\cup[Y,b]\cup[Z,b]$ and $P=[X,b]\cup[b,Y]$. Let $N_\delta$ denote an open Euclidean neighborhood of radius $\delta$.}
+{在无限体积中，将式~\eqref{eq:pair} 的 $W(F)$ 归一化为概率 $\pps_{xy}$，再乘以 $\Delta_z(F)$ 并重新归一化，得到 $\pps_{xy;z}$。记 $\Tt=[X,b]\cup[Y,b]\cup[Z,b]$、$P=[X,b]\cup[b,Y]$。用 $N_\delta$ 表示半径 $\delta$ 的欧氏开邻域。}
+
+\begin{theorem}\label{thm:selection}
+\bi{Under the hypotheses of \eqref{eq:sharp}, for each fixed $\delta>0$ there is $c_\delta>0$ such that for large $m$}
+{在式~\eqref{eq:sharp} 的条件下，对每个固定 $\delta>0$，存在 $c_\delta>0$，使充分大的 $m$ 满足}
+\begin{equation}\label{eq:tilt}
+ \pps_{xy;z}\big\{m^{-1}F\subset N_\delta(\Tt),\
+      P\subset N_\delta(m^{-1}F)\big\}\ge 1-e^{-c_\delta m}.
+\end{equation}
+\bi{If $b\notin[X,Y]$ and $0<2\delta<\dist(b,[X,Y])$, the probability of hitting $N_\delta(b)$ is exponentially small under $\pps_{xy}$ and exponentially close to one under $\pps_{xy;z}$.}
+{若 $b\notin[X,Y]$ 且 $0<2\delta<\dist(b,[X,Y])$，则缩放后的分量碰到 $N_\delta(b)$ 的概率在 $\pps_{xy}$ 下指数小，在 $\pps_{xy;z}$ 下以指数精度趋于一。}
+\end{theorem}
+\begin{proof}
+\bi{At each scale the restricted sums also converge as the box grows. With any fixed size cutoff only finitely many rooted components occur, their deletion weights and magnetizations converge by locality, and the remaining tail is uniform by Lemma~\ref{le:sums}. Thus boxes can be chosen with errors at most $e^{-m^2}$ in these sums. Use the proof of Lemma~\ref{le:list} with $x,y$ first and retain restrictions on that first component. It bounds the restricted numerator since the terms in \eqref{eq:response} are nonnegative. Any length-minimizing limit of the full union is exactly $\Tt$. Indeed the three subarcs from the first contact must be straight, their common endpoint must minimize the sum, and any additional point costs positive length. The first limiting component is a connected subset joining $X,Y$, so contains the unique path $P$ in this tree. Failure of either inclusion at distance $\delta$ is closed under Hausdorff limits. The strict length estimate and the denominator rate \eqref{eq:sharp} give \eqref{eq:tilt}. The remaining statement follows from pair confinement.}
+{在每个尺度上，受限和也随盒子增大而收敛。固定大小截断后仅有有限个有根分量，由局域性知删点权重与磁化收敛，余项由引理~\ref{le:sums} 一致控制。因此可取盒子足够大，使这些和的误差至多为 $e^{-m^2}$。用引理~\ref{le:list} 的证明，先取 $x,y$，保留对首个分量的限制。由于式~\eqref{eq:response} 的各项非负，这就给出受限分子的上界。整个并集的极小长度极限恰是 $\Tt$。从首次接触点出发的三段弧必须是直线段，公共端点须使总长最小，任何额外点都增加正长度。首个极限分量是连接 $X,Y$ 的连通子集，因而包含这棵树中唯一的路径 $P$。任一包含关系在距离 $\delta$ 处失败，在 Hausdorff 极限下仍失败。严格长度估计和分母的式~\eqref{eq:sharp} 给出式~\eqref{eq:tilt}。其余结论由双源限制性得到。}
+\end{proof}
+
+\bi{Thus the response need not be described by an ordinary two-point connection with a small local change of weight along its typical straight segment. The tilt may select an exponentially unlikely set of pair components. The inclusions do not specify how far the first component follows the third arm. They also do not resolve fluctuations on scales $o(m)$.}
+{因此，响应可以由通常双源分布下指数稀少的一组分量承担。只在典型直线段附近估计微扰，可能错过决定指数的构型。上述包含关系没有确定首个分量沿第三臂延伸多远，也没有给出 $o(m)$ 尺度上的涨落。}

@@ -1,0 +1,32 @@
+\newcommand{\shortTitle}{\bi{Fractal sampling of the critical Ising field}{临界 Ising 场的分形取样}}
+\input{preamble}
+\title{\bi{Fractal sampling of critical Ising spins\\Cumulant thresholds, Gaussian errors and the first zero}
+{临界 Ising 自旋的分形取样\\累积量阈值、高斯误差和首个零点}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Gr}{\mathcal G}
+\newcommand{\Err}{\mathcal D}
+\newcommand{\Lp}{\log(1/a)}
+\newcommand{\pair}{\mathcal P}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We sample the zero-field critical Ising model on the full square lattice against an $s$-regular measure. The sampling changes the observable while preserving all lattice interactions. The total signal, standardized by its variance, is asymptotically normal up to and including $s=1/4$. For even $n\ge4$ the unstandardized cumulant changes from power divergence to a finite nonzero limit at $s=n/(8(n-1))$, with logarithmic growth at equality. The first zero of the unstandardized characteristic function converges to a finite positive number for $s>1/8$ and has order $a^{1/8-s}$ for $s<1/8$ at mesh $a$. The endpoint retains a logarithmic gap. For $1/5<s\le 1/4$ the standardized fourth cumulant gives the exact first correction to the distribution function, uniformly in its argument. At and below $1/5$ lattice jumps can be just as large or larger. The proof combines a four-point integral with a bound on the characteristic function up to lattice frequencies. Local weighting yields white noise of a prescribed intensity, while two regular measures of equal dimension can give different subsequential intensities without weighting. The limiting noise is independent of the bulk magnetization field.}
+{在完整正方晶格的零场临界 Ising 模型中，按 $s$ 维正则测度对自旋取样。取样只改变观测量，保留全部晶格相互作用。直到并包含 $s=1/4$，按方差标准化的总信号都渐近服从正态分布。对偶数 $n\ge4$，未经方差归一的 $n$ 阶累积量在 $s=n/(8(n-1))$ 处由幂次发散过渡到有限非零极限，等号处为对数发散。未经方差归一的特征函数的首个正零点在 $s>1/8$ 时趋于有限正值，在 $s<1/8$ 时与网格 $a$ 的 $a^{1/8-s}$ 同阶，端点仍有对数差距。当 $1/5<s\le 1/4$ 时，标准化四阶累积量给出分布函数一致的首项修正。在 $1/5$ 及以下，格点跳跃可以达到该项的大小或超过它。证明将四点积分与直至格点频率的特征函数估计结合。局域加权能得到指定强度的白噪声，而未加权时同维数的两个正则测度可产生不同的子列强度。极限噪声与体相磁化场独立。}
+\end{abstract}
+\tableofcontents
+\input{signal}
+\input{cycle}
+\input{distribution}
+\input{higher}
+\input{intensity}
+\input{examples}
+
+\bi{The moment and balancing arguments build on the project's earlier notes on planar sampling.}
+{矩估计与配平方法承接本项目早期平面取样笔记。}
+
+\input{contributions}
+\input{sources}
+\end{document}

@@ -1,0 +1,47 @@
+\section{\bi{Separating shifts}{分离不同移位}}
+\begin{lemma}\label{isol}
+\bi{Fix a nonempty set $J\subset\{0,\ldots,r\}$ and nonnegative integers $b_j$ for $j\in J$. There is $j_*\in J$ and there are arbitrarily large $m$ such that, for $t=m-b_{j_*}$,}
+{固定非空集 $J\subset\{0,\ldots,r\}$ 和非负整数 $b_j$，$j\in J$。存在 $j_*\in J$ 以及任意大的 $m$，使得令 $t=m-b_{j_*}$ 后有}
+\begin{align}
+ L(t)&>L(t-1),\qquad L(t)+j_*>L(\lfloor m/2\rfloor)+r,\notag\\
+ L(t)+j_*&>L(m-b_j)+j\qquad(j\in J\setminus\{j_*\}).\label{iso}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{When $\io=0$, the jumps exceed $r$ infinitely often since the upper slope is infinite. Take $b_{j_*}$ smallest, breaking ties by the largest $j$, and $m=t+b_{j_*}$ at those jumps. Monotonicity gives both inequalities.}
+{当 $\io=0$ 时，上斜率无穷，故跳幅无穷多次超过 $r$。取 $b_{j_*}$ 最小，平局取 $j$ 最大，在这些跳跃处令 $m=t+b_{j_*}$。由单调性得所需不等式。}
+
+\bi{For $\io>0$ set $\lambda=1/\io$, $u_t=L(t)-\lambda t\le0$. Then $\limsup u_t/t=0$. Maximize $j-\lambda b_j$, breaking ties by the largest $b_j$. Take $\epsilon>0$ smaller than $\lambda$ and every positive difference from this maximum. Fix an integer $H>\max b_j+1$ with $\lambda H>r+\epsilon$.}
+{当 $\io>0$ 时，令 $\lambda=1/\io$，$u_t=L(t)-\lambda t\le0$。有 $\limsup u_t/t=0$。取 $j-\lambda b_j$ 最大者，平局时取 $b_j$ 最大。选 $\epsilon>0$ 小于 $\lambda$ 及最大值与各非最大值的差。取整数 $H>\max b_j+1$ 使 $\lambda H>r+\epsilon$。}
+
+\bi{For irrational $\lambda$ there is no tie. Infinitely often $u_{t+h}\le u_t+\epsilon$ for all $|h|\le H$. Otherwise from any sufficiently large $t$ one could repeatedly move at most $H$ steps to increase $u$ by more than $\epsilon$. Boundedness above forces eventual entry into a fixed initial interval. This requires at least $(t-O(1))/H$ moves, contradicting the upper limit.}
+{当 $\lambda$ 无理时无平局。无穷多个 $t$ 对所有 $|h|\le H$ 满足 $u_{t+h}\le u_t+\epsilon$。否则从任意充分大的 $t$ 出发，每次移动至多 $H$ 步便能让 $u$ 增加超过 $\epsilon$。由于有上界，最终必须进入某个固定首段。为此至少需移动 $(t-O(1))/H$ 次，与上极限矛盾。}
+
+\bi{Suppose $\lambda$ is rational. The excess in \eqref{alternatives} forces $\inf u_t=-\infty$. If $u_t\ge-C$, take $t=\lceil\io(n+C)\rceil$. Then $n\le k=L(t)\le n+C+\lambda$ and $B(k)\le t$. Deleting $k-n$ vertices costs at most the vertex degree times $k-n$, bounding $B(n)-\io n$ uniformly.}
+{若 $\lambda$ 有理，式 \eqref{alternatives} 中的超额条件迫使 $\inf u_t=-\infty$。若 $u_t\ge-C$，取 $t=\lceil\io(n+C)\rceil$，则 $n\le k=L(t)\le n+C+\lambda$，且 $B(k)\le t$。删掉 $k-n$ 个顶点至多增加顶点度数乘 $k-n$ 条割边，从而 $B(n)-\io n$ 一致有界。}
+
+\bi{In this case infinitely many $t$ satisfy}
+{这种情形存在无穷多个 $t$ 使}
+\[
+ u_{t-h}\le u_t,\qquad u_{t+h}<u_t\qquad(1\le h\le H).
+\]
+\bi{Indeed the $u_t$ lie on a discrete lattice. If the assertion failed eventually, consider the maximum of each sufficiently late tail starting at $a$. An occurrence at $t\ge a+H$ would force another within the next $H$ places, and so on. Since $u_{j+1}\ge u_j-\lambda$, this would give a lower bound. Hence all occurrences lie before $a+H$. The tail maximum then drops by at least one lattice step every $H$ places, contradicting $\limsup u_t/t=0$.}
+{事实上 $u_t$ 落在离散格上。若充分大时上述性质总不成立，考虑每个充分靠后的起点 $a$ 之后（含 $a$）的最大值。若在 $t\ge a+H$ 取到，接下来 $H$ 个位置内必再取到，且可反复如此。由于 $u_{j+1}\ge u_j-\lambda$，这会给出下界。因此最大值都在 $a+H$ 之前取到。尾部最大值每过 $H$ 步就至少下降一个格距，与 $\limsup u_t/t=0$ 矛盾。}
+
+\bi{In either case put $m=t+b_{j_*}$. Take $h=-1,-H,b_{j_*}-b_j$ in the comparisons for $u_{t+h}$. The first forces a jump. The second controls $L(\lfloor m/2\rfloor)$ since $\lfloor m/2\rfloor\le t-H$ eventually. For the last, a tie requires $b_{j_*}-b_j>0$, precisely the direction of strict decrease. This proves \eqref{iso}.}
+{两种情形都令 $m=t+b_{j_*}$。在对 $u_{t+h}$ 的比较中依次取 $h=-1,-H,b_{j_*}-b_j$。第一项保证跳跃，第二项因最终 $\lfloor m/2\rfloor\le t-H$ 控制半阶项。最后一项若有平局，必有 $b_{j_*}-b_j>0$，恰好是严格下降的一侧。式 \eqref{iso} 得证。}
+\end{proof}
+
+\begin{proposition}\label{formal}
+\bi{The series $U_j=U(X+j,s)$, $0\le j\le r$, are algebraically independent over $\C(X,s)$.}
+{级数 $U_j=U(X+j,s)$，$0\le j\le r$，在 $\C(X,s)$ 上代数独立。}
+\end{proposition}
+\begin{proof}
+\bi{After clearing denominators take a nonzero polynomial relation $P$ of least total degree in the $Y_j$. Let $J$ contain exactly the indices used. For $j\in J$, $G_j=(\partial_{Y_j}P)(X,s,U)$ cannot vanish by minimality. Take $b_j=\ord_s G_j$ and use Lemma~\ref{isol}. Truncate each $U_j$ through degree $\lfloor m/2\rfloor$ to get $V_j$. Two remainders already exceed degree $m$, so}
+{清分母后取关于 $Y_j$ 总次数最低的非零多项式关系 $P$。以 $J$ 记实际出现的指标集。对 $j\in J$，由最低次数知 $G_j=(\partial_{Y_j}P)(X,s,U)$ 不为零。令 $b_j=\ord_s G_j$，应用引理 \ref{isol}。把 $U_j$ 截至 $\lfloor m/2\rfloor$ 阶得 $V_j$。两个余项之积已经超过 $m$ 次，因此}
+\[
+ 0=[s^m]\left(P(X,s,V)+\sum_{j\in J}(\partial_{Y_j}P)(X,s,V)(U_j-V_j)\right).
+\]
+\bi{At $X=-L(t)-j_*$ every coefficient of the truncated factors is regular by \eqref{iso}. Their derivative factors still begin with $[s^{b_j}]G_j$ for large $m$. Only the product of $[s^{b_{j_*}}]G_{j_*}$ with $[s^t]U_{j_*}$ can have the indicated pole. The latter has it by the strict jump, and the former is a fixed nonzero rational function, so it cannot cancel the pole at infinitely many distinct points.}
+{在 $X=-L(t)-j_*$ 处，所有截断因子的系数由式 \eqref{iso} 知正则。充分大 $m$ 时导数因子的首项系数仍为 $[s^{b_j}]G_j$。只有 $[s^{b_{j_*}}]G_{j_*}$ 与 $[s^t]U_{j_*}$ 的乘积可能有该极点。严格跳跃保证后者确有极点，前者是固定非零有理函数，不能在无穷多个不同位置抵消极点。}
+\end{proof}

@@ -1,0 +1,23 @@
+\subsection{\bi{Random addresses at the transition}{相变处的随机地址}}
+\bi{There is also a local interpretation of the jump. At each step choose the position of the previous frame independently and uniformly among the $4(b_i-1)$ children. Let $H$ be the increasing union so obtained, rooted at the original site $o$. Use the same displacement interaction.}
+{跳跃还有一个局部解释。在每一步中，从 $4(b_i-1)$ 个子块里独立等概率选择旧框的位置。令 $H$ 为所得递增并图，以初始点 $o$ 为根。沿用相同的位移作用。}
+
+\begin{corollary}\label{cor:address}
+\bi{For any fixed $\beta$ and the kernels above with $K_->0$,}
+{对任一固定 $\beta$ 及上述满足 $K_->0$ 的核，}
+\[
+ \E_H m^+_{o,H}(\beta)=M(\beta).
+\]
+\bi{In particular when the bulk magnetization jumps at $\bc$, almost every $H$ has positive plus magnetization at every site at $\bc$.}
+{特别地，若体相磁化在 $\bc$ 跳跃，则几乎每个 $H$ 都在 $\bc$ 处每个点的正边界磁化为正。}
+\end{corollary}
+\begin{proof}
+\bi{Let $a_n$ be the expectation of the magnetization at $o$ with the exterior of its $n$-block fixed plus at zero field. The sequence decreases to the left side. Given the address above level $n$, the root is uniform in this block. The pressure comparison of Section~\ref{sec:basic} is uniform in the embedding since the ball and tail estimates used there depend only on the frames. A positive secant of the plus-boundary pressure thus gives $\lim a_n\le M(\beta)$.}
+{令 $a_n$ 为零场下把含根的 $n$ 级块外固定为正后，根磁化对地址的期望。该序列递减至等式左端。给定 $n$ 级以上的地址，根在此块中均匀分布。第 \ref{sec:basic} 节的球体积和尾和估计仅依赖各级框，故压强比较对嵌入一致。由正边界压强的正向割线得 $\lim a_n\le M(\beta)$。}
+
+\bi{Conversely work in a larger $N$-block at field $h>0$ with its exterior fixed plus. Fixing the exterior of the root's $n$-block plus only increases its mean. In the smaller block the change from field zero is at most $hV_n$ by the covariance bound. Average over the addresses, for which the root is also uniform in the $N$-block. Integrate from zero to $h$, divide by $h$ and send $N$ to infinity with $n$ fixed. The limiting secant is at most $a_n+hV_n/2$. Decreasing $h$ gives $M(\beta)\le a_n$.}
+{反向在更大的 $N$ 级块中取场 $h>0$，块外固定为正。将根所在的 $n$ 级块外固定为正只增大磁化。在小块内由协方差界，磁化相对零场增量至多 $hV_n$。按地址平均，根在 $N$ 级块内同样是均匀的。从零积分至 $h$，除以 $h$，固定 $n$ 令 $N$ 趋于无穷，所得割线斜率至多 $a_n+hV_n/2$。令 $h$ 降至零得 $M(\beta)\le a_n$。}
+
+\bi{Changing finitely many positions changes only the root up to a translation of the unrooted graph. Two vertices have a common sufficiently distant neighbor with positive couplings to both. By GKS positivity of the plus magnetization propagates along these two edges. Hence positivity at the root is a tail event and has probability zero or one. The expectation identity selects one whenever $M(\beta)>0$. This neither gives a uniform lower bound at criticality nor settles the distinguished alternating address.}
+{改动有限多个位置时，忽略整体平移后无根图不变，只有根改变。任意两点都能找到一个足够远的共同邻点，使两条耦合均正。由 GKS，正边界磁化的正性可沿这两条边传递。故根磁化为正是尾事件，概率非零即一。当 $M(\beta)>0$ 时，由期望等式可知该概率为一。临界时的一致正下界及指定交替地址仍待确定。}
+\end{proof}

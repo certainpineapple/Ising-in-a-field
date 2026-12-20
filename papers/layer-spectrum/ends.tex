@@ -1,0 +1,108 @@
+\section{\bi{The two free ends}{两个自由端}}\label{sec:ends}
+\bi{Let $k=2L$, $e=V^{1/2}\vac$ and $\Psi=H^{L-1/2}e/\|H^{L-1/2}e\|$. For $d_a=a-1/2$ write $X_j(d_a)=H^{d_a}X_jH^{-d_a}$, here for an individual layer. Splitting the square at its middle gives}
+{取 $k=2L$，$e=V^{1/2}\vac$，$\Psi=H^{L-1/2}e/\|H^{L-1/2}e\|$。对 $d_a=a-1/2$，用 $X_j(d_a)=H^{d_a}X_jH^{-d_a}$ 表示单层算子的共轭。将方格沿中线分开得}
+\begin{equation}\label{eq:gram}
+ (M_L)_{ia,jb}=\langle X_i(d_a)\Psi,X_j(d_b)\Psi\rangle
+            =\langle\Psi,X_i(-d_a)X_j(d_b)\Psi\rangle .
+\end{equation}
+\bi{With $\Om$ in place of $\Psi$ this is the infinite strip. Our aim is an estimate of the covariance change for the individual fermion factors.}
+{将 $\Psi$ 换成 $\Om$ 即为无限长条带。我们将估计单个费米因子在此替换下的收缩变化。}
+
+\subsection{\bi{A bound on the end state}{端态的估计}}
+\begin{lemma}\label{le:squeeze}
+\bi{Both states in \eqref{eq:gram} and its infinite-strip version obey the fermion pairing rule for products of linear generators. Write $f=\sum_\alpha(f^+_\alpha d_\alpha^\dagger+f^-_\alpha d_\alpha)$ and}
+{式 \eqref{eq:gram} 及其无限长条带版本中的两个态对线性生成元的乘积均满足费米配对规则。写成 $f=\sum_\alpha(f^+_\alpha d_\alpha^\dagger+f^-_\alpha d_\alpha)$ 并置}
+\[
+ N_L(f)^2=\sum_\alpha e^{-2L\gamma_\alpha}
+                       (|f^+_\alpha|^2+|f^-_\alpha|^2).
+\]
+\bi{For any two such linear forms,}
+{对任意两个这样的线性形式，}
+\[
+ |\langle\Psi,fg\Psi\rangle-\langle\Om,fg\Om\rangle|
+       \le C N_L(f) N_L(g).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Change the position of the half step. Put $S=D^{1/2}VD^{1/2}$, $O=V^{1/2}D^{1/2} S^{-1/2}$. Then $O$ is orthogonal, $O^\top H O=S$, and $O^\top H^{L-1/2}e=S^L\vac$. Conjugation by $O$ preserves the linear span of the generators. Indeed this holds for $\ad_S$ and therefore for its positive square root $\ad_{S^{1/2}}$, by diagonalizing $S$ on the space of matrices.}
+{改变半步所在的位置。置 $S=D^{1/2}VD^{1/2}$、$O=V^{1/2}D^{1/2} S^{-1/2}$。则 $O$ 正交，$O^\top H O=S$，且 $O^\top H^{L-1/2}e=S^L\vac$。用 $O$ 共轭保持生成元的线性包。事实上 $\ad_S$ 保持该空间，在 $S$ 的本征基中考察矩阵单位可知其正平方根 $\ad_{S^{1/2}}$ 也保持该空间。}
+
+\bi{Let $J_0$ reverse $k$ coordinates. For $S$ the conjugation matrix is}
+{令 $J_0$ 反转 $k$ 个坐标。$S$ 的共轭矩阵为}
+\[
+ \begin{pmatrix}C_s&R_s\\ R_s^\top&J_0 C_s J_0\end{pmatrix}
+ =
+ \begin{pmatrix}cI&sI\\sI&cI\end{pmatrix}
+ \begin{pmatrix}E&-P\\-P^\top&J_0 E J_0\end{pmatrix}
+ \begin{pmatrix}cI&sI\\sI&cI\end{pmatrix},
+ \qquad E=\diag(1,\sqrt2,\ldots,\sqrt2).
+\]
+\bi{By reflection $B_s=R_s J_0$ is symmetric. The fermion relations imply $C_s B_s=B_s C_s$ and $C_s^2-B_s^2=I$. For}
+{由反射对称性，$B_s=R_s J_0$ 对称。费米关系给出 $C_s B_s=B_s C_s$ 及 $C_s^2-B_s^2=I$。对}
+\[
+ f^\dagger(v)=\tfrac12(a(v)-b'(J_0v)),\qquad
+ f(v)=(f^\dagger(v))^\top,\qquad A=C_s-B_s
+\]
+\bi{we get $\ad_S f^\dagger(v)=f^\dagger(Av)$ and $\ad_S f(v)=f(A^{-1}v)$. Here $A$ is positive definite by restriction of the positive conjugation matrix. The canonical anticommutators hold. In an orthonormal eigenbasis of $A$ the occupation projections $f^\dagger_i f_i$ commute. Their joint eigenspaces have equal dimensions, since $f_i+f_i^\dagger$ interchanges occupation and vacancy in just mode $i$. Hence each has dimension one. Starting at the empty state the creators give the exterior algebra basis, and $S$ acts by exterior powers of $A$ times a common scalar.}
+{得到 $\ad_S f^\dagger(v)=f^\dagger(Av)$、$\ad_S f(v)=f(A^{-1}v)$。这里 $A$ 为正定共轭矩阵的限制，故正定。这些算子满足正则反对易关系。在 $A$ 的标准正交本征基下，占据投影 $f^\dagger_i f_i$ 互相交换。因 $f_i+f_i^\dagger$ 只切换第 $i$ 个模式的占据状态，各联合本征空间等维，故均为一维。从空态出发用创建算子得到外代数基，$S$ 的作用是 $A$ 的各次外幂乘以公共标量。}
+
+\bi{The eigenvalues of $A$ and $A^{-1}$ together are the distinct $e^{\pm\gamma_\alpha}$, by orthogonal conjugacy. Call the spaces of $A$ above and below one $E_+$ and $E_-$. The leading state occupies $E_+$. The vector $\vac$ occupies $W=\ker(J_0+I)$, since $(a(v)+b'(v))\vac=0$. Both $S$ and $\vac$ are strictly positive in the configuration basis, so $\vac$ has nonzero overlap with the leading state and $\dim W=\dim E_+$.}
+{$A$ 和 $A^{-1}$ 合起来的本征值由正交共轭可知为互异的 $e^{\pm\gamma_\alpha}$。把 $A$ 在一以上和一以下的本征空间分别记为 $E_+$ 和 $E_-$。最高态占据 $E_+$。由 $(a(v)+b'(v))\vac=0$ 知 $\vac$ 占据 $W=\ker(J_0+I)$。因构型基中 $S$ 和 $\vac$ 均严格为正，$\vac$ 与最高态内积非零，故 $\dim W=\dim E_+$。}
+
+\bi{In fact $W$ is the graph of $Z_0:E_+\to E_-$ with $\|Z_0\|\le1$. To see this, $B_s J_0+J_0 B_s=R_s+R_s^\top$ has internal diagonal $2\sqrt2$, end entries $1+\sqrt2$ and off-diagonal $-\sqrt2$, hence is positive definite by the quadratic form of a path. On $E_+$ we have $B_+=(B_s)_{++}<0$ since $2B_s=A^{-1}-A$. Integrating the derivative of $e^{tB_+}(J_0)_{++}e^{tB_+}$ from zero to infinity yields $(J_0)_{++}<0$. Thus projection onto $W$ has minimum singular value at least $1/\sqrt2$ on $E_+$. Its transpose has the same bound, proving the graph claim.}
+{实际上 $W$ 是算子 $Z_0:E_+\to E_-$ 的图，且 $\|Z_0\|\le1$。为证此点，注意 $B_s J_0+J_0 B_s=R_s+R_s^\top$ 的内部对角为 $2\sqrt2$，两端为 $1+\sqrt2$，次对角为 $-\sqrt2$，由路径的差分平方和可知正定。因 $2B_s=A^{-1}-A$，在 $E_+$ 上有 $B_+=(B_s)_{++}<0$。将 $e^{tB_+}(J_0)_{++}e^{tB_+}$ 的导数从零积分到无穷，得 $(J_0)_{++}<0$。故从 $E_+$ 投影到 $W$ 的最小奇异值至少为 $1/\sqrt2$。其转置也满足此界，图空间断言得证。}
+
+\bi{Write $D_\pm$ for the restrictions of $\diag(e^{-\gamma_\alpha})$ to these two sets of modes. The state proportional to $S^L\vac$ occupies $A^L W$, the graph of $Z=D_-^L Z_0 D_+^L$. Its orthogonal projection is}
+{以 $D_\pm$ 记 $\diag(e^{-\gamma_\alpha})$ 在这两组模式上的限制。正比于 $S^L\vac$ 的态占据 $A^L W$，即 $Z=D_-^L Z_0 D_+^L$ 的图。其正交投影为}
+\[
+ \binom{I}{Z}(I+Z^\top Z)^{-1}(I,\ Z^\top).
+\]
+\bi{Subtracting the projection onto $E_+$ gives a matrix of the form $D_*^L T D_*^L$, where $D_*=D_+\oplus D_-$ and $\|T\|\le4$. Indeed the upper left difference is $-Z^\top(I+ZZ^\top)^{-1}Z$ and the lower left is $Z-Z(I+Z^\top Z)^{-1}Z^\top Z$. The other blocks follow directly.}
+{减去向 $E_+$ 的投影，所得矩阵形如 $D_*^L T D_*^L$，其中 $D_*=D_+\oplus D_-$ 且 $\|T\|\le4$。事实上左上块的差为 $-Z^\top(I+ZZ^\top)^{-1}Z$，左下块为 $Z-Z(I+Z^\top Z)^{-1}Z^\top Z$，其余两块直接可得。}
+
+\bi{For a filled subspace the two contractions of opposite types are its projection and the complementary projection. The other two vanish. This and the pairing rule follow by choosing bases adapted to the subspace and interchanging creation and annihilation in occupied modes. Under conjugation by $O^\top$, each $d_\alpha$ becomes an $f_i$ or $f_i^\dagger$ up to sign, because the conjugation eigenvalues are simple and the anticommutator with its transpose is fixed. Thus the projection estimate gives exactly the claimed weighted bound.}
+{对占满一个子空间的态，两种异类收缩分别给出该子空间的正交投影和补投影，同类收缩为零。选适应该子空间的基，在已占模式中交换创建与湮灭，即得此性质及配对规则。由于共轭本征值简单且与自身转置的反对易子固定，用 $O^\top$ 共轭将每个 $d_\alpha$ 变为某个 $f_i$ 或 $f_i^\dagger$，至多差一个符号。故投影估计正好给出所需加权界。}
+\end{proof}
+\subsection{\bi{Entrywise comparison}{逐项比较}}
+
+\begin{proposition}\label{pr:entries}
+\bi{Write $r=a+b-1$. Uniformly for $1\le a,b\le L$ and $1\le i,j\le J$,}
+{令 $r=a+b-1$。对 $1\le a,b\le L$ 和 $1\le i,j\le J$ 一致地有}
+\begin{equation}\label{eq:entry}
+ (M_L)_{ia,jb}= C_0 b_i b_j/r+O_J(r^{-3}+L^{-1}).
+\end{equation}
+\bi{If $a,b\le(1-\eps)L$ for fixed $\eps>0$, the $J$ by $J$ block with these distances is a scalar multiple of $bb^\top$ plus a matrix with entries $O_{J,\eps}(r^{-3}+1/(Lr)+L^{-2})$.}
+{若固定 $\eps>0$ 且 $a,b\le(1-\eps)L$，对应距离的 $J$ 阶块为 $bb^\top$ 的标量倍加上一个各项均为 $O_{J,\eps}(r^{-3}+1/(Lr)+L^{-2})$ 的矩阵。}
+\end{proposition}
+\begin{proof}
+\bi{First work in this restricted window. Write $f(t)=H^t f H^{-t}$ for any generator from the first $J$ layers. By \eqref{eq:forms} and \eqref{eq:laplace}, for $|t|\le(1-\eps)L$,}
+{先在受限窗口中工作。对前 $J$ 层的任一生成元记 $f(t)=H^t f H^{-t}$。当 $|t|\le(1-\eps)L$，由 \eqref{eq:forms} 和 \eqref{eq:laplace} 得}
+\[
+ N_L(f(t))=O_\eps(L^{-1/2}),\qquad
+ N_L(f(t)-h_f(0)a_1(t))=O_\eps(L^{-3/2}).
+\]
+\bi{Indeed the residual coefficients have the extra factor $O(\gamma)$ for both creation and annihilation, since $h_{b'_j}(0)=0$. We suppress dependence on $J$. Therefore every pair contraction in \eqref{eq:gram} changes by $O_\eps(L^{-1})$ from its value in $\Om$. For a pair across the two insertions the change is more precisely}
+{这里省略对 $J$ 的依赖。因 $h_{b'_j}(0)=0$，作差后创建和湮灭的系数均多出 $O(\gamma)$ 因子。故在 \eqref{eq:gram} 中，每个收缩与 $\Om$ 中相应值之差为 $O_\eps(L^{-1})$。跨越两次插入的收缩变化更精确地为}
+\[
+ h_f(0) h_g(0) E_{ab}+O_\eps(L^{-2}),\quad
+ E_{ab}=\langle\Psi,a_1(-d_a)a_1(d_b)\Psi\rangle-
+             \int e^{-r\gamma}\dd\mu_k .
+\]
+\bi{The stationary cross contractions are $O(1/r)$ by \eqref{eq:laplace}; internal ones are bounded. In the pairing rule there are one, three or more cross contractions. Changing internal contractions costs $O_\eps(1/(Lr))$ because at least one cross contraction remains. Changing a cross contraction in a term with at least three costs $O_\eps(1/(Lr^2))$. In the terms with just one, the change with the internal contractions held stationary sums to}
+{由 \eqref{eq:laplace}，平稳的跨插入收缩为 $O(1/r)$，内部收缩有界。配对中跨插入收缩有一次、三次或更多次。改变内部收缩的代价为 $O_\eps(1/(Lr))$，因为至少留有一次跨插入收缩。在至少有三次跨插入收缩的项中，改变一个的代价为 $O_\eps(1/(Lr^2))$。仅有一次时，保持内部收缩为平稳值，则变化之和为}
+\[
+ p_i^{(k)}(1)p_j^{(k)}(1)E_{ab}+O_\eps(L^{-2}),
+\]
+\bi{where $p_j^{(k)}$ denotes the strip one-particle polynomial. Indeed on each side the unpaired generator contributes $h_f(0)$, with the left product taken in transposed order as in the inner product \eqref{eq:gram}. This is precisely the one-particle rule.}
+{其中 $p_j^{(k)}$ 为条带单粒子多项式。事实上两侧未配对的生成元各贡献 $h_f(0)$，左侧乘积按内积式 \eqref{eq:gram} 中的转置顺序取用。这恰是单粒子计算规则。}
+
+\bi{For the stationary matrix, polarize \eqref{eq:integral}. Replacing the one-particle polynomials by their values at one costs $O(r^{-3})$ since $\cosh\gamma-1=O(\gamma^2)$. The higher sectors together are $O(r^{-3})$ by \eqref{eq:laplace}. Since $p_j^{(k)}(1)=b_j+O(L^{-1})$, we obtain}
+{对平稳矩阵将 \eqref{eq:integral} 极化。因 $\cosh\gamma-1=O(\gamma^2)$，用单粒子多项式在一处的取值替代原函数，代价为 $O(r^{-3})$。由 \eqref{eq:laplace}，更高粒子数的总贡献为 $O(r^{-3})$。又 $p_j^{(k)}(1)=b_j+O(L^{-1})$，遂得}
+\[
+ (M_L)_{ia,jb}
+ = b_i b_j\left(\int e^{-r\gamma}\dd\mu_k+E_{ab}\right)
+       +O_\eps(r^{-3}+1/(Lr)+L^{-2}).
+\]
+\bi{This proves the second assertion. The integral differs from $g_{11}(r)$ by $O(1/L)$ by bounded variation. Use \eqref{eq:rankone} and $\eps=1/2$ for \eqref{eq:entry} in the inner window. In its complement $r\ge L/2$ and $0\le (M_L)_{ia,jb}\le g_{ij}(r)$ by ferromagnetic monotonicity. Both the entry and the stated main term are then $O(1/L)$.}
+{这就得到第二个断言。由有界变差估计，积分与 $g_{11}(r)$ 相差 $O(1/L)$。取 $\eps=1/2$ 并用 \eqref{eq:rankone} 得到内窗中的 \eqref{eq:entry}。在内窗外有 $r\ge L/2$，铁磁单调性给出 $0\le (M_L)_{ia,jb}\le g_{ij}(r)$，故矩阵元和所写主项均为 $O(1/L)$。}
+\end{proof}

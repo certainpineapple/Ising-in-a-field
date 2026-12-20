@@ -1,0 +1,52 @@
+\section{\bi{Isolating a whole level}{分离整个层级}}\label{sec:bands}
+\begin{proposition}\label{prop:eff}
+\bi{Fix $J$. For all graphs above and sufficiently small real $X>0$ the spectrum of $T/\lambda_0$ consists of $1$, the spectra of $X^j\eff_j(X)$ for $1\le j\le J$, and a remainder bounded by $C_J X^{J+1}$. Empty levels are omitted. Each $\eff_j$ is symmetric on $j$-subsets, covariant under graph isomorphisms, analytic and uniformly bounded in a common complex disc, and}
+{固定 $J$。对以上所有图和充分小实 $X>0$，$T/\lambda_0$ 的谱由 $1$、$1\le j\le J$ 时 $X^j\eff_j(X)$ 的谱以及至多 $C_J X^{J+1}$ 的余谱组成，空层略去。每个 $\eff_j$ 是 $j$ 元子集上的对称矩阵，随图同构协变，在公共复圆盘内解析且一致有界，并满足}
+\begin{equation}\label{eq:lead}
+ \eff_j(0)_{AB}=\ind_{A=B}\alpha^j Y^{-e(A)} .
+\end{equation}
+\bi{The edge degree of $[X^r]\eff_j$ is at most $C_J(r+1)$. On disjoint components the matrix is the direct sum over allocations of $j$ of tensor products of the corresponding matrices, with $\eff_0=1$.}
+{$[X^r]\eff_j$ 的边次数至多为 $C_J(r+1)$。对不交分支，该矩阵按 $j$ 的各分配方式取直和，每项是相应矩阵的张量积，约定 $\eff_0=1$。}
+\end{proposition}
+\begin{proof}
+\bi{First work at fixed width. In the notation of the last section $U_{S,A}=O(t^{|S\triangle A|})$ and $U(0)=I$, by the occupation bounds and the leading row probabilities. Hence the limit of $B$ in Lemma~\ref{lem:degree} restricted to sizes $\le j$ is $L G_0 L\trp$, with}
+{先固定宽度。由占据界和行概率首项，上节的 $U_{S,A}=O(t^{|S\triangle A|})$ 且 $U(0)=I$。故引理 \ref{lem:degree} 中 $B$ 限于大小 $\le j$ 的极限为 $L G_0 L\trp$，其中}
+\[
+ L_{A,S}=\lim_{t\to0}t^{|S|-a}U_{S,A},\qquad
+ (G_0)_{S,R}=d_Sd_R(1+w)^{|S\cap R|}.
+\]
+\bi{Here $L$ is unit lower triangular by size, as only $S\subseteq A$ can contribute. Expanding over common subsets gives $G_0=P\operatorname{diag}(w^{|S|}d_S^2)P\trp$, $P_{S,R}=\ind_{R\subseteq S}d_S/d_R$. Thus elimination by increasing size in $B(0)$ has diagonal pivots \eqref{eq:lead}. Their inverses are uniformly bounded and have bounded edge degree for fixed $j$. By \eqref{eq:bdb} and block elimination, the same holds for the inverse of each initial block through size $j$. Only a bounded number of block additions and products is needed.}
+{$L$ 按大小分块为单位下三角，因为只有 $S\subseteq A$ 可能有贡献。按公共子集展开得 $G_0=P\operatorname{diag}(w^{|S|}d_S^2)P\trp$，$P_{S,R}=\ind_{R\subseteq S}d_S/d_R$。因此按大小递增在 $B(0)$ 中消元时对角主元正是式 \eqref{eq:lead}。固定 $j$ 时其逆一致有界且边次数有界。由式 \eqref{eq:bdb} 与分块消元，每个截至大小 $j$ 以内的初段主块的逆也有相同性质。这里只需有界次的块加法和乘法。}
+
+\bi{Now fix a level $j$. Let $D_-,D_+$ be diagonal with entries $t^{(j-a)_+},t^{(a-j)_+}$ respectively. For $t\ne0$,}
+{现固定层级 $j$。令 $D_-,D_+$ 为对角矩阵，对角元分别为 $t^{(j-a)_+},t^{(a-j)_+}$。对 $t\ne0$ 有}
+\[
+ (zI-M/t^{2j})^{-1}
+ =D_-\big[zD_-^2-D_+ B D_+\big]^{-1}D_- .
+\]
+\bi{Choose a fixed positively oriented contour enclosing all values in \eqref{eq:lead} for $A=B$, avoiding and excluding zero. At zero activity the middle matrix acts as $zI$ above size $j$. On the remaining block, eliminate sizes $<j$ as above; the last pivot is $zI-\eff_j(0)$. The inverse is uniformly bounded on the contour, of bounded edge degree. The perturbation in brackets is uniformly analytic by \eqref{eq:bdb}: at order $t^m$ only sizes $\le j+m$ are needed and the block row and column sums grow at most exponentially in $m$. Its edge degree is $O_j(m+1)$. The Neumann series therefore yields the same properties for the inverse, since the order-$m$ terms have at most $m$ positive-order factors.}
+{取固定的正向围道，圈入式 \eqref{eq:lead} 中 $A=B$ 的所有可能值，零点在外。零活度时中间矩阵在大小 $>j$ 处为 $zI$。在其余块上照上面消去大小 $<j$ 的部分，最后主元为 $zI-\eff_j(0)$。故围道上逆矩阵一致有界且边次数有界。由式 \eqref{eq:bdb}，括号中的扰动一致解析。$t^m$ 阶只涉及大小 $\le j+m$，块行列和至多按 $m$ 指数增长，边次数为 $O_j(m+1)$。逆矩阵由 Neumann 级数也有同样性质，因为 $m$ 次项至多含 $m$ 个正阶因子。}
+
+\bi{Integrate this resolvent with factors $1,z$ respectively and divide by $2\pi\ii$, obtaining $P_j,Q_j$. At zero these are the coordinate projection onto size $j$ and \eqref{eq:lead} extended by zero. For positive real $t$, $P_j$ is an orthogonal spectral projection of rank $\binom nj$ and $Q_j=P_j M/t^{2j}$. Distinct levels are separated by powers of $X$. The principal block of $M$ on sizes $>J$ has norm $O_J(X^{J+1})$ by \eqref{eq:bdb}. Min--max therefore accounts for the rest of the spectrum.}
+{将此预解式分别乘以 $1,z$ 沿围道积分并除以 $2\pi\ii$ 得 $P_j,Q_j$。零点处两者分别是大小 $j$ 的坐标投影和以零扩充的式 \eqref{eq:lead}。实 $t>0$ 时，$P_j$ 为秩 $\binom nj$ 的正交谱投影，且 $Q_j=P_j M/t^{2j}$。不同层级按 $X$ 的幂次分离。由式 \eqref{eq:bdb}，$M$ 在大小 $>J$ 上的主块范数为 $O_J(X^{J+1})$。极小极大原理遂控制全部余谱。}
+
+\paragraph{\bi{Transport and symmetries.}{输运与对称性。}}
+\bi{For each order $o$ use Kato parallel transport \cite[Thm.~17.3]{Kato} in its $\chi$ coordinates. On transported columns the generator $[P^\prime,P]$ reduces to $P^\prime$. Solve}
+{对每个排序 $o$ 在相应 $\chi$ 坐标内使用 Kato 平行输运 \cite[定理~17.3]{Kato}。在输运列上生成元 $[P^\prime,P]$ 化为 $P^\prime$。求解}
+\[
+ Z_o'=P_{j,o}' Z_o,\qquad Z_o(0)=\Pi_j ,
+\]
+\bi{where $\Pi_j$ includes the size-$j$ coordinates. The identity $P P'P=0$ for a projection shows that $(I-P)Z$ solves the homogeneous equation $((I-P)Z)'=-PP'(I-P)Z$, hence vanishes. Thus $PZ'=0$, $Z\trp Z=I$. The analytic solution is uniformly bounded in a smaller disc by the integral equation and Cauchy estimates. At order $m$ its edge degree is $O_j(m+1)$ by the recursion, and it has rows only in sizes $\le j+m$. Indeed the integrated resolvent coefficients of order $m$ vanish in larger rows since the only remaining term there is $I/z$ at order zero, with zero contour integral.}
+{其中 $\Pi_j$ 嵌入大小 $j$ 的坐标。由投影恒等式 $P P'P=0$，$(I-P)Z$ 满足齐次方程 $((I-P)Z)'=-PP'(I-P)Z$，故为零。因此 $PZ'=0$，$Z\trp Z=I$。由积分方程和 Cauchy 估计，解析解在较小圆盘内一致有界。递推给出 $m$ 次边次数 $O_j(m+1)$，且仅在大小 $\le j+m$ 的行上有值。事实上积分预解式的 $m$ 次系数在更大的行上消失，因为这些行仅在零阶有 $I/z$ 项，围道积分为零。}
+
+\bi{On disjoint components the spectral projection at level $j$ is the sum of products of projections whose levels add to $j$, by the product spectrum for small $t$ at each fixed width. The corresponding products of transported columns lie in this projection and have derivatives perpendicular to it. Indeed differentiating one factor puts it perpendicular to its assigned level, and changing only that level changes the total. These two conditions imply the transport equation by differentiating $PZ=Z$. Uniqueness gives exact tensor factorization for each allocation. This step avoids mixing allocations with the same total.}
+{对不交分支，固定宽度下由小 $t$ 时的乘积谱知，层级 $j$ 的谱投影是各层级和为 $j$ 的分支投影张量积之和。对应的输运列乘积属于此投影且其导数与之垂直。事实上对一个因子求导便使它与原分配的层级垂直，而只改变这一个层级就改变总和。对 $PZ=Z$ 求导可知这两个条件蕴含输运方程。由唯一性，对每种分配均有精确张量分解。此步避免了同一总数下不同分配之间的混合。}
+
+\bi{Average the physical columns $U_o Z_o$ over all orders, uniformly. In any reference coordinates $o_0$ this gives $W_j=\operatorname{avg}_o W^{o_0o}Z_o$. Set $R_j=W_j\trp W_j$ and}
+{以相同权重对所有排序的物理列 $U_o Z_o$ 求平均。在任意参考坐标 $o_0$ 中便得到 $W_j=\operatorname{avg}_o W^{o_0o}Z_o$。置 $R_j=W_j\trp W_j$ 并取}
+\begin{equation}\label{eq:H}
+ \eff_j=R_j^{-1/2}W_j\trp Q_{j,o_0} W_j R_j^{-1/2}.
+\end{equation}
+\bi{The products defining $W_j$ are uniformly analytic: at order $m$ the intermediate size and final row size are at most $j+m$, by Lemma~\ref{lem:degree}. Hence the order-$m$ norm is bounded exponentially in $m+1$, with edge degree $O_j(m+1)$. The same holds after taking the inverse square root around $R_j(0)=I$. Reversing $t$ conjugates $M$ by signs $(-1)^a$ and multiplies rows of $Z_o,W_j$ by $(-1)^{a+j}$ by uniqueness. Thus \eqref{eq:H} is even. For real $t>0$ its physical orthonormal columns are $U_{o_0}W_j R_j^{-1/2}$. They are covariant by averaging, and factor because the induced orders on disjoint components are independent and distinct allocations are orthogonal. The polar normalization therefore also factors. All factorization identities extend to the analytic coefficients.}
+{定义 $W_j$ 的乘积一致解析。由引理 \ref{lem:degree}，$m$ 次项的中间大小和最后行大小均至多为 $j+m$。故 $m$ 次范数至多按 $m+1$ 指数增长，边次数 $O_j(m+1)$。在 $R_j(0)=I$ 附近取逆平方根后亦然。将 $t$ 换为 $-t$ 时 $M$ 由符号 $(-1)^a$ 共轭，由唯一性知 $Z_o,W_j$ 的各行乘以 $(-1)^{a+j}$，因而式 \eqref{eq:H} 为偶函数。对实 $t>0$，物理正交归一列为 $U_{o_0}W_j R_j^{-1/2}$。由平均知它们协变，且因不交分支的诱导排序独立、不同分配彼此正交而具有分解性。故极分解的归一化也按分支分解。所有分解恒等式均可延至解析系数。}
+\end{proof}

@@ -1,0 +1,45 @@
+\section{\bi{What deleting a set does to a marked site}{删去点集对标记点的影响}}
+\bi{We give the part of the argument in \cite{old} that we need, including its strict-order refinement. The two-copy method for expansions at zero field appears in the corrected proof \cite[(8)--(15)]{Corr}. Here the variable is $x$ at saturation. Let $R_S=P_{G-S}/P_G$, and set $F_{G-S,i}=0$ for $i\in S$.}
+{以下给出文献 \cite{old} 中所需的论证，并细化首个严格阶。零场展开的双副本方法见修订证明 \cite[式 (8)--(15)]{Corr}。这里在饱和端按 $x$ 展开。令 $R_S=P_{G-S}/P_G$，对 $i\in S$ 规定 $F_{G-S,i}=0$。}
+
+\begin{lemma}\label{le:del}
+\bi{For any nonempty set $S$, $R_S\succeq1$, $F_{G,i}\succeq1$ and}
+{对任意非空集 $S$，有 $R_S\succeq1$，$F_{G,i}\succeq1$，并且}
+\[
+ F_{G,i}-F_{G-S,i}\succeq0,\qquad
+ \ord_{x=0}(F_{G,i}-F_{G-S,i})=\dist_G(i,S).
+\]
+\bi{If $S$ meets an edge then every positive-order coefficient of $R_S$ is strictly positive.}
+{若 $S$ 与某条边相接，则 $R_S$ 的每个正阶系数都严格为正。}
+\end{lemma}
+\begin{proof}
+\bi{Put $q_e=e^{-2J_e}$. Then $P_G$ is the independent-spin expectation with mean $t$ of the product of factors equal to $1$ on agreements and $q_e$ on disagreements. Parity gives a polynomial in $t^2$, and insertion of one spin gives $t$ times a polynomial. Thus the series used below exist and $F_{G,i}(0)=1$.}
+{记 $q_e=e^{-2J_e}$。将每条边上同号取一、异号取 $q_e$ 的因子相乘，再按均值 $t$ 的独立自旋取期望，即得 $P_G$。由奇偶性它是 $t^2$ 的多项式，插入一个自旋给出 $t$ 乘一个多项式。所用级数均存在，且 $F_{G,i}(0)=1$。}
+
+\bi{Take two independent copies and write $s=(\sigma+\tau)/2$ and $d=(\sigma-\tau)/2$. For $i,a\in D$ let}
+{取独立两份自旋，记 $s=(\sigma+\tau)/2$ 和 $d=(\sigma-\tau)/2$。对 $i,a\in D$ 置}
+\begin{align*}
+ T_D(i,a)&=2^{-|D|}\sum_{\eta\in\{\pm1\}^D}\eta_i\eta_a
+ \sum_{\substack{A\subseteq E(D)\\ (D,A)\ \text{\bi{connected}{连通}}}}
+ \prod_{uv\in A}(e^{2J_{uv}\eta_u\eta_v}-1),\\
+ W_D(i,a)&=2(x/2)^{|D|}T_D(i,a)R_D^2\prod_{e:e\cap D\ne\varnothing}q_e .
+\end{align*}
+\bi{A singleton is connected. Split each factor into $\cosh(2J)-1$ and $\eta_u\eta_v\sinh(2J)$. The sign sum gives $T_D\ge0$, strictly positive for a connected induced graph with positive edges, by using an $i$--$a$ path and extending it to a spanning tree. For an edge $ab$,}
+{单点算连通。将每个因子拆为 $\cosh(2J)-1$ 与 $\eta_u\eta_v\sinh(2J)$。符号求和给 $T_D\ge0$。若正耦合导出图连通，则取一条 $i$ 至 $a$ 的路并扩成生成树即可得到严格正项。对一条边 $ab$ 有}
+\begin{equation}\label{eq:bond}
+ \partial_{J_{ab}} F_{G,i}=
+ \sum_{D\ni i,a\,:\, b\notin D}W_D(i,a)F_{G-D,b}
+ +\sum_{D\ni i,b\,:\, a\notin D}W_D(i,b)F_{G-D,a}.
+\end{equation}
+\bi{Indeed the derivative before division by $t$ is $2\E d_i(d_a s_b+d_b s_a)$. Expand each $d$ interaction as $1+(e^{2Jd_ud_v}-1)$. On the selected component of $i$ all $s$ vanish. Sign reversal forces $a$ in this component for the first insertion, and $s_b$ forces $b$ out. The exterior reconstructs two copies of $G-D$ exactly. The $2^{|D|}$ sign factor and the removed field and edge normalizations give $W_D$.}
+{事实上，除以 $t$ 前的导数是 $2\E d_i(d_a s_b+d_b s_a)$。将每个 $d$ 相互作用展开为 $1+(e^{2Jd_ud_v}-1)$。在所选边中 $i$ 所在分量上 $s$ 均为零。对第一项插入，变号对称性迫使 $a$ 落在此分量中，且 $s_b$ 迫使 $b$ 在其外。外部恰重构两份 $G-D$。计入 $2^{|D|}$ 的符号因子和被移除的场、键归一化后即得 $W_D$。}
+
+\bi{Induct simultaneously over all graphs and all nonnegative couplings on the degree in $x$. In degree $k\ge1$ the right side needs only earlier degrees. Integrate the derivatives from zero bonds, or turn on the bonds incident on $S$ starting with isolated sites in $S$. This proves positivity for the rooted means and their differences. Then}
+{对 $x$ 的阶数归纳，同时处理所有图及所有非负耦合。在 $k\ge1$ 阶，右侧只用到较低各阶。从零键开始积分导数，或从 $S$ 中各点均孤立的图开始接上与 $S$ 相接的键。这样得到有根磁化及其差的正性。再用}
+\[
+ 2x\partial_x\log R_S=
+ \sum_{i\notin S}(F_{G,i}-F_{G-S,i})+\sum_{i\in S}(F_{G,i}-1)
+\]
+\bi{to finish the induction. The linear term of $\log R_S$ is positive when $S$ meets an edge by the singleton term in \eqref{eq:bond}. Exponentiation gives strictness at every degree. For $i$ outside $S$ each derivative for an incident edge needs at least $\dist(i,S)$ sites in $D$. Turning on the last edge of a shortest path with $D$ the preceding vertices attains this number, with positive leading weight. For $i\in S$ use the constant term.}
+{即完成归纳。$S$ 与边相接时，由式 \eqref{eq:bond} 中的单点项，$\log R_S$ 的一次项严格为正，指数化使每阶严格为正。对 $S$ 外的 $i$，接到 $S$ 的各键导数至少需要 $D$ 中有 $\dist(i,S)$ 个点。在一条最短路上接通最后一条边，取此前各点为 $D$ 即达到此数，且首项严格为正。若 $i\in S$ 则用常数项。}
+\end{proof}

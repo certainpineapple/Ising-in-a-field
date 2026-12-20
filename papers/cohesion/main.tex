@@ -1,0 +1,410 @@
+\newcommand{\shortTitle}{\bi{Weighted cuts and uniform Ising order}{加权割与 Ising 一致有序}}
+\input{preamble}
+\title{\bi{A weighted cut criterion for uniform percolation\\and positive-temperature Ising order}
+{一致渗流与 Ising 正温一致有序的加权割判据}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\con}{\leftrightarrow}
+\newcommand{\ncon}{\nleftrightarrow}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\fg}{\mathcal G}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{For independent bonds with opening probabilities $1-e^{-s w_e}$ we characterize when some finite intensity gives a positive probability of percolation uniformly over starting vertices. Extending the cut-counting approach of Easo, Severo and Tassion, we weight a cut by the probability that every sufficiently small internal cut on either side is crossed at unit intensity. Given a positive lower bound on cut capacity, uniform percolation is equivalent to at most exponential growth of this weighted count on finite wired volumes. The same criterion characterizes a positive uniform lower bound on the plus magnetization of a ferromagnetic Ising model at some positive temperature. The necessity proof connects a set of terminals at exponential cost in its size, using a lower bound on the opening probability of cuts. Individual edge probabilities may tend to zero. The criterion also gives a low-temperature expansion of the magnetization loss. At each fixed vertex the leading coefficient is twice the number of minimum cuts to infinity.}
+{考虑开边率为 $1-e^{-s w_e}$ 的独立键渗流。我们判定何时存在有限强度，使渗流概率对起点有共同正下界。沿用 Easo、Severo 和 Tassion 的割计数思路，我们把一个割的权重取为单位强度下两侧各自的所有小容量内割都被开边跨越的概率。若割容量有共同正下界，一致渗流等价于有限接线体积中这一加权计数至多按容量指数增长。同一判据刻画铁磁 Ising 模型在某个正温度下各点正边界磁化有共同正下界的条件。必要性的证明在每个割被跨越的概率有下界时，以至多随指定点数指数增长的代价把这些点接入同一簇。允许单边开率趋于零。判据还给出低温磁化亏量的展开。在每个固定点，首项系数为从该点到无穷远的最小割数的两倍。}
+\end{abstract}
+
+\section{\bi{What should a cut contribute?}{一个割该有多大权重？}}
+\bi{In a ferromagnet with zero field and pair interactions $w_{uv}\ge0$, reversing a finite set $A$ in the all-plus configuration costs $2b(A)$, where}
+{考虑零场、两体作用 $w_{uv}\ge0$ 的铁磁体。从全正构型翻转有限集 $A$，能量增加 $2b(A)$，其中}
+\[
+ b(A)=w(A,A^c),\qquad w(B,D)=\sum_{u\in B,\,v\in D}w_{uv}\quad(B\cap D=\varnothing).
+\]
+\bi{The number of choices for $A$ at a given cost matters in a Peierls argument. With weak interactions even the number of connected choices at bounded cost may be infinite. On $\Z$ with $w_{uv}=|u-v|^{-2}$ for $u\ne v$, all sets $\{0,n\}$ with $n\ge2$ and their complements are connected in the support graph. Their capacities are uniformly bounded. Yet the bond joining their two vertices opens at unit intensity with probability at most $n^{-2}$. Charging for this internal connection makes the contribution of these sets summable.}
+{在 Peierls 论证中，同一代价下可选的区域数很重要。若有弱作用，代价有界的连通区域也可能有无穷多个。例如在 $\Z$ 上取 $w_{uv}=|u-v|^{-2}$（$u\ne v$）。所有 $\{0,n\}$（$n\ge2$）及其补集在支撑图中都连通，割容量一致有界。但连接这两点的键在单位强度下开启的概率至多为 $n^{-2}$。计入这笔内部连接代价后，这一族的贡献就能求和。}
+
+\bi{For unit bonds the converse to the uniform Peierls argument is the theorem of Easo, Severo and Tassion \cite[Theorem~1]{EST}. They count inclusion-minimal edge cutsets from a vertex to infinity and take the supremum over the vertex. Their finite connection estimate \cite[Proposition~3]{EST} assumes a positive lower bound on every edge probability. Hartarsky, Severo and Teixeira \cite[Definition~2.2 and Lemma~2.4]{HST} introduced cohesive cuts to handle arbitrary weights. They used them to prove sufficient isoperimetric conditions for percolation \cite[Theorem~1.1]{HST}. We use their small-cut condition on each side and ask when the resulting Peierls sum itself is necessary.}
+{单位键上一致 Peierls 论证的逆命题由 Easo、Severo 和 Tassion 证明 \cite[定理1]{EST}。他们计数从一点到无穷远的包含极小边割集，并对起点取上确界。他们的有限图连接估计 \cite[命题3]{EST} 假设每条边的开率有共同正下界。Hartarsky、Severo 和 Teixeira \cite[定义2.2、引理2.4]{HST} 为处理任意权重引入了凝聚割，并用来给出渗流的等周充分条件 \cite[定理1.1]{HST}。我们沿用其割两侧的小割条件，研究相应 Peierls 和何时也是必要条件。}
+
+\bi{The main step is Lemma~\ref{lem:term}. It replaces the single-edge hypothesis in the independent case by a hypothesis on the probability of crossing each cut. A connection inequality of Kozma and Nitzan allows us to keep track of a shrinking set of terminals. A random spanning tree then specifies which terminals suffice to reconstruct a cut. The resulting criterion does not require a spanning subgraph of uniformly strong bonds with infinite components.}
+{关键是引理 \ref{lem:term}。在独立边情形，它将单边概率假设放宽为每个割被跨越的概率假设。借助 Kozma 和 Nitzan 的连接不等式，可以逐轮减少需要连接的点。再用一棵随机生成树确定哪些点足以重建割。判据不要求存在由一致强键构成、各分量均无限的生成子图。}
+
+\section{\bi{Finite networks}{有限网络}}
+\bi{Let $\fg$ be a nonempty family of finite undirected networks $G=(V,w)$ on at least two vertices. We take $w_{uv}=w_{vu}\ge0$ finite, $w_{uu}=0$, and merge parallel edges by adding their weights. Write $\PP_s$ for independent bonds of probabilities $1-e^{-s w_{uv}}$. For $x\ne y$ put}
+{设 $\fg$ 为非空的有限无向网络族，每个网络 $G=(V,w)$ 至少有两个点。边权 $w_{uv}=w_{vu}\ge0$ 有限，$w_{uu}=0$，平行边按权重相加合并。开率 $1-e^{-s w_{uv}}$ 的独立键测度记为 $\PP_s$。对 $x\ne y$ 令}
+\[
+ \kappa_G(x,y)=\min_{A:\ x\in A,\ y\notin A} b(A),\qquad
+ \delta=\inf_{G\in\fg}\min_{x\ne y}\kappa_G(x,y).
+\]
+\bi{If $\delta=0$, the probability of connection cannot have a positive uniform lower bound at any finite intensity, since a cut of capacity $b$ is entirely closed with probability $e^{-sb}$. Henceforth assume $\delta>0$. Fix any finite $\eps$ with $0<\eps\le\delta/4$.}
+{若 $\delta=0$，任何有限强度下连通率都没有共同正下界，因为容量为 $b$ 的割以概率 $e^{-sb}$ 全闭。以下假设 $\delta>0$，固定任意满足 $0<\eps\le\delta/4$ 的常数 $\eps$。}
+
+\begin{definition}
+\bi{For a nonempty vertex set $D$ let $E_D$ be the event that for every $\varnothing\ne B\subsetneq D$ with $w(B,D\setminus B)<\eps$, at least one open edge joins $B$ to $D\setminus B$. The event holds automatically for a singleton. For each nontrivial cut, define}
+{对非空点集 $D$，令 $E_D$ 表示如下事件。每当 $\varnothing\ne B\subsetneq D$ 且 $w(B,D\setminus B)<\eps$ 时，至少有一条开边从 $B$ 连到 $D\setminus B$。单点集自动满足此条件。对非平凡割定义}
+\begin{equation}\label{eq:weight}
+ F_s(A)=\PP_s(E_A)\PP_s(E_{A^c}),\qquad
+ \cm(a)=\sup_{G\in\fg,\ x\ne y}\sum_{\substack{A\subseteq V\\x\in A,\ y\notin A}}
+ F_1(A)e^{-a b(A)}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}\label{th:main}
+\bi{The following are equivalent.}
+{下列三条等价。}
+\begin{enumerate}
+\item \bi{For some $s<\infty$, $\inf_{G\in\fg,\ x\ne y}\PP_s(x\con y)>0$.}
+{存在有限 $s$ 使 $\inf_{G\in\fg,\ x\ne y}\PP_s(x\con y)>0$。}
+\item \bi{For some $a>0$, $\cm(a)<\infty$.}
+{存在 $a>0$ 使 $\cm(a)<\infty$。}
+\item \bi{For some $C<\infty$ and every $R\ge1$,}
+{存在 $C<\infty$，对每个 $R\ge1$ 都有}
+\[
+ \sup_{G\in\fg,\ x\ne y}\ %
+ \sum_{\substack{x\in A,\ y\notin A\\ b(A)\le R}}F_1(A)\le e^{CR}.
+\]
+\end{enumerate}
+\bi{One may test only pairs $(x,o_G)$ for one chosen vertex $o_G$ of each network in any of these conditions. Under the equivalent conditions, uniformly over the family and all distinct pairs,}
+{任一条件都可以只检验每张图中所有点到一个指定点 $o_G$ 的点对。上述条件成立时，对全族所有不同点对一致地有}
+\begin{equation}\label{eq:rate}
+ \frac{-\log\PP_s(x\ncon y)}{\kappa_G(x,y)}
+       =s+O(1)\qquad(s\to\infty).
+\end{equation}
+\end{theorem}
+
+\bi{Indeed, any cut separating $x,y$ separates at least one from $o_G$. For connection probabilities use positive association via $o_G$. The last two conditions are equivalent by summing over unit intervals of capacity and by bounding the partial count by $e^{a R}\cm(a)$. When all positive weights are one, choosing $\eps<1$ makes $F_1$ the indicator that both sides are connected. Thus each contributing cut is a minimal separating edge cutset, with its orientation fixed by $x$.}
+{事实上，分开 $x,y$ 的割至少将其中一点与 $o_G$ 分开。连通概率则用经 $o_G$ 的正关联下界。最后两个条件的等价性由按容量的单位区间求和及部分计数的上界 $e^{aR}\cm(a)$ 得到。若所有正权都等于一，选 $\eps<1$ 即使 $F_1$ 成为两侧均连通的指示函数。每个有贡献的割对应一个极小分离边割集，方向由 $x$ 固定。}
+
+
+\section{\bi{Closed cuts and a bound on the number of witnesses}{全闭割与见证边数的上界}}
+\bi{Suppose $x\ncon y$. Choose a cut of minimum capacity among all cuts separating $x$ from $y$ whose crossing edges are closed. Such cuts exist, since one can take the cluster of $x$. Both sides $D$ satisfy $E_D$ by the argument of \cite[Lemma~2.4]{HST}. Indeed, if an internal cut of capacity below $\eps$ is closed, let $B$ be its side missing the specified vertex of $D$. Moving $B$ across the original cut produces another closed separating cut with capacity change}
+{若 $x\ncon y$，在所有分开 $x,y$ 且跨界边全闭的割中选容量最小者。这类割存在，因为可取 $x$ 的开簇。按 \cite[引理2.4]{HST} 的论证，两侧 $D$ 都满足 $E_D$。事实上若有容量小于 $\eps$ 的全闭内割，取其不含 $D$ 中指定点的一边 $B$。将 $B$ 移到原割另一侧，仍是全闭分离割，容量改变量为}
+\[
+ 2w(B,D\setminus B)-b(B)<2\eps-\delta<0.
+\]
+\bi{This contradicts minimality. Independence on the two sides and across the cut gives}
+{这与最小性矛盾。两侧内部及跨界边相互独立，故}
+\begin{equation}\label{eq:union}
+ \PP_s(x\ncon y)\le\sum_{x\in A,\ y\notin A} e^{-s b(A)}F_s(A).
+\end{equation}
+
+\begin{lemma}\label{lem:wit}
+\bi{For $x\in A$, $y\notin A$ set $h(A)=b(A)-\kappa_G(x,y)$. For $s\ge1$,}
+{对 $x\in A$、$y\notin A$ 记 $h(A)=b(A)-\kappa_G(x,y)$。若 $s\ge1$，则}
+\[
+ F_s(A)\le s^{4h(A)/\delta}F_1(A).
+\]
+\bi{When $h(A)<\delta/2$, all nontrivial internal cuts on both sides have capacity at least $\eps$, and $F_1(A)=1$.}
+{当 $h(A)<\delta/2$ 时，两侧的非平凡内割容量都至少为 $\eps$，且 $F_1(A)=1$。}
+\end{lemma}
+\begin{proof}
+\bi{On either side $D$, recursively split a current block along any nontrivial internal cut of capacity below $\eps$ until no further split is possible. Let $B_0,\ldots,B_{l-1}$ be the final blocks, with $B_0$ containing the specified vertex on that side. Write $W$ for the total capacity between distinct blocks. Each such edge was separated in exactly one split, so $W\le(l-1)\eps$. Since $B_0$ separates $x,y$,}
+{在任一侧 $D$ 内，若当前某块有容量小于 $\eps$ 的非平凡内割就沿该割二分，直到再无可分的块。记终块为 $B_0,\ldots,B_{l-1}$，其中 $B_0$ 含本侧指定点。不同块之间的边总容量 $W$ 至多为 $(l-1)\eps$，因为每条这样的边恰在一次二分中被分开。由于 $B_0$ 分开了 $x,y$，}
+\[
+ h(A)\ge b(A)-b(B_0)=\sum_{i=1}^{l-1}b(B_i)-2W
+ \ge(l-1)(\delta-2\eps)\ge(l-1)\delta/2.
+\]
+\bi{No cut tested in $E_D$ splits a final block. Contract the final blocks for this test only. In the resulting graph of open edges choose a spanning forest, one tree per connected component. A cut crossed by an open edge is still crossed by a forest edge, by following the tree path between the endpoints. Hence retaining at most $l-1$ open edges certifies $E_D$ whenever it holds. The contracted open graph need not be connected.}
+{$E_D$ 检验的任何割都不会分开一个终块。仅为检验此事件，将各终块缩成点。在所得开边图上取张成森林，每个连通分量取一棵树。原有开边跨越的割仍有森林边跨越，因为两端点间的树路径必须跨过割。因此只要 $E_D$ 成立，至多保留 $l-1$ 条开边就能保证它成立。收缩后的开边图未必连通。}
+
+\bi{At intensity $s$, thin open edges independently, keeping an edge of positive weight $w$ with probability $(1-e^{-w})/(1-e^{-sw})\ge1/s$. This gives unit intensity. Choose the two forests before thinning. Their combined size is at most $4h(A)/\delta$, proving the claim.}
+{在强度 $s$ 下独立抽稀开边，正权 $w$ 的已开边以概率 $(1-e^{-w})/(1-e^{-sw})\ge1/s$ 保留。所得分布为单位强度。在抽稀前选定两侧的森林，它们合计至多 $4h(A)/\delta$ 条边，结论得证。}
+\end{proof}
+
+\bi{In particular, to compute $F_1$ one can enumerate open edges between final blocks after merging parallel edges, retaining the original capacities for the cut tests. The number of blocks depends on capacity rather than the volume enclosed. No efficiency claim for enumerating all $A$ is intended.}
+{因此，计算 $F_1$ 时可以合并终块间平行边，枚举终块间的开边状态，仍用原容量检验各割。块数上界只涉及割容量，与围住的体积无关。这里未给出高效枚举全部区域 $A$ 的算法。}
+
+\bi{If $\cm(a)<\infty$, insert Lemma~\ref{lem:wit} into \eqref{eq:union}. For $r_s=s-a-(4/\delta)\log s>0$ and $s\ge1$, closing a minimum cut gives the other bound, so}
+{若 $\cm(a)<\infty$，将引理 \ref{lem:wit} 代入式 \eqref{eq:union}。当 $r_s=s-a-(4/\delta)\log s>0$ 且 $s\ge1$ 时，关闭一个最小割给出另一侧估计，故}
+\begin{equation}\label{eq:sand}
+ e^{-s\kappa_G(x,y)}
+ \le\PP_s(x\ncon y)\le \cm(a)e^{-(s-a)\kappa_G(x,y)}.
+\end{equation}
+\bi{Since $\kappa_G(x,y)\ge\delta$, this proves sufficiency and \eqref{eq:rate}.}
+{由 $\kappa_G(x,y)\ge\delta$ 得充分性和式 \eqref{eq:rate}。}
+
+\section{\bi{Connecting a set of terminals}{把一组指定点接入同一簇}}
+\bi{We use a finite-graph inequality conjectured for a singleton target by Kozma and Nitzan \cite[Conjecture~1]{KN}. The following form is the independent case of \cite[Corollary~1, (3)]{JLS}. See also \cite[Theorem~1]{Jor} applied to the indicator that a cluster hits the target, followed by positive association. For nonempty sets $D,T$ and any $z$,}
+{我们使用一个有限图不等式。单点目标形式由 Kozma 和 Nitzan 提出 \cite[猜想1]{KN}。下式为 \cite[推论1式(3)]{JLS} 的独立边情形。也可在 \cite[定理1]{Jor} 中取簇是否碰到目标的指示函数，再用正关联性。对非空集合 $D,T$ 及任意点 $z$ 有}
+\begin{equation}\label{eq:kn}
+ \PP(z\con T)\ge \PP(z\con D)\min_{v\in D}\PP(v\con T).
+\end{equation}
+\bi{Throughout this section edges are independent with arbitrary probabilities in $[0,1]$. Connection to a set allows a path of length zero. One can replace $z$ by a nonempty set $U$ in \eqref{eq:kn}. Identify $U$ to one vertex. Neither probability of reaching a given set from $U$ changes, since a path can start at its last visit to $U$. Each probability inside the minimum can only increase. Identification adds deterministic connections and leaves the law of all original bonds unchanged.}
+{本节各边独立，概率任取于 $[0,1]$。接到点集允许零步路径。式 \eqref{eq:kn} 中 $z$ 还可换成非空集合 $U$。把 $U$ 识别为一点后，从 $U$ 到达给定集合的两个概率均不变，因为路径可从最后一次访问 $U$ 处出发。最小号内的各概率只会增加。识别相当于增加确定连接，原边分布保持不变。}
+
+\begin{lemma}\label{lem:term}
+\bi{In a finite graph suppose that every nontrivial cut is crossed by an open edge with probability at least $q>0$. Let $S$ be a set of $n\ge1$ terminals. Suppose each vertex reaches $S$ with probability at least $a>0$. Then}
+{在有限图中，假设每个非平凡割被开边跨越的概率至少为 $q>0$。设 $S$ 含 $n\ge1$ 个指定点，每个顶点以至少 $a>0$ 的概率接到 $S$。则}
+\begin{equation}\label{eq:term}
+ \PP(\bi{\text{all terminals in one cluster}}{\text{所有指定点在同一簇中}})
+ \ge \exp[-C(q,a)n].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{First consider any partition $S=U\sqcup V'$ into two nonempty sets. Define $R=\{z:\PP(z\con U)\ge a/2\}$. It contains $U$, and each vertex of $R^c$ reaches $V'$ with probability at least $a/2$. If $V'$ meets $R$, the two sets of terminals connect with probability at least $a/2$. Otherwise the cut $(R,R^c)$ is nontrivial. Apply \eqref{eq:kn} first from $R^c$ via $R$ to $U$, then from $U$ via $R^c$ to $V'$. In either case}
+{先取任意非平凡二分 $S=U\sqcup V'$。令 $R=\{z:\PP(z\con U)\ge a/2\}$。它包含 $U$，而 $R^c$ 的各点以至少 $a/2$ 的概率接到 $V'$。若 $V'$ 与 $R$ 相交，两组指定点连通的概率至少为 $a/2$。否则 $(R,R^c)$ 是非平凡割。先从 $R^c$ 经 $R$ 到 $U$，再从 $U$ 经 $R^c$ 到 $V'$，两次用式 \eqref{eq:kn}。两种情形都有}
+\begin{equation}\label{eq:c}
+ \PP(U\con V')\ge c,\qquad c=q a^2/4 .
+\end{equation}
+
+\bi{A round starts with $n$ active terminals. Whenever two have connection probability at least $c/10000$, identify them and count them as a single active terminal. This costs a factor at most $10000/c$ in a lower bound. Indeed, let $E$ be their connection event before identification and $D$ the event that all active terminals connect after identification. On the same independent edge space, both events are increasing. On $E$ the added connection is redundant. Hence the probability before identification is at least $\PP(E)\PP(D)$. Each choice uses probabilities alone, with no conditioning on previously successful connections. The cut bound $q$ and the coverage bound $a$ persist under identification. Stop if only one terminal remains.}
+{一轮开始时有 $n$ 个活跃指定点。若某两点的连通概率至少为 $c/10000$，将其识别并计为一个活跃点。每次至多使概率下界损失因子 $10000/c$。事实上，设 $E$ 为两点在识别前相连，$D$ 为识别后所有活跃点相连。两者在同一独立边样本空间上都是递增事件。$E$ 成立时新增连接是多余的，故识别前的概率至少为 $\PP(E)\PP(D)$。每次选择只依赖概率，未条件于先前的连接成功。识别后割概率下界 $q$ 和覆盖下界 $a$ 仍成立。若只剩一点就结束。}
+
+\bi{Suppose $m>1$ terminals remain and all pairwise probabilities are below $c/10000$. For each $i$, use a fixed ordering to choose the first other terminal reached from $i$, if one exists. Let $p_{ij}$ be the unconditional probability of choosing $j$. By \eqref{eq:c} with $U=\{i\}$,}
+{若还剩 $m>1$ 点且两两连通率均低于 $c/10000$，对每个 $i$，按固定次序选取它能接到的第一个其他活跃点（若存在）。记选中 $j$ 的无条件概率为 $p_{ij}$。在式 \eqref{eq:c} 取 $U=\{i\}$，得到}
+\[
+ P_i:=\sum_{j\ne i}p_{ij}\ge c,\qquad p_{ij}<c/10000 .
+\]
+\bi{Mark each terminal independently with probability $1/16$, writing $B$ for the marked set. The auxiliary variable $Y_i=\sum_{j\in B\setminus\{i\}}p_{ij}$ has mean $P_i/16$ and variance at most $cP_i/160000$. Thus}
+{以概率 $1/16$ 独立标记各活跃点，记标记集为 $B$。辅助变量 $Y_i=\sum_{j\in B\setminus\{i\}}p_{ij}$ 的均值为 $P_i/16$，方差至多为 $cP_i/160000$。故}
+\[
+ \PP(Y_i<c/32)\le\frac{1024 c}{160000 P_i}\le\frac{1024}{160000}.
+\]
+\bi{Retain the marked terminals and every terminal with $Y_i<c/32$. Their expected number is less than $m/4$. Fix a choice giving a retained set $S'$ of size at most $m/4$. It cannot be empty, since marking no one would retain everyone. Each discarded terminal reaches $S'$ with probability at least $c/32$. Discarding only changes the active list. All vertices and earlier identifications remain.}
+{保留被标记的点以及 $Y_i<c/32$ 的所有点。保留点数的期望小于 $m/4$。固定一种选择，所得集合 $S'$ 大小不超过 $m/4$。它不可能为空，因为无标记时会保留全部点。每个被移出名单的点以至少 $c/32$ 的概率接到 $S'$。这里只改变活跃名单，图中顶点和已有的识别全部保留。}
+
+\bi{Positive association bounds the probability of connecting the $m$ terminals below by $(c/32)^{m-|S'|}$ times the probability of connecting $S'$. By \eqref{eq:kn} via the $m$ terminals, the new coverage bound is $a'=ac/32$. The cut bound stays $q$. In round $j$, starting at $j=0$, the list has size at most $n4^{-j}$ and the coverage bounds satisfy}
+{由正关联性，连接这 $m$ 个点的概率至少为 $(c/32)^{m-|S'|}$ 乘以连接 $S'$ 的概率。经这 $m$ 个点应用式 \eqref{eq:kn}，新的覆盖下界为 $a'=ac/32$。割概率下界仍为 $q$。以第零轮为起点，第 $j$ 轮的名单长度至多为 $n4^{-j}$，覆盖下界满足}
+\[
+ -\log a_{j+1}=3(-\log a_j)+\log(128/q).
+\]
+\bi{The total negative log cost is at most $\sum_{j\ge0} n4^{-j}\log(40000/(q a_j^2))=O_{q,a}(n)$, since $\sum_j(3/4)^j<\infty$.}
+{总负对数代价至多为 $\sum_{j\ge0} n4^{-j}\log(40000/(q a_j^2))=O_{q,a}(n)$，因为 $\sum_j(3/4)^j<\infty$。}
+\end{proof}
+
+
+\section{\bi{Reconstructing a cut from two clusters}{从两个开簇重建割}}
+\begin{lemma}\label{lem:tree}
+\bi{Each network has a distribution on spanning trees $T$ such that every cut satisfies}
+{每个网络都有一份生成树 $T$ 的分布，使每个割都满足}
+\[
+ \E |T\cap\partial A|\le 2b(A)/\delta .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Here $\partial A$ denotes the crossing edges of positive weight. For fractional tree packing and recovering cuts using spanning trees see Karger \cite[Sec.~2]{Kar}. We give the required form here. The convex hull of tree indicators contains a vector bounded coordinatewise by $2w/\delta$ if, for every nonnegative edge length vector $d$, some spanning tree has length at most $2\sum_e d_e w_e/\delta$. Indeed, otherwise separate the hull from $\{z:z\le 2w/\delta\}$, whose unbounded negative directions force a nonnegative separating vector.}
+{这里 $\partial A$ 指正权跨界边。分数生成树打包及借助生成树恢复割的思路见 Karger \cite[第 2 节]{Kar}。这里给出所需的形式。若对任意非负边长向量 $d$ 都存在总长至多 $2\sum_e d_e w_e/\delta$ 的生成树，则生成树指示向量的凸包中存在逐坐标不超过 $2w/\delta$ 的向量。否则可将凸包与 $\{z:z\le 2w/\delta\}$ 严格分离，后者沿负坐标方向无界，迫使分离向量各项非负。}
+
+\bi{Build a tree greedily in order of increasing length, skipping cycles. If the edges of length at most $t$ span $r(t)$ components including isolated vertices, exactly $r(t)-1$ tree edges have length above $t$. When $r(t)>1$, each component has boundary capacity at least $\delta$, so $2\sum_{d_e>t}w_e\ge\delta r(t)$. Integrate the bound for $r(t)-1$ over $t\ge0$. The convex combination gives the asserted distribution.}
+{按边长递增的顺序贪心建树，略过成环边。若由长度至多 $t$ 的边形成的子图计孤立点共 $r(t)$ 个分量，则树上恰有 $r(t)-1$ 条边的长度大于 $t$。当 $r(t)>1$ 时每个分量边界容量至少为 $\delta$，故 $2\sum_{d_e>t}w_e\ge\delta r(t)$。将所得 $r(t)-1$ 的上界对 $t\ge0$ 积分即可。凸组合给出所需的分布。}
+\end{proof}
+
+\begin{proof}[\bi{Necessity in Theorem~\ref{th:main}}{定理 \ref{th:main} 的必要性证明}]
+\bi{Fix $s\ge1$ with all pair connection probabilities at least $\eta>0$. Fix $G,x,y$. Use three independent samples, a tree from Lemma~\ref{lem:tree} and bond configurations $X,Y$ of intensities $s,1$. We will assign disjoint events in this space to the cuts $x\in A,\ y\notin A$. For each such $A$ first require}
+{固定 $s\ge1$，使全部点对的连通率至少为 $\eta>0$。固定 $G,x,y$。取三份相互独立的样本，一棵按引理 \ref{lem:tree} 抽取的树以及强度分别为 $s,1$ 的键配置 $X,Y$。对各个 $x\in A,\ y\notin A$ 的割，将在此样本空间中指定互斥事件。对一个这样的 $A$ 先要求}
+\begin{enumerate}
+\item $|T\cap\partial A|\le 4b(A)/\delta$,
+\item \bi{all edges across the cut are closed in both $X$ and $Y$,}{两份配置 $X,Y$ 中的跨界边都关闭，}
+\item \bi{$Y$ satisfies $E_A$ and $E_{A^c}$.}{$Y$ 满足 $E_A$ 与 $E_{A^c}$。}
+\end{enumerate}
+\bi{By independence and Markov's inequality their joint probability is at least $\tfrac12 e^{-(s+1)b(A)}F_1(A)$. Fix the tree and the internal $Y$ configurations satisfying them. The internal $X$ edges still have their original independent laws.}
+{由 Markov 不等式和独立性，这些条件同时成立的概率至少为 $\tfrac12 e^{-(s+1)b(A)}F_1(A)$。固定满足条件的树与两侧内部的 $Y$ 配置。内部 $X$ 边仍服从原来的独立分布。}
+
+\paragraph{\bi{Finding a small covering set.}{寻找小覆盖集。}}
+\bi{Work on one side $D$. In the law of $X[D]$ alone start with an empty list. Append a vertex whenever its probability of reaching the current list is below $\eta/2$, using a fixed order for ties. This is a deterministic procedure on probabilities. It stops with a list of length at most $2sb(A)/\eta$.}
+{在一侧 $D$ 内只考虑 $X[D]$ 的分布。从空表开始，若有顶点接到现有列表的概率小于 $\eta/2$，则将其加入，用固定次序打破平局。这是对概率作的确定性操作。结束时列表长度至多为 $2sb(A)/\eta$。}
+
+\bi{To see this, temporarily supply auxiliary independent exit edges across the cut at intensity $s$. The internal cluster of each vertex touches an open exit with probability at least $\eta$, by considering the first exit on a path to a fixed vertex on the opposite side in an unrestricted sample. Count internal clusters meeting both the list and an open exit. Each appended vertex increases this count in expectation by at least $\eta-\eta/2$. The expected count is at most the expected number of open exits, bounded by $sb(A)$. This uses the cluster-counting step of \cite[pp.~6--7]{EST} with the expected number of open exits in place of a boundary cardinality. The auxiliary sample is used only to bound the length of the list.}
+{为证明长度界，暂配一份独立的强度 $s$ 跨界边样本。考虑无约束配置中到另一侧某个固定点的路径首次出界处，可知每个顶点所在的内部开簇碰到开出口的概率至少为 $\eta$。数同时碰到列表和开出口的内部开簇。每追加一点，计数的期望至少增加 $\eta-\eta/2$。总期望不超过开出口数的期望，后者至多为 $sb(A)$。这沿用了 \cite[第6–7页]{EST} 的计簇步骤，以开出口数的期望替代边界基数。辅助样本只用于估计列表长度。}
+
+\paragraph{\bi{Which connections to enforce.}{需要接通哪些点。}}
+\bi{Add the specified vertex of $D$ and the endpoints in $D$ of $T\cap\partial A$ to the list. Its size is at most $(2s/\eta+5/\delta)b(A)$. In $X[D]\cup Y[D]$ every vertex reaches the list with probability at least $\eta/2$. Every nontrivial internal cut has an open edge with probability at least $q=1-e^{-s\eps}$, since $Y$ already crosses all cuts below $\eps$. By Lemma~\ref{lem:term} all listed vertices connect on this side with probability at least $e^{-C b(A)}$ for a uniform $C$. Require this on both sides, using independence.}
+{把 $D$ 中的指定点以及 $T\cap\partial A$ 在 $D$ 中的端点加入列表。表长至多为 $(2s/\eta+5/\delta)b(A)$。在 $X[D]\cup Y[D]$ 中每个点以至少 $\eta/2$ 的概率接到列表。每个非平凡内割以至少 $q=1-e^{-s\eps}$ 的概率被开边跨越，因为 $Y$ 已跨过所有容量低于 $\eps$ 的内割。由引理 \ref{lem:term}，本侧列表全部连通的概率至少为 $e^{-C b(A)}$，其中 $C$ 一致。要求两侧均成立，两侧彼此独立。}
+
+\paragraph{\bi{Why the events are disjoint.}{事件为何互斥。}}
+\bi{Write $C_x,C_y$ for the two clusters in $X\cup Y$. They are on opposite sides, and every tree edge crossing the cut joins these two clusters. Remove their vertices from $T$. Each remaining component lies on one side and is adjacent in $T$ to exactly one of the two clusters. It must be assigned to the side of that cluster. This recovers $A$ solely from $T,C_x,C_y$. The tree itself need not be open. Summing the event bounds gives}
+{记 $C_x,C_y$ 为 $X\cup Y$ 中的两个开簇。它们分属两侧，每条跨界树边都连接这两个簇。从树中除去两簇的顶点。每个剩余分量都在一侧，在原树中必与两簇中恰好一个相邻。它只能归到相邻簇一侧。由此仅凭 $T,C_x,C_y$ 就能恢复 $A$。树本身无需开启。对互斥事件的概率下界求和得到}
+\[
+ \frac12\sum_{x\in A,\ y\notin A}F_1(A)e^{-(s+1+2C)b(A)}\le1 .
+\]
+\bi{The parameters are uniform in the network and the pair, proving necessity.}
+{参数对网络与点对一致，必要性得证。}
+\end{proof}
+
+
+\section{\bi{Infinite systems and the Ising model}{无穷系统与 Ising 模型}}
+\bi{Let $V$ be countably infinite with symmetric nonnegative interactions and finite row sums. Fix any increasing finite exhaustion $\Lambda_j$. In $G_j$, retain the interactions inside $\Lambda_j$ and join $u\in\Lambda_j$ to one common vertex $\star$ with weight $\sum_{v\notin\Lambda_j}w_{uv}$. Form \eqref{eq:weight} on $\fg=\{G_j\}$, testing the pairs $(x,\star)$. In this case}
+{设 $V$ 可数无限，相互作用对称非负且每一行之和有限。固定任意递增有限耗尽 $\Lambda_j$。在 $G_j$ 中保留 $\Lambda_j$ 内的相互作用，另将每个 $u\in\Lambda_j$ 以权重 $\sum_{v\notin\Lambda_j}w_{uv}$ 连到同一个点 $\star$。对 $\fg=\{G_j\}$ 使用式 \eqref{eq:weight}，检验点对 $(x,\star)$。此时}
+\[
+ \delta=\inf_{0<|A|<\infty}b(A),\quad
+ \kappa(x)=\inf_{\substack{x\in A\\|A|<\infty}}b(A)
+         =\lim_{j\to\infty}\kappa_{G_j}(x,\star).
+\]
+\bi{Indeed, each finite cut side occurs eventually with precisely its original capacity. In the zero-field Ising model the Boltzmann exponent is $\beta\sum_{\{u,v\}}w_{uv}\sigma_u\sigma_v$, counting each pair once. Put $m_x^+(\beta)=\lim_j\langle\sigma_x\rangle_{\Lambda_j,\beta}^+$ with exterior spins fixed to $+1$. Ferromagnetic monotonicity gives the decreasing limit. Write $\theta_x(s)$ for the probability that $x$ is in an infinite open cluster.}
+{每个有限割侧最终都在耗尽中出现，容量与原图完全相同。零场 Ising 模型的玻尔兹曼指数为 $\beta\sum_{\{u,v\}}w_{uv}\sigma_u\sigma_v$，每对仅计一次。外部自旋全取 $+1$，记 $m_x^+(\beta)=\lim_j\langle\sigma_x\rangle_{\Lambda_j,\beta}^+$。铁磁单调性保证此递减极限存在。以 $\theta_x(s)$ 表示点 $x$ 属于无限开簇的概率。}
+
+\begin{corollary}\label{cor:ising}
+\bi{The following are equivalent.}
+{以下三条等价。}
+\begin{enumerate}
+\item $\delta>0$ \bi{and}{且} $\cm(a)<\infty$ \bi{for some $a>0$.}{对某个 $a>0$ 成立。}
+\item $\inf_x\theta_x(s)>0$ \bi{for some finite $s>0$.}{对某个有限 $s>0$ 成立。}
+\item $\inf_x m_x^+(\beta)>0$ \bi{for some finite $\beta>0$.}{对某个有限 $\beta>0$ 成立。}
+\end{enumerate}
+\bi{Under these conditions, uniformly in $x$ as $\beta\to\infty$,}
+{在上述条件下，$\beta\to\infty$ 时对 $x$ 一致地有}
+\begin{equation}\label{eq:loss}
+ 2\beta-O(1)
+ \le \frac{-\log(1-m_x^+(\beta))}{\kappa(x)}\le 2\beta.
+\end{equation}
+\bi{At each fixed $x$ the infimum defining $\kappa(x)$ is attained by a finite positive number $N_x$ of finite sets. For some $\alpha_x>0$,}
+{对每个固定 $x$，定义 $\kappa(x)$ 的下确界由有限且非零个有限点集取得。记其个数为 $N_x$。存在 $\alpha_x>0$ 使}
+\begin{equation}\label{eq:fixed}
+ 1-m_x^+(\beta)=e^{-2\beta\kappa(x)}
+       \big(2N_x+O_x(e^{-\alpha_x\beta})\big).
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{In independent percolation the connection to $\star$ is precisely the event of reaching the exterior. The exponential convention gives the correct probability for a bundle of parallel bonds, also for countably many by taking limits. These events decrease to membership in an infinite cluster. Theorem~\ref{th:main} proves the first equivalence, and \eqref{eq:sand} passes to the limit.}
+{独立渗流中接到 $\star$ 正是到达外部的事件。指数参数给出合并平行边的正确开率，可数多条边时由取极限得到。这些事件递减到属于无穷簇。由定理 \ref{th:main} 得前两条等价，式 \eqref{eq:sand} 也可取极限。}
+
+\bi{For the Ising comparison, see also \cite[Theorems~1.1--1.2]{Hag} for ordinary phase transition on unweighted graphs. Fix $\sigma_\star=+1$ and expand each factor as}
+{Ising 比较的无权图普通相变版本另见 \cite[定理1.1–1.2]{Hag}。固定 $\sigma_\star=+1$，将每个因子展开为}
+\[
+ e^{\beta w\sigma_u\sigma_v}
+ =e^{\beta w}\big[e^{-2\beta w}+(1-e^{-2\beta w})\ind_{\sigma_u=\sigma_v}\big].
+\]
+\bi{Selecting the second term declares a bond open. Each cluster away from $\star$ has two equally likely signs. Magnetization equals the probability of connection to $\star$. Given every other bond, the opening probability is $\tanh(\beta w)$ or $1-e^{-2\beta w}$ according as the endpoints are disconnected or connected. Sampling sequentially gives the independent comparisons, since the same bounds hold under partial conditioning. Using $\tanh z\ge1-e^{-z}$ for $z\ge0$ and taking limits gives}
+{选择第二项即将该键开启。不含 $\star$ 的簇各有两种等可能的符号。磁化等于连到 $\star$ 的概率。给定其余边，按两端是否已经连通，开率分别为 $\tanh(\beta w)$ 或 $1-e^{-2\beta w}$。部分条件下仍有同样的上下界，故顺序抽样可与独立边比较。用 $z\ge0$ 时 $\tanh z\ge1-e^{-z}$ 并取极限，得到}
+\[
+ \theta_x(\beta)\le m_x^+(\beta)\le\theta_x(2\beta).
+\]
+\bi{This proves equivalence. To prove the sharper estimates, we next keep track of the change in cluster count when a cut opens.}
+{由此得等价性。要证明更精细的估计，接下来跟踪割被打开时簇数的改变量。}
+\end{proof}
+
+\section{\bi{Low-temperature magnetization loss}{低温磁化亏量}}
+\bi{Assume the equivalent conditions. Work in a finite network as in Theorem~\ref{th:main}. Write $\phi_\beta$ for the random-cluster measure just obtained, independent bonds at intensity $2\beta$ tilted by $2^k$ for $k$ clusters and normalized. Fixing the sign at one vertex only removes a constant factor of two. For $x\in A$, $y\notin A$ put $\kappa=\kappa_G(x,y)$ and write $H_A$ for the event that the cut is entirely closed.}
+{假定等价条件成立。在定理 \ref{th:main} 的有限网络中，以 $\phi_\beta$ 表示刚得到的随机簇测度，即把强度 $2\beta$ 的独立键测度乘以 $2^k$ 后归一化，其中 $k$ 为簇数。固定一点的符号仅去掉常数因子二。对 $x\in A$、$y\notin A$，记 $\kappa=\kappa_G(x,y)$，用 $H_A$ 表示该割全闭。}
+
+\begin{lemma}\label{lem:ratio}
+\bi{There is a uniform $L<\infty$ such that for all sufficiently large $\beta$,}
+{存在统一常数 $L<\infty$，对充分大的 $\beta$ 有}
+\begin{equation}\label{eq:closed}
+ e^{-2\beta b(A)}\le\phi_\beta(H_A)\le e^{-(2\beta-L)b(A)} .
+\end{equation}
+\bi{For each $K<\infty$, if $\kappa\le K$ and $h(A)<\delta/2$, there exists a uniform $\alpha_K>0$ with}
+{对每个有限 $K$，若 $\kappa\le K$ 且 $h(A)<\delta/2$，则存在统一的 $\alpha_K>0$ 使}
+\begin{equation}\label{eq:two}
+ \phi_\beta(H_A)=e^{-2\beta b(A)}
+       \big(2+O_K(e^{-\alpha_K\beta})\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Sample the two sides independently from their internal random-cluster measures. Independently sample the crossing edges $Z$ at intensity $2\beta$ with product law. Let $r$ count the decrease in cluster number upon adjoining $Z$. By factoring out the two internal normalizations,}
+{在两侧内部各自独立抽取随机簇配置。另以乘积律独立抽取强度 $2\beta$ 的跨界开边集 $Z$。记加入 $Z$ 时簇数减少了 $r$。提出两个内部归一化因子后得到}
+\[
+ \phi_\beta(H_A)=e^{-2\beta b(A)}/\E[2^{-r}].
+\]
+\bi{Conditional on $H_A$ the two internal laws are just these independent random-cluster measures.}
+{给定 $H_A$，两侧内部正服从上述独立的随机簇测度。}
+
+\bi{Fix $s,\eta$ as in the necessity proof. Take its covering list on each side, before adding tree endpoints. The total length is at most $4sb(A)/\eta$. In independent internal percolation at intensity $\beta$ each vertex reaches its own list with probability at least $1-u_\beta$, where $u_\beta=(1-\eta/2)^{\lfloor\beta/s\rfloor}$, by taking the union of independent intensity-$s$ samples. This percolation is dominated by the two internal random-cluster laws. Given $Z$, the probability that all its endpoints reach their lists is at least $(1-u_\beta)^{2|Z|}$, by positive association in the independent comparison. On this event $r$ is at most the total list length. Jensen's inequality and $\E|Z|\le2\beta b(A)$ give}
+{取必要性证明中的 $s,\eta$，并用其中尚未加入树边端点的两侧覆盖表。两表总长至多为 $4sb(A)/\eta$。将多份独立的强度 $s$ 样本叠加可知，在强度 $\beta$ 的内部独立渗流中，每个点接到本侧表的概率至少为 $1-u_\beta$，其中 $u_\beta=(1-\eta/2)^{\lfloor\beta/s\rfloor}$。两侧内部随机簇测度支配此渗流。给定 $Z$，由比较用的独立渗流中的正关联性，其全部端点均接到本侧表的概率至少为 $(1-u_\beta)^{2|Z|}$。这时 $r$ 不超过两表总长。由 Jensen 不等式与 $\E|Z|\le2\beta b(A)$ 得}
+\[
+ \E[2^{-r}]\ge 2^{-4sb(A)/\eta}(1-u_\beta)^{4\beta b(A)}
+             \ge e^{-L b(A)}.
+\]
+\bi{This proves \eqref{eq:closed} since $\beta u_\beta$ stays bounded.}
+{因 $\beta u_\beta$ 有界，式 \eqref{eq:closed} 得证。}
+
+\bi{In the second case the lists have bounded size in terms of $K$. Each internal cut has capacity at least $\eps$ by Lemma~\ref{lem:wit}. At intensity $s$, Lemma~\ref{lem:term} with $q=1-e^{-s\eps}$ and coverage $\eta/2$ connects each list internally with probability bounded below in terms of $K$. Repeating independent samples as above gives failure probability exponentially small in $\beta$. The probability of any missed endpoint is at most $4\beta b(A)u_\beta$. Also $\PP(Z=\varnothing)=e^{-2\beta b(A)}$. Outside these failures $r=1$, proving \eqref{eq:two}.}
+{在第二种情况下，表长由 $K$ 控制。由引理 \ref{lem:wit}，每个内部非平凡割容量至少为 $\eps$。在强度 $s$ 下，用 $q=1-e^{-s\eps}$ 和覆盖下界 $\eta/2$ 应用引理 \ref{lem:term}，每份表内部接通的概率有仅依赖于 $K$ 和全局参数的正下界。如上重复独立抽样，失败率随 $\beta$ 指数衰减。存在端点未接到表的概率至多为 $4\beta b(A)u_\beta$。另有 $\PP(Z=\varnothing)=e^{-2\beta b(A)}$。排除这些失败情形就有 $r=1$，式 \eqref{eq:two} 得证。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of \eqref{eq:loss} and \eqref{eq:fixed}}{式 \eqref{eq:loss} 和式 \eqref{eq:fixed} 的证明}]
+\bi{On disconnection, a minimum closed separating cut satisfies both small-cut events as before. Conditional on $H_A$, their joint probability is at most $F_{2\beta}(A)$ by the upper independent comparison. For $\cm(a)<\infty$, set $d_\beta=2\beta-L-a-(4/\delta)\log(2\beta)$. Lemmas~\ref{lem:wit} and \ref{lem:ratio} give, for $t\ge0$ and $d_\beta>0$ at large $\beta$,}
+{当两点不连通时，最小全闭分离割仍满足两侧的小割条件。给定 $H_A$，由独立渗流上比较，两侧条件同时成立的概率至多为 $F_{2\beta}(A)$。取 $\cm(a)<\infty$，令 $d_\beta=2\beta-L-a-(4/\delta)\log(2\beta)$。由引理 \ref{lem:wit} 与引理 \ref{lem:ratio}，在 $t\ge0$、$\beta$ 充分大使 $d_\beta>0$ 时，}
+\[
+ \sum_{\substack{x\in A,\ y\notin A\\ h(A)\ge t}}
+   \phi_\beta(H_A)F_{2\beta}(A)
+ \le\cm(a)e^{-(2\beta-L-a)\kappa-d_\beta t}.
+\]
+\bi{Taking $t=0$ and closing any minimum cut for the reverse bound proves \eqref{eq:loss} on passage to wired limits.}
+{取 $t=0$，反向则只需关闭任一最小割，取接线极限即得式 \eqref{eq:loss}。}
+
+\bi{Suppose $\kappa\le K$. Fix $\rho=\delta/4$. There are at most $\cm(a)e^{a(K+\rho)}$ cuts with $h<\rho$, since each has $F_1=1$. For two distinct such sets $A,B$ the symmetric difference of their edge boundaries has capacity $b(A\triangle B)\ge\delta$. Consequently the part of $\partial B$ outside $\partial A$ has capacity at least $(\delta-\rho)/2$. Given $H_A$, the lower independent comparison on the two sides yields}
+{设 $\kappa\le K$，固定 $\rho=\delta/4$。满足 $h<\rho$ 的割至多有 $\cm(a)e^{a(K+\rho)}$ 个，因为这些割均有 $F_1=1$。取其中两个不同的集合 $A,B$，其边界的对称差容量为 $b(A\triangle B)\ge\delta$。故 $\partial B$ 在 $\partial A$ 以外的部分容量至少为 $(\delta-\rho)/2$。给定 $H_A$，用两侧内部的独立渗流下比较得}
+\[
+ \phi_\beta(H_B\mid H_A)\le e^{-\beta(\delta-\rho)/2}.
+\]
+\bi{The two-term inclusion-exclusion bound for the union of these $H_A$, the tail estimate at $t=\rho$, and \eqref{eq:two} imply, after possibly reducing $\alpha_K$,}
+{对此族 $H_A$ 的并使用两项容斥下界，再用 $t=\rho$ 时的尾界和式 \eqref{eq:two}，必要时减小 $\alpha_K$，得到}
+\[
+ \phi_\beta(x\ncon y)
+ =e^{-2\beta\kappa}\left(
+    2\sum_{\substack{x\in A,\ y\notin A\\h(A)<\rho}}
+       e^{-2\beta h(A)}+O_K(e^{-\alpha_K\beta})\right).
+\]
+
+\bi{Now fix $x$ and take $y=\star$, $K=\sum_v w_{xv}$. Every finite set containing $x$ of capacity strictly below $\kappa(x)+\delta/2$ eventually has $F_1=1$ in every later volume. There are only finitely many such sets, since any finite subcollection fits into a common volume and its size is uniformly bounded. They include a minimizer. Thus $\kappa_{G_j}(x,\star)$ eventually equals $\kappa(x)$, the short sum stabilizes, and the positive excesses in it, if present, have a positive minimum. Taking the limit proves \eqref{eq:fixed}.}
+{现固定 $x$，取 $y=\star$、$K=\sum_v w_{xv}$。每个含 $x$ 且容量严格小于 $\kappa(x)+\delta/2$ 的有限集在足够大的所有体积中均有 $F_1=1$。这种集仅有有限多个，因为任取有限子族都能放入同一体积，其大小有共同上界。它们中必有取极小值者。故 $\kappa_{G_j}(x,\star)$ 最终等于 $\kappa(x)$，上述短和也最终稳定，其中的正超额若存在则有正的最小值。取极限即得式 \eqref{eq:fixed}。}
+\end{proof}
+
+\bi{The criterion is independent of the exhaustion and the admissible threshold $\eps$. When $W=\sup_x\sum_y w_{xy}<\infty$, the expected number of open simple paths of length $n$ from any vertex at intensity $s$ is at most $(sW)^n$. Open degrees are almost surely finite. Thus $2\beta W<1$ rules out positive magnetization everywhere. The criterion addresses existence at some temperature. It need not locate the critical point.}
+{判据的真假与耗尽方式和允许的阈值 $\eps$ 无关。若 $W=\sup_x\sum_y w_{xy}<\infty$，在强度 $s$ 下从任一点出发的长 $n$ 的开简单路径数期望至多为 $(sW)^n$。各点开度数几乎必然有限。因此 $2\beta W<1$ 时各点磁化均为零。判据回答有序温度是否存在，未必定位临界点。}
+
+\section{\bi{Examples and limitations}{例子与限制}}
+
+\begin{example}[\bi{No infinite component of strong bonds}{强键没有无限分量}]
+\bi{Let layer $j\ge0$ have $2^j$ vertices. Join successive layers by all possible bonds of weight $2^{-j-1}$ between layers $j$ and $j+1$. Row sums are at most $3/2$. At every fixed positive weight threshold, only finitely many edges survive. Nonetheless, uniform percolation holds.}
+{令第 $j\ge0$ 层含 $2^j$ 个顶点。第 $j$ 与 $j+1$ 层之间连全部可能的边，权重为 $2^{-j-1}$。各行之和至多为 $3/2$。给定任意固定正权阈值，只剩有限多条边。此图依然有一致渗流。}
+
+\bi{Starting at any vertex, follow open paths only towards higher layers. If a fraction $x$ of layer $j$ is reached, the next count is binomial with $2^{j+1}$ trials and parameter $p(x)=1-e^{-s x/2}$. Take $s$ with $p(1/2)\ge0.9$. Concavity gives $p(x)\ge1.8x$ for $x\le1/2$. Require the next fraction to be at least $\min(1.3x,1/2)$. The binomial lower tail bound gives failure probability at most $e^{-c x2^j}$ with $c>0$ uniform. After the first success the count is at least one, and at step $l\ge1$ along consecutive successes the count is at least $2^{l-1}$, even starting with a full layer. Hence the probability of continuing forever is at least}
+{从任意一点出发，只沿开边向更高层走。若到达第 $j$ 层的比例为 $x$，下一层到达点数服从试验次数 $2^{j+1}$、参数 $p(x)=1-e^{-s x/2}$ 的二项分布。取 $s$ 使 $p(1/2)\ge0.9$。由凹性，$x\le1/2$ 时 $p(x)\ge1.8x$。要求下一层到达比例至少为 $\min(1.3x,1/2)$。二项下尾界给出失败率至多为 $e^{-c x2^j}$，其中 $c>0$ 一致。首次成功后点数至少为一，连续成功 $l\ge1$ 步后点数至少为 $2^{l-1}$，即使从完整一层出发也成立。因此一直成功的概率至少为}
+\[
+ (1-e^{-c})\prod_{l\ge1}(1-e^{-c2^{l-1}})>0 .
+\]
+\bi{Corollary~\ref{cor:ising} now gives exponential control of the weighted cut count as well as uniform Ising order.}
+{由推论 \ref{cor:ising} 同时得到加权割计数的指数界和 Ising 一致有序。}
+\par
+\bi{The same conclusion holds with arbitrarily large finite sets having only unit total exit capacity. At one site of each layer attach $n=2^j$ extra sites. Join each pair of new sites and each new site to that single host with weight $1/n$. This adds one to the host row sum. Without an internal component larger than $n/2$ there is a closed cut with smaller side at least $n/4$ by grouping components. The probability is at most $2^n e^{-sn/8}$. By permutation symmetry, at large fixed $s$ each new vertex has probability at least $1/4$ to lie in a component larger than $n/2$. Such a component connects to the host with probability at least $1-e^{-s/2}$. The host can still use the original edges independently. The whole added set has exit capacity one at each of these sizes. Thus an increasing lower bound on the isoperimetric profile cannot be necessary here.}
+{还能让任意大的有限集只有单位出口容量，结论仍然成立。在每一层选一个母点，另添 $n=2^j$ 个点。新点两两之间、每个新点与母点之间均取权 $1/n$。母点行和仅增加一。若新点中没有大于 $n/2$ 的内部连通簇，将各簇分组即得较小一侧至少为 $n/4$ 的全闭割，其概率至多 $2^n e^{-sn/8}$。由置换对称性，固定充分大的 $s$ 后，每个新点位于大于 $n/2$ 的簇中的概率至少为 $1/4$。该簇连至母点的概率至少为 $1-e^{-s/2}$，母点仍可独立使用原来的边。每个这样大小的新增点集整体出口容量为一。故等周剖面具有趋于无穷的下界在此并非必要。}
+\end{example}
+
+\begin{example}[\bi{A minimum capacity alone does not suffice}{仅有最小容量还不够}]
+\bi{Connect layer $j$ of size $2^j$ internally by a complete graph with weights $2^{-j}$ and join each consecutive pair of layers by one unit bond. Every cut splitting a layer of size $n\ge2$ costs at least $(n-1)/n\ge1/2$. A union of whole layers has boundary capacity at least one if finite and nonempty. But infinitely many disjoint one-bond exits preclude percolation at any finite intensity. In volumes ending at a full layer, every prefix of layers containing the bottom vertex gives a unit cut to $\star$. Both sides have all internal cuts of capacity at least $1/2$ when they are nontrivial, so each prefix has $F_1=1$. The count already diverges at $R=1$.}
+{令第 $j$ 层含 $2^j$ 个点，层内为权重 $2^{-j}$ 的完全图，每对相邻层间仅用一条单位键连接。任一割若分开大小为 $n\ge2$ 的一层，容量至少为 $(n-1)/n\ge1/2$。非空有限个整层的并的边界容量至少为一。但无穷多处互不重合的单键出口排除了任何有限强度下的渗流。以整层为界取有限接线体积，每个含底点的整层前缀都给出到 $\star$ 的单位割。两侧非平凡内割的容量都至少为 $1/2$，故每个前缀的 $F_1=1$。在 $R=1$ 处计数就已无界。}
+\end{example}
+
+\begin{remark}
+\bi{Uniformity concerns the point of measurement. Attach a single infinite ray to a vertex of the square lattice, with unit bonds throughout. At low temperature the lattice retains order by monotonicity, whereas the magnetization at distance $r$ along the ray is bounded above by $(1-e^{-2\beta})^r$ by the independent comparison. The ray alone cannot percolate. The criterion therefore fails, although plus and minus states coexist.}
+{一致性针对测量位置。在正方格一点接一条无穷射线，所有边取单位权。低温下由单调性，方格上仍然有序。沿射线走到距离 $r$ 的点时，独立渗流比较给出磁化上界 $(1-e^{-2\beta})^r$，因为仅靠射线无法渗流。因此即使正负态共存，一致有序判据也不成立。}
+\end{remark}
+
+\input{contributions}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Kar}
+D. R. Karger, \href{https://people.csail.mit.edu/karger/Papers/lincut.pdf}{Minimum cuts in near-linear time}, J. ACM 47 (2000), 46--76.
+\bibitem{EST}
+P. Easo, F. Severo, V. Tassion.
+\href{https://doi.org/10.1017/fmp.2025.10011}{Counting minimal cutsets and $p_c<1$}.
+\emph{Forum Math. Pi} \textbf{13} (2025), e23, 1--13.
+\href{https://arxiv.org/abs/2412.04539v2}{arXiv:2412.04539v2}.
+\bibitem{HST}
+I. Hartarsky, F. Severo, A. Teixeira.
+Weighted isoperimetry implies percolation.
+\href{https://arxiv.org/abs/2609.07768v1}{arXiv:2609.07768v1} (2026).
+\bibitem{KN}
+G. Kozma, S. Nitzan.
+A reduction of the $\theta(p_c)=0$ problem to a conjectured inequality.
+\href{https://arxiv.org/abs/2401.12397}{arXiv:2401.12397} (2024).
+\bibitem{JLS}
+J. Jiang, S. Lang, Y. Sun.
+A connection inequality for the random-cluster model.
+\href{https://arxiv.org/abs/2610.26419v1}{arXiv:2610.26419v1} (2026).
+\bibitem{Jor}
+J. Jorritsma.
+Exploration-based proof of the Kozma--Nitzan inequality.
+\href{https://arxiv.org/abs/2612.12949v1}{arXiv:2612.12949v1} (2026).
+\bibitem{Hag}
+O. H\"aggstr\"om.
+\href{https://doi.org/10.1239/aap/1013540021}{Markov random fields and percolation on general graphs}.
+\emph{Adv. Appl. Probab.} \textbf{32} (2000), 39--66.
+\end{thebibliography}
+\end{document}

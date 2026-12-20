@@ -1,0 +1,60 @@
+\section{\bi{The first correction and the planar mass}{首阶修正与平面质量}}\label{sec:first}
+\bi{Return to the full cycle. Let $\mathcal A_j=\{A:|A|=j,\ e(A)=0\}$. On it let $D_j$ be $2jI$ minus the adjacency matrix for moving one particle by one lattice step while staying in $\mathcal A_j$. Let $C_j(A)$ be the number of empty sites with two occupied neighbours, also used as a diagonal matrix.}
+{回到完整的环。记 $\mathcal A_j=\{A:|A|=j,\ e(A)=0\}$。在其上，$D_j$ 为 $2jI$ 减去邻接矩阵，邻接指将一个粒子移动一格且保持在 $\mathcal A_j$ 中。记 $C_j(A)$ 为两邻居均被占据的空点数，也用作对角矩阵。}
+\begin{lemma}\label{lem:first}
+\bi{Writing $c=2Y(1-2Y)+2\alpha$, the principal block on $\mathcal A_j$ satisfies}
+{写 $c=2Y(1-2Y)+2\alpha$，则 $\mathcal A_j$ 上的主块满足}
+\begin{equation}\label{eq:first}
+ \alpha^{-j}\eff_j|_{\mathcal A_j}
+ =I+X\big(jc I-\alpha D_j+V C_j\big)+O_j(X^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{The remainder in norm is uniform by Proposition~\ref{prop:eff}, so compute the coefficient at fixed width. Following the common-subset factorization of \cite{Disp}, write $T=FF\trp$ with $F_{S,A}=t^{|S|}d_S\ind_{A\subseteq S} w^{a/2}$. Put $Z=\sum_S X^{|S|}d_S^2$ and $G=F\trp F/Z$. Then}
+{由命题 \ref{prop:eff}，余项在范数下一致，故可固定宽度计算系数。沿用 \cite{Disp} 的公共子集分解，写 $T=FF\trp$，其中 $F_{S,A}=t^{|S|}d_S\ind_{A\subseteq S} w^{a/2}$。置 $Z=\sum_S X^{|S|}d_S^2$，$G=F\trp F/Z$。则}
+\[
+ G_{AB}= w^{(a+b)/2} Z^{-1}\!\sum_{S\supseteq A\cup B}X^{|S|}d_S^2 .
+\]
+\bi{Its top eigenvalue $\lambda_*=\lambda_0/Z$ is $1+O(X^2)$ since the vacuum entry is one and the other entries are $O(X)$. For the physical columns $\Phi=U_{o_0}W_j R_j^{-1/2}$ set $L=t^{-j}F\trp\Phi$. Then}
+{其最大本征值 $\lambda_*=\lambda_0/Z$ 为 $1+O(X^2)$，因为真空元为一，其余元为 $O(X)$。对物理列 $\Phi=U_{o_0}W_j R_j^{-1/2}$ 令 $L=t^{-j}F\trp\Phi$。则}
+\[
+ G L=X^j\lambda_* L\eff_j,\qquad
+ L\trp L=\lambda_0\eff_j .
+\]
+\bi{Thus $L$ is bounded. Its entries are even Laurent series in $t$ by the parity in the construction of $\Phi$ and the factors $t^{|S|}$ in the row amplitudes. On sizes $>j$ it vanishes at zero, and its size-$j$ block starts at $\operatorname{diag}(w^{j/2}d_A)$ since $\Phi(0)=\Pi_j$.}
+{故 $L$ 有界。由 $\Phi$ 构造中的奇偶性及行振幅中的 $t^{|S|}$ 因子，$L$ 的各元均为 $t$ 的偶 Laurent 级数。大小 $>j$ 的部分在零点消失。因 $\Phi(0)=\Pi_j$，大小 $j$ 的块首项为 $\operatorname{diag}(w^{j/2}d_A)$。}
+
+\bi{Use subscripts $-,0,+$ for sizes $<j,=j,>j$ in this calculation only. Dividing the rows of $G_{--}$ by $X^a$ leaves at zero a lower triangular matrix with diagonal $w^a d_A^2$. Thus $G_{--}^{-1}=O(X^{1-j})$. Furthermore $X^{j-1}G_{--}^{-1}$ at zero is supported on size $j-1$ with entries $1/(w^{j-1}d_S^2)$ on the diagonal. From the lower equations $L_-=O(X)$ and}
+{仅在这段计算中用 $-,0,+$ 表示大小 $<j,=j,>j$。将 $G_{--}$ 的各行除以 $X^a$ 后，在零点得到对角元 $w^a d_A^2$ 的下三角矩阵。故 $G_{--}^{-1}=O(X^{1-j})$。此外 $X^{j-1}G_{--}^{-1}$ 在零点仅支撑于大小 $j-1$，对角元为 $1/(w^{j-1}d_S^2)$。低层方程给出 $L_-=O(X)$ 及}
+\[
+ L_-=-G_{--}^{-1}G_{-0}L_0+O(X^2),\quad
+ X^{-j}(G_{00}-G_{0-}G_{--}^{-1}G_{-0})L_0
+ =L_0\eff_j+O(X^2).
+\]
+\bi{Here $G_{0+}=O(X^{j+1})$ and $L_+=O(X)$. On $\mathcal A_j$ both $L_0(0)$ and the leading reduced matrix are scalar, so the change of basis leaves the restricted first derivative unchanged.}
+{这里 $G_{0+}=O(X^{j+1})$、$L_+=O(X)$。在 $\mathcal A_j$ 上，$L_0(0)$ 和约化矩阵首项均为标量，因此换基不改变该主块的一阶导数。}
+
+\bi{After division by $\alpha^j$, the direct diagonal correction for $A\in\mathcal A_j$ is $Y^2(\sum_{x\notin A}Y^{-s_x}-n)$, where $s_x$ counts occupied neighbours. The eliminated block subtracts $jY^2$, one contribution for each deletion. Since $\sum s_x=2j$ the result is $j(2Y-4Y^2)+V C_j(A)$. Distinct sets can contribute only when they share $j-1$ sites. For these the direct term is $Y^2$ times $Y^{-1}$ if the exchanged sites are neighbours, and $Y^2$ otherwise. The subtraction is always $Y^2$. This leaves $\alpha$ for each allowed step, proving \eqref{eq:first}.}
+{除以 $\alpha^j$ 后，$A\in\mathcal A_j$ 的直接对角修正为 $Y^2(\sum_{x\notin A}Y^{-s_x}-n)$，其中 $s_x$ 计占据邻居数。消去的块减去 $jY^2$，每种删除贡献一次。因 $\sum s_x=2j$，结果为 $j(2Y-4Y^2)+V C_j(A)$。不同集合必须共有 $j-1$ 个点才有贡献。此时若交换的两点相邻，直接项为 $Y^2$ 乘以 $Y^{-1}$，否则为 $Y^2$。减项恒为 $Y^2$。故每次合法移动留下 $\alpha$，得到式 \eqref{eq:first}。}
+\end{proof}
+
+\paragraph{\bi{The one-particle symbol.}{单粒子符号。}}
+\bi{A coefficient of $\eff_1$ between two sites can depend only on connected edge sets containing both sites, by the disjoint union property and multilinear inversion. More explicitly, a monomial on a set of edges has coefficient the alternating sum over its subsets. If a component is disjoint from the marked sites its edges cancel, and if the sites are separated every summand is zero. Thus at order $r$ the range is $\le C(r+1)$ and the coefficients on cycles longer than $2C(r+1)+2$ agree with one common translation invariant kernel, by identifying these finite paths. At discrete momenta the eigenvalues of $\eff_1$ are therefore samples of an even function $h(k,X)$ up to $O((C' X)^{c_0 n})$, $c_0>0$, where}
+{由不交并性质与多线性反演，$\eff_1$ 两点之间的系数只涉及同时包含两点的连通边集。具体说，某边集上单项式的系数是对其子集的交替和。若有含边分支不遇标记点，该分支的边相消；若标记点分离，则各项均为零。故第 $r$ 阶的作用距离 $\le C(r+1)$，长度大于 $2C(r+1)+2$ 的环上可通过识别这些有限路径，得到共同的平移不变核。因此在离散动量处，$\eff_1$ 的本征值是偶函数 $h(k,X)$ 的采样加 $O((C' X)^{c_0 n})$，$c_0>0$，其中}
+\[
+ h(k,X)=\alpha\{1+X[c-2\alpha(1-\cos k)]+O(X^2)\}.
+\]
+\bi{Indeed the common order-$r$ symbol has at most $O(r+1)$ terms bounded exponentially in $r+1$ by Proposition~\ref{prop:eff}. The series converges with two $k$ derivatives. The maximum is at zero for small positive $X$, by evenness and the second derivative bound on the remainder.}
+{事实上由命题 \ref{prop:eff}，共同的 $r$ 阶符号至多有 $O(r+1)$ 项，其大小至多按 $r+1$ 指数增长。该级数连同两阶 $k$ 导数收敛。由偶性和余项的二阶导数界，小正 $X$ 时最大值在零点。}
+
+\begin{lemma}\label{lem:mass}
+\[
+ e^{-\mu}=Xh(0,X).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Project the physical vector $\psi(n_i-\E n_i)/t$ onto the orthonormal columns $\Phi$ for $j=1$, for each site $i$. The resulting square matrix is circulant and uniformly close in norm to $Y I$. To verify the latter without summing a per-site error, in each column $i$ take an order with $i$ first. Its vector is $\sqrt{f_i(1-X f_i)}$ times the singleton column of $U_o$. In reference coordinates use the corresponding column of $W^{o_0 o}$. Even with different orders in different columns, the coefficient bounds of Lemma~\ref{lem:degree} hold: the proof counts all allowed supports irrespective of order. The scalar factor has the common value $Y+O(X)$ by translation. Thus the resulting map is $Y\Pi_1+O(t)$ in norm, and the reference columns of $\Phi$ are $\Pi_1+O(t)$.}
+{对每个点 $i$ 将物理向量 $\psi(n_i-\E n_i)/t$ 投到 $j=1$ 的正交归一列 $\Phi$ 上。所得方阵为循环矩阵，在范数下一致接近 $Y I$。为避免将逐点误差求和，对每列 $i$ 选一个以 $i$ 为首的排序。其向量为 $U_o$ 中相应单点列乘以 $\sqrt{f_i(1-X f_i)}$。在参考坐标中取 $W^{o_0 o}$ 的相应列。即使不同列的排序各异，引理 \ref{lem:degree} 的系数界仍然成立，因为证明计入了不依赖排序的所有可能支撑。由平移，标量因子有共同取值 $Y+O(X)$。故所得映射在范数下为 $Y\Pi_1+O(t)$，而 $\Phi$ 在参考坐标中的列为 $\Pi_1+O(t)$。}
+\bi{Consequently the covariance of one occupation with its translate by $\ell$ rows is bounded above and below on the first band by fixed positive multiples of $X$ times the momentum average of $(X h_n(k,X))^\ell$, where $h_n$ is the actual discrete symbol. The remaining contribution lies between zero and $C X(CX^2)^\ell$. First let $n\to\infty$ at fixed $\ell$, using the local limit and the symbol estimate. Then take $\ell$th roots of the integral bounds. The maximum gives the claim, since spin covariance differs by a factor four.}
+{因此单点占据与其竖直平移 $\ell$ 行后的协方差，在第一带的贡献介于 $X$ 乘以 $(X h_n(k,X))^\ell$ 动量平均的两个固定正倍数之间，$h_n$ 为实际离散符号。剩余贡献在零与 $C X(CX^2)^\ell$ 之间。先固定 $\ell$ 令 $n\to\infty$，使用局部极限和符号估计。再对积分上下界取 $\ell$ 次方根。由最大值即得结论，因为自旋协方差只差因子四。}
+\end{proof}

@@ -1,0 +1,36 @@
+\newcommand{\shortTitle}{\bi{Locating the Ising transition from one polynomial}{从一行多项式定位 Ising 相变}}
+\input{preamble}
+\title{\bi{Two-sided bounds on the Ising critical point\\from one magnetization coefficient}
+{由磁化展开的单阶系数\\双侧定位 Ising 临界点}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\M}{M_+}
+\newcommand{\pc}{p}
+\newcommand{\jc}{K_{\rm c}}
+\newcommand{\yc}{y_{\rm c}}
+\newcommand{\vv}{\langle}
+\newcommand{\ww}{\rangle}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{In the nearest-neighbor Ising ferromagnet on $\Z^d$, the coefficient of order $N$ in $M/\tanh h$ as a function of $\sech^2h$ is a polynomial in $e^{-4K}$. Building on the moment expansion and the one-sided bounds of Li, Li, Qi and Sun, we use this polynomial to bracket the critical coupling for $d\ge3$. In dimensions three, four and above four the respective widths are $O(N^{-1/5})$, $O(N^{-1/3}(1+\log N)^{2/3})$ and $O_d(N^{-1/3})$, with explicit constants. We use the four-current inequality of Huang and the differential inequality of Li, Mei and Xia. A second argument compares the whole magnetization curve to the coefficient at a shifted coupling using a single cut in a free random-cluster configuration. We also obtain strictly improving one-sided estimates and compare them at equal order with two earlier procedures. The explicit interval is intended as a convergence certificate and has very large constants.}
+{在 $\Z^d$ 最近邻铁磁 Ising 模型中，$M/\tanh h$ 关于 $\sech^2h$ 的第 $N$ 阶系数是 $e^{-4K}$ 的多项式。在已有矩展开及 Li、Li、Qi 和 Sun 的单侧估计基础上，我们用这一行多项式给出 $d\ge3$ 时临界耦合的双侧区间。在三维、四维及四维以上，区间宽度依次为 $O(N^{-1/5})$、$O(N^{-1/3}(1+\log N)^{2/3})$ 和 $O_d(N^{-1/3})$，常数均显式给出。我们采用 Huang 的四流不等式以及 Li、Mei、Xia 的微分不等式。另一种证明在自由随机簇构型上作一次切割，将整个磁化曲线与平移耦合后的系数作比较。另给出逐阶严格改善的单侧估计，与已有两种方法作同阶比较。显式区间的常数很大，主要用途是给出可验证的收敛保证。}
+\end{abstract}
+\tableofcontents
+\input{introduction}
+\input{coefficients}
+\input{comparison}
+\input{power}
+\input{bounds}
+\input{bubble}
+\input{field}
+\input{rates}
+
+\bi{The coefficient comparison builds on \cite{previous}.}
+{逐项比较以文献 \cite{previous} 为基础。}
+
+\input{contributions}
+\input{literature}
+\end{document}

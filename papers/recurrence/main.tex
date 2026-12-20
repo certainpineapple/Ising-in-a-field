@@ -1,0 +1,55 @@
+\newcommand{\shortTitle}{\bi{Edge boundaries and Ising recurrences}{割边数与 Ising 系数的递推}}
+\input{preamble}
+\newcommand{\bd}{\partial_E}
+\newcommand{\io}{\iota}
+\newcommand{\bt}{\beta}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\bi{Edge boundaries obstruct algebraic recurrences\\ for the high-field coefficients of the Ising model}{割边数对 Ising 强场系数代数递推的限制}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Can a fixed window of magnetization coefficients satisfy an implicit polynomial equation involving the order? On an infinite transitive graph let $B(k)$ be the minimum edge boundary of $k$ sites and $\io=\inf B(k)/k$. We exclude every such equation when $\io$ is irrational, when $\io>0$ and $B(k)-\io k$ is unbounded, or when $B(k)\to\infty$ with $\io=0$. This holds even on an infinite subsequence, at symbolic or fixed transcendental bond weight. At fixed low-temperature order the coefficient index continues to a rational variable. The outermost pole at a jump records the highest occupation coefficient visible at that cost. The motion of that pole separates shifts even for rational $\io$ with unbounded excess. The obstruction holds for the Cartesian product of any two such infinite graphs. In particular, two regular trees separately have algebraic magnetizations, but their Cartesian product admits no fixed-window recurrence.}
+{磁化的连续有限项能否满足含阶数的隐式多项式方程？在无限传递图上记 $k$ 个点的最少割边数为 $B(k)$，令 $\io=\inf B(k)/k$。在三种情形下可以排除一切这样的方程。其一是 $\io$ 无理，其二是 $\io>0$ 且 $B(k)-\io k$ 无界，其三是 $\io=0$ 且 $B(k)\to\infty$。对符号键权及固定超越键权，即使只要求方程在无穷多个阶数成立也不行。固定低温幂后，阶数可以延拓为有理函数的自变量。发生跳跃时，最远极点记录该代价内出现的最高占据概率系数阶数。即使等周常数为有理数，只要割边超额无界，也能用极点的移动区分各个移位。任意两张这样的无限传递图做笛卡尔积都存在上述障碍。两棵正则树各自有代数磁化函数，其笛卡尔积却没有上述递推。}
+\end{abstract}
+\section{\bi{The question and the role of the order}{阶数作为变量}}
+\bi{On an infinite connected locally finite vertex-transitive simple graph $G$, take Ising weights proportional to $\exp(K\sum_{ij\in E}\sigma_i\sigma_j+h\sum_i\sigma_i)$ with each edge counted once, $K,h>0$. Use the germ at $h=+\infty$ of the plus magnetization $M$ at a vertex $o$. Put}
+{设 $G$ 为无限连通、局部有限、顶点传递的简单图。Ising 权重正比于 $\exp(K\sum_{ij\in E}\sigma_i\sigma_j+h\sum_i\sigma_i)$，每条边计一次，$K,h>0$。取顶点 $o$ 的正边界磁化 $M$ 在 $h=+\infty$ 附近的展开。置}
+\begin{equation}\label{weights}
+ s=e^{-2K},\qquad z=e^{-2h},\qquad x=\sech^2 h=\frac{4z}{(1+z)^2},\qquad
+ \frac{M}{\tanh h}=\sum_{n\ge0}a_n(s)x^n .
+\end{equation}
+\bi{Use the moment normalization $\ell_n=a_n/\bt_n$, $\bt_n=4^{-n}\binom{2n}{n}$. Our historical reference for the moment expansion of Bessis, Drouffe and Moussa \cite{BDM} is Moussa’s account \cite[pp.~315--316 and Ref.~7]{Mou}. In particular, the divisibility statement in \cite[p.~316, (43)]{Mou} concerns a single row for even coordination number. In that notation the bond variable is our $s$ and $\mu_n=a_n/2$. Here we ask whether several rows constrain one another algebraically.}
+{取矩的归一化 $\ell_n=a_n/\bt_n$，其中 $\bt_n=4^{-n}\binom{2n}{n}$。关于 Bessis、Drouffe 和 Moussa \cite{BDM} 的矩展开，我们依据 Moussa \cite[第 315--316 页及参考文献 7]{Mou} 的叙述。例如文献 \cite[原刊第 316 页，式 (43)]{Mou} 的整除性涉及偶配位数格点模型的单行形式。该文键变量对应这里的 $s$，且 $\mu_n=a_n/2$。本文问多行之间有无代数约束。}
+
+\begin{theorem}\label{main}
+\bi{Write $B(k)=\min_{|S|=k}|\bd S|$, counting edges with exactly one endpoint in $S$, and $\io=\inf_{k\ge1}B(k)/k$. Assume one of}
+{记 $B(k)=\min_{|S|=k}|\bd S|$，只计恰有一端在 $S$ 中的边，并记 $\io=\inf_{k\ge1}B(k)/k$。假设满足下列条件之一}
+\begin{equation}\label{alternatives}
+\begin{split}
+ &\io=0,\quad B(k)\longrightarrow\infty,\\
+ &\io\notin\mathbb Q,\\
+ &\io>0,\quad \sup_k\{B(k)-\io k\}=\infty .
+\end{split}
+\end{equation}
+\bi{Let $r\ge0$. For either $c=a$ or $c=\ell$ and every nonzero polynomial $P\in\C[X,s,Y_0,\ldots,Y_r]$, the identity}
+{设 $r\ge0$。无论 $c=a$ 还是 $c=\ell$，对任意非零多项式 $P\in\C[X,s,Y_0,\ldots,Y_r]$，恒等式}
+\[
+ P(n,s,c_n(s),\ldots,c_{n+r}(s))=0
+\]
+\bi{holds as a polynomial in $s$ at only finitely many $n$. At every fixed transcendental $s_0\in(0,1)$ the corresponding conclusion holds with nonzero $P\in\C[X,Y_0,\ldots,Y_r]$ and $c_j(s_0)$ in place of $c_j(s)$.}
+{作为 $s$ 的多项式等式只在有限多个 $n$ 成立。对任意固定超越数 $s_0\in(0,1)$，以 $c_j(s_0)$ 替代 $c_j(s)$，对非零 $P\in\C[X,Y_0,\ldots,Y_r]$ 也有同一结论。}
+\end{theorem}
+\bi{Thus even a nonlinear implicit relation with rational dependence on $n$ fails, after clearing denominators. Luo and Tian \cite{LT} study differential equations in the coupling. Li, Li, Qi and Sun \cite[Theorems 6.6 and 6.8]{LiField} study differential equations in the field at fixed transcendental thermal weight on the cubic lattice. Here the variable being shifted is the coefficient index $n$. A linear differential equation with polynomial coefficients in $x$ would give a polynomial-coefficient linear recurrence by comparing powers. A nonlinear differential equation generally involves convolutions. Our argument leaves such equations open, as well as individual algebraic values such as $s=1/2$.}
+{清分母后，这也排除了系数有理依赖于 $n$ 的非线性隐式关系。Luo 和 Tian \cite{LT} 研究关于耦合的微分方程。Li、Li、Qi 和 Sun \cite[定理 6.6、6.8]{LiField} 在三维立方格上固定超越热权重，研究关于外场的微分方程。本文移位的是系数的阶数 $n$。若关于 $x$ 有多项式系数线性微分方程，逐幂比较会给多项式系数的线性递推。非线性微分方程一般产生卷积。本论证没有排除这种方程，也没有判定 $s=1/2$ 等指定代数值。}
+
+\bi{The zero and irrational cases originate in the project's working notes on regular tilings. We give a proof that also treats rational positive slopes, where distinct shifts can have the same predicted pole. Section~\ref{examples} illustrates why this distinction matters. The last step, eliminating finitely many registers, uses a known argument for rational recursive sequences \cite{Cad,Cle}.}
+{零等周常数和无理等周常数两种情形源自本项目的正则镶嵌研究稿。下面的证明也处理正有理斜率，此时不同移位预测的极点可能重合。第 \ref{examples} 节给出这种区别的实例。最后对有限个寄存器的消元采用有理递推序列的已有论证 \cite{Cad,Cle}。}
+
+\input{poles}
+\input{shift}
+\input{products}
+\input{contributions}
+\input{sources}
+\end{document}

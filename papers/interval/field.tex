@@ -1,0 +1,81 @@
+\subsection{\bi{The field differential inequality}{外场微分不等式}}
+\bi{Work on a finite free box $V$ at $K=\jc$ and uniform field $t>0$. Write $m(t)$ for its average magnetization and $\chi=m'(t)$. Add a ghost vertex with bonds of strength $t$. For two independent sourceless currents let $H$ be the induced graph of ordinary sites not connected to the ghost in the union. For $H$ use $X_H,B_H,D_H$ from \eqref{eq:bub}. The argument of \cite[(4.1)--(4.2)]{LMX} gives}
+{在有限自由盒 $V$ 上取 $K=\jc$ 和均匀场 $t>0$。记平均磁化为 $m(t)$，$\chi=m'(t)$。加入虚点并取虚边键强为 $t$。对两条独立无源流，记其并中未连至虚点的普通格点诱导的图为 $H$。采用式 \eqref{eq:bub} 的记号 $X_H,B_H,D_H$。由文献 \cite[式 (4.1)--(4.2)]{LMX} 的论证得}
+\begin{equation}\label{eq:ghost}
+ \E X_H=|V|\chi,\qquad t^3\E D_H\le4|V|m(t).
+\end{equation}
+\bi{Indeed the mass of the $xy,\varnothing$ pair for which $x$ reaches the ghost is the product of the means at $x,y$, by switching $y$ and the ghost. On its complement both marks lie in $H$. Given the ghost component, the remaining zero-field current sums factor, so $\Cov(\sigma_x,\sigma_y)=\E G_H(x,y)$. The identical decomposition for the connected four-mark event with sources $xy,uv$ and all four sites outside the ghost component gives $\E D_H/2$ on summing over the marks. To this pair add one ghost edge at $y$ in the first current and at $u,v$ in the second. The result has sources $x$ and ghost in the first and none in the second. In the ordinary component of $x$ the only occupied ghost edges are the three added units. Thus we recover $y$ and the unordered pair $u,v$. For distinct $u,v$ at most two orders contribute, and for $u=v$ the added multiplicity costs $2!$. In either case the image mass is at least $t^3/2$ times its total preimage mass. Summing over $x$ proves \eqref{eq:ghost}.}
+{事实上，在 $xy,\varnothing$ 的流对中，$x$ 连至虚点的质量由交换 $y$ 和虚点得出，等于两点均值之积。反之，两标号都在 $H$ 内。给定虚点分量后，余下的零场流和分解，故 $\Cov(\sigma_x,\sigma_y)=\E G_H(x,y)$。同样分解源为 $xy,uv$、四点相连且全在虚点分量外的事件，对标号求和得 $\E D_H/2$。对这样的流对，在第一条流的 $y$ 处及第二条流的 $u,v$ 处各添一条虚边。所得第一条流以 $x$ 和虚点为源，第二条流无源。在 $x$ 的普通边分量内，仅这三条新增虚边有流。由此能恢复 $y$ 和无序对 $u,v$。若 $u,v$ 不同，至多有两个次序，若相同，新增重数带来因子 $2!$。两种情形下像的质量均至少为原像总质量的 $t^3/2$。对 $x$ 求和得式 \eqref{eq:ghost}。}
+
+\bi{By Jensen, \eqref{eq:bub}, Cauchy--Schwarz and \eqref{eq:ghost},}
+{由 Jensen 不等式、式 \eqref{eq:bub}、Cauchy--Schwarz 和式 \eqref{eq:ghost}，}
+\[
+ |V|^2\chi^2\le\E X_H^2\le\sqrt{12}\,|V|(\E D_H\,\E B_H)^{1/2},
+ \qquad
+ t^3\chi^4\le48m(t)\,\E B_H/|V| .
+\]
+\bi{For $z\ne0$, \eqref{arm:axis} and the reflection upper bound in its proof give $G_\infty(0,z)\le A_d\|z\|_\infty^{-(d-2)}$ at criticality. More generally assume $G_\infty(0,z)\le A\|z\|_\infty^{-\lambda}$ with $A\ge1$, $\lambda>0$. For $S_d=2d\,3^{d-1}$ and integer $r\ge1$, count shells for nearby pairs and bound just one factor for distant pairs. This gives}
+{在临界点，由式 \eqref{arm:axis} 证明中的反射上界，$z\ne0$ 时 $G_\infty(0,z)\le A_d\|z\|_\infty^{-(d-2)}$。更一般地，设 $G_\infty(0,z)\le A\|z\|_\infty^{-\lambda}$，其中 $A\ge1$、$\lambda>0$。记 $S_d=2d\,3^{d-1}$，取整数 $r\ge1$。近点对按壳层计数，远点对只上界一个因子，得}
+\begin{equation}\label{eq:split}
+ \E B_H/|V|\le 1+S_d A^2\sum_{j=1}^r j^{d-1-2\lambda}+A r^{-\lambda}\chi .
+\end{equation}
+
+\begin{theorem}\label{th:fast}
+\bi{For $d\ge3$, put $A=A_d$ and define $\alpha,\mathcal C$ by the following rules. For $d=3$, take}
+{对 $d\ge3$，取 $A=A_d$ 并按以下规则定义 $\alpha,\mathcal C$。在 $d=3$ 时取}
+\[
+ \alpha=1/5,\qquad
+ \mathcal C=\big[7\{48(1+2S_d A^2+A)\}^{2/7}\big]^{7/5}.
+\]
+\bi{For $d\ge4$, take}{在 $d\ge4$ 时取}
+\[
+ \alpha=1/3,\qquad
+ \mathcal C=\big[8\{48(1+2S_d A^2+A)\}^{1/4}\big]^{4/3}.
+\]
+\bi{For $0<h\le1$ let $L(h)=1+\ind_{\{d=4\}}\log(1/h)$. Then}
+{对 $0<h\le1$ 令 $L(h)=1+\ind_{\{d=4\}}\log(1/h)$。则}
+\begin{equation}\label{eq:fieldrate}
+ M(\jc,h)\le \mathcal C h^\alpha L(h)^{1/3}.
+\end{equation}
+\bi{With $\varepsilon_N=4\mathcal C^2 N^{-\alpha}L(N^{-1/2})^{2/3}<1$, let $t_N$ solve $\ell_N(t_N)^2=\varepsilon_N$. Then}
+{若 $\varepsilon_N=4\mathcal C^2 N^{-\alpha}L(N^{-1/2})^{2/3}<1$，令 $t_N$ 为 $\ell_N(t_N)^2=\varepsilon_N$ 的根。则}
+\begin{equation}\label{eq:fast}
+ t_N\sqrt{1-\varepsilon_N}\le\jc\le t_N .
+\end{equation}
+\bi{Intersect with $[a,1]$ or use that interval if $\varepsilon_N\ge1$. The width is at most $\varepsilon_N$ after intersection.}
+{再与 $[a,1]$ 取交，若 $\varepsilon_N\ge1$ 则直接用该初始区间。取交后宽度至多 $\varepsilon_N$。}
+\end{theorem}
+
+\begin{proof}
+\bi{In $d=3$ use $\lambda=1$ and choose $r=\lceil\chi^{1/2}\rceil$ when $\chi\ge1$. For $\chi<1$ use $B_H\le X_H$. With $C=1+2S_d A^2+A$, \eqref{eq:split} now gives $\E B_H/|V|\le C\sqrt\chi$. Thus $m'(t)\le(48C m(h))^{2/7}t^{-6/7}$ for $0<t\le h$. Integrate from zero, where the finite free mean vanishes, and divide by $m(h)^{2/7}$.}
+{在 $d=3$ 时取 $\lambda=1$，当 $\chi\ge1$ 选 $r=\lceil\chi^{1/2}\rceil$，当 $\chi<1$ 用 $B_H\le X_H$。置 $C=1+2S_d A^2+A$，式 \eqref{eq:split} 给出 $\E B_H/|V|\le C\sqrt\chi$。因此在 $0<t\le h$ 时 $m'(t)\le(48C m(h))^{2/7}t^{-6/7}$。有限自由盒在零场均值为零，从零积分再除以 $m(h)^{2/7}$ 即可。}
+
+\bi{For $d\ge5$ let $r\to\infty$ with $\lambda=d-2$. The series is bounded by two. For $d=4$, $\chi\le m(t)/t\le1/t$ by GHS \cite{GHS}. Take $r=\lceil t^{-1/2}\rceil$ and use $1+\log r\le2L(t)$. In either case $\E B_H/|V|\le C L(t)$. Hence}
+{对 $d\ge5$，在 $\lambda=d-2$ 下令 $r\to\infty$，级数至多为二。对 $d=4$，由 GHS \cite{GHS} 有 $\chi\le m(t)/t\le1/t$。取 $r=\lceil t^{-1/2}\rceil$ 并用 $1+\log r\le2L(t)$。两种情形均有 $\E B_H/|V|\le C L(t)$。故}
+\[
+ m(h)\le(48C m(h))^{1/4}\int_0^h t^{-3/4} L(t)^{1/4}\dd t
+ \le 8(48C m(h))^{1/4} h^{1/4} L(h)^{1/4}.
+\]
+\bi{For the last bound use Jensen with density $u^{-3/4}/4$ on $0<u<1$, under which the mean of $\log(1/u)$ is four. Take the volume limit at $h>0$. Equation \eqref{eq:lowermean} with constant two gives $\ell_N(\jc)^2\le\varepsilon_N$. Monotonicity yields the right endpoint and \eqref{eq:dct} the left. If $t_N>1$, clipping the left endpoint estimate to $1\cdot\sqrt{1-\varepsilon_N}$ only weakens it, so the width bound persists.}
+{末步用密度为 $u^{-3/4}/4$、$0<u<1$ 的 Jensen 不等式，该密度下 $\log(1/u)$ 均值为四。固定 $h>0$ 取体积极限。由常数取二的式 \eqref{eq:lowermean} 得 $\ell_N(\jc)^2\le\varepsilon_N$。单调性给出右端点，式 \eqref{eq:dct} 给出左端点。若 $t_N>1$，将左端估计中的 $t_N$ 换成一只会使下界减弱，故宽度界仍成立。}
+\end{proof}
+
+\bi{The exponent $1/5$ already follows from \cite[Proposition 3.5, (3.8)]{LMX} with its parameter $\lambda=1$, radius $\lceil h^{-2/5}\rceil$ and the infrared bound. In $d=4$, the logarithmic power here is $1/3$, compared with one in \cite[(1.9)--(1.10)]{AF}. These are upper bounds. No matching asymptotic or exact exponent in dimension three or four is inferred.}
+{在文献 \cite[命题 3.5，式 (3.8)]{LMX} 中取该文参数 $\lambda=1$、半径 $\lceil h^{-2/5}\rceil$，结合红外界已经能得到 $1/5$。四维时这里的对数幂为 $1/3$，文献 \cite[式 (1.9)--(1.10)]{AF} 给出一次对数。这些都是上界，不能由此认定三维或四维有匹配的渐近式或精确指数。}
+
+\begin{corollary}\label{cor:sp}
+\bi{For $\Delta=K-\jc\downarrow0$,}
+{当 $\Delta=K-\jc\downarrow0$ 时，}
+\[
+ \M(K)=
+ \begin{cases}
+ O(\Delta^{1/4})&d=3,\\
+ O\big(\sqrt{\Delta\log(1/\Delta)}\big)&d=4,\\
+ O_d(\sqrt{\Delta})&d\ge5 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+\bi{On a periodic box, GHS bounds the covariance of a spin with $\sigma_x\sigma_y$ by the mean spin times the sum of the two individual covariances. Thus $\partial_K M\le2d M\partial_h M$ as in \cite[(1.16)]{AF}. Move from $(K,h)$ to $\jc$ at constant magnetization $m$. The implicit field is increasing on this backward path with total increase at most $2d\Delta m$. By monotonicity at $\jc$ and then passage to infinite volume and $h\downarrow0$, $\M(K)\le M(\jc,2d\Delta\M(K))$. Apply \eqref{eq:fieldrate}. In dimension four use \eqref{eq:dct} to bound the logarithm by $O(\log(1/\Delta))$.}
+{在周期盒上，GHS 把自旋与 $\sigma_x\sigma_y$ 的协方差上界为平均磁化乘两个单独协方差之和。由此有 $\partial_K M\le2d M\partial_h M$，参见 \cite[式 (1.16)]{AF}。从 $(K,h)$ 出发沿等磁化 $m$ 曲线退到 $\jc$，所需外场总增量至多 $2d\Delta m$。用 $\jc$ 处的单调性，再取无限体积极限和 $h\downarrow0$，得 $\M(K)\le M(\jc,2d\Delta\M(K))$。应用式 \eqref{eq:fieldrate}。四维时用式 \eqref{eq:dct} 将对数上界为 $O(\log(1/\Delta))$。}
+\end{proof}

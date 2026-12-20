@@ -1,0 +1,517 @@
+\newcommand{\shortTitle}{\bi{Ising droplets and differential transcendence}{Ising 液滴与微分超越性}}
+\input{preamble}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\vct}{\mathbf v}
+\newcommand{\yv}{\mathbf Y}
+\newcommand{\kv}{\mathbf K}
+\newcommand{\eps}{\varepsilon}
+\title{\bi{Near-extremal Ising droplets, independent mixed derivatives and differential transcendence in three dimensions}{近极值 Ising 液滴、混合偏导的代数独立性\\与三维微分超越性}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We study mixed derivatives of the Ising pressure on $\Z^d$, $d\ge2$, in a nonzero uniform field. For a real linear family of couplings containing a strictly positive point, we give an argument for algebraic independence in the field and the independent coupling parameters. The fixed-field question requires a separate argument. We follow the approach proposed by Luo and Tian for the remaining algebraic-integer fugacities in higher dimensions. We count droplets close to a box and bound the contributions of all volume deficits. In three dimensions the resulting estimates yield differential transcendence in the common coupling scale for positive rational coupling ratios at each fixed nonzero dimensionless field. This applies separately to the pressure and to each of its field derivatives. We also discuss several models at a common temperature under explicit nonresonance assumptions.}
+{本文研究 $\Z^d$（$d\ge2$）上非零均匀场中 Ising 压强的混合偏导。对含有严格正点的实线性耦合族，我们给出外场与独立耦合参数的混合偏导代数独立性论证。固定外场后需要另作分析。对于高维尚余的代数整数逸度，我们沿用 Luo 与 Tian 提出的研究思路，计数接近长方体的液滴，并估计各个体积亏量的贡献。三维中，若各方向耦合比为正有理数，在每个固定的非零无量纲外场下，所得估计给出压强及其各阶场导数分别关于公共耦合尺度的微分超越性。文中还讨论了满足给定非共振条件的多个模型共用同一温度的情形。}
+
+\end{abstract}
+\tableofcontents
+
+\section{\bi{Statements and prior work}{结论与前作}}
+\bi{For spins $\sigma_x=\pm1$ in boxes $\Lambda$ exhausting $\Z^d$, with $e_i$ the coordinate vectors, let}
+{在趋于 $\Z^d$ 的方盒 $\Lambda$ 上取自旋 $\sigma_x=\pm1$，记坐标单位向量为 $e_i$，令}
+\[
+ p(\kv,H)=\lim_\Lambda\frac1{|\Lambda|}\log
+ \sum_{\sigma}\exp\left\{\sum_{i=1}^d K_i
+ \sum_{x,x+e_i\in\Lambda}\sigma_x\sigma_{x+e_i}
+       +H\sum_{x\in\Lambda}\sigma_x\right\}.
+\]
+\bi{All parameters are dimensionless. We assume $d\ge2$, $K_i>0$ and $H\ne0$ real. Write $Y_i=e^{-4K_i}$ and $X=e^{-2H}$. Boundary terms do not affect the limit.}
+{参数均无量纲。设 $d\ge2$、$K_i>0$、实数 $H\ne0$，写 $Y_i=e^{-4K_i}$ 及 $X=e^{-2H}$。边界项不改变热力学极限。}
+
+\begin{theorem}\label{joint}
+\bi{Let $A$ be a real $d\times k$ matrix of rank $k$ such that $A\lambda>0$ componentwise for some $\lambda\in\R^k$. On every nonempty open subset of $A\lambda>0$, $H\ne0$, the family}
+{设实 $d\times k$ 矩阵 $A$ 的秩为 $k$，且存在 $\lambda\in\R^k$ 使 $A\lambda$ 逐分量严格为正。在 $A\lambda>0$、$H\ne0$ 的任意非空开子集上，函数族}
+\[
+ \left\{\partial_\lambda^\gamma\partial_H^j p(A\lambda,H):
+             \gamma\in\Z_{\ge0}^k,\ j\ge0\right\}
+\]
+\bi{is algebraically independent over the field of functions $\C(\lambda_1,\ldots,\lambda_k,H,Y_1,\ldots,Y_d,X)$ with $\kv=A\lambda$.}
+{在由 $\kv=A\lambda$ 确定的函数域 $\C(\lambda_1,\ldots,\lambda_k,H,Y_1,\ldots,Y_d,X)$ 上代数独立。}
+\end{theorem}
+\bi{Thus a polynomial in finitely many distinct derivatives, including order zero, can vanish identically only if its coefficients vanish as functions. The coefficient field accounts for any identities between the $Y_i$. Taking $A=I$ gives independent directional couplings. Taking one column gives the derivatives along an arbitrary positive ray and in the field. Restricting all ambient derivatives afterwards to equal couplings would retain permutation identities.}
+{因此，含有限个不同导数（包括零阶）的多项式恒等于零，只能是它的系数作为函数全部为零。系数域已计入 $Y_i$ 之间可能存在的恒等式。取 $A=I$ 得各方向独立耦合的情形。只取一列则为沿任意正射线及外场的导数。若先求全部环境偏导再限制到等耦合，仍会有置换恒等式。}
+
+\bi{We next fix the field. This is the setting of Luo and Tian \cite{LT1,LT2}. The argument below follows their proposed extension to near-cube droplets \cite[p.~16]{LT2}.}
+{下面固定外场，考察 Luo 与 Tian \cite{LT1,LT2} 研究的问题。论证沿用他们提出的近立方液滴推广思路 \cite[第 16 页]{LT2}。}
+
+\begin{theorem}\label{fixed}
+\bi{Let $d=3$, let $v_i$ be positive integers and fix any real $H_0\ne0$. For each $h\ge0$ the function}
+{设 $d=3$，$v_i$ 为正整数，固定任意实数 $H_0\ne0$。对每个整数 $h\ge0$，函数}
+\[
+ K\longmapsto \left.\partial_H^h p(K\vct,H)\right|_{H=H_0}
+\]
+\bi{is differentially transcendental over $\C(K)$ on every nonempty open interval of $K>0$.}
+{在 $K>0$ 的任意非空开区间上对 $\C(K)$ 微分超越。}
+\end{theorem}
+\bi{This excludes a nonzero polynomial relation over $\C(K)$ between the function and finitely many of its ordinary derivatives. It applies to every positive rational ratio by rescaling $K$. It gives separate assertions for the pressure, magnetization and higher responses at the specified field. It does not establish joint independence of these different responses after that specialization. Holding $H$ fixed also differs from varying temperature at fixed physical magnetic field.}
+{即函数及其有限阶常导数间不存在系数在 $\C(K)$ 中的非零多项式关系。重标 $K$ 后覆盖所有正有理比例。定理分别适用于给定场下的压强、磁化及更高阶响应。它没有证明在该场值处这些不同响应联合独立。保持 $H$ 不变也有别于固定物理磁场后改变温度。}
+
+\bi{For this latter path Corollary~\ref{physical} gives differential transcendence in inverse temperature in every dimension $d\ge2$ when the physical field lies outside the rational span of the interaction energies.}
+{对后一种路径，推论 \ref{physical} 给出所有 $d\ge2$ 中关于逆温度的微分超越性，条件是物理磁场不在相互作用能的有理线性包中。}
+
+\subsection{\bi{Scope of the extension}{与已有结论的关系}}
+\bi{The fixed-field part of this paper follows the research direction set out by Luo and Tian. Their droplet argument \cite{LT1} treats the pressure outside a countable set of dimensionless fields. They then used Galois conjugation and near-square droplets to treat all nonzero real fields on the square lattice, and fugacities with a real conjugate greater than one in all dimensions \cite[Theorems 1 and 4]{LT2}. Their estimates must control cancellations at complex conjugates. This is why both the coefficients near the largest volume and the sum over the remaining volumes enter the argument.}
+{本文固定场部分沿着 Luo 与 Tian 指出的方向展开。他们的液滴论证 \cite{LT1} 处理了可数例外集以外的无量纲场值下的压强。随后，他们结合 Galois 共轭与近正方形液滴，处理了正方晶格上所有非零实场，以及各维中具有大于一的实共轭的逸度情形 \cite[定理 1、4]{LT2}。在复共轭处需要控制相消，因此既要识别最大体积附近的系数，也要控制其余体积的总贡献。}
+
+\bi{In their concluding discussion \cite[p.~16 and Ref.~49]{LT2}, Luo and Tian announce work on the remaining algebraic-integer fugacities in $d\ge3$ using near-cube droplets and higher-dimensional counterparts of their equations (34) and (47). We have used this published outline. Proposition~\ref{bandprop} and Theorem~\ref{count} below address those two steps for weighted boxes. We include the details so the argument can be assessed here. We have seen only the announcement of the companion work and make no claim of priority for this approach or for any overlapping results.}
+{Luo 与 Tian 在结尾 \cite[第 16 页及参考文献 49]{LT2} 预告，拟用近立方液滴和该文式 (34)、(47) 的高维推广研究 $d\ge3$ 时尚余的代数整数逸度。本文采用了这一公开思路。下文命题 \ref{bandprop} 和定理 \ref{count} 分别在有权长方体上处理这两步，并给出具体论证以供核查。对于他们的后续工作，我们只见到上述预告。对这一思路及可能重合的结果，我们不主张优先权。}
+
+\bi{Li, Li, Qi and Sun \cite[Theorem 2.1]{Li0} use the first nonzero linearization of a differential relation with cyclotomic poles in a zero-field cubic model. Their field manuscript \cite[Theorems 6.6 and 6.8]{LiH} concerns differential transcendence in the field for transcendental thermal weight. The earlier square-lattice manuscript \cite{Mixed} uses the full near-square band to separate mixed derivatives at a common coupling. Here the directional problem needs a varying weight vector, and the planar case requires a separate treatment of near-rectangles. For the all-field assertion in dimension three, a fixed number of leading coefficients would not justify complex conjugation. We use geometric stability \cite{EFKY} and encode the exceptional sections of a droplet to control the whole tail.}
+{Li、Li、Qi、Sun \cite[定理 2.1]{Li0} 在零场立方格模型中将微分关系的首个非零线性化与分圆极点结合。其外场稿 \cite[定理 6.6、6.8]{LiH} 研究热权重为超越数时关于外场的微分超越。早先的方格稿 \cite{Mixed} 用近正方形系数带分离共同耦合下的混合导数。本文处理不同方向需变动权向量，并单独处理平面中的近矩形。要证明三维全部非零实场的结论，仅有固定个数的最高系数不足以支持复共轭论证。我们用几何稳定性 \cite{EFKY} 与液滴异常截线的编码控制整个尾部。}
+\bi{More precisely, the equal-coupling case in dimension two and its transcendental specializations are already Theorems 1.1 and 3.2 of \cite{Mixed}. For independent planar couplings, \cite[Theorem 11.2]{Dir} proves independence in exponential variables and also treats certain fixed coordinates. Related zero-field responses and several field curves appear in \cite[Section 16]{Resp}. The argument below recovers the planar variable-field case by geometry. It covers all linear families in higher dimensions, where neither permutation symmetry nor a single weight suffices to distinguish the derivatives. The fixed-coordinate results of \cite{Dir} and the simultaneous field curves of \cite{Resp} are separate. Earlier project calculations for a fixed temperature used only the maximal degree to treat field derivatives. We retain their use of integer weights respecting all integer relations between couplings. None of the arguments below requires a project manuscript as a theorem.}
+{具体说，二维等耦合及其超越参数特化已见 \cite[定理 1.1、3.2]{Mixed}。平面独立耦合在指数变量域上的独立性及若干固定坐标的结论已见 \cite[定理 11.2]{Dir}。相关零场响应和多条场曲线见 \cite[第 16 节]{Resp}。下文以几何方法重证平面变场情形，并处理更高维任意线性族。此时仅凭置换对称或单个权向量不足以分离各导数。文献 \cite{Dir} 的固定坐标结论与 \cite{Resp} 的同时多条场曲线仍是独立的问题。项目早期的固定温度计算只用最高次数研究场导数。本文沿用其中以整数权保留耦合间全部整数关系的思想。下文论证无须将项目稿件作为已知定理。}
+\section{\bi{Analytic pressure and finite coefficients}{解析压强与有限阶系数}}\label{coeffs}
+\bi{It suffices to take $H>0$ by spin reversal. Put}
+{自旋反演使我们只需处理 $H>0$。令}
+\[
+ \Phi(\yv,X)=p(\kv,H)-\sum_i K_i-H.
+\]
+\bi{For a finite nonempty set $S\subset\Z^d$, let $p_i(S)$ be the number of occupied runs on all coordinate lines parallel to $e_i$, counting a maximal interval on one line as one run. This is half the number of boundary bonds in direction $i$. Put $\mathbf p(S)=(p_i(S))_i$.}
+{对有限非空集 $S\subset\Z^d$，令 $p_i(S)$ 为所有平行 $e_i$ 的坐标直线上被占据的连续段总数，每条线上的一个极大区间计为一段。它等于第 $i$ 方向边界键数的一半。写 $\mathbf p(S)=(p_i(S))_i$。}
+
+\begin{lemma}\label{series}
+\bi{For each $0<r<1$, $\Phi$ is holomorphic on a neighbourhood of $[0,1]^d\times\{|X|\le r\}$. Its coefficients $[X^j]\Phi$ are rational-coefficient polynomials of individual degrees at most $j$. As a formal series,}
+{对每个 $0<r<1$，$\Phi$ 在 $[0,1]^d\times\{|X|\le r\}$ 的邻域内全纯。其系数 $[X^j]\Phi$ 是每个变量次数均不超过 $j$ 的有理系数多项式。形式级数为}
+\begin{equation}\label{cluster}
+ \Phi=\sum_{k\ge1}\frac1{k!}\!
+ \sum_{(S_1,\ldots,S_k)/\text{\bi{translations}{平移}}}
+  \phi(G)\,X^{\sum_a |S_a|}\yv^{\sum_a\mathbf p(S_a)} .
+\end{equation}
+\bi{The tuples are ordered lists of nonempty connected sets, repetitions allowed, up to common translation. Their graph $G$ joins two labels if the sets overlap or are nearest neighbours. Only connected $G$ contribute. The weight $\phi(G)$ is the sum of $(-1)^{|E'|}$ over connected spanning subgraphs with edge sets $E'$, and equals one at $k=1$.}
+{这里对非空连通集的有序组按整体平移取类，允许重复。图 $G$ 在两集合相交或有最近邻接触时连接对应标号。只有连通 $G$ 贡献。权 $\phi(G)$ 是对边集为 $E'$ 的连通生成子图求 $(-1)^{|E'|}$ 之和，$k=1$ 时为一。}
+\end{lemma}
+\begin{proof}
+\bi{Fix plus exterior spins and divide the finite partition function by the weight of all plus. A flipped set $S$ contributes $X^{|S|}\yv^{\mathbf p(S)}$. Separate its connected components. In the ordered sum with factorial denominators, expand the product over pairs of one minus their incompatibility indicator. Grouping the resulting graphs by connected components gives the exponential of the connected sum. Thus the logarithm has the finite-box version of \eqref{cluster}. At fixed total volume $j$ the union is connected and has diameter at most $j-1$, so only finitely many translation classes occur. Each has asymptotically one translate per site, and $p_i(S)\le |S|$.}
+{固定外部为正，把有限配分函数除以全正构型权。翻转集 $S$ 的贡献为 $X^{|S|}\yv^{\mathbf p(S)}$。将其分成连通分量。在带阶乘分母的有序和中，展开各对的一减不相容指标的乘积。按所得图的连通分量分组，即得连通和的指数。因此对数有 \eqref{cluster} 的有限盒版本。固定总体积 $j$ 时并集连通且直径至多 $j-1$，故只有有限个平移类。每类平均每点的平移数趋于一，且 $p_i(S)\le |S|$。}
+
+\bi{For free boxes the coefficients have the same limits, since only clusters meeting the boundary see a different weight. By the Lee--Yang theorem \cite{LY} the free polynomial in $X$ has all its roots on the unit circle. Its normalized logarithm has coefficients of modulus at most $1/j$ in order $j\ge1$, by expanding the logarithms of the factors. This proves convergence to the pressure series on the real physical domain by dominated convergence and the usual boundary-to-volume estimate. Thus $c_j=[X^j]\Phi$ satisfies $|c_j|\le1/j$ on $[0,1]^d$ by continuity.}
+{自由盒中只有接触边界的连通组看到不同权重，所以系数极限相同。由 Lee--Yang 定理 \cite{LY}，自由盒的 $X$ 多项式的根都在单位圆上。将各因子的对数展开，除以体积后的第 $j\ge1$ 阶系数的模至多 $1/j$。由支配收敛及通常的边界体积比估计，所得级数在实物理域等于压强减去背景。因此 $c_j=[X^j]\Phi$ 由连续性在 $[0,1]^d$ 满足 $|c_j|\le1/j$。}
+
+\bi{Expand $c_j$ in products of Chebyshev polynomials in $2Y_i-1$. By cosine orthogonality each coefficient has modulus at most $2^d/j$. On the ellipse parametrized by $(w+w^{-1})/2$, $|w|=\rho>1$, and its interior, a polynomial $T_l$ of this basis is bounded by $\rho^l$. Hence $|c_j|\le2^d(j+1)^d\rho^{dj}/j$ on the product of the corresponding closed ellipses. Choose $\rho$ with $r\rho^d<1$. This gives normal convergence on the desired neighbourhood.}
+{将 $c_j$ 展开为关于 $2Y_i-1$ 的 Chebyshev 多项式乘积。由余弦正交性，每个系数的模至多 $2^d/j$。在由 $(w+w^{-1})/2$、$|w|=\rho>1$ 参数化的椭圆及其内部，基函数 $T_l$ 以 $\rho^l$ 为界。故在相应闭椭圆的直积上 $|c_j|\le2^d(j+1)^d\rho^{dj}/j$。选取 $\rho$ 使 $r\rho^d<1$，即得所需邻域内的正规收敛。}
+\end{proof}
+
+\bi{We shall use $|\phi(G)|\le k^{k-2}$ for $k\ge2$. Order the edges distinctly and group the connected spanning subgraphs by their minimum spanning tree. For a fixed tree, the extra edges may be chosen arbitrarily among edges heavier than every tree edge on the path between their endpoints, by the cycle criterion. The alternating sum for one group has modulus at most one. Cayley's count gives the bound.}
+{下文对 $k\ge2$ 使用 $|\phi(G)|\le k^{k-2}$。给边排互异次序，按最小生成树对连通生成子图分组。固定一棵树，由环判据，能任意添入的边恰是比其两端在树上路径中的每条边都重的边。每组的交替和模至多一，使用 Cayley 的计数即得上界。}
+
+\section{\bi{The highest volume coefficients}{体积最高的一段系数}}\label{band}
+\bi{Fix a positive integer vector $\vct$ with relatively prime entries, put $W=\prod_i v_i$, and take $Y_i=u^{v_i}$. Define}
+{固定各分量最大公因数为一的正整数向量 $\vct$，令 $W=\prod_i v_i$，并取 $Y_i=u^{v_i}$。定义}
+\[
+ s(S)=\sum_i v_i p_i(S),\qquad V(m)=(m/d)^{d/(d-1)} W^{-1/(d-1)},\qquad
+ L_m(X)=[u^m]\Phi((u^{v_i})_i,X).
+\]
+\bi{If $\pi_i$ deletes the $i$th coordinate, Loomis--Whitney and the arithmetic-geometric mean inequality give}
+{若 $\pi_i$ 删除第 $i$ 个坐标，则 Loomis--Whitney 不等式及算术几何平均不等式给出}
+\begin{equation}\label{LW}
+ |S|\le \Big(\prod_i|\pi_i S|\Big)^{1/(d-1)}
+ \le\Big(\prod_i p_i(S)\Big)^{1/(d-1)}\le V(s(S)).
+\end{equation}
+\bi{By superadditivity of $V$, $L_m$ is a polynomial of degree at most $V(m)$ and only finitely many terms occur at fixed $m$. For an integer $n\ge1$ set}
+{由 $V$ 的超可加性，$L_m$ 为次数至多 $V(m)$ 的多项式，且固定 $m$ 时仅有有限项。对整数 $n\ge1$ 令}
+\[
+ M=dW n^{d-1},\qquad V=V(M)=W n^d .
+\]
+\bi{The letter $V$ alone denotes the value at $M$. A box of side lengths $v_i n$ attains it. Constants below may depend on $d,\vct$. Call $j=V-\sum_a|S_a|$ the deficit of a tuple in \eqref{cluster} of total weight $M$.}
+{单写 $V$ 指在 $M$ 处的值。边长为 $v_i n$ 的盒子达到这个值。下文常数可依赖 $d,\vct$。对 \eqref{cluster} 中总权为 $M$ 的组，称 $j=V-\sum_a|S_a|$ 为亏量。}
+\begin{lemma}\label{stability}
+\bi{Let $S$ be a member of largest weight in such a tuple. Then $b=M-s(S)\le C j/n$. If $j\le\delta V$ for sufficiently small fixed $\delta>0$, there is a box $B$ of integer intervals of lengths $l_i\asymp n$ such that}
+{取这样一组中权最大的成员 $S$。则 $b=M-s(S)\le Cj/n$。若 $j\le\delta V$，其中 $\delta>0$ 是充分小的固定数，则存在由长度 $l_i\asymp n$ 的整数区间组成的盒子 $B$，使}
+\begin{align}
+ |S\triangle B|&\le Cj,\label{stab}\\
+ \sum_i\left(|\pi_i S\triangle\pi_i B|+p_i(S)-|\pi_i S|\right)
+  &\le Cj/n .\label{lines}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{Since $V(s)/s$ is increasing,}
+{因 $V(s)/s$ 递增，}
+\[
+ V-j\le M\,\frac{V(M-b)}{M-b}
+       =V(1-b/M)^{1/(d-1)}.
+\]
+\bi{This gives the bound on $b$ and then $|S|\ge V-j-V(b)\ge V-Cj$. The first inequality of \eqref{LW} is within relative error $Cj/V$ of equality. By the stability theorem of Ellis, Friedgut, Kindler and Yehudayoff \cite[Corollary 3]{EFKY}, there exists a Cartesian product $B=\prod_i B_i$ satisfying \eqref{stab}. At this stage the $B_i$ are finite sets, possibly with gaps.}
+{这给出 $b$ 的界，进而 $|S|\ge V-j-V(b)\ge V-Cj$。式 \eqref{LW} 第一处不等式距等号的相对误差至多 $Cj/V$。由 Ellis、Friedgut、Kindler 与 Yehudayoff 的稳定性定理 \cite[推论 3]{EFKY}，存在直积 $B=\prod_i B_i$ 满足 \eqref{stab}。此时 $B_i$ 仅为有限集，可能有间隙。}
+
+\bi{Write $l_i=|B_i|$. At least $(|B|-Cj)/l_i$ lines parallel to $e_i$ meet both sets, and $p_i(S)\le M/v_i$. Hence $l_i\ge c n$ and the product bound gives $l_i\le Cn$. At most $Cj/n$ lines of $B$ in each direction are missed entirely. Moreover}
+{记 $l_i=|B_i|$。至少 $(|B|-Cj)/l_i$ 条平行 $e_i$ 的直线同时交两集合，且 $p_i(S)\le M/v_i$。所以 $l_i\ge c n$，再由乘积界得 $l_i\le Cn$。每个方向上 $B$ 的直线中至多 $Cj/n$ 条完全不交 $S$。又有}
+\[
+ \sum_i v_i|\pi_i B|=\sum_i v_i |B|/l_i
+ \ge d W^{1/d}|B|^{(d-1)/d}\ge M-Cj/n .
+\]
+\bi{When this sum is subtracted from $s(S)$, the only negative contributions are missed lines. All new lines and all runs beyond the first on each occupied line therefore total $O(j/n)$. This proves \eqref{lines} for the product.}
+{从 $s(S)$ 中减去该和，只有完全漏掉的直线产生负贡献。因此新增直线与每条占据直线上超过首段的额外段合计 $O(j/n)$。这证明了直积版本的 \eqref{lines}。}
+
+\bi{In each direction at least $c n^{d-1}$ lines of the product still carry exactly one run of $S$ for small $\delta$. On one of them this interval differs from $B_i$ by at most $Cj/n^{d-1}$ points by averaging. Replace all factors by these intervals. Their lengths remain comparable to $n$ and the product changes by $O(j)$ points by telescoping. The preceding counting argument gives \eqref{lines} again.}
+{当 $\delta$ 足够小时，每方向至少有 $c n^{d-1}$ 条直积中的直线仍恰有一段 $S$。由平均，其中某条线上的这一区间与 $B_i$ 至多相差 $Cj/n^{d-1}$ 点。将所有因子换为这些区间，长度仍与 $n$ 同阶，逐个替换可见直积仅变动 $O(j)$ 点。再用前述计数即得 \eqref{lines}。}
+\end{proof}
+
+\bi{A finite order ideal of $\Z_{>0}^d$ is a finite set containing every positive coordinatewise predecessor of each of its points. Define}
+{称 $\Z_{>0}^d$ 的有限子集为有限序理想，若它含有自身每个点在正整数格中的全部逐坐标前驱。定义}
+\[
+ P_d(t)=\sum_{I\ \text{\bi{finite order ideal}{有限序理想}}} t^{|I|},\qquad
+ A_d(t)=P_d(t)^{2^d},\qquad
+ B_{\vct}(t)=
+ \begin{cases}
+ A_d(t), & d\ge3,\\
+ A_2(t)\displaystyle\sum_{a\in\Z} t^{Wa^2}, & d=2 .
+ \end{cases}
+\]
+\bi{For $d=2$ and $v_1=v_2=1$, the following identity in the stated range is the near-square coefficient formula of Luo and Tian \cite[eqs.~(29)--(34)]{LT2}. The four corner partitions and the sum over rectangular shapes have a precedent in the polygon enumeration of Prellberg and Owczarek \cite[Corollary 2.3]{PO}. In the weighted higher-dimensional problem we need to identify the side lengths and the contribution of each corner.}
+{当 $d=2$ 且 $v_1=v_2=1$ 时，下述范围内的恒等式即 Luo 与 Tian 的近正方形系数公式 \cite[式 (29)--(34)]{LT2}。四角分拆和对长方形形状求和的计数先例见 Prellberg 与 Owczarek 关于格多边形的研究 \cite[推论 2.3]{PO}。高维加权情形还需确定各边长和每个角的贡献。}
+
+\begin{proposition}\label{bandprop}
+\bi{For some $c>0$, all sufficiently large $n$ and $0\le j\le cn$,}
+{对某个 $c>0$、充分大的 $n$ 及 $0\le j\le cn$，}
+\begin{equation}\label{top}
+ [X^{V-j}]L_M(X)=[t^j] B_{\vct}(t).
+\end{equation}
+\bi{Only single sets contribute. For $d\ge3$ all their directional indices are $p_i=(W/v_i)n^{d-1}$. For $d=2$ the summand indexed by $a$ has $(p_1,p_2)=(v_2(n-a),v_1(n+a))$.}
+{只有单个集合贡献。当 $d\ge3$ 时所有这些集合的方向指数均为 $p_i=(W/v_i)n^{d-1}$。当 $d=2$ 时第 $a$ 项的方向指数为 $(p_1,p_2)=(v_2(n-a),v_1(n+a))$。}
+\end{proposition}
+\begin{proof}
+\bi{Choose $c$ so small that $b$ and the integer on the left of \eqref{lines} must vanish. Thus there is one set, all projections agree with those of $B$, and each occupied line contains one interval. The projection identities imply $S\subset B$ because $d\ge2$. The box has the same weight $M$. For $d\ge3$ put}
+{取 $c$ 充分小，使 $b$ 及 \eqref{lines} 左边的整数只能为零。于是仅有一个集合，各投影与 $B$ 相同，每条占据直线只有一个区间。因 $d\ge2$，投影相同推出 $S\subset B$。此盒权也为 $M$。对 $d\ge3$ 令}
+\[
+ x_i=l_i/(v_i n),\qquad P=\prod_i x_i,\qquad z_i=P/x_i .
+\]
+\bi{Then $\sum_i z_i=d$, $1-j/V\le P\le1$ and $\prod_i z_i=P^{d-1}$. Since $-\log z\ge1-z+c_d(z-1)^2$ on $(0,d]$, we get $\sum_i(z_i-1)^2\le Cj/V$. Consequently}
+{则 $\sum_i z_i=d$、$1-j/V\le P\le1$、$\prod_i z_i=P^{d-1}$。由于在 $(0,d]$ 上有 $-\log z\ge1-z+c_d(z-1)^2$，得 $\sum_i(z_i-1)^2\le Cj/V$。因此}
+\[
+ |l_i-v_i n|\le C\sqrt{j/n^{d-2}}<1
+\]
+\bi{after decreasing $c$. Integrality forces equality of the lengths with $v_i n$. For $d=2$, $v_1 l_2+v_2 l_1=2Wn$ and coprimality give $l_1=v_1(n+a)$, $l_2=v_2(n-a)$ with $a\in\Z$. The area already lost by the rectangle is $Wa^2$.}
+{其中已缩小 $c$。由整数性即得 $l_i=v_i n$。对 $d=2$，由 $v_1 l_2+v_2 l_1=2Wn$ 及互素性得 $l_1=v_1(n+a)$、$l_2=v_2(n-a)$，其中 $a\in\Z$。矩形本身已损失面积 $Wa^2$。}
+
+\bi{Each side is longer than $2j+2$ for large $n$. On every axis line through a missing point, that point lies in a missing end interval of length at most $j$. These choices specify a unique corner. Stepping towards that corner in any coordinate stays among missing points belonging to the same corner, since the two end regions are disjoint. Thus the omissions at each corner are order ideals, in coordinates counted from that corner starting at one. Conversely any such ideals with the required total size preserve single intervals and all projections. The remainder is connected since each line reaches the intact central slice perpendicular to it. The bounding box is recovered from the projections, so each choice counts once up to translation. This proves \eqref{top}.}
+{对充分大的 $n$，每条边长均大于 $2j+2$。在经过一个缺点的每条坐标直线上，该点都在长度至多 $j$ 的缺失端段中。各方向的端段唯一指定一个角。沿任一坐标向该角走一步仍是属于同一角的缺点，因为两端区域不交。因此，以各角为起点、坐标从一计，缺点分别构成序理想。反之，按所需总大小任取这些理想，余部仍保持单段和全部投影。余部连通，因为沿一个固定方向的所有截线均到达完整的垂直中央截面。由投影可恢复外盒，故每个选择按平移计恰好一次。这就证明了 \eqref{top}。}
+\end{proof}
+\section{\bi{Counting all deficits}{全部亏量的计数}}\label{tail}
+\bi{We now seek the analogue of the planar absolute sum estimate of Luo and Tian \cite[eqs.~(47)--(54)]{LT2}. Counting by the deficit $j$ gives a bound uniform in the box scale $n$. This permits differentiation of the reversed polynomial at the complex arguments used in Section~\ref{arith}.}
+{下面考察 Luo 与 Tian 的平面绝对和估计 \cite[式 (47)--(54)]{LT2} 在高维的对应问题。按亏量 $j$ 计数可得到关于盒子尺度 $n$ 的一致界，供第 \ref{arith} 节在复数点对反转多项式求导时使用。}
+
+\begin{theorem}\label{count}
+\bi{For $0\le j\le V$, even with the absolute weight $|\phi(G)|/k!$ in \eqref{cluster}, the coefficient in \eqref{top} on the left is bounded by}
+{对 $0\le j\le V$，即使在 \eqref{cluster} 中改用绝对权 $|\phi(G)|/k!$，式 \eqref{top} 左侧的系数也不超过}
+\begin{equation}\label{ent}
+ \exp\{C(j+1)^{1-1/d}\log(j+2)\}.
+\end{equation}
+\bi{In particular for each $0<r<1$, with $\theta=t\partial_t$ and fixed integer $h\ge0$,}
+{特别地，取 $0<r<1$、$\theta=t\partial_t$ 及固定整数 $h\ge0$，则}
+\begin{equation}\label{rev}
+ \sup_{|t|\le r}
+ \left|\theta^h\left[t^V L_M(1/t)-B_{\vct}(t)\right]\right|
+ \le C_{h,r}e^{-c_r n}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\bi{We describe finite records determining the sets. Each coordinate of size at most a fixed power of $n$ costs $O(\log(n+2))$ bits, including signs. Lists of such records can include lengths in the same format. Constants in the number of bits below only affect $C$ in \eqref{ent}.}
+{我们给出能确定集合的有限记录。绝对值至多为 $n$ 的固定次幂的坐标，连同符号只需 $O(\log(n+2))$ 位。记录列表可用同样格式写明长度。下文位数中的常数只影响 \eqref{ent} 的 $C$。}
+
+\paragraph{\bi{Small deficits.}{小亏量。}}
+\bi{An order ideal of size at most $j\ge1$ is specified by its maximal points. Put $t_0=\lceil j^{1/d}\rceil$. For any given axis, a maximal point with that coordinate at least $t_0$ occupies a line containing at least $t_0$ points. At most one maximal point lies on each such line. Therefore at most $dj/t_0$ maximal points have any coordinate this large. The rest number at most $t_0^{d-1}$ by projection along one axis. Coordinates are at most $j$, giving $O(j^{1-1/d}\log(j+2))$ bits. For $j\le cn$ apply Proposition~\ref{bandprop} to the fixed number of corners. The planar offset costs $O(\log(j+2))$ bits. The case $j=0$ has one box. This also gives \eqref{ent} for $[t^j]B_{\vct}(t)$ at every $j$.}
+{大小至多为 $j\ge1$ 的序理想由极大点确定。令 $t_0=\lceil j^{1/d}\rceil$。给定一轴，该坐标至少为 $t_0$ 的极大点所在截线含至少 $t_0$ 个点，每条这种截线至多有一个极大点。因此有任一坐标达到该阈值的极大点至多有 $dj/t_0$ 个。其余按一轴投影可知至多有 $t_0^{d-1}$ 个。坐标至多为 $j$，共需 $O(j^{1-1/d}\log(j+2))$ 位。当 $j\le cn$ 时，对固定个数的角应用命题 \ref{bandprop}。平面偏移量只需 $O(\log(j+2))$ 位。$j=0$ 时只有一个盒子。这也对每个 $j$ 给出了 $[t^j]B_{\vct}(t)$ 的 \eqref{ent} 界。}
+
+\paragraph{\bi{Intermediate deficits.}{中等亏量。}}
+\bi{Let $cn<j\le\delta V$ and choose the largest member $S$ and box $B$ from Lemma~\ref{stability}. Translate the lower corner of $B$ to the origin. The union meets $B$ and is connected, of size at most $V$. Thus all coordinates are polynomially bounded in $n$. Record the side lengths and choose the lower of the two central coordinates on each even side. In each direction mark the following lines, considering only lines meeting $S$ or $B$.}
+{设 $cn<j\le\delta V$，取引理 \ref{stability} 的最大成员 $S$ 和盒子 $B$。将 $B$ 的下角平移到原点。并集与 $B$ 相交，连通，且大小至多 $V$。因此所有坐标均有关于 $n$ 的多项式界。记录各边长度，偶数边长选两个中央坐标中的较小者。对每个方向，只考虑与 $S$ 或 $B$ 相交的直线，标出其中以下三类。}
+\begin{enumerate}
+\item \bi{Lines meeting exactly one of $S$ and $B$.}{仅与 $S$ 和 $B$ 之一相交的直线。}
+\item \bi{Lines carrying more than one run of $S$.}{含 $S$ 的连续段多于一段的直线。}
+\item \bi{Lines of $B$ on which $S$ misses the designated central coordinate.}{与 $B$ 相交且在指定中央坐标上缺少 $S$ 点的直线。}
+\end{enumerate}
+\bi{The first two classes total $O(j/n)$ lines by \eqref{lines}. In the third class, a line not yet counted misses at least a fixed fraction of its segment in $B$ because it has just one run. Use \eqref{stab} to obtain the same bound. By \eqref{lines}, all marked lines together have $O(j/n)$ runs. Record the lines and all their run endpoints, at cost $O((1+j/n)\log(n+2))$ bits. This determines $S$ outside $B$. Indeed a point outside has a coordinate outside its box interval, so the line through it in any different direction misses $B$ and is recorded if it meets $S$.}
+{由 \eqref{lines}，前两类共有 $O(j/n)$ 条直线。第三类中尚未计入的直线只有一段，故在 $B$ 中缺失至少固定比例。用 \eqref{stab} 得相同的数量界。由 \eqref{lines}，所有标记直线上的段数合计 $O(j/n)$。记录这些直线与所有段端点，共需 $O((1+j/n)\log(n+2))$ 位。由此可确定 $B$ 外的 $S$。事实上，盒外点有一个坐标越出盒中的区间，过它的任意其他方向的直线均不交 $B$，若交 $S$ 就已记录。}
+
+\bi{Split each side of $B$ just after the designated central coordinate. In each of the resulting $2^d$ parts use coordinates increasing from the outer corner towards the centre. Let $D$ be the missing set in that part. Along every unmarked line meeting it, $D$ is an initial segment, possibly empty or full, because the run of $S$ contains the central coordinate. Points on any marked line have known status. Among points of $D$ on no marked line, record those with no forward unit step in any coordinate staying in $D$.}
+{在各边指定中央坐标之后分割 $B$。在所得 $2^d$ 个区域中，各以从外角向中心递增的坐标计数。记相应区域中的缺失集为 $D$。沿每条经过该区域的未标记直线，$D$ 是初段，允许空段或全段，因为 $S$ 的连续段含中央坐标。任一标记线上的点是否缺失已经知道。在不落于标记线的 $D$ 点中，记录那些沿任一坐标前进一步都无法留在 $D$ 中的点。}
+
+\bi{These records determine $D$. Starting at the recorded points and at the known missing points on marked lines, include all predecessors along unmarked lines, and repeat. This adds only missing points. Conversely, from any missing point one can advance in $D$ until reaching a marked line or a recorded point. Each step before stopping is along an unmarked line. Reversing the path proves recovery.}
+{这些记录决定了 $D$。从记录的点及标记线上的已知缺点出发，沿未标记线添入所有前驱，反复进行。此操作只会添加缺点。反过来，从任一缺点出发，都可在 $D$ 中前行，直至碰到标记线或记录的点。停止前的每一步都沿未标记线，倒转路径即知该点可恢复。}
+
+\bi{On any unmarked line in a part there is at most one newly recorded point. The same split at $t_0$ as for ideals bounds their number in that part by $d|D|/t_0+t_0^{d-1}$. Since $\sum|D|\le Cj$, the cost is $O(j^{1-1/d}\log(n+2))$ bits. This counting argument uses no global downward closure of the missing set.}
+{在一个区域的任一未标记线上至多有一个新记录点。如同对序理想所做的，按 $t_0$ 分开后，该区域内的新记录点至多有 $d|D|/t_0+t_0^{d-1}$ 个。因 $\sum|D|\le Cj$，共需 $O(j^{1-1/d}\log(n+2))$ 位。这里不要求整个缺失集向下封闭。}
+
+\bi{Record the remaining members in order by their boundary edges, including positions relative to $B$, and indicate the slot of $S$. A finite set is determined by its boundary edges since membership changes exactly there along a path from infinity. The remaining members have total weight $b\le Cj/n$ and at most $2b$ boundary edges. Their records therefore cost $O((1+j/n)\log(n+2))$ bits. Since $j\le Wn^d$ and $j>cn$, this and all preceding costs are $O(j^{1-1/d}\log(j+2))$. The choice of auxiliary box or of a largest member need not be unique; each completed record identifies at most one translation class.}
+{按次序记录其余成员的边界边，包括相对 $B$ 的位置，并注明 $S$ 的序号。有限集由其边界边确定，因为从无穷远沿路径走来，仅在这些边改变是否属于该集合的状态。其余成员总权 $b\le Cj/n$，边界边至多 $2b$ 条。因此记录代价为 $O((1+j/n)\log(n+2))$ 位。因 $j\le Wn^d$ 且 $j>cn$，此项及以上各项合计 $O(j^{1-1/d}\log(j+2))$ 位。辅助盒或最大成员的选择不必唯一，每份完整记录至多确定一个平移类。}
+
+\paragraph{\bi{Large deficits and summation.}{大亏量与求和。}}
+\bi{When $j>\delta V$ translate a point of the union to the origin and encode every member by its boundary. The cost is $O(M\log(n+2))=O(j^{1-1/d}\log(j+2))$. In all cases $|\phi(G)|/k!\le e^k$, with $k\le1+b$, absorbed by \eqref{ent}. This proves that bound after increasing constants for finitely many small $n$. Finally \eqref{top} cancels the first $\lfloor cn\rfloor+1$ coefficients. The remaining absolute sum at $|t|\le r$ is bounded by the tail of \eqref{ent} times $j^h r^j$, exponentially small in $n$ since the bound is subexponential in $j$.}
+{当 $j>\delta V$ 时将并集中一点移至原点，用边界编码所有成员。代价为 $O(M\log(n+2))=O(j^{1-1/d}\log(j+2))$。所有情形下 $|\phi(G)|/k!\le e^k$，其中 $k\le1+b$，可吸收到 \eqref{ent}。对有限个小 $n$ 增加常数即得此界。最后 \eqref{top} 抵消前 $\lfloor cn\rfloor+1$ 个系数。$|t|\le r$ 时余下的绝对和以 \eqref{ent} 乘 $j^h r^j$ 的尾和为界。因 \eqref{ent} 关于 $j$ 次指数，此尾关于 $n$ 指数小。}
+\end{proof}
+\input{sharp}
+\section{\bi{Fixed fields and complex conjugates}{固定场与复共轭}}\label{arith}
+\begin{lemma}\label{growth}
+\bi{Let $f(u)=\sum_{m\ge0}a_m u^m$ be a formal series over a number field $F$. If $f$ is differentially algebraic over $\C(u)$, then for each complex embedding or finite absolute value of $F$,}
+{令 $f(u)=\sum_{m\ge0}a_m u^m$ 为数域 $F$ 上的形式级数。若 $f$ 对 $\C(u)$ 微分代数，则对 $F$ 的每个复嵌入或有限绝对值都有}
+\begin{equation}\label{grow}
+ \log^+ |a_m|\le C(m+1)\log(m+2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{We include an elementary version of the coefficient growth argument used in \cite{LT1,LT2}. Use $D=u\partial_u$ instead of ordinary derivatives, an invertible triangular change over $F(u)$. After clearing denominators, a relation is a dependence between finitely many distinct formal monomials in $u$ and the derivative variables. Expand the substituted monomials in columns. Every full column minor vanishes, so the columns are also dependent over $F$, since the row space has a finite basis.}
+{这里给出 \cite{LT1,LT2} 所用系数增长论证的初等版本。以 $D=u\partial_u$ 代替普通导数，这是 $F(u)$ 上的可逆三角变换。清分母后，关系是有限个关于 $u$ 和导数变量的不同形式单项式间的线性相关。将代入后的单项式逐列展开。全部满列阶子式消失，而行空间有有限基，故这些列在 $F$ 上也相关。}
+
+\bi{Choose $P(u,(Z_i)_i)$ over $F$ of least total degree in the $Z_i$ with $P(u,(D^i f)_i)=0$. This degree is positive. The evaluated gradient is not identically zero by minimality in characteristic zero. Let $l$ be its lowest order and $g_i$ the coefficients there. Then $Q(m)=\sum_i g_i m^i$ is a nonzero polynomial. For $m>l$, write $f_{<m}=\sum_{j<m}a_j u^j$. Taylor expansion at the full series gives}
+{在 $F$ 上取满足 $P(u,(D^i f)_i)=0$ 且关于 $Z_i$ 总次数最小的多项式 $P(u,(Z_i)_i)$。该次数为正。在零特征下由最小性，代入后的梯度不恒为零。记其最低阶为 $l$，该阶各项系数为 $g_i$。于是 $Q(m)=\sum_i g_i m^i$ 为非零多项式。对 $m>l$ 写 $f_{<m}=\sum_{j<m}a_j u^j$。在完整级数处作 Taylor 展开得}
+\begin{equation}\label{growthlin}
+ Q(m)a_m=-[u^{m+l}]P(u,(D^i f_{<m})_i),
+\end{equation}
+\bi{since the quadratic remainder starts at $2m$ and every higher omitted coefficient meets the gradient below $l$. For large integers $m$, $|Q(m)^{-1}|\le C m^C$. At a complex embedding this follows from polynomial growth. At a finite place multiply $Q$ by a fixed integer to make its coefficients integral. The nonzero integer norm of its value at $m$ has usual absolute value bounded polynomially in $m$, bounding also the prime power dividing that norm. This gives the asserted estimate at the chosen place.}
+{因为二阶余项从 $2m$ 阶开始，更高的省略项只会乘到低于 $l$ 阶的梯度。对充分大的整数 $m$，有 $|Q(m)^{-1}|\le C m^C$。在复嵌入下这来自多项式增长。在有限处，先把 $Q$ 乘固定整数化为整系数。其在 $m$ 处的值有非零整数范数，该范数的通常绝对值有多项式上界，故整除该范数的素数幂亦有同样上界。这就给出所选赋值下的估计。}
+
+\bi{Each product on the right of \eqref{growthlin} contains a bounded number of $a_j$ with $j<m$ and sum of indices at most $m+l$. Its other factors and the number of terms are polynomially bounded. Take $m_0>l+1$ beyond all nonnegative integer roots of $Q$ and absorb $j\le m_0$ into the constants. For $m>m_0$ the sum of $j-m_0$ over the indices $j>m_0$ in any product is at most $m-m_0-1$. For at least two such indices use $m+l-2m_0$, for one use $j<m$. Hence induction gives $\log^+|a_m|\le C'(m-m_0)\log(m+2)$ there, taking $C'$ large enough to absorb the polynomial loss at each step.}
+{式 \eqref{growthlin} 右侧每个乘积含有界个 $a_j$，其中 $j<m$，指标和至多 $m+l$。其余因子与项数均有多项式上界。取 $m_0>l+1$ 超过 $Q$ 的全部非负整数根，将 $j\le m_0$ 的项吸收入常数。对 $m>m_0$，任一乘积中满足 $j>m_0$ 的指标对应的 $j-m_0$ 之和至多 $m-m_0-1$。若至少有两个这样的指标则用 $m+l-2m_0$，只有一个则用 $j<m$。故归纳给出 $\log^+|a_m|\le C'(m-m_0)\log(m+2)$，其中 $C'$ 取充分大以吸收每一步的多项式损失。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{fixed}}{定理 \ref{fixed} 的证明}]
+\bi{Take $H_0>0$, $\alpha=e^{-2H_0}$ and $D_X=X\partial_X$. Normalize the positive integer vector by its greatest common divisor, rescaling $K$. We prove differential transcendence in $u$ of}
+{取 $H_0>0$、$\alpha=e^{-2H_0}$ 及 $D_X=X\partial_X$。将正整数向量除以最大公因数，相应重标 $K$。我们证明下列函数关于 $u$ 微分超越}
+\[
+ f_h(u)=\sum_{m\ge0}a_m u^m,\qquad
+ a_m=(D_X^h L_m)(\alpha).
+\]
+\bi{We follow the conjugation and nonvanishing argument of Luo and Tian \cite[eqs.~(57)--(60)]{LT2}. In place of their planar corner series we use the generating function of plane partitions at each of the eight corners.}
+{我们沿用 Luo 与 Tian 的共轭及非消失论证 \cite[式 (57)--(60)]{LT2}。此处长方体有八个角，每个角对应平面分拆的生成函数。}
+
+\bi{Suppose first that $\alpha$ is an algebraic integer. Its monic minimal polynomial has nonzero integer constant term. Since $0<\alpha<1$, some conjugate $q$ satisfies $|q|>1$. In dimension three an ideal is a plane partition by taking heights in the third direction. MacMahon's formula \cite[Sec.~2, pp.~13--14]{OR} gives}
+{先设 $\alpha$ 为代数整数。其首一极小多项式的常数项为非零整数。因 $0<\alpha<1$，某个共轭 $q$ 满足 $|q|>1$。在三维，沿第三方向取高度可把序理想视为平面分拆。由 MacMahon 公式 \cite[第 2 节，第 13--14 页]{OR} 得}
+\[
+ P_3(t)=\prod_{k\ge1}(1-t^k)^{-k},\qquad
+ B_{\vct}(t)=P_3(t)^8\ne0\quad(|t|<1).
+\]
+\bi{The product is nonzero by absolute convergence of its logarithm. Under the embedding $\sigma$ sending $\alpha$ to $q$, reversal of exponents and \eqref{rev} give}
+{乘积的对数绝对收敛，因此乘积非零。在把 $\alpha$ 送到 $q$ 的嵌入 $\sigma$ 下，反转指数并用 \eqref{rev} 得}
+\begin{equation}\label{arc}
+ \frac{\sigma(a_M)}{V^h q^V}
+  =\left[(1-\theta/V)^h B_{\vct}(t)\right]_{t=1/q}
+       +O(e^{-c_q n})\longrightarrow B_{\vct}(1/q)\ne0.
+\end{equation}
+\bi{Thus the logarithmic size grows as $V\log|q|$, contradicting \eqref{grow} since $M\log M=o(V)$.}
+{故其模的对数渐近于 $V\log|q|$。因 $M\log M=o(V)$，这与 \eqref{grow} 矛盾。}
+
+\bi{If $\alpha$ is transcendental, the coefficient minors used in Lemma~\ref{growth} are polynomials in $\alpha$ over $\QQ$. If they vanish, they vanish identically. Substitute $q=2$ to obtain a differential relation for that formal series, contradicting \eqref{arc} with the identity embedding at $2$.}
+{若 $\alpha$ 超越，引理 \ref{growth} 中的系数子式都是 $\alpha$ 的有理系数多项式。若消失就必恒等于零。代入 $q=2$ 即得到对应形式级数的微分关系，与 \eqref{arc} 在 $2$ 处取恒等嵌入的结论矛盾。}
+
+\bi{It remains to consider algebraic $\alpha$ which is not an algebraic integer. There is a place over a rational prime $p$ with $|\alpha|_p>1$, normalized by $|p|_p=p^{-1}$, by factorization of the fractional ideal of $\alpha$. Work in the completion and put $t=1/\alpha$. The series $B_{\vct}(t)$ and its Euler derivatives converge there, and $|B_{\vct}(t)|_p=1$ by integrality and constant term one. For any tuple of deficit $j$ its rational weight has $p$-adic norm at most}
+{还需处理代数但非代数整数的 $\alpha$。由 $\alpha$ 的分式理想分解，存在有理素数 $p$ 上方的一处，使 $|\alpha|_p>1$，归一化为 $|p|_p=p^{-1}$。在完备化中取 $t=1/\alpha$。级数 $B_{\vct}(t)$ 及其 Euler 导数在此收敛，且由整数系数与常数项一可知 $|B_{\vct}(t)|_p=1$。对每个亏量为 $j$ 的组，有理权的 $p$ 进范数至多为}
+\[
+ |1/k!|_p\le p^{k/(p-1)}\le p^{C(1+j/n)}
+\]
+\bi{by Lemma~\ref{stability}'s bound on $b$, valid for all $j$. The same bound holds after summation by the ultrametric inequality. The factor $(V-j)^h$ cannot increase this norm. Using \eqref{top} through $cn$ and $|t|_p<1$ on the rest gives}
+{这里使用引理 \ref{stability} 对全部 $j$ 成立的 $b$ 的界。由超度量不等式，求和后仍满足此界。因子 $(V-j)^h$ 不会增大该范数。到 $cn$ 阶使用 \eqref{top}，对其余部分用 $|t|_p<1$，得}
+\[
+ \left|\alpha^{-V}a_M-Q_h(V)\right|_p\le C e^{-c n},
+ \qquad Q_h(U)=(U-\theta)^h B_{\vct}(t).
+\]
+\bi{Here $\theta$ acts before evaluating at $t$. The leading coefficient of $Q_h$ is a unit. Choose a positive integer $n_0$ with $Q_h(W n_0^d)\ne0$. Along $n=n_0+p^l$ as $l\to\infty$ the main term tends to this nonzero value in the completion. Again \eqref{grow} fails. This choice avoids any coprimality assumption on $W$ and $p$.}
+{这里先作用 $\theta$ 再在 $t$ 取值。$Q_h$ 的首项系数是单位。选正整数 $n_0$ 使 $Q_h(W n_0^d)\ne0$。沿 $n=n_0+p^l$、$l\to\infty$，主项在完备化中趋于该非零值，再次违反 \eqref{grow}。此选择无须 $W$ 与 $p$ 互素。}
+
+\bi{Finally $u=e^{-4K}$ and $K=-\log u/4$ are differentially algebraic. The closure of differentially algebraic functions under composition and arithmetic \cite{DA} permits this change and removal of the affine background and the factor $(-2)^h$. A relation on any interval would therefore give one over $\C(u)$ for $f_h$. Lemma~\ref{series} continues the cleared relation along $(0,1)$ to a formal relation at zero. This is impossible.}
+{最后 $u=e^{-4K}$ 及 $K=-\log u/4$ 都是微分代数函数。微分代数函数对复合与四则运算的封闭性 \cite{DA} 允许以上变换，并可去掉仿射背景及因子 $(-2)^h$。因此任一区间上的关系都会给出 $f_h$ 在 $\C(u)$ 上的关系。引理 \ref{series} 将清分母后的关系沿 $(0,1)$ 延拓为零处的形式关系，矛盾。}
+\end{proof}
+
+\begin{remark}
+\bi{The same argument applies in every $d\ge3$ for transcendental fugacities, algebraic nonintegers and algebraic integers with a positive real conjugate above one. More generally if $|q|>1$ is a conjugate and $B_{\vct}$ vanishes to order $l$ at $1/q$, \eqref{arc} has a nonzero leading term of order $V^{-l}$ for every $h\ge l$, still sufficient. We do not assume a zero-free product for higher-dimensional ideals. For $d=2$ the two factors in $B_{\vct}$ are nonzero by Euler's partition product and the Jacobi triple product; the argument works there as well.}
+{同一论证适用于每个 $d\ge3$ 中的超越逸度、非整代数数以及有大于一的正实共轭的代数整数。更一般地，若共轭 $|q|>1$ 且 $B_{\vct}$ 在 $1/q$ 有 $l$ 阶零点，则每个 $h\ge l$ 在 \eqref{arc} 中有 $V^{-l}$ 阶的非零主项，仍足以推出矛盾。我们没有假设更高维序理想有无零乘积。对 $d=2$，由 Euler 分拆乘积与 Jacobi 三重积，$B_{\vct}$ 的两因子均非零，论证亦适用。}
+\end{remark}
+
+\section{\bi{Independence of the mixed derivatives}{混合偏导的独立性}}
+\subsection{\bi{A formal relation and a choice of weights}{形式关系及权向量的选择}}
+\bi{For Theorem~\ref{joint}, set $D_a=-\partial_{\lambda_a}/4$, $D_X=X\partial_X$ and $F_{\gamma j}=D^\gamma D_X^j\Phi$. Group the series using}
+{为证明定理 \ref{joint}，取 $D_a=-\partial_{\lambda_a}/4$、$D_X=X\partial_X$ 及 $F_{\gamma j}=D^\gamma D_X^j\Phi$。按下式对级数分组}
+\[
+ \xi=A^\top m,\quad m\in\Z_{\ge0}^d,\qquad E_\xi=e^{-4\xi\cdot\lambda},
+ \qquad E_\xi E_\eta=E_{\xi+\eta}.
+\]
+\bi{Each $E_\xi$ has polynomial coefficient in $X$ by \eqref{LW} and positivity of some $A z$. Indeed only finitely many $m$ satisfy $m\cdot A z\le T$ for any fixed $T$. These series form a domain. Choose $z$ avoiding the countably many hyperplanes where two distinct indices have the same weight. Then least terms multiply without cancellation.}
+{由 \eqref{LW} 和某个 $A z$ 的严格正性，每个 $E_\xi$ 的系数是 $X$ 的多项式。对任意固定 $T$，只有有限个 $m$ 满足 $m\cdot A z\le T$。这些级数构成整环。选 $z$ 避开不同指标等权的可数多个超平面，则最低项相乘不会抵消。}
+
+\bi{Suppose there is a relation as in Theorem~\ref{joint}. By reflection we may assume $H>0$. Clear denominators, remove the affine background and change the derivative normalization. Analyticity in Lemma~\ref{series} extends the identity to the whole positive region. In the resulting polynomial, continuation around $X=0$ changes only $H=-\log X/2$, by arbitrary integer multiples of $\pi\ii$. Hence each power of $H$ gives an identity. At each $X$ degree we now have a finite sum of polynomials in $\lambda$ times exponentials $E_\xi$. Restrict to $\lambda=\lambda_0+\tau z$ with $z$ as above. Successively removing the slowest decaying exponential as $\tau\to\infty$ shows that its polynomial vanishes on the line. Varying $\lambda_0$ proves vanishing of every polynomial coefficient. Thus some nonzero formal polynomial relation}
+{反设有定理 \ref{joint} 所排除的关系。反演后可设 $H>0$。清分母，去掉仿射背景，改变导数归一化。由引理 \ref{series} 的解析性，恒等式延伸到整个正参数区。绕 $X=0$ 延拓只改变 $H=-\log X/2$，增量可取 $\pi\ii$ 的任意整数倍。因此 $H$ 的每个次数都给出恒等式。现在对每个 $X$ 次数只剩有限个关于 $\lambda$ 的多项式乘指数 $E_\xi$ 的和。限制到 $\lambda=\lambda_0+\tau z$，其中 $z$ 如上选取。让 $\tau\to\infty$，逐次取出衰减最慢的指数，其多项式必在线上消失。改变 $\lambda_0$ 得每个多项式系数为零。于是存在某个非零形式多项式关系}
+\[
+ R(F)=0,\qquad R\in\C[X,E_\xi:\xi\in A^\top\Z_{\ge0}^d][Z_{\gamma j}].
+\]
+\bi{Here the coefficient ring uses the indicated multiplication law. A nonzero coefficient of the original relation cannot become identically zero in this reduction, since recombining all the separated powers would then give the zero function.}
+{系数环采用上面的乘法规则。原关系中的某个非零系数经可逆代换后保证仍有非零系数。若拆出的各幂系数全为零，重新合并也只会得到零函数。}
+
+\bi{Minimize the total degree in the unknowns. The evaluated gradient $R'(F)$ is not identically zero. Let $\xi_0=A^\top m_0$ be its unique lowest index for the chosen $z$, and let $g_{\gamma j}(X)$ denote its polynomial coefficients there. Put}
+{取未知量总次最小的关系。代入后的梯度 $R'(F)$ 不恒为零。令 $\xi_0=A^\top m_0$ 为所选 $z$ 下梯度唯一的最低指标，$g_{\gamma j}(X)$ 为该处的多项式系数。令}
+\[
+ U=(\ker A^\top\cap\Z^d)^\perp\subset\R^d .
+\]
+\bi{For $w\in U$, $w\cdot m$ depends only on $\xi$. The same $\xi_0$ remains uniquely lowest for all $w$ in some relatively open positive cone in $U$ containing $A z$. Locally the coordinates are bounded below by a positive constant, so only finitely many inequalities need checking. Since $U$ is rational, primitive positive integer vectors $\vct$ in this cone have dense directions there. For each, substitute $E_\xi\mapsto u^{\vct\cdot m}$, so that $l=\vct\cdot m_0$ is the lowest gradient order, with the same coefficients $g_{\gamma j}$. All derivatives are taken before this substitution. The multiplier for $D^\gamma$ on $\yv^m$ is $(A^\top m)^\gamma$.}
+{对 $w\in U$，$w\cdot m$ 只取决于 $\xi$。在 $U$ 中包含 $A z$ 的某个相对开正锥内，同一 $\xi_0$ 仍唯一最低。局部各坐标有严格正下界，因此只需检查有限个不等式。因 $U$ 为有理子空间，锥中本原正整数向量 $\vct$ 的方向稠密。对每个这样的向量代入 $E_\xi\mapsto u^{\vct\cdot m}$，梯度最低阶为 $l=\vct\cdot m_0$，系数仍为同一组 $g_{\gamma j}$。所有导数均在此代入之前取。$D^\gamma$ 在 $\yv^m$ 上的乘子为 $(A^\top m)^\gamma$。}
+
+\subsection{\bi{Extracting the gradient from the highest volumes}{由最大体积附近的系数提取梯度}}
+\bi{We use the first nonzero term of the gradient of a hypothetical relation, as in Li, Li, Qi and Sun \cite[Section 2.4 and Lemma 3.7]{Li0}. As in the square-lattice argument \cite[Theorem 1.1]{Mixed}, we will need several neighbouring volume coefficients to distinguish different derivatives.}
+{与 Li、Li、Qi 和 Sun \cite[第 2.4 节及引理 3.7]{Li0} 一样，我们取假设的代数关系的梯度中首个非零项。与正方晶格的论证 \cite[定理 1.1]{Mixed} 相同，这里需要相邻多个体积的系数来区分不同的导数。}
+
+\bi{In this specialization truncate every $F$ to $u$ degrees below $M=dWn^{d-1}$, writing $F_{<M}$. Taylor expansion about $F$ gives, for $M>l$,}
+{在该特化下将每个 $F$ 截到 $u$ 次数严格小于 $M=dWn^{d-1}$，记为 $F_{<M}$。在 $F$ 处作 Taylor 展开，对 $M>l$ 得}
+\begin{equation}\label{lowgrad}
+ \sum_{\gamma,j}g_{\gamma j}(X)[u^M]F_{\gamma j}
+      =-[u^{M+l}] R(F_{<M}).
+\end{equation}
+\bi{The quadratic terms have order at least $2M$, and the gradient vanishes below $l$. On the right, each product uses degrees below $M$ summing to at most $M+l$. By convexity its $X$ degree is at most}
+{二次及以上各项的阶至少为 $2M$，梯度在 $l$ 阶以下为零。右侧每个乘积所用次数均小于 $M$，总和至多 $M+l$。由凸性，其 $X$ 次数至多为}
+\[
+ C_R+ V(M-1)+V(l+1)\le V-c n
+\]
+\bi{for large $n$, since moving units to the largest available degree maximizes the sum of the $V$'s. Thus after $X=1/t$ and multiplication by $t^V$, every fixed Laurent coefficient on the left vanishes for all large $n$.}
+{其中 $n$ 充分大，因为优先把次数填入最大可用次数能使 $V$ 之和最大。因此在左侧取 $X=1/t$ 并乘 $t^V$ 后，每个固定 Laurent 系数对充分大的 $n$ 都为零。}
+
+\begin{lemma}\label{Pc}
+\bi{For $B=A_d$ or $B=B_{\vct}$ the series $\theta^j B$ for $j\ge0$ are linearly independent over $\C(t)$.}
+{取 $B=A_d$ 或 $B=B_{\vct}$，则 $j\ge0$ 的各级数 $\theta^j B$ 在 $\C(t)$ 上线性独立。}
+\end{lemma}
+\begin{proof}
+\bi{These integer series have radius one by the subexponential estimate in Section~\ref{tail} and infinitely many nonzero coefficients. Embedding ordinary partitions in two coordinates, the subsets of $\{1,\ldots,r\}$ give at least $2^r$ terms counted with multiplicity through degree $r(r+1)/2$. A rational series of radius one has at most polynomial coefficient growth by partial fractions. Hence the unit circle is a natural boundary by the Pólya--Carlson theorem \cite{Carlson}. A linear differential equation with polynomial coefficients would allow continuation through any point where its leading coefficient is nonzero.}
+{由第 \ref{tail} 节的次指数估计及无穷多个非零项，这些整数级数收敛半径为一。将普通整数分拆嵌在两个坐标方向内，$\{1,\ldots,r\}$ 的子集在 $r(r+1)/2$ 阶以内按重数计已提供至少 $2^r$ 项。半径为一的有理级数由部分分式展开可知系数至多多项式增长。因此由 Pólya--Carlson 定理 \cite{Carlson}，单位圆为自然边界。若满足多项式系数的线性微分方程，则可通过首项系数非零的任一点延拓。}
+\end{proof}
+
+\bi{Suppose first that $d\ge3$. By Section~\ref{band}, every contribution at fixed deficit has the same run vector $(W n^{d-1}/v_i)_i$. Write $a(\vct)=W A^\top (1/v_i)_i$. Consequently \eqref{lowgrad} implies the identity}
+{先设 $d\ge3$。由第 \ref{band} 节，在固定亏量的每一项上，连续段向量都等于 $(W n^{d-1}/v_i)_i$。写 $a(\vct)=W A^\top (1/v_i)_i$。因此由 \eqref{lowgrad} 得恒等式}
+\[
+ \sum_{\gamma,j} g_{\gamma j}(1/t)
+  (n^{d-1} a(\vct))^\gamma(W n^d-\theta)^j A_d(t)=0
+       \qquad\text{\bi{in}{于}}\quad \C((t))[n].
+\]
+\bi{Indeed each Laurent coefficient is a polynomial in $n$ vanishing eventually. In each power of $n$, Lemma~\ref{Pc} permits replacement of $\theta$ by an indeterminate and omission of $A_d$. Replacing $Wn^d-\theta$ in turn by an indeterminate gives for every $h,j$}
+{事实上每个 Laurent 系数都是最终恒为零的 $n$ 的多项式。对 $n$ 每一次幂，由引理 \ref{Pc} 可将 $\theta$ 换成不定元并去掉 $A_d$。再将 $Wn^d-\theta$ 换成不定元，对每个 $h,j$ 得}
+\[
+ \sum_{|\gamma|=h}g_{\gamma j}(1/t)
+      \big(A^\top (1/v_i)_i\big)^\gamma=0 .
+\]
+\bi{We divided by $W^h$. Homogeneity and density extend this identity to the entire chosen cone. In particular take $\vct=A y$ for $y$ near $z$. The derivative of $y\mapsto A^\top (1/(A y)_i)_i$ is}
+{这里已除去 $W^h$。齐次性与稠密性使恒等式成立于整个所选锥。特别地可取 $\vct=A y$，其中 $y$ 在 $z$ 附近。映射 $y\mapsto A^\top (1/(A y)_i)_i$ 的导数为}
+\[
+ -A^\top\operatorname{diag}\big((A y)_i^{-2}\big) A .
+\]
+\bi{This matrix is negative definite by full rank. The image contains an open set, forcing every $g_{\gamma j}$ to vanish, a contradiction.}
+{因满秩，该矩阵严格负定。像含开集，迫使全部 $g_{\gamma j}$ 为零，矛盾。}
+
+
+\subsection{\bi{Planar rectangles}{平面矩形}}
+\bi{For $d=k=2$ we can take $A=I$ by an invertible change of variables. Before choosing the relation of minimal degree change the derivative basis to}
+{当 $d=k=2$ 时，作可逆变量代换可取 $A=I$。在选择最小次数关系前，将导数基改为}
+\[
+ D_1^i D_2^j (D_X-D_1D_2)^h \Phi,\qquad i,j,h\ge0 .
+\]
+\bi{This is an invertible linear change on the space of operator polynomials, with inverse obtained by adding $D_1D_2$. It preserves the degree bound in $X$. For a contributing rectangle at fixed deficit from Section~\ref{band}, its run vector is $(v_2(n-a),v_1(n+a))$. The product of these two entries is its area. Consequently the eigenvalue of $D_X-D_1D_2$ is the negative of the number of omitted corner points.}
+{这是算子多项式空间上的可逆线性变换，逆变换为加回 $D_1D_2$，且仍保持 $X$ 的次数界。第 \ref{band} 节固定亏量下有贡献的矩形，其连续段向量为 $(v_2(n-a),v_1(n+a))$。两分量之积等于矩形面积。因此 $D_X-D_1D_2$ 的特征值恰为角部删点个数的相反数。}
+
+\bi{Let $b$ be the largest $i+j$ with some $g_{ijh}\ne0$. At each fixed Laurent coefficient only finitely many offsets $a$ enter, independently of large $n$. Taking the $n^b$ coefficient in the reversed version of \eqref{lowgrad} gives}
+{取 $b$ 为存在 $g_{ijh}\ne0$ 的最大 $i+j$。对每个固定 Laurent 系数，只涉及有限个偏移 $a$，与充分大的 $n$ 无关。取 \eqref{lowgrad} 反转后的 $n^b$ 系数，得}
+\[
+ \left(\sum_{a\in\Z} t^{Wa^2}\right)
+ \sum_{i+j=b,h} g_{ijh}(1/t)v_2^i v_1^j(-\theta)^h A_2(t)=0 .
+\]
+\bi{Cancel the first factor and use Lemma~\ref{Pc}. Dense directions force every displayed $g_{ijh}$ to vanish, contrary to the choice of $b$. This argument also proves independence of the formal series over the fraction field of the coefficient ring, since the contradiction used only a formal relation.}
+{约去第一个因子并用引理 \ref{Pc}。由方向稠密性，式中每个 $g_{ijh}$ 都为零，与 $b$ 的选择矛盾。此论证只用了形式关系，故同时给出了形式级数在系数环分式域上的独立性。}
+
+\bi{For $d=2,k=1$ with rational ratio, rescale the parameter to have $A=\vct$ primitive positive integral. The single $D$ acts at degree $M$ by multiplication by $2Wn$. Thus the reversed identity is}
+{对 $d=2,k=1$ 且比例有理的情形，重标参数使 $A=\vct$ 为本原正整数向量。唯一的 $D$ 在 $M$ 阶上作用为乘 $2Wn$。因此反转后的恒等式为}
+\[
+ \sum_{i,j}g_{ij}(1/t)(2Wn)^i(Wn^2-\theta)^j B_{\vct}(t)=0 .
+\]
+\bi{Apply Lemma~\ref{Pc} to $B_{\vct}$ and compare powers as above. For irrational ratio the map $m\mapsto A^\top m$ is injective on $\Z^2$. The formal relation already obtained therefore lifts to the two-variable ring with independent $\yv$. The operators $(A_1 D_1+A_2 D_2)^i D_X^j$ have disjoint monomial supports for distinct $(i,j)$ and are nonzero. Substituting these linear combinations into a nonzero polynomial in derivative symbols preserves nonvanishing, contradicting the planar formal independence just proved. This finishes the proof of Theorem~\ref{joint}.}
+{对 $B_{\vct}$ 用引理 \ref{Pc}，再如前比较幂次。对无理比，映射 $m\mapsto A^\top m$ 在 $\Z^2$ 上单射。之前已经得到的形式关系因此可提升到 $\yv$ 独立的二元环。算子 $(A_1 D_1+A_2 D_2)^i D_X^j$ 均非零，且不同的 $(i,j)$ 具有不交的单项式支撑。将这些线性组合代入导数符号的非零多项式仍得非零多项式，矛盾于刚证明的平面形式独立性。定理 \ref{joint} 得证。}
+
+\section{\bi{Specializing after differentiation}{取导后的参数特化}}
+\bi{For the fixed-temperature specialization in the isotropic cubic case, Li, Li, Qi and Sun \cite[Theorems 6.6 and 6.8]{LiH} obtained differential transcendence in the field. Here we keep the mixed derivatives when making the specialization.}
+{对于三维各向同性情形的固定温度特化，Li、Li、Qi 和 Sun \cite[定理 6.6、6.8]{LiH} 已得到关于场的微分超越性。这里先取混合偏导，再作特化。}
+
+\begin{corollary}\label{spec}
+\bi{On any positive integral ray $\kv=K\vct$ and for $d\ge2$, take all mixed $K,H$ derivatives including order zero before making one of the following specializations.}
+{在任意正整数射线 $\kv=K\vct$ 上，$d\ge2$，先取所有 $K,H$ 混合导数，包括零阶，再作以下一种特化。}
+\begin{enumerate}
+\item \bi{If $H_0\ne0$ and $e^{-2H_0}$ is transcendental, the resulting functions of $K$ are algebraically independent over $\C(K,e^{-4K})$.}
+{若 $H_0\ne0$ 且 $e^{-2H_0}$ 超越，则所得 $K$ 的函数在 $\C(K,e^{-4K})$ 上代数独立。}
+\item \bi{If $K_0>0$ and $e^{-4K_0}$ is transcendental, the resulting functions of $H$ are algebraically independent over $\C(H,e^{-2H})$ on either field half-line.}
+{若 $K_0>0$ 且 $e^{-4K_0}$ 超越，则在任一外场半轴上所得 $H$ 的函数在 $\C(H,e^{-2H})$ 上代数独立。}
+\end{enumerate}
+\bi{The second assertion also holds for all directional and field derivatives if the $d$ fixed thermal weights are algebraically independent over $\QQ$.}
+{若固定的 $d$ 个热权重在 $\QQ$ 上代数独立，第二项也适用于全部方向与外场导数。}
+\end{corollary}
+\begin{proof}
+\bi{By reflection assume $H>0$. Work with the normalized derivatives of $\Phi$, which amounts to an invertible affine change over the specified field. A relation after specialization and clearing denominators would give a finite linear dependence over $\C$ among distinct monomials in the remaining exponential variable and these derivatives. Indeed the logarithm of that variable can be separated by monodromy as before, using Lemma~\ref{series} at zero. Take those monomials as columns with rows indexed by Taylor degree in the remaining variable. Before specialization all entries are rational-coefficient polynomials in the weights to be fixed, by Lemma~\ref{series} for the $X$ expansion and \eqref{LW} for the $u$ expansion. All full column minors would vanish at the prescribed value, hence identically by transcendence. The finite family of columns is then dependent over the rational function field in the fixed weights treated as indeterminates. This contradicts the formal independence in the proof of Theorem~\ref{joint}.}
+{反演后可设 $H>0$。改用 $\Phi$ 的归一化导数，只涉及指定域上的可逆仿射变换。若特化后有关系，则清分母后，可得剩余指数变量和这些导数的有限个不同单项式在 $\C$ 上线性相关。事实上，由引理 \ref{series} 在零点的解析性可如前利用绕行分离剩余变量的对数。将这些单项式作为列，行按剩余变量的 Taylor 次数编号。特化前各项都是待固定权重的有理系数多项式，对 $X$ 展开由引理 \ref{series} 得到，对 $u$ 展开由 \eqref{LW} 得到。所有满列子式在指定值为零，因超越性必恒等于零。把固定权重视为不定元后，这有限列就在其有理函数域上线性相关。这与定理 \ref{joint} 证明中的形式独立性矛盾。}
+\end{proof}
+
+
+\begin{corollary}\label{generalspec}
+\bi{For the real matrix $A$ of Theorem~\ref{joint}, fix $\lambda=\lambda_0$ after taking all indicated derivatives. The functions of $H$ are algebraically independent over $\C(H,e^{-2H})$ provided evaluation at $\lambda_0$ is injective on the exponential polynomial ring}
+{对定理 \ref{joint} 中的实矩阵 $A$，先取所述全部导数再固定 $\lambda=\lambda_0$。若在 $\lambda_0$ 的取值对如下指数多项式环为单射，则所得 $H$ 的函数在 $\C(H,e^{-2H})$ 上代数独立}
+\[
+ \QQ(A)[E_\xi:\xi\in A^\top\Z_{\ge0}^d].
+\]
+\bi{This condition holds away from countably many proper real analytic zero sets. For a one-dimensional coupling family at most countably many points are excluded.}
+{除去可数多个真解析零集后该条件成立。对一维耦合族，至多排除可数多个点。}
+\end{corollary}
+\begin{proof}
+\bi{In the second specialization argument the entries are now polynomials in $E_\xi$ with coefficients in the countable field generated by the entries of $A$ over $\QQ$, since each multiplier is a monomial in $A^\top m$ and the field degree. The injectivity condition permits the same minors argument. Each nonzero element defines a nonzero analytic function by exponential separation. In one parameter its zeros are isolated.}
+{在第二种特化的论证中，每个乘子是 $A^\top m$ 的分量和场次数的单项式，因此矩阵元是 $E_\xi$ 的多项式，系数在 $A$ 的各矩阵元于 $\QQ$ 上生成的可数域中。单射条件使同一子式论证适用。由指数分离，每个非零元素都给出非零解析函数。在一维参数下其零点孤立。}
+\end{proof}
+\bi{At an algebraic field fugacity the minors argument no longer applies. Theorem~\ref{fixed} supplies a different conclusion there.}
+{在代数场逸度处子式论证不再适用，定理 \ref{fixed} 在该处提供了另一种结论。}
+\input{paths}
+
+\input{contributions}
+\begin{thebibliography}{99}
+\bibitem{LT1}
+R. Luo and J. Tian, Droplets obstruct Onsager-type solutions of the Ising model in a magnetic field,
+\href{https://arxiv.org/abs/2610.20569v1}{arXiv:2610.20569v1}.
+\bibitem{LT2}
+R. Luo and J. Tian, Galois conjugation, droplet growth, and the differential transcendence of the Ising model in nonzero field,
+\href{https://arxiv.org/abs/2611.08033v1}{arXiv:2611.08033v1}. \bi{See also the announcement of their companion work}{后续工作预告见该文} \href{https://arxiv.org/pdf/2611.08033v1\#page=16}{\bi{on p.~16 and in Ref.~49}{第 16 页及参考文献 49}}.
+\bibitem{Li0}
+J. Li, Y. Li, Y. Qi and H.-Y. Sun, Differential transcendence and non-holonomicity of the three-dimensional Ising model,
+\href{https://arxiv.org/abs/2612.02396}{arXiv:2612.02396}.
+\bibitem{LiH}
+J. Li, Y. Li, Y. Qi and H.-Y. Sun, An exact solution to the three-dimensional Ising model: the arithmetic construction,
+\href{https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf}{author manuscript, 18 December 2026}.
+\bibitem{Tu}
+Z. C. Tu, Cyclotomic resonances and generic non-D-finiteness of the three-dimensional Ising model,
+\href{https://arxiv.org/abs/2611.37518}{arXiv:2611.37518}.
+\bibitem{Mixed}
+Algebraic independence of the mixed derivatives of the square-lattice Ising pressure,
+\href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/mixed-en.pdf}{Ising-in-a-field, mixed}.
+\bibitem{Dir}
+Directional series for the Ising pressure and its inverse,
+\href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/directional-en.pdf}{Ising-in-a-field, directional}.
+\bibitem{Resp}
+Cyclotomic poles and algebraic independence of magnetic responses in the anisotropic Ising model,
+\href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/responses-en.pdf}{Ising-in-a-field, responses}.
+\bibitem{PO}
+T. Prellberg and A. L. Owczarek, On the asymptotics of the finite-perimeter partition function of two-dimensional lattice vesicles, \href{https://arxiv.org/abs/cond-mat/9809156}{Commun. Math. Phys. 201 (1999), 493--505}.
+
+\bibitem{EFKY}
+D. Ellis, E. Friedgut, G. Kindler and A. Yehudayoff, Geometric stability via information theory, Discrete Analysis 2016:10, 28 pp.,
+\href{https://arxiv.org/abs/1510.00258}{arXiv:1510.00258}.
+\bibitem{LY}
+T. D. Lee and C. N. Yang, Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model, Phys. Rev. 87 (1952),
+\href{https://doi.org/10.1103/PhysRev.87.410}{410--419}.
+\bibitem{OR}
+A. Okounkov and N. Reshetikhin, Correlation function of Schur process with application to local geometry of a random 3-dimensional Young diagram,
+\href{https://arxiv.org/abs/math/0107056}{arXiv:math/0107056}.
+\bibitem{DA}
+R. Ait El Manssour, A.-L. Sattelberger and B. Teguia Tabuguia, D-algebraic functions, Propositions 3.6--3.7,
+\href{https://arxiv.org/abs/2301.02512v3}{arXiv:2301.02512v3}.
+\bibitem{Carlson}
+F. Carlson, Über Potenzreihen mit ganzzahligen Koeffizienten, Math. Z. 9 (1921), 1--13. \href{https://people.math.ethz.ch/~airibar/Polya_Carlson.pdf}{\bi{English translation in the appendix}{英译见附录}}.
+\end{thebibliography}
+\end{document}

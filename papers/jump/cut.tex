@@ -1,0 +1,104 @@
+\section{\bi{Comparing free cuts across scales}{跨层比较自由切口}}\label{sec:cut}
+\bi{Assume $M(\beta)=m>0$. In direction $e$ repeat $C_{r-1}$ periodically along a straight line with period $a$. This strip $\LL_r^e$ inherits the displacement kernel in \eqref{eq:model}, even beyond distances realized inside $C_r$. Place centers at half-integer coordinates. Translate the period cuts to $\zeta_{r-1}+a\Z$, where}
+{设 $M(\beta)=m>0$。沿方向 $e$ 将 $C_{r-1}$ 以 $a$ 为周期排成无限直条 $\LL_r^e$。即便超过 $C_r$ 内实际出现的距离，仍使用式 \eqref{eq:model} 的位移核。格心取半整数坐标。将周期切口平移到 $\zeta_{r-1}+a\Z$，这里用 $\zeta_i$ 记切口位置，}
+\[
+ \zeta_0=0,\quad \zeta_i=\zeta_{i-1}+\lfloor b_i/2\rfloor L_{i-1},\qquad
+ D_r=\log b_r,\quad S_r=\sum_{s\le r}2^{-s}D_s,\quad E_r=2^{r-1}(1+S_{r-1}).
+\]
+\bi{A period contains $V$ spins. Write $Z_r^e(n,h)$ for the free partition function on $n$ consecutive periods with field $h/V$ per spin and $p_r^e(h)=\lim_n n^{-1}\log Z_r^e(n,h)$ for the pressure per period. The limit at nonnegative fields follows from superadditivity and summability. Suppress zero field in the notation. Define}
+{一个周期含 $V$ 个自旋。记 $Z_r^e(n,h)$ 为连续 $n$ 周期、每自旋场为 $h/V$ 的自由配分函数，$p_r^e(h)=\lim_n n^{-1}\log Z_r^e(n,h)$ 为每周期压强。非负场下极限由超可加性和可和性得到。零场参数省略。定义}
+\begin{equation}\label{eq:B}
+ B_r^e(n)=np_r^e(0)-\log Z_r^e(n),\qquad
+ P_r^e(n)=\log Z_r^e(2n)-2\log Z_r^e(n)=2B_r^e(n)-B_r^e(2n).
+\end{equation}
+
+\begin{lemma}\label{le:cost}
+\bi{The total dimensionless interaction between an $n$-period segment and its complement in the strip is at most $C(E_r+\log(2n))$. This also bounds $B_r^e(n)$, which is nonnegative and nondecreasing.}
+{连续 $n$ 周期截段与条带其余部分的无量纲作用总和至多为 $C(E_r+\log(2n))$。此式也控制非负不减的 $B_r^e(n)$。}
+\end{lemma}
+\begin{proof}
+\bi{For $L_{s-1}\le R<L_s$ and $s<r$, at most $C2^{r-1-s}F(R)$ sites lie within longitudinal distance $2R$ of a cut. To count them, look at mixed-radix column digits. At level $i$ the cut is at least $L_i/4$ from either end of its $i$-block for $1\le i<r$, by the formula for $\zeta_i$. Digits $i\ge s+4$ are fixed at interior values throughout the band, so their transverse digits have just two choices. For $s<i\le s+3$, if an endpoint digit can be reached then $(\lfloor b_i/2\rfloor-1)L_{i-1}\le2R+1$, bounding $b_i$ absolutely. Thus these exceptional digits cost only a constant. There are boundedly many longitudinal columns of $s$-blocks in the band, including possible neighboring periods. In each such block one meets $O(1+R/L_{s-1})$ children. Indeed, if an end column is met the same digit inequality gives $b_s\le C(1+R/L_{s-1})$, and otherwise only the two outer rows contribute.}
+{对 $L_{s-1}\le R<L_s$、$s<r$，离切口纵向距离 $2R$ 内至多有 $C2^{r-1-s}F(R)$ 个点。按混合进制列数位计数。由 $\zeta_i$ 的公式，$1\le i<r$ 时切口到所在 $i$ 级块两端均至少 $L_i/4$。带中 $i\ge s+4$ 的数位固定在非端点，故各自的横向数位只有两种选择。对 $s<i\le s+3$，若能碰到端点数位，则 $(\lfloor b_i/2\rfloor-1)L_{i-1}\le2R+1$，倍率有绝对上界，故例外只需常数。带内纵向至多碰有界列 $s$ 级块，包括可能的相邻周期。每个这样的块内只碰 $O(1+R/L_{s-1})$ 个子块。若碰到端列，同样的数位不等式给出 $b_s\le C(1+R/L_{s-1})$，否则仅有外侧两排贡献。}
+
+\bi{The ball upper bound of \eqref{eq:tail} still holds on the strip, by counting within boundedly many columns for $R<a$, and by $C V R/a$ for $R\ge a$. For edges of length in $[R,2R)$ each inner endpoint contributes at most $C/F(R)$. Thus dyadic summation at $R<a$ costs at most $C\sum_{s<r}2^{r-1-s}(1+D_s)$. For $R\ge a$ there are at most $CV\min(n,R/a)$ possible inner endpoints and $F(R)\ge VR/a$. This gives the stated bound. Concatenating many segments proves the bound on $B$.}
+{条带仍满足式 \eqref{eq:tail} 的球上界，$R<a$ 时只需计有界列，$R\ge a$ 时用 $CVR/a$。对长度在 $[R,2R)$ 的边，每个内端点至多贡献 $C/F(R)$。故 $R<a$ 的二进求和至多为 $C\sum_{s<r}2^{r-1-s}(1+D_s)$。当 $R\ge a$ 时内端点数至多为 $CV\min(n,R/a)$，且 $F(R)\ge VR/a$。这给出所述上界。将许多等长段相接即得 $B$ 的界。}
+
+\bi{For disjoint finite sets $U,W$ their zero-field gain on joining is}
+{对不交有限集 $U,W$，零场拼合增益为}
+\begin{equation}\label{eq:gain}
+ P(U,W)=\log\frac{Z_{U\cup W}(0)}{Z_U(0)Z_W(0)}
+ =\int_0^1\sum_{x\in U,y\in W}\beta J(y-x)\av{\sigma_x\sigma_y}_t\dd t ,
+\end{equation}
+\bi{where $t$ multiplies just the cross interactions. GKS makes this gain nondecreasing under enlargement. Hence the increment in log partition function on appending the rightmost period is nondecreasing as the left segment grows. Its limit is the pressure per period, proving monotonicity of $B$. For kernels of period $\ell$ in period units, the same applies on multiples of $\ell$.}
+{其中 $t$ 仅乘跨集合的作用。由 GKS，扩大集合使增益不减。故加入最右周期的对数配分函数增量随左段扩张不减，其极限为每周期压强，得到 $B$ 的单调性。对于以 $\ell$ 个周期为重复单位的核，在 $\ell$ 的倍数上同理。}
+\end{proof}
+
+\begin{lemma}\label{le:record}
+\bi{There exist infinitely many layers with $D_r\to\infty$, $E_r\le e^{D_r/100}$ and a common dyadic length $N=2^k$ for the two directions, such that}
+{存在无穷多层，满足 $D_r\to\infty$、$E_r\le e^{D_r/100}$，且两个方向可共用二进长度 $N=2^k$ 使}
+\begin{equation}\label{eq:record}
+ b^{1/2}<N\le b^{3/4},\qquad
+ B_r^e(N)-B_r^e(2^{-j}N)\le C j\log2\quad(0\le j\le k).
+\end{equation}
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.64]
+\foreach \x in {0,...,8}{
+ \foreach \y in {0,8}{
+ \filldraw[fill=pine!10,draw=ink!60] (\x,\y) rectangle +(1,1);}}
+\foreach \y in {1,...,7}{\foreach \x in {0,8}{
+ \filldraw[fill=ink!7,draw=ink!60] (\x,\y) rectangle +(1,1);}}
+\foreach \y in {0,8}{
+ \fill[pine!32] (3.4,\y) rectangle +(1,1);
+ \fill[orange!35] (4.4,\y) rectangle +(1,1);
+ \draw[thick,pine] (3.4,\y) rectangle +(2,1);}
+\draw[very thick,ink,dashed] (4.4,-.5)--(4.4,9.5);
+\node[above] at (4.4,9.45) {$\zeta_r$};
+\node at (2.65,4.5) {$C_r$};
+\draw[->,ink] (9.5,7.6)--(11.3,6.4);
+\draw[->,ink] (9.5,1.4)--(11.3,2.6);
+\foreach \y in {1.8,5.4}{
+ \filldraw[fill=pine!32,draw=pine] (11.5,\y) rectangle +(2,1.6);
+ \filldraw[fill=orange!35,draw=pine] (13.5,\y) rectangle +(2,1.6);
+ \draw[very thick,dashed,ink] (13.5,\y-.3)--+(0,2.2);
+ \node at (12.5,\y+.8) {$U$};
+ \node at (14.5,\y+.8) {$W$};}
+\node at (13.5,4.4) {$2P_r^e(T_r)$};
+\end{tikzpicture}
+\caption{\bi{The two smaller joins inside one larger join, shown for $b_r=9$ and $T_r=1$. The common cut passes through a column. Contributions from the two rows can be retained separately in the interpolation.}
+{一个大切口内的两份小切口，图示 $b_r=9$、$T_r=1$。共同切口穿过一列，插值中可分别保留上下两排的贡献。}}\label{fig:cut}
+\end{figure}
+
+\begin{proof}
+\bi{Equation~\eqref{eq:gain} gives more than monotonicity. If $U$ contains disjoint $U_i$ and $W$ contains disjoint $W_i$, then $P(U,W)\ge\sum_i P(U_i,W_i)$. Indeed, keep only the matched cross terms in the sum, and at every fixed $t$ delete all interactions outside the separate pairs of sets. GKS decreases each retained two-point function. In particular $P_r^e(n)$ is nondecreasing in $n$ by centering the pair of segments at the same cut.}
+{式 \eqref{eq:gain} 还给出更强的性质。若 $U$ 含互不相交的 $U_i$，$W$ 含互不相交的 $W_i$，则 $P(U,W)\ge\sum_i P(U_i,W_i)$。只保留求和中的配对跨边，在每个固定 $t$ 下删去各配对集合内部以外的所有作用，GKS 使每个保留的两点函数不增。特别地，以同一切口为中心扩大左右两段，知 $P_r^e(n)$ 随 $n$ 不减。}
+
+\bi{Put $T_r=\max(1,\lfloor b_r/8\rfloor)$. In $\LL_{r+1}^e$ join two periods at $\zeta_r$. The interval $[\zeta_r-T_ra,\zeta_r+T_ra)$ lies inside the column of width $L_r$, since both margins are at least $T_ra$ by the digit formula, including $b_r=3$. Its two outer rows give disjoint joins of $T_r$ periods on each side in $\LL_r^e$, since $\zeta_r\bmod a=\zeta_{r-1}$. Figure~\ref{fig:cut} shows the embedding. Thus}
+{置 $T_r=\max(1,\lfloor b_r/8\rfloor)$。在 $\LL_{r+1}^e$ 中以 $\zeta_r$ 拼合两个周期。区间 $[\zeta_r-T_ra,\zeta_r+T_ra)$ 完全落在宽 $L_r$ 的一列内，因为数位公式给出两侧余量均至少 $T_ra$，包括 $b_r=3$。上下外排各提供 $\LL_r^e$ 中两侧均有 $T_r$ 周期的拼合，两者不交且 $\zeta_r\bmod a=\zeta_{r-1}$。嵌入见图 \ref{fig:cut}。于是}
+\[
+ P_{r+1}^e(1)\ge 2P_r^e(T_r).
+\]
+\bi{With $\Delta_r=\sum_e[P_r^e(T_r)-P_r^e(1)]$, telescoping gives}
+{令 $\Delta_r=\sum_e[P_r^e(T_r)-P_r^e(1)]$，望远镜求和给出}
+\[
+ 0\le\sum_{r\le R}2^{-r}\Delta_r
+ \le 2^{-R-1}\sum_e P_{R+1}^e(1)\le C(1+S_R).
+\]
+\bi{Removing layers with $D_r\le r^2$ loses a bounded part of $S_R$. Those with $E_r>e^{D_r/100}$ cost at most $100\sum_{r\le R}2^{-r}(r\log2+\log(1+S_R))=o(S_R)$. Since $S_R\to\infty$, infinitely many remaining layers have $\Delta_r\le C'D_r$.}
+{去掉 $D_r\le r^2$ 的层只损失 $S_R$ 中有界的部分。满足 $E_r>e^{D_r/100}$ 的层至多损失 $100\sum_{r\le R}2^{-r}(r\log2+\log(1+S_R))=o(S_R)$。由 $S_R\to\infty$，余下无穷多个层满足 $\Delta_r\le C'D_r$。}
+
+\bi{By \eqref{eq:B} and $B_r^e(n)/n\to0$ at fixed $r$,}
+{由式 \eqref{eq:B} 和固定 $r$ 下的 $B_r^e(n)/n\to0$，}
+\[
+ B_r^e(n)=\sum_{j\ge0}2^{-j-1}P_r^e(2^j n).
+\]
+\bi{Take $N_0=\lfloor b^{3/4}\rfloor$. For $2^jN_0\le T_r$, the difference $P_r^e(2^jN_0)-P_r^e(2^j)$ is at most $\Delta_r$. The remaining terms in the sum for $B_r^e(N_0)-B_r^e(1)$ cost at most $C(N_0/T_r)(E_r+D_r+1)=o(1)$ by Lemma~\ref{le:cost}. Consequently the sum of the two boundary increments is at most $C''D_r$. Minimize $\sum_e B_r^e(2^k)-c k\log2$ over $0\le k\le\lfloor\log_2 N_0\rfloor$ with $c>4(C''+1)$. The last candidate beats all lengths $\le b^{1/2}$. At a minimum the record bound holds for the sum and hence for each nonnegative increment separately.}
+{取 $N_0=\lfloor b^{3/4}\rfloor$。若 $2^jN_0\le T_r$，差 $P_r^e(2^jN_0)-P_r^e(2^j)$ 至多为 $\Delta_r$。由引理 \ref{le:cost}，$B_r^e(N_0)-B_r^e(1)$ 求和的尾部至多为 $C(N_0/T_r)(E_r+D_r+1)=o(1)$。两方向的边界增量之和因而至多为 $C''D_r$。取 $c>4(C''+1)$，在 $0\le k\le\lfloor\log_2 N_0\rfloor$ 内最小化 $\sum_e B_r^e(2^k)-c k\log2$。最后一个候选优于全部长度 $\le b^{1/2}$ 的候选。最小点给出增量之和的记录界，单个非负增量也满足此界。}
+\end{proof}
+
+\begin{remark}
+\bi{The absolute cost alone would leave a factor $E_r/D_r$ in \eqref{eq:record}. In the two examples following Theorem~\ref{th:main} this factor grows respectively as $r/2$ and $(r\log r)/2$. The comparison above subtracts the cost already present at the start of the layer.}
+{只用绝对代价会在式 \eqref{eq:record} 中留下因子 $E_r/D_r$。定理 \ref{th:main} 后的两个例子中，该比值分别渐近于 $r/2$ 和 $(r\log r)/2$。上面的比较扣除了在本层起点已经存在的代价。}
+\end{remark}

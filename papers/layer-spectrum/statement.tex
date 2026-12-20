@@ -1,0 +1,60 @@
+\section{\bi{Boundary observables}{边界附近的观测量}}
+\bi{Consider zero field on the square lattice with weight $\exp(K\sigma_v\sigma_w)$ per nearest-neighbor edge and $K=\log(1+\sqrt2)/2$. We work with free boundary conditions. In the half-plane $\Z\times\{1,2,\ldots\}$ use the free limit. For a fixed $J$ and $q\in\R^J$ write}
+{取正方晶格零外场模型，每条最近邻边的权为 $\exp(K\sigma_v\sigma_w)$，其中 $K=\log(1+\sqrt2)/2$，边界自由。半平面 $\Z\times\{1,2,\ldots\}$ 取自由极限。固定 $J$，对 $q\in\R^J$ 记}
+\[
+ X_q(x)=\sum_{j=1}^J q_j\sigma_{x,j},\quad
+ g_{ij}(r)=\langle\sigma_{0,i}\sigma_{r,j}\rangle,\quad
+ G_q(r)=\langle X_q(0)X_q(r)\rangle,\qquad C_0=\frac{1+\sqrt2}{\pi}.
+\]
+\bi{Free infinite-volume correlations used here exist by the Griffiths inequalities \cite{Gr}. All one-spin means are zero.}
+{这里用到的自由极限关联由 Griffiths 不等式 \cite{Gr} 保证存在。每个自旋的期望均为零。}
+
+\begin{theorem}\label{th:rates}
+\bi{There are positive numbers $b_j$, $b_1=1$, such that for fixed layers}
+{存在正数 $b_j$，其中 $b_1=1$，使固定层之间有}
+\begin{equation}\label{eq:rankone}
+ g_{ij}(r)=C_0 b_i b_j/r+O_{i,j}(r^{-3}).
+\end{equation}
+\bi{For each $q\ne0$ there is a positive coefficient $A(q)$ and an integer $0\le n(q)\le J-1$ with}
+{对每个 $q\ne0$，存在正系数 $A(q)$ 及整数 $0\le n(q)\le J-1$ 使}
+\[
+ G_q(r)=A(q)r^{-1-4n(q)}\big(1+O_q(r^{-2})\big).
+\]
+\bi{Here $n(q)=0$ exactly when $q^\top b\ne0$. Section~\ref{sec:rates} gives formulas for all coefficients. There are combinations with $n(q)=1$ on the first two layers and $n(q)=2$ on the first three.}
+{其中 $n(q)=0$ 当且仅当 $q^\top b\ne0$。第 \ref{sec:rates} 节给出全部系数的公式。在前两层可以取到 $n(q)=1$，在前三层可以取到 $n(q)=2$。}
+\end{theorem}
+
+\bi{For the finite measurement take the square with columns $1-L,\ldots,L$ and rows $1,\ldots,2L$. Its reflected matrix and the corresponding half-plane matrix are}
+{有限体测量取列号为 $1-L,\ldots,L$、行号为 $1,\ldots,2L$ 的正方形。镜像矩阵及其半平面版本为}
+\[
+ (M_L)_{ia,jb}=\langle\sigma_{1-a,i}\sigma_{b,j}\rangle_{\rm square},\qquad
+ (M_\infty)_{ia,jb}=g_{ij}(a+b-1).
+\]
+\bi{Layer indices run from $1$ to $J$ and distances $a,b$ from $1$ to $L$ or to infinity. Extend finite matrices by zeros. In layer space put $b=(b_1,\ldots,b_J)^\top$ and let $\Pi$ denote the orthogonal projection onto $b^\perp$, extended by the identity in the distance coordinate.}
+{层指标从 $1$ 到 $J$，距离指标 $a,b$ 从 $1$ 到 $L$ 或到无穷。有限矩阵以零补齐。层空间中记 $b=(b_1,\ldots,b_J)^\top$，用 $\Pi$ 表示向 $b^\perp$ 的正交投影，在距离坐标上作用为恒等。}
+
+\begin{theorem}\label{th:spec}
+\bi{Both matrices are positive semidefinite and uniformly bounded for fixed $J$. Write $B=(1+\sqrt2)\|b\|^2$. For every $\tau>0$ the singular values obey}
+{两个矩阵均半正定，固定 $J$ 时范数一致有界。令 $B=(1+\sqrt2)\|b\|^2$，则对任意 $\tau>0$，奇异值满足}
+\[
+ \lim_{L\to\infty}\frac{\#\{n:s_n(M_L)>\tau\}}{\log L}=
+ \begin{cases}\pi^{-2}\arcosh(B/\tau),&0<\tau<B,\\0,&\tau\ge B.\end{cases}
+\]
+\bi{Moreover, $\tr M_L=(C_0/2)\|b\|^2\log L+O(1)$ and
+$\tr M_L^2=C_0^2\|b\|^4\log L+O(1)$. The compression $\Pi M_\infty\Pi$ is trace class and}
+{此外，$\tr M_L=(C_0/2)\|b\|^2\log L+O(1)$，
+$\tr M_L^2=C_0^2\|b\|^4\log L+O(1)$。压缩算子 $\Pi M_\infty\Pi$ 属于迹类，且}
+\[
+ \lim_{L\to\infty}\|\Pi(M_L-M_\infty)\Pi\|_1=0 .
+\]
+\end{theorem}
+
+\bi{The projection acts at each distance separately. Keeping the number of sampled layers fixed is essential to our estimates. The trace norm conclusion controls the sum of the compressed eigenvalues, including the effect of the far ends of the square.}
+{上述投影在每个距离上分别进行。所有估计都固定取样层数。迹范数结论控制压缩后的本征值总和，包含方格远端的影响。}
+
+\subsection{\bi{Relation to previous work}{与前作的关系}}
+\bi{Bariev \cite[Sec.~4, Eqs.~(12)--(14) and the subsequent asymptotics]{Bar} computed semi-infinite spin correlations and studied the scaling limit with temperature approaching criticality and lattice distances growing. His near-boundary analysis already contains the depth power $3/8$. The boundary-operator expansions of Burkhardt and Eisenriegler \cite[Sec.~III]{BE} address the critical continuum problem. We first keep each depth fixed in lattice units and send the separation to infinity. This gives individual lattice amplitudes, which determine exactly which linear combinations cancel. Section~\ref{sec:depth} then takes a second limit in depth and relates the resulting amplitude to that in the full plane.}
+{Bariev \cite[第 4 节，式 (12)--(14) 及其后的渐近式]{Bar} 计算了半无限模型的自旋关联，并研究温度趋于临界且晶格距离增大时的标度极限。他对边界附近的分析中已出现深度的 $3/8$ 次幂。Burkhardt 与 Eisenriegler \cite[第 III 节]{BE} 的边界算符展开处理临界连续问题。这里先以晶格间距为单位固定各层深度，令水平间距趋于无穷。这样得到每一层的晶格振幅，从而精确判别哪些线性组合能消去首项。第 \ref{sec:depth} 节再对深度取第二次极限，将所得振幅与全平面的振幅联系起来。}
+
+\bi{The fermionic transfer method is classical \cite{Kaufman,Hucht}. The finite-square counting law uses the Hilbert matrix asymptotics of Widom in the normalization recorded by Fedele \cite[eqs.~(1.8)--(1.10)]{Fedele}. Earlier project notes on reflected correlations obtained the logarithmic count by estimating a Hilbert--Schmidt error. Here we derive the lattice form factors, classify the cancellations for arbitrary layer weights and control the trace after projection. We include the transfer and finite-volume arguments.}
+{费米子转移方法已有悠久历史 \cite{Kaufman,Hucht}。有限方格计数律使用 Widom 关于 Hilbert 矩阵的渐近式，归一化见 Fedele \cite[式 (1.8)--(1.10)]{Fedele}。本项目早期的镜像关联笔记通过估计 Hilbert--Schmidt 误差得到对数计数。这里推导晶格形状因子，分类任意层权重的抵消，并控制投影后的迹。下文给出所需的转移和有限体论证。}

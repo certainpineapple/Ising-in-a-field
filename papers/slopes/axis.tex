@@ -1,0 +1,45 @@
+\section{\bi{The vanishing first correction on the axis}{轴向首项消失时的修正}}\label{sec:axis}
+
+\begin{proposition}\label{prop:axis}
+\bi{Write $\mu=\xi(e_1)$. At $Y=2/3$,}
+{记 $\mu=\xi(e_1)$。当 $Y=2/3$ 时，}
+\begin{equation}\label{eq:axis}
+ \mu=-\log(\alpha X)+\tfrac49 X^2+O(X^3).
+\end{equation}
+\bi{Consequently $Y_{\sa}=2/3-2X/9+O(X^2)$. The nearby value of $Y$ where $\mu=-\log(\alpha X)$ is instead $2/3-X/9+O(X^2)$.}
+{因此 $Y_{\sa}=2/3-2X/9+O(X^2)$。而使 $\mu=-\log(\alpha X)$ 的邻近耦合值为 $2/3-X/9+O(X^2)$。}
+\end{proposition}
+\begin{proof}
+\bi{At $Y=2/3$ we have $f=1/2$ and $z=4X/9$. We need two more entries,}
+{在 $Y=2/3$ 时有 $f=1/2$ 和 $z=4X/9$。还需要两项系数，}
+\[
+ [z^2]D_0=3,\qquad [z^3]D_{e_1}=-1/8.
+\]
+\bi{Use a square torus of side seven. A connected support on at most four sites lifts uniquely after fixing the origin since no cycle of length at most four can wind, and no extra bond can arise on projection. Lemma~\ref{lem:local} and the same locality for $J$ therefore justify this calculation. For $i=0,j=e_1$ let $P,O,Q$ be the partition sums with no restriction, with $i$ occupied, and with both $i,j$ occupied. Then}
+{用边长七的正方环面计算。至多含四点的连通支撑固定原点后唯一提升，因为长度不超过四的回路不能绕行，投影时也不会额外产生键。由引理 \ref{lem:local} 以及 $J$ 的同样局部性可知此计算适用。对 $i=0,j=e_1$，令 $P,O,Q$ 分别表示不加限制、要求 $i$ 占据及要求 $i,j$ 同时占据的配分和。有}
+\begin{align*}
+ P&=1+49z+1225z^2+O(z^3),\\
+ O&=z+50z^2+\tfrac{2547}2z^3+O(z^4),\\
+ Q&=\tfrac32 z^2+75z^3+\tfrac{3819}2z^4+O(z^5).
+\end{align*}
+\bi{For $P$ there are 98 bonds and for $O$ four incident bonds. For the third coefficient of $O$, among $\binom{48}2$ triples the total number of internal bonds is $4\cdot47+94$ and the total number of two-bond paths is $6+4\cdot3$. Weight these counts by $1,1/2,1/4$. For $Q$, remove the endpoints after extracting $3z^2/2$. Six of the remaining sites have weight $3/2$ and 41 have weight one. Their weights sum to 50 and their squares sum to $109/2$. Of the 91 remaining edges, two join two of the six weighted sites and each weighted site has degree three. Thus the coefficient for two additional sites is}
+{$P$ 中共有 98 条键，$O$ 中有四条接触键。为求 $O$ 的三次项，在 $\binom{48}2$ 个三点集中，内部键的总数为 $4\cdot47+94$，两键路的总数为 $6+4\cdot3$。上述三种计数分别乘 $1,1/2,1/4$。对 $Q$ 提出 $3z^2/2$ 后移除两端点。余下有六个点权为 $3/2$，41 个点权为一。权重和为 50，平方和为 $109/2$。剩余 91 条键中有两条连接两个加权点，每个加权点的度数为三。因此新增两点的系数为}
+\[
+ \frac{50^2-109/2}{2}+\frac12
+ \left(91+\frac{6\cdot3}2+\frac24\right)=1273.
+\]
+\bi{Write $J=I+\sum_{m\ge1}z^m J_m$. From $J_{ii}=1-O/P$ and $J_{ij}=Q/O-O/P$ we find $J_1=-I+\tfrac12 A_0$, with $A_0$ the adjacency matrix, and $(J_3)_{ij}=-1/4$. The entries of $J_2$ at $0,e_1,2e_1,e_1+e_2$ are $-1,-1,1/4,1/2$ respectively, using \eqref{eq:q} for the last two. Thus}
+{写 $J=I+\sum_{m\ge1}z^m J_m$。由 $J_{ii}=1-O/P$ 及 $J_{ij}=Q/O-O/P$ 得 $J_1=-I+\tfrac12 A_0$，其中 $A_0$ 是邻接矩阵，且 $(J_3)_{ij}=-1/4$。$J_2$ 在 $0,e_1,2e_1,e_1+e_2$ 的矩阵元依次为 $-1,-1,1/4,1/2$，末两项用到 \eqref{eq:q}。故}
+\[
+ (J_1^2-J_2)_{ii}=3,\qquad
+ (-J_3+2J_1J_2-J_1^3)_{ij}=\tfrac14+2\cdot\tfrac98-\tfrac{21}8=-\tfrac18 .
+\]
+\bi{On the axis $h=0$, $a=z$ and $U=z\cosh\mu$. At distance $r\ge2$ a purely axial displacement requires one of the two paths to have length at least $r+2$, raising the order in Lemma~\ref{lem:local} to $2r+1$. Other displacements with $r\ge3$ gain at least one order since the exponential factor costs at most $O(C^r X^{1-r})$. The normally convergent remainder after keeping the unit bonds and diagonals is therefore $O(z^3)$. The root equation becomes}
+{在格轴上 $h=0$、$a=z$ 且 $U=z\cosh\mu$。距离 $r\ge2$ 的纯轴向位移要求两条路中至少一条长度达到 $r+2$，故引理 \ref{lem:local} 的起阶提高至 $2r+1$。其余距离 $r\ge3$ 的位移由于指数因子至多为 $O(C^r X^{1-r})$，至少也多得一阶。因此保留单位键和单位方格对角位移后，正规收敛余项为 $O(z^3)$。根方程化为}
+\[
+ 0=D_0+2D_{e_1}+2(U/z)(D_{e_1}+2D_{e_1+e_2})+O(z^3)
+  =1+3z^2-U(1+z^2/2)+O(z^3).
+\]
+\bi{Hence $U=1+5z^2/2+O(z^3)$ and $\mu=\log(2/z)+9z^2/4+O(z^3)$. In a neighborhood of this coupling, $\mu+\log(\alpha X)=\log((R+T)/2)$ at $V=a$ is analytic. Its coefficient of $X$ is $-(c+2\alpha)$ with derivative four in $Y$ at $2/3$. Equation \eqref{eq:axis} thus gives the mass crossing by division by $X$ and the implicit function theorem. Applying the same argument to the $X$ derivative gives the slope crossing.}
+{故 $U=1+5z^2/2+O(z^3)$，且 $\mu=\log(2/z)+9z^2/4+O(z^3)$。在这一耦合附近，$V=a$ 处的 $\mu+\log(\alpha X)=\log((R+T)/2)$ 解析。其一次项系数为 $-(c+2\alpha)$，在 $Y=2/3$ 处对 $Y$ 的导数为四。因此 \eqref{eq:axis} 除以 $X$ 后用隐函数定理得到质量相等的位置。对关于 $X$ 的导数用同一论证即得场导数相等的位置。}
+\end{proof}

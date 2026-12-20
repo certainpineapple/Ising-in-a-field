@@ -1,0 +1,66 @@
+\section{\bi{Pairings and an integrable cycle}{配对与环积分}}
+\bi{The full-plane asymptotics of Dubédat \cite[Theorem 4]{Dub} give, uniformly,}
+{由 Dubédat 的全平面渐近式 \cite[定理 4]{Dub} 一致地有}
+\[
+ K_a(x,y)=a^{-p}\E(\sigma_{\pi_a x}\sigma_{\pi_a y})
+ \asymp (|x-y|+a)^{-p},\qquad
+ K_a(x,y)\longrightarrow g(x,y)=c_\sigma |x-y|^{-p}\quad(x\ne y).
+\]
+\bi{The comparison for bounded lattice distances uses strict positivity. Integrating in $y$ gives the estimate for $V_a$ in \eqref{eq:rate}, even with $x$ fixed. For the lower bound sum over annuli with a fixed large ratio so each has mass comparable to the outer radius to the power $s$. For $s>p$ the row integrals stay bounded.}
+{对有界格距的比较用关联的严格正性。对 $y$ 积分即得式 \eqref{eq:rate} 的 $V_a$ 估计，固定 $x$ 亦成立。下界按足够大的固定倍率分环求和，使每个环的质量与其外半径的 $s$ 次幂同阶。当 $s>p$ 时行积分有界。}
+
+\subsection{\bi{Wick comparison}{Wick 比较}}
+\bi{Put $Q=K_a/V_a$ and let $T$ have kernel $\sqrt{Q(x,y)}$ in $L^2(\mu)$, using the pointwise square root. For a pairing $\pi$ of $2m$ indices put $Q_\pi=\prod_{ij\in\pi}Q(x_i,x_j)$. Let $S_{2m}$ be the spin correlation with each spin multiplied by $a^{-p/2}/\sqrt{V_a}$. Then}
+{置 $Q=K_a/V_a$，定义 $L^2(\mu)$ 中的算符 $T$，其核为逐点平方根 $\sqrt{Q(x,y)}$。对 $2m$ 个指标的配对 $\pi$ 置 $Q_\pi=\prod_{ij\in\pi}Q(x_i,x_j)$。记每个自旋均乘 $a^{-p/2}/\sqrt{V_a}$ 后的自旋关联为 $S_{2m}$。则}
+\begin{equation}\label{eq:wick}
+ \max_\pi Q_\pi\le S_{2m}\le\sum_\pi Q_\pi,\qquad
+ 0\le\sum_\pi Q_\pi-S_{2m}\le\sum_{\pi<\pi'}\sqrt{Q_\pi Q_{\pi'}}.
+\end{equation}
+\bi{The first inequality is Griffiths' product inequality. For the upper bound expand the finite free Ising correlations in integer currents, weighting edge $e$ by $K_c^{n_e}/n_e!$ and prescribing odd degrees at the insertions. Add an independent sourceless current. In the union the first source must connect to another one. For each possible partner switch the path between the two colors. At fixed total multiplicities the labeled copies of the edges have equal coloring weights. Flipping a path bijects the two source prescriptions on the connection event, giving the two-point function times the remaining correlation as an upper bound. Induct, pair any repetitions first, and take the free limit. The second inequality follows by comparing each remaining summand with the maximum.}
+{第一个不等式是 Griffiths 乘积不等式。为证上界，将有限自由边界的关联展开为整数流，每条边 $e$ 权为 $K_c^{n_e}/n_e!$，插入点取奇度。再加入一条独立无源流。并图中首个源点必与另一源点连通。对每个可能的配对点，在两色之间交换相连路径。固定总重数时，给各边副本编号后的着色等权。翻转路径使两种源指定在连通事件上双射，由此以两点函数乘其余关联作上界。归纳时先配掉重合点，最后取自由极限。第二个不等式只需将其余各项与最大项比较。}
+
+\bi{Two different pairings form doubled edges and even cycles. Doubled edges integrate to one and a longer cycle of length $2l$ integrates to $\tr T^{2l}\le\tr T^4\le1$ by symmetry and $\tr T^2=1$. Thus for bounded tests $f_i$, the error in replacing a mixed moment by the Gaussian moment with the same covariance is at most}
+{两个不同的配对叠加成重边和偶环。重边积分为一，长为 $2l\ge4$ 的环积分为 $\tr T^{2l}\le\tr T^4\le1$，用到了对称性与 $\tr T^2=1$。故对有界测试函数 $f_i$，混合矩与同协方差高斯矩的差的绝对值至多为}
+\begin{equation}\label{eq:mixed}
+ \binom{(2m-1)!!}{2}\tr T^4\prod_{i=1}^{2m}\|f_i\|_\infty .
+\end{equation}
+\bi{Odd moments vanish. The comparison allows tests varying with $a$.}
+{奇数阶矩为零。这个比较允许测试函数随 $a$ 变化。}
+
+\subsection{\bi{The fourth-order deficit}{四阶缺口}}
+\bi{Bin the four distances on a cycle, each increased by $a$, in dyadic intervals with ordered scales $r_1\le r_2\le r_3\le r_4$. The triangle inequality gives $r_4\asymp r_3$. Delete the longest edge and integrate along the tree to bound its mass by $C(r_1r_2r_3)^s$. With the diameter absorbed in constants this gives}
+{将四环的各边距离加 $a$，按二进区间分组，排序后尺度为 $r_1\le r_2\le r_3\le r_4$。三角不等式给出 $r_4\asymp r_3$。去掉最长边再沿树积分，点组的质量至多为 $C(r_1r_2r_3)^s$。把直径吸收进常数得到}
+\begin{align*}
+ V_a^2\tr T^4
+ &\le C\sum_{r\gtrsim a}r^{s-p}
+ \left(\sum_{a\lesssim l\le r}l^{s-p/2}\right)^2\\
+ &\le C'\begin{cases}
+ a^{3s-2p}&3s<2p,\\
+ \Lp&3s=2p,\\
+ 1&3s>2p.
+ \end{cases}
+\end{align*}
+\bi{Both sums are dyadic and bounded above in scale. When $s=p/2$ the inner logarithm is absorbed by the outer geometric decay. This proves the upper estimate for $\Err_a$.}
+{两层求和都取二进尺度，最大尺度有界。$s=p/2$ 时内层对数由外层几何衰减吸收。至此得 $\Err_a$ 上界。}
+
+\bi{For four distinct points put $A=|x_1-x_2||x_3-x_4|$ and define $B,C$ by the other pairings. The four-spin limit in \cite[Theorem 4]{Dub} with no disorder insertions is}
+{对四个互异点置 $A=|x_1-x_2||x_3-x_4|$，以另两种配对定义 $B,C$。文献 \cite[定理 4]{Dub} 中仅插入四个自旋时的极限为}
+\[
+ g_4=c_\sigma^2\left(\frac{A+B+C}{2\sqrt{ABC}}\right)^{1/2}.
+\]
+\bi{Indeed the neutral sign sum has three terms up to overall sign. To fix the constant take two unit pairs separated by $D$, pass first to the scaling limit and then send $D$ to infinity in \eqref{eq:wick}. For $A\le B\le C$ Ptolemy's inequality gives $C\le A+B$, so $g_4^2/c_\sigma^4\le A^{-1/2}+B^{-1/2}$. Consequently}
+{中性符号和在整体变号后只剩三项。为固定常数，取相距 $D$ 的两个单位点对，在式 \eqref{eq:wick} 中先取标度极限，再令 $D$ 趋无穷。若 $A\le B\le C$，由 Ptolemy 不等式 $C\le A+B$ 知 $g_4^2/c_\sigma^4\le A^{-1/2}+B^{-1/2}$。于是}
+\[
+ W=c_\sigma^2(A^{-p}+B^{-p}+C^{-p})-g_4>0 .
+\]
+\bi{For $Ma\le r\le 1$ select three further points in $B(x_1,r)$ outside balls of radius $\delta r$ about the preceding points. For sufficiently small fixed $\delta$ this costs a factor at least $cr^{3s}$ in mass. All distances are comparable. Compactness of the rescaled configurations and the comparable-distance limit give a deficit at least $c r^{-2p}$ before division by $V_a^2$, for large fixed $M$. Choose radii with ratio greater than $2/\delta$ to make the groups disjoint. Summing proves the lower estimate in \eqref{eq:rate}.}
+{对 $Ma\le r\le 1$，在 $B(x_1,r)$ 中依次选三个点，每次剔除已选点的 $\delta r$ 邻域。固定充分小的 $\delta$，所得点组的质量至少为 $cr^{3s}$。所有距离相当。由重标度后构型的紧性及可比距离下的极限，固定充分大的 $M$ 时，除以 $V_a^2$ 前缺口至少为 $c r^{-2p}$。按大于 $2/\delta$ 的倍率选择半径使各组互斥。求和即得式 \eqref{eq:rate} 的下界。}
+
+\begin{corollary}\label{cor:const}
+\bi{For $s>1/6$ the coefficient has the limit $V_a^2\Err_a\to\int W\dd\mu^{\otimes4}\in(0,\infty)$. For $s>p$, $X_a(1)$ converges in law to a non-Gaussian variable.}
+{当 $s>1/6$ 时，系数满足 $V_a^2\Err_a\to\int W\dd\mu^{\otimes4}\in(0,\infty)$。当 $s>p$ 时，$X_a(1)$ 依分布趋于非高斯变量。}
+\end{corollary}
+\begin{proof}
+\bi{The unregularized cycle majorant in \eqref{eq:wick} is integrable by the same summation down to zero. Apply dominated convergence. For $s>p$ all pairing products without the cutoff are integrable too. The full-plane limits at fixed distinct points give moment convergence at every order, and Gaussian moment bounds ensure determinacy. The fourth deficit is strictly positive.}
+{由同样的求和延伸到零尺度，式 \eqref{eq:wick} 的无截断环控制函数可积。应用控制收敛。$s>p$ 时所有未截断的配对乘积也可积。固定互异点的全平面极限给出逐阶矩收敛，高斯矩上界保证矩确定性。四阶缺口严格为正。}
+\end{proof}

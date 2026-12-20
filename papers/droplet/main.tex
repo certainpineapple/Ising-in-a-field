@@ -1,0 +1,322 @@
+\newcommand{\shortTitle}{\bi{Zeros at the Wulff transition}{Wulff 过渡处的零点}}
+\input{preamble}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\heq}{H_{\rm eq}}
+\newcommand{\hc}{H_\chi}
+\newcommand{\KM}{{\LatinNames Koteck\'y--Medve\v d}}
+\title{\bi{Complex zeros at the Wulff transition\\of an Ising square with plus boundary}
+{正边界 Ising 方格在 Wulff 过渡处的复零点}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{For every fixed temperature below criticality we locate field zeros of a square with plus boundary near the susceptibility peak, using the real-field estimates of \KM. The peak is displaced by order $L^{-1}$, while the zero spacing is of order $L^{-2}$. We give a correction in terms of the fourth and fifth moments at the peak, uniformly for a growing set of indices. Among the zeros, the first conjugate pair has the smallest distance to the real axis. For every diverging number of spacings $r=o(L)$ we obtain a quantitative count in disks and a limiting line density. A separate comparison with the pure phase bounds the distance from the origin to the nearest zero relative to a real equal-weight field.}
+{对临界温度以下任意固定温度，本文用 \KM\ 的实场估计定位正边界方格在磁化率峰附近的外场零点。峰的位移为 $L^{-1}$ 阶，零点间距为 $L^{-2}$ 阶。我们以峰处四阶和五阶矩给出修正，对随尺寸增长的一段序号一致成立。第一对共轭零点到实轴的距离最小。对任意趋于无穷且满足 $r=o(L)$ 的间距数目，得到圆盘内的定量计数与极限线密度。另经与纯相的比较，以实轴上的等权场为基准估计原点到最近零点的距离。}
+\end{abstract}
+
+\section{\bi{Three scales and two distances}{三个尺度与两种距离}}
+\bi{Let $\Lambda=\{1,\ldots,L\}^2$ with spins $\sigma_i=\pm1$ and exterior spins fixed to $+1$. For $K>K_c=\log(1+\sqrt2)/2$ and dimensionless field $H$, write}
+{令 $\Lambda=\{1,\ldots,L\}^2$，自旋 $\sigma_i=\pm1$，外部自旋固定为 $+1$。取 $K>K_c=\log(1+\sqrt2)/2$，无量纲外场为 $H$，记}
+\[
+ Z_L(H)=\sum_{\sigma_\Lambda}
+ \exp\left(K\sum_{\langle i,j\rangle}\sigma_i\sigma_j+HS\right),
+ \qquad S=\sum_{i\in\Lambda}\sigma_i,\quad T=S/L^2 .
+\]
+\bi{The first sum inside the exponential includes each nearest-neighbour edge meeting $\Lambda$ once. Write $\E_H$ for real-field expectation and $m_*>0$ for the spontaneous plus magnetization. A negative field of order $1/L$ can make the bulk gain of a macroscopic minus droplet comparable to its interfacial cost. The two competing magnetizations at this transition will be denoted by $u_-<u_+=m_*$, and we put}
+{指数中的第一项对至少有一端在 $\Lambda$ 内的最近邻边各计一次。实场期望记为 $\E_H$，正相自发磁化记为 $m_*>0$。负场达到 $1/L$ 阶时，宏观负相液滴带来的体积收益可与界面代价相当。将过渡处竞争的两个磁化记为 $u_-<u_+=m_*$，置}
+\[
+ m=(u_++u_-)/2,\qquad a=(u_+-u_-)/2,\qquad J=2a .
+\]
+\bi{The precise constants and real-field inputs are in Section~\ref{sec:real}. Let $\hc=\hc(L)$ be the real maximum point of $\Var_H T$ in the transition window. Fix $0<d<1/4$, put $\delta=L^{-d}$ and define}
+{具体常数和实场输入见第~\ref{sec:real} 节。以 $\hc=\hc(L)$ 表示过渡窗口内 $\Var_H T$ 的实轴最大点。固定 $0<d<1/4$，写 $\delta=L^{-d}$，定义}
+\begin{align*}
+ \mu_L&=\E_{\hc}T,\qquad \sigma_L^2=\Var_{\hc}T,\qquad X=(T-\mu_L)/\sigma_L,\\
+ B_L&=(\E_{\hc}X^4-1)/4,\qquad D_L=\E_{\hc}X^5/4,\qquad
+ w_j=\ii\pi(j+\tfrac12),\quad j\in\Z .
+\end{align*}
+\bi{Then $\hc=(-b_*+O(\delta))/L$ for $b_*>0$, $\mu_L=m+O(\delta)$ and $\sigma_L=a+O(\delta)$. Our local origin is the actual peak, since the error bound on its leading approximation is larger than the zero spacing.}
+{此时 $\hc=(-b_*+O(\delta))/L$，其中 $b_*>0$，且 $\mu_L=m+O(\delta)$、$\sigma_L=a+O(\delta)$。局部原点选用实际峰位，因为其首项近似的误差界大于零点间距。}
+
+\begin{theorem}\label{th:local}
+\bi{Use the coordinate $z=\sigma_L L^2(H-\hc)$. Then $B_L,|D_L|=O(\delta^2)$. For some $c>0$, each $|w_j|\le c/\delta$ has exactly one zero $z_j$ in $|z-w_j|<1/4$, simple, and uniformly}
+{采用坐标 $z=\sigma_L L^2(H-\hc)$。有 $B_L,|D_L|=O(\delta^2)$。存在 $c>0$，对每个满足 $|w_j|\le c/\delta$ 的序号，在 $|z-w_j|<1/4$ 内恰有一个单零 $z_j$，且一致地有}
+\begin{equation}\label{eq:local}
+ z_j=w_j+\tfrac12\big[B_Lw_j-D_L(w_j^2+3)\big]
+             +O\big(\delta^3(1+|w_j|)^3\big).
+\end{equation}
+\bi{For each fixed $A>0$, reducing $c$ if needed, these account for every zero with $|L\Re H+b_*|\le A$ and $|\Im z|\le c/(2\delta)$. For all large $L$ the two zeros with $j=0,-1$ alone are closest to the real axis, without any restriction on $\Re H$.}
+{对固定 $A>0$，必要时减小 $c$，上述零点包含 $|L\Re H+b_*|\le A$ 且 $|\Im z|\le c/(2\delta)$ 内的全部零点。当 $L$ 充分大时，即使不限制 $\Re H$，离实轴最近的也只有 $j=0,-1$ 的两个零点。}
+\end{theorem}
+
+\begin{theorem}\label{th:meso}
+\bi{Take $r=r_L\to\infty$ with $r/L\to0$, and put $\epsilon=r^{-1}+\delta+r/L$. Count zeros with multiplicities. Then}
+{取 $r=r_L\to\infty$ 且 $r/L\to0$，令 $\epsilon=r^{-1}+\delta+r/L$。按重数计零，则}
+\begin{equation}\label{eq:meso}
+ \nu_L=\frac1r\sum_{Z_L(H)=0}\delta_{L^2(H-\hc)/r}
+ \ \longrightarrow\ \frac J{2\pi}\delta_0(\dd x)\dd y,\qquad x+\ii y\in\C ,
+\end{equation}
+\bi{vaguely, with error $O_\varphi(\epsilon)$ on compactly supported $C^2$ tests. On any fixed compact set $Q$, $\int_Q |x|\dd\nu_L=O_Q(\epsilon)$. In particular}
+{这里为模糊收敛，对紧支 $C^2$ 测试函数误差为 $O_\varphi(\epsilon)$。在任一固定紧集 $Q$ 上有 $\int_Q |x|\dd\nu_L=O_Q(\epsilon)$。特别地，}
+\begin{equation}\label{eq:disc}
+ \#\{H:Z_L(H)=0,\ |H-\hc|\le r/L^2\}=\frac J\pi r+O(r\sqrt\epsilon).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{th:origin}
+\bi{Fix a sufficiently small constant $\eta>0$. Let $\heq$ be the unique real field at which $\mathcal A=\{T\ge\E_0 T-\eta\}$ has probability $1/2$. Then $\heq-\hc=O(\delta^2/L^2)$. For every zero in $|LH|\le b_*+1$,}
+{固定充分小的常数 $\eta>0$。以 $\heq$ 表示事件 $\mathcal A=\{T\ge\E_0 T-\eta\}$ 概率为 $1/2$ 的唯一实场。则 $\heq-\hc=O(\delta^2/L^2)$。每个满足 $|LH|\le b_*+1$ 的零点都有}
+\begin{equation}\label{eq:parab}
+ \Re H\le\heq+C(\Im H)^2 .
+\end{equation}
+\bi{Write $\RR_L=\min_{Z_L(H)=0}|H|$. For every minimizer $H_{\min}$ and all large $L$,}
+{记 $\RR_L=\min_{Z_L(H)=0}|H|$。对任一达到最小值的零点 $H_{\min}$，当 $L$ 充分大时有}
+\begin{equation}\label{eq:radius}
+ \frac{c_0}{L^3}\le \RR_L-|\heq|\le C\frac{\delta^2}{L^2},\qquad
+ |\Im H_{\min}|\le C\frac{\delta}{L^{3/2}} .
+\end{equation}
+\end{theorem}
+
+\bi{The correction in \eqref{eq:local} is expressed through real finite-size moments. We do not assert a nonzero leading asymptotic for $D_L$ or identify the minimizer in \eqref{eq:radius} with the first pair in Theorem~\ref{th:local}.}
+{式 \eqref{eq:local} 的修正由实轴有限尺寸矩表示。这里没有断言 $D_L$ 有非零的首项渐近，也未证明式 \eqref{eq:radius} 的最近点必属定理~\ref{th:local} 的第一对。}
+
+\subsection{\bi{Relation to previous work}{与已有工作的关系}}
+\bi{The location and real rounding of this surface transition are due to \KM\ \cite{KM}. In particular convergence at fixed microscopic indices to a hyperbolic-cosine lattice already follows from their result by normal families. The connection between zero density and a first-order jump is classical. For a general analysis using periodic boundary conditions see Biskup et al.\ \cite[Proposition 2.4]{BB}. The surface theory of Borgs and Koteck\'y \cite[p.~9, Remark (vi)]{BK} discusses the exclusion of boundaries strongly favoring a phase. We work directly with the fixed wall and the varying Wulff transition field.}
+{这一表面过渡的实轴位置和圆滑化来自 \KM\ \cite{KM}。特别是固定微观序号的零点收敛到双曲余弦的零点格，已可由其实场结论和正规族论证推出。零点线密度与一阶跳跃的联系也是经典的。周期边界下的一般分析见 Biskup 等 \cite[命题 2.4]{BB}。Borgs 和 Koteck\'y 的表面理论 \cite[第 9 页注 (vi)]{BK} 讨论了为何排除强烈偏好某一相的边界。本文直接处理固定边界和随尺寸移动的 Wulff 过渡场。}
+
+\bi{For a two-component distribution, Lee \cite[Eq.~(7)]{Lee} wrote the cancellation condition using the half-difference of the logarithms of the weighted transforms where both are nonzero. Lee and Lee \cite[Eqs.~(2.7)--(2.8)]{LL} solved the resulting quadratic for two Gaussian peaks. Here the peak moments of the full Ising distribution give a correction with a uniform remainder without assuming Gaussian components.}
+{对于双组分分布，Lee \cite[式 (7)]{Lee} 在两个带权变换均非零处以其对数之差的一半写出抵消条件。Lee 和 Lee \cite[式 (2.7)--(2.8)]{LL} 对双高斯峰解出了相应的二次方程。本文用磁化率峰处完整 Ising 分布的矩给出修正及一致余项，无须假设两组分服从高斯分布。}
+
+\bi{The earlier project paper \cite{prior} proved $L\RR_L\to b_*$ and $LH_{\min}\to-b_*$. We reuse its local pinning and finite-order moment method in Section~\ref{sec:pure}, with proofs. The change here is to retain the pure part separately even at coexistence. Its characteristic function controls how far the zeros can extend to the right of $\heq$.}
+{本项目早先论文 \cite{prior} 已证明 $L\RR_L\to b_*$ 及 $LH_{\min}\to-b_*$。第~\ref{sec:pure} 节沿用其局部固定和有限阶矩方法，并给出证明。这里的新步骤是在共存处仍单独保留纯相部分，利用其特征函数控制零点可以越过 $\heq$ 向右延伸多远。}
+
+
+\section{\bi{Real-field input and the first zeros}{实场输入与首批零点}}\label{sec:real}
+\bi{In \cite{KM} the boundary is minus, inverse temperature is $K$ and the physical field $h$ multiplies $K$ in the exponent. Spin reversal gives $H=-Kh$. Use their transition point $B_0$ from Proposition 2.1, so $b_*=KB_0$. With their $m_+(B)$ from (2.6)--(2.7), equal to $m_*-\omega/(2B)^2$ near $B_0$ for their positive constant $\omega$, put}
+{文献 \cite{KM} 取负边界，逆温度为 $K$，物理场 $h$ 在指数中还乘以 $K$。翻转自旋后 $H=-Kh$。取该文命题 2.1 的过渡点 $B_0$，故 $b_*=KB_0$。以该文式 (2.6)--(2.7) 中的 $m_+(B)$ 为准，它在 $B_0$ 附近为 $m_*-\omega/(2B)^2$，其中 $\omega$ 是该文的正常数。置}
+\[
+ u(v)=-m_+(-v/K),\qquad
+ m(v)=\frac{m_*+u(v)}2,\qquad a(v)=\frac{m_*-u(v)}2 .
+\]
+\bi{Thus $u_-=u(-b_*)$, $m=m(-b_*)$ and $a=a(-b_*)$. These functions are Lipschitz on bounded intervals, with $a(v)$ bounded below there by a positive constant. For any fixed $A>0$, on the real interval $|LH+b_*|\le A$, Theorem 2.2 of \cite{KM}, (2.9)--(2.13), yields a unique susceptibility maximum at $\hc=-Kh_\chi(L)=(-b_*+O(\delta))/L$ and uniformly}
+{于是 $u_-=u(-b_*)$、$m=m(-b_*)$、$a=a(-b_*)$。这些函数在有界区间上 Lipschitz 连续，$a(v)$ 在其上有正下界。任取固定 $A>0$，在实区间 $|LH+b_*|\le A$，文献 \cite{KM} 定理 2.2 的式 (2.9)--(2.13) 给出唯一磁化率最大点 $\hc=-Kh_\chi(L)=(-b_*+O(\delta))/L$，并且一致地有}
+\begin{align}
+ \E_H T &=m(LH)+a(LH)\tanh(a L^2(H-\hc))+O_A(\delta),\label{eq:km}\\
+ \Var_H T &=a(LH)^2\sech^2(a L^2(H-\hc))+O_A(\delta).\nonumber
+\end{align}
+\bi{We also use the concentration estimate in their proof. Their two intervals (3.19)--(3.21) are within $2\delta$ of the respective centers after setting $E_L=\delta$ as in (4.46). By Lemma 4.7, (4.28), after reversal}
+{还要用其证明中的集中估计。按式 (4.46) 取 $E_L=\delta$ 后，式 (3.19)--(3.21) 定义的两个区间分别在相应中心的 $2\delta$ 内。由引理 4.7 的式 (4.28)，翻转后得}
+\begin{equation}\label{eq:pack}
+ \PP_H\{\min(|T-m_*|,|T-u(LH)|)>2\delta\}
+ \le 3\exp(-c_A L\delta^2).
+\end{equation}
+\bi{One may enlarge $A$ first to avoid open endpoints. In particular at $\hc$, $X$ is bounded uniformly, and lies within $C\delta$ of $\{-1,1\}$ except with exponentially small probability in $L\delta^2$. Since the peak is interior, differentiation of the variance gives}
+{可先放大 $A$ 避开开区间端点。特别是在 $\hc$ 处，$X$ 一致有界，且除去关于 $L\delta^2$ 指数小的概率外，落在 $\{-1,1\}$ 的 $C\delta$ 邻域。由于峰位在内部，对方差求导得到}
+\[
+ \E_{\hc}X=0,\quad \E_{\hc}X^2=1,\quad
+ L^2\sigma_L^3\E_{\hc}X^3=\left.\partial_H\Var_H T\right|_{H=\hc}=0 .
+\]
+
+\subsection{\bi{Using the zero third moment}{利用三阶矩为零}}
+\bi{It follows that $4B_L=\E_{\hc}(X^2-1)^2$ and $4D_L=\E_{\hc}X(X^2-1)^2$, proving their order bounds. Set $P(z)=\E_{\hc}e^{zX}$. Up to a nonvanishing exponential factor this is the partition function at $H=\hc+z/(\sigma_L L^2)$ divided by its value at $\hc$. For $|\Re z|\le C_0$ we claim}
+{由此 $4B_L=\E_{\hc}(X^2-1)^2$、$4D_L=\E_{\hc}X(X^2-1)^2$，得到这两项的界。置 $P(z)=\E_{\hc}e^{zX}$。除去无零点的指数因子，它是 $H=\hc+z/(\sigma_L L^2)$ 处配分函数与峰位配分函数的比值。对 $|\Re z|\le C_0$，有}
+\begin{align}
+ P(z)&=\cosh z+
+ \tfrac12\big[(D_L(z^2+3)-B_Lz)\sinh z
+       +(B_L z^2-3D_Lz)\cosh z\big]\nonumber\\
+ &\hspace{3em}+O_{C_0}\big(\delta^3(1+|z|)^3\big).\label{eq:hermite}
+\end{align}
+\bi{Interpolate $e^{zt}$ by a polynomial of degree at most five matching value and two derivatives in $t$ at $\pm1$. Its coefficients are $O_{C_0}((1+|z|)^2)$ by a fixed linear system. Its even part is}
+{对 $e^{zt}$ 取至多五次的插值多项式，在 $\pm1$ 处匹配函数值以及对 $t$ 的一阶、二阶导数。由固定线性方程组，其系数为 $O_{C_0}((1+|z|)^2)$。偶部为}
+\[
+ \cosh z+\tfrac12 z\sinh z\,(t^2-1)
+       +\tfrac18(z^2\cosh z-z\sinh z)(t^2-1)^2 .
+\]
+\bi{The odd part is $t$ times a quadratic in $t^2-1$ with leading coefficient $[(z^2+3)\sinh z-3z\cosh z]/8$. Only that term of the odd part survives expectation. Taylor expansion at the closer node bounds the remainder by $C(1+|z|)^3\min_\pm|t\pm1|^3$ throughout the bounded range of $X$. Now use \eqref{eq:pack}.}
+{奇部为 $t$ 乘以 $t^2-1$ 的二次多项式，最高项系数为 $[(z^2+3)\sinh z-3z\cosh z]/8$。奇部取期望时仅此项保留。在较近节点作 Taylor 展开，在 $X$ 的有界取值范围内，余项至多 $C(1+|z|)^3\min_\pm|t\pm1|^3$。再用式 \eqref{eq:pack} 即得。}
+
+\bi{On the fixed strip, away from disks of radius $1/4$ about $w_j$, $|\cosh z|$ has a positive lower bound. For $|w_j|\le c/\delta$ the error relative to $\cosh z$ on each circle is less than one for small fixed $c$ and large $L$. Rouch\'e gives a single simple zero. Since $|\cosh z|\ge c'|z-w_j|$ in the disk, first $|z_j-w_j|\le C\delta^2(1+|w_j|)^2$. Substitution in \eqref{eq:hermite} and division by $\sinh w_j$ give \eqref{eq:local}. The derivative of the displayed correction in the disk is $O(\delta^2(1+|w_j|)^2)$, so the substitution costs at most the stated error.}
+{在固定竖条中，避开各 $w_j$ 的 $1/4$ 半径圆盘后，$|\cosh z|$ 有正下界。对 $|w_j|\le c/\delta$，只要固定的 $c$ 足够小、$L$ 足够大，每个圆周上相对 $\cosh z$ 的误差均小于一。由 Rouch\'e 定理得到唯一单零。盘内 $|\cosh z|\ge c'|z-w_j|$，故先有 $|z_j-w_j|\le C\delta^2(1+|w_j|)^2$。再代回式 \eqref{eq:hermite} 并除以 $\sinh w_j$ 得到式 \eqref{eq:local}。所列修正在盘内的导数为 $O(\delta^2(1+|w_j|)^2)$，代入代价在所述误差内。}
+
+\subsection{\bi{Excluding other zeros near the real axis}{排除其余近实轴零点}}
+\bi{For $H=h+\ii y$, a zero requires $\E_h e^{\ii y L^2 T}=0$. In the real transition interval, if $L^2|h-\hc|\ge C_1$, \eqref{eq:km} and \eqref{eq:pack} put at least $3/4$ of the mass within $2\delta$ of a single center for $C_1$ large. Indeed the centers stay apart and the mean is within $O(e^{-2a C_1}+\delta)$ of one of them. For $|y|L^2\delta$ small this mass has phases in a short arc whose contribution cannot be canceled. Taking the preceding strip wide enough and decreasing $c$ proves exhaustion in Theorem~\ref{th:local}.}
+{对 $H=h+\ii y$，零点要求 $\E_h e^{\ii y L^2 T}=0$。在实过渡区间内若 $L^2|h-\hc|\ge C_1$，则 $C_1$ 充分大时由式 \eqref{eq:km} 和 \eqref{eq:pack}，至少 $3/4$ 的质量落在一个中心的 $2\delta$ 范围内。这是因为两中心保持分离，均值与其中一个中心相差 $O(e^{-2a C_1}+\delta)$。当 $|y|L^2\delta$ 充分小时，这部分的相位在一段短弧内，所得贡献无法抵消。把前面的竖条取得足够宽并缩小 $c$，即证窗口内的穷尽性。}
+
+\bi{Suppose now that $L^2|y|$ stays bounded but $L^2|h-\hc|\to\infty$. We show $\Var_h T\to0$, excluding zeros by $|\E_h e^{\ii y L^2(T-\E_h T)}-1|\le |y|L^2\sqrt{\Var_h T}$. We may pass to subsequences. If $Lh$ is bounded this follows from \eqref{eq:km}. If $|h|\to\infty$ it follows from the single-spin conditional probabilities. For $h$ tending to a finite nonzero value, differentiability of the limiting pressure gives concentration by exponential Markov bounds at small fixed real increments of either sign. Indeed the free pressure exists by tiling and bounding cut bonds, and changing the boundary costs $O(L)$ in log weight. Its differentiability away from zero follows from Lee--Yang \cite[Theorem 8.1]{LY}, by factoring the free polynomial in $e^{-2|h|}$ with unit-modulus roots and using locally bounded normalized logarithms in the unit disk.}
+{现设 $L^2|y|$ 有界而 $L^2|h-\hc|\to\infty$。下面证明 $\Var_h T\to0$，于是 $|\E_h e^{\ii y L^2(T-\E_h T)}-1|\le |y|L^2\sqrt{\Var_h T}$ 排除零点。可以取子列。若 $Lh$ 有界，直接用式 \eqref{eq:km}。若 $|h|\to\infty$，由单自旋条件概率即得。若 $h$ 趋于有限非零值，由极限压强可微，对两个方向的小固定实增量用指数 Markov 界得到集中。确实，铺砌方盒并控制被切断的键可得自由压强存在，改变边界对权重对数代价为 $O(L)$。由 Lee--Yang 定理 \cite[定理 8.1]{LY}，自由模型关于 $e^{-2|h|}$ 的多项式零点均在单位圆上，分解因子后归一化对数在单位圆盘内局部有界，从而压强在零场外可微。}
+
+\bi{Finally if $h\to0$ but $Lh\to+\infty$, squeeze $T$ in stochastic order between fields $A/L$ and $\xi>0$ by ferromagnetic monotonicity. The lower limit is concentrated at $m_*$ by \eqref{eq:km}. The magnetization at $\xi$ tends to $m_*$ as $\xi\downarrow0$, by monotonicity and the expression of the plus state as an infimum of finite plus expectations. At positive field its mean equals the pressure derivative by convexity and averaging sites away from the boundary. For $Lh\to-\infty$ use $-\xi$ and $-A/L$ with $A>b_*$. The upper limiting value $u(-A)$ tends to $-m_*$ as $A\to\infty$ by (2.6) of \cite{KM}, and spin reversal gives the lower limit as $\xi\downarrow0$. This proves concentration in all cases. The smallest absolute imaginary parts now follow from \eqref{eq:local} and conjugation.}
+{最后若 $h\to0$ 而 $Lh\to+\infty$，由铁磁单调性，用 $A/L$ 和 $\xi>0$ 两个外场按随机序夹住 $T$。下方由式 \eqref{eq:km} 集中在 $m_*$。当 $\xi\downarrow0$ 时，正场磁化由单调性和正相期望为有限正边界期望之下确界而趋于 $m_*$。正场下借助凸性及远离边界的格点平均，其均值等于压强导数。对 $Lh\to-\infty$，取 $-\xi$ 和 $-A/L$，其中 $A>b_*$。上方极限 $u(-A)$ 由文献 \cite{KM} 式 (2.6) 在 $A\to\infty$ 时趋于 $-m_*$，下方在 $\xi\downarrow0$ 时由自旋反演得到相同极限。所有情形均有集中。再用式 \eqref{eq:local} 和复共轭即得绝对虚部最小的零点。}
+
+
+\section{\bi{Quantitative counting between the two field scales}{两个场尺度之间的定量计数}}
+\begin{proof}[\bi{Proof of Theorem~\ref{th:meso}}{定理~\ref{th:meso} 的证明}]
+\bi{For $z=x+\ii y$ put}
+{对 $z=x+\ii y$，令}
+\[
+ U(z)=\frac1r\log|\E_{\hc}e^{rzT}|,\qquad
+ H_0(z)=mx+a|x| .
+\]
+\bi{Uniformly on bounded real intervals, integrating \eqref{eq:km} gives}
+{在有界实区间上积分式 \eqref{eq:km}，一致地得到}
+\[
+ U(x)=mx+\frac1r\log\cosh(arx)+O(\delta+r/L)
+     =H_0(x)+O(\epsilon).
+\]
+\bi{Indeed throughout the integral the argument $LH$ of the two Lipschitz functions is within $O(\delta+r/L)$ of $-b_*$. For complex $z$ the triangle inequality gives $U(z)\le U(x)$. On a fixed large box this makes}
+{这是因为积分中两个 Lipschitz 函数的自变量 $LH$ 与 $-b_*$ 的距离始终为 $O(\delta+r/L)$。复数 $z$ 满足三角不等式 $U(z)\le U(x)$。因此在固定的大盒中，函数}
+\[
+ V=H_0+C\epsilon-U
+\]
+\bi{nonnegative and superharmonic on each side of the imaginary axis. It is $O(\epsilon)$ on the real line inside the box. We need the following estimate up to the separating line. For any fixed $A\ge1$ and $0<|t|\le A$,}
+{在虚轴两侧分别非负且超调和。它在盒内实轴上为 $O(\epsilon)$。我们需要一直到分界线的估计。对任意固定 $A\ge1$ 和 $0<|t|\le A$，}
+\begin{equation}\label{eq:vertical}
+ \int_{-A}^A V(t+\ii y)\dd y\le C_A\epsilon .
+\end{equation}
+\bi{For $t>0$ take the right half of the disk centered at $t$ with radius $4A$, choosing the original box larger than all these disks. Its harmonic measure viewed from $t+A$ has a continuous strictly positive density along the middle segment of the diameter, bounded below by $c/A$ by scaling. For example the Green function in the half-disk is the disk Green function of the pole minus that of its reflection. Its inward normal derivative on the diameter is strictly positive away from the endpoints by the boundary point lemma. The superharmonic mean inequality applied to $\min(V,M)$ and then $M\uparrow\infty$ proves \eqref{eq:vertical}. The truncation is continuous also at zeros. Reflect for $t<0$.}
+{当 $t>0$ 时，取以 $t$ 为圆心、半径 $4A$ 的右半圆盘，原盒取得足够大以包含这些圆盘。从 $t+A$ 看的调和测度在直径中段有连续正密度，缩放后下界为 $c/A$。例如半圆盘的 Green 函数是全盘中相应极点和其镜像极点的 Green 函数之差。由边界点引理，其向内法向导数在直径上除端点外严格为正。对 $\min(V,M)$ 用超调和均值不等式再取 $M\uparrow\infty$ 即得式 \eqref{eq:vertical}。截断函数在零点处也连续。对 $t<0$ 反射即可。}
+
+\bi{Consequently $U-H_0$ has $L^1$ norm $O_A(\epsilon)$ in the box of radius $A$ in the supremum norm, and $O_A(\lambda\epsilon)$ in its part $|x|\le\lambda$ for $0<\lambda<1$. Distributionally}
+{因而在最大范数半径 $A$ 的盒内，$U-H_0$ 的 $L^1$ 范数为 $O_A(\epsilon)$，限制到 $|x|\le\lambda$ 的部分后为 $O_A(\lambda\epsilon)$，其中 $0<\lambda<1$。按分布意义有}
+\[
+ (2\pi)^{-1}\Delta(U-H_0)=\nu_L-\frac J{2\pi}\delta_0(\dd x)\dd y .
+\]
+\bi{This proves the test-function bound. To bound $\int_Q|x|\dd\nu_L$, multiply a smooth nonnegative compact cutoff equal to one near $Q$ by $|x|$ mollified in $x$ at scale $\lambda$. The first derivative of the mollified factor is bounded by one, the second by $C/\lambda$ supported in $|x|\le\lambda$. The two integral bounds just proved give a discrepancy $O_Q(\epsilon)$ independently of $\lambda$. Send $\lambda$ to zero.}
+{这给出测试函数估计。为控制 $\int_Q|x|\dd\nu_L$，取非负光滑紧支截断函数，在 $Q$ 的邻域为一，乘以沿 $x$ 方向以尺度 $\lambda$ 磨光的 $|x|$。磨光因子一阶导数至多为一，二阶导数至多为 $C/\lambda$ 且支于 $|x|\le\lambda$ 内。刚得到的两个积分界给出与 $\lambda$ 无关的误差 $O_Q(\epsilon)$。令 $\lambda$ 趋于零。}
+
+\bi{For the unit disk the part $|x|>\lambda$ has mass $O(\epsilon/\lambda)$. On the rest use a smooth horizontal cutoff equal to one for $|x|\le\lambda$ and zero for $|x|\ge2\lambda$. Multiply by a vertical cutoff equal to one for $|y|\le1$ and zero for $|y|\ge1+\lambda$ to obtain an upper test. For a lower test take the corresponding thresholds $1-2\lambda$ and $1-\lambda$ so the support is in the disk for small $\lambda$. Use cutoffs with values in $[0,1]$ and second derivatives bounded by $C/\lambda^2$. The narrow-strip integral bound gives error $O(\epsilon/\lambda)$, and the limiting line integrals differ from $J/\pi$ by $O(\lambda)$. Taking $\lambda=\sqrt\epsilon$ proves \eqref{eq:disc}.}
+{单位圆盘中 $|x|>\lambda$ 的部分质量为 $O(\epsilon/\lambda)$。其余部分取横向光滑截断，$|x|\le\lambda$ 时为一，$|x|\ge2\lambda$ 时为零。乘以纵向截断，$|y|\le1$ 时为一，$|y|\ge1+\lambda$ 时为零，得到上界测试。下界测试将纵向阈值改成 $1-2\lambda$ 和 $1-\lambda$，故 $\lambda$ 充分小时支撑在盘内。取值均在 $[0,1]$ 中，二阶导数至多为 $C/\lambda^2$。由窄条积分界得误差 $O(\epsilon/\lambda)$，极限线积分与 $J/\pi$ 之差为 $O(\lambda)$。取 $\lambda=\sqrt\epsilon$ 即得式 \eqref{eq:disc}。}
+\end{proof}
+
+\bi{If $L\delta=o(r)$, the qualitative limit and leading disk count also hold with $-b_*/L$ as center by translation. With $\heq$ as center no such extra condition is needed by Theorem~\ref{th:origin}.}
+{若 $L\delta=o(r)$，由平移可知中心换成 $-b_*/L$ 后定性极限和圆盘计数首项仍成立。由定理~\ref{th:origin}，中心换成 $\heq$ 无需此额外条件。}
+
+
+\section{\bi{A pure-phase comparison at coexistence}{共存处的纯相比较}}\label{sec:pure}
+\bi{The comparison needs a lower bound on the modulus of a conditional characteristic function up to frequencies of order $L$ in $T$. We first supply the zero-field moment estimates. We detail this step of \cite{prior} since the expansion in a small complex disk alone does not reach the transition.}
+{这里需要对条件特征函数的模给出下界，频率要达到针对 $T$ 的 $L$ 阶。我们先给出零场矩估计。为此详述 \cite{prior} 的这一步，因为只在小复圆盘内展开还达不到过渡点。}
+
+\begin{lemma}\label{lem:mom}
+\bi{With cumulants at $H=0$, there is a constant $C$ such that}
+{在 $H=0$ 处取累积量，存在常数 $C$ 使}
+\[
+ |\kappa_j(S)|\le L^2 C^j(j!)^2,\qquad j\ge2 .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Use the zero-field local comparison \cite[Remark 2.2.2, (2.2.5)]{IS} after spin reversal. For finite $\Omega\subset V\subset\Z^2$ with plus exterior and $i\in\Omega$, write $m_{V,i}(h)$ for the spin mean at uniform field $h$. For $r=\operatorname{dist}_\infty(i,V\setminus\Omega)$,}
+{翻转自旋后使用文献 \cite[注 2.2.2，式 (2.2.5)]{IS} 的零场局部比较。对有限集 $\Omega\subset V\subset\Z^2$，取正边界，$i\in\Omega$，用 $m_{V,i}(h)$ 表示均匀场 $h$ 时的自旋均值。置 $r=\operatorname{dist}_\infty(i,V\setminus\Omega)$，则}
+\[
+ 0\le m_{\Omega,i}(0)-m_{V,i}(0)\le C_1 e^{-a_1r}
+\]
+\bi{for fixed $C_1,a_1>0$. For the partition functions of these domains set $D(h)=Z_\Omega(h)Z_V(h)(m_{\Omega,i}(h)-m_{V,i}(h))$, interpreting each numerator by spin insertion. Then $D$ is a sum of exponentials with nonnegative coefficients. Extend the first configuration with plus spins on $V\setminus\Omega$ without a field on those sites. Its additional fixed interactions are a constant. Group pairs by their disagreement set and all agreeing spins. The total field exponent is fixed in each group. Bonds between agreement and disagreement cancel. The first spins on the disagreement set have coupling $2K$, zero field and plus pins where they are outside $\Omega$. The insertion vanishes at agreement and otherwise is twice the first spin. Its group average is nonnegative by ferromagnetic monotonicity. In particular}
+{这里 $C_1,a_1>0$ 固定。对相应配分函数置 $D(h)=Z_\Omega(h)Z_V(h)(m_{\Omega,i}(h)-m_{V,i}(h))$，将各分子理解为插入自旋的和。则 $D$ 是系数非负的指数和。将第一份构型在 $V\setminus\Omega$ 上延伸为正自旋，不给新增点加场。新增固定相互作用为常数。按分歧集及所有相同的自旋对构型对分组。每组总外场指数固定。跨越一致与分歧区域的键抵消。分歧集上第一份自旋的耦合为 $2K$、场为零，在 $\Omega$ 外固定为正。两份一致时插入为零，不一致时为第一份自旋的两倍。由铁磁单调性，其组内平均非负。特别地，}
+\[
+ |D(h)|\le D(0)e^{(|V|+|\Omega|)|h|}.
+\]
+
+\bi{There exists $c>0$ such that on $|h|\le c/\sqrt{|V|}$ the partition function is nonzero and all means have modulus less than two. To prove it put $s=\sqrt{|V|}$. Choose $s_0\ge16$ large with $C_1 e^{-a_1s_0/32}<1/8$, then $c$ small with $e^{cs_0}-1<1/4$ and $6c\le a_1/32$. For $s<s_0$ each configuration weight changes relatively by less than $1/4$, giving the claim. Induct on $|V|$. Until a first failure on a radial segment, integration of the logarithmic derivative gives $|Z_V(h)|\ge Z_V(0)e^{-2|V||h|}$, also at that first point. Thus some mean at $i$ must reach modulus two.}
+{存在 $c>0$，使 $|h|\le c/\sqrt{|V|}$ 内配分函数无零点且所有均值模小于二。记 $s=\sqrt{|V|}$。先选充分大的 $s_0\ge16$ 使 $C_1 e^{-a_1s_0/32}<1/8$，再选充分小的 $c$ 使 $e^{cs_0}-1<1/4$、$6c\le a_1/32$。若 $s<s_0$，各构型权重的相对变化小于 $1/4$，得到所需结论。对 $|V|$ 归纳。沿半径到首次失效之前，对数导数积分给出 $|Z_V(h)|\ge Z_V(0)e^{-2|V||h|}$，由连续性在首次失效点也成立。因此必有某点 $i$ 的均值模达到二。}
+
+\bi{Take $\Omega$ to be the part of $V$ within strict distance $\lfloor s/8\rfloor$ of $i$. Its size is at most $|V|/16$. The induction hypothesis applies there on a disk four times larger. Schwarz's lemma applied to $(m_{\Omega,i}(h)-m_{\Omega,i}(0))/3$ gives $|m_{\Omega,i}(h)|\le 1+3/4$ on the smaller disk. The denominator bound on both sets and the estimate on $D$ give a difference at most}
+{取 $\Omega$ 为 $V$ 中距 $i$ 严格小于 $\lfloor s/8\rfloor$ 的部分，其大小至多为 $|V|/16$。归纳假设在半径大四倍的圆盘内适用。对 $(m_{\Omega,i}(h)-m_{\Omega,i}(0))/3$ 用 Schwarz 引理，得小盘内 $|m_{\Omega,i}(h)|\le 1+3/4$。结合两个集合的分母界和 $D$ 的估计，均值之差至多为}
+\[
+ C_1\exp(-a_1s/16+6cs)<1/8 ,
+\]
+\bi{contradicting failure. Now telescope the mean at $i$ over intersections with closed squares of integer radii $r=0,1,\ldots$ centered at $i$. The difference of successive means is bounded by $C_1 e^{-a_1 r/2}$ for $|h|\le c/(3r)$, $r\ge1$, by the same comparison: both sizes are at most $9r^2$ and $18cr\le a_1r/2$. The single-site term is bounded on $|h|\le c$. Cauchy's estimate gives for derivatives of order $l$ a bound}
+{与首次失效矛盾。现在以 $i$ 为心，与整数半径 $r=0,1,\ldots$ 的闭方盒相交，对均值逐圈取差。由同一比较，$r\ge1$ 时相邻圈均值差在 $|h|\le c/(3r)$ 内至多为 $C_1 e^{-a_1r/2}$，因为两者大小均至多 $9r^2$ 且 $18cr\le a_1r/2$。单点项在 $|h|\le c$ 上有界。Cauchy 估计给出 $l$ 阶导数的界}
+\[
+ C_2^{l+1}l!\left(1+\sum_{r\ge1}r^l e^{-a_1r/2}\right)
+ \le C_3^{l+1}(l!)^2 .
+\]
+\bi{Summing at $l=j-1$ over all sites proves the lemma.}
+{取 $l=j-1$ 对所有格点求和即证。}
+\end{proof}
+
+\begin{lemma}\label{lem:pure}
+\bi{Set $Y=(S-\E_0 S)/L$ and $v_L=\Var_0 Y$. For any fixed $D>0$ and sufficiently small $\eta>0$ depending on $D$, uniformly for $|w|\le D$,}
+{置 $Y=(S-\E_0 S)/L$、$v_L=\Var_0 Y$。给定 $D>0$，取依赖于 $D$ 的充分小的 $\eta>0$，则在 $|w|\le D$ 上一致地有}
+\[
+ G(w):=\E_0[e^{wY}\ind_{\mathcal A}]
+       =\exp(v_Lw^2/2)+O_D(1/L),\qquad 0\le v_L\le C.
+\]
+\end{lemma}
+\begin{proof}
+\bi{Let $R=8(D+1)$ and choose an even $N\sim c_D L$ with $c_D>0$ small. By Lemma~\ref{lem:mom},}
+{取 $R=8(D+1)$，选偶数 $N\sim c_D L$，其中 $c_D>0$ 充分小。由引理~\ref{lem:mom}，}
+\[
+ \frac{|\kappa_j(Y)|R^j}{j!}
+ \le L^{2-j}(CR)^j j! \quad(2\le j\le 2N).
+\]
+\bi{The bounds decrease geometrically with ratio at most $1/2$, with sum $O_D(1/L)$ from $j=3$ on. Put $E(w)=\exp(\sum_{j=2}^{2N}\kappa_j(Y)w^j/j!)$. Its coefficients agree through $2N$ with those of the full moment generating function. The bound on $|w|=R$ and Cauchy's inequality give}
+{右侧按至多 $1/2$ 的比率几何递减，从 $j=3$ 起之和为 $O_D(1/L)$。置 $E(w)=\exp(\sum_{j=2}^{2N}\kappa_j(Y)w^j/j!)$。它的系数到 $2N$ 阶与完整矩母函数相同。用 $|w|=R$ 上的界及 Cauchy 不等式得到}
+\[
+ \E_0 |Y|^{2j}\le C_D (2j)!R^{-2j}\quad(0\le j\le N).
+\]
+\bi{The degree-$N$ Taylor polynomial of $E$ is $\E_0 T_N(wY)$ with $T_N(z)=\sum_{j=0}^N z^j/j!$. It approximates $E$ with exponentially small error on $|w|\le D$. Moreover}
+{$E$ 的 $N$ 次 Taylor 多项式为 $\E_0 T_N(wY)$，其中 $T_N(z)=\sum_{j=0}^N z^j/j!$。它在 $|w|\le D$ 上以指数小误差逼近 $E$。并且}
+\[
+ \|T_N(wY)\|_{L^2(\PP_0)}
+ \le C_D\sum_{j\le N}(D/R)^j\frac{\sqrt{(2j)!}}{j!}=O_D(1).
+\]
+\bi{For any fixed $\eta>0$ the probability of $|Y|>\eta L$ is exponentially small. Indeed use the moment bound with $j$ a small positive multiple of $L$ such that $2j<R\eta L/2$. Hence on this event the expected absolute Taylor polynomial is exponentially small as well. On $|Y|\le\eta L$ the Taylor error for the exponential is exponentially small for $\eta$ sufficiently small, by $\sum_{j>N}(D\eta L)^j/j!$.}
+{对固定 $\eta>0$，事件 $|Y|>\eta L$ 的概率指数小。只需在矩界中取 $j$ 为 $L$ 的充分小正倍数，使 $2j<R\eta L/2$。因此该事件上 Taylor 多项式绝对值的期望也指数小。在 $|Y|\le\eta L$ 上，取 $\eta$ 充分小，由 $\sum_{j>N}(D\eta L)^j/j!$ 得指数函数的 Taylor 误差指数小。}
+
+\bi{The event $\mathcal A$ removes the negative tail $Y<-\eta L$. For the positive tail use $\E_0 e^{(D+1)Y}=e^{o(L)}$ by integrating \eqref{eq:km} on $[0,(D+1)/L]$, where $\E_hT=m_*+o(1)$ uniformly. Thus this tail contributes at most $e^{-\eta L+o(L)}$. Finally $E(w)=\exp(v_Lw^2/2)+O_D(1/L)$, proving the assertion.}
+{事件 $\mathcal A$ 剔除了负尾 $Y<-\eta L$。正尾使用 $\E_0 e^{(D+1)Y}=e^{o(L)}$，这是在 $[0,(D+1)/L]$ 上积分式 \eqref{eq:km} 的结果，该区间中 $\E_hT=m_*+o(1)$ 一致成立。因此正尾至多贡献 $e^{-\eta L+o(L)}$。最后 $E(w)=\exp(v_Lw^2/2)+O_D(1/L)$，即得结论。}
+\end{proof}
+
+
+\begin{proof}[\bi{Proof of Theorem~\ref{th:origin}}{定理~\ref{th:origin} 的证明}]
+\bi{Apply Lemma~\ref{lem:pure} with $D=b_*+2$ and choose also $\eta<J/4$. By \eqref{eq:km} at zero, $\E_0T\to m_*$. Thus at the peak, outside the exceptional event in \eqref{eq:pack}, $\mathcal A$ is precisely the packet near $X=1$. The polynomial $(2+3X-X^3)/4$ has expectation $1/2$, equals one and zero at $1$ and $-1$ respectively, and has zero derivative at both. Therefore $\PP_{\hc}(\mathcal A)=1/2+O(\delta^2)$. The log odds}
+{取 $D=b_*+2$ 应用引理~\ref{lem:pure}，并令 $\eta<J/4$。由式 \eqref{eq:km} 在零场处的结论，$\E_0T\to m_*$。因此在峰位，除去式 \eqref{eq:pack} 的例外事件后，$\mathcal A$ 正好是 $X=1$ 附近的那一团。多项式 $(2+3X-X^3)/4$ 的期望为 $1/2$，在 $1$ 和 $-1$ 分别取一和零，两处导数均为零。因此 $\PP_{\hc}(\mathcal A)=1/2+O(\delta^2)$。记对数概率比为}
+\[
+ q(h)=\log\frac{\PP_h(\mathcal A)}{\PP_h(\mathcal A^c)},\qquad
+ q'(h)=L^2\big(\E_h[T\mid\mathcal A]-\E_h[T\mid\mathcal A^c]\big).
+\]
+\bi{It increases strictly from $-\infty$ to $+\infty$. At $h=\hc-L^{-2}$ the conditional mean on $\mathcal A$ is $m_*+o(1)$ since relative weights change by bounded factors from the peak. This mean is nondecreasing in $h$ by conditional variance, whereas the complementary mean is at most $\E_0T-\eta$. Thus $q'(h)\ge \eta L^2/2$ for all $h\ge\hc-L^{-2}$ and large $L$. This proves the assertion on $\heq$ and gives $q(h)\ge\eta L^2(h-\heq)/2$ for $h\ge\heq$.}
+{它从 $-\infty$ 严格增至 $+\infty$。当 $h=\hc-L^{-2}$ 时，$\mathcal A$ 内的条件均值为 $m_*+o(1)$，因为与峰位相比各相对权重只改变有界因子。该均值由条件方差可知随 $h$ 非减，而补集内均值至多为 $\E_0 T-\eta$。因此对充分大的 $L$ 和所有 $h\ge\hc-L^{-2}$，有 $q'(h)\ge\eta L^2/2$。这证明关于 $\heq$ 的断言，并且当 $h\ge\heq$ 时有 $q(h)\ge\eta L^2(h-\heq)/2$。}
+
+\bi{On $|w|\le b_*+1$, the lemma and Cauchy estimates give a uniform bound on $(\log G)''$. The first derivative is real at real arguments. For $H=h+\ii y$ in $|LH|\le b_*+1$, vertical integration gives}
+{在 $|w|\le b_*+1$ 上，由引理和 Cauchy 估计得 $(\log G)''$ 一致有界。在实点处一阶导数为实数。对满足 $|LH|\le b_*+1$ 的 $H=h+\ii y$，沿竖直方向积分得到}
+\[
+ \left|\E_h[e^{\ii yS}\mid\mathcal A]\right|
+ =\frac{|G(LH)|}{G(Lh)}\ge\exp(-C L^2 y^2).
+\]
+\bi{At a zero, cancellation against the complementary part of modulus at most $\PP_h(\mathcal A^c)$ requires $q(h)\le C L^2y^2$. This proves \eqref{eq:parab}. The first pair in \eqref{eq:local} gives the upper radius bound by taking the modulus, since $|\heq|\asymp L^{-1}$ and its real displacement from $\heq$ is $O(\delta^2/L^2)$. Hence minimizers are in the comparison disk. There \eqref{eq:parab} implies $h<0$ and}
+{若为零点，补集贡献的模至多为 $\PP_h(\mathcal A^c)$，两部分抵消要求 $q(h)\le C L^2y^2$，这就证明式 \eqref{eq:parab}。式 \eqref{eq:local} 中首对零点给出半径上界，因为 $|\heq|\asymp L^{-1}$ 且该对实部相对 $\heq$ 的位移为 $O(\delta^2/L^2)$。因此达到最小值的点均在比较圆盘中。其内由式 \eqref{eq:parab} 得 $h<0$ 且}
+\[
+ |H|^2\ge |\heq|^2+(1-2C|\heq|)y^2 .
+\]
+\bi{Since $|y|\ge c/L^2$ by Theorem~\ref{th:local}, this gives both remaining bounds in \eqref{eq:radius}.}
+{由定理~\ref{th:local} 知 $|y|\ge c/L^2$，故得到式 \eqref{eq:radius} 其余两个界。}
+\end{proof}
+
+\input{contributions}
+\begin{thebibliography}{9}
+\bibitem{KM} R. Koteck\'y and {\LatinNames I. Medve\v d},
+\href{https://www.cts.cuni.cz/~kotecky/publ/KM.pdf}{Finite-size scaling for the 2D Ising model with minus boundary conditions},
+\emph{J. Stat. Phys.} \textbf{104} (2001), 905--943.
+\bibitem{BB} M. Biskup, C. Borgs, J. T. Chayes, L. J. Kleinwaks and R. Koteck\'y,
+Partition function zeros at first-order phase transitions. A general analysis,
+\href{https://arxiv.org/abs/math-ph/0304007}{arXiv:math-ph/0304007}.
+\bibitem{BK} C. Borgs and R. Koteck\'y,
+Surface induced finite size effects for first order phase transitions,
+\href{https://arxiv.org/abs/cond-mat/9501074}{arXiv:cond-mat/9501074}.
+\bibitem{Lee} K.-C. Lee, Zeros of the partition function for a continuum system at first order transitions,
+\href{https://arxiv.org/abs/cond-mat/9411040}{arXiv:cond-mat/9411040}.
+\bibitem{LL} J. Lee and K.-C. Lee, Exact zeros of the partition function for a continuum system with double Gaussian peaks,
+\href{https://arxiv.org/abs/cond-mat/0001240}{arXiv:cond-mat/0001240}.
+\bibitem{prior} \emph{Ising-in-a-field},
+Zeros with plus boundary and uniform real-field approximations for the square Ising model,
+\href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/uniform}{\texttt{paper/uniform}, revision \texttt{c03c196}},
+\texttt{pinning.tex}, \texttt{surface.tex}.
+\bibitem{LY} J. Borcea and P. Br\"and\'en, The Lee--Yang and P\'olya--Schur programs. II. Theory of stable polynomials and applications,
+\href{https://arxiv.org/abs/0809.3087}{arXiv:0809.3087}.
+\bibitem{IS} D. Ioffe and R. H. Schonmann,
+\href{https://www.wias-berlin.de/preprint/355/wias_preprints_355.pdf\#page=13}{Dobrushin--Koteck\'y--Shlosman theorem up to the critical temperature},
+WIAS Preprint 355 (1997), p.~11, (2.2.5).
+\emph{Commun. Math. Phys.} \textbf{199} (1998), 117--167.
+\end{thebibliography}
+\end{document}

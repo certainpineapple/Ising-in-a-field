@@ -1,0 +1,425 @@
+\newcommand{\shortTitle}{\bi{Ising order in hyperbolic ball limits}{双曲球极限上的 Ising 有序}}
+\input{preamble}
+\title{\bi{Ising order at the boundary of large balls\\ in regular hyperbolic tilings}{正则双曲镶嵌的大球边界附近的 Ising 有序}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\fr}{\mathrm f}
+\newcommand{\wi}{\mathrm w}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dg}{d_G}
+\newcommand{\dx}{d_{\bullet}}
+\newcommand{\kd}{K_{\mathrm u}}
+\newcommand{\bd}{G^\dagger}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hor}{\mathbb H^2}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Motivated by a question of Benjamini, we consider balls in a regular hyperbolic tiling with no interactions across the boundary. Take any local limit viewed from vertices at bounded depth, using either hyperbolic distance or graph distance to define the balls. We prove that both free and wired FK-Ising percolation thresholds of the limit equal the uniqueness threshold of the full tiling. At equality the limit has no infinite wired cluster, although the full tiling has a unique infinite free cluster. Above the threshold, free correlations have a positive lower bound over all pairs and all such limits. We also bound the small-field magnetization averaged over a finite ball uniformly in its radius. The main estimate uses critical correlations in finite dual sectors to produce a sequence of transverse obstructions.}
+{受 Benjamini 的问题启发，我们考察正则双曲镶嵌中不保留跨界相互作用的球，距离可取双曲距离或图距离。从距外层深度有界的顶点观察，取任意局部极限。本文证明，该极限上的自由和接线 FK-Ising 渗流阈值均等于完整镶嵌的唯一性阈值。在等号处，极限上没有无限接线簇，此时完整镶嵌的自由模型却有唯一无限簇。高于该阈值时，自由关联对全部点对和所有这类极限有共同正下界。本文还给出有限球平均小场磁化对球半径一致的上界。主要估计用有限对偶扇区的临界关联构造一系列横向阻隔。}
+\end{abstract}
+
+\section{\bi{Which threshold does a ball see?}{在球内看到哪个阈值？}}
+\bi{Let $G$ be the vertex graph of the regular tiling $\{p,q\}$ of curvature $-1$, with $p$ edges per face, $q$ faces per vertex, $p,q<\infty$ and $1/p+1/q<1/2$. Its dual $\bd$ has type $\{q,p\}$. Let $d$ denote hyperbolic distance, $\dg$ graph distance. For $\dx=d$ or $\dg$ use the induced subgraph}
+{令 $G$ 为曲率 $-1$ 的正则镶嵌 $\{p,q\}$ 的顶点图，每面 $p$ 条边，每个顶点有 $q$ 个面相接，$p,q<\infty$ 且 $1/p+1/q<1/2$。对偶图 $\bd$ 的类型为 $\{q,p\}$。记双曲距离为 $d$，图距离为 $\dg$。取 $\dx=d$ 或 $\dg$，使用诱导子图}
+\[
+ X(z,n)=G[\{v:\dx(v,z)\le n\}],\qquad a(v)=n-\dx(v,z),
+\]
+\bi{where $z$ is a vertex and the radius is integral for graph distance. Call $a(v)$ the depth. A boundary limit $H$ is any rooted local limit along $n\to\infty$ with roots of bounded depth. Local convergence means eventual agreement of each fixed rooted graph neighborhood. We take the root component. No distribution on roots is assumed.}
+{其中 $z$ 是顶点，图距离球的半径取整数。称 $a(v)$ 为深度。令 $n\to\infty$，沿深度有界的根取任意带根局部极限，称为边界极限 $H$。局部收敛指任意固定半径的带根图邻域最终相同。只取根所在的分量。无需指定根的分布。}
+
+\bi{Our Ising weight is $\exp(K\sum_{uv\in E}\sigma_u\sigma_v+h\sum_v\sigma_v)$ with $\sigma_v=\pm1$ and $K>0$. Write $\phi_{H,K}^\fr,\phi_{H,K}^\wi$ for the free and wired random-cluster measures with cluster weight two and edge parameter $1-e^{-2K}$. They are obtained by exhaustion, leaving the boundary free or identifying its vertices. Superscripts $\fr,+$ on spin expectations denote free and fixed plus conditions. Put}
+{采用 Ising 权重 $\exp(K\sum_{uv\in E}\sigma_u\sigma_v+h\sum_v\sigma_v)$，其中 $\sigma_v=\pm1$、$K>0$。令 $\phi_{H,K}^\fr,\phi_{H,K}^\wi$ 分别为簇权二、边参数 $1-e^{-2K}$ 的自由和接线随机簇测度。取有限耗尽时，分别让边界自由或将边界顶点识别为一点。自旋期望的上标 $\fr,+$ 表示自由和固定正边界。记}
+\[
+ K^*=-\tfrac12\log\tanh K,\quad
+ b=\inf\{J:\av{\sigma_v}^{+}_{\bd,J,0}>0\},\qquad
+ \kd=b^* .
+\]
+\bi{On $G$ this is the common free and wired FK-Ising uniqueness threshold, the infimum of couplings with almost surely one infinite cluster. At $\kd$ the full tiling has a unique infinite cluster for either law \cite[Corollary~3.6]{HJL}, \cite[Proposition~5.1 and Corollary~5.2]{Hut}. These results apply to the complete tilings. They are transitive, unimodular by the finite stabilizers of the transitive discrete symmetry group, and nonamenable by the hyperbolic isoperimetric inequality applied to unions of dual cells. Both are proper plane graphs with locally finite transitive duals. In particular $0<b<\infty$.}
+{在 $G$ 上，$\kd$ 为自由和接线 FK-Ising 共同的唯一性阈值，即几乎必然恰有一个无限簇的耦合下确界。等号处完整镶嵌上两种测度都有唯一无限簇 \cite[推论3.6]{HJL}、\cite[命题5.1及推论5.2]{Hut}。这些结果用于完整镶嵌。它们是传递图，传递离散对称群的点稳定子有限故具幺模性。将双曲等周不等式用于对偶胞腔的并即得非顺从性。二者在平面内均无局部堆积，且对偶局部有限并传递。特别地 $0<b<\infty$。}
+
+\begin{theorem}\label{main}
+\bi{For every boundary limit $H$ the following hold.}{对每个边界极限 $H$ 均有下列结论。}
+\begin{enumerate}
+\item \bi{For $K\le\kd$ the wired FK-Ising measure on $H$ has no infinite cluster almost surely. The zero-field Gibbs state is unique.}
+{当 $K\le\kd$ 时，$H$ 上的接线 FK-Ising 测度几乎必然没有无限簇，零场 Gibbs 态唯一。}
+\item \bi{For every $K>\kd$ there is $c(K)>0$ independent of $H$ and of $x,y\in H$ such that}
+{对每个 $K>\kd$ 存在与 $H$ 及 $x,y\in H$ 无关的 $c(K)>0$，使}
+\[
+ \phi_{H,K}^\fr(x\leftrightarrow\infty)\ge c(K),\qquad
+ \av{\sigma_x\sigma_y}_{H,K,0}^{\fr}\ge c(K).
+\]
+\end{enumerate}
+\bi{Consequently the free and wired thresholds for existence of an infinite cluster on $H$ are both $\kd$.}
+{于是 $H$ 上自由和接线两种无限簇存在阈值均为 $\kd$。}
+\end{theorem}
+
+\begin{theorem}\label{avg}
+\bi{Let $M_X(K,h)$ be the average of the free-boundary magnetizations over all vertices of a finite ball $X$. There are $C,\kappa,\eps>0$ such that for $0<K\le\kd+\eps$, $0<h<1/2$,}
+{记 $M_X(K,h)$ 为有限球 $X$ 全部顶点上自由边界磁化的均值。存在 $C,\kappa,\eps>0$ 使 $0<K\le\kd+\eps$、$0<h<1/2$ 时}
+\begin{equation}\label{eq:main}
+ \sup_X M_X(K,h)
+ \le C\left((K-\kd)_+^\kappa+\{\log(2/h)\}^{-\kappa}\right).
+\end{equation}
+\bi{Here $s_+=\max(s,0)$ and both types of balls are included. For $K>\kd$,}
+{这里 $s_+=\max(s,0)$，上确界包括两类球。对 $K>\kd$ 有}
+\[
+ \lim_{h\downarrow0}\liminf_{n\to\infty} M_{X(z,n)}(K,h)>0 .
+\]
+\end{theorem}
+
+\bi{Benjamini \cite[pp.~1--2, 4]{Ben} asked about existence thresholds in limits of uniformly rooted balls and uniqueness thresholds on the original graph. He discussed triangular hyperbolic lattices for independent site percolation and suggested an Ising version. Theorem~\ref{main} concerns cluster weight two on regular tilings, including deterministic boundary limits. We do not address arbitrary Cayley graphs. The distinction between two full-graph temperatures and their dual relation has precedents in \cite[Statement~7 and Theorem~8]{JDKP}. Boundary-sensitive observables and finite-system temperature scales are studied in \cite{WNO,Jar}. Dey et al.\ \cite[pp.~14--16]{Dey} study layer-resolved response to weak boundary fields numerically. Our finite-ball estimate concerns an equal-weight average with a uniform field taken to zero after the radius diverges. No assumption about existence of its fixed-field limit is needed.}
+{Benjamini \cite[第1–2、4页]{Ben} 询问均匀取根的球极限上的存在阈值与原图唯一性阈值的关系，讨论了双曲三角格的独立点渗流，并建议考虑 Ising 版本。定理 \ref{main} 处理正则镶嵌上的簇权二模型，包括确定性的边界极限，不涉及一般 Cayley 图。完整图上两个温标的区别及对偶关系已有前作 \cite[陈述7及定理8]{JDKP}。文献 \cite{WNO,Jar} 研究边界敏感观测量及有限系统温标。Dey 等 \cite[第14–16页]{Dey} 数值研究了弱边界场下的分层响应。本文有限球估计针对全体顶点的等权平均，在半径趋于无穷后再撤去均匀外场，无需假定固定场极限存在。}
+
+
+\section{\bi{Three finite-graph estimates}{三个有限图估计}}
+\bi{For a finite graph at zero field the bond weights are proportional to $2^{k}\prod_{e\ {\rm open}}(e^{2K_e}-1)$, with $k$ components after the specified identifications. Assign independent fair signs to components, or fix a plus sign on the wired component for plus spins. Summing over bonds gives the spin law. Hence a free two-point function is a connection probability, and plus magnetization is connection to the wired set. In an infinite graph plus magnetization equals the wired probability of connection to infinity, by taking increasing volumes and testing exits from fixed balls.}
+{先回顾下面的比较。有限零场开边构型权重正比于 $2^k\prod_{e\ {\rm open}}(e^{2K_e}-1)$，其中 $k$ 为按要求接线后的分量数。各分量独立等概率取正负号，正边界时给接线分量固定正号。对边求和得到自旋分布。因此自由两点函数是连接概率，正边界磁化是接到接线集的概率。在无限图中，取递增体积并检验穿出固定球的事件，可知正态磁化等于接线测度下接到无穷远的概率。}
+
+\bi{Conditioned on all other bonds, the opening probability is $p_e=1-e^{-2K_e}$ for already connected endpoints and $p_e/(2-p_e)=\tanh K_e$ otherwise. Thus adding edges or identifications increases the law in stochastic order, by coupled single-edge updates. We use FKG positive association for these measures and the ferromagnetic spin inequalities GKS and GHS. In particular for nonnegative fields magnetization increases with couplings, and the covariance decreases with each field.}
+{给定其余边，若两端已连接，则开率为 $p_e=1-e^{-2K_e}$，否则为 $p_e/(2-p_e)=\tanh K_e$。故以相同随机数逐边更新可知，加边或增加接线使分布依随机序增大。本文使用随机簇测度的 FKG 正关联及铁磁自旋不等式 GKS、GHS。特别地，非负场下磁化随耦合增加，协方差随各场分量减小。}
+
+\paragraph{\bi{Planar duality.}{平面对偶。}}
+\bi{For a finite free plane graph the complementary dual edges have the same type of law at $J_e=K_e^*$, with a single exterior face. Indeed the number of dual components equals $|A|-|V|+k(A)+1$ for the primal open set $A$, by Euler's formula. Thus the dual odds are twice the reciprocal primal odds. Missing primal edges may be drawn with zero coupling, giving deterministic open dual edges. We keep labels even for loops and parallel edges \cite[Section~3]{HJL}.}
+{有限自由平面图的互补对偶边在 $J_e=K_e^*$ 下服从同类分布，外部是一个面。事实上，由 Euler 公式，原图开边集 $A$ 对应的对偶分量数为 $|A|-|V|+k(A)+1$，故对偶赔率为原赔率倒数的两倍。缺失原边可画成零耦合边，对应确定开启的对偶边。环和平行边也保留各自标号 \cite[第3节]{HJL}。}
+
+\paragraph{\bi{An exit inequality.}{出界不等式。}}
+\bi{Use $\tau_{W,J}$ for free zero-field correlations on a finite graph $W$, omitting indices when clear. For $x\in S\subset W$, $z\in W\setminus S$,}
+{以 $\tau_{W,J}$ 表示有限图 $W$ 上的自由零场关联，明确时略去下标。若 $x\in S\subset W$ 且 $z\in W\setminus S$，则}
+\begin{equation}\label{simon}
+ \tau_W(x,z)\le\sum_{\substack{i\in S,\,j\notin S\\ ij\in E(W)}}
+       \tau_S(x,i)\tanh(J_{ij})\,\tau_W(j,z).
+\end{equation}
+\bi{This is the finite-graph step of the modified Simon inequality \cite[Lemma~2.7, proof on pp.~19--20]{DT}, before sending the volume to infinity, at zero field.}
+{这是改进 Simon 不等式 \cite[引理2.7，第19–20页证明]{DT} 在取无穷体积极限前的有限图步骤，取零场。}
+
+\paragraph{\bi{Wiring a target set.}{目标集接线。}}
+\begin{lemma}\label{arm}
+\bi{Let $A\ne\varnothing$ in $W$. Define $S_i=\sum_{j\in A}\tau_W(i,j)$, $B=\max_i S_i$ and $D_y=\sum_{z\in W}\tau_W(y,z)$. With only $A$ wired,}
+{设 $A$ 是 $W$ 内非空集合。定义 $S_i=\sum_{j\in A}\tau_W(i,j)$、$B=\max_i S_i$、$D_y=\sum_{z\in W}\tau_W(y,z)$。仅在 $A$ 内接线时，}
+\begin{equation}\label{wire}
+ \phi_W^{A\ {\rm wired}}(y\leftrightarrow A)
+ \ge \frac{2}{3\sqrt{D_y}}\left(\frac{S_y}B\right)^{3/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Extend a correlation by zero if an endpoint is deleted. GKS and GHS imply}
+{若端点被删则将关联延为零。由 GKS 和 GHS 得}
+\[
+ 0\le\tau_W(i,j)-\tau_{W\setminus\{z\}}(i,j)
+       \le\tau_W(i,z)\tau_W(z,j).
+\]
+\bi{For distinct $z$ pin its sign plus. The resulting covariance is $\tau_W(i,j)-\tau_W(i,z)\tau_W(z,j)$ by spin flip, and it is bounded above by the correlation on the deleted graph by removing the induced nonnegative fields. Iteration and GKS allow summation over any deleted set.}
+{若 $z$ 与两端不同，将其钉正。由自旋反演，所得协方差为 $\tau_W(i,j)-\tau_W(i,z)\tau_W(z,j)$，去掉诱导的非负场可用删点图关联控制其上界。逐点迭代并用 GKS 即可对任意删点集求和。}
+
+\bi{Put field $t\ge0$ on $A$ only. Write $m_i(t)$ for magnetization and $U_t(i,j)$ for covariance. Add a ghost $g$ with interactions $t$ to $A$. In two independent sourceless currents let $C$ be the ordinary vertices connected to $g$ in their sum. Then}
+{仅对 $A$ 施加场 $t\ge0$。记磁化为 $m_i(t)$，协方差为 $U_t(i,j)$。加入辅助点 $g$，与 $A$ 内各点耦合 $t$。取两份独立无源随机流，令 $C$ 为两流之和中接到 $g$ 的普通顶点。则}
+\begin{equation}\label{current}
+ U_t(i,j)=\E\,\tau_{W\setminus C}(i,j),\qquad
+ \PP(z\in C)=m_z(t)^2 .
+\end{equation}
+\bi{For the first identity see also \cite[(2.23)]{GLMX}. Here are the details. A current assigns $n_e\ge0$ integer copies to each edge with weight $\prod_e J_e^{n_e}/n_e!$. A prescribed set of odd-degree vertices specifies its sources. By expanding exponentials the ratio of the two-source sum to the sourceless sum is the corresponding two-spin correlation. A spin paired with $g$ gives its magnetization.}
+{第一式另见 \cite[式(2.23)]{GLMX}。简述推导。随机流为每条边分配非负整数份拷贝 $n_e$，权重为 $\prod_e J_e^{n_e}/n_e!$。指定奇度点集即指定源。展开指数可知，两源总权除以无源总权即相应两点函数。与 $g$ 配对的自旋给磁化。}
+
+\bi{Normalize two currents by the square of the sourceless sum. Given the sum, a pair of currents corresponds to coloring the labeled copies, by binomial counting. If two sites are connected, switching colors along a path determined by the sum toggles both source sets at these sites. Switching $z,g$ proves the second identity. Start next with sources $\{i,j\}$ and $\varnothing$. The part with $j$ connected to $g$ has mass $m_i m_j$ by switching $j,g$. On the rest both sources are outside $C$. For fixed $C$ the two currents have no crossing copies, so the ghost component contributes exactly the sourceless weight there and the outside contributes the extra factor $\tau_{W\setminus C}(i,j)$. This proves the first identity. For $i=j$ it follows from the second.}
+{两流以无源总权的平方作归一化。给定两流之和，按二项式计数，两流分配对应给带标号拷贝染色。若两点相通，沿仅由总流确定的一条路交换颜色，即可在两份源集中同时切换这两个点。切换 $z,g$ 便得第二式。再从源集 $\{i,j\}$ 与 $\varnothing$ 出发，在 $j$ 接到 $g$ 的部分切换 $j,g$，得到质量 $m_i m_j$。其余部分两源都在 $C$ 外。固定 $C$，两流均无跨界拷贝，故辅助簇贡献其无源权重，外部则多出因子 $\tau_{W\setminus C}(i,j)$。这就证明第一式。$i=j$ 时它由第二式直接得到。}
+
+\bi{By GHS, $m_z(t)\le tS_z$. Deleting $C$ in \eqref{current} gives}
+{由 GHS 有 $m_z(t)\le tS_z$。在式 \eqref{current} 中删除 $C$ 得}
+\[
+ m_y'(t)=\sum_{j\in A}U_t(y,j)
+ \ge S_y-\sum_z\tau_W(y,z)S_z m_z(t)^2
+ \ge S_y-t^2D_y B^3 .
+\]
+\bi{Integrate to $t=\sqrt{S_y/(D_y B^3)}$ and then use monotonicity up to $+\infty$, which fixes $A$ plus.}
+{积分到 $t=\sqrt{S_y/(D_y B^3)}$，再用单调性把场提高到 $+\infty$，即固定 $A$ 为正。}
+\end{proof}
+
+
+\section{\bi{A critical arm in a sector}{扇区内的临界连接}}
+\bi{Work on the full dual $\bd$. Constants may depend on the tiling and on fixed angles. All radii in this section are hyperbolic. The susceptibility is finite for $J<b$ by sharpness \cite[Theorem~2.1 and p.~10]{DT} and the identification of thresholds \cite[Proposition~5.1]{Hut}. At $b$ every finite set $S$ containing $v$ satisfies}
+{在完整对偶格 $\bd$ 上工作。常数可依赖镶嵌和固定角度。本节半径均为双曲半径。由锐性定理 \cite[定理2.1及第10页]{DT} 和阈值的对应 \cite[命题5.1]{Hut}，$J<b$ 时磁化率有限。在 $b$ 处，每个含 $v$ 的有限集 $S$ 满足}
+\begin{equation}\label{crit}
+ \sum_{\substack{x\in S,\,y\notin S\\ x\sim y}}
+       \tanh b\,\tau_{S,b}(v,x)\ge1 .
+\end{equation}
+\bi{Otherwise a strict inequality in the other direction persists above $b$, contradicting the finite-set characterization.}
+{否则严格反向不等式在稍高于 $b$ 处仍成立，违反有限集判据。}
+
+\begin{lemma}\label{shell}
+\bi{Fix $w$ above twice the edge length in $\bd$. Put $F_J(R)=\sum_{|d(v,x)-R|\le w}\tau_{\bd,J}(v,x)$. Then $F_b(R)\le C$ uniformly in $R$. Moreover, the sum over this shell using correlations in the free ball of radius $R$ and only points inside that ball is bounded below by a positive constant for all large $R$.}
+{固定 $w$ 大于对偶边长的两倍，记 $F_J(R)=\sum_{|d(v,x)-R|\le w}\tau_{\bd,J}(v,x)$。则对 $R$ 一致地有 $F_b(R)\le C$。另一方面，若用半径 $R$ 的自由球内关联，且仅计入该球内的壳层点，则对充分大 $R$，相应和有正下界。}
+\end{lemma}
+\begin{proof}
+\bi{The lower bound follows from \eqref{crit} and bounded degree. For the upper bound take $J<b$. Concatenate two steps $v,x,y$ each of length $R+O(1)$ in the shell, requiring the angle at $x$ to be at least $\pi/3$. The rotations fixing $x$ retain a uniformly positive fraction of the second-step weight. The cosine law gives $d(v,y)=2R+O(1)$ and $x$ lies within bounded distance of the midpoint $m$ of $vy$, since}
+{下界由式 \eqref{crit} 和度有界得到。上界先取 $J<b$。取两步 $v,x,y$，每步距离均在所取的 $R+O(1)$ 壳层内，要求 $x$ 处夹角至少为 $\pi/3$。固定 $x$ 的旋转对称性保证保留第二步权重的固定正比例。余弦定理给 $d(v,y)=2R+O(1)$，且 $x$ 距 $vy$ 中点 $m$ 有界，因为}
+\[
+ \cosh d(x,m)=
+ \frac{\cosh d(x,v)+\cosh d(x,y)}{2\cosh(d(v,y)/2)} .
+\]
+\bi{Only boundedly many $x$ are possible for each $y$. Using $\tau(v,x)\tau(x,y)\le\tau(v,y)$ and covering the resulting shell by a bounded number of shells of width $2w$, we get}
+{每个 $y$ 只对应有界多个 $x$。用 $\tau(v,x)\tau(x,y)\le\tau(v,y)$ 并将所得壳层用有界多个宽 $2w$ 的壳层覆盖，得}
+\[
+ F_J(R)^2\le C_0\max_{|r-2R|\le C_1} F_J(r).
+\]
+\bi{A value above $C_0$ at a large radius would iterate to unbounded values, impossible by finite susceptibility. The constants are independent of $J$. Pass to $b$ from below by continuity on finite volumes and monotone exhaustion of free correlations.}
+{若大半径处有值超过 $C_0$，迭代将产生无界值，与磁化率有限矛盾。常数与 $J$ 无关。通过有限图连续性和自由关联的单调耗尽从下方传至 $b$。}
+\end{proof}
+
+\begin{proposition}\label{sector}
+\bi{Fix a sector of positive opening less than $\pi/2$ based at a dual vertex $v$. For every large $R$ there exist a finite subgraph $W$ inside the sector within distance $3R$ of $v$, a point $y$ of $W$ within bounded distance of $v$, and a target $A$ at distances in $[R,2R]$, such that}
+{固定以对偶顶点 $v$ 为尖端、开角为正且小于 $\pi/2$ 的扇区。对每个充分大 $R$，在扇区内距 $v$ 至多 $3R$ 处可取有限子图 $W$，在 $W$ 内取距 $v$ 有界的点 $y$ 和距离在 $[R,2R]$ 的目标集 $A$，使}
+\[
+ \phi_{W,J}^{A\ {\rm wired}}(y\leftrightarrow A)\ge cR^{-1/2}
+       \qquad (0\le b-J\le c_0/R).
+\]
+\bi{Constants are uniform in $v$ and the direction.}
+{常数对 $v$ 和方向一致。}
+\end{proposition}
+\begin{proof}
+\bi{Choose an inner angular interval $I$ about the middle direction, leaving positive margins. Let $A$ be all sites of this interval in the specified annulus and $B_0$ the free ball of radius $3R$. We claim}
+{在中间方向附近取内角区间 $I$，两侧保留正宽度。令 $A$ 包含此区间中位于上述环带的所有点，$B_0$ 为半径 $3R$ 的自由球。先证}
+\[
+ \sum_{j\in A}\tau_{B_0,b}(v,j)\ge cR .
+\]
+\bi{In the ball of radius $2R$ sum Lemma~\ref{shell} over disjoint shells in $[1.2R,1.8R]$. One of a fixed finite number of narrow angular intervals carries at least $cR$. Choose a vertex $v'$ within bounded distance of the point at a large fixed distance $D$ on the middle ray. Send $v$ to $v'$ by a symmetry, precomposing with a rotation about $v$ so that the chosen interval, as seen at $v'$, stays at angle at least $\pi/3$ from the direction back to $v$.}
+{在半径 $2R$ 的球内，将引理 \ref{shell} 的下界对 $[1.2R,1.8R]$ 内互不相交的壳层求和。把方向分成固定有限多个窄角区，至少一个承载 $cR$ 的总量。沿中间射线走固定大距离 $D$，在落点有界距离内选顶点 $v'$。用对称变换将 $v$ 送到 $v'$，预先绕 $v$ 旋转，使所选角区在 $v'$ 处与返回 $v$ 的方向夹角至少为 $\pi/3$。}
+
+\bi{By the hyperbolic sine and cosine laws, viewed from $v$ the transformed points deviate from the middle direction by $O(e^{-D})$ and their radii change by at most $D+O(1)$. Choose $D$ first, then $R$ large. These points belong to $A$ and the transformed ball lies in $B_0$. GKS via $v'$ proves the claim, since a path of bounded length inside $B_0$ gives $\tau_{B_0,b}(v,v')\ge c(D)>0$.}
+{由双曲正弦和余弦定理，从 $v$ 看，变换后的点与中间方向的偏角为 $O(e^{-D})$，半径改变至多 $D+O(1)$。先选 $D$，再取充分大的 $R$，这些点都在 $A$ 内，变换后的球包含在 $B_0$ 中。用经 $v'$ 的 GKS 不等式即得断言，因为 $B_0$ 中的有界长路径给出 $\tau_{B_0,b}(v,v')\ge c(D)>0$。}
+
+\bi{Choose each of two side rays uniformly in a fixed angular subinterval of its margin. Take $W$ induced by the points between them in $B_0$, excluding $v$. Apply \eqref{simon} inside $B_0$ from $j\in A$ to $v$ and sum, obtaining}
+{两侧边射线各自在对应留白内一段固定角区间均匀选取。令 $W$ 为 $B_0$ 中两射线之间除 $v$ 以外的点所诱导的图。在 $B_0$ 内从 $j\in A$ 向 $v$ 用式 \eqref{simon} 并求和，得}
+\begin{equation}\label{loss}
+ cR\le \sum_{\substack{z\in W,\ x\in B_0\setminus W\\ z\sim x}}
+             \tau_{B_0,b}(v,x)\sum_{j\in A}\tau_{W,b}(z,j).
+\end{equation}
+\bi{There is no exit across the outer circle. Each inner sum is at most $CR$ by Lemma~\ref{shell}, using a ball of radius $6R$ about $z$. A fixed edge at distance $l+O(1)$ has probability at most $Ce^{-l}$ of crossing a side ray, by the angular diameter of a bounded hyperbolic ball. Summing the outer weights in unit shells, the expected contribution from $d(v,x)>D_1$ is at most $CR e^{-D_1}$. Fix $D_1$ large and choose rays with this contribution below half the left side. Only boundedly many other terms remain. Thus some $y$ at bounded distance has $S_y(b)\ge c'R$.}
+{外圆没有出边。由引理 \ref{shell} 对以 $z$ 为心的半径 $6R$ 球求和，每个内和至多为 $CR$。距 $v$ 为 $l+O(1)$ 的固定边被侧射线穿过的概率至多为 $Ce^{-l}$，这由有界双曲球的视角得到。按单位厚度壳层求和外侧权重，$d(v,x)>D_1$ 部分的期望贡献至多为 $CR e^{-D_1}$。固定充分大 $D_1$，选取射线使此贡献低于左端一半。其余项数有界，故有距尖端有界的 $y$ 使 $S_y(b)\ge c'R$。}
+
+\bi{For $J\le b$ the zero-field four-spin inequality bounds the derivative of $\tau(y,j)$ in an edge coupling $J_{uv}$ by $\tau(y,u)\tau(j,v)+\tau(y,v)\tau(j,u)$. Indeed in currents with four sources and no sources, $y$ connects to at least one of the other three. Sum over the three possibilities, switch that pair and subtract the original pairing. Repeated indices follow directly from $\sigma^2=1$. Summing over edges and $j\in A$ gives}
+{对 $J\le b$，零场四点不等式给出 $\tau(y,j)$ 对边耦合 $J_{uv}$ 的导数上界 $\tau(y,u)\tau(j,v)+\tau(y,v)\tau(j,u)$。事实上，在四源流与无源流之和中，$y$ 至少接到另三点之一。按这三种可能性求和，切换对应点对并减去原配对项。下标重合时直接用 $\sigma^2=1$。对边和 $j\in A$ 求和得到}
+\[
+ 0\le S_y(b)-S_y(J)
+ \le (b-J)\,p D_y(b)B(b)\le C(b-J)R^2 .
+\]
+\bi{Taking $c_0$ small leaves $S_y(J)\ge c'R/2$, while $D_y(J),B(J)\le CR$. Apply Lemma~\ref{arm}.}
+{取充分小的 $c_0$ 仍有 $S_y(J)\ge c'R/2$，同时 $D_y(J),B(J)\le CR$。应用引理 \ref{arm} 即可。}
+\end{proof}
+
+
+\section{\bi{Geometry at bounded depth}{有界深度的几何}}
+\bi{Recenter a chosen vertex $o$ by tiling symmetries. Passing to a subsequence, a boundary limit is represented by the root component of an induced graph with pointwise convergent membership indicators in $G$. Its centers $z_n$ tend to an ideal point $\xi$. Choose the upper half-plane coordinates $o=(0,1)$ and $\xi=\infty$. For a finite ball choose instead the positive vertical axis through its center above $o$, so $z=(0,e^D)$ with $D=d(o,z)$. Use the coordinates}
+{用镶嵌对称性将指定顶点 $o$ 移回固定位置。取子列后，边界极限可表示为 $G$ 中某诱导图的根分量，顶点保留标记逐点收敛。球心 $z_n$ 趋于理想点 $\xi$。选上半平面坐标使 $o=(0,1)$、$\xi=\infty$。对于有限球则令正向竖轴在 $o$ 上方经过球心，于是 $z=(0,e^D)$，$D=d(o,z)$。采用坐标}
+\begin{equation}\label{coord}
+ X=e^u\tanh r,\qquad Y=e^u/\cosh r,\qquad
+ \dd s^2=\dd r^2+\cosh^2 r\,\dd u^2.
+\end{equation}
+\bi{Here $e^u=|(X,Y)|$ is Euclidean radius. The coordinate $r$ is signed distance to the vertical axis. Graph and hyperbolic distances on either tiling are quasi-isometric. One direction follows from the bounded edge length. For the other, sample the geodesic at unit intervals and use the bounded covering radius and finitely many types of nearby pairs. Thus graph geodesics stay within bounded Hausdorff distance of hyperbolic geodesics with the same endpoints \cite[Theorem~1.1]{Mor}.}
+{其中 $e^u=|(X,Y)|$ 是欧氏半径，$r$ 为到竖轴的有向距离。两种镶嵌的图距离和双曲距离均拟等距。一侧由边长有界得到。另一侧沿测地线按单位间隔取样，用覆盖半径有界及近距离点对类型有限即可。故图测地线与同端点双曲测地线的 Hausdorff 距离一致有界 \cite[定理1.1]{Mor}。}
+
+\begin{lemma}\label{geom}
+\bi{The following hold with uniform constants. For a finite ball set $A_0=a(o)$, and for a boundary limit use an upper bound $A_0$ for the depths of the chosen vertex.}
+{以下估计中的常数均一致。有限球取 $A_0=a(o)$，边界极限取指定顶点在逼近球列中的深度上界 $A_0$。}
+\begin{enumerate}
+\item \bi{For any retained vertex or point on a retained edge,}
+{对任一保留顶点或保留边上的点，}
+\begin{equation}\label{floor}
+ u\le L,\quad L\ge0\quad\Longrightarrow\quad
+ -\log Y\le C(1+L+A_0).
+\end{equation}
+\item \bi{In a boundary limit every vertex of the tiling with $u\ge0$ and $cu-C|r|-C>0$ is retained in the induced graph before restriction to the root component. The same holds in the finite ball for $u\le D$.}
+{在边界极限中，每个满足 $u\ge0$ 且 $cu-C|r|-C>0$ 的镶嵌顶点均保留在取根分量之前的诱导图内。有限球中若另有 $u\le D$，同样成立。}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\bi{For a hyperbolic disk $Y\ge e^{-a(o)}$ by the distance bound. For a graph ball take a vertex $v$ with $u(v)\le L$. A point of the upward vertical ray through $v$, at height $e^{L+1}$, is within $L+O(1)$ of $o$. Choose tiling vertices $z'$ near the axis tending to infinity. The segment $[v,z']$ approaches that ray, while $[o,z']$ passes near $z$. By geodesic comparison, using the graph product $(v|z)_o=(\dg(o,v)+\dg(o,z)-\dg(v,z))/2$,}
+{对双曲盘，由距离界有 $Y\ge e^{-a(o)}$。对图球取 $u(v)\le L$ 的顶点 $v$。过 $v$ 的向上竖直射线在高度 $e^{L+1}$ 处距 $o$ 至多 $L+O(1)$。沿竖轴附近取趋向无穷的格点 $z'$。线段 $[v,z']$ 趋近上述射线，$[o,z']$ 则经过 $z$ 附近。使用测地线比较，记图距离的积 $(v|z)_o=(\dg(o,v)+\dg(o,z)-\dg(v,z))/2$，有}
+\[
+ \dg(o,v)\le a(o)+2(v|z)_o,\quad
+ (v|z)_o\le(v|z')_o+C,\quad
+ (v|z')_o\le \dg(o,[v,z']_G)\le C(L+1).
+\]
+\bi{The middle inequality uses $\dg(o,z)+\dg(z,z')\le\dg(o,z')+C$. The product is bounded by distance to a graph geodesic by the triangle inequality. This proves \eqref{floor} for vertices. Both $u$ and $\log Y$ are 1-Lipschitz, so it extends to edges.}
+{中间不等式使用了 $\dg(o,z)+\dg(z,z')\le\dg(o,z')+C$。由三角不等式，上述积不超过到图测地线的距离。这对顶点证明了式 \eqref{floor}。因 $u$ 与 $\log Y$ 均为 1-Lipschitz，边上同样成立。}
+
+\bi{For the second assertion a point on the axis at coordinate $u\in[0,D]$ has hyperbolic depth $a(o)+u$ in a disk. In the graph case a vertex on $[o,z]_G$ within bounded distance of it has depth at least $a(o)+cu-C$. Moving distance $|r|$ costs at most $C(|r|+1)$ in depth. To pass both assertions to a boundary limit one may use the coordinates aligned with each finite center. With $o$ fixed these converge on compact sets to the coordinates aligned with $\xi$. Strict positivity of the lower bound ensures eventual inclusion.}
+{对第二条，盘内轴上坐标 $u\in[0,D]$ 处双曲深度为 $a(o)+u$。对图球，在 $[o,z]_G$ 上取距该处有界的顶点，深度至少为 $a(o)+cu-C$。横移距离 $|r|$ 至多损失 $C(|r|+1)$ 的深度。传到边界极限时可分别采用对准各有限球心的坐标。固定 $o$ 后，它们在紧集上趋于对准 $\xi$ 的坐标。下界严格为正确保最终保留。}
+\end{proof}
+
+\bi{We shall also need a uniform route from $o$ into the region in the second assertion. For any fixed $U>0$ one can reach within a bounded distance of $(0,e^U)$ by a retained path of length at most $C(U+1)$ in the limit. In a graph ball follow the graph geodesic toward the center. For disks, take the edge pointing closest to the center. If $\ell$ is the edge length, its angle with the inward direction is at most $\pi/q$ and}
+{还需要从 $o$ 进入第二条所述区域的统一路径。对任意固定的 $U>0$，在极限中可沿长度至多为 $C(U+1)$ 的保留路径到达 $(0,e^U)$ 的有界邻域。对图球，沿通往球心的图测地线走。对双曲盘，每步取最接近球心方向的边。记边长为 $\ell$，其与向内方向的夹角至多 $\pi/q$，且}
+\[
+ \cosh(\ell/2)=\frac{\cos(\pi/p)}{\sin(\pi/q)},\qquad
+ \cos(\pi/q)>\tanh(\ell/2).
+\]
+\bi{The first formula follows from the right triangle formed by a vertex, edge midpoint and face center. The cosine law gives a fixed positive decrease of center distance per step while that distance is sufficiently large, since $\cosh\ell-\sinh\ell\cos(\pi/q)<1$. Continue until within a fixed distance of the center. Every subpath is a uniform quasi-geodesic by the decrease, so the Morse lemma gives the required approach to the axis. Pass the bounded initial path to the limit.}
+{第一式来自顶点、边中点和面心构成的直角三角形。由 $\cosh\ell-\sinh\ell\cos(\pi/q)<1$ 及余弦定理，离球心足够远时，每步使距离减少固定正量以上。走到球心固定邻域为止。由距离递减，每个子路径均为统一拟测地线，用 Morse 引理即可保证接近所需轴上位置。将有界初段传至极限即可。}
+
+
+\section{\bi{Blocking escape at the threshold}{在阈值处阻止逃逸}}
+\bi{Fix a finite ball or a boundary limit and a vertex $o$. Keep only $u<T$ with $T$ large and avoiding vertices. By \eqref{floor} this part is finite. Fix exterior spins present in the graph to plus, with no spin added at missing sites. Write $m^{\rm arc}_o$ for the resulting zero-field expectation. We prove, for $\kd\le K\le\kd+\eps$,}
+{固定有限球或边界极限及其顶点 $o$。取充分大且避开顶点的 $T$，截取 $u<T$。由式 \eqref{floor}，此部分有限。将图中实际存在的外部自旋钉正，不在缺失处补点。记所得零场期望为 $m^{\rm arc}_o$。对 $\kd\le K\le\kd+\eps$，将证}
+\begin{equation}\label{arcest}
+ m^{\rm arc}_o\le C(1+A_0)^\kappa
+                 ( T^{-\kappa}+(K-\kd)^\kappa).
+\end{equation}
+
+\paragraph{\bi{The cutoff and its dual.}{截断与对偶。}}
+\bi{Draw each edge exiting the half-disk up to its first cut point on the semicircle $u=T$. Connect these cut points in order along that arc by a tree and contract the tree to a vertex. Keep the original coupling for each shortened edge. Inside edges stay inside by convexity. The spin expectation equals the FK probability of reaching the arc, with value zero if there is no exit edge. The resulting graph with one boundary vertex can be treated as a free graph, since fixing one cluster sign only divides its sign count by two.}
+{每条离开半盘的边画到与半圆 $u=T$ 的第一个交点为止。沿弧按顺序将交点连成树并收缩为一点。截短边保留原耦合。由凸性，内部边留在半盘内。自旋期望等于 FK 接到外弧的概率，若无出边则为零。所得只有一个边界点的图可按自由图处理，因为固定一个簇的符号只使符号数除以二。}
+
+\bi{Use labeled dual edges only a fixed distance away from the cutoff, so their original faces are untouched by the arc. Missing primal edges allow free movement between the adjacent faces, with the corresponding dual label deterministically open. Dual vertices with a path to the bottom through a region empty of drawn edges belong to one face. The geometry below supplies such paths for all targets.}
+{仅在远离截断弧固定距离以上的位置使用带标号的对偶边，保证相应原面不受弧影响。缺失原边允许在两邻面之间自由通过，对应对偶标号确定开启。能经无原边区域通到底部的对偶点同属一个面。下面的几何将为所有目标点给出这种路径。}
+
+\paragraph{\bi{One band.}{一条带。}}
+\bi{Take $L\ge C_1(1+A_0)$ and use the strip $|u-L|\le W_0$ with fixed $W_0$. After scaling both coordinates by $e^{-L}$, choose two dual vertices within the covering radius of $(\pm1,\eps_1)$. Take $\eps_1>0$ small and fixed, so the vertices lie in compact sets separated from $X=0$. At each vertex take a narrow downward sector. Its points and the downward vertical lines from them have Euclidean radii between two positive constants in these scaled coordinates. Indeed the two ideal endpoints of the bounding rays can be chosen arbitrarily close to the vertical projection of the vertex. The sectors stay on opposite sides of the vertical axis. At distance $s$ from the tip the original height is at most $Ce^{L-s}$ by the hyperbolic distance formula.}
+{取 $L\ge C_1(1+A_0)$，使用固定带宽 $W_0$ 的条带 $|u-L|\le W_0$。将两个坐标乘以 $e^{-L}$ 后，在 $(\pm1,\eps_1)$ 的覆盖半径内各选一个对偶顶点。固定充分小的 $\eps_1>0$，两点便落在远离 $X=0$ 的紧集。以每点为尖端取向下的窄扇区。缩放坐标中，两扇区的点及从它们竖直向下延伸的线的欧氏半径均在两个正常数之间。事实上，扇区两侧射线的理想端点可任意接近尖端的竖直投影。两个扇区分居竖轴两侧。由双曲距离公式，距尖端 $s$ 的点在原坐标中的高度至多为 $Ce^{L-s}$。}
+
+\bi{Use Proposition~\ref{sector} with $R=C_2L$. The two points $y$ in that proposition can be joined by a dual path of bounded length since each is at bounded distance from its tip. Choose $W_0$ to contain the sectors, the extensions and this path. Next choose $C_1,C_2$ sufficiently large. Then the target sets and all their downward extensions lie below the bound for retained edges in \eqref{floor}, since}
+{令 $R=C_2L$，应用命题 \ref{sector}。两处的点 $y$ 均距各自尖端有界，故可用有界长对偶路相连。选择 $W_0$ 使两扇区、延长线及此路都在带内。再选充分大的 $C_1,C_2$。此时两目标集及其向下延长线都低于式 \eqref{floor} 给保留边的底界，因为}
+\[
+ Ce^{(1-C_2)L}<\exp[-C(1+L+W_0+A_0)] .
+\]
+\bi{The cutoff graph is finite, so these lines can be joined below all its edges within the semicircle.}
+{截断图有限，故可在半圆内低于全部已画边的位置将这些线连起来。}
+
+\paragraph{\bi{A product comparison.}{乘积比较。}}
+\bi{Take $L$ in an arithmetic progression of fixed spacing greater than $2W_0+2$. In each band keep the two sector graphs and the short connecting path, with any shared edge counted once. Wire each target separately. Split all other identifications not intrinsic to this subgraph. Use disjoint copies across bands. This smaller random-cluster law at $J=K^*$ is a product across bands and is dominated on all these labels simultaneously by the actual dual. Indeed each identification in the smaller graph holds in the dual, while additional edges or identifications only increase the conditional opening probabilities. Formally one may keep all labels, fixing unused ones closed in the smaller graph and missing primal bonds open on the dual side. Coupled single-edge updates preserve inclusion and converge to the respective finite laws.}
+{让 $L$ 取固定间隔大于 $2W_0+2$ 的等差数列。每带仅保留两扇区子图和连接短路，重边标号只计一次。各目标集分别接线，解除其他不属于该子图本身的识别。不同带使用互不相交的副本。这个较小的 $J=K^*$ 随机簇分布在带间为乘积，并在全部这些标号上同时受实际对偶分布支配。因为小图中的识别在对偶图内均成立，而额外边或识别只会增大条件开率。严格地说，可保留全部标号，小图中固定不用的边为关闭，实际对偶中固定缺失原边对应的标号为开启。逐边耦合更新保持包含关系并收敛到各自有限分布。}
+
+\bi{In the smaller graph each arm has probability at least $cR^{-1/2}$ when $(b-J)R\le c_0$. Here the arm is required to hit its target by actual edges, as it does in its own sector with just that target wired, by stopping at the first hit. It is an increasing event under further additions. By FKG and a uniform positive conditional opening probability along the short path, the two arms and this path are open together with probability at least $c'/L$.}
+{在小图中，当 $(b-J)R\le c_0$ 时，每一臂的概率至少为 $cR^{-1/2}$。这里要求沿实际边到达本臂的目标集。在仅本目标集接线的扇区内取首次命中便能做到。该事件在进一步加边和接线下只会增强。由 FKG 以及短路上各边条件开率的统一正下界，两臂和连接路同时开启的概率至少为 $c'/L$。}
+
+\bi{Draw the two paths up to their first hits, the connecting path and the two extensions to the real axis. No jump through a wired face is used. In coordinates $(u,\arg(X+\ii Y))$ this connected curve crosses the band from angle $0$ to $\pi$. It separates $o$ from the arc by planar rectangle separation. A primal open path can cross neither a dual open labeled edge nor an extension.}
+{画出两臂到首次命中的路径、连接路及两段到实轴的延长线。全程不使用接线面的抽象跳跃。在 $(u,\arg(X+\ii Y))$ 坐标内，这条连通曲线从极角 $0$ 到 $\pi$ 横穿条带。由平面矩形分离性，它把 $o$ 与外弧分开。原图开路既不能跨越开启的对偶标号边，也不能穿过延长段。}
+
+\bi{Use bands from $C_1(1+A_0)$ to $c_3\min(T,(b-J)^{-1})$ with $c_3$ small, interpreting division by zero as infinity. For large $T$ this leaves room for all faces used. The probability of avoiding every obstruction is at most $\prod_L(1-c'/L)$ by the product comparison. Summing $1/L$ and using $b-J\asymp K-\kd$ proves \eqref{arcest}, enlarging the constant when there are no bands.}
+{从 $C_1(1+A_0)$ 到 $c_3\min(T,(b-J)^{-1})$ 取带，其中 $c_3$ 充分小，除以零按无穷处理。充分大 $T$ 时各带都给所用面留出了余地。由乘积比较，避开所有阻隔的概率至多为 $\prod_L(1-c'/L)$。对 $1/L$ 求和并利用 $b-J\asymp K-\kd$ 即得式 \eqref{arcest}，无带时只需增大常数。}
+
+
+\section{\bi{Connections on the ordered side}{有序侧的连接}}
+\bi{Fix $K>\kd$, so $J=K^*<b$. We work with free FK bonds on a boundary limit. Until connectivity to the root has been established, we may work on the whole induced graph before taking its root component. Different components have independent free laws.}
+{固定 $K>\kd$，于是 $J=K^*<b$。本节在边界极限的自由 FK 分布下工作。在证明与根连通之前，可在取根分量之前的整个诱导图上工作。不同分量的自由测度相互独立。}
+
+\paragraph{\bi{A deep dual arm.}{深处的对偶连接。}}
+\bi{On the full dual let $d_\dagger$ denote graph distance. We have}
+{记完整对偶格的图距离为 $d_\dagger$。有}
+\begin{equation}\label{mass}
+ \sum_{d_\dagger(v,y)\ge l}\tau_{\bd,J}(v,y)\le C e^{-cl}.
+\end{equation}
+\bi{Indeed finite susceptibility gives a graph ball of fixed radius $k$ for which the left side of \eqref{crit}, evaluated at $J$, is $\gamma<1$. Apply \eqref{simon} and sum over distant targets. By transitivity the supremum of the tails at distance $l>k$ is bounded by $\gamma$ times the supremum at distance $l-k-1$. Iteration proves \eqref{mass}.}
+{事实上，由磁化率有限可选固定半径 $k$ 的图球，使式 \eqref{crit} 左端在 $J$ 处为 $\gamma<1$。应用式 \eqref{simon} 并对远处目标求和。由传递性，距离 $l>k$ 的尾和上确界至多为距离 $l-k-1$ 的上确界乘以 $\gamma$。迭代即证式 \eqref{mass}。}
+
+\bi{Suppose every primal edge dual to an edge incident to $\{x:d_\dagger(v,x)<l\}$ is present. The probability of a dual path of closed primal bonds from $v$ to distance $l$ is at most $Ce^{-cl}$. To see this, delete all other primal bonds, which increases the event. Every interior dual vertex still corresponds to an intact primal face. Identifications on the outer shell can be bounded by wiring it completely. The resulting connection probability is at most the magnetization with shell spins fixed plus. Remove the shell and add fields $J$ per incident shell neighbor. By GHS, integration of covariances bounds the magnetization by $pJ$ times the sum of free correlations to the layer at $l-1$, which is bounded by \eqref{mass}.}
+{假设与 $\{x:d_\dagger(v,x)<l\}$ 关联的每条对偶边都有对应原边。则从 $v$ 沿关闭原边的对偶走到图距离 $l$ 的概率至多为 $Ce^{-cl}$。为此删掉其他全部原边，事件概率只会增大。每个内部对偶顶点仍对应完整的原面。外壳上的识别可用全部接线控制。所得连接概率至多为固定外壳为正的磁化。删去外壳，对每个邻接的壳点加入场 $J$。由 GHS 积分协方差可用到 $l-1$ 层的自由关联和乘 $pJ$ 控制磁化，代入式 \eqref{mass} 即可。}
+
+\paragraph{\bi{Crossings.}{穿越。}}
+\bi{With the coordinates \eqref{coord} at $o$, choose a fixed small $\delta>0$. For all large $L$, require primal open paths crossing}
+{采用以 $o$ 为基点的式 \eqref{coord} 坐标，固定充分小的 $\delta>0$。对充分大 $L$，要求如下两个矩形内分别有原图开路穿越}
+\begin{align*}
+ A_L&=\{|r|\le\delta L,\ L\le u\le4L\}
+          &&\bi{\text{from $u=L$ to $u=4L$},}{\text{从 $u=L$ 到 $u=4L$，}}\\
+ B_L&=\{|r|\le2\delta L,\ 2L\le u\le4L\}
+          &&\bi{\text{from $r=-2\delta L$ to $r=2\delta L$}.}{\text{从 $r=-2\delta L$ 到 $r=2\delta L$。}}
+\end{align*}
+\bi{Paths are drawn as unions of edge segments, allowing partial first and last edges. Lemma~\ref{geom} and the 1-Lipschitz coordinates give a hyperbolic neighborhood of radius $cL$ contained in the retained region, by reducing $\delta,c$.}
+{路径按实际边线段绘制，允许首尾边只取部分。由引理 \ref{geom} 及两坐标的 1-Lipschitz 性，减小 $\delta,c$ 即知矩形的半径 $cL$ 双曲邻域内所有格点均保留。}
+
+\bi{Here is the precise use of planar separation. Draw all dual vertices and the dual segments of closed primal edges as a black set. For each desired crossing lengthen the rectangle by a constant $D_0$ at the two target ends and narrow it by $D_0$ at the other sides, in the displayed coordinates. Choose $D_0$ larger than ten face diameters of either tiling. In the adjusted rectangle either the black set crosses in the perpendicular direction, or its complement crosses in the desired direction. This is rectangle duality for a finite embedded graph, obtained for example by tracing the boundary of the region reachable from one end in the complement.}
+{说明平面分离的具体用法。将所有对偶顶点及关闭原边对应的对偶线段画黑。对每个所求穿越，在上述坐标中将目标两端各向外延长常数 $D_0$，另两侧各内缩 $D_0$，取 $D_0$ 大于两种镶嵌面直径的十倍。调整后的矩形中，或有黑集沿垂直方向穿越，或有其补集沿所需方向穿越。这是有限平面嵌入图的矩形对偶性，可沿补集中从一端可达区域的边界追踪得到。}
+
+\bi{A complement path may be perturbed to cross dual edges transversally away from vertices. Reading successive dual faces then gives an open primal walk: each face contains its primal vertex, and transitions cross only nonblack edges. The walk lies within a bounded hyperbolic distance of the path, less than $D_0$ by construction, so it contains the original crossing. The fixed collar avoids endpoint conventions, and the rectangle sides may be perturbed slightly to avoid degeneracies.}
+{补集路径可小幅移动，使其远离顶点并横截对偶边。沿途读取依次经过的对偶面即得到原图开游走，每个面含一个原图顶点，换面只跨非黑边。该游走距补集路径的双曲距离有界，按构造小于 $D_0$，故包含原矩形穿越。固定余量使端点约定不影响结论，矩形边也可微调以避开退化情形。}
+
+\bi{On failure for $A_L$ a black crossing meets $r=0$ and moves at least $\delta L-O(1)$ in $r$. For $B_L$ it meets $u=3L$ and moves at least $L-O(1)$ in $u$. The relevant two center segments have lengths $O(L)$ in the hyperbolic metric: at fixed $u$ the length element is $|\dd r|$. Bounded neighborhoods of the segments contain only $O(L)$ dual vertices. From one of them a dual arm of graph radius $\lfloor c'L\rfloor$ is necessary, since each dual step has bounded length. Taking $c'$ small ensures the hypothesis of the deep-arm estimate. The probability of either failure is at most $CLe^{-c''L}$.}
+{若 $A_L$ 的要求失败，黑穿越经过 $r=0$，在 $r$ 上至少移动 $\delta L-O(1)$。若 $B_L$ 的要求失败，黑穿越经过 $u=3L$，在 $u$ 上至少移动 $L-O(1)$。两条所用中线的双曲长度都是 $O(L)$，固定 $u$ 时线元为 $|\dd r|$。中线的有界邻域内仅有 $O(L)$ 个对偶顶点。其中至少一点必须有图半径 $\lfloor c'L\rfloor$ 的对偶臂，因为对偶边长度有界。取充分小的 $c'$ 即满足深处对偶估计的条件。任一要求失败的概率至多为 $CLe^{-c''L}$。}
+
+\paragraph{\bi{A path from every starting point.}{从任意起点出发。}}
+\bi{Choose $L_*$ large enough that the sum of the failure bounds for $L=2^j L_*$, $j\ge0$, is below $1/2$. Each crossing of $B_L$ intersects both longitudinal crossings of $A_L$ and $A_{2L}$ by planar separation on their overlap. Thus all crossings form a connected unbounded set. They can be connected to $o$ by opening a bounded number of prescribed edges. Indeed use the inward path after Lemma~\ref{geom} to reach near $(0,e^{L_*})$. Inside the retained region connect to all possible starting vertices adjacent to the first end of $A_{L_*}$.}
+{取充分大的 $L_*$，使 $L=2^jL_*$、$j\ge0$ 的失败概率上界之和小于 $1/2$。每个 $B_L$ 的横穿由重叠矩形中的平面分离性同时与 $A_L,A_{2L}$ 的纵穿相交。因而全部穿越构成无界连通集。开启有界多条预先指定的边即可将其接到 $o$。先用引理 \ref{geom} 后的向内路径到达 $(0,e^{L_*})$ 附近，再在保留区域内接到所有可能与 $A_{L_*}$ 起截面相邻的起始顶点。}
+
+\bi{For the latter connections follow within bounded distance the segment $u=L_*$, $|r|\le\delta L_*$. It lies in the deep region just used, so shortest graph paths to these vertices stay inside by geodesic comparison. The number of edges required depends only on $L_*$ and the tiling. By FKG and the conditional lower bound $\tanh K$, the full event, denoted by $E_o$, has probability at least $c(K)>0$. This argument works at any vertex $x$ in the limit, since its depth in the approximating sequence stays bounded, and all lower bounds are independent of that depth.}
+{后一组连接可在 $u=L_*$、$|r|\le\delta L_*$ 的线段有界邻域内完成。该段位于上述深处区域，故由测地线比较，到这些点的图最短路径留在保留区域内。所需边数仅依赖 $L_*$ 和镶嵌。由 FKG 与条件开率下界 $\tanh K$，整个事件 $E_o$ 的概率至少为 $c(K)>0$。极限中任一顶点 $x$ 的深度在逼近序列中仍有界，且这里的下界与深度无关，故同一论证适用。}
+
+\bi{For two vertices $x,y$ use the same ideal point and the same orientation of the upper half-plane. In the coordinates at $x$ the change to those at $y$ is $(X,Y)\mapsto((X-X_y)/Y_y,Y/Y_y)$. Along the unbounded path made at $y$, $u_y\to\infty$ and $|r_y|\le\delta u_y+O(1)$, since both types of rectangles satisfy this bound. Thus $Y\to\infty$, $u_x-u_y=O_{x,y}(1)$ and $r_x-r_y\to0$ by $r=\operatorname{arsinh}(X/Y)$.}
+{对两个顶点 $x,y$ 采用相同的理想点及上半平面定向。在以 $x$ 为基点的坐标中，改到 $y$ 的坐标为 $(X,Y)\mapsto((X-X_y)/Y_y,Y/Y_y)$。沿从 $y$ 构造出的无界路径，$u_y\to\infty$ 且 $|r_y|\le\delta u_y+O(1)$，因为两种矩形都满足此界。于是 $Y\to\infty$，$u_x-u_y=O_{x,y}(1)$，并由 $r=\operatorname{arsinh}(X/Y)$ 得 $r_x-r_y\to0$。}
+
+\bi{To ensure intersection despite the change of coordinates, also ask at $x$ for a transverse crossing of}
+{为在换坐标后仍能确保相交，在 $x$ 处另要求如下矩形的横穿}
+\[
+ B'_L=\{|r_x|\le 5\delta L,\quad 2L\le u_x\le4L\}.
+\]
+\bi{Include these wider crossings at every scale in $E_x$ from the outset. The previous proof applies unchanged after choosing $\delta$ small enough and increasing $L_*$. Each wider crossing intersects $A_L$ at $x$. For the path from $y$ use only the original rectangles. In the slab $2L\le u_x\le4L$ its tail stays strictly inside $|r_x|<5\delta L$ for all sufficiently large $L$. It must therefore intersect the wider crossing. By FKG, $x,y$ connect with probability at least $c(K)^2$. Free two-point correlations dominate this probability, proving the ordered part of Theorem~\ref{main}.}
+{从一开始就把每层的加宽横穿也列入 $E_x$。取足够小的 $\delta$ 并增大 $L_*$ 后，前述证明不变。每条加宽横穿与 $x$ 处的 $A_L$ 纵穿相交。从 $y$ 出发的路径则只用原来的矩形。在 $2L\le u_x\le4L$ 范围内，充分大 $L$ 时其尾段严格留在 $|r_x|<5\delta L$ 内，故必与加宽横穿相交。由 FKG，$x,y$ 的连接概率至少为 $c(K)^2$。自由两点函数支配此概率，定理 \ref{main} 的有序部分得证。}
+
+
+\section{\bi{Passage to the two observables}{从连接估计到两种观测量}}
+\paragraph{\bi{A specified boundary limit.}{给定的边界极限。}}
+\bi{At $K=\kd$ let $T\to\infty$ in \eqref{arcest}. The finite regions exhaust the component, with the exterior spins of that component fixed plus. Their decreasing magnetizations converge to zero. Monotonicity gives the same conclusion for every $K<\kd$. This applies to each vertex of the countable graph. Thus the wired measure has no infinite cluster, and the plus and minus spin states agree by monotone coupling. They bound every Gibbs state. This finishes Theorem~\ref{main}.}
+{取 $K=\kd$ 并在式 \eqref{arcest} 中令 $T\to\infty$。有限区域耗尽所在分量，外部只固定该分量中的自旋为正。其磁化递减趋于零。由单调性，任意 $K<\kd$ 同样成立。该结论适用于可数图内每个顶点。因此接线测度无无限簇，单调耦合给出正负自旋态相同。它们夹住所有 Gibbs 态，定理 \ref{main} 得证。}
+
+\paragraph{\bi{A finite ball in a small field.}{小场下的有限球。}}
+\bi{Take $A_0=a(o)\le T$. The retained part $u<T$ has at most $Ce^{C_4T}$ vertices. Indeed \eqref{floor} puts it in $|X|\le e^T$, $e^{-C'(1+T)}\le Y\le e^T$. Pack disjoint balls of a fixed small radius about its vertices, using hyperbolic area $\dd X\,\dd Y/Y^2$ in a fixed enlargement. Fixing exterior spins plus increases the magnetization. The derivative in the interior field is a sum of covariances, each at most one. Consequently}
+{取 $A_0=a(o)\le T$。保留部分 $u<T$ 内至多有 $Ce^{C_4T}$ 个顶点。事实上，由式 \eqref{floor}，这些点位于 $|X|\le e^T$、$e^{-C'(1+T)}\le Y\le e^T$ 之内。在各点放置固定小半径的不交球，并在略放大的区域用双曲面积元 $\dd X\,\dd Y/Y^2$ 计数即可。将外部自旋钉正使磁化增大。磁化对内部场的导数为协方差之和，每项至多为一。因此}
+\[
+ \av{\sigma_o}^{\fr}_{X(z,n),K,h}
+ \le C(1+a(o))^\kappa ( T^{-\kappa}+(K-\kd)_+^\kappa)
+           + C h e^{C_4T}.
+\]
+\bi{For $K<\kd$ use the bound at $\kd$. For a uniform vertex the depth has a uniform exponential tail. For disks the size is comparable to $e^n$ by bounded cell diameters and areas. Graph balls grow by a fixed factor per step by positive isoperimetry and bounded degree. Average, bounding the part with $a(o)>T$ by its probability. Taking $T=(2C_4)^{-1}\log(1/h)+O(1)$ gives \eqref{eq:main} for small $h$. Increase the constant for the remaining interval.}
+{当 $K<\kd$ 时使用 $\kd$ 处的界。对等权顶点，深度具有统一的指数尾。双曲盘的点数由胞腔直径和面积有界可知与 $e^n$ 同阶。图球由正等周常数和度有界可知每步至少增加固定比例。取平均时以 $a(o)>T$ 的概率控制相应部分。取 $T=(2C_4)^{-1}\log(1/h)+O(1)$ 即得小场下的式 \eqref{eq:main}，增大常数可覆盖余下区间。}
+
+\paragraph{\bi{The ordered side in finite balls.}{有限球的有序侧。}}
+\bi{In a finite free graph, summing cluster signs in field $h$ weights the zero-field FK law by $\prod_C\cosh(h|C|)$ up to normalization, and the conditional mean sign of $C$ is $\tanh(h|C|)$. The weight increases under mergers, so FKG gives}
+{在有限自由图上，对场 $h$ 中的簇符号求和，使零场 FK 权重在归一化前乘以 $\prod_C\cosh(h|C|)$，而 $C$ 的条件平均符号为 $\tanh(h|C|)$。权重随合簇增大，故由 FKG 有}
+\[
+ \av{\sigma_o}^{\fr}_{X,K,h}
+ \ge \E^{\fr}_{X,K,0}[\tanh(h|C_o|)] .
+\]
+\bi{Fix $h>0$ and take sequences of roots with bounded depth. Any subsequence admits a further local limit as above. By GKS the lower limit of the left side is at least the free expectation in this limit graph, by first restricting to a fixed rooted neighborhood and then exhausting. That expectation is at least $c(K)$ by Theorem~\ref{main} and the last display. Indeed free bonds on a nested exhaustion may be coupled increasingly, so every finite open connection in their union appears eventually.}
+{固定 $h>0$，取深度有界的根列。任一子列均可再取子列得到前述局部极限。先限制到固定半径根邻域再取耗尽，由 GKS 可知左端下极限至少为该极限图上的自由期望。由定理 \ref{main} 和上式，此期望至少为 $c(K)$。事实上，嵌套耗尽上的自由开边可递增耦合，其并中的每条有限开路最终都会出现。}
+
+\bi{In particular for a fixed depth bound containing at least half the vertices by the exponential tail, the lower limit of the minimum over those roots is at least $c(K)$, independently of $h$. Average and let $h\downarrow0$ to finish Theorem~\ref{avg}.}
+{特别地，由指数尾可固定一个深度上界使其内包含至少一半顶点。对这些根取磁化的最小值，其下极限至少为 $c(K)$，与 $h$ 无关。取平均后令 $h\downarrow0$，定理 \ref{avg} 得证。}
+
+\bi{The exponent $\kappa$ is an upper-bound exponent. The proof does not identify the exact decay in field, or the number of infinite clusters on boundary limits above $\kd$. A root whose depth diverges sees the full graph locally and is outside the bounded-depth assertion.}
+{指数 $\kappa$ 仅用于上界。证明未确定真实的场衰减律，也未判定高于 $\kd$ 时边界极限上的无限簇数。若根的深度趋于无穷，则局部看到完整图，不属于有界深度的结论。}
+
+\input{contributions}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{HJL} O. H\"aggstr\"om, J. Jonasson, R. Lyons.
+Explicit isoperimetric constants and phase transitions in the random-cluster model.
+\arc{math/0008191}.
+\bibitem{Hut} T. Hutchcroft.
+Continuity of the Ising phase transition on nonamenable groups.
+\arc{2007.15625}.
+\bibitem{Ben} I. Benjamini.
+$p_c$, $p_u$ and graph limits.
+\arc{1707.08544}.
+\bibitem{JDKP} Y. Jiang, I. Dumer, A. A. Kovalev, L. P. Pryadko.
+Duality and free energy analyticity bounds for few-body Ising models with extensive homology rank.
+\arc{1805.00644}.
+\bibitem{WNO} X. Wang, Z. Nussinov, G. Ortiz.
+Emergence of a boundary-sensitive phase in hyperbolic Ising models.
+\arc{2507.21044}.
+\bibitem{Jar} S. Jaroszewicz, N. Mendez, M. P. Beccar-Varela, M. C. Mariani.
+Two temperature scales in the Ising model on the $\{5,4\}$ hyperbolic lattice with free boundaries: susceptibility peak and boundary-induced order.
+\arc{2609.29323}.
+\bibitem{Dey} P. Dey, D. Banerjee, A. Kundu, R. Sinha.
+The 2d Ising Model on Hyperbolic Lattices and the Role of Boundary Conditions.
+\arc{2611.07045}.
+\bibitem{DT} H. Duminil-Copin, V. Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model.
+\arc{1502.03050}.
+\bibitem{GLMX} H. Ge, X. Li, W. Mei, A. Xia.
+The semi-infinite Ising model revisited: Sharpness of the surface phase transition and exponential decay of truncated correlations off criticality.
+\arc{2612.03704}.
+\bibitem{Mor} S. Gou\"ezel, V. Shchur.
+A corrected quantitative version of the Morse lemma.
+\arc{1810.04579}.
+\end{thebibliography}
+\end{document}

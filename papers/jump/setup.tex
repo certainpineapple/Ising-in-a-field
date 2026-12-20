@@ -1,0 +1,100 @@
+\section{\bi{Model and results}{模型与结论}}
+\bi{A long straight row can lose order by a single interruption. A whole frame has two parallel routes past that interruption. How do these competing effects enter the size of the magnetization jump? We study a graph on which both features recur at arbitrarily large scales.}
+{一条长直边可因一处阻断而失去连通，整个外框却有两条平行通路。这两种效应怎样决定磁化跳跃的大小？下面的图在任意大尺度上反复出现这两种结构。}
+
+\bi{Start with one unit cell $C_0$. For an integer $b_r\ge3$, place translates of $C_{r-1}$ on the outer ring of a $b_r\times b_r$ array. The resulting $C_r$ has side length $L_r$ and $V_r$ retained cell centers, with}
+{从单个单位格 $C_0$ 出发。取整数 $b_r\ge3$，在 $b_r\times b_r$ 方阵的最外圈摆放 $C_{r-1}$ 的平移副本。所得 $C_r$ 的边长为 $L_r$，保留格心数为 $V_r$，其中}
+\[
+ L_0=V_0=1,\qquad L_r=b_rL_{r-1},\qquad V_r=4(b_r-1)V_{r-1}.
+\]
+\bi{Nest the old copy alternately in the lower left and upper right corners. Denote the union of the retained centers by $\G$, keeping its partitions into translates of $C_r$. Neighbors in the skeleton share a cell edge. For all pair interactions the distance is $d(x,y)=|x-y|_\infty$. Throughout the paper assume}
+{交替将旧块嵌在左下角和右上角。保留格心的并记为 $\G$，保留它在各层的对齐分块。骨架近邻对应共享一条格边的单位格。点对作用采用距离 $d(x,y)=|x-y|_\infty$。全文假设}
+\begin{equation}\label{eq:F}
+ S=\sum_{r\ge1}2^{-r}\log b_r=\infty,\qquad
+ F(t)=t V_{r-1}/L_{r-1}\quad (L_{r-1}\le t<L_r).
+\end{equation}
+\bi{All logarithms are natural. In particular $F(L_r)=V_r$. The jump factor $4(b_r-1)/b_r$ is part of the definition. The normalization of $K$ below depends on this convention. For a finite set $U$ the free partition function is}
+{对数均为自然对数。特别地 $F(L_r)=V_r$，跳跃倍数 $4(b_r-1)/b_r$ 是定义的一部分。下文 $K$ 的归一化依赖于这个约定。有限集合 $U$ 的自由配分函数为}
+\begin{equation}\label{eq:model}
+ Z_U(h)=\sum_{\sigma\in\{-1,1\}^U}
+ \exp\left(\beta\sum_{\{x,y\}\subset U}J(y-x)\sigma_x\sigma_y
+                  +h\sum_{x\in U}\sigma_x\right).
+\end{equation}
+\bi{Pairs are unordered and distinct. Write}
+{每对不同点只计一次。记}
+\[
+ p(\beta,h)=\lim_{r\to\infty} V_r^{-1}\log Z_{C_r}(h),\qquad
+ M(\beta)=\partial_{h+}p(\beta,0),\qquad
+ \bc=\inf\{\beta>0:M(\beta)>0\}.
+\]
+\bi{Write $m_v^+(\beta)$ for the zero-field plus-state magnetization at a fixed $v$, obtained by fixing all exterior spins to $+1$ and exhausting $\G$.}
+{记 $m_v^+(\beta)$ 为固定点 $v$ 的零场正边界磁化，先固定外部自旋全正再耗尽 $\G$。}
+
+\begin{theorem}\label{th:main}
+\bi{Let $K>0$ and $J_0\ge0$ be finite. For}
+{设 $K>0$ 与 $J_0\ge0$ 均有限。对作用}
+\[
+ J(z)=\frac K{F(|z|_\infty)^2}+J_0\ind_{\{|z|_1=1\}}
+\]
+\bi{the pressure exists, $0<\bc<\infty$, and}
+{压强极限存在，$0<\bc<\infty$，且}
+\begin{equation}\label{eq:product}
+                 \boxed{2\bc K \mc^2=1},\qquad \mc=M(\bc).
+\end{equation}
+\bi{For $\beta<\bc$ every $m_v^+$ vanishes. For $\beta>\bc$ one has $\inf_v m_v^+>0$.}
+{当 $\beta<\bc$ 时所有 $m_v^+$ 均为零。当 $\beta>\bc$ 时 $\inf_v m_v^+>0$。}
+\end{theorem}
+
+\bi{The distinction at $\bc$ matters. Equation~\eqref{eq:product} concerns the pressure derivative after taking the volume limit. We do not infer a jump at any prescribed vertex. Nor does the equation determine $\bc$ separately. Examples include $b_r=2^{2^r}$ and $b_r=3^{\lceil2^r/r\rceil}$. In both examples $\log V_r/\log L_r\to1$.}
+{临界点上的区别很重要。式 \eqref{eq:product} 涉及先取体积极限再求导的压强。我们没有据此推出任何指定点上的跳跃，也没有单独确定 $\bc$。定理覆盖 $b_r=2^{2^r}$ 和 $b_r=3^{\lceil2^r/r\rceil}$，两者均有 $\log V_r/\log L_r\to1$。}
+
+\subsection{\bi{Relation to chain results}{与整链结果的关系}}
+\bi{For this geometry with nearest-neighbor interactions alone, the positive-temperature ordering criterion in \cite{frames} is convergence of the series in \eqref{eq:F}. The divergence assumed here puts the nearest-neighbor model on the disordered side. We retain the single and double rows of that construction but must now account for edges that cross an entire row segment in one step.}
+{在同一几何上，只有最近邻作用时，文献 \cite{frames} 给出的正温有序判据是式 \eqref{eq:F} 中的级数收敛。本文的发散假设使最近邻模型处于无序一侧。我们保留其中的单排、双排构造，还要处理一步跨过整段通道的长边。}
+
+\bi{For an inverse-square chain, Aizenman, Chayes, Chayes and Newman \cite[pp.~2, 4, (1.1), (1.5)--(1.6)]{ACCN} proved the magnetization dichotomy. Their Ising Hamiltonian has a factor $1/2$ in front of the unordered sum, so their tail coefficient is $2K$ in our units. Imbrie and Newman \cite[pp.~312--313, Theorem 1.2]{IN} discussed the predicted equality and proved a strong-nearest-neighbor criterion. Duminil-Copin, Garban and Tassion \cite[Lemmas 2--3 and Theorem 4]{DGT} gave a block proof of the two bounds behind this criterion and the discontinuity. Wang et al.\ \cite[Theorems 1--2 and supplement X]{Wang} obtained a domain-energy criterion and a jump inequality for general summable translation-invariant chains. We use their exposure of long bonds and endpoint neighborhoods.}
+{逆平方整链的磁化二择结论见 Aizenman、Chayes、Chayes 和 Newman \cite[第 2、4 页，式 (1.1)、(1.5)--(1.6)]{ACCN}。其 Ising 哈密顿量在无序对求和前有因子 $1/2$，故其尾系数对应本文的 $2K$。Imbrie 和 Newman \cite[第 312--313 页，定理 1.2]{IN} 讨论了等式预言并证明强近邻判据。Duminil-Copin、Garban 和 Tassion \cite[引理 2--3、定理 4]{DGT} 用块方法处理了强近邻有序和磁化间隙。Wang 等 \cite[定理 1--2、补充材料 X]{Wang} 对一般可和平移不变整链给出畴能判据和跳跃不等式。下文沿用其对长键和端点邻域的揭示次序。}
+
+\bi{Bhattacharya \cite[(1)--(3), supplement S2--S5]{Bhat} proved the equality for scalar translation-invariant chains with $n^2J_n\to K>0$. We adopt the comparison by deleting interactions in small fields, the use of free boundary records and the strict-surplus contradiction from that work. On our strips the number of spins per period grows. Moreover, the tail seen far beyond the current row is governed by later frames. A uniform logarithmic bound on the cost of cutting one strip is unavailable. We control the \emph{increment} of the cost by comparing cuts across levels, then recover a single large free cluster by reserving bonds across gaps. The final growth argument keeps the coefficient of the logarithm along a row, and uses the second route whenever it completes a frame. A separate equality for independent percolation on an ultrametric lattice \cite[Theorem 1.2]{BH} uses a kernel with a double logarithm.}
+{Bhattacharya \cite[式 (1)--(3)、补充材料 S2--S5]{Bhat} 证明了满足 $n^2J_n\to K>0$ 的标量平移不变整链的等式。本文沿用其中小场删键比较、自由边界记录长度和严格余量反证。这里的条带每周期自旋数越来越多，越过本层后的远尾又由后续各框决定。单条带的截断代价缺乏统一的对数界。我们跨层比较切口，控制代价的增量，再预留一部分跨缺口的键，得到自由段内的单个大簇。最后的放大论证在直边上保留对数系数，在跨越整层时利用第二条通路。超度量格独立渗流的另一条等式 \cite[定理 1.2]{BH} 使用含双对数的核。}
+
+\subsection{\bi{Two bounds to be proved}{分开证明的两条界}}
+\bi{We work with a nonnegative even displacement kernel on $\Z^2\setminus\{0\}$, finite at every displacement. Set $u(z)=F(|z|_\infty)^2J(z)$ and assume $K_0=\max(1,\sup u)<\infty$. Define}
+{以下取 $\Z^2\setminus\{0\}$ 上逐项有限的非负偶位移核。置 $u(z)=F(|z|_\infty)^2J(z)$，假设 $K_0=\max(1,\sup u)<\infty$。定义}
+\begin{equation}\label{eq:coeff}
+ K_-=\liminf_{|z|_\infty\to\infty}u(z),\qquad
+ K_e=\lim_{\delta\downarrow0}\ %
+ \limsup_{\substack{|z|_\infty\to\infty\\|z\cdot e^\perp|\le\delta |z\cdot e|}}u(z),
+ \quad K_a=\min_{e=e_1,e_2}K_e .
+\end{equation}
+\bi{Here $e_1,e_2$ are the coordinate directions. Two implications suffice.}
+{这里 $e_1,e_2$ 是两个坐标方向。证明以下两条蕴含即可。}
+\begin{align}
+ M(\beta)>0&\ \Longrightarrow\ 2\beta K_a M(\beta)^2\ge1, \label{eq:low}\\
+ 2\beta K_- M(\beta)^2>1&\ \Longrightarrow\
+ \exists\,0<\beta'<\beta:\ \inf_v m_v^+(\beta')>0 . \label{eq:high}
+\end{align}
+\bi{We will also prove $M=0\Rightarrow m_v^+=0$ for all $v$. In \eqref{eq:high} the inequality is strict. The construction uses only a fixed finite starting scale before lowering the inverse temperature.}
+{还将证明 $M=0$ 推出所有 $m_v^+=0$。式 \eqref{eq:high} 的前提为严格不等式。构造只需在降低逆温前固定一个有限起步尺度。}
+
+\subsection{\bi{Basic estimates}{基本估计}}\label{sec:basic}
+\bi{Let $Q(v,R)$ be the closed ball in $d$. Write $a=L_{r-1}, V=V_{r-1}, b=b_r$ when the layer is clear. At $a\le R<ba$ a ball meets a bounded number of level $r$ frames and $O(1+R/a)$ children in each. Since $F(t)/t$ is nondecreasing and $F(2t)\le8F(t)$, dyadic summation gives, uniformly for $R\ge1$,}
+{以 $Q(v,R)$ 表示距离 $d$ 下的闭球。层号明确时简记 $a=L_{r-1}, V=V_{r-1}, b=b_r$。当 $a\le R<ba$，球只碰有界个 $r$ 级外框，每框内只碰 $O(1+R/a)$ 个子块。由 $F(t)/t$ 不减及 $F(2t)\le8F(t)$，二进求和给出对 $R\ge1$ 的一致估计}
+\begin{equation}\label{eq:tail}
+ |Q(v,R)|\le C F(R),\qquad
+ \sum_{d(v,y)\ge R} J(y-v)\le C K_0/F(R).
+\end{equation}
+\bi{In particular the total strength of edges of length at least $\eta R$ touching $Q(v,8R)$ is bounded by $C_\eta K_0$ for fixed $\eta>0$. Constants may change between uses.}
+{特别地，对固定 $\eta>0$，长度至少 $\eta R$ 且触及 $Q(v,8R)$ 的所有边的总强度至多为 $C_\eta K_0$。下文常数可随行改变。}
+
+\bi{Cut off interactions beyond a fixed distance $R$. Splitting a larger frame into level $n$ blocks costs at most $C_{\beta,R}L_n/V_n$ per site, since only a boundary strip is affected. This tends to zero. Restoring the uniformly small tail gives existence of the pressure, also for plus boundary conditions uniformly over actual copies of a frame. For $T_n(x)$ the block containing $x$, set}
+{先截断固定距离 $R$ 以外的作用。将大框切分成 $n$ 级块只影响边带，每点开销至多 $C_{\beta,R}L_n/V_n\to0$。恢复一致小的远尾即得压强存在，实际各副本正边界下也一致趋于同一极限。以 $T_n(x)$ 表示含 $x$ 的块，置}
+\[
+ \rho_{n,x}=\av{\sigma_x}_{T_n(x),\beta,0}^+,\qquad
+ M_n=\sup_{T\simeq C_n}V_n^{-1}\sum_{x\in T}\rho_{n,x}.
+\]
+\bi{The supremum runs over the given partition. Plus boundary monotonicity makes $M_n$ decrease. By convexity in the field each limiting positive secant slope of the pressure is at least $\lim M_n$. Conversely, imposing plus boundaries on all $n$-blocks bounds the bulk magnetization at $h>0$ by $M_n+h V_n$, since the derivative per spin is bounded by $V_n$. Integrate first, then take the volume limit, $h\downarrow0$ and $n\to\infty$. Thus $M_n\downarrow M$. For fixed $n$ the derivatives in $\beta$ are uniformly bounded over copies by summability. Hence $M$ is upper semicontinuous and nondecreasing, so right continuous. Also $\inf_v m_v^+>0$ implies $M>0$.}
+{上确界只取给定分块中的副本。正边界域单调性使 $M_n$ 递减。由场凸性，极限压强从零场出发的各正向割线斜率均至少为 $\lim M_n$。反向对各 $n$ 级块施加正边界，每点磁化对场导数至多为 $V_n$，故在 $h>0$ 时平均磁化至多 $M_n+h V_n$。先积分，再取体积极限、$h\downarrow0$ 和 $n\to\infty$，得 $M_n\downarrow M$。固定 $n$ 后，可和性使各副本对 $\beta$ 的导数一致有界。故 $M$ 上半连续且不减，从而右连续。此外 $\inf_v m_v^+>0$ 推出 $M>0$。}
+
+\bi{We use the standard GKS inequalities, Holley comparison, and the $q=2$ random-cluster representation (FK) \cite{GKS,Holley,Grimmett}. An edge with coupling $J$ has parameter $1-e^{-2\beta J}$. Given all other edges its open probability is this parameter or $\tanh(\beta J)$. Under $\phi_X^w$ all edges touching $X$ retain their labels and exterior vertices are wired together. Plus magnetization is the probability of reaching the exterior by actual open edges. Under the free measure independent fair signs on clusters give the zero-field spins. Conditioning on revealed edges induces a wiring, with more wiring increasing connection probabilities. Thus if only edges not touching a set have been seen, and possibly some touching it have been seen closed, the fully wired law on that set bounds increasing events from above. We use positive association also for decreasing events. Infinite sets of incident edges at finite volumes can be truncated first, by \eqref{eq:tail}.}
+{采用标准 GKS 不等式、Holley 比较及 $q=2$ 随机簇表示（FK）\cite{GKS,Holley,Grimmett}。耦合 $J$ 的边参数为 $1-e^{-2\beta J}$。给定其余边，条件开率为此参数或 $\tanh(\beta J)$。在 $\phi_X^w$ 下所有触及 $X$ 的边保留标签，外部顶点接线为一体。正边界磁化等于经真实开边抵达外部的概率。自由边界下对各簇独立赋公平正负号即得零场自旋。已揭示边诱导条件接线，增加接线使连通概率上升。因而若只看过不触及某集合的边，另可能见到若干触及该集合的边关闭，则该集合上的全接线律给出增事件的上界。递减事件也满足正关联。有限域上的无穷多条入射边可由式 \eqref{eq:tail} 先作截断。}

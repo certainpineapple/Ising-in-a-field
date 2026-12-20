@@ -1,0 +1,46 @@
+\section{\bi{What persists in the spectrum}{谱中保留下来的贡献}}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{th:spec}}{定理 \ref{th:spec} 的证明}]
+\bi{Positivity follows from \eqref{eq:gram} and passage to the limit on finite sets. Write $H_L^0=(1/(a+b-1))_{a,b=1}^L$. This matrix has norm at most $\pi$. Indeed for $x=a-1/2$ the midpoint sum of $y^{-1/2}/(x+y)$ on unit intervals is at most its integral $\pi/\sqrt x$ by convexity, so Schur's test applies. Equations \eqref{eq:entry} and \eqref{eq:rankone} give uniform boundedness and}
+{正性来自 \eqref{eq:gram} 及在有限点集上取极限。记 $H_L^0=(1/(a+b-1))_{a,b=1}^L$。此矩阵范数至多为 $\pi$。事实上令 $x=a-1/2$，由凸性，$y^{-1/2}/(x+y)$ 在各单位区间上的中点和至多为积分 $\pi/\sqrt x$，可用 Schur 判据。由式 \eqref{eq:entry} 及 \eqref{eq:rankone} 得一致有界性及}
+\[
+ \|M_L-C_0 bb^\top\otimes H_L^0\|_{\HS}=O(1).
+\]
+\bi{There are at most $r$ positions per block at distance $r$. The cross term in the squared norm is bounded by a constant times $\sum_{r\le2L}(r^{-3}+L^{-1})$. Hence $\tr M_L^2$ has the claimed error by $\tr (H_L^0)^2=\log L+O(1)$. Summing the diagonal of \eqref{eq:entry} gives the trace itself.}
+{每个层对在距离 $r$ 上至多有 $r$ 个位置。平方范数中的交叉项至多为常数乘 $\sum_{r\le2L}(r^{-3}+L^{-1})$。由 $\tr (H_L^0)^2=\log L+O(1)$ 得所述 $\tr M_L^2$ 误差。对 \eqref{eq:entry} 的对角项求和则得迹本身。}
+
+\bi{The comparison matrix has a single nonzero layer eigenvalue multiplying $H_L^0$. Use the counting law in \cite[eqs.~(1.8)--(1.10)]{Fedele} for $H_L^0/\pi$. The error has at most $O(\delta^{-2})$ singular values above $\delta$. By the singular value inequality for a sum, counts at $\tau\pm\delta$ bound the required count up to this error. Divide by $\log L$ and take $\delta\downarrow0$ to obtain the result, including the continuous endpoint.}
+{比较矩阵在层空间中只有一个非零本征值乘以 $H_L^0$。应用文献 \cite[式 (1.8)--(1.10)]{Fedele} 对 $H_L^0/\pi$ 的计数律。误差中超过 $\delta$ 的奇异值至多有 $O(\delta^{-2})$ 个。由和的奇异值不等式，用 $\tau\pm\delta$ 处的计数加减此项即可夹住所求计数。除以 $\log L$ 再令 $\delta\downarrow0$ 得到结论，连续的端点也包括在内。}
+
+\bi{For the compression it suffices to control diagonal tails. By \eqref{eq:rankone} the limiting compressed diagonal is summable. For $0<\eps<1/2$, Proposition~\ref{pr:entries} bounds the trace over distances $N<a\le(1-\eps)L$ by}
+{压缩后只需控制对角尾部。由 \eqref{eq:rankone}，极限压缩矩阵的对角可和。对 $0<\eps<1/2$，命题 \ref{pr:entries} 给出距离 $N<a\le(1-\eps)L$ 上的迹上界}
+\[
+ C_{J,\eps}\big(N^{-2}+(1+\log L)/L\big).
+\]
+\bi{The remaining distances cost at most $C_J(\eps+L^{-1})$ by monotonicity and \eqref{eq:rankone}, uniformly in $\eps$. Take successively $L\to\infty$, $N\to\infty$ and $\eps\downarrow0$. The full traces are bounded, and on fixed distances entries converge by exhaustion. For a positive matrix in two blocks the off-diagonal block has trace norm at most the geometric mean of the two diagonal traces, by factoring through the square root and using the Hilbert--Schmidt inequality. This proves trace norm convergence.}
+{其余距离由单调性及 \eqref{eq:rankone} 至多贡献 $C_J(\eps+L^{-1})$，常数与 $\eps$ 无关。依次令 $L\to\infty$、$N\to\infty$ 和 $\eps\downarrow0$。压缩后的总迹有界，固定距离的各项由穷竭收敛。一个正矩阵分为两块时，通过平方根分解和 Hilbert--Schmidt 不等式，可知非对角块的迹范数不超过两个对角块的迹的几何平均。由此得到迹范数收敛。}
+\end{proof}
+
+\begin{corollary}\label{cor:outliers}
+\bi{At every fixed index $n$, $s_n(M_L)$ converges to the $n$th upper variational value of $M_\infty$, namely its $n$th eigenvalue above $B$ if present and $B$ otherwise. For every fixed $x>0$,}
+{对每个固定序号 $n$，$s_n(M_L)$ 收敛于 $M_\infty$ 的第 $n$ 个上变分值，即超过 $B$ 的第 $n$ 个本征值，若不存在则为 $B$。对每个固定的 $x>0$，}
+\[
+ s_{\lceil x\log L\rceil}(M_L)\longrightarrow B/\cosh(\pi^2 x).
+\]
+\end{corollary}
+\begin{proof}
+\bi{The last statement follows by inversion of the count. By \eqref{eq:rankone} the half-plane operator differs compactly from the rank-one layer matrix tensored with the infinite Hilbert matrix, whose essential spectrum after division by $\pi$ is $[0,1]$ \cite[eq.~(1.5)]{Fedele}. Denote the upper variational value by $\lambda_n$. Finite-support trial spaces give $\liminf s_n(M_L)\ge\lambda_n$. Also $M_L\to M_\infty$ strongly, by columnwise dominated convergence and uniform boundedness.}
+{最后一式由计数反演得到。由 \eqref{eq:rankone}，半平面算子与秩一层矩阵张量乘无限 Hilbert 矩阵相差紧算子。无限 Hilbert 矩阵除以 $\pi$ 后的本质谱为 $[0,1]$ \cite[式 (1.5)]{Fedele}。以上变分值记为 $\lambda_n$。有限支撑试探空间给出 $\liminf s_n(M_L)\ge\lambda_n$。逐列控制收敛和一致有界性还给出 $M_L\to M_\infty$ 强收敛。}
+
+\bi{For the upper bound take the span of all limiting eigenvectors strictly above $\lambda_n$, of dimension at most $n-1$. Choose a unit vector $x_L$ orthogonal to it in the leading $n$-dimensional space of $M_L$. Along a subsequence let $x_L$ converge weakly to $x$. The fixed part contributes at most $\lambda_n\|x\|^2$ and the cross term tends to zero by strong convergence. For $y_L=x_L-x$ use entrywise monotonicity,}
+{为证上界，取极限算子严格高于 $\lambda_n$ 的本征向量所张空间，其维数至多为 $n-1$。在 $M_L$ 的前 $n$ 维本征空间中选与之正交的单位向量 $x_L$，沿子列设其弱收敛到 $x$。固定部分至多贡献 $\lambda_n\|x\|^2$，交叉项由强收敛趋于零。对 $y_L=x_L-x$ 用逐项单调性，}
+\[
+ \langle y_L,M_L y_L\rangle\le
+ \langle |y_L|,M_\infty |y_L|\rangle\le B\|y_L\|^2+o(1).
+\]
+\bi{Here $|y_L|$ is still weakly null since its coordinates tend to zero and its norm stays bounded. Thus the compact part gives $o(1)$. Since $\|y_L\|^2\to1-\|x\|^2$ and $\lambda_n\ge B$, the bound follows on every subsequence realizing the upper limit.}
+{这里 $|y_L|$ 的各坐标趋于零且范数有界，故仍弱趋于零，紧算子部分贡献 $o(1)$。由 $\|y_L\|^2\to1-\|x\|^2$ 和 $\lambda_n\ge B$，沿任意实现上极限的子列都得到所需上界。}
+\end{proof}
+
+\bi{For the first row alone, \eqref{eq:density} bounds $g_{11}(r)$ by $C_0/r$, so no eigenvalue can exceed $B=1+\sqrt2$. For several rows the corollary characterizes possible eigenvalues above $B$ without deciding their existence.}
+{只取第一行时，\eqref{eq:density} 给出 $g_{11}(r)\le C_0/r$，故不存在超过 $B=1+\sqrt2$ 的本征值。对多行情形，此推论描述超过 $B$ 的可能本征值，未判定它们是否存在。}

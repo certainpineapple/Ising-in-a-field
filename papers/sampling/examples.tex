@@ -1,0 +1,37 @@
+\section{\bi{Dependence on the mesh and on the measure}{网格与测度的影响}}\label{sec:examples}
+\begin{proposition}\label{pr:examples}
+\bi{For each $0<s\le p$ there is an $s$-regular probability for which the unweighted normalized field has two different subsequential limits. At $s=p$ every natural measure of a finite strongly separated self-similar system of dimension $p$ yields intensity $\mu$ without balancing.}
+{对每个 $0<s\le p$，存在 $s$ 维正则概率测度，其未加权的归一化场有两个不同的子列极限。在 $s=p$ 时，任何维数为 $p$ 的有限强分离自相似系统的自然测度无需配平即可得到强度 $\mu$。}
+\end{proposition}
+
+\subsection{\bi{A translation below the endpoint}{低于端点时的平移}}
+\bi{For $s<p$ modify the digit construction after Corollary~\ref{cor:jump} by taking the two neighboring \emph{even} numbers about $M^s$, with the same logarithmic rounding. Write $P_n=\prod_{l\le n} b_l$. With $\delta=1/20$ place half the digits roughly uniformly in $[0,\delta(M-1)/5]$ and half in $[4\delta(M-1)/5,\delta(M-1)]$. Consecutive digits are separated by at least $cM/b_l$ uniformly for large $M$. The resulting probability $\mu_0$ is supported on $[0,\delta]$. Take the equal mixture with its translate by}
+{当 $s<p$ 时，修改推论 \ref{cor:jump} 后的数字构造，取夹住 $M^s$ 的两个相邻\emph{偶数}，按同样方式对对数取整。记 $P_n=\prod_{l\le n} b_l$。令 $\delta=1/20$，将一半数字近似均匀地置于 $[0,\delta(M-1)/5]$，另一半置于 $[4\delta(M-1)/5,\delta(M-1)]$。充分大的 $M$ 下相邻数字间距一致地至少为 $cM/b_l$。所得测度 $\mu_0$ 支撑在 $[0,\delta]$。把它和以下平移量对应的副本等权混合}
+\[
+ b=\frac{AM}{M^2-1},\qquad A=\lfloor(1/2-\delta/2)M\rfloor .
+\]
+\bi{Both copies remain separated and regular. Use the origin-aligned mesh $a=M^{-n}$. The phase of the translate modulo one lattice spacing is $b$ for even $n$ and $A/(M^2-1)$ for odd $n$. The original copy always has one site per prefix. In the translate the odd levels have that same pattern, whereas on the even levels the next digit splits each prefix equally across two adjacent sites.}
+{两份支撑分离且保持正则。取原点对齐的网格 $a=M^{-n}$。以格距为单位，平移相位在偶数 $n$ 时为 $b$，奇数时为 $A/(M^2-1)$。原副本的每个前缀总是落在一个格点。平移副本在奇数级具有相同图案，偶数级时下一位数字将每个前缀等分至两个相邻格点。}
+
+\bi{Measure the variance of each copy separately in units $a^{-p}/P_n$. The same-prefix contribution is one for an unsplit prefix and $(1+g_{\rm nn})/2<1$ for a split prefix, where $g_{\rm nn}$ is the nearest-neighbor correlation. For distinct prefixes first differing at digit $n-j$, let $d$ be the difference in digit ranks there. Their lattice distance is at least $cd M^{j+1}/b_{n-j}$. Given one prefix at most $C M^{sj}$ others occur for each $d$. Using $\sum_{d\le b_l}d^{-p}\le C b_l^{1-p}$ bounds the remaining contribution by}
+{分别以 $a^{-p}/P_n$ 为单位计算两份方差。未分裂的同前缀贡献为一，分裂时为 $(1+g_{\rm nn})/2<1$，其中 $g_{\rm nn}$ 为最近邻关联。若不同前缀首次在第 $n-j$ 位不同，令 $d$ 为该位的数字次序差。格距至少为 $cd M^{j+1}/b_{n-j}$。固定一个前缀时，每个 $d$ 至多对应 $C M^{sj}$ 个其他前缀。由 $\sum_{d\le b_l}d^{-p}\le C b_l^{1-p}$，其余贡献至多为}
+\[
+ C M^{s-p}\sum_{j\ge0}M^{(s-p)j}.
+\]
+\bi{The rounding bounds on $P_n/M^{ns}$ are uniform for large $M$, so we can choose the last display smaller than $(1-g_{\rm nn})/4$. Cross terms between the copies are bounded in the original units. A continuous test equal to one on the original copy and zero on the other therefore has limiting normalized variance $1/2$ at odd levels, and variance bounded strictly above $1/2$ at even levels. Take weakly convergent marginal subsequences in Theorem~\ref{th:white}.}
+{充分大的 $M$ 下 $P_n/M^{ns}$ 的取整误差一致有界，故可使上式小于 $(1-g_{\rm nn})/4$。两份之间的交叉项在原单位下有界。因此在原副本上为一、另一份上为零的连续函数，归一化方差在奇数级趋于 $1/2$，在偶数级一致地高于 $1/2$。在定理 \ref{th:white} 中取边缘测度弱收敛的子列即可。}
+
+\subsection{\bi{Two scale averages at the endpoint}{端点处的两种尺度平均}}
+\bi{For $s=p$ take independent fair bits $\xi_l$ and two measures of the form $\sum_{l\ge1}\xi_l d_l16^{-l}$. In the first, $d_l=15$ throughout. In the second use alternating runs of $15$ and $3$ with lengths $2^{2^j}$, $j=1,2,\ldots$. Translate the second copy by three and mix equally. A prefix of length $n$ has mass $2^{-n}$, diameter at most $16^{-n}$ and separation at least $2\cdot16^{-n}$, giving regularity.}
+{在 $s=p$ 时取独立公平比特 $\xi_l$，以 $\sum_{l\ge1}\xi_l d_l16^{-l}$ 构造两个测度。第一份始终 $d_l=15$，第二份用长度为 $2^{2^j}$ 的常数段交替取 $15$ 与 $3$，其中 $j=1,2,\ldots$。将第二份平移三再等权混合。长度 $n$ 的前缀块质量为 $2^{-n}$，直径至多为 $16^{-n}$，间隔至少为 $2\cdot16^{-n}$，故正则。}
+
+\bi{Two samples from one copy first differ at digit $l$ with probability $2^{-l}$, at distance $16^{-l}D_l$ where $2\le D_l\le16$. Conditioning on that event and using $16^p=2$ gives for each individual copy}
+{同一副本的两个样本以概率 $2^{-l}$ 首次在第 $l$ 位不同，距离为 $16^{-l}D_l$，其中 $2\le D_l\le16$。在该事件下取条件期望并用 $16^p=2$，各份单独有}
+\[
+ V_{16^{-N}}=c_\sigma\sum_{l=1}^N \E(D_l^{-p}\mid\text{\bi{first difference at }{首差在 }} l)+o(N).
+\]
+\bi{The last fixed number of levels and later coincidences contribute $O(1)$. Earlier levels admit a uniform relative error as small as desired by increasing that fixed number. At distance $r$ or more from the end of a run, the expectation differs by $O(16^{-r})$ from its infinite-run value. Replacing $15$ by $3$ multiplies this value by $5^p$. At run ends the last run dominates. As the cross term remains bounded, the normalized variance on the first piece tends along two subsequences to $1/2$ and $1/(1+5^p)$.}
+{末尾固定级数和更晚的重合只贡献 $O(1)$。增大这一固定级数即可使之前各级的一致相对误差任意小。距常数段末尾至少 $r$ 级时，期望与无限常数段的值只差 $O(16^{-r})$。将 $15$ 换成 $3$ 使该值乘 $5^p$。在每段末尾，最后一段贡献占主导。因交叉项有界，第一份上的归一化方差沿两个子列分别趋于 $1/2$ 与 $1/(1+5^p)$。}
+
+\bi{Finally consider finitely many contracting similarities of ratios $r_i$ with disjoint first-level images of their compact attractor and probabilities $r_i^p$ summing to one. Stopping at the first prefix with ratio below a prescribed radius gives regularity by separation and packing. Write $E(a)=\iint_{|x-y|>a}|x-y|^{-p}\dd\mu(x)\dd\mu(y)$. Then $V_a=c_\sigma E(a)+o(\Lp)$ by cutting off a fixed multiple of $a$ and using the full-plane asymptotic beyond it. A fixed prefix of ratio $r$ contributes $r^p E(a/r)$ to the energy and $E(a/r)-E(a)=O_r(1)$. Cross terms at fixed depth are bounded. The marginals thus converge on each fixed prefix to its mass, and continuous tests are uniformly approximated by functions constant on such pieces. This proves Proposition~\ref{pr:examples}.}
+{最后考虑有限个收缩比为 $r_i$ 的相似映射，紧吸引子的各一级像互不相交，概率 $r_i^p$ 之和为一。停在收缩比首次小于给定半径的前缀，由分离与堆积得正则性。记 $E(a)=\iint_{|x-y|>a}|x-y|^{-p}\dd\mu(x)\dd\mu(y)$。截去 $a$ 的固定倍数内的部分，在其外使用全平面渐近式，有 $V_a=c_\sigma E(a)+o(\Lp)$。收缩比 $r$ 的固定前缀对能量贡献为 $r^p E(a/r)$，且 $E(a/r)-E(a)=O_r(1)$。固定深度的交叉项有界。故边缘测度在每个固定前缀上收敛到该块质量，连续测试函数可由这些块上的分段常数函数一致逼近。命题 \ref{pr:examples} 得证。}

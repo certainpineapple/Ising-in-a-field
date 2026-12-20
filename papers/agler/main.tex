@@ -1,0 +1,168 @@
+\newcommand{\shortTitle}{\bi{Ising response beyond a graph ball}{图距离球外的 Ising 响应}}
+\input{preamble}
+\title{\bi{Summed Ising correlations beyond a graph ball\\and a positive polynomial decomposition}
+{图距离球外的 Ising 关联总和与正系数多项式分解}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{For Ising ferromagnets in fields bounded below by $h>0$, we bound the response of one spin to a simultaneous field change at all vertices at distance at least $R$. A scalar disk estimate gives the sharp uniform base $e^{-2h}$ when the finite graph and the coupling strengths are unrestricted. We decompose the two pinned partition polynomials into a Schur--Agler identity with nonnegative polynomial coefficients indexed by connected deletion histories. On graphs of maximum degree at most four this yields an explicit strictly smaller base under a finite upper bound on the couplings.}
+{对外场下界为 $h>0$ 的铁磁 Ising 模型，考察同时改变距离至少 $R$ 的所有顶点的场时，根自旋的响应。当有限图与耦合强度均不加限制时，标量圆盘估计给出一致最优的指数底数 $e^{-2h}$。我们对两种根固定条件下的配分多项式建立 Schur--Agler 恒等式，其中各平方项具有非负多项式系数，指标为连通删点历史。在最大度至多四的图上，若耦合有有限上界，所得显式指数底数严格减小。}
+\end{abstract}
+\section{\bi{The response to a distant field}{远处外场引起的响应}}
+\bi{Let $G=(V,E)$ be a finite loopless multigraph with free spins $\sigma_v\in\{-1,1\}$, root $o$ and ordinary graph distance $d$ (infinite between components). Use dimensionless couplings $K_e\ge0$ and fields $h_v\ge h>0$. Put $q_e=e^{-2K_e}$ and $0<z_v=e^{-2h_v}\le x=e^{-2h}<1$. After removing the all-plus weight the partition polynomial is}
+{在有限无自环多重图 $G=(V,E)$ 上取自由自旋 $\sigma_v\in\{-1,1\}$、根 $o$ 和通常的图距离 $d$，不同分量间距离为无穷。无量纲耦合为 $K_e\ge0$，外场为 $h_v\ge h>0$。令 $q_e=e^{-2K_e}$，$0<z_v=e^{-2h_v}\le x=e^{-2h}<1$。除去全正构型的权重后，配分多项式为}
+\[
+ Z(z)=\sum_{S\subset V}\prod_{v\in S} z_v\prod_{e\in\partial S} q_e
+ =A(z)+z_o B(z),\qquad \Phi=B/A .
+\]
+\bi{Here $S$ consists of negative spins, $\partial S$ is its edge cut and $A,B$ omit the root activity. Write $M_o=\E\sigma_o=(1-z_o\Phi)/(1+z_o\Phi)$. The derivative of $M_o$ when all fields outside the open ball of integer radius $R\ge1$ increase at unit speed is}
+{这里 $S$ 为负自旋集，$\partial S$ 为边割，$A,B$ 均不含根活度。记 $M_o=\E\sigma_o=(1-z_o\Phi)/(1+z_o\Phi)$。让整数半径 $R\ge1$ 的开球外所有场以单位速度增加，$M_o$ 的导数为}
+\[
+ S_R=\sum_{i:\ d(o,i)\ge R} U(o,i),\qquad U(o,i)=\Cov(\sigma_o,\sigma_i).
+\]
+\begin{theorem}\label{t}
+\bi{Set $D_o=(1-\Phi^2)/(1-x^2\Phi^2)$. On every such graph}
+{置 $D_o=(1-\Phi^2)/(1-x^2\Phi^2)$。在上述任意图上}
+\begin{equation}\label{eq:base}
+ 0\le S_R\le \frac{4z_o x^R}{1-x^2}\,M_o D_o .
+\end{equation}
+\bi{If the maximum degree $\Delta$ counting multiplicities is between one and four and $q_e\ge q>0$, then}
+{若按重数计算的最大度 $\Delta$ 为一至四，且 $q_e\ge q>0$，则}
+\begin{equation}\label{eq:gain}
+ S_R\le\frac{4z_o x^R}{1-x^2}\,M_o D_o\,t_{\Delta-1}^{R-1},
+ \qquad t_j=\frac{1-q^{2j}}{1-x^2q^{2j}},\quad 0^0=1.
+\end{equation}
+\bi{Here $D_o\le t_{\deg o}$ whenever $q_e\ge q$, without a degree restriction.}
+{只要 $q_e\ge q$，即有 $D_o\le t_{\deg o}$，此处不限制度数。}
+\end{theorem}
+\bi{Indeed $B\ge A\prod_{e\ni o}q_e$ by comparison for each spin assignment. For the square lattice the bound gives the base $x t_3$ for the entire tail, with no factor counting sites in a shell. The inequality passes to any local limit along growing free boxes by first summing over a finite set and then using nonnegativity. On finite boxes the free graph distance dominates the ambient distance.}
+{逐构型比较得 $B\ge A\prod_{e\ni o}q_e$。在正方格上，整个尾和的指数底数为 $x t_3$，无需再乘球面点数。沿扩大的自由方盒取任一局部极限，先对有限点集求和，再利用非负性即可传递该界。有限自由盒内的图距离不小于环境图距离。}
+
+\bi{Exponential clustering at nonzero field has a long history. For a finite-range lattice ferromagnet, Lebowitz and Penrose \cite[p.~119, (91)--(93)]{lp} already obtain a two-point bound with rate $2h-\varepsilon$ in units of interaction range, for any small $\varepsilon>0$, with $h=m\beta |H|$ in their notation. Their proof uses the vanishing of low orders in the fugacity. Their summed bound (99) in Section VIII concerns nonnegative lattice-gas potentials, whereas the ferromagnet corresponds to attraction. Fr\"ohlich and Rodriguez \cite[Theorem 1, (2.2)--(2.3)]{fr} prove positivity of the mass gap for lattice ferromagnets under their Lee--Yang and interaction assumptions. A pointwise exponential bound by itself need not survive summation on graphs of exponential growth. We distinguish the consequence of scalar nonvanishing below from the additional information supplied by a decomposition that records distance.}
+{非零场下的指数衰减早已有研究。对有限程格点铁磁体，Lebowitz 和 Penrose \cite[第 119 页，式 (91)--(93)]{lp} 已利用逸度低阶项的消失，得到以相互作用程为长度单位、速率为 $2h-\varepsilon$ 的两点上界，其中 $\varepsilon>0$ 任意小，依其记号 $h=m\beta |H|$。他们在第八节式 (99) 的求和界针对非负格气势，铁磁体对应吸引势。Fr\"ohlich 和 Rodriguez \cite[定理 1，式 (2.2)--(2.3)]{fr} 在其 Lee--Yang 与相互作用假设下证明格点铁磁系统的质量隙为正。在球面点数指数增长的图上，单点指数上界求和后未必仍衰减。下文区分标量无零性可直接给出的结论和记录距离的分解所提供的额外信息。}
+
+\section{\bi{A scalar comparison and the optimal uniform base}{标量比较与一致最优指数底数}}
+\bi{We first prove the upper bound in \eqref{eq:base} using only the disk property $|\Phi|\le1$ for all $|z_v|<1$, proved independently below. The case of a constant unimodular quotient gives zero response. Scale the activities at distances $1,\dots,R-1$ by $u/x$ and those at distances at least $R$ by $w/x$. Write $f(u,w)$ for the resulting quotient. By Schwarz--Pick in $w$,}
+{先仅用所有 $|z_v|<1$ 时的圆盘性质 $|\Phi|\le1$ 证明式 \eqref{eq:base} 的上界。下节独立证明这一性质。若商为模一常数，则响应为零。令距离为 $1,\dots,R-1$ 的各点活度乘 $u/x$，距离至少 $R$ 的各点乘 $w/x$，商记为 $f(u,w)$。对 $w$ 使用 Schwarz--Pick 不等式得}
+\[
+ \left|g(u)\right|=\left|\frac{\partial_w f(u,x)}{1-f(u,x)^2}\right|
+ \le\frac{1}{1-x^2},\qquad |u|<1 .
+\]
+\bi{The numerator vanishes to order at least $R-1$ in $u$. Indeed, setting all activities on any one intermediate distance layer to zero pins that layer positive and separates the root from all perturbed sites. The remote factor cancels in the quotient. Thus every Taylor monomial in the derivative with respect to $w$ around zero intermediate activities must use a variable from each intermediate layer. Schwarz's lemma gives $|g(x)|\le x^{R-1}/(1-x^2)$. Consequently}
+{分子在 $u=0$ 至少消失 $R-1$ 阶。将任一中间距离层的活度全部置零，就把该层固定为正，隔开根与全部受扰动点。远方因子在商中约去。故对 $w$ 求导后，在中间各点活度全为零处作 Taylor 展开，每个非零单项式都要用到每一中间层的变量。Schwarz 引理给出 $|g(x)|\le x^{R-1}/(1-x^2)$。于是}
+\[
+ |S_R|=\frac{4z_o x|\partial_w f(x,x)|}{(1+z_o\Phi)^2}
+ \le \frac{4z_o x^R}{1-x^2} M_o\,\frac{1-\Phi^2}{1-z_o^2\Phi^2}.
+\]
+\bi{This even sharpens \eqref{eq:base} when $z_o<x$. For a matching exponential rate take a path of $R$ edges rooted at one end, all activities $x$, and let all couplings tend to infinity at fixed $R$. The two constant configurations give}
+{当 $z_o<x$ 时这还改进了式 \eqref{eq:base}。为匹配指数，取有 $R$ 条边的路径，以一端为根，所有活度为 $x$，固定 $R$ 后让耦合趋于无穷。仅余两个常构型，故}
+\[
+ \frac{4x^{R+1}}{(1+x^{R+1})^2}\le\sup_{G,o,K,h_v\ge h} S_R
+ \le\frac{4x^{R+1}}{1-x^2}.
+\]
+\bi{The supremum ranges over finite rooted graphs, arbitrary nonnegative couplings and the stated fields. Its $R$th root tends to $x$ for fixed $x$, and its leading term is $4x^{R+1}$ for fixed $R$ as $x\downarrow0$. Neither statement asserts optimality at a fixed finite coupling bound.}
+{上确界遍历有限带根图、任意非负耦合及满足下界的场。固定 $x$ 时其 $R$ 次方根趋于 $x$，固定 $R$ 且 $x\downarrow0$ 时首项为 $4x^{R+1}$。两者都没有给出耦合上界固定时的最优性。}
+
+\section{\bi{A polynomial identity indexed by connected sets}{以连通集为指标的多项式恒等式}}
+\bi{The relevant multivariable question is whether $A$ is an Agler denominator. Indeed flipping all spins gives $B(z)=(\prod_{v\ne o}z_v)A(1/z)$. Knese \cite[Theorem 3.3]{kn} gives a criterion for stable symmetric multi-affine polynomials. Graphs generally break permutation symmetry. Our construction uses the individual edges and keeps track of which variables disappear from each square.}
+{相应的多变量问题是 $A$ 是否为 Agler 分母。整体自旋翻转给出 $B(z)=(\prod_{v\ne o}z_v)A(1/z)$。Knese \cite[定理 3.3]{kn} 对稳定的对称多重仿射多项式给出判据。一般图不具有变量的全置换对称性。下面直接使用各条边，保留每个平方项中被消去的变量信息。}
+
+\begin{theorem}\label{kernel}
+\bi{For independent variables $z,w$ there are finitely many histories $\nu$ with connected deleted sets $D_\nu$ containing $o$ and last vertex $v_\nu\ne o$, and polynomial vectors $P_\nu$ with nonnegative real coefficients, multi-affine in variables outside $D_\nu$ and independent of those inside, such that}
+{对独立变量 $z,w$，存在有限多条历史 $\nu$，其连通删点集 $D_\nu$ 含根，末点 $v_\nu\ne o$，并有实系数非负的多项式向量 $P_\nu$，仅依赖 $D_\nu$ 外的变量且对它们多重仿射，使得}
+\begin{equation}\label{ag}
+ A(z)A(w)-B(z)B(w)=
+ \sum_{\nu\ne\mathrm{root}}(1-z_{v_\nu}w_{v_\nu})P_\nu(z)^\top P_\nu(w).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Use bits $0,1$ for positive and negative spins. Delete $o$ and keep its incident edges as half-edges directed to the remaining endpoints. At every stage each half-edge has an exterior bit. The active half-edges all have the same exterior bit $s$. Partition the remaining half-edges into passive groups, with a separate common bit for each group. For every assignment of passive bits form the partition polynomial of the remaining induced graph including half-edge weights $q_e$ for unequal bits and one otherwise. These polynomials form the vector $F^s$. At the root all half-edges are active and $(F^0,F^1)=(A,B)$.}
+{用位 $0,1$ 表示正负自旋。删去 $o$，将其各条邻边保留为指向剩余端点的半边。每条半边有一外端位。所有活动半边共用外端位 $s$，其余半边分成被动组，每组各用一个公共位。对每一种被动位赋值，求剩余诱导图的配分多项式，其中半边两端不同则计权 $q_e$，相同则计一。这些多项式组成向量 $F^s$。根处所有半边均为活动半边，$(F^0,F^1)=(A,B)$。}
+
+\bi{At a node with $m$ active edges telescope the difference of the two bilinear products $(F^s(z))^\top F^s(w)$ by switching their active exterior bits from zero to one in the same order in both copies. If at the chosen edge $e$ the two interior bits are $a,b$, its difference is}
+{在有 $m$ 条活动边的节点，按同一顺序将两份系统的活动外端位逐一从零换到一，对两个双线性积 $(F^s(z))^\top F^s(w)$ 的差作望远镜展开。在选中的边 $e$ 处，若两份系统的内端位为 $a,b$，该边的差为}
+\[
+ q_e^{a+b}-q_e^{2-a-b}
+ =(1-q_e^2)(\ind_{a=b=0}-\ind_{a=b=1}).
+\]
+\bi{Thus its endpoint $v$ can be deleted, leaving a difference with respective multipliers $1,-z_v w_v$ in addition to $1-q_e^2$. Average over all orders. For fixed $e$, a specific set $S$ of predecessors has weight $|S|!(m-1-|S|)!/m!$. Equivalently, sum over all permutations of the other edges with weight $1/m!$ each and use each cycle as a new passive group, summing over its common bit. Exactly $|S|!(m-1-|S|)!$ permutations preserve the prescribed colors. Every order uses each $e$ once, so there is no further factor $1/m$.}
+{于是可删去内端点 $v$，除公共因子 $1-q_e^2$ 外，两项分别乘 $1,-z_v w_v$。对所有顺序平均。固定 $e$ 后，恰有指定集合 $S$ 排在它前面的权重为 $|S|!(m-1-|S|)!/m!$。等价地，对其余边的一切置换各赋权 $1/m!$，每个循环成为一个新被动组，对公共位求和。保持给定颜色的置换恰有 $|S|!(m-1-|S|)!$ 个。每个顺序中每条 $e$ 都使用一次，无需再乘 $1/m$。}
+
+\bi{For a passive group, old or new, let $p$ be the product of the $q$'s of its half-edges ending at $v$. Its common bit $\eta$ is shared by the two copies. With $s$ now the bit at $v$, expand}
+{对任一新旧被动组，令 $p$ 为组内指向 $v$ 的半边的 $q$ 之积。两份系统共用其公共位 $\eta$。此时用 $s$ 表示 $v$ 处的位，展开}
+\[
+ p^{2\ind_{\eta\ne s}}=p^2+(1-p^2)\ind_{\eta=s}.
+\]
+\bi{In the first branch retain the group, even when empty, with its bit summed. In the second its remaining half-edges become active with bit $s$. Edges from $v$ to surviving vertices also become active. This accounts for parallel edges as well. Each branch weight is nonnegative and independent of $s$. Each step extends a connected set by one vertex, since every half-edge starts at a deleted vertex.}
+{第一项保留该组并对其位求和，即便该组已经为空。第二项将该组其余半边转为共用位 $s$ 的活动半边。从 $v$ 到剩余点的边也转为活动半边。此规则包括平行边。各分支权非负且与 $s$ 无关。每条半边都始于已删点，故每步给连通集增加一个点。}
+
+\bi{Write $c_\nu$ for the product of branch weights along the history, including the order and selected edge factors, with root weight one. Define $K_\nu^s=c_\nu F_\nu^s(z)^\top F_\nu^s(w)$. With $\mu$ ranging over children we have proved}
+{记 $c_\nu$ 为沿历史各分支权的乘积，含顺序和选边因子，根权为一。定义 $K_\nu^s=c_\nu F_\nu^s(z)^\top F_\nu^s(w)$。令 $\mu$ 遍历子节点，以上得到}
+\begin{equation}\label{tree}
+ K_\nu^0-K_\nu^1=\sum_{\mu}(K_\mu^0-z_{v_\mu}w_{v_\mu} K_\mu^1).
+\end{equation}
+\bi{With no active edges the difference is zero. Sum over the finite tree and take $P_\nu=\sqrt{c_\nu}F_\nu^1$.}
+{没有活动边时差为零。对有限树求和并取 $P_\nu=\sqrt{c_\nu}F_\nu^1$ 即得结论。}
+\end{proof}
+\bi{At $w=\bar z$, \eqref{ag} gives $|B|\le |A|$ in the open polydisk. By induction from the empty graph, $A$ is nonzero there since deleting the positive root simply scales neighboring activities by the incident $q_e$ factors. Hence $Z\ne0$ as well. Dividing \eqref{ag} by $A(z)A(w)$ gives a Schur--Agler decomposition.}
+{令 $w=\bar z$，由式 \eqref{ag} 得开多圆盘上 $|B|\le |A|$。从空图归纳，删去固定为正的根只需将邻点活度乘相应的 $q_e$，故 $A$ 非零，进而 $Z\ne0$。式 \eqref{ag} 除以 $A(z)A(w)$ 就给出 Schur--Agler 分解。}
+
+\section{\bi{Summation by depth}{按深度求和}}
+\begin{proof}[\bi{Proof of Theorem \ref{t}}{定理 \ref{t} 的证明}]
+\bi{For $i\ne o$ differentiate \eqref{ag} with respect to $z_i$ at fixed $w$, and only then take $w=1/z$ componentwise. On the right only the differentiated prefactors remain. Spin reversal replaces $A(1/z)$ by $B(z)/\prod_{j\ne o}z_j$ and conversely. At a node it replaces $F_\nu^1(1/z)$ by $J_\nu F_\nu^0(z)/\prod_{j\notin D_\nu}z_j$, with $J_\nu$ flipping the passive bits. Using $\partial_{h_i}=-2z_i\partial_{z_i}$ gives}
+{对 $i\ne o$，先固定 $w$ 对式 \eqref{ag} 求 $z_i$ 导数，再逐点取 $w=1/z$。右端仅留下对前因子求导的项。自旋翻转将 $A(1/z)$ 换为 $B(z)/\prod_{j\ne o}z_j$，反之亦然。在节点处它将 $F_\nu^1(1/z)$ 换为 $J_\nu F_\nu^0(z)/\prod_{j\notin D_\nu}z_j$，其中 $J_\nu$ 翻转被动位。由 $\partial_{h_i}=-2z_i\partial_{z_i}$ 得}
+\[
+ U(o,i)=\frac{4z_oz_i(A\partial_i B-B\partial_i A)}{Z^2}
+ =\frac4{Z^2}\sum_{v_\nu=i}c_\nu
+ \Big(\prod_{j\in D_\nu}z_j\Big)
+ (F_\nu^1)^\top J_\nu F_\nu^0\ge0 .
+\]
+\bi{Put $d_\nu=|D_\nu|-1$ and let $A_d,B_d,L_d$ denote the sums at depth $d$ of $K_\nu^0,K_\nu^1,K_\nu^0-z_{v_\nu}^2 K_\nu^1$, respectively, evaluated at $(z,z)$ and divided by $Z^2$. By \eqref{tree},}
+{置 $d_\nu=|D_\nu|-1$。将 $K_\nu^0,K_\nu^1,K_\nu^0-z_{v_\nu}^2 K_\nu^1$ 分别在 $(z,z)$ 取值、对深度 $d$ 求和再除以 $Z^2$，记为 $A_d,B_d,L_d$。由式 \eqref{tree}，}
+\[
+ L_0=M_o,\quad L_{d+1}=A_d-B_d,\quad L_d\ge A_d-x^2 B_d.
+\]
+\bi{The sequence $L_d$ decreases to zero since it eventually vanishes. In particular}
+{序列 $L_d$ 单调不增且最终为零。特别地，}
+\[
+ (1-x^2)B_d\le L_d-L_{d+1},\qquad
+ (1-x^2)A_d\le L_d-x^2 L_{d+1}.
+\]
+\bi{Connectedness gives $d_\nu\ge d(o,v_\nu)$. Cauchy--Schwarz within each depth and then across depths, followed by telescoping, yields}
+{由连通性得 $d_\nu\ge d(o,v_\nu)$。依次在每层内部和各层之间用 Cauchy--Schwarz 不等式，再作望远镜求和，得}
+\[
+ S_R\le4z_o\sum_{d\ge R}x^d\sqrt{A_d B_d}
+ \le4z_o\sqrt{\sum_{d\ge R} x^{2d}A_d\sum_{d\ge R}B_d}
+ \le\frac{4z_o x^R}{1-x^2}L_R .
+\]
+\bi{At the first step $L_1=(1-\Phi^2)/(1+z_o\Phi)^2\le M_oD_o$. We now arrange the histories so that each subsequent step also contracts.}
+{第一步有 $L_1=(1-\Phi^2)/(1+z_o\Phi)^2\le M_oD_o$。下面安排历史，使后续每一步也都收缩。}
+
+\bi{For $m\le4$ active edges the predecessor distribution at each selected edge can be generated using only groups of size at most two. Assign independent fair bits to the groups. For zero or one remaining edge take singletons. For two remaining edges pair them with probability $1/3$, otherwise leave them separate. For three choose one of the three pairs uniformly and leave the third edge alone. With two edges each particular constant string has probability $1/3$ and each mixed string $1/6$. With three these probabilities are $1/4$ and $1/12$. They equal the order weights in the proof of Theorem \ref{kernel}. Use the partition probability times $2^{-b}$ for a partition into $b$ new groups, since group bits are summed.}
+{活动边数 $m\le4$ 时，每条选中边的前集分布都可以用大小至多为二的组生成。各组独立取公平位。剩零条或一条边时用单边组。剩两条边时以 $1/3$ 概率配对，否则分开。剩三条时等概率选一对，第三条单列。两条时每个同色串的概率为 $1/3$，每个混色串为 $1/6$。三条时相应概率为 $1/4$ 和 $1/12$。这些正是定理 \ref{kernel} 中的顺序权。若划分成 $b$ 个新组，由于要对各组位求和，分支权取划分概率乘 $2^{-b}$。}
+
+\bi{Every group touching $v$ can contribute at most one further active edge. Charge it to one of its edges ending at $v$. Together with the edges from $v$ to surviving vertices this uses at most $\deg v-1$ edges, excluding the selected edge. Induction from the root thus bounds all nonroot active counts by $\Delta-1$. Termwise comparison yields $F^1\ge q^{\Delta-1}F^0$ componentwise there. For $d\ge1$, $B_d\ge q^{2(\Delta-1)}A_d$, hence}
+{每个触及 $v$ 的组至多再贡献一条活动边，给它分配该组中一条指向 $v$ 的边。连同从 $v$ 到未删点的边，扣掉选中边后至多使用 $\deg v-1$ 条边。从根归纳即得非根节点的活动数至多为 $\Delta-1$。逐项比较给出非根节点上逐分量 $F^1\ge q^{\Delta-1}F^0$。于是 $d\ge1$ 时，$B_d\ge q^{2(\Delta-1)}A_d$，故}
+\[
+ L_{d+1}=A_d-B_d\le t_{\Delta-1}(A_d-x^2B_d)\le t_{\Delta-1}L_d.
+\]
+\bi{This proves \eqref{eq:gain}.}{这就证明了式 \eqref{eq:gain}。}
+\end{proof}
+\begin{remark}
+\bi{The grouping rule has an exact limitation. With five active edges, any two of the four remaining bits agree with probability $2/3$ under uniform ordering. With independent fair group bits, agreement has probability one within a group and $1/2$ otherwise, requiring a mean of two paired blocks. This forces two pairs almost surely, which forbids a string with exactly one bit set. Thus the rule cannot extend even to five. This does not rule out a different contraction argument in higher degrees.}
+{分组规则有明确的限制。五条活动边时，均匀顺序下其余四位中任意两位的同色概率为 $2/3$。独立公平位着色时，同组的同色概率为一，异组为 $1/2$，因此二元组数的期望必须为二。于是几乎必然有两个二元组，不可能产生恰有一位为一的串。故这条规则在五条边时已不可行。更高度数下仍可能有别的收缩论证。}
+\end{remark}
+
+\bi{The deletion construction builds on the project's earlier research notes 181 and 183.}
+{删点构造源自本项目早期研究记录 181 与 183。}
+
+\input{contributions}
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{lp} J. L. Lebowitz and O. Penrose, \href{https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/55__Alayltic_clustering.pdf}{Analytic and clustering properties of thermodynamic functions and distribution functions for classical lattice and continuum systems}, Comm. Math. Phys. \textbf{11} (1968), 99--124.
+\bibitem{fr} J. Fr\"ohlich and P.-F. Rodriguez, \href{https://arxiv.org/abs/1512.05707}{On cluster properties of classical ferromagnets in an external magnetic field}, arXiv:1512.05707.
+\bibitem{kn} G. Knese, \href{https://arxiv.org/abs/1008.4560}{Stable symmetric polynomials and the Schur--Agler class}, arXiv:1008.4560.
+\end{thebibliography}
+\end{document}

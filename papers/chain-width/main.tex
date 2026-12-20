@@ -1,0 +1,177 @@
+\newcommand{\shortTitle}{\bi{Information in positive Ising chain mixtures}{正权伊辛链混合中的信息}}
+\input{preamble}
+\title{\bi{What do finitely many strong-field coefficients determine\\under a positive Ising chain representation?}{正权伊辛链表示下，有限个强场系数能确定多少信息？}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Fix a temperature and the first $D-1$ strong-field coefficients of the pressure. In the class of positive mixtures of Ising chain equations of state considered by Jha, the range of possible magnetizations at activity $X\in(0,1)$ has width of order $X^D/\sqrt D$ under the hypotheses below. The pressure width is smaller by a factor of order $D$. These orders persist with an analytic bound in the disk and exact values of finitely many auxiliary responses, even at the endpoints. Restricting the mixing density to any fixed positive-radius $C^r$ ball around the reference density reduces both widths by $D^{-r}$. We give a low-temperature square-lattice application using two earlier estimates.}
+{固定温度并给定压强的前 $D-1$ 个强场系数。在 Jha 讨论的 Ising 链状态方程正权混合中，若满足下文的条件，活度 $X\in(0,1)$ 处磁化的取值宽度为 $X^D/\sqrt D$ 量级，压强宽度再小一个 $D$ 因子。加入圆盘解析界和有限个响应的精确数据，即使包含端点，这些阶数仍然成立。若将混合密度限制到以参考密度为中心、半径为任意固定正数的 $C^r$ 球内，两种宽度均再缩小 $D^{-r}$ 倍。我们结合先前两项估计，给出正方晶格低温区的应用。}
+\end{abstract}
+
+\section{\bi{The information being compared}{比较哪些信息}}
+
+\bi{Write $h>0$ for the dimensionless field, $z=e^{-2h}$ and $L=z\partial_z$. For a probability $\tau$ on $[0,1]$ consider}
+{用 $h>0$ 表示无量纲磁场，置 $z=e^{-2h}$，$L=z\partial_z$。给定 $[0,1]$ 上的概率测度 $\tau$，考虑}
+\begin{equation}\label{eq:mix}
+ M_\tau(z)=(1-z)\int_0^1
+ \frac{d\tau(u)}{\sqrt{1-2(2u-1)z+z^2}},\qquad
+ -2LF_\tau=M_\tau-1,\qquad F_\tau(0)=0 .
+\end{equation}
+\bi{Choose the square root equal to one at zero. The functions are analytic in the open unit disk. For real $h$, the magnetization kernel is $\sinh h/\sqrt{\sinh^2h+1-u}$. This is the magnetization of the infinite one-dimensional Ising chain at coupling $K_1$ with $e^{-4K_1}=1-u$, including the infinite-coupling limit at $u=1$. Indeed the larger transfer eigenvalue is $e^{K_1}(\cosh h+\sqrt{\sinh^2h+1-u})$. We use $p_\tau(h)=2K+h+F_\tau(z)$ for pressure, with a common additive constant $2K$. Jha \cite[Sec.~V, Eqs.~(16)--(18)]{Jha} proposed the chain representation for the square lattice with the squared gap $1-u$. Positivity of the mixing law is a separate hypothesis.}
+{取在原点等于一的平方根。这些函数在开单位圆盘内解析。对实场 $h$，磁化核为 $\sinh h/\sqrt{\sinh^2h+1-u}$。它是满足 $e^{-4K_1}=1-u$ 的耦合 $K_1$ 下无穷一维伊辛链的磁化，$u=1$ 包括无穷耦合极限。事实上转移矩阵的较大特征值为 $e^{K_1}(\cosh h+\sqrt{\sinh^2h+1-u})$。我们以 $p_\tau(h)=2K+h+F_\tau(z)$ 表示压强，共同的加法常数是 $2K$。Jha \cite[第 V 节，式 (16)--(18)]{Jha} 对正方晶格提出了这一链表示，平方间隙即 $1-u$。混合测度的正性是额外假设。}
+
+\bi{Every such $M_\tau$ belongs to $[0,1]$ on the positive field axis and is nondecreasing and concave in $h$. Indeed, for $a=1-u$ the first derivative of the kernel is $a\cosh h/(\sinh^2 h+a)^{3/2}$, and the sign of its derivative for $a>0$ is the sign of $a-3-2\sinh^2h$. Also $M_\tau(1-)=\tau\{1\}$ by dominated convergence. Each law gives a symmetric Lee--Yang circle representation}
+{所有这样的 $M_\tau$ 在正实场上都取值于 $[0,1]$，且对 $h$ 非降并凹。事实上对 $a=1-u$，核的一阶导数为 $a\cosh h/(\sinh^2 h+a)^{3/2}$，当 $a>0$ 时再求导的符号等于 $a-3-2\sinh^2h$ 的符号。由支配收敛还得 $M_\tau(1-)=\tau\{1\}$。每一个混合测度都给出对称的 Lee--Yang 圆测度表示}
+\[
+ M_\tau(z)=\int\frac{1-z^2}{1-2z\cos\theta+z^2}\,d\mu(\theta).
+\]
+\bi{Take $\cos\theta=2UV-1$ with independent $U\sim\tau$ and $V$ of density $1/(\pi\sqrt{v(1-v)})$ on $(0,1)$, choosing either sign for the angle with equal probability. The formula follows on integrating $(1-yV)^{-1}$ to obtain $(1-y)^{-1/2}$ for $y=4zU/(1+z)^2$ near zero.}
+{取 $\cos\theta=2UV-1$，其中 $U\sim\tau$ 与 $V$ 独立，$V$ 在 $(0,1)$ 上的密度为 $1/(\pi\sqrt{v(1-v)})$，角度正负等概率。令 $y=4zU/(1+z)^2$，在原点附近积分 $(1-yV)^{-1}$ 得 $(1-y)^{-1/2}$，即得所示公式。}
+
+\bi{Fix a reference law and a finite disk bound $H$ with}
+{固定参考测度和有限的圆盘界 $H$，要求}
+\begin{equation}\label{eq:ref}
+ \tau_* = m_*\delta_1+f_*(u)\,du,\qquad
+ \inf f_*>0,\qquad \sup_{|z|<1}|M_{\tau_*}(z)-1|<H.
+\end{equation}
+\bi{Take $f_*$ continuous. Fix a target $0<X<1$. Define $\mathcal A_D$ by the following simultaneous conditions on probabilities $\tau$.}
+{设 $f_*$ 连续。固定待估点 $0<X<1$。将同时满足以下条件的概率测度 $\tau$ 记为 $\mathcal A_D$。}
+\begin{enumerate}
+\item \bi{The coefficients $[z^j]F_\tau$ for $1\le j<D$ agree with the reference.}{对 $1\le j<D$，系数 $[z^j]F_\tau$ 等于参考值。}
+\item \bi{$|M_\tau(z)-1|\le H$ for $|z|<1$, and $F_\tau(\pm1)$ and $M_\tau(1-)$ agree with the reference by radial limits.}{$|z|<1$ 时 $|M_\tau(z)-1|\le H$，且 $F_\tau(\pm1)$ 和 $M_\tau(1-)$ 的径向极限等于参考值。}
+\item \bi{Fix any finite list of values of $F,M$ or their derivatives at fixed auxiliary points in $(0,1)\setminus\{X\}$ and by radial limits at $\pm1$ when the reference limits exist. Require equality at all these data. The list does not depend on $D$.}{在固定辅助点 $(0,1)\setminus\{X\}$ 以及端点 $\pm1$ 处，可再指定任意有限组 $F,M$ 及其导数的参考值。端点取存在的径向极限。要求各项完全吻合，且数据列表不随 $D$ 变动。}
+\end{enumerate}
+\bi{The disk bound ensures the stated radial values of $F$ exist by \eqref{eq:mix}. Define $\mathcal A_D^{r,\epsilon}$ by additionally requiring $\tau=m_*\delta_1+f\,du$ and $\|f-f_*\|_{C^r}\le\epsilon$, for fixed integer $r\ge0$, $f_*\in C^r[0,1]$ and $\epsilon>0$. We take the maximum of the uniform norms of all derivatives through order $r$.}
+{由式 \eqref{eq:mix}，圆盘界保证上述 $F$ 的径向值存在。再要求 $\tau=m_*\delta_1+f\,du$ 且 $\|f-f_*\|_{C^r}\le\epsilon$，所得类记为 $\mathcal A_D^{r,\epsilon}$，其中整数 $r\ge0$，$f_*\in C^r[0,1]$，$\epsilon>0$ 均固定。范数取至 $r$ 阶各导数一致范数的最大值。}
+
+\begin{theorem}\label{thm:width}
+\bi{Write $W_M,W_p$ for the supremum minus the infimum in a given class, evaluated at $z=X$. As $D\to\infty$ one has}
+{给定一个类，以 $W_M,W_p$ 分别表示在 $z=X$ 处磁化和压强的上确界减下确界。当 $D\to\infty$ 时有}
+\[
+\begin{array}{c|cc}
+ & W_M & W_p\\ \hline
+ \mathcal A_D & \asymp X^D D^{-1/2} & \asymp X^D D^{-3/2}\\
+ \mathcal A_D^{r,\epsilon}&\asymp X^D D^{-r-1/2} &\asymp X^D D^{-r-3/2}
+\end{array}
+\]
+\bi{The constants can depend on all fixed inputs. In the second row an upper bound of the same order needs only a uniform $C^r$ bound on the densities and the fixed endpoint atom.}
+{常数可以依赖全部固定输入。第二行相同阶的上界对密度只需要一致 $C^r$ 界及固定的端点原子。}
+\end{theorem}
+
+\paragraph{\bi{Why keep the constraints?}{为何保留这些约束？}}
+\bi{The strong-field data prescribe the first $D-1$ ordinary moments of $\tau$, as shown below. With only these moments, extremizing the magnetization kernel is a classical problem of principal representations \cite[Lemma~2.1]{DS}. Indeed its $D$th derivative in $u$ is positive. The pressure kernel has negative $D$th derivative, as seen by integrating \eqref{eq:mix} from zero activity. A discrete extremal law with any atom in $(0,1)$ has a square-root singularity at a point of the unit circle and violates our disk bound. Our lower bounds use smooth perturbations of the reference density which obey all the constraints simultaneously.}
+{如下文所示，强场数据等价于给定 $\tau$ 的前 $D-1$ 个普通矩。只规定这些矩时，磁化核的极值是主表示理论的经典问题 \cite[引理~2.1]{DS}，因为该核对 $u$ 的 $D$ 阶导数为正。压强核的 $D$ 阶导数为负，可由式 \eqref{eq:mix} 从活度零开始积分看出。若离散极值测度在 $(0,1)$ 有原子，它在单位圆上就会产生平方根奇点，违反这里的圆盘界。下界证明通过光滑扰动参考密度，同时保留所有约束。}
+
+\section{\bi{Upper bounds from Legendre coefficients}{由勒让德系数得到上界}}
+
+\bi{Use Legendre polynomials $P_j$ with $P_j(1)=1$. The generating function gives}
+{用 $P_j(1)=1$ 归一化的勒让德多项式。由生成函数有}
+\[
+ \frac{M_\tau(z)}{1-z}=\sum_{j\ge0}a_j z^j,\qquad
+ a_j=\int P_j(2u-1)\,d\tau(u),\qquad
+ [z^j]F_\tau=-\frac{a_j-a_{j-1}}{2j}\quad(j\ge1).
+\]
+\bi{Thus fixing the data in item one is equivalent to fixing $a_0,\ldots,a_{D-1}$ and hence all ordinary moments through the same order. We use a classical integral for Legendre polynomials and derivatives. For $t\in[-1,1]$, $s=\sqrt{1-t^2}$ and $B=t+\ii s\cos\phi$, put $d\omega_l=c_l\sin^{2l}\phi\,d\phi$ on $[0,\pi]$, normalized to mass one. Then for $j\ge l$,}
+{因此固定第一项数据等价于固定 $a_0,\ldots,a_{D-1}$，也就固定了至同阶的所有普通矩。我们使用勒让德多项式及其导数的经典积分。设 $t\in[-1,1]$，$s=\sqrt{1-t^2}$，$B=t+\ii s\cos\phi$，令 $d\omega_l=c_l\sin^{2l}\phi\,d\phi$ 是 $[0,\pi]$ 上总质量为一的测度。当 $j\ge l$ 时，}
+\begin{equation}\label{eq:G}
+ P_j^{(l)}(t)=\frac{(j+l)!}{2^l l!(j-l)!}
+             \int B^{j-l}\,d\omega_l .
+\end{equation}
+\bi{For verification multiply by $z^{j-l}$ and sum. The right side becomes $(2l)!/(2^l l!)$ times the integral of $(1-zB)^{-2l-1}$. The even moments of $\cos\phi$ under $\omega_l$ are $(1/2)_a/(l+1)_a$ at order $2a$, by the beta integral, where $(b)_a=b(b+1)\cdots(b+a-1)$. Odd moments vanish. Expanding about $1-zt$ gives the integral as $((1-zt)^2+z^2s^2)^{-l-1/2}$. This agrees with differentiating the generating function $l$ times and dividing by $z^l$.}
+{核验时乘 $z^{j-l}$ 求和。右端变成 $(2l)!/(2^l l!)$ 乘 $(1-zB)^{-2l-1}$ 的积分。由贝塔积分，$\cos\phi$ 在 $\omega_l$ 下的 $2a$ 阶矩是 $(1/2)_a/(l+1)_a$，其中 $(b)_a=b(b+1)\cdots(b+a-1)$，奇数阶矩为零。在 $1-zt$ 处展开可得该积分为 $((1-zt)^2+z^2s^2)^{-l-1/2}$。这与生成函数求 $l$ 阶导数后再除以 $z^l$ 一致。}
+
+\bi{Since $|B|^2=1-s^2\sin^2\phi$ and $|1-B^2|\le 2s$,}
+{由于 $|B|^2=1-s^2\sin^2\phi$ 且 $|1-B^2|\le 2s$，有}
+\begin{equation}\label{eq:decay}
+ \int |B|^j\,d\omega_l\le C_l(1+\sqrt j\,s)^{-2l-1},
+ \qquad
+ \|P_j-P_{j-2}\|_\infty\le C/\sqrt j\qquad(j\ge2).
+\end{equation}
+\bi{The first estimate follows by symmetry and $\sin\phi\ge2\phi/\pi$ on the first half, using $|B|^j\le e^{-js^2\sin^2\phi/2}$. The second follows by factoring $B^{j-2}(B^2-1)$ in \eqref{eq:G}. For differences between two candidates, telescope in steps of two back to a known moment. The difference measure has total variation norm at most two. Thus}
+{第一式用对称性、前半区间上的 $\sin\phi\ge2\phi/\pi$ 和 $|B|^j\le e^{-js^2\sin^2\phi/2}$。第二式将式 \eqref{eq:G} 的差写成含 $B^{j-2}(B^2-1)$ 的积分即可。对任意两个候选者的差，每隔两阶作差退回到已知矩。差测度的全变差范数至多为二，故}
+\[
+ |\Delta a_j|\le C (j-D+1)D^{-1/2}\qquad (j\ge D\ge2).
+\]
+
+\bi{In $\mathcal A_D^{r,\epsilon}$ the atom cancels. Apply integration by parts $r$ times using $(2j+1)P_j=P_{j+1}'-P_{j-1}'$ on $[-1,1]$. All boundary terms vanish since $P_{j+1}-P_{j-1}$ vanishes at both ends. For $j>2r$ there remain at most $2^r$ integrals against the $r$th derivative of the density difference, each weighted by $O_r(j^{-r})$ and involving a Legendre polynomial of degree between $j-r$ and $j+r$. Its $L^1$ norm is $O(j^{-1/2})$ by $\int_{-1}^1P_i^2=2/(2i+1)$. Thus $|\Delta a_j|\le C_{r,\epsilon}j^{-r-1/2}$. The recurrence also follows by differentiating the generating function. For normalization see \cite[Secs.~18.3 and 18.9]{DLMF}. Summing at $X$ gives both upper bounds, with an additional $1/D$ for the pressure from its coefficient formula.}
+{在 $\mathcal A_D^{r,\epsilon}$ 中原子相消。在 $[-1,1]$ 上利用 $(2j+1)P_j=P_{j+1}'-P_{j-1}'$ 分部积分 $r$ 次。由于 $P_{j+1}-P_{j-1}$ 在两端为零，边界项都消失。当 $j>2r$ 时，剩余至多 $2^r$ 个对密度差 $r$ 阶导数的积分，各带系数 $O_r(j^{-r})$，其中的勒让德多项式次数在 $j-r$ 至 $j+r$ 之间。由 $\int_{-1}^1P_i^2=2/(2i+1)$ 知其 $L^1$ 范数为 $O(j^{-1/2})$。所以 $|\Delta a_j|\le C_{r,\epsilon}j^{-r-1/2}$。这里用到标准勒让德递推和范数公式 \cite[表 18.3.1 与第 18.9 节]{DLMF}。在 $X$ 处求和即得两个上界，压强由其系数公式再获得 $1/D$ 因子。}
+
+\section{\bi{Perturbations with exact auxiliary data}{保持辅助数据的扰动}}
+
+\bi{We adapt the pressure perturbation used for general circle measures in \cite[\texttt{moments.tex}]{axial}. For a chain mixture it is necessary to control the density obtained after inverting \eqref{eq:mix}. Endpoint cancellations in the Legendre expansion provide that control.}
+{我们采用 \cite[\texttt{moments.tex}]{axial} 处理一般圆测度时的压强扰动形式。链混合还要控制式 \eqref{eq:mix} 反演所得的密度。下面利用勒让德展开的端点抵消实现这一点。}
+
+\begin{lemma}\label{lem:diff}
+\bi{Let $Q_D(z)=\sum_{j=0}^b c_{D,j}z^j$ have bounded coefficients and fixed degree bound $b$. Suppose it is divisible by $(1-z^2)^{2r+1}$. Then}
+{设 $Q_D(z)=\sum_{j=0}^b c_{D,j}z^j$ 的系数一致有界，次数上界 $b$ 固定，且可被 $(1-z^2)^{2r+1}$ 整除。则}
+\[
+ \left\|\sum_{j=0}^b(2D+2j+1)c_{D,j}P_{D+j}(2u-1)
+ \right\|_{C^r[0,1]}\le C D^{r+1/2}.
+\]
+\end{lemma}
+\begin{proof}
+\bi{Fix $0\le l\le r$ and take $D>2r$. The multiplier from $l$ differentiations in \eqref{eq:G}, including $2D+2j+1$ and the factor $2^l$, is a polynomial in $D+j$ of degree $2l+1$. Its coefficient of $j^a$ is $O_r(D^{2l+1-a})$. In the sum inside the integral the corresponding factor is $B^{D-l}(L^aQ_D)(B)$. For $a\le 2l+1$ the remaining zero factor is at least $(1-B^2)^{2l+1-a}$. All residual polynomial coefficients are uniformly bounded, since division is by fixed polynomials in a bounded degree space. Hence \eqref{eq:decay} bounds the derivative by}
+{固定 $0\le l\le r$，取 $D>2r$。式 \eqref{eq:G} 求 $l$ 阶导数的乘子连同 $2D+2j+1$ 和 $2^l$，是 $D+j$ 的 $2l+1$ 次多项式。其 $j^a$ 项系数为 $O_r(D^{2l+1-a})$。积分内求和后相应因子为 $B^{D-l}(L^aQ_D)(B)$。对 $a\le 2l+1$，至少还含有因子 $(1-B^2)^{2l+1-a}$。由于在有界次数空间中除以固定多项式，余下多项式的系数一致有界。因此式 \eqref{eq:decay} 给出的导数上界为}
+\[
+ C_r\sum_{a=0}^{2l+1}
+ \frac{(Ds)^{2l+1-a}}{(1+\sqrt D\,s)^{2l+1}}
+ \le C'_r D^{l+1/2}.
+\]
+\end{proof}
+
+\begin{proof}[\bi{Lower bounds in Theorem~\ref{thm:width}}{定理~\ref{thm:width} 的下界}]
+\bi{Take a real polynomial $R$ nonzero at $X$, with zeros at the auxiliary points and $\pm1$ of multiplicity at least two greater than the highest specified derivative order there. At both endpoints take multiplicity at least $2r+3$. Define}
+{取实多项式 $R$，在 $X$ 不为零，在各辅助点及 $\pm1$ 的零点重数比该点给定的最高导数阶数至少大二，两个端点处的重数还要至少为 $2r+3$。定义}
+\[
+ \delta F=D^{-r-3/2}z^D R(z),\qquad
+ \delta M=-2L\delta F, \]\[
+ \frac{\delta M}{1-z}=D^{-r-1/2}z^D Q_D(z),\quad
+ Q_D=-2\,\frac{R+D^{-1}LR}{1-z}.
+\]
+\bi{These polynomials $Q_D$ satisfy Lemma~\ref{lem:diff}. With its coefficient notation set}
+{这些 $Q_D$ 满足引理~\ref{lem:diff} 的条件。用其中的系数记号，置}
+\[
+ \delta f_D(u)=D^{-r-1/2}
+ \sum_j(2D+2j+1)c_{D,j}P_{D+j}(2u-1).
+\]
+\bi{Orthogonality on $[0,1]$ gives zero integral and exactly the changes $\delta M,\delta F$ in \eqref{eq:mix}. The $C^r$ norm is bounded uniformly by the lemma. Thus for some fixed $\eta>0$ small enough, both $\tau_*\pm\eta\delta f_D\,du$ have nonnegative densities off the unchanged atom and lie in the desired density ball. The disk bound holds by its strict slack in \eqref{eq:ref} and the uniform bound on $\delta M$. All prescribed data are exact by the zeros of $R$ and $z^D$. At $X$ the two values differ by}
+{在 $[0,1]$ 上用正交性可知密度改变量积分为零，式 \eqref{eq:mix} 中的变化恰好是 $\delta M,\delta F$。由引理知 $C^r$ 范数一致有界。故可取固定且充分小的 $\eta>0$，使 $\tau_*\pm\eta\delta f_D\,du$ 在不动的原子之外均有非负密度，且密度在指定的球内。由式 \eqref{eq:ref} 的严格余量和 $\delta M$ 的一致界，圆盘界也成立。$R$ 及 $z^D$ 的零点保证了全部指定数据精确成立。在 $X$ 处两种取值相差}
+\[
+ \begin{aligned} 2\eta|\delta F(X)|&=2\eta D^{-r-3/2}X^D|R(X)|,\\ 2\eta|\delta M(X)|&=
+ 4\eta D^{-r-1/2}X^D|R(X)+D^{-1}LR(X)|.\end{aligned}
+\]
+\bi{The latter factor in absolute value tends to $|R(X)|>0$. Taking $r=0$ also gives the first row.}
+{后一绝对值因子趋于 $|R(X)|>0$。取 $r=0$ 也就给出了第一行。}
+\end{proof}
+
+\section{\bi{Square-lattice application}{正方晶格的应用}}
+\bi{Consider the infinite square-lattice nearest-neighbour Ising ferromagnet, dimensionless coupling $K$, and $q=e^{-2K}\le 1/4$. To identify the reference in Theorem~\ref{thm:width} with the actual model we use two specific prior estimates, which are external inputs to this application.}
+{考虑无穷正方晶格最近邻铁磁伊辛模型，令无量纲耦合为 $K$，$q=e^{-2K}\le 1/4$。为把定理~\ref{thm:width} 的参考函数落实到真实模型，我们引用前作中两项具体估计，作为本节应用的外部输入。}
+\begin{enumerate}
+\item \bi{The positive-mixture theorem of \cite[\texttt{problem.tex}, \texttt{positive.tex}]{chains} gives \eqref{eq:mix} for the true magnetization and reduced pressure, with $m_*=M(K,0+)$, $f_*\in C^\infty[0,1]$ and $f_*>0.28q^4$. Its proof uses a finite certificate for the slope of a zero density and a contour tail bound.}
+{文献 \cite[\texttt{problem.tex}、\texttt{positive.tex}]{chains} 的正混合定理对真实磁化与约化压强给出式 \eqref{eq:mix}，其中 $m_*=M(K,0+)$，$f_*\in C^\infty[0,1]$ 且 $f_*>0.28q^4$。其证明使用零点密度斜率的有限证书与轮廓尾界。}
+\item \bi{The disk estimate in \cite[\texttt{moments.tex}]{axial} gives $|M-1|\le 2(7q/2)^4/15$. Thus take $H=(7q/2)^4/7$.}
+{文献 \cite[\texttt{moments.tex}]{axial} 的圆盘估计给出 $|M-1|\le 2(7q/2)^4/15$。故可取 $H=(7q/2)^4/7$。}
+\end{enumerate}
+
+\bi{With general symmetric circle measures under the same data, disk bound and real-field shape constraints, \cite[\texttt{moments.tex}]{axial} gives widths of orders $X^D$ and $X^D/D$ for magnetization and pressure. Requiring a positive chain law thus gains exactly $D^{-1/2}$ up to fixed factors. Mere smoothness of a density without common derivative bounds gives no further gain, since the lower-bound perturbations at $r=0$ are themselves polynomials. A common bound through one derivative gives another factor $1/D$ if it has positive slack at the reference. These statements concern what the specified information implies. The alternative laws used in the lower bound are equations of state and need not come from any square-lattice Hamiltonian.}
+{在同样的数据、圆盘界及实场形状约束下，对一般对称圆测度，文献 \cite[\texttt{moments.tex}]{axial} 给出的磁化和压强宽度分别为 $X^D$ 和 $X^D/D$ 量级。因此，要求存在正权链测度，恰好改善 $D^{-1/2}$ 这一因子，忽略与 $D$ 无关的常数。仅要求密度光滑而不给统一导数界没有进一步收益，因为 $r=0$ 时的下界扰动本身就是多项式。若给出至一阶导数的统一界，且参考密度在界内有严格余量，则再改善 $1/D$ 因子。这里的断言限于指定信息所能推出的精度。下界中构造的其他状态方程未必来自任何正方晶格哈密顿量。}
+
+\input{contributions}
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{Jha} R. G. Jha.
+\href{https://arxiv.org/abs/2504.18744}{On Ising model in magnetic field on the lattice}.
+\bibitem{DS} H. Dette and K. Schorning.
+\href{https://arxiv.org/abs/1306.4872}{Complete classes of designs for nonlinear regression models and principal representations of moment spaces}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.3}{Sec.~18.3} and
+\href{https://dlmf.nist.gov/18.9}{Sec.~18.9}.
+\bibitem{axial} \emph{Ising-in-a-field}.
+\href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/axial/moments.tex}{\texttt{paper/axial/moments.tex}, revision \texttt{c03c196}}.
+\bibitem{chains} \emph{Ising-in-a-field}.
+\href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/chains}{\texttt{paper/chains}, revision \texttt{c03c196}}.
+\end{thebibliography}
+\end{document}

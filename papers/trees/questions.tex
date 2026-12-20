@@ -1,0 +1,48 @@
+\section{\bi{Which length governs the response?}{什么长度控制响应？}}
+
+\bi{A field at $z$ changes the connected correlation of the spins at $x,y$. If the three sites form a large triangle, does this change cost two sides or the length of a branched network? The distinction is exponential. We give a common upper bound for every fixed number of insertions and show how an interior junction is selected by the field response.}
+{在 $z$ 改变磁场会影响 $x,y$ 两个自旋的连通关联。若三个点组成大三角形，响应的代价是两条边的总长，还是一个分支网络的长度？两种答案会相差一个指数因子。这里先对任意固定个数的插入点给出共同上界，再说明场响应怎样选出内部的分支点。}
+
+\bi{For a finite graph $G=(V,E)$ use free boundaries and dimensionless parameters,}
+{有限图 $G=(V,E)$ 取自由边界，采用无量纲参数，}
+\[
+ Z_G(\mathbf h)=\sum_{\sigma\in\{\pm1\}^V}
+ \exp\Big\{K\sum_{ij\in E}\sigma_i\sigma_j+\sum_{i\in V}h_i\sigma_i\Big\},
+ \quad \UU_G(I)=\partial_I\log Z_G,\qquad
+ \partial_I=\prod_{i\in I}\partial_{h_i}.
+\]
+\bi{The list $I$ may have repetitions. Write $m_G(x)=\UU_G(x)$, $U_G(x,y)=\UU_G(x,y)$, and $T_G(x,y,z)=\UU_G(x,y,z)$. A mark on a missing vertex gives zero. With no subscript we take infinite-volume limits on $\Z^d$ with nearest-neighbor bonds, $K>0$ and $h_i=h>0$. Existence follows also from the locality argument in Section~\ref{sec:field}.}
+{列表 $I$ 可含重复指标。写 $m_G(x)=\UU_G(x)$、$U_G(x,y)=\UU_G(x,y)$ 及 $T_G(x,y,z)=\UU_G(x,y,z)$。标记遗漏的顶点时取零。无下标时指最近邻 $\Z^d$ 晶格上 $K>0$、$h_i=h>0$ 的热力学极限。第~\ref{sec:field} 节的局域性论证也给出该极限的存在性。}
+\[
+ \xi(v)=-\lim_{m\to\infty}\frac{1}{m}\log U(0,[mv]),\qquad
+ \St(X_1,\ldots,X_k)=\inf_{\mathcal N}\sum_{ab\in E(\mathcal N)}\xi(a-b).
+\]
+\bi{Rounding is to a nearest lattice point. Networks are finite connected straight-edge graphs in $\R^d$ containing the marked points, with arbitrary extra vertices. Ott's Theorems 1.2 and 1.3 \cite{Ott} give the norm, $U(0,x)\le e^{-\xi(x)}$, and real analyticity off zero. The norm is strictly convex in the sense of strict triangle inequality for nonparallel vectors. Indeed, equality forces linearity on the sector between the vectors. Analytic continuation on their punctured two-plane then contradicts evenness.}
+{方括号表示取最近格点。网络为 $\R^d$ 中包含全部标记点的有限连通直边图，容许任意添加顶点。Ott 的定理 1.2、1.3 \cite{Ott} 给出范数性质、$U(0,x)\le e^{-\xi(x)}$ 及原点外的实解析性。对不平行的向量，三角不等式严格。若取等，范数在两向量间的扇形上线性，由它们张成的去心二维平面上的解析延拓可知这与偶性矛盾。}
+
+\begin{theorem}\label{thm:main}
+\bi{Fix $d\ge1$, $K,h>0$ and $k\ge2$. Let $x_i=x_i(m)\in\Z^d$ satisfy $x_i/m\to X_i$. With $\log 0=-\infty$,}
+{固定 $d\ge1$、$K,h>0$、$k\ge2$。设 $x_i=x_i(m)\in\Z^d$ 满足 $x_i/m\to X_i$。约定 $\log 0=-\infty$，则}
+\begin{equation}\label{eq:upper}
+ \limsup_{m\to\infty}m^{-1}\log |\UU(x_1,\ldots,x_k)|\le -\St(X_1,\ldots,X_k).
+\end{equation}
+\bi{For three distinct limiting points,}
+{三个极限点互异时，}
+\begin{equation}\label{eq:sharp}
+ \lim_{m\to\infty}m^{-1}\log [-T(x_1,x_2,x_3)]
+   =-\min_{b\in\R^d}\sum_{j=1}^3 \xi(X_j-b).
+\end{equation}
+\end{theorem}
+
+\bi{For a triple, pruning cycles and suppressing vertices of degree two gives the formula for $\St$ on the right. If the minimizing point $b$ is distinct from the marks, the gain over the best two sides is strict. An example in the first coordinate plane is $0,e_1,e_2$. Reflection puts the minimizer at $(s,s)$ in that plane. The right derivative at $s=0$ is $\xi(e_1+e_2)-2\xi(e_1)<0$. The other two endpoints are excluded by uniqueness and symmetry. For collinear marks the middle one minimizes. Section~\ref{sec:triple} gives a concentration statement explaining the geometric change.}
+{对三点，删去回路并压缩二度顶点就得到右端的 $\St$ 公式。若极小点 $b$ 与标记点均不同，最优代价严格小于任意两边之和。以第一坐标平面上的 $0,e_1,e_2$ 为例。对称性使极小点位于该平面的 $(s,s)$ 处。$s=0$ 的右导数为 $\xi(e_1+e_2)-2\xi(e_1)<0$。唯一性和对称性排除另两个端点。若三点共线，极小点为位于其余两点之间的标记点。第~\ref{sec:triple} 节用集中性质解释这种几何转变。}
+
+\subsection{\bi{Relation to earlier results}{与前作的关系}}
+\bi{Exponential tree decay has a substantial history. Lebowitz and Penrose \cite[Sec.~VII, (91)--(93)]{LP} use the first possible activity degree. Duneau, Iagolnitzer and Souillard \cite[Secs.~I, IV, Theorems 3 and 4]{DIS} use a shortest connecting network, multiplicity factorials and a zero-free domain. Fr\"ohlich and Rodr\'iguez \cite[Theorem 1bis]{FR} obtain tree decay in a field. Dousse and F\'eray \cite[Theorem 1.1]{DF} treat three cluster-expansion regimes. We will use the first-degree method again on nonuniform finite graphs. The question in \eqref{eq:upper} concerns the full direction-dependent two-point norm, with no reduction in its coefficient, at fixed order.}
+{树形指数衰减已有丰富文献。Lebowitz 和 Penrose \cite[第 VII 节，式 (91)--(93)]{LP} 利用了活度级数可能出现的最低阶。Duneau、Iagolnitzer 和 Souillard \cite[第 I、IV 节，定理 3、4]{DIS} 用到最短连通网络、重数阶乘和无零域。Fr\"ohlich 和 Rodr\'iguez \cite[定理 1bis]{FR} 得到外场下的树形衰减。Dousse 和 F\'eray \cite[定理 1.1]{DF} 处理三种团簇展开区域。下文在非均匀有限图上也使用最低阶方法。式~\eqref{eq:upper} 问的是在固定阶数下能否直接采用完整的方向依赖两点范数，保留其全部系数。}
+
+\bi{The sign of $T$ follows from GHS \cite[Eq.~(1.8)]{Leb}. The tree bound in \cite[Theorem 12.16]{FFS}, attributed there to Aizenman and Fern\'andez \cite{AF}, involves an auxiliary kernel. The comparison in \cite[Sec.~12.4]{FFS} does not identify its exponent with that of the covariance. A three-arm optimization is familiar from Bernoulli percolation \cite[Theorem 1]{CG} and from the three-state Potts field theory \cite[Sec.~3.2]{Potts}. Here the observable is the Ising connected response. Of the higher-order questions in \cite[Sec.~6]{OV} we address the exact logarithmic rate at order three. Neither a matching lower bound at orders four and higher nor the three-point power prefactor is claimed.}
+{三阶量的符号来自 GHS 不等式 \cite[式 (1.8)]{Leb}。文献 \cite[定理 12.16]{FFS} 归于 Aizenman 和 Fern\'andez \cite{AF} 的树图界使用辅助核。\cite[第 12.4 节]{FFS} 中的比较没有把该核的指数等同于协方差指数。三臂优化见于 Bernoulli 渗流 \cite[定理 1]{CG} 和三态 Potts 场论 \cite[第 3.2 节]{Potts}。这里考察 Ising 的连通响应。在 \cite[第 6 节]{OV} 的高阶问题中，本文处理三阶的精确对数率。四阶及以上的匹配下界、三点的幂律前因子都留待研究。}
+
+\bi{The planar three-point rate and a one-component length estimate appeared in our working manuscripts \cite{B23,B22}. We give the argument in any fixed dimension. The issue at higher orders is that differentiating a deletion generates components in different, possibly intersecting domains. The ordered construction in Section~\ref{sec:net} controls their union.}
+{平面三点衰减率和单分量长度估计见本系列原稿 \cite{B23,B22}。这里给出任意固定维数的证明。升至高阶后，删点因子求导会产生定义在不同区域、支撑可能相交的分量。第~\ref{sec:net} 节按生成次序控制其并集。}

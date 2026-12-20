@@ -1,0 +1,46 @@
+\section{\bi{Two lengths for a given order}{一个阶数对应的两个长度}}
+\bi{Let $G$ be a finite connected loopless multigraph with positive couplings $J_e$, in field $h>0$. The weights are $\exp(\sum_{ij}J_{ij}\sigma_i\sigma_j+h\sum_i\sigma_i)$, with one term per edge. Put $t=\tanh h$, $x=\sech^2 h$ and}
+{令 $G$ 为无自环的有限连通多重图，耦合 $J_e$ 为正，外场 $h>0$。权重为 $\exp(\sum_{ij}J_{ij}\sigma_i\sigma_j+h\sum_i\sigma_i)$，每条边计一项。记 $t=\tanh h$，$x=\sech^2 h$，并置}
+\[
+ P_G=\frac{Z_G}{(2\cosh h)^{|V|}\exp(\sum_eJ_e)},\qquad
+ F_{G,i}(x)=\av{\sigma_i}_G/t.
+\]
+\bi{Split $v$ into a left and a right terminal by assigning each incident edge to one of the two. Identify the right terminal of each copy with the left terminal of the next, cyclically, counting one field per vertex after gluing. Write $G_n$ for this graph, so $G_1=G$. Projection onto $G$ is an $n$-sheeted cover. All lifts of $i$ have the same $F$, denoted by $F_{n,i}$. For real series $\succeq$ means comparison coefficient by coefficient at $x=0$.}
+{把 $v$ 拆为左、右两端，每条关联边指定到其中一端。将每份图的右端和下一份的左端认同，首尾相接，每个合并后的点只计一份场。所得图记为 $G_n$，故 $G_1=G$。投影到 $G$ 是 $n$ 重覆盖。$i$ 的每个提升点有相同的 $F$，记为 $F_{n,i}$。实级数之间的 $\succeq$ 表示在 $x=0$ 逐项比较。}
+
+\bi{Call a simple cycle crossing if it uses both sides of the split. A pair of parallel edges can be such a cycle. Unless there is a crossing cycle the split disconnects the terminals and every $G_n$ is a disjoint union of copies of $G$. In the remaining case define}
+{称同时经过拆点两侧的简单圈为跨越圈，平行边对也可成圈。若无跨越圈，拆点后两端分离，每个 $G_n$ 都是若干份 $G$ 的不交并。以下设跨越圈存在，记}
+\[
+ g=\min_C |C|,\qquad r_i=\min_C\{|C|+\dist_G(i,C)\},
+\]
+\bi{where both minima are over crossing cycles and distances count edges.}
+{两处极小均遍历跨越圈，距离按边数计。}
+
+\begin{theorem}\label{th:root}
+\bi{For every $n\ge1$ and every $i$,}
+{对每个 $n\ge1$ 和每个 $i$，}
+\begin{equation}\label{eq:strict}
+ [x^k](F_{n+1,i}-F_{n,i})\
+ \begin{cases}
+ =0,&k<(n-1)g+r_i,\\
+ >0,&k\ge(n-1)g+r_i .
+ \end{cases}
+\end{equation}
+\bi{The same dichotomy holds when $n+1$ is replaced by any larger integer or the infinite ring limit.}
+{将 $n+1$ 换成任意更大整数或无限长极限时，同一划分仍然成立。}
+\end{theorem}
+
+\bi{Watanabe \cite[Conjecture 12.11, pp.~135--136]{Wat} asks for $F_{H,j}\succeq F_{G,i}$ for every finite cover $H$ and lift $j$ of $i$. The split here is his Definition~3.2, and his Proposition~3.5 gives the trace formula and strict ordering of first zeros for these rings. His Theorem~6.9 proves comparison at real fields. His two-terminal substitution in Lemma~3.12 concerns imaginary fields. The earlier note \cite{old} treats double covers, giving a ratio inequality for towers and a rooted inequality until two disjoint negative cycles can enter. Our $n=1$ step has no such disjoint cycles. The new point is the ordering of all consecutive lengths, its exact onset, and its high-order limit.}
+{Watanabe \cite[猜想 12.11，第 135--136 页]{Wat} 对任意有限覆盖 $H$ 和 $i$ 的任意提升点 $j$ 提出 $F_{H,j}\succeq F_{G,i}$。这里的拆点即其定义 3.2 中的构造。其命题 3.5 给出这些环的迹公式和首零点的严格排序。其定理 6.9 给出实场比较，引理 3.12 的两端替换研究虚场。先前稿件 \cite{old} 处理二重覆盖，对覆盖塔给出比值不等式，并对有根比较控制至两个不交负圈能够出现之前。本文 $n=1$ 的一步本身没有这样的不交负圈。这里进一步处理所有相邻长度的排序、严格性起点与高阶极限。}
+
+\begin{corollary}\label{cor:perm}
+\bi{Watanabe's rooted inequality holds when the edges at one side of a split are reattached by any one permutation of the sheets and all other edges keep their sheet. It also holds under compositions of such covers and relabeling. In particular for $m$ sheets,}
+{若拆点一侧的边按任一共同置换重接至各层，其他边保持层号，则 Watanabe 的有根不等式成立。此类覆盖的复合及层号重标也满足该不等式。特别地，对 $m$ 重覆盖有}
+\[
+ \log(P_G^m/P_H)\succeq0,\qquad P_G^m/P_H\succeq1 .
+\]
+\end{corollary}
+\begin{proof}
+\bi{Each cycle of the permutation yields a ring. Iterate the comparisons at lifted vertices. For the pressure sum over sites, using $-2x\partial_x\log P_G=\sum_i(F_{G,i}-1)$ and $P_G(0)=1$, then exponentiate. These implications also appear in \cite[Proposition 12.12]{Wat}.}
+{置换的每个循环给出一个环。沿提升点逐次比较。压强结论由对各点求和、使用 $-2x\partial_x\log P_G=\sum_i(F_{G,i}-1)$ 及 $P_G(0)=1$ 再取指数得到。这些推论关系也见 \cite[命题 12.12]{Wat}。}
+\end{proof}

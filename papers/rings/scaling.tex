@@ -1,0 +1,50 @@
+\section{\bi{The first zero and the high-order profile}{首个零点与高阶系数的过渡}}
+\bi{Let $b$ be the smallest positive root of $P_G$. It is finite here. Indeed $P_G$ is nonconstant by the linear coefficient in Lemma~\ref{le:del} with $S=V$, and all its roots are real and greater than one by the circle theorem \cite{LY}. To see the change of variables, a field root $h=\ii\theta$ with $\cos\theta\ne0$ gives $x=\sec^2\theta$. Conversely every finite root gives such a field since $P_G(0)=1$. In $|x|<b$ both $u$ and $d_i$ are analytic by \eqref{eq:weights}, cancelling the deleted denominators before evaluation. As $x\uparrow b$, the $S=V$ term makes $u$ diverge. At $x=1$, $T$ is strictly positive, hence $u(1)<1/4$. There is a unique $x_*\in(1,b)$ with $u(x_*)=1/4$. Put $B=x_*u'(x_*)>0$.}
+{令 $b$ 为 $P_G$ 的最小正根。此处 $b$ 有限。事实上，在引理 \ref{le:del} 取 $S=V$ 时一次项严格为正，故 $P_G$ 非常数。由圆定理 \cite{LY}，其根均为大于一的实数。变量对应为场零点 $h=\ii\theta$ 在 $\cos\theta\ne0$ 时给出 $x=\sec^2\theta$，反之因 $P_G(0)=1$，每个有限根都对应这样的场。在 $|x|<b$ 内，式 \eqref{eq:weights} 约去被删子图的分母后给出 $u,d_i$ 的解析性。当 $x\uparrow b$ 时 $S=V$ 一项使 $u$ 发散。在 $x=1$ 处 $T$ 严格为正，故 $u(1)<1/4$。因此有唯一 $x_*\in(1,b)$ 满足 $u(x_*)=1/4$。置 $B=x_*u'(x_*)>0$。}
+
+\bi{Watanabe \cite[Proposition 3.5]{Wat} proves that the first imaginary field zero decreases strictly with the ring length. His trace parameter up to the first base zero is $c=1/(2\sqrt{u})$. Thus for $n\ge2$ the least root $x_{1,n}$ of $P_{G_n}$ solves $u(x_{1,n})=u_{1,n}$. This also follows from the factorization above. Since the slope at $x_*$ is nonzero, Taylor expansion gives}
+{Watanabe \cite[命题 3.5]{Wat} 已证明首个虚场零点随环长严格递减。在基图的首个零点之前，他的迹参数为 $c=1/(2\sqrt{u})$。所以 $n\ge2$ 时 $P_{G_n}$ 的最小根 $x_{1,n}$ 满足 $u(x_{1,n})=u_{1,n}$。这也可由上面的因式分解得到。由 $x_*$ 处斜率非零，Taylor 展开给出}
+\[
+ x_{1,n}=x_*+\frac{\pi^2}{16 u'(x_*)n^2}+O(n^{-4}).
+\]
+\bi{The inverse square-root edge in one dimension has a long history \cite{Fisher}. For high cumulants and zeros of the homogeneous ring see \cite[Sec.~II C]{DF}. We work with the expansion at saturation and keep an arbitrary marked site in a possibly inhomogeneous graph.}
+{一维边缘的负二分之一次幂已有长期研究 \cite{Fisher}。均匀环上的高阶累积量与零点见文献 \cite[第 II C 节]{DF}。这里考察饱和端的展开，在可非均匀的图上保留任意标记点。}
+
+\begin{theorem}\label{th:theta}
+\bi{Write $a_{k,n}=[x^k]F_{n,i}$ with $i$ fixed, allowing $n=\infty$. Then}
+{固定 $i$，记 $a_{k,n}=[x^k]F_{n,i}$，容许 $n=\infty$。则}
+\[
+ a_{k,\infty}\sim\frac{d_i(x_*)}{\sqrt{\pi B k}}\,x_*^{-k}.
+\]
+\bi{As $k,n\to\infty$ with $k/n^2\to\tau\in[0,\infty]$, the ratio $a_{k,n}/a_{k,\infty}$ tends to $\mathcal R(\tau)$, where $\mathcal R(0)=1$, $\mathcal R(\infty)=0$ and}
+{当 $k,n\to\infty$ 且 $k/n^2\to\tau\in[0,\infty]$ 时，比值 $a_{k,n}/a_{k,\infty}$ 趋于 $\mathcal R(\tau)$，其中 $\mathcal R(0)=1$、$\mathcal R(\infty)=0$，并且}
+\[
+ \mathcal R(\tau)=\sqrt{\pi\tau/B}
+ \sum_{j\ge1}\exp\left(-\frac{\pi^2\tau}{4B}(j-1/2)^2\right)
+ \qquad(0<\tau<\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+\bi{Because all coefficients of $u$ from order $g$ onward are strictly positive, $u(x)=1/4$ has only $x_*$ as a solution in $|x|\le x_*$. The inverse $x(v)$ is analytic near $v=1/4$. Choose a small $\delta>0$. For $v\in[1/4,1/4+\delta]$, subtract the pole at $x(v)$ from $d_i(x)/(v-u(x))$. The remainders are uniformly analytic and bounded on a fixed closed disk of radius larger than $x_*$. Indeed first choose a circle of radius below $b$ isolating the simple zero for $v=1/4$, then decrease $\delta$ so no zeros cross the circle. For $v>1/4+\delta$ the original fractions are uniformly bounded on a possibly smaller disk still larger than $x_*$, since $|u(x)|\le u(|x|)$. Cauchy's inequality gives, uniformly in $n$, for some $R>x_*$,}
+{因为 $u$ 自 $g$ 阶起各项都严格为正，$u(x)=1/4$ 在 $|x|\le x_*$ 中只有 $x_*$ 一个解。在 $v=1/4$ 附近反函数 $x(v)$ 解析。选充分小的 $\delta>0$。对 $v\in[1/4,1/4+\delta]$，从 $d_i(x)/(v-u(x))$ 减去 $x(v)$ 处的极点主部。余项在某个半径大于 $x_*$ 的固定闭圆盘上一致解析有界。事实上，先选半径小于 $b$ 的圆，使 $v=1/4$ 时内部只含该单零点，再缩小 $\delta$ 使无零点越过圆周。对 $v>1/4+\delta$，由 $|u(x)|\le u(|x|)$，原分式在稍小但半径仍大于 $x_*$ 的圆盘上一致有界。由 Cauchy 不等式，对某个 $R>x_*$ 一致于 $n$ 有}
+\begin{equation}\label{eq:sum}
+ a_{k,n}=\frac1n\sum_{j:\,u_{j,n}\le1/4+\delta}
+ A(\theta_{j,n})X(\theta_{j,n})^{-k}+O(R^{-k}),
+ \quad
+ A(\theta)=\frac{d_i(X(\theta))}{X(\theta)u'(X(\theta))},
+\end{equation}
+\bi{where $X(\theta)=x(1/(4\cos^2\theta))$. In particular $A(0)=d_i(x_*)/B$ and}
+{其中 $X(\theta)=x(1/(4\cos^2\theta))$。特别地 $A(0)=d_i(x_*)/B$，且}
+\[
+ \log(X(\theta)/x_*)=\theta^2/(4B)+O(\theta^4)\ge c\theta^2
+\]
+\bi{on this interval after decreasing $\delta$. Taking $n\to\infty$ at fixed $k$ replaces $n^{-1}\sum$ in \eqref{eq:sum} by $\pi^{-1}\int\dd\theta$. Now rescale by $y=\sqrt{k}\theta$, use Gaussian domination and $\int_0^\infty e^{-y^2/(4B)}\dd y=\sqrt{\pi B}$. This yields the infinite-length asymptotic. For joint limits the mesh in $y$ is $\pi\sqrt{k}/n$. If it tends to zero the midpoint sums converge to the same integral by uniform convergence on compact sets and a Gaussian tail. For a positive finite limit, dominated convergence term by term gives the displayed series. When the mesh diverges the Gaussian sum times the mesh tends to zero, since its first point is half a mesh from zero.}
+{这里已缩小 $\delta$ 以保证该区间上的下界。固定 $k$ 令 $n\to\infty$，式 \eqref{eq:sum} 中的 $n^{-1}\sum$ 即换成 $\pi^{-1}\int\dd\theta$。再作缩放 $y=\sqrt{k}\theta$，用高斯控制及 $\int_0^\infty e^{-y^2/(4B)}\dd y=\sqrt{\pi B}$，即得无限长渐近式。联合极限中 $y$ 的网格间距为 $\pi\sqrt{k}/n$。若它趋零，则由紧集上的一致收敛及高斯尾控制，中点和趋于同一积分。若它趋于有限正值，逐项控制收敛给出所列级数。若间距发散，因第一点距零为半个间距，高斯和乘间距趋于零。}
+\end{proof}
+
+\bi{When $k/n^2\to\infty$ the leading term in \eqref{eq:sum} is $A(\theta_{1,n})x_{1,n}^{-k}/n$ with relative error $O(\exp(-c k/n^2))$. Indeed the derivative of $\log X$ in $\theta^2$ is bounded below by a positive constant for small angles. Summing the ratios for $j\ge2$ and comparing the analytic remainder to the first term gives the estimate. Retaining the exact $x_{1,n}$ matters when $k$ is of order $n^4$ or larger.}
+{当 $k/n^2\to\infty$ 时，式 \eqref{eq:sum} 的主项为 $A(\theta_{1,n})x_{1,n}^{-k}/n$，相对误差为 $O(\exp(-c k/n^2))$。因为在小角度区间上 $\log X$ 对 $\theta^2$ 的导数有正下界，对 $j\ge2$ 的比值求和，再将解析余项与首项比较即可。$k$ 达到 $n^4$ 量级或更大时，保留精确的 $x_{1,n}$ 很重要。}
+
+\bi{For example split a triangle at one vertex and attach a path of length two to a different vertex. At the leaf $g=3$, $r_i=5$. The first changes in going from one copy to two, two to three, and three to four occur at orders $5,8,11$. The accompanying exact sums use unequal bonds as well. The proof requires a single pair of terminals. Multiple independent sheet permutations at different locations and the general rooted conjecture remain outside its scope.}
+{例如在三角形的一个顶点拆分，在另一顶点接上长度二的路径。对叶点有 $g=3$、$r_i=5$。从一份增至两份、两份增至三份、三份增至四份，第一次变化分别出现在第 $5,8,11$ 阶。附带的精确求和也使用了不等耦合。证明需要单对端点。不同位置的多个独立层置换及一般有根猜想仍超出这一论证的范围。}

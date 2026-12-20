@@ -1,0 +1,77 @@
+\subsection{\bi{A finite chain with gaps}{有缺口的有限链}}
+\bi{The reserved couplings will be used only after the free clusters in $P$ are known. We first give an estimate uniform in the locations of the gaps.}
+{等到知道 $P$ 中的自由簇后才使用预留作用。先给出对缺口位置一致的估计。}
+
+\begin{lemma}\label{le:holes}
+\bi{Delete any $d$ positions from $\{1,\ldots,n\}$. Wire each remaining consecutive run internally. Give distinct runs all pair couplings $c/(|i-j|+1)^2$ in dimensionless units, with $2c\ge1$. Under free FK, for $0<\epsilon<1$,}
+{在 $\{1,\ldots,n\}$ 中任意去掉 $d$ 个位置。将余下各连续段分别接线，不同连续段之间的每对位置取无量纲耦合 $c/(|i-j|+1)^2$，$2c\ge1$。在自由 FK 下，对 $0<\epsilon<1$ 有}
+\[
+ \Prb\{\text{\bi{largest cluster size}{最大簇大小}}<(1-\epsilon)n\}
+ \le 4\cdot3^{1/10}d/(\epsilon n)^{1/10}.
+\]
+\end{lemma}
+\begin{proof}
+\bi{Call maximal deleted intervals pending gaps. A gap already crossed remains empty and will be called an old gap. Between successive pending gaps, and out to either end, all retained positions in a piece are connected. Connections may use sites later discarded. Write $a=g+2$ for a gap of physical width $g$. Give a pending gap weight $a^s$ and an old gap weight $a^s/2$, with $s=1/10$. A discarded end interval of length $l$ is permanently charged $l^s/4$. The total $\Phi$ starts at most $3^s d$.}
+{初始把连续删除的位置合成待处理缺口。已跨过的缺口仍然空着，称为旧缺口。相邻待处理缺口之间及两端的每一段内，保留点都已连通，连接可用后来舍弃的位置。宽 $g$ 的缺口记 $a=g+2$。待处理缺口权重为 $a^s$，旧缺口为 $a^s/2$，取 $s=1/10$。从端部舍弃长 $l$ 的区间时永久记入 $l^s/4$。总权重 $\Phi$ 初值至多为 $3^s d$。}
+
+\bi{Whenever a consecutive group of at least two gaps spans a length $l$ from first to last and has total weight at least $(l+2)^s$, replace the entire span by one pending gap. Repeat until stable, with deterministic tie breaking. This never increases $\Phi$. Choose a narrowest pending gap. Let $u$ be the shorter adjacent piece length, including old gaps, and let $t=u/a$. Inspect all edges between retained positions in the two pieces. If connected by such an edge, mark the gap old. Otherwise discard the shorter piece and merge it with the current and the next pending gap on that side. If there is no next gap, discard the shorter piece and the current gap as an end interval. Empty sides are treated by the same failure rule. Stabilize again.}
+{若连续至少两个缺口从首至尾跨度为 $l$，且权重之和至少为 $(l+2)^s$，将整个跨度替换成一个待处理缺口。按确定次序重复到稳定为止，$\Phi$ 不增。取最窄的待处理缺口。令 $u$ 为两侧较短一段的物理长度，计入旧缺口，$t=u/a$。观察两侧保留点之间的全部边。若有边接通，将该缺口改为旧缺口。否则舍弃短段，与当前缺口及短段另一端的待处理缺口合并。若另一端没有待处理缺口，则把短段和当前缺口作为端部区间舍弃。空侧同样按失败处理。随后重新合并至稳定。}
+
+\bi{Each deterministic merger involves a pending gap. This holds initially. Success from a stable state only lowers a weight, and failure can enable a merger only through the newly created gap. The same observation applies after each merger. Thus a connected piece is never split into two surviving pieces. After a successful trial both surviving endpoints of any inspected edge stay in the same piece. After failure one endpoint is lost. Hence all edges between distinct surviving pieces are fresh. Pending gaps created by merging are at least as wide as their constituents, so every old gap has effective width at most the current $a$.}
+{每次确定性合并均涉及待处理缺口。初始如此，稳定后若成功只会降权，若失败只有包含新缺口的区间才可能变得可合并。每次合并后同理。故不会把一个已连通段分成两个分别保留的段。成功后已观察边若两端均保留，则仍在同一段内，失败后至少一端被舍弃。因此不同现存段的保留点之间均为未看边。合并出的待处理缺口不窄于其组成部分，故旧缺口的有效宽度均至多为当前的 $a$。}
+
+\bi{Measure lengths from the gap in units of $a$. On either side, at the far endpoint $x$ of an old gap, stability applied to the current gap and all old gaps in the prefix gives}
+{从缺口起以 $a$ 为单位量距。在任一侧旧缺口的远端 $x$，对当前缺口及前缀内全部旧缺口应用稳定条件，得到}
+\[
+ \sum_i g_i/a\le\sum_i((g_i+2)/a)^s
+      \le2[(1+x)^s-1]\le x/5 .
+\]
+\bi{The same bound on missing length holds between gaps by monotonicity, and inside a gap by going backwards from the far endpoint with slope one. Thus every prefix retains length at least $4x/5$. For the $i$th and $j$th physical positions counting outward, the denominator before squaring is $g+i+j$, at most $a(1+x+y)$ throughout the corresponding unit cells in scaled coordinates. Restrict each side to physical length $u$. Applying the prefix bound twice against decreasing functions gives}
+{缺口之间由单调性保持此界，缺口内部则从远端按斜率一回推。故每个前缀至少保留长度 $4x/5$。从缺口向两侧数第 $i,j$ 个物理位置，分母平方前为 $g+i+j$，在相应格子的归一坐标内处处不超过 $a(1+x+y)$。每侧只取物理长度 $u$，对递减函数两次使用前缀界，得}
+\[
+ I=\sum_{\text{\bi{retained pairs}{保留对}}}\frac{1}{(|i_{\rm abs}-j_{\rm abs}|+1)^2}
+ \ge\frac{16}{25}\int_0^t\!\int_0^t\frac{\dd x\dd y}{(1+x+y)^2}
+ =\frac{16}{25}\log\frac{(1+t)^2}{1+2t}.
+\]
+\bi{Conditional on the history, close all other unseen edges for a lower comparison. Each side is wired, so the failure probability is at most $2/(1+\exp(2cI))$. Success saves $a^s/2$. Failure with an interior merger increases the weight by at most $a^s[(2+t)^s-2]$ by concavity and the fact that the next pending width is at least $a$. An end discard increases it by at most $a^s[(1+t)^s/4-1]$. The positive part of either change is bounded by $a^s[(2+t)^s-2]_+$. For $t\le1022$ this is zero. For $t\ge1022$,}
+{给定历史，关掉其余未看边作下比较。两侧各自已接线，失败概率至多为 $2/(1+\exp(2cI))$。成功节省 $a^s/2$。若失败后向内合并，由凹性及下一个待处理缺口有效宽度至少为 $a$，增量至多为 $a^s[(2+t)^s-2]$。向端部舍弃时增量至多为 $a^s[(1+t)^s/4-1]$。两者的正部均不超过 $a^s[(2+t)^s-2]_+$。当 $t\le1022$ 时此值为零。当 $t\ge1022$ 时，}
+\[
+ 2c I\ \ge\ \tfrac{16}{25}\log(t/2)\ \ge\ \log(1+4(t+2)^{1/10}).
+\]
+\bi{At the left endpoint $511^{16/25}>9$, and the middle expression has larger derivative in $\log t$. Since the failure-to-success odds are at most $2/(\exp(2cI)-1)$, the conditional expected change is nonpositive. Each merger or failure reduces the total number of gaps, and each success reduces the number pending. Hence the process has a deterministic step bound. At the end all retained positions, if any, are connected. The total number $Z$ missing satisfies $Z^s\le4\Phi_{\rm end}$ by subadditivity. Taking expectations and applying Markov proves the lemma.}
+{在左端点 $511^{16/25}>9$，此后中项对 $\log t$ 的导数更大。因失败与成功的概率比至多为 $2/(\exp(2cI)-1)$，条件期望增量非正。每次合并或失败减少缺口总数，每次成功减少待处理数，因而步数有确定上界。结束时若还有保留点则全已接通。由次可加性，总损失位置数 $Z$ 满足 $Z^s\le4\Phi_{\rm end}$。取期望并用 Markov 不等式即证。}
+\end{proof}
+
+\subsection{\bi{Restoring the reserved interactions}{加回预留作用}}
+\begin{proposition}\label{pr:strip}
+\bi{Under $2\beta K_-m^2>1$, on each of the two free strips of Lemma~\ref{le:record} at zero field, the largest cluster in the $N$ periods has density tending in probability to $m$ in every prescribed finite family of subintervals of positive relative length.}
+{若 $2\beta K_-m^2>1$，则在引理 \ref{le:record} 的两个方向的自由零场条带上，$N$ 周期内最大簇在任意预定有限组正相对长度的子区间内密度均依概率趋于 $m$。}
+\end{proposition}
+\begin{proof}
+\bi{Use free FK for $P$ in the segment. Write $a_{ij}$ for the fraction of bin $i$ occupied by cluster $j$ and $Q_i=\sum_j a_{ij}^2$. Under independent signs,}
+{在截段内取 $P$ 的自由 FK。记 $a_{ij}$ 为簇 $j$ 在小段 $i$ 内的占比，$Q_i=\sum_j a_{ij}^2$。独立赋号后，}
+\begin{align*}
+ \E[(X_i^2-m^2)^2\mid\text{\bi{clusters}{簇}}]
+ &=(Q_i-m^2)^2+2(Q_i^2-\sum_j a_{ij}^4),\\
+ \E[(X_i-X_{i+1})^2\mid\text{\bi{clusters}{簇}}]&=\sum_j(a_{ij}-a_{i+1,j})^2.
+\end{align*}
+\bi{Mark a bin bad if its largest share is below $\mu$ or a second share is at least $\mu/3$. In the first case $\sum_j a_{ij}^4\le\mu^2 Q_i$, and in the second the cross terms are bounded below. Either gives a fixed positive lower bound on the first line. Also mark both ends of neighboring good bins whose largest clusters differ, since the second line is then at least $(2\mu/3)^2$. By \eqref{eq:bins} the number $d$ marked satisfies $\limsup_r\E d\le C_\mu(1+\log n)$. Within each remaining run the selected shares all belong to one cluster, possibly using paths outside the run.}
+{若最大占比低于 $\mu$ 或第二大占比至少为 $\mu/3$，将此段标坏。前者有 $\sum_j a_{ij}^4\le\mu^2 Q_i$，后者的交叉项有正下界，均使第一行有固定正下界。相邻两好段若最大簇不同，第二行至少为 $(2\mu/3)^2$，将这样的两端也标坏。由式 \eqref{eq:bins}，标坏数 $d$ 满足 $\limsup_r\E d\le C_\mu(1+\log n)$。每一串余下连续段的所选部分均属同一个簇，可借助串外路径。}
+
+\bi{Split the original couplings into parallel edges for $P$ and the reserve. The original FK law dominates first sampling $P$ freely and then sampling the reserve conditional on the resulting wiring. Indeed its first marginal dominates the free law, and the conditional second law increases in the wiring. Given the first sample, between selected shares in different runs the reserved coupling is at least $\beta K_1\mu^2/(d'+1)^2$ per pair of bins, since $d'\ge2$. Additional wiring can only help. Lemma~\ref{le:holes} bounds the limiting upper probability of missing a cluster of fraction $\mu(1-\epsilon)$ by}
+{将原作用拆成 $P$ 和预留部分的平行边。原 FK 律支配先自由抽取 $P$ 再按所得接线抽取预留边的过程，因为第一组的边缘律支配自由律，第二组的条件律随接线增加。给定第一步，不同连续串中两所选部分的预留耦合每对小段至少为 $\beta K_1\mu^2/(d'+1)^2$，因 $d'\ge2$。额外接线只会增加连接。引理 \ref{le:holes} 给出未出现占比至少 $\mu(1-\epsilon)$ 的簇的概率上极限至多为}
+\[
+ C'_\mu(1+\log n)/(\epsilon n)^{1/10}.
+\]
+\bi{The original segment and its law are independent of $n,\mu$. Let $n\to\infty$ after $r\to\infty$, then $\epsilon\downarrow0$ and $\mu\uparrow m$, adjusting $K_1$ if needed. The largest share $u_1$ in the original segment is thus at least $m-o_{\Prb}(1)$.}
+{原始截段和它的律均与 $n,\mu$ 无关。先取 $r\to\infty$，再令 $n\to\infty$，最后令 $\epsilon\downarrow0$ 和 $\mu\uparrow m$，必要时调整 $K_1$。故原截段的最大占比 $u_1$ 至少为 $m-o_{\Prb}(1)$。}
+
+\bi{Write $X$ for the spin mean over the segment. The upper-tail bound in Proposition~\ref{pr:bins} gives $\limsup\E X^2\le m^2$. Since $\E X^2=\E\sum_j u_j^2$ for all cluster shares, $u_1\to m$ in probability and $\E\sum_{j>1}u_j^2\to0$. Hence $|X|\to m$. For any fixed dyadic $n$, with $\Sigma$ the sign of $X$ and arbitrary ties,}
+{记全段平均自旋为 $X$。命题 \ref{pr:bins} 证明中的上尾界给 $\limsup\E X^2\le m^2$。全段各簇占比满足 $\E X^2=\E\sum_j u_j^2$，故 $u_1$ 依概率趋于 $m$ 且 $\E\sum_{j>1}u_j^2\to0$，于是 $|X|\to m$。任取固定二进数 $n$，以 $\Sigma$ 为 $X$ 的符号，平局任取，则}
+\[
+ \frac1n\sum_i |X_i-\Sigma m|\le m-|X|+2(\max_i |X_i|-m)_+\ \longrightarrow\ 0
+ \quad\text{\bi{in probability}{依概率}} .
+\]
+\bi{Approximating the interval endpoints by dyadic points gives $\E(X_I-X)^2\to0$ for each fixed interval mean $X_I$. Conditioning on the clusters identifies this expectation with the expected sum of squared differences of cluster shares in $I$ and in the whole. This proves the claim.}
+{用二进点逼近端点，任一固定区间平均 $X_I$ 满足 $\E(X_I-X)^2\to0$。条件于簇，此期望等于各簇在 $I$ 和全段内占比之差的平方和的期望，即得结论。}
+\end{proof}

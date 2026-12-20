@@ -1,0 +1,74 @@
+\subsection{\bi{Depth dependence of the leading amplitude}{首项振幅随深度的变化}}\label{sec:depth}
+\bi{The triangular construction of Lemma~\ref{le:poly} can be made explicit. Write $x=2-\lambda$, $\widehat P_l(x)=P_l(2-x)$, $\widehat Q_l(x)=Q_l(2-x)$ and}
+{引理 \ref{le:poly} 的三角构造可写成显式公式。记 $x=2-\lambda$、$\widehat P_l(x)=P_l(2-x)$、$\widehat Q_l(x)=Q_l(2-x)$ 并置}
+\[
+ w(x)=\frac{C_0}{c}\sqrt{\frac{1+x}{3-x}},\qquad
+ D_n[w]=\det\left[\int_{-1}^1 x^{i+j}w(x)\dd x\right]_{i,j=0}^{n-1}.
+\]
+\begin{proposition}\label{pr:depth}
+\bi{The polynomials $p_j(2-x)$ are orthogonal for $w(x)\dd x$. For $n\ge1$,}
+{多项式 $p_j(2-x)$ 关于 $w(x)\dd x$ 正交。对 $n\ge1$ 有}
+\begin{equation}\label{eq:bj}
+ b_{n+1}=\frac{2^{n^2}}{(2s)^n}D_n[(1-x)w],\qquad
+ b_{n+1}\sim C_* n^{3/8},
+\end{equation}
+\bi{where, with $a=(\sqrt2-1)^2$ and Barnes' $G$-function,}
+{其中取 $a=(\sqrt2-1)^2$，用 Barnes $G$ 函数表示的常数为}
+\[
+ C_*=\pi^{3/4}2^{-3/8}G(1/2)(1-a)^{3/8}(1+a)^{1/8}.
+\]
+\end{proposition}
+\begin{proof}
+\bi{Equation \eqref{eq:density} gives $w(x)\dd x=(\sinh\gamma/c)\dd\mu(\gamma)$ with the limits reversed. Set $T_{il}=\int_{-1}^1\widehat P_i\widehat Q_l w\dd x$. This equals minus the limiting contraction of $a_{i+1}$ with $b'_{l+1}$ in this order. The one unpaired $a$ in the construction of $p_{n+1}$ gives}
+{由式 \eqref{eq:density}，反转积分限后 $w(x)\dd x$ 对应 $(\sinh\gamma/c)\dd\mu(\gamma)$。记 $T_{il}=\int_{-1}^1\widehat P_i\widehat Q_l w\dd x$，它是 $a_{i+1}$ 与 $b'_{l+1}$ 按此顺序收缩的极限取负。由构造 $p_{n+1}$ 时留下的单个 $a$ 得}
+\[
+ p_{n+1}(2-x)=
+ \det\big[T_{i0},\ldots,T_{i,n-1},\widehat P_i(x)\big]_{i=0}^n .
+\]
+\bi{Indeed the multiplier of $\widehat P_n$ is the full determinant of the first $n$ rows and columns. Interchanging two $a$ labels changes the sign, so the other multipliers have the cofactor signs. Integrating against any $\widehat Q_l w$ for $l<n$ repeats a column.}
+{事实上，$\widehat P_n$ 的系数正是前 $n$ 行、列的行列式。交换两个 $a$ 标号使符号反转，因此其他乘子也具有代数余子的符号。对 $l<n$，将此式乘 $\widehat Q_l w$ 积分会得到两列相同的行列式。}
+
+\bi{Replace both polynomial families by monomials. The product of the leading coefficients is $2^{n^2}/(2s)^n$ since the positive-degree leading coefficients are $2^i/(2s)$ and $2^l$ respectively. At $x=1$ the final column is all ones. Subtract each next row from its predecessor, starting at the top, to obtain the determinant in \eqref{eq:bj}.}
+{把两组多项式都换成单项式。正次数的首系数分别为 $2^i/(2s)$ 和 $2^l$，故全部首系数的乘积为 $2^{n^2}/(2s)^n$。在 $x=1$ 时最后一列全为一。从上往下逐行减去下一行，得到式 \eqref{eq:bj} 的行列式。}
+
+\bi{Use the Hankel determinant asymptotics of Deift, Its and Krasovsky \cite[Theorem 1.20, Remark 1.21]{DIK}, with no interior singularities. At $1,-1$ their parameters are $\alpha_0=1/2,\alpha_1=1/4$ respectively. The smooth logarithm $U(x)=\log(C_0/c)-\tfrac12\log(3-x)$ is analytic near $[-1,1]$. If $V_k$ are the Fourier coefficients of $U(\cos\theta)$, their formulas give}
+{应用 Deift、Its 与 Krasovsky \cite[定理 1.20、注 1.21]{DIK} 的 Hankel 行列式渐近式，此处没有内部奇点。按其记号，端点 $1,-1$ 的参数分别为 $\alpha_0=1/2,\alpha_1=1/4$。光滑部分的对数 $U(x)=\log(C_0/c)-\tfrac12\log(3-x)$ 在 $[-1,1]$ 的邻域上解析。若 $V_k$ 是 $U(\cos\theta)$ 的 Fourier 系数，则其公式给出}
+\begin{align*}
+ D_n[(1-x)w]&\sim
+ 2^{-n^2}\big(2\pi\, 4^{-3/4}e^{V_0}\big)^n
+ n^{\,2(1/4+1/16)-1/4}
+ (2\pi)^{3/4}2^{-9/8}G(1/2)\\
+ &\quad{}\times
+ \exp\left\{\tfrac34 V_0-\tfrac12U(1)-\tfrac14U(-1)
+                      +\tfrac12\sum_{k\ge1}kV_k^2\right\}.
+\end{align*}
+\bi{Here $3-\cos\theta=|1-ae^{\ii\theta}|^2/(2a)$, so $V_0=\log(\sqrt2/(\pi c))$ and $V_k=a^k/(2k)$ for $k>0$. Thus the base of the exponential in $n$ is $1/c=2s$. Summing the logarithmic series gives the stated constant.}
+{由 $3-\cos\theta=|1-ae^{\ii\theta}|^2/(2a)$ 知 $V_0=\log(\sqrt2/(\pi c))$，对 $k>0$ 有 $V_k=a^k/(2k)$。因此以 $n$ 为指数的因子的底数为 $1/c=2s$。对数级数求和即得所述常数。}
+\end{proof}
+
+\bi{Consequently the endpoint $B$ in Theorem~\ref{th:spec}, as a function of $J$, satisfies $B\sim\frac47(1+\sqrt2)C_*^2 J^{7/4}$. This takes the large-square limit first. It does not justify interchanging the two limits.}
+{因此，定理 \ref{th:spec} 中的端点 $B$ 作为 $J$ 的函数满足 $B\sim\frac47(1+\sqrt2)C_*^2 J^{7/4}$。这里先取大方格极限，尚不能交换两个极限。}
+
+\paragraph{\bi{Comparison with the bulk amplitude.}{与体内振幅的比较。}}
+\bi{For unit lattice spacing, define the full-plane amplitude along a diagonal using Euclidean distance. Then}
+{取单位晶格间距，按欧氏距离定义全平面对角线方向的振幅。则}
+\[
+ A_{\rm bulk}=\lim_{N\to\infty}(\sqrt2N)^{1/4}
+ \langle\sigma_{0,0}\sigma_{N,N}\rangle_{\Z^2}
+ =2^{1/8}\sqrt{\pi}\,G(1/2)^2,\qquad
+ C_0 C_*^2=2^{1/4}A_{\rm bulk}.
+\]
+\bi{Indeed, Wu's diagonal product \cite{Wu}, in the normalization of \cite[Thm.~A.3, Eq.~(A.4)]{CHM}, gives}
+{事实上，按文献 \cite[定理 A.3，式 (A.4)]{CHM} 的归一化，Wu 的对角线乘积式 \cite{Wu} 给出}
+\[
+ \langle\sigma_{0,0}\sigma_{N,N}\rangle_{\Z^2}
+ =\left(\frac2\pi\right)^N\prod_{l=1}^{N-1}
+ \left(1-\frac1{4l^2}\right)^{l-N}
+ =\sqrt{\pi}\,G(1/2)^2\frac{G(N+1)^2}{G(N+1/2)G(N+3/2)}.
+\]
+\bi{The second identity follows by taking successive ratios using $G(z+1)=\Gamma(z)G(z)$. The last quotient is asymptotic to $N^{-1/4}$ by the large argument expansion \cite[Eq.~(5.17.5)]{Barnes}. Substituting $1-a=2(\sqrt2-1)$ and $1+a=2\sqrt2(\sqrt2-1)$ into $C_*$ proves the comparison. In particular}
+{第二个等式可用 $G(z+1)=\Gamma(z)G(z)$ 比较相邻项之比得到。由大参数展开 \cite[式 (5.17.5)]{Barnes}，最后的商渐近为 $N^{-1/4}$。将 $1-a=2(\sqrt2-1)$ 与 $1+a=2\sqrt2(\sqrt2-1)$ 代入 $C_*$ 即得振幅关系。特别地，}
+\[
+ \lim_{j\to\infty}j^{-3/4}\lim_{r\to\infty} r\,g_{jj}(r)
+ =2^{1/4} A_{\rm bulk}.
+\]

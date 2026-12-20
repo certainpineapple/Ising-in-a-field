@@ -1,70 +1,70 @@
-# The square-lattice Ising model in a field
-
-**[Results from all 40 papers (3-page PDF)](output/pdf/overview/Ising-results-en.pdf) · [40 篇论文成果总览（中文，3 页）](output/pdf/overview/Ising-results-zh.pdf)**
-
-[Bessis, Drouffe and Moussa (1976)](https://doi.org/10.1088/0305-4470/9/12/015) expanded the magnetization in $x=1-\tanh^2 h$. [Moussa (1983, pp. 315–316)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) described the corresponding moments of the Lee-Yang zeros. Here “exact series solution” refers to the convergent pressure series. We use the first $N$ moments to bound the pressure error on hypercubic lattices.
-
-Research manuscripts for independent review. Each paper contains its own assumptions, proofs, references and limitations. The Chinese and English editions share the same mathematics and numbering.
+# Ising models · 伊辛模型研究稿
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-| Question | Main result in the manuscript | Editions | Source |
+**24 manuscripts in English and Chinese** · [Reading guide](output/pdf/overview/Ising-results-en.pdf) · [Collected papers](output/pdf/Ising-en.pdf) · [Sources and scope](CITATIONS.md) · [Reproduce the checks](VERIFICATION.md)
+
+**24 篇中英文研究稿** · [三页导读](output/pdf/overview/Ising-results-zh.pdf) · [中文合订本](output/pdf/Ising-zh.pdf) · [文献与结论范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)
+
+How much can one coefficient of a high-field expansion tell us about the critical temperature? Can two graphs of the same volume growth have different critical correlations? The papers below study these questions and related problems in five groups. Each title opens a full paper. The collected editions have clickable contents and bookmarks.
+
+只知道强场展开的一个系数多项式，可以把临界温度限制在多小的区间里？体积增长指数相同的图，临界关联可以有多大差别？下列五组稿件从这些问题出发。点击题名打开单篇，合订本可通过目录和书签跳转。
+
+These are working papers with proposed proofs for review. AI systems contributed substantially to the mathematics, literature review and writing. See [Human and AI contributions](AI_CONTRIBUTIONS.md). The [earlier edition](https://github.com/certainpineapple/Ising-in-a-field/tree/archive-40) and a [crosswalk](ARCHIVE.md) remain available.
+
+本辑为供复核的研究稿。AI 实质参与了推导、文献核查与撰写，详见[贡献说明](AI_CONTRIBUTIONS.md)。[旧版 40 篇](https://github.com/certainpineapple/Ising-in-a-field/tree/archive-40)完整保留，前后两版的题目和范围变化见[旧稿对照表](ARCHIVE.md)。
+
+## A · High-field series and the critical point · 强场级数与临界点
+
+| ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
-| How well can two matrices approximate the pressure? | Strict growth at every matrix size. At fixed nonzero real field the optimal error is $\exp[-\Theta((\log D)^2)]$. | [English](output/pdf/matrices-en.pdf) · [中文](output/pdf/matrices-zh.pdf) | [TeX](paper/matrices/main.tex) |
-| How does the first periodic Lee–Yang zero approach the edge? | The logarithmic error is at most $C(\log N/N)^2$ near criticality, with $N$ the side in correlation lengths. | [English](output/pdf/edge-en.pdf) · [中文](output/pdf/edge-zh.pdf) | [TeX](paper/edge/main.tex) |
-| Can positive weights on one-dimensional chains reproduce the equation of state? | Yes for $0<e^{-2K}\le 1/4$. No for $0.56054\le e^{-2K}<1$. The intervening range remains open here. | [English](output/pdf/chains-en.pdf) · [中文](output/pdf/chains-zh.pdf) | [TeX](paper/chains/main.tex) |
-| Can a polynomial relate mixed derivatives of the pressure? | Algebraic independence on open sets at positive coupling and field, with separate hypotheses for restriction to a line. | [English](output/pdf/mixed-en.pdf) · [中文](output/pdf/mixed-zh.pdf) | [TeX](paper/mixed/main.tex) |
-| Which strong-field coefficients have a fixed sign? | Coefficientwise inequalities in $\operatorname{sech}^2 h$, a majority representation, and comparisons for double covers. | [English](output/pdf/positive-en.pdf) · [中文](output/pdf/positive-zh.pdf) | [TeX](paper/positive/main.tex) |
-| What controls the change of correlation length and the error on a cylinder? | A transverse moment bounds the change in inverse correlation length. At a fixed positive field the cylinder corrections have the axial exponential rate. | [English](output/pdf/paths-en.pdf) · [中文](output/pdf/paths-zh.pdf) | [TeX](paper/paths/main.tex) |
-| How much work is needed for a coefficient?  | A sparse cut algorithm uses $2^{O(\sqrt n)}$ operations through order $n$. The tensor lower bound concerns the full array of site probes. | [English](output/pdf/blocks-en.pdf) · [中文](output/pdf/blocks-zh.pdf) | [TeX](paper/blocks/main.tex) |
-| What do the two temperature endpoints determine? | Perpendicular cylinder expansions with rigorous error intervals, extremal analytic curves and a low-temperature comparison with fixed-temperature moment constraints. | [English](output/pdf/axial-en.pdf) · [中文](output/pdf/axial-zh.pdf) | [TeX](paper/axial/main.tex) |
-| How do random positions and shared signs change the field response? | Quenched losses, second moments, the pressure of two coupled layers and a strict amplitude inequality in terms of a neutral gas. | [English](output/pdf/sampling-en.pdf) · [中文](output/pdf/sampling-zh.pdf) | [TeX](paper/sampling/main.tex) |
-| How does the first imaginary-field zero approach the matching limit? | Graph-uniform estimates, the first temperature correction to path-tree moments and certified real-field quadrature. | [English](output/pdf/spectral-en.pdf) · [中文](output/pdf/spectral-zh.pdf) | [TeX](paper/spectral/main.tex) |
-| What controls the nearest zero with plus boundary and real-field approximation errors? | A surface threshold for ordered squares, explicit noncritical Gevrey bounds, critical tail matching and a temperature modulus. The joint scaling profile is conditional. | [English](output/pdf/uniform-en.pdf) · [中文](output/pdf/uniform-zh.pdf) | [TeX](paper/uniform/main.tex) |
-| How much zero-field information determines an activity polynomial? | Borel reconstruction at low temperature, finite-precision recovery at a chosen coupling and a complex temperature disk for all real activities in [0,1]. | [English](output/pdf/reconstruction-en.pdf) · [中文](output/pdf/reconstruction-zh.pdf) | [TeX](paper/reconstruction/main.tex) |
-| How do the two temperature endpoints control corner and row spectra? | Joint orders of minors, a strip uniform across cyclic covers and two endpoint orders at a common storage bound. | [English](output/pdf/endpoints-en.pdf) · [中文](output/pdf/endpoints-zh.pdf) | [TeX](paper/endpoints/main.tex) |
-| What does one directional coefficient determine? | Nearest poles, anisotropic mixed derivatives, a large-area band and a summation with error bounds. | [English](output/pdf/directional-en.pdf) · [中文](output/pdf/directional-zh.pdf) | [TeX](paper/directional/main.tex) |
-| Which poles survive cancellation in the two directional expansions? | Exact denominators, leading Laurent coefficients, minimal recurrences and finite tensor calculations. | [English](output/pdf/poles-en.pdf) · [中文](output/pdf/poles-zh.pdf) | [TeX](paper/poles/main.tex) |
-| How do magnetic responses separate at different orders? | First directional poles, signed amplitudes and joint algebraic independence for independent couplings. | [English](output/pdf/responses-en.pdf) · [中文](output/pdf/responses-zh.pdf) | [TeX](paper/responses/main.tex) |
-| What do corner equations and boundary probabilities determine? | A classification under a dense range condition, coefficient algorithms and a renewal equation whose shifted errors recover the bulk correlation length. | [English](output/pdf/corners-en.pdf) · [中文](output/pdf/corners-zh.pdf) | [TeX](paper/corners/main.tex) |
-| How much information do endpoints of diagonal strips retain? | The first four-strip error, endpoint algorithms, pressure bounds for arbitrary periods and the second spectral term in a strong field. | [English](output/pdf/diagonal-en.pdf) · [中文](output/pdf/diagonal-zh.pdf) | [TeX](paper/diagonal/main.tex) |
-| Can short cylinders determine all directions at a fixed offset? | After an algebraic change of variable each layer has a polynomial numerator of exact degree $7j+2+\lfloor j/4\rfloor$. Five are tabulated. | [English](output/pdf/layers-en.pdf) · [中文](output/pdf/layers-zh.pdf) | [TeX](paper/layers/main.tex) |
-| How many pressure coefficients follow from a square of periods? | Width $m$ and $b$ leading layers suffice through $\lfloor(15m-5)/4\rfloor+b$. The paper compares magnetic polynomials with a specified appendix. | [English](output/pdf/window-en.pdf) · [中文](output/pdf/window-zh.pdf) | [TeX](paper/window/main.tex) |
-| How many terms can five torus traces cancel? | At common width $m$ the first pressure discrepancy is at degree $3m$. Its coefficient and a disk estimate give intervals for pressure and magnetization at every nonzero real field. | [English](output/pdf/windings-en.pdf) · [中文](output/pdf/windings-zh.pdf) | [TeX](paper/windings/main.tex) |
-| Can two torus traces certify an infinite-volume bound? | A four-replica inequality starts a scalar recursion. Finite tori and positive-boundary strips give the axial and diagonal inverse correlation lengths as matching suprema and infima. | [English](output/pdf/purity-en.pdf) · [中文](output/pdf/purity-zh.pdf) | [TeX](paper/purity/main.tex) |
-| Which lengths govern the third cumulant and torus errors? | At fixed positive field the three-point decay rate is a minimum over three arms. Two different triangles give the pressure error exponents of the three- and five-torus formulas. | [English](output/pdf/branches-en.pdf) · [中文](output/pdf/branches-zh.pdf) | [TeX](paper/branches/main.tex) |
-| How does a growing field change the winding error? | At activity of order 1/m² a planar third cumulant and two torus observables have the same Bessel limit and first correction. The finite ratio loses its explicit temperature dependence at both orders. | [English](output/pdf/bessel-en.pdf) · [中文](output/pdf/bessel-zh.pdf) | [TeX](paper/bessel/main.tex) |
-| Which cylinder modes give the first pressure correction? | The inverse correlation length is jointly analytic in direction, field and coupling at positive field. Factoring row covariances isolates a low band, yielding the prefactor of the cylinder correction and a cancellation with square tori. | [English](output/pdf/renewal-en.pdf) · [中文](output/pdf/renewal-zh.pdf) | [TeX](paper/renewal/main.tex) |
-| How do the magnetic errors compare with the pressure errors? | Connectivity outside the ghost cluster in a sourceless double current decays strictly faster than the spin covariance. This gives a positive leading sum and a coefficient for every fixed field derivative of three torus errors. | [English](output/pdf/magnetic-en.pdf) · [中文](output/pdf/magnetic-zh.pdf) | [TeX](paper/magnetic/main.tex) |
-| What can tilted cylinders recover about the transfer spectrum? | Counts at fixed nonthreshold energies, individual momenta and analytic dispersion below twice the gap. A single Newton step estimates pressure and magnetization. | [English](output/pdf/bands-en.pdf) · [中文](output/pdf/bands-zh.pdf) | [TeX](paper/bands/main.tex) |
-| Can plus boundaries detect the slowest diagonal mode? | Signed moments at fixed rational momentum, a common phase at the spectral edge and a strictly positive leading amplitude on plus strips. | [English](output/pdf/halfstep-en.pdf) · [中文](output/pdf/halfstep-zh.pdf) | [TeX](paper/halfstep/main.tex) |
-| How does a neighboring pair propagate at strong field? | Two isolated levels per momentum above a specified threshold, joint analyticity of their scaled ratios and a binding gap tending to 4K. | [English](output/pdf/dispersion-en.pdf) · [中文](output/pdf/dispersion-zh.pdf) | [TeX](paper/dispersion/main.tex) |
-| What can short torus traces tell us about the plane? | Finite bounds for pressure and magnetization, inversion of the circumference series and a strict gain from diagonal phases. | [English](output/pdf/filters-en.pdf) · [中文](output/pdf/filters-zh.pdf) | [TeX](paper/filters/main.tex) |
-| How many fixed boundary rows suffice for an Ising strip? | Weighted column selection, quadratic trace error and a reduced row count at relaxed integer thresholds. | [English](output/pdf/profiles-en.pdf) · [中文](output/pdf/profiles-zh.pdf) | [TeX](paper/profiles/main.tex) |
-| When do signed combinations of torus pressures give two-sided bounds? | A finite positivity test and the exact convergence exponent of two optimized quadratic forms at any fixed nonzero field. | [English](output/pdf/quadratic-en.pdf) · [中文](output/pdf/quadratic-zh.pdf) | [TeX](paper/quadratic/main.tex) |
-| How does the second cylinder correction change across a threshold? | A moving branch point, its fourth-order threshold curve and a slope-dependent transition for a single period. | [English](output/pdf/threshold-en.pdf) · [中文](output/pdf/threshold-zh.pdf) | [TeX](paper/threshold/main.tex) |
-| Can cylinder averages bracket the pressure and locate the threshold? | Eventual signs, a short counterexample, growing Hankel orders and an exponentially accurate local threshold equation. | [English](output/pdf/hankel-en.pdf) · [中文](output/pdf/hankel-zh.pdf) | [TeX](paper/hankel/main.tex) |
-| How do pinned blocks affect a complex bond perturbation near criticality? | Whole-block comparison, a mixed-boundary energy estimate and a zero-free polydisk for independent bonds and fields. | [English](output/pdf/screen-en.pdf) · [中文](output/pdf/screen-zh.pdf) | [TeX](paper/screen/main.tex) |
-| How does a weak field cut off the logarithmic heat singularity? | A uniform bounded remainder, a subtracted integral at criticality and fixed-order mixed responses. | [English](output/pdf/heat-en.pdf) · [中文](output/pdf/heat-zh.pdf) | [TeX](paper/heat/main.tex) |
-| What fixes the joint thermal and magnetic scaling limit? | Fixed-order cumulant integrals and a unique crossover pressure from zero-field moments, including mixed derivatives on compact sets. | [English](output/pdf/crossover-en.pdf) · [中文](output/pdf/crossover-zh.pdf) | [TeX](paper/crossover/main.tex) |
-| How large a complex temperature disk survives in a weak field? | Quadratic subtraction gives a radius of order $H^{8/15}$ and an analytic expansion of the crossover function at zero. | [English](output/pdf/disk-en.pdf) · [中文](output/pdf/disk-zh.pdf) | [TeX](paper/disk/main.tex) |
-| How close are Fisher zeros, and how fast do periodic tori approach the plane? | The nearest distance is of order $\max(n^{-1},H^{8/15})$ at small positive field and large side. The pressure error decays exponentially in $nH^{8/15}$ in a fixed critical window. | [English](output/pdf/fisher-en.pdf) · [中文](output/pdf/fisher-zh.pdf) | [TeX](paper/fisher/main.tex) |
-| When can a carpet of growth exponent one order at positive temperature? | Local expansions on $\mathbb Z^d$, exact moment recovery for central deletion, and the criterion $\sum_r2^{-r}\log b_r<\infty$ for square frames of one-block thickness. | [English](output/pdf/carpets-en.pdf) · [中文](output/pdf/carpets-zh.pdf) | [TeX](paper/carpets/main.tex) |
+| [A01](CITATIONS.md#a01) | [Bracketing the transition from one coefficient](output/pdf/interval-en.pdf) | [由单个系数多项式估计临界点](output/pdf/interval-zh.pdf) | [TeX](papers/interval/main.tex) · [Checks](checks/interval/) |
+| [A02](CITATIONS.md#a02) | [Mixed derivatives and differential transcendence](output/pdf/algebra-en.pdf) | [混合偏导与微分超越性](output/pdf/algebra-zh.pdf) | [TeX](papers/algebra/main.tex) · [Checks](checks/algebra/) |
+| [A03](CITATIONS.md#a03) | [Winding rank and cyclic covers](output/pdf/covers-en.pdf) | [绕行秩与多素数覆盖](output/pdf/covers-zh.pdf) | [TeX](papers/covers/main.tex) · [Checks](checks/covers/) |
+| [A04](CITATIONS.md#a04) | [Rooted coefficients on rings of split graphs](output/pdf/rings-en.pdf) | [拆点环接后的逐点系数](output/pdf/rings-zh.pdf) | [TeX](papers/rings/main.tex) · [Checks](checks/rings/) |
+| [A05](CITATIONS.md#a05) | [Finite information in positive chain mixtures](output/pdf/chain-width-en.pdf) | [正链混合中的有限信息](output/pdf/chain-width-zh.pdf) | [TeX](papers/chain-width/main.tex) |
+| [A06](CITATIONS.md#a06) | [Can the coefficients obey an algebraic recurrence?](output/pdf/recurrence-en.pdf) | [割边数与代数递推](output/pdf/recurrence-zh.pdf) | [TeX](papers/recurrence/main.tex) · [Checks](checks/recurrence/) |
 
-The papers concern the nearest-neighbor ferromagnet. The variational formula involves an unbounded sequence of finite-dimensional optimizations. A general closed-form solution at nonzero field remains open. The last paper extends the analysis to hypercubic lattices and deterministic fractals. The chain bounds and the temperature interval for the standard carpet use computer-assisted proofs. The verification guide describes the scope of the other calculations.
+## B · Geometry and phase transitions · 图的几何与相变
 
-AI systems contributed to the proofs, computations, verification programs and writing. See [human and AI contributions](AI_CONTRIBUTIONS.md), [verification and reproduction](VERIFICATION.md) and [citations and related work](CITATIONS.md).
+| ID | English PDF | 中文 PDF | Source · 源码 |
+| --- | --- | --- | --- |
+| [B07](CITATIONS.md#b07) | [Isoperimetry and the onset of percolation](output/pdf/profiles-en.pdf) | [等周下界能否保证渗流？](output/pdf/profiles-zh.pdf) | [TeX](papers/profiles/main.tex) |
+| [B08](CITATIONS.md#b08) | [Critical correlations on carpets of growth exponent one](output/pdf/critical-en.pdf) | [增长指数一的临界地毯](output/pdf/critical-zh.pdf) | [TeX](papers/critical/main.tex) · [Checks](checks/critical/) |
+| [B09](CITATIONS.md#b09) | [The magnetization jump on variable frames](output/pdf/jump-en.pdf) | [变倍率外框上的磁化跳跃](output/pdf/jump-zh.pdf) | [TeX](papers/jump/main.tex) · [Checks](checks/jump/) |
+| [B10](CITATIONS.md#b10) | [Weighted cuts and uniform order](output/pdf/cohesion-en.pdf) | [加权割与一致有序](output/pdf/cohesion-zh.pdf) | [TeX](papers/cohesion/main.tex) |
+| [B11](CITATIONS.md#b11) | [Ordering near the boundary of hyperbolic balls](output/pdf/balls-en.pdf) | [双曲球边缘的相变](output/pdf/balls-zh.pdf) | [TeX](papers/balls/main.tex) |
 
-## 二维正方晶格有场 Ising 模型
+## C · Correlations and transfer spectra · 关联衰减与转移谱
 
-[Bessis、Drouffe 和 Moussa（1976）](https://doi.org/10.1088/0305-4470/9/12/015) 已用 $x=1-\tanh^2 h$ 展开磁化。[Moussa（1983，第 315–316 页）](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) 给出了相应的 Lee-Yang 零点矩表示。这里的“精确级数解”专指压强的收敛级数。我们用前 $N$ 阶矩给出超立方格上的压强误差界。
+| ID | English PDF | 中文 PDF | Source · 源码 |
+| --- | --- | --- | --- |
+| [C12](CITATIONS.md#c12) | [The total response beyond a graph distance](output/pdf/agler-en.pdf) | [有外场时远点的总响应](output/pdf/agler-zh.pdf) | [TeX](papers/agler/main.tex) · [Checks](checks/agler/) |
+| [C13](CITATIONS.md#c13) | [The shortest network for spin cumulants](output/pdf/trees-en.pdf) | [最短网络和三点关联](output/pdf/trees-zh.pdf) | [TeX](papers/trees/main.tex) · [Checks](checks/trees/) |
+| [C14](CITATIONS.md#c14) | [Field derivatives of the directional mass](output/pdf/slopes-en.pdf) | [质量的场导数随方向如何改变？](output/pdf/slopes-zh.pdf) | [TeX](papers/slopes/main.tex) · [Checks](checks/slopes/) |
+| [C15](CITATIONS.md#c15) | [Transfer spectra at integer mass thresholds](output/pdf/layer-edge-en.pdf) | [整数质量阈值的转移谱](output/pdf/layer-edge-zh.pdf) | [TeX](papers/layer-edge/main.tex) · [Checks](checks/layer-edge/) |
+| [C16](CITATIONS.md#c16) | [Competing windings on sheared tori](output/pdf/shear-en.pdf) | [剪切环面上的双向交叉](output/pdf/shear-zh.pdf) | [TeX](papers/shear/main.tex) · [Checks](checks/shear/) |
 
-各篇按数学问题独立成文。上表可直接打开中英文全文。每篇独立给出假设、证明、参考文献与适用范围。
+## D · Zeros and critical fluctuations · 零点与临界涨落
 
-prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
+| ID | English PDF | 中文 PDF | Source · 源码 |
+| --- | --- | --- | --- |
+| [D17](CITATIONS.md#d17) | [From the field edge to Fisher zeros](output/pdf/edge-en.pdf) | [从磁场边缘到复温度零点](output/pdf/edge-zh.pdf) | [TeX](papers/edge/main.tex) |
+| [D18](CITATIONS.md#d18) | [Zeros at the Wulff transition](output/pdf/droplet-en.pdf) | [Wulff 过渡处的零点](output/pdf/droplet-zh.pdf) | [TeX](papers/droplet/main.tex) · [Checks](checks/droplet/) |
+| [D19](CITATIONS.md#d19) | [Fractal samples of critical planar spins](output/pdf/sampling-en.pdf) | [在分形上取样临界自旋](output/pdf/sampling-zh.pdf) | [TeX](papers/sampling/main.tex) |
 
-双矩阵公式需要让矩阵维数趋于无穷。链表示只涉及压强与磁化，正权能否覆盖中间温区仍待确定。这里没有给出一般有场模型的闭式解。最后一篇将研究推广到任意维超立方格和确定性分形。链表示的区间结论与标准地毯的临界温度区间使用计算辅助证明，其他计算的用途见核验说明。各稿均待独立审阅。
+## E · Correlation matrices and boundary data · 关联矩阵与边界信息
 
-AI 系统参与了数学证明、计算、核验程序的编写和论文撰写。
+| ID | English PDF | 中文 PDF | Source · 源码 |
+| --- | --- | --- | --- |
+| [E20](CITATIONS.md#e20) | [Exact ranks of reflected spin windows](output/pdf/grid-en.pdf) | [镜像窗口的精确秩](output/pdf/grid-zh.pdf) | [TeX](papers/grid/main.tex) · [Checks](checks/grid/) |
+| [E21](CITATIONS.md#e21) | [Spin combinations near a free boundary](output/pdf/layer-spectrum-en.pdf) | [自由边界附近的层组合](output/pdf/layer-spectrum-zh.pdf) | [TeX](papers/layer-spectrum/main.tex) · [Checks](checks/layer-spectrum/) |
+| [E22](CITATIONS.md#e22) | [Approximating a critical correlation by chains](output/pdf/power-rank-en.pdf) | [逼近临界关联需要多少条链？](output/pdf/power-rank-zh.pdf) | [TeX](papers/power-rank/main.tex) |
+| [E23](CITATIONS.md#e23) | [Two-matrix error at criticality](output/pdf/critical-matrix-en.pdf) | [临界压强的双矩阵误差](output/pdf/critical-matrix-zh.pdf) | [TeX](papers/critical-matrix/main.tex) · [Checks](checks/critical-matrix/) |
+| [E24](CITATIONS.md#e24) | [Boundary runs and renewal equations](output/pdf/renewal-en.pdf) | [边界连续段与更新方程](output/pdf/renewal-zh.pdf) | [TeX](papers/renewal/main.tex) |
 
-[复算与编译说明](VERIFICATION.md) · [引用及文献关系](CITATIONS.md) · [人与 AI 的分工](AI_CONTRIBUTIONS.md)
+## References and versions · 引文与版本
+
+The ID beside each title opens a note on its sources and limitations. The [citation index](catalogue/references.tsv) lists the source lines for each bibliography entry and its uses. For citations to this collection, please use the full title on the paper, the language and the revision you consulted.
+
+点击编号可查看各篇依赖的工作和结论的适用范围。[引文索引](catalogue/references.tsv)列出了每条书目和引用该文献的源码位置。引用本辑时，建议写明论文首页的完整标题、语种和所用版本。

@@ -1,0 +1,96 @@
+\section{\bi{Differentiation and the cost of a union}{求导与并集的代价}}\label{sec:net}
+
+\subsection{\bi{An ordered expansion}{按次序展开}}
+\bi{We need not assign a sign to higher derivatives. We instead control where each new component can start and which sites have already been removed.}
+{不必预设高阶导数的符号。我们只需掌握每个新分量可以从哪里出发，以及此前删去了哪些点。}
+
+\begin{lemma}\label{le:list}
+\bi{For each fixed $k\ge2$, in a finite box $G$ and at fields $h_i\ge h$, $|\UU_G(I)|$ is bounded by sums of the following type. A term consists of at most $k-1$ ordered pair-source components $F_j$ with weights}
+{固定 $k\ge2$，在有限方盒 $G$ 和外场 $h_i\ge h$ 下，$|\UU_G(I)|$ 可用以下类型的和控制。每项由至多 $k-1$ 个有序双源分量 $F_j$ 组成，权重为}
+\begin{equation}\label{eq:product}
+ \prod_j W_{G-D_j,h}(F_j),\qquad D_j\subset\bigcup_{i<j}V_{F_i}.
+\end{equation}
+\bi{Components in different factors may overlap. Together with boundedly many single edges and singleton marks they form a connected set containing all insertions. At each step the two sources and deletion set can be chosen from at most polynomially many options in $1+\sum_{i<j}|V_{F_i}|$, given the input marks and previous choices. Remaining coefficients and multiplicities are at most polynomial in $1+\sum_i |V_{F_i}|$. The polynomials may depend on $k,K,d$.}
+{不同因子中的分量可重叠。它们加上有界条单边和有界个孤立标记，构成包含所有插入点的连通集。给定原始标记和此前选择后，每步双源及删点集的选择数至多为 $1+\sum_{i<j}|V_{F_i}|$ 的多项式。其余系数和重数至多为 $1+\sum_i|V_{F_i}|$ 的多项式。多项式可依赖 $k,K,d$。}
+\end{lemma}
+\begin{proof}
+\bi{We recurse on the order. A single mean costs at most one and keeps its marked site. Two occurrences of the same index $x$ can be eliminated by differentiating $\partial_{h_x}^2\log Z=1-m_x^2$ in the other labels. The resulting lower-order factors meet at $x$, including the constant term represented by the singleton $x$. Thus suppose the marks are distinct. Start with \eqref{eq:pair} for two of them in the current graph $H$. Differentiate it in the remaining labels. For $V=V_F$, the exponential derivative formula gives a sum over partitions of these labels, with one factor per nonempty block $B$,}
+{按阶数递归。单点均值的代价至多为一，保留该标记。若 $x$ 出现两次，则对 $\partial_{h_x}^2\log Z=1-m_x^2$ 再按其余标签求导。所得低阶因子在 $x$ 相交，常数项也用单点 $x$ 表示。于是可设标记互异。在当前图 $H$ 上选两个标记，从式~\eqref{eq:pair} 出发，对其余标签求导。记 $V=V_F$，指数函数的求导公式给出按这些标签的分划求和，每个非空块 $B$ 贡献一个因子}
+\[
+ 2\left(\UU_{H-V}(B)-\UU_H(B)\right).
+\]
+\bi{If $B$ hits $V$, the surviving factor is already attached to $F$. Otherwise delete $V$ one site at a time in a fixed order. A single deletion in a graph $L$ telescopes via the graph with $v$ pinned plus. With $B$ disjoint from $v$ we have the exact identity}
+{若 $B$ 碰到 $V$，剩余因子已与 $F$ 相接。否则按预定次序逐点删去 $V$。在图 $L$ 中删一个点时，插入将 $v$ 固定为正的中间状态。若 $B$ 不含 $v$，有恒等式}
+\begin{align}
+ \UU_L(B)-\UU_{L-v}(B)
+ &=-\partial_B\log(1+m_L(v))\nonumber\\
+ &\quad +\int_0^1\sum_{u\sim_L v}K\,
+    \UU_{L-v,\,\mathbf h+tK\ind_{\partial v}}(B,u)\,\dd t .
+ \label{eq:delete}
+\end{align}
+\bi{Here $\partial v$ denotes the neighbors in $L$. Pinning multiplies the unrestricted partition sum by $(1+m_L(v))/2$ and adds $K$ to each neighboring field in the deleted graph. The first term expands over partitions $\pi$ of $B$ into products of $\UU_L(B',v)$, $B'\in\pi$, with absolute coefficient $(|\pi|-1)!/(1+m_L(v))^{|\pi|}$. These factors meet $F$ at $v$. In the integral keep $vu$ as a joining edge. All recursive orders are at most $|B|+1<k$. The fields have only increased.}
+{这里 $\partial v$ 表示 $L$ 中的邻点。固定正自旋使原配分函数乘以 $(1+m_L(v))/2$，也等价于在删点图把各邻点场增加 $K$，另乘一个与 $B$ 无关的因子。第一项按 $B$ 的分划 $\pi$ 展开为 $\UU_L(B',v)$ 的乘积，$B'\in\pi$，系数绝对值为 $(|\pi|-1)!/(1+m_L(v))^{|\pi|}$。各因子在 $v$ 与 $F$ 相遇。积分项保留 $vu$ 为连接边。递归阶数至多 $|B|+1<k$。场强只会增大。}
+
+\bi{For each weight separately we may now return to the constant field $h$ by monotonicity in Lemma~\ref{le:sums}. All integrals have unit parameter interval. In the partition term each block of size $s$ requires at most $s$ further components by induction. A repeated-index split also respects the $k-1$ budget. List factors in depth-first order. Each telescope chooses one of the vertices of an earlier component and possibly a neighbor, hence only polynomially many choices. A fixed deletion order is essential here. No sum over arbitrary subsets of $V$ occurs. This proves the lemma.}
+{由引理~\ref{le:sums} 的单调性，每个权重分别用常数场 $h$ 下的权重控制。积分区间长度为一。对大小为 $s$ 的块，归纳假设给出的后续分量总数至多为 $s$。重复指标拆分同样符合 $k-1$ 的上限。按深度优先次序排列因子。每次逐项差只需选择早先分量中的一个顶点，至多再选一个邻点，故选择数为多项式。这里预定删点次序十分关键，避免了对 $V$ 的任意子集求和。}
+\end{proof}
+
+\subsection{\bi{A geometric estimate uniform under earlier deletions}{允许此前删点的几何估计}}
+\bi{Use free boxes whose boundary distance from the marks divided by $m$ tends to infinity. For a rectifiable set $E$, write}
+{取自由方盒，标记到边界的距离除以 $m$ 后趋于无穷。对可求长集 $E$，记}
+\[
+ \LL_\xi(E)=\int_E \xi(t_x)\,\dd\HS^1(x)
+\]
+\bi{with $t_x$ a unit approximate tangent. A common segment is counted once. Scale all embedded edges by $1/m$.}
+{其中 $t_x$ 为单位近似切向量。公共线段只算一次。所有嵌入的边按 $1/m$ 缩放。}
+
+\begin{lemma}\label{le:geo}
+\bi{In any subfamily of the expansions of Lemma~\ref{le:list}, suppose that for each fixed $L$ all subsequential limits of unions with $\sum |V_{F_j}|\le Lm$ have $\LL_\xi(E)\ge b$. Then the sum is at most $\exp(-bm+o(m))$. If the length is strictly larger at every such limit, one can increase $b$ by a positive constant. The same estimate holds for a fixed number of rooted components with prescribed parities and the same ordering and connectivity conditions.}
+{对引理~\ref{le:list} 展开的任意子族，设每个固定 $L$ 下，满足 $\sum |V_{F_j}|\le Lm$ 的并集的所有子列极限均有 $\LL_\xi(E)\ge b$。则总和至多为 $\exp(-bm+o(m))$。若各极限处长度都严格更大，$b$ 可增加一个正常数。结论同样适用于给定奇偶性、满足相同次序及连通条件的固定个数有根分量。}
+\end{lemma}
+\begin{proof}
+\bi{For prescribed sizes $n_j$, successively sum the components in reverse order. Lemma~\ref{le:sums} bounds the result by a polynomial in $1+\sum n_j$ times $\exp(-\gamma\sum n_j)$. Thus a sufficiently large fixed $L$ leaves a discarded tail $O(e^{-(b+1)m})$. Polynomially many root choices in a fixed multiple of an $m$-box would also be harmless.}
+{给定大小 $n_j$，按相反次序逐次求和。引理~\ref{le:sums} 把结果控制在 $1+\sum n_j$ 的多项式乘 $\exp(-\gamma\sum n_j)$ 以内。因此取足够大的固定 $L$ 后，舍弃的尾项为 $O(e^{-(b+1)m})$。在边长为 $m$ 的固定倍数的盒内选根，至多增加多项式代价。}
+
+\bi{Pass to a subsequence with fixed list length. Connectedness and the cutoff keep everything in a compact set. Each $F_j$ admits an edge traversal of at most $2d n_j$ steps. Parametrize on $[0,1]$ with constant speed. Uniform subsequential limits are Lipschitz, with images $E_j$ the Hausdorff limits. The union $E$ includes the limits of the singleton marks. The joining edges shrink to points, so $E$ is connected. The family of possible limit tuples is compact by diagonal extraction.}
+{取分量个数固定的子列。连通性和截断使所有对象都在一个紧集内。每个 $F_j$ 可在至多 $2d n_j$ 步内遍历所有边。在 $[0,1]$ 上匀速参数化，一致收敛子列的极限为 Lipschitz 曲线，像 $E_j$ 即 Hausdorff 极限。并集 $E$ 也计入孤立标记的极限。连接边缩成点，所以 $E$ 连通。由对角选取，所有可能的极限组构成紧集。}
+
+\bi{Fix one limiting tuple. Assign each nonsingleton point to the first $E_j$ containing it, ignoring a set of zero length. For any small $\epsilon>0$ choose finitely many pairwise separated closed balls $B_i=B(a_i,r_i)$ with assigned indices $j(i)$ and directions $t_i$ so that}
+{固定一个极限组。将点分给首先包含它的 $E_j$，忽略长度为零的例外集。给定小的 $\epsilon>0$，选有限个两两正距的闭球 $B_i=B(a_i,r_i)$，带有编号 $j(i)$ 和方向 $t_i$，使}
+\begin{equation}\label{eq:cover}
+ \sum_i2r_i\xi(t_i)\ge\LL_\xi(E)-\epsilon,\qquad
+ \sum_i r_i\le C_\xi(\LL_\xi(E)+1).
+\end{equation}
+\bi{The doubled ball misses each $E_s$ for $s<j(i)$. In that ball the assigned image lies within $\epsilon r_i$ of its tangent line, and the central diameter of $B_i$ lies within $\epsilon r_i$ of the assigned image. Also $r_i<\diam(E_{j(i)})/10$.}
+{二倍球与每个 $s<j(i)$ 的 $E_s$ 分离。在二倍球内，对应像与切线距离至多为 $\epsilon r_i$，而 $B_i$ 的中心切向直径到对应像的距离也至多为 $\epsilon r_i$。另取 $r_i<\diam(E_{j(i)})/10$。}
+
+\bi{Here are details of the selection. The density and approximate tangent theorems for rectifiable sets \cite[Secs.~5.1--5.4, Theorem 5.5]{Mat} apply to the union and to each constituent. At almost every assigned point, earlier images are closed and a positive distance away. A deviation of at least $\epsilon r$ from the tangent line inside the doubled ball would force length at least $\epsilon r/2$ off a fixed narrow cone in the tripled ball. Indeed, project the connected image onto distance from the offending point. This contradicts approximate tangency at small scales. Conversely almost every point has an interior preimage of nonzero derivative by the area formula. The first order expansion there supplies the diameter approximation. Differentiation of the weighted length measure gives mass $2r\xi(t)+o(r)$ on such balls. Vitali selection, a finite truncation and a slight shrinking if necessary give \eqref{eq:cover}. One can start with smaller tolerances throughout.}
+{选球细节如下。可求长集的密度及近似切线定理 \cite[第 5.1--5.4 节及定理 5.5]{Mat} 可用于并集和各个像。在几乎每个分配点处，先前的像为闭集且距离为正。若二倍球内有一点偏离切线至少 $\epsilon r$，则在三倍球内固定的窄锥之外至少有 $\epsilon r/2$ 的长度。事实上把连通像投影到与偏离点的距离即可。这与小尺度上的近似切线性质矛盾。反过来，由面积公式，几乎每个点都有导数非零的内部原像。在该处作一阶展开即得直径逼近。对加权长度测度作微分，在这些球上得到质量 $2r\xi(t)+o(r)$。用 Vitali 覆盖定理、有限截断及必要时的小幅缩球得到式~\eqref{eq:cover}。开始时可将各项容差预先缩小。}
+
+\bi{Work in a sufficiently small Hausdorff neighborhood of this tuple. The two approximations persist with $2\epsilon$ and earlier deleted vertices stay outside a fixed enlargement of the chosen balls. Consider one component $F_j$ conditional on its predecessors. Use only balls assigned to it. In lattice units write $R_i=mr_i$. Choose an integer radius between $(1-6\epsilon)R_i$ and $(1-4\epsilon)R_i$ with $O(\sqrt m)$ vertices of $F_j$ within $\lceil\sqrt m\rceil+2$ of its sphere. This follows by averaging, since each of $O(m)$ vertices contributes to $O(\sqrt m)$ of $\Omega(m)$ radii. Cut the crossing edges of $F_j$, recording radii, edges, parity and isolated endpoints. This costs $\exp(O(\sqrt m\log m))$ choices, and the edge factors cost $\exp(O(\sqrt m))$.}
+{取该极限组足够小的 Hausdorff 邻域。两种逼近在容差 $2\epsilon$ 下保持，此前删去的顶点仍在所选球的固定扩张之外。给定先前分量，只考察分给 $F_j$ 的球。在晶格单位下记 $R_i=mr_i$。可在 $(1-6\epsilon)R_i$ 与 $(1-4\epsilon)R_i$ 之间选整数半径，使距球面 $\lceil\sqrt m\rceil+2$ 以内只有 $O(\sqrt m)$ 个 $F_j$ 顶点。这是因为总共 $O(m)$ 个顶点，每个仅对 $\Omega(m)$ 个半径中的 $O(\sqrt m)$ 个有贡献。切断 $F_j$ 的跨界边，记录半径、边、奇偶性和孤立端点。选择数为 $\exp(O(\sqrt m\log m))$，边因子的代价为 $\exp(O(\sqrt m))$。}
+
+\bi{Let $H=G-D_j$. Denote by $V_i$ the vertices of the remaining edge pieces inside ball $i$ and by $V_0$ those in the common exterior. The crucial comparison, at the constant field, is}
+{令 $H=G-D_j$。切断后球 $i$ 内各边片的顶点记为 $V_i$，共同外部的顶点记为 $V_0$。关键在于常数场下的比较}
+\begin{equation}\label{eq:cut}
+ D_{H,h}(V_{F_j})\le e^{o(m)}D_{H,h}(V_0)\prod_i D_{\Z^d,h}(V_i).
+\end{equation}
+\bi{Use a single vertex deletion order, restricted on the right to each piece's vertex set (all components in a ball taken together). Isolated endpoints and vertices in the recorded shells cost $O(\sqrt m)$ in logarithm. At every other vertex the two graphs in the one-site ratio agree to radius $\lfloor\sqrt m/2\rfloor$, even after the common deletions. Inside a ball earlier components are absent. Outside, the factor uses the very same $H$. Lemma~\ref{le:local} gives an additional cost $O(m e^{-c\sqrt m})$. This explains why one cannot simply replace the original product \eqref{eq:product} by independent full-lattice weights.}
+{两边采用同一删点顺序，右边分别限制到各区域的点集，同一球内的各分量合在一起。孤立端点和记录壳层中的点给对数带来 $O(\sqrt m)$ 的代价。其余每点在共同删点后，单点比值所见的两个图仍在半径 $\lfloor\sqrt m/2\rfloor$ 内一致。球内没有先前的分量。球外的因子仍然使用原来的 $H$。引理~\ref{le:local} 只增加 $O(m e^{-c\sqrt m})$ 的代价。这说明了为何不能将式~\eqref{eq:product} 直接换成独立的全晶格权重。}
+
+\bi{Every remaining piece touches a cut endpoint since $F_j$ was connected and crossed each selected sphere. Nonisolated endpoints are roots, and original sources plus cut parities modulo two give the new parity in each region. Sum after dropping gluing restrictions. The exterior has mass at most one. A component with no assigned ball uses the uncut rooted bound.}
+{原分量连通且穿过各所选球面，故剩下的每个边片都接触切口端点。非孤立端点作为根，原来的源与切边奇偶性模二相加，给出各区新的奇点集。去掉拼接限制后求和。外部总权重至多为一。未分到球的分量直接用未切断时的有根界。}
+
+\bi{Within a ball, all cut endpoints are within $O(\epsilon R_i+1)$ of the two poles. Sample along the diameter trimmed by $12\epsilon R_i$ at each end, at gaps at most $\epsilon R_i$. Each sample has an interior representative within $2\epsilon R_i+2$, which reaches at least one pole region by an interior path. If an extreme representative goes to the opposite pole, this path already spans the ball to the required accuracy. Otherwise two adjacent samples lead to opposite poles. Join their representatives by a prescribed lattice path of $O(\epsilon R_i+1)$ steps. Listing the two terminals and the possible joining endpoints costs a polynomial. By \eqref{eq:aux} and the full-lattice covariance bound, the interior sum is at most}
+{球内各切口端点与两个极点之一相距 $O(\epsilon R_i+1)$。直径两端各截去 $12\epsilon R_i$ 后，以不超过 $\epsilon R_i$ 的间隔取样。每个样点在 $2\epsilon R_i+2$ 内有内部代表点，可沿内部路径到至少一个极区。若两端代表点之一通向对极，该路径已经按所需精度跨球。否则必有相邻样点通向相反两极。用预定的 $O(\epsilon R_i+1)$ 步晶格路连起其代表点。列出两个终端及可能的补路端点只需多项式代价。由式~\eqref{eq:aux} 和全晶格协方差界，内部总和至多为}
+\[
+ \exp\{-2mr_i\xi(t_i)+C\epsilon mr_i+o(m)\}.
+\]
+\bi{The constant multiplying $\epsilon$ is independent of the balls. This bound is uniform over all allowed predecessors. Sum backwards over the list under the tuple restrictions, then apply \eqref{eq:cover}. The rate in this neighborhood is at least $\LL_\xi(E)-\epsilon[1+C'(\LL_\xi(E)+1)]$. For any prescribed loss choose tolerances locally and take a finite subcover. Every sufficiently large candidate belongs to this cover, by compactness. In the strict case use a positive margin at each limiting tuple before taking the finite minimum.}
+{$\epsilon$ 前的常数与球无关。该界对允许的先前分量一致。限制在极限组的邻域内，按列表逆序求和，再用式~\eqref{eq:cover}。该邻域内的衰减率至少为 $\LL_\xi(E)-\epsilon[1+C'(\LL_\xi(E)+1)]$。给定容许损失，逐处选取容差，再取有限子覆盖。由紧性，充分大的候选构型都在其中。严格情形可在各极限组处先留正余量，再取有限个余量的最小值。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of \eqref{eq:upper}}{式~\eqref{eq:upper} 的证明}]
+\bi{Join the marked points within $E$ by simple rectifiable arcs, stopping each new arc at its first contact with the previous union. Such arcs exist since $E$ is a connected finite union of Lipschitz images. One can minimize length inside the compact image and erase loops. Splitting at the finitely many contacts and replacing the arcs by chords gives a network of cost at most $\LL_\xi(E)$. Lemmas~\ref{le:list} and~\ref{le:geo} apply. To pass to the infinite lattice one may choose boxes for each $m$ so large that the error in the cumulant is below $e^{-m^2}$, using Lemma~\ref{le:local}.}
+{在 $E$ 内用可求长的简单弧连接标记点，每添一条弧，在它与已有并集首次接触处停止。$E$ 是有限个 Lipschitz 像的连通并，故存在这种弧。在紧像内极小化长度并消去回路即可。按有限个接点分段，用弦取代弧，所得网络代价不超过 $\LL_\xi(E)$。应用引理~\ref{le:list} 与~\ref{le:geo}。由引理~\ref{le:local} 可为每个 $m$ 选足够大的方盒，使累积量误差小于 $e^{-m^2}$，从而过渡到全晶格。}
+\end{proof}

@@ -1,0 +1,42 @@
+\section{\bi{What a pole measures}{极点记录的体积}}
+\bi{With all exterior spins positive, divide the finite-volume partition sum by the all-plus weight. For negative spins at $S$ the remaining weight is $s^{|\bd S|}\prod_{i\in S}z_i$. Write $Q$ for this sum, including $S=\varnothing$. Set the activities equal after differentiating and define}
+{在有限区域外固定正自旋，将配分和除以全正构型的权重。负自旋集 $S$ 的剩余权重为 $s^{|\bd S|}\prod_{i\in S}z_i$。以 $Q$ 记包含空集在内的和。求导后令所有活度相同，定义}
+\[
+ D_k(s)=[z^k]\left.z_o\partial_{z_o}\log Q\right|_{z_i=z}.
+\]
+\bi{Each coefficient stabilizes once the volume contains the ball of radius $k$ about $o$. Indeed a monomial of the logarithm has connected support, since setting all activities off a disconnected support to zero makes the sum factor over its components. Differentiation forces $o$ into the support. In particular $D_k\in\mathbb Q[s]$.}
+{区域包含以 $o$ 为心的半径 $k$ 球后，系数即固定。对数的每个单项式支撑连通，因为只保留不连通支撑上的活度会使配分和按分支分解。求导又要求支撑含 $o$。特别地 $D_k\in\mathbb Q[s]$。}
+
+\bi{This is the expansion of the physical occupation probability near $z=0$. For real $0<s<1$, write $Q=A+z_o B$ before setting $z_o=z$. The multivariate circle theorem \cite{LY} applies since plus exterior edges only decrease individual activities in modulus. When the remaining activities have modulus less than one, $A\ne0$ and $|B/A|\le1$, by excluding a zero as $z_o$ varies in the disk. Thus the occupation probability is bounded by $|z|/(1-|z|)$, uniformly in volume. Cauchy's estimate and stabilization give convergence on compact subdisks. We use no identification of different infinite-volume states at smaller fields.}
+{这确实给出 $z=0$ 附近的占据概率。对实数 $0<s<1$，先写 $Q=A+z_o B$，再令 $z_o=z$。正边界的外接边只使单点活度模减小，故可用多变量圆定理 \cite{LY}。其余活度模均小于一时，$A\ne0$，且改变圆盘内的 $z_o$ 不会产生零点，故 $|B/A|\le1$。占据概率因此一致受 $|z|/(1-|z|)$ 控制。由 Cauchy 估计和系数稳定性知在紧子盘上一致收敛。此处无需认定较小外场下各种无穷体积态相同。}
+
+
+\bi{Here is the disk case of the Asano--Ruelle contraction \cite[Lemma 2.4]{LRS}. Put one variable at each edge end. The edge factor $1+s(u+v)+uv$ is nonzero for $|u|,|v|<1$ since $|s+u|<|1+su|$. To identify two copies at a vertex replace $A+Bu+Cv+Duv$ by $A+Dw$, retaining just the equal spin choices. With the other variables fixed inside their disks, the diagonal quadratic has no root in the disk, so $|A|\ge |D|$ by the product of its roots, and $A\ne0$. This preserves nonvanishing. Repeating gives the required disk form of the circle theorem, with an isolated-site factor $1+z_i$ if needed.}
+{这里给出 Asano--Ruelle 收缩 \cite[引理 2.4]{LRS} 的圆盘情形。在每条边的两端各置一个变量。当 $|u|,|v|<1$ 时，因 $|s+u|<|1+su|$，边因子 $1+s(u+v)+uv$ 非零。同一顶点的两个副本用 $A+Dw$ 替换 $A+Bu+Cv+Duv$，只保留自旋相同的选择。其余变量固定于圆盘内时，对角二次式在盘内无根，由根的乘积知 $|A|\ge |D|$，且 $A\ne0$，故替换保持无零性。反复操作即得所用的圆盘形式，孤立点另乘 $1+z_i$。}
+
+\begin{lemma}\label{low}
+\bi{Put $v_k=\ord_{s=0}D_k$, with value $+\infty$ for the zero polynomial. Then $v_k\ge B(k)$. At every strict record low of $B(k)/k$ equality holds. Under \eqref{alternatives}, $v_k\to\infty$ and $\liminf_k v_k/k=\io$.}
+{置 $v_k=\ord_{s=0}D_k$，零多项式取 $+\infty$。则 $v_k\ge B(k)$，且在 $B(k)/k$ 每个严格创新低处取等号。在 \eqref{alternatives} 下，$v_k\to\infty$ 且 $\liminf_k v_k/k=\io$。}
+\end{lemma}
+\begin{proof}
+\bi{The profile is subadditive. Automorphisms place copies of any two finite sets beyond interaction range. A product in the logarithm expansion with total size $k$ therefore costs at least $\sum_i B(k_i)\ge B(k)$. At a strict record, every proper partition costs strictly more. A minimizing set must then be connected and can be moved to contain $o$. Only the linear term of the logarithm contributes at cost $B(k)$, with a positive count.}
+{借助自同构，可把任意两个有限集的副本移到彼此不相邻的位置，因此剖面次可加。对数展开中总大小为 $k$ 的乘积至少花费 $\sum_i B(k_i)\ge B(k)$。在严格新低处，任何真分拆都严格更贵。最小集合必连通，可移到包含 $o$ 的位置。代价为 $B(k)$ 的项只来自对数的一次项，计数为正。}
+
+\bi{By \cite[Corollary 2.2]{BLPS}, no nonempty finite set attains $\io$. We give a quantitative proof in Lemma~\ref{excess} below, independent of the present section. Thus there are infinitely many strict records. Finally $B(k)\to\infty$ in all three cases.}
+{由文献 \cite[推论 2.2]{BLPS}，没有非空有限集达到 $\io$。下文引理 \ref{excess} 给出不依赖本节的定量证明。故有无穷多个严格新低。三种情形均有 $B(k)\to\infty$。}
+\end{proof}
+
+\bi{With $z=z(x)$ the inverse at zero, $[x^n]z^k/\sqrt{1-x}=4^{-n}\binom{2n}{n-k}$, by the change of variable $dx/x=(1-z)dz/((1+z)z)$ in the coefficient integral. Since $M=1-2\sum_kD_kz^k$, introduce}
+{设 $z=z(x)$ 为零点处的反函数。在系数积分中换元 $dx/x=(1-z)dz/((1+z)z)$，得 $[x^n]z^k/\sqrt{1-x}=4^{-n}\binom{2n}{n-k}$。因 $M=1-2\sum_kD_kz^k$，引入}
+\begin{equation}\label{u}
+ U(X,s)=1-2\sum_{k\ge1}D_k(s)\prod_{i=0}^{k-1}\frac{X-i}{X+1+i}
+ \in\C(X)[[s]],\qquad U(n,s)=\ell_n(s).
+\end{equation}
+\bi{The sum is finite at each power of $s$ by Lemma~\ref{low}, and at $X=n\ge0$ it stops at $k=n$. Define}
+{由引理 \ref{low}，固定 $s$ 的幂只需有限项，在 $X=n\ge0$ 时求和至 $k=n$ 即止。记}
+\[
+ L(t)=\max(\{0\}\cup\{k:v_k\le t\}),\qquad
+ \limsup_{t\to\infty}L(t)/t=1/\io
+\]
+\bi{with $1/0=\infty$, by the same lemma. All poles through degree $t$ belong to $\{-1,\ldots,-L(t)\}$. If $L(t)>L(t-1)$, the last one is an actual simple pole of $[s^t]U$. Only $k=L(t)$ reaches it and its numerator does not vanish there.}
+{其中 $1/0=\infty$，上极限也由该引理得到。至 $t$ 阶的极点都在 $\{-1,\ldots,-L(t)\}$ 中。若 $L(t)>L(t-1)$，则最后一点是 $[s^t]U$ 的真简单极点。只有 $k=L(t)$ 能到达那里，且分子在那里非零。}

@@ -1,0 +1,44 @@
+\section{\bi{A faster estimate at criticality}{临界点处的更快估计}}\label{sec:fast}
+\bi{The preceding comparison works on both sides of the transition. At the critical point alone one can do better. We use Huang's finite-graph inequality \cite[Theorem 4.2]{Huang} and the ghost-component argument of Li, Mei and Xia \cite[Lemma 4.1 and Proposition 3.5]{LMX}. We give proofs with nonoptimal numerical constants, since these constants are needed to locate the root at a specified order.}
+{前述比较在临界点两侧均适用。若专看临界点，可以做得更好。这里使用 Huang 的有限图不等式 \cite[定理 4.2]{Huang} 和 Li、Mei、Xia 的虚点分量论证 \cite[引理 4.1、命题 3.5]{LMX}。为在指定阶数定位根，下面用未作优化的具体常数给出证明。}
+
+\subsection{\bi{A finite-graph input}{有限图输入}}
+\bi{Let $H$ be a finite zero-field Ising ferromagnet. Write $G(i,j)$ for its two-point function, $g_i=\sum_jG(i,j)$, $X=\sum_i g_i$, $B=\sum_{ij}G(i,j)^2$, and $D$ for minus the fourth cumulant of $\sum_i\sigma_i$. Huang's bound implies}
+{设 $H$ 为有限零场铁磁 Ising 图。以 $G(i,j)$ 表示两点函数，记 $g_i=\sum_jG(i,j)$、$X=\sum_i g_i$、$B=\sum_{ij}G(i,j)^2$，以 $D$ 表示 $\sum_i\sigma_i$ 的四阶累积量的相反数。Huang 的界蕴含}
+\begin{equation}\label{eq:bub}
+ X^4\le12 |H|^2 D B .
+\end{equation}
+\bi{In \cite[(15)]{Huang} take all four functions equal to one and the site weights $g_i^{-2}$. We include the following proof to specify the combinatorial input. In the current expansion used for \eqref{arm:sl}, divide every current weight by the sum of weights with no sources. All quantities vanish on the empty graph. We count sources modulo two on the retained sites and set a correlation with any deleted argument to zero. A pair of currents with sources $ab$ and $\varnothing$ has total mass $G(a,b)$. Denote its common occupied component containing $a,b$ in the union by $C$, and take $a$ as seed if $a=b$.}
+{在文献 \cite[式 (15)]{Huang} 中取四个函数都为一、点权为 $g_i^{-2}$ 即可。为明确所需的组合结论，下面给出证明。采用式 \eqref{arm:sl} 的电流展开，每条流的权均除以无源总权。空图上各量均为零。保留点上的源按模二计数，关联只要带有已删点的插入就置零。源分别为 $ab$ 和 $\varnothing$ 的一对流总质量为 $G(a,b)$。以 $C$ 表示两条流的并中含 $a,b$ 的占用分量，$a=b$ 时从 $a$ 开始探索。}
+
+\paragraph{\bi{Two visits.}{两次访问。}}
+\bi{Write $J(a,b,i,j)$ for minus half the joint fourth cumulant. At fixed total multiplicities the two-color switch gives $J$ as the mass with sources $ab,ij$ and all four labels connected. Indeed in each connected component the two-color allocation count is independent of the feasible parity choice by switching along paths. If the four labels are connected, all three pairings and the four-source allocation are possible. If split, only one pairing and the four-source allocation are possible. Reveal $C$ in the $ab,\varnothing$ law, now normalized to probability when $G(a,b)>0$. If $G(a,b)=0$, interpret all weighted expectations as zero masses. Let $G'$ be the correlation in the complement, zero if either argument is removed, and put $d'=G(i,j)-G'(i,j)$. Then}
+{记 $J(a,b,i,j)$ 为四点联合累积量的负二分之一。在固定总重数下，双色交换给出 $J$ 等于源为 $ab,ij$ 且四个标号连通的质量。每个连通分量内可沿路径交换，故各种可行奇偶指定的双色分配数相同。若四标号连通，所有三种配对及四源分配均可行。若分离，则只有一种配对及四源分配可行。若 $G(a,b)>0$，在归一为概率的 $ab,\varnothing$ 分布下揭示 $C$。若 $G(a,b)=0$，所有加权期望均解作零质量。以 $G'$ 表示余图关联，任一变量被删时取零，置 $d'=G(i,j)-G'(i,j)$。则}
+\[
+ G(a,b)\E d'=J(a,b,i,j),\qquad
+ G(a,b)\pr(i,j\in C)\le G(i,j)[G(a,i)G(b,j)+G(a,j)G(b,i)] .
+\]
+\bi{For the identity, the two currents outside $C$ are sourceless, and replacing one by an $ij$ current counts precisely the separated contribution. For the inequality, switch $i,j$ when connected. This gives $G(a,b)[\pr(i,j\in C)+\E G'(i,j)^2]=G(i,j)\mean{\sigma_a\sigma_b\sigma_i\sigma_j}$, because the connection probability in the exterior pair of sourceless currents is $G'^2$ by the same switch. Substitute $G'=G-d'$ and discard the term $-G(a,b)\E(d')^2$ as in \cite[(9)--(10)]{Huang}.}
+{等式来自 $C$ 外部两条无源流，将其中一条换成 $ij$ 流恰好计入分离项。不等式则在 $i,j$ 连通时交换二者。得到 $G(a,b)[\pr(i,j\in C)+\E G'(i,j)^2]=G(i,j)\mean{\sigma_a\sigma_b\sigma_i\sigma_j}$，因为同样的交换给出外部两条无源流的连通概率 $G'^2$。代入 $G'=G-d'$，丢弃 $-G(a,b)\E(d')^2$，即文献 \cite[式 (9)--(10)]{Huang} 的做法。}
+
+\paragraph{\bi{Four currents.}{四条流。}}
+\bi{We recall the sign argument of \cite[Proposition 3.1]{Huang}. Fix the total labeled edge copies of four currents with four distinct odd marks $a_i$. Let $L$ count colorings with all marks in the first color, $R_\pi$ those with the two pairs of $\pi$ assigned to colors one and two in a fixed order. Other colors have no sources. Let $T$ count the latter colorings where the two source colors together connect all four marks. Holding colors three and four fixed, the previous switch makes $T$ independent of the pairing and gives $L=\sum_\pi R_\pi-2T$. We explain why $L^2\le\sum_\pi R_\pi^2$.}
+{回顾文献 \cite[命题 3.1]{Huang} 的符号论证。固定四条流合并后的带标号边副本及四个互异的奇点 $a_i$。以 $L$ 计四标号全在第一色的染法，以 $R_\pi$ 计配对 $\pi$ 的两对按固定次序分给前两色的染法。其余颜色无源。以 $T$ 计后者中两种有源颜色的并连通四标号的染法。固定第三和第四色后，由此前的交换知 $T$ 与配对无关，且 $L=\sum_\pi R_\pi-2T$。以下说明为何 $L^2\le\sum_\pi R_\pi^2$。}
+
+\bi{Use $F=\mathbb F_2^2$, $Q(p)=p_1p_2$, $J_0p=(p_2,p_1)$ and $O_{ip}=(-1)^{Q(i)+i\cdot p}/2$. At each vertex take independent fair signs $s_p,t_p$ and put $Y_{h,i}=\sum_p O_{ip}s_p t_{p+h}$. Every mixed monomial in $Y$ has nonnegative expectation. Indeed write $s_p=(-1)^{aQ(p)+u\cdot p+c}$ and similarly $t_p$ with $b,v,e$. These are uniform independent binary parameters since every function on $F$ has a unique such expression. Let $w=u+v$. If $a=b$ the entries vanish except for $i=w+bJ_0h$, where they equal $2(-1)^{(v+bw)\cdot h+c+e+Q(w)}$. Conditional on $a,b,w$ the sign is a uniform affine character. If $a\ne b$, summing over $p$ gives}
+{取 $F=\mathbb F_2^2$、$Q(p)=p_1p_2$、$J_0p=(p_2,p_1)$、$O_{ip}=(-1)^{Q(i)+i\cdot p}/2$。每个顶点独立取等概率符号 $s_p,t_p$，置 $Y_{h,i}=\sum_p O_{ip}s_p t_{p+h}$。$Y$ 的每个混合单项式期望都非负。事实上写 $s_p=(-1)^{aQ(p)+u\cdot p+c}$，$t_p$ 对应参数 $b,v,e$。这些二元参数独立均匀，因为 $F$ 上任意二值函数都有唯一的这种表示。令 $w=u+v$。若 $a=b$，仅 $i=w+bJ_0h$ 时非零，值为 $2(-1)^{(v+bw)\cdot h+c+e+Q(w)}$。给定 $a,b,w$ 后，符号为均匀的仿射特征。若 $a\ne b$，对 $p$ 求和得}
+\[
+ Y_{h,i}=(-1)^{(J_0w)\cdot i+(v+bw)\cdot h+c+e+Q(w)+b i\cdot h}.
+\]
+\bi{The four coefficients $J_0w,v+bw,c+e+Q(w),b$ are independent uniform, proving the assertion. Now multiply the dot products $Y(x)\cdot Y(y)$ over the labeled edges and insert $\prod_{i\in F}Y_{0,i}(a_i)$. Its mean is nonnegative. Each dot product equals $(s(x)\cdot s(y))(t(x)\cdot t(y))$ by orthogonality. Expanding the insertions in $s,t$ therefore counts two independent allocations with identical mark colors. Each color must occur evenly among the marks. The all-equal coefficient is $\sum_p\prod_i O_{ip}=-1/4$. For each pairing the distinct-color coefficient is $1/4$, since summing also over equal colors gives zero by orthogonality. Thus the mean is $(\sum_\pi R_\pi^2-L^2)/4$.}
+{四个系数 $J_0w,v+bw,c+e+Q(w),b$ 独立均匀，故断言成立。将各带标号边的内积 $Y(x)\cdot Y(y)$ 相乘并插入 $\prod_{i\in F}Y_{0,i}(a_i)$，其均值非负。由正交性，每个内积等于 $(s(x)\cdot s(y))(t(x)\cdot t(y))$。因此用 $s,t$ 展开插入项，计数的是两份独立分配，二者的标号染色相同。标号中每种颜色出现偶数次。全同色系数为 $\sum_p\prod_i O_{ip}=-1/4$。对每种配对，异色系数是 $1/4$，因为计入同色时按正交性总和为零。故均值为 $(\sum_\pi R_\pi^2-L^2)/4$。}
+
+\bi{Substitution gives $\sum_{\pi<\rho}(R_\pi-T)(R_\rho-T)\le T^2$, so some $R_\pi\le2T$. Let $S_z$ count allocations with one mark and $z$ in each color. In an $R_\pi$ allocation, group each source color with a separate vacuum color. The count in which both marked components visit $z$ is $S_z$ by switching within each group. Denote this double visit by $I_z$. For nonnegative weights $b_z$, Cauchy--Schwarz using the chosen pairing, then including all pairings, gives}
+{代入得 $\sum_{\pi<\rho}(R_\pi-T)(R_\rho-T)\le T^2$，故某个 $R_\pi\le2T$。以 $S_z$ 计各色均有一个标号和 $z$ 为源的分配。在 $R_\pi$ 的分配中，把每个有源颜色同一个单独的无源颜色配组。由组内交换知两个标记分量均经过 $z$ 的分配数为 $S_z$。记此双重访问为 $I_z$。对非负权 $b_z$，先对所选配对应用 Cauchy--Schwarz，再计入全部配对，得}
+\[
+ \Big(\sum_z b_z S_z\Big)^2
+ \le 2T\sum_\pi\sum_{\text{\bi{allocations for}{分配属于} }R_\pi}
+                  \Big(\sum_z b_z\ind_{I_z}\Big)^2.
+\]
+\bi{Take square roots and sum first in the total multiplicities with their four-current factorial weights and then over the marks, using Cauchy--Schwarz. Each visit count on the left factors into four correlations, giving $\sum_z b_z g_z^4$. The sum of $T$ gives $D/2$ by the two-color identity and two vacuum sums. The two groups on the right now factor. For each pairing, the two-visit estimate after summing each mark pair gives at most $(2G(z,w)g_zg_w)^2$. For repeated marks or observations at a mark, attach a distinct leaf to each mark and use the leaf as source. Both sides of the squared inequality acquire the same product of squared hyperbolic tangents by conditioning on the original spins. Thus we may sum without restrictions. With $b_z=g_z^{-2}$ the result is $(\sum g_z^2)^2\le12 D B$, which implies \eqref{eq:bub}.}
+{两边开方，先按四条流的阶乘权在总重数上求和，再对标号求和，应用 Cauchy--Schwarz。左端访问数各自分解成四个关联，得到 $\sum_z b_z g_z^4$。由双色恒等式与两个无源和，$T$ 求和给出 $D/2$。右端两组此时可分解。每个配对对两对标号分别求和后，由两次访问估计给出上界 $(2G(z,w)g_zg_w)^2$。遇到重复标号或观察点等于标号时，给每个标号各接独立叶点，以叶点为源。对原图自旋作条件期望，平方不等式两侧获得相同的双曲正切平方乘积。因而可以无限制求和。取 $b_z=g_z^{-2}$ 得 $(\sum g_z^2)^2\le12 D B$，即得式 \eqref{eq:bub}。}

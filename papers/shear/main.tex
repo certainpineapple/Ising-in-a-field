@@ -1,0 +1,408 @@
+\newcommand{\shortTitle}{\bi{Three-spin correlations from torus pressures}{由环面压强识别三自旋关联}}
+\input{preamble}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Th}{\vartheta}
+\title{\bi{Two winding contributions to Ising torus pressures and their crossover under weak anisotropy}{Ising 环面压强的两个绕行贡献\\及其在弱各向异性下的交叉}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Following the cancellation method of Bhanot and collaborators, we use a signed combination of torus pressures to measure the contribution of clusters winding in two independent directions. For a square-lattice Ising model in a growing magnetic field, we express it through two planar three-spin cumulants, with a relative error of order $m^{-2}$ at linear size $m$. A fixed integer change to the periods alters the orders of two modified Bessel functions. The competition between the two terms can shift by $(\log m)/m$ in the bond anisotropy, with width $1/m$. We obtain the limiting response and the nearby complex zeros of the pressure combination. At equal couplings we also compare two orthogonal period pairs for which the leading terms agree and the relative difference is $h^2/m+O(m^{-2})$, for an integer shift $h$.}
+{沿用 Bhanot 等人的消去方法，我们组合环面及其覆盖空间上的压强，提取沿两个独立方向绕行的簇的贡献。对外场随尺度增大的方格 Ising 模型，我们用两个平面三自旋累积量表示该组合，线性尺度为 $m$ 时相对误差为 $O(m^{-2})$。周期向量的固定整数改动改变了两个修正 Bessel 函数的阶数。两项的竞争在键各向异性参数上可移动 $(\log m)/m$ 量级，交叉宽度为 $1/m$。我们给出极限响应和压强组合附近的复零点。等耦合下还比较了两组正交周期。对整数偏移 $h$，它们的首项相同，相对差为 $h^2/m+O(m^{-2})$。}
+\end{abstract}
+\tableofcontents
+
+\section{\bi{A finite pressure measurement}{有限体压强测量}}
+\bi{On the square lattice let the nearest-neighbour couplings in the coordinate directions be $K_x,K_y>0$ and the field be $H>0$, so that the spin weight is}
+{在正方格上，取两方向最近邻耦合 $K_x,K_y>0$ 与外场 $H>0$，自旋权为}
+\[
+ \exp\left\{\sum_{i=x,y} K_i\sum_v\sigma_v\sigma_{v+e_i}
+                     +H\sum_v\sigma_v\right\},\qquad \sigma_v=\pm1 .
+\]
+\bi{For a period lattice $\cA$ let $P_{\cA}$ be the log partition function per site on $\Z^2/\cA$. Use the observable}
+{对周期格 $\cA$，记 $\Z^2/\cA$ 上每点的配分函数对数为 $P_{\cA}$。取观测量}
+\begin{equation}\label{eq:L}
+ \LL(\cA)=P_{\cA}-
+ \sum_{\substack{2\cA\subset\cB\subset\cA\\ [\cA:\cB]=2}} P_{\cB}
+ +2P_{2\cA}.
+\end{equation}
+\bi{The sum uses all three connected double covers induced by the periods. No antiferromagnetic seam is introduced. We use an integer $m\to\infty$ and fixed integers $A,B,C,D$, with no restriction on their signs or parities. Set}
+{求和取由周期给出的全部三个连通二重覆盖，所有边仍为铁磁耦合。令整数 $m\to\infty$，固定整数 $A,B,C,D$，其符号和奇偶均不限。取}
+\[
+ U=(m+A,m+B),\quad V=(m+C,-m-D),\quad \cA=\Z U+\Z V .
+\]
+\bi{The two quantities to be observed in the plane are the third cumulants}
+{平面上所考察的两个量为三阶累积量}
+\[
+ T_x=\langle\sigma_0;\sigma_U;\sigma_V\rangle,\qquad
+ T_y=\langle\sigma_0;\sigma_U;\sigma_{-V}\rangle ,
+\]
+\bi{where the brackets are expectations of products of centered spins in the infinite-volume plus state. Use the parameters}
+{其中括号为无穷体正边界态下中心化自旋之积的期望。使用参数}
+\[
+ \lambda=e^{-2H-4K_x-4K_y},\qquad
+ u_i=e^{4K_i}-1,\qquad w_i=\lambda u_i,\qquad
+ Z=m^2\lambda,\quad z_i=u_i Z .
+\]
+\bi{We keep $u_x,u_y$ in a compact subinterval of $(0,\infty)$ and $Z$ bounded. This corresponds to $H=\log m+O(1)$ when $Z$ stays bounded away from zero. The expansions below are uniform also on compact complex $Z$ sets and in a sufficiently small fixed complex neighborhood of the allowed $u_i$, using the activity series at zero. The all-plus background cancels in \eqref{eq:L}.}
+{我们取 $u_x,u_y$ 属于 $(0,\infty)$ 内的紧子区间，$Z$ 有界。若 $Z$ 还与零隔开，则对应 $H=\log m+O(1)$。以下展开用零点处的活度级数定义，也在复 $Z$ 的紧集以及允许的 $u_i$ 的充分小固定复邻域上一致。全正背景在 \eqref{eq:L} 中相消。}
+
+\subsection{\bi{Two orientations}{两个方向}}
+\bi{For the orientation $i=x$ start with the ordered list $(A,B,C,D)$, and for $i=y$ start with $(B,A,D,C)$. If the first coordinate is larger than the third, interchange the first pair with the last. Call the resulting list $(l_i,b_i,l_i+h_i,d_i)$ with $h_i\ge0$. Thus with suitable reflection the marked sites in coordinates $i,j$ ($j\ne i$) are}
+{方向 $i=x$ 从有序表 $(A,B,C,D)$ 开始，方向 $i=y$ 从 $(B,A,D,C)$ 开始。若第一项大于第三项，则交换前一对和后一对。将所得表记为 $(l_i,b_i,l_i+h_i,d_i)$，其中 $h_i\ge0$。因此在 $i,j$ 坐标下（$j\ne i$），适当反射后标记点为}
+\begin{equation}\label{eq:marks}
+ (0,0),\quad (L,M),\quad (L+h_i,-N),\qquad
+ L=m+l_i,\quad M=m+b_i,\quad N=m+d_i .
+\end{equation}
+\bi{Write $s_i=2l_i+h_i$, so that $s_x=A+C$, $s_y=B+D$ and $b_i+d_i=s_j$. Define}
+{记 $s_i=2l_i+h_i$，于是 $s_x=A+C$、$s_y=B+D$ 且 $b_i+d_i=s_j$。定义}
+\begin{align}
+ R_i&=\lambda^{-1}m^{h_i} w_i^{m+l_i+h_i}w_j^{2m+s_j},\label{eq:R}\\
+ \Phi_h(z)&=\sum_{k\ge0}\frac{z^k}{k!(k+h)!},
+ \qquad \Th=z\partial_z,\label{eq:phi}\\
+ F_i&=\Phi_{h_i}(z_i)+\frac{G_i}{m},\notag\\
+ G_i&=\left[(1+s_j)\Th+\frac{h_i(h_i+1)}2+d_i h_i
+           +5z_i+4z_j-6Z\right]\Phi_{h_i}(z_i).\label{eq:G}
+\end{align}
+\bi{Here $\Th$ acts only on the displayed function. In standard notation $z^{h/2}\Phi_h(z)=I_h(2\sqrt z)$ for $z>0$.}
+{这里 $\Th$ 只作用于所示函数。按标准记法，对 $z>0$ 有 $z^{h/2}\Phi_h(z)=I_h(2\sqrt z)$。}
+
+\begin{theorem}\label{thm:main}
+\bi{Under the above assumptions,}
+{在上述条件下，}
+\begin{align}
+ -T_i/(8\lambda^2)&=R_i\left(F_i+O(m^{-2})\right),\qquad i=x,y,\label{eq:T}\\
+ \LL(\cA)&=R_x F_x+R_y F_y
+             +O\big((|R_x|+|R_y|)m^{-2}\big).\label{eq:main}
+\end{align}
+\bi{For positive real parameters this gives}
+{对正实参数可得}
+\[
+ \LL(\cA)=-\frac{T_x+T_y}{8\lambda^2}\left(1+O(m^{-2})\right).
+\]
+\end{theorem}
+\bi{At $\lambda=0$ all quotients by monomials with removable singularities are interpreted by continuity. The relative statement uses the common sign of the leading terms for real positive $Z$. For complex $Z$ the additive errors in \eqref{eq:T}--\eqref{eq:main} are important.}
+{在 $\lambda=0$，以单项式相除所得的可去奇点均按连续性解释。相对误差形式使用了正实 $Z$ 下两首项同号。复 $Z$ 情形须保持 \eqref{eq:T}--\eqref{eq:main} 中的加性误差。}
+
+\subsection{\bi{Earlier results}{已有结果}}
+\bi{Bhanot and collaborators \cite[pp.~6--8]{BC} used combinations of periodic volumes to cancel short loops, identifying the extra cost of diagrams wrapping in more than one direction. Dousse and Féray \cite[Theorem 1.1 and Section 3.3]{DF} bound joint Ising cumulants in terms of the length of a connecting tree, including in strong fields. Anisotropy in finite-size scaling on the zero-field torus is treated by Hobrecht and Hucht \cite{HH}. The limit here keeps the temperature parameters away from their endpoints and makes the activity tend to zero.}
+{Bhanot 等 \cite[第 6--8 页]{BC} 用多个周期体积的线性组合消去短环，指出沿多个方向绕行的图需要额外代价。Dousse 与 Féray \cite[定理 1.1 及第 3.3 节]{DF} 以连通树长度控制 Ising 联合累积量，覆盖强场情形。Hobrecht 与 Hucht \cite{HH} 研究零场环面有限尺寸标度中的各向异性。本文的极限保持温度参数远离端点，使活度趋于零。}
+
+\bi{The earlier manuscript \cite{Bessel} introduced the projection \eqref{eq:L} for this application and derived its $I_0$ limit and first correction for $A=B=C=D=0$ and equal couplings. It also evaluated the planar cumulant in \eqref{eq:marks} for $L=M=N=m$ with arbitrary fixed $h_i$ at equal couplings. We use its counting strategy and repeat the necessary arguments below. The two orientations previously had equal weights. Keeping them separate leads to the shifted crossover, the complex zeros in the anisotropy variable and a comparison of two orthogonal period pairs. Arbitrary shifts destroy the simple periodic row structure, so we use a geometric bound on extra edges in the lifted graph.}
+{先前稿件 \cite{Bessel} 在本问题中使用投影 \eqref{eq:L}，已给出 $A=B=C=D=0$ 且等耦合时的 $I_0$ 极限及首修正，并在等耦合、$L=M=N=m$ 和任意固定 $h_i$ 下计算了 \eqref{eq:marks} 的平面累积量。我们沿用其计数方案，下文重述所需论证。原先两个方向的权重相同。将它们分开后可得到偏移的交叉区、各向异性参数的复零点及两组正交周期的比较。任意偏移会破坏简单的周期行结构，因此需对提升图中的额外边给出几何界。}
+
+
+\section{\bi{Crossover and measurements on finite tori}{交叉区及有限环面上的测量}}
+\subsection{\bi{Varying the two couplings}{改变两个方向的耦合}}
+\bi{Fix $u,Z>0$. Vary the anisotropy $s$ at constant activity with}
+{固定 $u,Z>0$，保持活度不变并按下式改变各向异性 $s$}
+\[
+ u_x=u e^{-s/2},\qquad u_y=u e^{s/2},\qquad
+ z=uZ,\qquad \Delta=s_x-s_y,\qquad t=ms+\Delta\log m .
+\]
+\bi{Holding $\lambda$ fixed requires varying $H$. Define}
+{保持 $\lambda$ 不变要求同时调节 $H$。定义}
+\[
+ \rho=z^{l_y-l_x}\frac{\Phi_{h_x}(z)}{\Phi_{h_y}(z)},\qquad
+ P(t)=\frac{\rho e^t}{1+\rho e^t}.
+\]
+\begin{corollary}\label{cor:crossover}
+\bi{Uniformly for $t$ in bounded real intervals,}
+{在任意有界实 $t$ 区间上一致地有}
+\begin{align}
+ \frac{T_x}{T_x+T_y}&=P(t)+O((1+\log m)/m),\notag\\
+ \frac1m\partial_s\log\LL&=P(t)-\tfrac12+O((1+\log m)/m),\label{eq:response}\\
+ \frac1{m^2}\partial_s^2\log\LL&=P(t)(1-P(t))+O((1+\log m)/m).\notag
+\end{align}
+\bi{In particular the first derivative in \eqref{eq:response} vanishes at a unique point near $t=-\log\rho$. In the complex $t$ plane the limiting zero locations of $\LL$ in bounded regions are}
+{特别地，\eqref{eq:response} 中的一阶导数在 $t=-\log\rho$ 附近恰有一个零点。在复 $t$ 平面的有界区域内，$\LL$ 的极限零点位置为}
+\[
+ t_k=-\log\rho+(2k+1)\pi\ii,\qquad k\in\Z .
+\]
+\bi{Write}
+{记}
+\[
+ D_i=\frac{\Th\Phi_{h_i}(z)}{\Phi_{h_i}(z)},\qquad
+ g_i=\frac{G_i|_{s=0}}{\Phi_{h_i}(z)},\qquad
+ \gamma=\frac{l_x+l_y-D_x-D_y}{2}.
+\]
+\bi{Each fixed $t_k$ attracts exactly one simple zero $t_{k,m}$, with}
+{每个固定的 $t_k$ 吸引恰一个简单零点 $t_{k,m}$，且}
+\begin{equation}\label{eq:shift}
+ t_{k,m}=t_k-\frac{\gamma(t_k-\Delta\log m)+g_x-g_y}{m}
+                  +O\left(\frac{1+\log^2 m}{m^2}\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+\bi{The exact ratio in \eqref{eq:R} is}
+{式 \eqref{eq:R} 给出的精确比值为}
+\begin{equation}\label{eq:ratio}
+ R_x/R_y=e^{ms}m^\Delta z_y^{l_y}z_x^{-l_x}.
+\end{equation}
+\bi{For bounded complex $t$ this ratio and its reciprocal are bounded. By Theorem~\ref{thm:main},}
+{对有界复 $t$，该比值及其倒数均有界。由定理 \ref{thm:main}，}
+\[
+ \frac{\LL}{R_y\Phi_{h_y}(z)}
+    =1+\rho e^t+O((1+\log m)/m).
+\]
+\bi{The same approximation holds for the corresponding sum from \eqref{eq:T}. This gives the first assertion. The error is holomorphic, so Cauchy's formula controls its derivatives on smaller compact sets. Now $\partial_t=m^{-1}\partial_s$, and $\partial_t\log R_y=-1/2+O(1/m)$ is constant. Taking logarithmic derivatives proves the two response formulas. The limiting second derivative is strictly positive on each bounded real interval. Rouché's theorem on disjoint small disks about the zeros and simplicity give one root $t_{k,m}=t_k+O((1+\log m)/m)$ per disk.}
+{由 \eqref{eq:T} 得到的对应和也有此近似，故第一项成立。误差全纯，由 Cauchy 公式可在较小紧集上控制其导数。现有 $\partial_t=m^{-1}\partial_s$，且 $\partial_t\log R_y=-1/2+O(1/m)$ 为常数。取对数导数得两条响应公式。极限二阶导数在各有界实区间上严格为正。在零点附近互不相交的小圆上应用 Rouché 定理，由单根性得每个圆内恰有一根 $t_{k,m}=t_k+O((1+\log m)/m)$。}
+
+\bi{To locate it more precisely, divide \eqref{eq:main} by $R_yF_y$, which leaves a remainder $O(m^{-2})$. Since $z_x=ze^{-s/2}$ and $z_y=ze^{s/2}$, expanding \eqref{eq:ratio} and $F_x/F_y$ at $s=0$ after extracting $e^t$ gives}
+{为进一步定位，用 $R_yF_y$ 除 \eqref{eq:main}，余项为 $O(m^{-2})$。因 $z_x=ze^{-s/2}$、$z_y=ze^{s/2}$，提出 $e^t$ 后将 \eqref{eq:ratio} 和 $F_x/F_y$ 在 $s=0$ 处展开，得到}
+\[
+ \frac{\LL}{R_yF_y}
+ =1+\rho e^t\left(1+\gamma s+\frac{g_x-g_y}{m}\right)
+       +O\left(|s|^2+\frac1{m^2}\right).
+\]
+\bi{Evaluate at the root, using $\rho e^{t_k}=-1$ and $s=(t_{k,m}-\Delta\log m)/m$. The preliminary bound on $t_{k,m}-t_k$ controls the quadratic terms and yields \eqref{eq:shift}.}
+{在根处代入 $\rho e^{t_k}=-1$ 和 $s=(t_{k,m}-\Delta\log m)/m$。由 $t_{k,m}-t_k$ 的初步估计控制二次项，即得 \eqref{eq:shift}。}
+\end{proof}
+
+\bi{The response is obtainable from mean bond energies and magnetizations on the same finite graphs. In fact each $\partial_s P_{\cB}$ in $\partial_s\LL$ equals}
+{响应可由同一组有限图上的平均键能和磁化求得。事实上，$\partial_s\LL$ 中的每一项 $\partial_s P_{\cB}$ 为}
+\[
+ \sum_{i=x,y}K'_i
+ \big\{\langle\sigma_0\sigma_{e_i}\rangle_{\cB}
+                  -2\langle\sigma_0\rangle_{\cB}\big\},
+ \qquad K'_x=-\frac{u_x}{8(1+u_x)},\quad
+ K'_y=\frac{u_y}{8(1+u_y)} .
+\]
+\bi{This follows from $H'=-2(K'_x+K'_y)$. Thus the relative share of a planar cumulant can be inferred to leading order from finite-volume data. For example $A=1,B=C=D=0$ gives $\Delta=1$ and a shift $-(\log m)/m$ in $s$. The signal itself is extremely small by \eqref{eq:R}. Neither a thermodynamic singularity nor a stable numerical subtraction of nearly equal pressures is asserted.}
+{这里用到 $H'=-2(K'_x+K'_y)$。因此可由有限体数据推断平面累积量的相对份额的首项。例如 $A=1,B=C=D=0$ 给出 $\Delta=1$，在 $s$ 中产生 $-(\log m)/m$ 的偏移。由 \eqref{eq:R}，信号本身极小。这里没有推出热力学奇性，也不保证相近压强的数值相减稳定。}
+
+\subsection{\bi{Two orthogonal period pairs}{两组正交周期}}
+\bi{Let $u_x=u_y=u$, $z=uZ$, $w=\lambda u$, and fix any integer $h\ge1$. Compare}
+{令 $u_x=u_y=u$、$z=uZ$、$w=\lambda u$，固定任意整数 $h\ge1$。比较}
+\[
+ \begin{array}{c|cc}
+ &U&V\\ \hline
+ \square &(m,m+h)&(m+h,-m)\\
+ \mathrm{rect}&(m,m)&(m+h,-m-h)
+ \end{array}
+\]
+\bi{and denote their projections by $\LL_\square,\LL_{\mathrm{rect}}$. Both lattices have orthogonal generators. Their indices differ by $h^2$.}
+{记对应投影为 $\LL_\square,\LL_{\mathrm{rect}}$。两格的生成元均正交，指数相差 $h^2$。}
+\begin{corollary}\label{cor:square}
+\bi{For bounded complex $z$, with $R=\lambda^{-1}m^h w^{3m+2h}$,}
+{对有界复 $z$，记 $R=\lambda^{-1}m^h w^{3m+2h}$，有}
+\begin{align}
+ \frac{\LL_\square}{2R}
+ &=\Phi_h(z)+\frac1m
+   \left[(1+h)\Th+\frac{h(h+1)}2+(9-6/u)z\right]\Phi_h(z)
+      +O(m^{-2}),\label{eq:square}\\
+ \frac{\LL_{\mathrm{rect}}}{\LL_\square}
+ &=1+\frac{h^2}m+O(m^{-2}) \quad\text{\bi{where $\Phi_h(z)\ne0$}{在 $\Phi_h(z)\ne0$ 处}} .
+\end{align}
+\bi{The ratio estimate is uniform on compact sets avoiding the zeros. For either normalized projection the zero near each fixed negative real zero $\zeta$ of $\Phi_h$ is simple, real and equal to $\zeta(1-(1+h)/m)+O(m^{-2})$.}
+{比值估计在避开零点的紧集上一致。两个归一化投影在 $\Phi_h$ 的每个固定负实零点 $\zeta$ 附近均有一个实单根，位置为 $\zeta(1-(1+h)/m)+O(m^{-2})$。}
+\end{corollary}
+\begin{proof}
+\bi{For both orientations $h_i=s_j=h$ and $R_i=R$. For the square $d_i=0$, whereas for the rectangle $d_i=h$. Thus \eqref{eq:G} for the rectangle gains $h^2\Phi_h$. By \eqref{eq:main}, both projections divided by $2R$ extend holomorphically across $z=0$. Each nonzero root of $\Phi_h$ is simple by the equation $z\Phi_h''+(h+1)\Phi_h'=\Phi_h$. Use Rouché's theorem and conjugation as above. At the root only the derivative term survives in the correction, giving the stated displacement.}
+{两个方向均有 $h_i=s_j=h$、$R_i=R$。正方格取 $d_i=0$，长方格取 $d_i=h$。因此长方格的 \eqref{eq:G} 增加 $h^2\Phi_h$。由 \eqref{eq:main}，两个投影除以 $2R$ 后均在 $z=0$ 处可解析延拓。方程 $z\Phi_h''+(h+1)\Phi_h'=\Phi_h$ 保证每个非零根都简单。如前用 Rouché 定理和共轭对称性。在该根处首修正只留下导数项，即得所述位移。}
+\end{proof}
+
+
+\section{\bi{Connected supports and winding}{连通支撑与绕行}}
+\bi{We now prove Theorem~\ref{thm:main}. In a box with plus exterior, or on a torus, divide out the all-plus weight. The resulting polynomial is}
+{以下证明定理 \ref{thm:main}。在外部取正的方盒或环面上除去全正权，得到多项式}
+\begin{equation}\label{eq:gas}
+ \Xi=\sum_{S\subseteq V_{\rm graph}}\prod_{v\in S}\lambda_v
+              \prod_{e\subset S}(1+u_e).
+\end{equation}
+\bi{Here $S$ is the set of negative spins. At the physical values $\lambda_v=\lambda$, $u_e=u_i$ in direction $i$, the equality follows by counting boundary bonds. In the plane apply $\lambda_v\partial_{\lambda_v}$ at the three marks to $\log\Xi$. The result equals $-T_i/8$ in the limit, because each spin equals one minus twice the occupation.}
+{其中 $S$ 为负自旋集。取物理值 $\lambda_v=\lambda$ 以及 $i$ 方向的 $u_e=u_i$，由边界键计数得等式。平面上在三个标记点对 $\log\Xi$ 施加 $\lambda_v\partial_{\lambda_v}$。每个自旋等于一减去占据数的两倍，故极限为 $-T_i/8$。}
+
+\subsection{\bi{A uniform estimate for repetitions}{重复占据的一致估计}}
+\bi{We give the estimate of \cite[Section 3]{Bessel} in the form needed here. On each cover give all lifts of a site or edge the same variable as on the base graph. Consider a fixed site monomial of $\log\Xi$ with multiplicities $n_v$ and support $S$, and a fixed set $F$ of edges whose variables occur to positive power, all other edge variables absent. Sum over positive edge powers at the given $u_i$. Write $n=\sum n_v$, $r=n-|S|$. Divide by the number of sheets on each cover, leaving the base volume divisor for later. In the plane include the three marking factors $n_v$.}
+{这里给出 \cite[第 3 节]{Bessel} 的估计在本文所需的形式。对每个覆盖，顶点或边的所有提升与底图共用同一个变量。固定 $\log\Xi$ 中一个顶点单项式，其重数为 $n_v$、支撑为 $S$。再固定以正次数出现的边集 $F$，其余边变量不出现。按所给 $u_i$ 对各正边次数求和。写 $n=\sum n_v$、$r=n-|S|$。每个覆盖上除以层数，底图体积留至计数时再除。平面上包括三个标记因子 $n_v$。}
+
+\begin{lemma}\label{lem:reps}
+\bi{Only connected $(S,F)$ contribute. For \eqref{eq:L} their cycle displacements must span $\cA/2\cA$. For $r=0$, after these tests and inclusion of the marks where required, the weight in the plane or the projection is exactly $\prod_{e\in F}u_e$. For general $r$ the absolute value is at most}
+{只有连通的 $(S,F)$ 有贡献。对 \eqref{eq:L}，其回路位移必须张成 $\cA/2\cA$。当 $r=0$ 时，通过这些检验并在需要时包含标记后，平面或投影中的权恰为 $\prod_{e\in F}u_e$。一般 $r$ 时其绝对值至多为}
+\[
+ C^{r+1}\prod_{e\in F}|u_e| .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Setting the other variables to zero gives factorization over components. In the connected case label the sheets along a spanning tree so that the tree edges preserve labels. The remaining edges change labels by their cycle displacements modulo the periods of the cover. For zero binary image, all covers split. For a one-dimensional image one double cover splits, the other two restrict to isomorphic connected double covers, and the four-sheeted cover consists of two copies of the latter. In either case the normalized logarithms cancel. For $r=0$, connectivity requires all prescribed edges and sites to be chosen in one factor of the logarithmic expansion. A nonzero image on a cover prevents a consistent choice of lifts. A spanning binary image thus leaves just the base term.}
+{将其余变量取零后各分量因式分解。连通时，沿一棵生成树给各层编号，使树边保持编号。其余边按回路位移模覆盖周期改变编号。若模二像为零，各覆盖均分裂。若像为一维，则一个二重覆盖分裂，另两个限制成同构的连通二重覆盖，四重覆盖分成后者的两份。两种情形下归一化对数均抵消。若 $r=0$，连通性要求所有指定边和点出现在对数展开的同一因子中。回路在某覆盖中有非零像就不能一致选取提升。因此模二像满秩时只余底图项。}
+
+\bi{For $r>0$ remove the set $D$ of repeated sites. It has size at most $r$ and total multiplicity at most $2r$. The rest consists of at most $4r$ components, each touching $D$. All edges incident to a nonrepeated site occur just once. Each component together with those incident edges must be selected in a single factor of the logarithmic expansion. There are at most four possible lifts per component, since one lift determines the rest. Extract the corresponding edge weights. For fixed lifts each component $a$ requires a nonempty set $D_a$ of lifted vertices of $D$. Replace it by a variable $t_a$.}
+{若 $r>0$，删去重复点集 $D$。它至多有 $r$ 个点，总重数至多为 $2r$。其余至多为 $4r$ 个分量，每个都接触 $D$。每条关联到非重复点的边恰出现一次。每个分量连同这些关联边必须在对数展开的同一个因子中选取。一个提升决定其余提升，因此每个分量至多有四种提升。提出相应边权。固定各提升后，分量 $a$ 要求出现 $D$ 的一个非空提升点集 $D_a$。以变量 $t_a$ 替代该分量。}
+
+\bi{On lifts of $D$ use \eqref{eq:gas} with only its prescribed internal edges and extra factors $1+t_a\prod_{v\in D_a}\eta_v$, where $\eta_v$ denotes occupation at a lifted vertex. Take the coefficient of all $t_a$ once and the prescribed repeated activities in the logarithm. This replacement is exact by expansion in powers of $\Xi-1$: selecting $t_a$ reconstructs the component, and the empty set cannot select it. Impose positive powers of the internal edges by inclusion-exclusion between their assigned values and zero. There are at most $2r$ such base edges.}
+{在 $D$ 的提升点上用 \eqref{eq:gas}，只保留指定内边，另加因子 $1+t_a\prod_{v\in D_a}\eta_v$，其中 $\eta_v$ 为提升点的占据数。取对数中每个 $t_a$ 恰一次、重复点活度取指定次数的系数。按 $\Xi-1$ 的幂展开可知替代精确，因为选择 $t_a$ 即可还原该分量，而空集不能选它。内边正次数通过在给定值和零之间容斥来限定。这样的底图内边至多有 $2r$ 条。}
+
+\bi{For clarity, the required analytic bound applies to factors $1+c\prod_{v\in E}\eta_v$ with $|c|\le C_0$, $1+c\ne0$, and at most four factors incident to each lifted vertex. The incidence bound holds because each required component uses at least one distinct incident edge. At $|\lambda_v|\le\delta=\tfrac14(1+C_0)^{-4}$ every partition sum is nonzero and each normalized occupation has modulus at most $1/3$. Induct on the number of sites. Conditioning a site vacant deletes its incident factors. Conditioning it occupied inserts their shortened versions one at a time. Each insertion changes the partition sum by a factor of modulus at most $1+C_0$, since a product moment has modulus at most one by successive conditioning on the smaller system. Empty factors are nonzero constants, and a zero activity gives zero moments involving that site. The occupied to vacant weight ratio is at most $1/4$ in modulus. This proves the induction and bounds the analytic logarithm by a constant times the site count, by deleting sites successively.}
+{具体说，所需解析界适用于因子 $1+c\prod_{v\in E}\eta_v$，其中 $|c|\le C_0$、$1+c\ne0$，每个提升点至多关联四个因子。此处关联数界成立，因为每个要求该点的分量至少使用一条不同的关联边。当 $|\lambda_v|\le\delta=\tfrac14(1+C_0)^{-4}$ 时，配分和非零，各归一化占据数的模至多为 $1/3$。对点数归纳。固定某点为空会删除其关联因子。固定其被占据则逐个插入缩短后的因子。每次插入使配分和乘以模至多为 $1+C_0$ 的因子，因为由较小系统中的逐点条件化可知乘积矩的模至多为一。空因子是非零常数，活度为零时含该点的矩为零。因此占据与空置的权之比的模至多为 $1/4$。这完成归纳，依次删点还给出解析对数的模至多为点数的常数倍。}
+
+\bi{Use $|t_a|\le1/2$ and apply Cauchy estimates. There are at most $4r$ remaining lifted vertices. The cost is at most $Cr\delta^{-2r}2^{4r}$. Lifts, inclusion-exclusion, restoring the internal edge factors bounded away from zero, and the three possible marking factors cost at most another $C^{r+1}$.}
+{取 $|t_a|\le1/2$ 并用 Cauchy 估计。余下的提升点至多有 $4r$ 个，代价不超过 $Cr\delta^{-2r}2^{4r}$。提升、容斥、恢复模有正下界的内边因子以及可能的三个标记因子再花费至多 $C^{r+1}$。}
+\end{proof}
+
+\bi{Applied to the original graph, the same estimate on the logarithm bounds the order-$n$ coefficients of pressure per site by $C^{n+1}$. For cumulants, bound one occupation and use two additional Cauchy estimates on smaller disks. Finite coefficients stabilize in the plane because every contributing connected support contains the marks and has diameter at most $n-1$. Thus we have a uniform analytic expansion and may use the plane series.}
+{对原图应用相同对数估计，每点压强的 $n$ 阶系数至多为 $C^{n+1}$。对累积量，先界定一个占据数，再在较小盘上用两次 Cauchy 估计。平面上每个有贡献的连通支撑含标记且直径至多为 $n-1$，故有限阶系数稳定。这样得到一致解析展开，可使用平面级数。}
+
+\subsection{\bi{Classifying the shortest supports}{最短支撑的分类}}
+\bi{It suffices to treat $n\le(3+\eps)m$ for a sufficiently small absolute $\eps>0$. The total tail beyond this is bounded by $C(C|\lambda|)^{(3+\eps)m}$ in the original quantities. After division by any of the indicated leading monomials, this is $O(e^{-c m\log m})$ for bounded $Z$, since their degrees differ from $3m$ by bounded amounts and $u_i$ stay bounded away from zero.}
+{只须处理 $n\le(3+\eps)m$，其中 $\eps>0$ 是充分小的绝对常数。原始量在该阶以上的总尾部至多为 $C(C|\lambda|)^{(3+\eps)m}$。除以任一个相应首单项式后，对有界 $Z$，这为 $O(e^{-c m\log m})$，因为其次数与 $3m$ 只差有界量，且各 $u_i$ 的模与零隔开。}
+
+\bi{In the plane prune a spanning tree down to the three marks. It has three arms from a branch point, possibly with one of zero length. On the torus keep a spanning tree and two extra edges whose fundamental cycles are independent modulo $2\cA$. Prune leaves. The remaining graph has two independent cycles and at most $n+1$ edges. It is either two cycles meeting at a vertex or joined by a path, or three internally disjoint paths joining the same two endpoints. In the first two cases the two cycles are independent, so each has length at least $2m-O(1)$. Indeed a period of bounded multiple of $m$ in length has bounded integer coefficients in $U,V$, and the shortest nonzero limit after division by $m$ has lattice length two. The first two cases are excluded.}
+{平面上将一棵生成树剪到只连接三个标记点，得到从分支点伸出的三条臂，允许一条为零长。环面上保留生成树及两条额外边，使其基本回路模 $2\cA$ 独立，再剪叶。余图有两个独立回路，边数至多为 $n+1$。其形状或为两环相交于一点或以一路连接，或为三条内部不交路径共用两端。前两种情形中两个回路独立，故各长至少 $2m-O(1)$。这是因为长度为 $m$ 的有界倍数的周期在 $U,V$ 下的整数系数有界，除以 $m$ 后最短非零极限的格距离为二。由此排除前两种情形。}
+
+\bi{Mark one of the two trivalent ends. Lift the three paths from the other end to three copies of the marked end. Their displacements relative to one of the copies are independent periods. The sum of the two coordinate spans of this triangle is a lower bound on the total length, by minimizing distance to a common point separately in each coordinate. After division by $m$ the limiting periods are the integer pairs of equal parity. Their coefficients range over a fixed finite set, so for all large $m$ the sum of the limiting spans is at most three.}
+{标记两个三度端点之一。从另一端提升三条路，到达标记端的三个提升。相对于其中一个副本的位移为独立周期。两个坐标跨度之和是总长下界，这是因为到公共点的距离和在每个坐标可单独极小化。除以 $m$ 后，极限周期为两坐标同奇偶的整数对。系数只取固定有限个值，故对一切充分大的 $m$，极限跨度之和至多为三。}
+
+\bi{Both spans must be positive. A unit square contains only two points of a fixed parity class. In a $1$ by $2$ rectangle, the three points must be the ends of one long side and the midpoint of the other. The same holds with the axes exchanged. Consequently up to translation the four exact triples are $\{0,U,V\}$, $\{0,U,-V\}$ and their inversions through zero. Each generates $\cA$. This enumeration uses parity only in the limiting lattice, not in the perturbed integer coordinates.}
+{两个跨度必须均为正。单位方格只含两个指定奇偶类的点。在 $1$ 乘 $2$ 矩形内，三点必须是同一长边两端及另一长边中点。交换方向同理。因此模平移恰有四个实际三元组，即 $\{0,U,V\}$、$\{0,U,-V\}$ 及它们关于原点的反演。每组都生成 $\cA$。此次枚举只在极限格中使用奇偶性，并未限制扰动后整数坐标的奇偶。}
+
+\bi{For each measured orientation the two inversions have the same weight. Count marked graphs by fixing the marked site, hence per base site. For an exact three-path graph divide by two to forget the marked end. This cancels the factor from inversion. The lifted triple is unambiguously normalized by the lone vertex in the short-axis projection of the limiting triangle. No symmetry factor from permuting the arms remains. In upper bounds below any excess counting of candidate subgraphs is harmless.}
+{对每个方向，两种反演的权相同。固定标记点计数即按底图每点计数。对恰由三条路径组成的图，去掉端点标记须除以二，这与反演因子抵消。极限三角形在短轴投影中单独出现的顶点唯一确定提升的平移归一化。无需再按臂的排列调整。下文作上界时允许多计候选子图。}
+
+
+\section{\bi{Counting the two orders}{前两阶的计数}}
+\bi{Fix an orientation and suppress its subscript. Write $h=h_i$, $b=b_i$, $d=d_i$. Let $F_0$ be a three-arm graph obtained above. Its total length is $L+h+M+N+k$ with $k\ge0$. Its number of vertices is one more than its length on the plane, one less on the torus. Put $p=|S|-|V(F_0)|$. The excess order in $\lambda$ beyond the leading term is $k+p+r$.}
+{固定一个方向，省去相应下标。记 $h=h_i$、$b=b_i$、$d=d_i$。令 $F_0$ 为上面得到的一幅三臂图，总长为 $L+h+M+N+k$，其中 $k\ge0$。在平面上点数比总长多一，在环面上少一。令 $p=|S|-|V(F_0)|$。相对首项多出的 $\lambda$ 次数为 $k+p+r$。}
+
+\subsection{\bi{The geometry of the arms}{三条臂的几何}}
+\bi{Write the common start as $(L-t,c)$. Minimizing each coordinate sum gives the median $(L,0)$. Moving away from the median costs at least the coordinate displacement, so $|t|+|c|\le k$. With $2v$ the total excess over shortest lengths at that start,}
+{把公共起点写作 $(L-t,c)$。逐坐标取距离和的极小值得到中位点 $(L,0)$。离开中位点的代价至少为坐标位移，故 $|t|+|c|\le k$。令 $2v$ 为相对该起点处各最短长度之和多出的步数，则}
+\[
+ k=\delta_h(t)+|c|+2v,\qquad
+ \delta_h(t)=
+ \begin{cases}
+ t &t\ge0,\\
+ -t &-h\le t<0,\\
+ -3t-2h &t<-h .
+ \end{cases}
+\]
+\bi{Indeed the horizontal sum is $L-t+|t|+|t+h|$, and the vertical one is $M+N+|c|$. All arms have length $m+O(k+1)$, so none is trivial. Use left, up and down as the respective principal steps. The total number of exceptional steps is at most}
+{水平距离和为 $L-t+|t|+|t+h|$，竖向为 $M+N+|c|$。三条臂均长 $m+O(k+1)$，故没有零长臂。依次取向左、上、下为主步。非主步总数至多为}
+\[
+ |t|+|t+h|+|c|+2v\le 2k+h.
+\]
+\bi{Reaching $2k+h$ requires $t=k$, $c=v=0$. Reaching $2k+h-1$ requires $k\ge1$, $t=k-1$, $c=\pm1$, $v=0$. For $t<0$ or $v>0$ at least two steps are lost. The number of choices of start and arm lengths is at most $C^{k+1}$. For each choice, specify the exceptional positions and their steps. At most $D\le2k+h$ exceptions give at most $C^{k+1}m^D/D!$ words, by the binomial bound. Thus all classes below the top two total at most}
+{达到 $2k+h$ 要求 $t=k$、$c=v=0$。达到 $2k+h-1$ 要求 $k\ge1$、$t=k-1$、$c=\pm1$、$v=0$。若 $t<0$ 或 $v>0$，则至少损失两步。起点与各臂长度的选法至多 $C^{k+1}$ 种。固定这些选择，指定非主步位置及步向。用二项式界，非主步至多 $D\le2k+h$ 时有至多 $C^{k+1}m^D/D!$ 个词。因此前两类之外合计至多为}
+\begin{equation}\label{eq:error}
+ C^{k+1}m^{2k+h-2}/(k!)^2 .
+\end{equation}
+\bi{A negative cutoff denotes an empty class. All constants may depend on the four fixed shifts.}
+{负的步数上限表示空类。所有常数可依赖四个固定偏移。}
+
+\paragraph{\bi{Contacts after projection.}{投影后的接触。}}
+\bi{We need a bound on extra lattice edges between vertices of $F_0$. Each arm stays within $C(k+1)$ of its principal segment, and has only $O(k+1)$ vertices in excess of one per occupied principal level. On one arm, adjacent principal levels each visited once must be visited consecutively, by the nearest-neighbour property. Levels visited more than once contain altogether $O(k+1)$ vertices. Thus additional edges within one lift number $O(k+1)$.}
+{我们需要控制 $F_0$ 的顶点之间多出的晶格边。每条臂距主线段至多 $C(k+1)$，按占据的主坐标层每层只计一点后，多余点共 $O(k+1)$ 个。同一条臂上，若相邻两层都仅访问一次，由最近邻性必相继访问。重复访问的层总共只含 $O(k+1)$ 点。因此单个提升内部额外边数为 $O(k+1)$。}
+
+\bi{For contacts between arms or through a period, compare the lifted segments to}
+{对不同臂间或经周期产生的接触，把提升后的各段与以下线段比较}
+\[
+ [0,m]\times\{0\},\quad\{m\}\times[0,m],\quad
+ \{m\}\times[-m,0].
+\]
+\bi{Only bounded integer combinations of $U,V$ can be relevant, and their differences from the corresponding unshifted periods are bounded. In the unshifted configuration, translations by $(ma,mb')$ with $a\equiv b'\pmod 2$ intersect the three segments only at common endpoints, apart from identical segments. Indeed vertical lines at the same horizontal coordinate can translate vertically only by multiples of $2m$, and likewise for horizontal intervals. A perpendicular intersection requires both coordinates to be multiples of $m$. Disjoint segments are at least $m$ apart. Near incident segments, two points within $C(k+1)$ of each other lie within $C'(k+1)$ of the common end, since the angles are right or straight. Taking $\eps$ sufficiently small, all possible extra contacts are therefore confined to $O(k+1)$ end levels, containing $O(k+1)$ vertices. Bounded degree gives an $O(k+1)$ bound on all extra edges, independent of the lengths of periodic rows in the perturbed torus.}
+{可能相关的平移只用 $U,V$ 的有界整数线性组合，它们与未偏移周期之差有界。在未偏移构型中，按 $a\equiv b'\pmod 2$ 取平移 $(ma,mb')$，除完全相同的线段外，只会在共同端点相遇。事实上，同一横坐标上的竖线段只能竖直平移 $2m$ 的整数倍，水平线段同理。垂直相交要求两坐标均为 $m$ 的整数倍。不相交线段相距至少 $m$。对相接的线段，因夹角为直角或平角，两点若相距 $C(k+1)$ 以内，就在公共端点的 $C'(k+1)$ 范围内。取 $\eps$ 足够小，故可能的额外接触局限于 $O(k+1)$ 个端部层，含 $O(k+1)$ 个点。由有界度可知全部额外边为 $O(k+1)$ 条，与扰动后环面上周期行的长度无关。}
+
+\subsection{\bi{Completions and their cost}{补充顶点与重复的代价}}
+\bi{Complete a candidate $F_0$ to $(S,F)$ by querying neighbours in a fixed breadth-first order, never querying a site twice. There are at most $4|S|$ queries and exactly $p$ positive answers outside $F_0$. Padding by zeros gives at most $\binom{4|S|}p$ choices. Besides the extra edges above, at most $4p$ new edges are optional. Site multiplicities have $\binom{|S|+r-1}r$ choices. The powers of the two bond weights along the arms differ from their respective leading powers by $O(k+1)$, since only $O(k+1)$ steps are exceptional. Thus Lemma~\ref{lem:reps} gives, per orientation and after division by $R_i$ in \eqref{eq:T} or \eqref{eq:main}, an absolute bound for the sum at given $k,p,r$ of}
+{从候选 $F_0$ 出发，按固定广度优先顺序查询邻点，不重复问同一点，补成 $(S,F)$。至多有 $4|S|$ 次询问，图外恰有 $p$ 个肯定答案。补零可知选法至多为 $\binom{4|S|}p$。除前述额外边外，至多有 $4p$ 条新增边可选。点重数有 $\binom{|S|+r-1}r$ 种选择。因为只有 $O(k+1)$ 步非主步，沿臂的两种键权的幂与对应首项的幂只差 $O(k+1)$。因此按方向分开，在 \eqref{eq:T} 或 \eqref{eq:main} 中除以 $R_i$ 后，由引理 \ref{lem:reps} 得到给定 $k,p,r$ 的绝对和上界}
+\begin{equation}\label{eq:sum}
+ C^{k+p+r+1}\frac{m^{2k+h+p+r}}{(k!)^2p!\,r!}
+                 \frac{|\lambda|^{k+p+r}}{m^h}
+ \le \frac{C_1^{k+p+r+1}}{(k!)^2p!\,r!\,m^{p+r}} .
+\end{equation}
+\bi{For the pressure the number of choices of a translated starting site cancels the volume divisor. With $p+r\ge2$ the bound sums to $O(m^{-2})$. For $p+r=1$ we need only the top class. For $p=r=0$ the error in \eqref{eq:error} gives $O(m^{-2})$ after summation. We may assign any ambiguous support to one of its possible graphs for the bounds. The contributions retained below are identified without ambiguity.}
+{对压强，平移起点的选择数消去体积除数。$p+r\ge2$ 的总和为 $O(m^{-2})$。若 $p+r=1$ 则只须保留最高类。若 $p=r=0$，式 \eqref{eq:error} 的误差求和后为 $O(m^{-2})$。只为估计上界时，可将含糊的支撑分给其一种可能的图。下面实际保留的贡献都能无歧义地识别。}
+
+\subsection{\bi{The two largest classes}{计数最多的两类}}
+\bi{For $t=k$ the horizontal arm is straight. The vertical arms have $k$ and $k+h$ rightward insertions. The unrestricted count and the excess bond and activity factor are}
+{当 $t=k$ 时，水平臂笔直。两竖臂分别插入 $k$ 和 $k+h$ 个向右步。未限制时的计数与多出的键和活度因子为}
+\[
+ \binom{M+k}k\binom{N+k+h}{k+h},\qquad w_i^k .
+\]
+\bi{Each arm is monotone and has no internal extra adjacency. Near the branch the horizontal arm points left, the other two lie to its right and on opposite vertical sides. For a repeated vertex or an extra adjacency the latter arms must both use insertions within one level of the common end. Indeed if one goes straight for two levels, the other cannot meet it beyond the intended contact. On the torus the far ends must be checked too. Translate all three to the same lifted end. The reversed horizontal arm points right and the reversed vertical arms make only leftward insertions. The same test applies. By the preceding segment comparison there are no other contact regions. For $a'$ horizontal insertions among $M'$ principal steps the fraction using any specified level is $a'/(M'+a')$ by removing one insertion. Thus the fraction of exceptional pairs of arms is $O((k+h+1)^2/m^2)$. This suffices even allowing all extra edges by the exponential factor in \eqref{eq:sum}.}
+{每条臂单调，内部无额外相邻点。在分支点附近，水平臂向左，另两臂位于其右侧且分别向上和向下。若有重复顶点或额外相邻，后两臂都必须在距公共端点一层以内有插入。事实上若一臂直行两层，另一臂就不能在预定接触之外和它再相遇。环面上还须检查远端。把三端平移至同一提升后，反向水平臂向右，反向竖臂只作向左插入，可作同样检验。由前面的线段比较，没有其他接触区域。若在 $M'$ 个主步之间及两端插入 $a'$ 个水平步，则删除一个插入可知，使用任一指定层的比例为 $a'/(M'+a')$。因此异常臂对的比例为 $O((k+h+1)^2/m^2)$。即使允许全部额外边，\eqref{eq:sum} 中的指数因子也足以吸收。}
+
+\bi{For $t=k-1$, $c=\pm1$, the horizontal arm contains one vertical step. The unrestricted count per sign and the factor are}
+{当 $t=k-1$、$c=\pm1$ 时，水平臂含一个竖步。每种符号下未限制时的计数及因子为}
+\[
+ (L-k+2)
+ \binom{M-c+k-1}{k-1}\binom{N+c+k-1+h}{k-1+h},
+ \qquad w_i^{k-1}w_j .
+\]
+\bi{Exclude insertions within the first and last three principal levels on any arm, losing a fraction $O((k+h+1)/m)$. The rest have no contacts beyond the prescribed ones. Indeed the horizontal arm stays between heights $0$ and $c$ and to the left of the other arms at the start. At the common lifted end on the torus the reversed arm only extends to the right, while the two reversed arms are straight for three levels and then move vertically away. The excluded fraction contributes only $O(m^{-2})$ in total.}
+{排除任一臂在最初或最后三个主坐标层内的插入，损失比例为 $O((k+h+1)/m)$。其余不会出现预定以外的接触。事实上在起点处水平臂保持在 $0$ 与 $c$ 两高度之间，位于另两臂左侧。在环面公共提升端点处，反向水平臂只向右延伸，另两条反向臂先直行三层，再沿竖直方向远离。排除的部分合计只贡献 $O(m^{-2})$。}
+
+\bi{A simple three-arm graph on the plane has a unique branch point. On the torus it has exactly two trivalent ends and the marking convention above applies. Consequently for $p=r=0$ the normalized contributions through order $m^{-1}$ are}
+{平面简单三臂图有唯一的分支点。环面上恰有两个三度端点，可用前面的标记约定。因此 $p=r=0$ 时归一化贡献到 $m^{-1}$ 阶为}
+\begin{align}
+ &\sum_{k\ge0}\frac{z_i^k}{k!(k+h)!}
+ \left(1+\frac{k(k+h)+k+h(h+1)/2+bk+d(k+h)}m\right)\notag\\
+ &\hspace{30mm}+\frac{2z_j}m\Phi_h(z_i).\label{eq:word}
+\end{align}
+\bi{To justify the expansion use the product of the factors $1+(b+a)/m$, $1\le a\le k$, and the analogous factors for $d,k+h$. The absolute remainder after the linear term is bounded by $E^2 e^E$, where $E$ is the sum of the absolute increments, at most $C(k+1)^2/m$. For $k\le 2\eps m$ this is at most $C_2^{k+1}/m^2$. For the second class keeping only the constant term similarly costs $C_2^{k+1}/m$ inside the product. The factorials ensure summability and extending the displayed sums beyond the cutoff gives an exponentially small error.}
+{为说明展开，取因子 $1+(b+a)/m$（$1\le a\le k$）与对应于 $d,k+h$ 的因子之积。线性项后的绝对余项至多为 $E^2 e^E$，其中 $E$ 为增量绝对值之和，至多为 $C(k+1)^2/m$。对 $k\le 2\eps m$，故余项至多为 $C_2^{k+1}/m^2$。对第二类只取常数项，在乘积内部的误差同理为 $C_2^{k+1}/m$。阶乘保证可和，将上式延长到截断以外只产生指数小误差。}
+
+
+\begin{corollary}\label{cor:integer}
+\bi{For either orientation put $E=L+h+M+N$. Treating the activities and bond factors as independent variables, for all sufficiently large $m$ one has}
+{对任一方向取 $E=L+h+M+N$。将活度与键因子视为独立变量，对一切充分大的 $m$ 有}
+\[
+ [\lambda^{E-1}u_i^{L+h}u_j^{M+N}]\,\LL(\cA)
+  =[\lambda^{E+1}u_i^{L+h}u_j^{M+N}]\,(-T_i/8)
+  =\binom{N+h}{h}.
+\]
+\end{corollary}
+\begin{proof}
+\bi{On the torus the other orientation needs $2m+O(1)$ edges in direction $i$, too many for this coefficient. In the selected orientation the site degree forces $k=p=r=0$. At $k=0$ one of the two vertical arms has no insertions, so there are no exceptional pairs, even at the common lifted end. The first class count is exact.}
+{在环面上，另一方向需要 $2m+O(1)$ 条 $i$ 向边，超过了这里指定的次数。在所选方向，顶点次数迫使 $k=p=r=0$。当 $k=0$ 时两条竖臂之一没有插入，所以连公共提升端点处也没有异常臂对。第一类的计数恰好精确。}
+\end{proof}
+
+\subsection{\bi{One additional site or a repetition}{增加一点或重复一次}}
+\bi{Consider a simple graph of the first class without extra adjacency. For $p=1$ add one leaf. In directions $i$ and $j$ the numbers of outgoing edges are respectively}
+{考虑第一类没有额外相邻的简单图。若 $p=1$，增加一个叶点。方向 $i$ 和 $j$ 的外出边数分别为}
+\[
+ 2|V(F_0)|-2|E_i(F_0)|=4m+O(k+1),\qquad
+ 2|V(F_0)|-2|E_j(F_0)|=2m+O(k+1).
+\]
+\bi{Here $E_i$ denotes the edges in direction $i$. A single leaf costs $w_i$ or $w_j$ and can be removed uniquely, ignoring the three marked endpoints in the plane. For multiple attachments the added site has at least two neighbours on the graph. Only $O(k+1)$ sites are possible. Two neighbours on one monotone arm must be two steps apart and a second common neighbour requires a turn, with at most two turns per insertion. Neighbours on different arms or through a period are confined to the end regions by the segment argument above. Thus multiple attachments cost only $O(m^{-2})$ after summation.}
+{这里 $E_i$ 表示方向 $i$ 的边。一个叶点带来因子 $w_i$ 或 $w_j$，且可唯一删除，平面上删点时不计三个标记端点。若多次接入，新增点在图上至少有两个邻点。这样的位置只有 $O(k+1)$ 个。同一单调臂上的两个邻点必距两步，且另一公共邻点的存在要求路径拐弯，每个插入至多产生两次转弯。来自不同臂或经周期的邻点由前述线段论证限于端部区域。所以多次接入求和后只贡献 $O(m^{-2})$。}
+
+\bi{For $r=1$ duplicate a label at a vertex of degree $q$. To evaluate this term, use the ordered-list expansion of \eqref{eq:gas} with divisor $n!$ and pair interactions $-1$ at coincidence, $u_e$ for neighbours and zero otherwise. Summing over edge subsets recovers \eqref{eq:gas} because coincident labels cancel. Taking the logarithm leaves connected labeled graphs by decomposition into components. For the covers, fix the lift of one label and follow the displacements on a spanning tree. Other edges are consistent precisely when all cycle sums are periods of that cover. The lift count cancels the sheet divisor. A connected labeled graph contributes to \eqref{eq:L} exactly when its cycles span the binary plane, by counting the intermediate covers as in Lemma~\ref{lem:reps}.}
+{当 $r=1$ 时，在度为 $q$ 的顶点复制一个标号。为计算该项，将 \eqref{eq:gas} 展成除以 $n!$ 的有序表之和，在重合处取两体相互作用 $-1$，相邻处取 $u_e$，其余为零。对边子集求和即恢复 \eqref{eq:gas}，因为重合的标号相消。按分量分解可知取对数只保留连通标号图。对覆盖，固定一个标号的提升并沿生成树追踪位移。其他边相容当且仅当回路位移全是该覆盖的周期。提升数消去层数除数。如引理 \ref{lem:reps} 中计算中间覆盖数，连通标号图对 \eqref{eq:L} 有贡献当且仅当回路张成模二平面。}
+
+\bi{If an incident edge is used by both copies, the copies are already joined by a zero-displacement path. Including or omitting the coincidence edge leaves connectivity and the period image unchanged, so the two terms cancel. Otherwise each incident edge chooses one of the two copies. The coincidence edge is now required. Without it the planar graph lacks enough edges for connectivity, and on the torus even a connected graph would have only one independent cycle. With it, contraction restores the original graph and the same winding image. There are $2^q$ choices and a divisor $2!$ for the repeated site. The relative factor is $-2^{q-1}\lambda$, doubled for a planar mark. Since $3m+O(k+1)$ vertices have degree two and only boundedly many are marks or have other degrees, the summed factor is $-6m\lambda+O((k+1)|\lambda|)$.}
+{若某条关联边同时使用了两个副本，则两副本已由零位移路径相连。是否加入重合边不改变连通性及周期像，两项遂抵消。否则每条关联边选择其中一个副本。此时重合边必须出现。若不加入，平面图的边数不足以连通，环面上即使连通也只余一个独立回路。加入后缩并该边，恢复原图及相同绕行像。共有 $2^q$ 种选择，重复点带来除数 $2!$。相对因子为 $-2^{q-1}\lambda$，若为平面标记点再加倍。因有 $3m+O(k+1)$ 个二度点，标记点和其他度数的点只有有界多个，合计因子为 $-6m\lambda+O((k+1)|\lambda|)$。}
+
+\begin{proof}[\bi{Completion of Theorem~\ref{thm:main}}{定理 \ref{thm:main} 证明的完成}]
+\bi{The last two operations add}
+{最后两种操作增加}
+\[
+ \frac{4z_i+2z_j-6Z}m\Phi_h(z_i)+O(m^{-2}).
+\]
+\bi{In \eqref{eq:word} the term $k(k+h)$ sums to $z_i\Phi_h(z_i)$. Combining terms gives exactly \eqref{eq:G}. The three-arm weight on the plane, before normalization, has two more powers of $\lambda$ than the corresponding graph on the torus. The spin conversion contributes $-8$. This proves both expansions with the errors already bounded in \eqref{eq:sum}.}
+{式 \eqref{eq:word} 中 $k(k+h)$ 项求和得到 $z_i\Phi_h(z_i)$。合并各项恰得 \eqref{eq:G}。归一化前平面三臂图的权比环面对应图多两个 $\lambda$ 因子，转为自旋还给出 $-8$。结合 \eqref{eq:sum} 中的误差估计即得两个展开。}
+\end{proof}
+
+\input{contributions}
+\begin{thebibliography}{9}
+\bibitem{BC}
+G. Bhanot, M. Creutz, I. Horvath, J. Lacki and J. Weckel,
+Series expansions without diagrams,
+\href{https://arxiv.org/abs/hep-lat/9303002}{arXiv:hep-lat/9303002}.
+\bibitem{DF}
+J. Dousse and V. Féray, Weighted dependency graphs and the Ising model,
+Ann. Inst. Henri Poincaré D 6 (2019), 533--571.
+\href{https://arxiv.org/abs/1610.05082}{arXiv:1610.05082}.
+\bibitem{HH}
+H. Hobrecht and A. Hucht, Anisotropic scaling of the two-dimensional Ising model I: the torus,
+\href{https://arxiv.org/abs/1803.10155}{arXiv:1803.10155}.
+\bibitem{Bessel}
+A Bessel limit for three spins and winding corrections in a strong field.
+\href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/bessel}{Ising-in-a-field, manuscript 24}.
+\end{thebibliography}
+\end{document}

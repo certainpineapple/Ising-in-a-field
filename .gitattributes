@@ -2,3 +2,5 @@
 *.pdf binary
 *.png binary
 *.gz binary
+# Preserve the byte stream listed in checks/hankel/hashes.txt.
+checks/hankel/data/family_numerators.json -text whitespace=cr-at-eol

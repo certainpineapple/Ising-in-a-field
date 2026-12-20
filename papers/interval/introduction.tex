@@ -1,0 +1,38 @@
+\section{\bi{Question and main result}{问题与主要结果}}
+\bi{A convergent representation of the pressure at every real field gives access to a phase transition only through a limit. How can one tell, at a given order, how far the system is from that limit? We address this question with the full temperature dependence of a single coefficient. A value of that coefficient at just one temperature would supply much less information.}
+{知道压强在每个实外场的收敛表示之后，仍要通过极限才能看到相变。在给定阶数下，如何判断距这一极限还有多远？我们使用一个系数随温度变化的完整函数。在某个温度上单独测量这个系数，所含的信息要少得多。}
+
+\bi{Use periodic boxes with spins $\sigma_i=\pm1$ on $\Z^d$ and weight $\exp(K\sum_{ij}\sigma_i\sigma_j+h\sum_i\sigma_i)$, counting each nearest-neighbor edge once. Both parameters are dimensionless. Let $p$ be the thermodynamic limit of the log partition function per site, $M=\partial_h p$ at $h>0$, $\M(K)=\partial_h^+p(K,0)$, $\jc=\inf\{K:\M(K)>0\}$. With $y=e^{-4K}$, $u=\tanh h$ and $x=1-u^2$, write}
+{取 $\Z^d$ 周期盒上的自旋 $\sigma_i=\pm1$，权重为 $\exp(K\sum_{ij}\sigma_i\sigma_j+h\sum_i\sigma_i)$，每条最近邻边计一次。两个参数都无量纲。令 $p$ 为每格点对数配分函数的热力学极限，$h>0$ 时记 $M=\partial_hp$，另记 $\M(K)=\partial_h^+p(K,0)$，$\jc=\inf\{K:\M(K)>0\}$。取 $y=e^{-4K}$、$u=\tanh h$ 和 $x=1-u^2$，写成}
+\begin{equation}\label{eq:row}
+ M(K,h)=u\sum_{n\ge0}b_n\ell_n(K)x^n,\qquad
+ b_n=4^{-n}\binom{2n}{n},\qquad a_n(y)=b_n\ell_n(K).
+\end{equation}
+\bi{The expansion comes from the Lee--Yang moment representation \cite{LY}. We follow Moussa \cite[pp.~315--316 and Ref.~7]{Mou} for its connection with the earlier work of Bessis, Drouffe and Moussa \cite{BDM}. For even coordination number, the divisibility formula is \cite[p.~316, eq.~(43)]{Mou}, with moments $a_n/2$ in our notation. The procedure in \cite[Theorems 8.1 and 8.2]{Li} gives bounds from one side in $d=3$. We use the positive coefficient comparison in \cite{previous}, recalled below, to work with the normalized row $\ell_n$. The central issue is a bound on $\ell_N$ from above in terms of zero-field quantities.}
+{这一展开来自 Lee--Yang 零点的矩表示 \cite{LY}。关于它与 Bessis、Drouffe 和 Moussa 早期工作 \cite{BDM} 的联系，我们依据 Moussa \cite[原刊第 315--316 页及参考文献 7]{Mou} 的叙述。偶配位数下的整除性见该文 \cite[第 316 页，式 (43)]{Mou}，其中的矩对应这里的 $a_n/2$。文献 \cite[定理 8.1、8.2]{Li} 在三维给出单侧界。我们利用文献 \cite{previous} 的逐项正性，转向归一化系数 $\ell_n$，下文会复述所需证明。关键问题是怎样用零场量给 $\ell_N$ 一个上界。}
+
+\bi{Our sharper interval is Theorem~\ref{th:fast}. It takes a root at a threshold of order $N^{-1/5}$ in three dimensions, $(1+\log N)^{2/3}N^{-1/3}$ in four, and $N^{-1/3}$ above four. The critical magnetic input in three dimensions is already implicit in the stronger scaling results of Li, Mei and Xia \cite[(3.8)]{LMX}, based on Huang \cite{Huang}. We keep constants throughout and extend the calculation to higher dimensions. First we give a second route which also controls the magnetization away from criticality, Corollary~\ref{cor:global}.}
+{更窄的区间见定理 \ref{th:fast}。它用到的求根阈值在三维为 $N^{-1/5}$ 阶，四维为 $(1+\log N)^{2/3}N^{-1/3}$ 阶，四维以上为 $N^{-1/3}$ 阶。三维所需的临界磁化估计已蕴含在 Li、Mei、Xia \cite[式 (3.8)]{LMX} 基于 Huang \cite{Huang} 得到的更强标度结果中。我们保留具体常数并把计算推广到高维。先介绍另一条还能控制非临界磁化的路线，见推论 \ref{cor:global}。}
+\begin{theorem}\label{th:int}
+\bi{For $d\ge3$ and $N\ge1$ set}{对 $d\ge3$、$N\ge1$，置}
+\begin{align*}
+ a&=1/(4d),\quad C_d=1+d/(d-2),\quad B_d=256d^2,\quad A_d=4d^{d-1}C_d,\\
+ D_d&=16d^3\,3^{d-1}14^d(C_d/a)B_d,\qquad
+ s=\lfloor N^{1/(8d^2+d-6)}\rfloor,\\
+ \delta&=s^{2-d},\qquad
+ \varepsilon=8\big(A_d+2d D_d+9\cdot5^{2d}\big)\delta .
+\end{align*}
+\bi{If $\varepsilon<1$, clip the unique positive solution of $\ell_N(K)^2=\varepsilon$ to $[a,1]$ and call it $t$. Then}
+{若 $\varepsilon<1$，将 $\ell_N(K)^2=\varepsilon$ 的唯一正根截入 $[a,1]$，记为 $t$。则}
+\begin{equation}\label{eq:int}
+ \boxed{\ \max\{a,t\sqrt{1-\varepsilon}\}\le\jc\le\min\{1,t+\delta\}\ } .
+\end{equation}
+\bi{Use $[a,1]$ if $\varepsilon\ge1$. The resulting width is $O_d(N^{-(d-2)/(8d^2+d-6)})$.}
+{若 $\varepsilon\ge1$，就用 $[a,1]$。这样得到的区间宽度为 $O_d(N^{-(d-2)/(8d^2+d-6)})$。}
+\end{theorem}
+
+\bi{The threshold is rational. Its root in $y$ is algebraic and transforming back takes a logarithm. Reciprocal endpoints in reverse order bound $k_{\rm B}T_c/J$. For $d=3$ the exponent is $1/69$. The constants make the interval ineffective at small orders. To separate that issue from the question of principle, Section~\ref{sec:one} compares other bounds at accessible orders.}
+{阈值为有理数，变量 $y$ 的根是代数数，回到逆温只需取对数。将端点取倒数并交换次序便得到 $k_{\rm B}T_c/J$ 的界。三维指数为 $1/69$。常数过大使它在低阶时无法改善初始区间。为单独考察实际数值，第 \ref{sec:one} 节对其他界作低阶比较。}
+
+\bi{Pei \cite[Theorem 1.1 and Corollary 1.3]{Pei} gives polynomial decay of the probability of reaching distance $R$ in the critical free random-cluster model and of the critical magnetization in a field. That field bound already implies a power rate for certain single-row estimates with unspecified constants. We exhibit all constants, simplify the estimate for a free connection and give a comparison also valid above $\jc$. We use no assumption about critical exponents.}
+{Pei \cite[定理 1.1 和推论 1.3]{Pei} 给出了临界自由随机簇模型中连至距离 $R$ 的概率和临界磁化随外场减小的幂次上界。后者已经蕴含某些单行估计的幂次速度，常数尚需另定。下文写出全部常数，简化自由连通概率的估计，另给出在 $\jc$ 上方仍适用的比较。无需假设临界指数存在。}

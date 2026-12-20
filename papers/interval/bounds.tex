@@ -1,0 +1,54 @@
+\section{\bi{Closing the interval}{封闭临界区间}}
+\bi{The following estimate explains where the opposite endpoint comes from. For any $N\ge1$,}
+{下面的估计说明另一个方向的端点来自何处。对任意 $N\ge1$，}
+\begin{equation}\label{eq:lowermean}
+ \ell_N(K)\le 2 M(K,N^{-1/2}).
+\end{equation}
+\bi{Indeed $B_N=\sum_{j=0}^N b_j=(2N+1)b_N>\sqrt{N+1}$, by $B_N/B_{N-1}=1+1/(2N)$. Since $b_{j+N+1}\le b_j$, the tail weight $u\sum_{j>N}b_jx^j$ is at most $x^{N+1}$. At $h=N^{-1/2}$ this is at most $(1+1/N)^{-(N+1)}<1/2$ by $\cosh^2 h\ge1+h^2$. At least half of the weight in \eqref{eq:row} falls on $\ell_j\ge\ell_N$.}
+{事实上，$B_N=\sum_{j=0}^N b_j=(2N+1)b_N>\sqrt{N+1}$，由 $B_N/B_{N-1}=1+1/(2N)$ 即得。因 $b_{j+N+1}\le b_j$，尾部权重 $u\sum_{j>N}b_jx^j$ 至多为 $x^{N+1}$。在 $h=N^{-1/2}$ 处由 $\cosh^2 h\ge1+h^2$ 知尾重至多为 $(1+1/N)^{-(N+1)}<1/2$。式 \eqref{eq:row} 的权重至少有一半落在 $\ell_j\ge\ell_N$ 上。}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{th:int}}{定理 \ref{th:int} 的证明}]
+\bi{First $\jc\ge a$. The cut inequality \eqref{arm:dct} for a singleton even gives $\jc\ge1/(2d)$. Alternatively use \eqref{arm:sl} to the ghost with $S=\{0\}$ before taking limits. Also $\jc<1$ by retaining only two directions, GKS and the square-lattice critical point \cite{Yang}. We use the sharpness bound of Duminil-Copin and Tassion \cite[Theorem 2.1 and correction]{DCT}}
+{先有 $\jc\ge a$。对单点集用式 \eqref{arm:dct} 甚至给出 $\jc\ge1/(2d)$，也可在极限前取 $S=\{0\}$ 对虚点用式 \eqref{arm:sl}。仅保留两个方向，由 GKS 和正方格临界点 \cite{Yang} 得 $\jc<1$。我们采用 Duminil-Copin 和 Tassion 的锐相变界 \cite[定理 2.1 及勘误]{DCT}}
+\begin{equation}\label{eq:dct}
+ \M(K)^2\ge1-(\jc/K)^2,\qquad K>\jc .
+\end{equation}
+\bi{Assume $\varepsilon<1$, hence $s\ge2$. Set $R=s^{4d-1}$, so $s\le R/4$. For $K+\delta\le\jc$, use \eqref{arm:bound} and $\log R\le 4ds$ to get}
+{设 $\varepsilon<1$，于是 $s\ge2$。令 $R=s^{4d-1}$，则 $s\le R/4$。若 $K+\delta\le\jc$，由式 \eqref{arm:bound} 和 $\log R\le 4ds$ 得}
+\[
+ \pi_{K+\delta}(2R)^2\le (A_d+2dD_d)s^{2-d}.
+\]
+\bi{The square of the error term of \eqref{eq:transfer} at $h=N^{-1/2},r=2R$ is at most}
+{在 $h=N^{-1/2},r=2R$ 处，式 \eqref{eq:transfer} 的误差项平方至多为}
+\[
+ \frac{9\cdot 5^{2d}R^{2d}}{N\delta^2}
+ = 9\cdot5^{2d}\frac{s^{8d^2-4}}{N}
+ \le 9\cdot5^{2d}s^{2-d}.
+\]
+\bi{Combine \eqref{eq:lowermean} and $(v+w)^2\le2(v^2+w^2)$ to obtain $\ell_N(K)^2\le\varepsilon$ throughout $K\le\jc-\delta$. Thus the uncut root is at least $\jc-\delta$. In the other direction Lemma~\ref{lem:coef} and \eqref{eq:dct} give $K\sqrt{1-\ell_N(K)^2}\le\jc$ for every $K>0$. Applying this at the root and using $\jc\in[a,1]$ proves \eqref{eq:int} even with clipping. Its width is at most $\delta+\varepsilon$ since $1-\sqrt{1-\varepsilon}\le\varepsilon$.}
+{结合式 \eqref{eq:lowermean} 与 $(v+w)^2\le2(v^2+w^2)$，在整个 $K\le\jc-\delta$ 内有 $\ell_N(K)^2\le\varepsilon$。因此截断前的根至少为 $\jc-\delta$。反方向由引理 \ref{lem:coef} 和式 \eqref{eq:dct} 得到对一切 $K>0$ 有 $K\sqrt{1-\ell_N(K)^2}\le\jc$。在原根处应用它，再用 $\jc\in[a,1]$，就得到截断后的式 \eqref{eq:int}。由 $1-\sqrt{1-\varepsilon}\le\varepsilon$，宽度至多 $\delta+\varepsilon$。}
+\end{proof}
+
+\begin{remark}
+\bi{There is no circular dependence here. The initial bounds on $\jc$ follow from the cut inequality and the two-dimensional solution before the infrared and arm estimates are used. For finite work one can choose $R,s,\delta$ independently, replace $2$ by the reciprocal of $1-x^{N+1}$ at any $h>0$ and compute the corresponding threshold. The displayed power is a convenient uniform choice.}
+{上述依赖没有循环。初始临界区间只用切割不等式和二维解，在应用红外与单臂估计前已经成立。有限阶时可独立选择 $R,s,\delta$，并在任意 $h>0$ 处用 $1-x^{N+1}$ 的倒数替换 $2$，重新计算阈值。文中的幂次只是便于统一书写的选择。}
+\end{remark}
+
+\begin{corollary}\label{cor:global}
+\bi{For $0\le K\le1$ and $0<\delta\le1$, $h>0$, $R\ge8$ and $1\le s\le R/4$ integers for the last two parameters, set}
+{设 $0\le K\le1$、$0<\delta\le1$、$h>0$，整数 $R\ge8$、$1\le s\le R/4$，记}
+\[
+ E=A_d s^{2-d}+D_d(s^{d+1}+s^{2d-1})\sqrt{(\log R)/R}.
+\]
+\bi{Then}{则}
+\[
+ \M(K)\le\ell_N(K)\le m_0(K+\delta)+\sqrt E+
+ (4R+1)^dh(2+1/(2\delta))+x^{N+1} .
+\]
+\end{corollary}
+\begin{proof}
+\bi{The weight of terms beyond $N$ in \eqref{eq:row} is bounded by $x^{N+1}$. Hence $\ell_N\le M+x^{N+1}$. Use \eqref{eq:transfer} and \eqref{arm:bound}.}
+{式 \eqref{eq:row} 中超过 $N$ 的权重之和至多为 $x^{N+1}$，故 $\ell_N\le M+x^{N+1}$。再用式 \eqref{eq:transfer} 和 \eqref{arm:bound}。}
+\end{proof}
+\bi{This gives a finite-row comparison with the entire order curve at a small horizontal shift. For instance $h=N^{-1/4}$, $R=\lfloor N^{1/(8d)}\rfloor$, $s=\lfloor R^{1/(8d)}\rfloor$, $\delta=N^{-1/16}$ send all three errors to zero uniformly. The shift cannot be removed in this argument just by continuity at one temperature.}
+{这就把有限阶系数同整个有序曲线作了小幅水平平移下的比较。例如取 $h=N^{-1/4}$、$R=\lfloor N^{1/(8d)}\rfloor$、$s=\lfloor R^{1/(8d)}\rfloor$、$\delta=N^{-1/16}$，三项误差一致趋零。仅凭某个温度处的连续性，不能在这段论证中直接删去平移。}

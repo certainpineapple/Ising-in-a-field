@@ -1,0 +1,273 @@
+\newcommand{\shortTitle}{\bi{Isoperimetry and percolation on lattice subgraphs}{格子子图上的等周下界与渗流}}
+\input{preamble}
+\newcommand{\pc}{p_{\rm c}}
+\newcommand{\bd}{\partial_{\!E}}
+\newcommand{\vol}{\operatorname{vol}}
+\title{\bi{Which lower bounds on the isoperimetric profile force bond percolation on lattice subgraphs?}{哪些等周剖面下界能保证格子子图发生键渗流？}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Fix $d\ge2$. Let $f$ be positive, nondecreasing and $O(n^\gamma)$ for some $\gamma<1-1/d$. The sufficient condition $\sum_j1/f(2^j)<\infty$ of Hartarsky, Severo and Teixeira for a lower bound $\Phi_G\gtrsim f$ to force $\pc(G)<1$ is necessary even within induced subgraphs of $\Z^d$. When the series diverges, our graphs have $\Phi_G/f\to\infty$ and uniformly exponential cluster-size tails at each bond density below one. We prove a series criterion for the whole family of constructions and deduce uniform exponential decay of Ising boundary influence at every finite coupling.}
+{固定 $d\ge2$。设 $f$ 为正非减函数，且对某个 $\gamma<1-1/d$ 有 $f(n)=O(n^\gamma)$。要使等周下界 $\Phi_G\gtrsim f$ 保证 $\pc(G)<1$，Hartarsky、Severo 和 Teixeira 所用的充分条件 $\sum_j1/f(2^j)<\infty$ 即使限制到 $\Z^d$ 的诱导子图也必要。级数发散时所构造的图有 $\Phi_G/f\to\infty$，且在每个小于一的开边率下，簇体积具有对起点一致的指数尾。我们对整个构造族证明级数判据，并推出任意有限耦合下 Ising 边界影响的一致指数衰减。}
+\end{abstract}
+
+\section{\bi{A universal implication}{一个普遍保证}}
+\bi{Let $G$ be an infinite connected graph of bounded degree. Write $\bd A$ for the edges with exactly one end in $A$. Use the nondecreasing profile}
+{设 $G$ 为无限连通有界度图。记 $\bd A$ 为恰有一端在 $A$ 中的边集。采用非减剖面}
+\[
+ \Phi_G(n)=\min\{|\bd A|:n\le |A|<\infty\}.
+\]
+\bi{There is no restriction on the location or connectedness of $A$. In the unit ferromagnetic Ising model at zero field, flipping $A$ from the all-plus state costs $2|\bd A|$ in energy. For independent bonds with common open probability $p$ write $C_x$ for the cluster of $x$, and $\pc$ for the infimum of $p$ with $\Pr_p(|C_x|=\infty)>0$.}
+{不限制 $A$ 的位置和连通性。单位铁磁 Ising 模型在零场下从全正态翻转 $A$，能量代价为 $2|\bd A|$。对开率同为 $p$ 的独立键渗流，记 $C_x$ 为 $x$ 所在簇，$\pc$ 为满足 $\Pr_p(|C_x|=\infty)>0$ 的 $p$ 的下确界。}
+
+\begin{theorem}\label{main}
+\bi{Let $d\ge2$ be an integer and $f:\mathbb N_{\ge1}\to(0,\infty)$ be nondecreasing with $f(n)=O(n^\gamma)$ for some $\gamma<1-1/d$. The following are equivalent.}
+{设 $d\ge2$ 为整数，$f:\mathbb N_{\ge1}\to(0,\infty)$ 非减，且对某个 $\gamma<1-1/d$ 有 $f(n)=O(n^\gamma)$。以下条件等价。}
+\begin{enumerate}
+\item $\displaystyle\sum_{j\ge0} f(2^j)^{-1}<\infty$.
+\item \bi{Every infinite connected graph of bounded degree with $\Phi_G(n)\ge c_G f(n)$ eventually for some $c_G>0$ has $\pc(G)<1$.}
+{每张无限连通有界度图 $G$，只要存在 $c_G>0$ 使充分大的 $n$ 均满足 $\Phi_G(n)\ge c_G f(n)$，就有 $\pc(G)<1$。}
+\item \bi{The same assertion holds for infinite connected induced subgraphs of the nearest-neighbour lattice $\Z^d$.}
+{上述断言对最近邻格子 $\Z^d$ 的无限连通诱导子图成立。}
+\end{enumerate}
+\bi{In case of divergence there is such an induced subgraph with $\Phi_G(n)/f(n)\to\infty$ and, at each fixed $0\le p<1$, constants $c_p,C_p>0$ such that}
+{级数发散时存在这样的诱导子图，满足 $\Phi_G(n)/f(n)\to\infty$，且对每个固定 $0\le p<1$，存在 $c_p,C_p>0$ 使}
+\begin{equation}\label{tail}
+ \sup_x\Pr_p\{|C_x|\ge n\}\le C_p e^{-c_p n}\qquad(n\ge1).
+\end{equation}
+\end{theorem}
+\bi{The first implication is known. The homogeneous summability criterion appears in \cite[p.~1]{add}, with volume measured by degree sum. Bounded degrees change dyadic indices by at most a constant. We will use the vertex-count version of Hartarsky, Severo and Teixeira \cite[Theorem 1.1(ii), Remark 1.2]{hst}. Giving every edge weight $\lambda$ multiplies $\Phi_G$ by $\lambda$. If (1) holds and $G$ meets the stated lower bound, choose $\lambda$ so that $\sum_j1/(\lambda\Phi_G(2^j))<1/2500$. Their theorem gives}
+{第一步蕴涵已有证明。齐次可和判据见 \cite[第~1~页]{add}，其中按度数和计体积。有界度时两种体积的二进下标至多相差常数。这里采用 Hartarsky、Severo 和 Teixeira 的顶点数版本 \cite[定理 1.1(ii) 及注 1.2]{hst}。每条边赋权 $\lambda$ 会使 $\Phi_G$ 乘以 $\lambda$。若 (1) 成立且 $G$ 满足给定下界，取 $\lambda$ 使 $\sum_j1/(\lambda\Phi_G(2^j))<1/2500$。该定理给出}
+\begin{equation}\label{positive}
+ \inf_x\Pr_{1-e^{-\lambda}}(|C_x|=\infty)\ge 1-e^{-\lambda/2}>0,
+\end{equation}
+\bi{since each nonempty finite set has at least one boundary edge. This proves (2), which implies (3). We prove the converse below. For a single graph divergence need not prevent percolation. For example, attach finite paths of unbounded lengths at distinct vertices of $\Z^2$. The resulting graph has constant profile one and contains the plane lattice.}
+{因为每个非空有限集至少有一条边界边。这证明了 (2)，由此立即有 (3)。下文证明逆向。对单张图而言，级数发散仍可发生渗流。例如在 $\Z^2$ 的不同顶点各接一条有限路径，长度无界。所得图的剖面恒为一，且包含整个平面格。}
+
+\begin{example}
+\bi{For $0<\gamma<1-1/d$ take $a_1=1$, $a_{j+1}=a_j+\lceil2^{\gamma a_j}\rceil$, and $f(n)=2^{\gamma a_j}$ for $2^{a_j}\le n<2^{a_{j+1}}$, with $f(1)=1$. Each plateau contributes at least one to the sum, but $f(n)=n^\gamma$ infinitely often. Thus the power ceiling matters even though each pure positive power gives a convergent series. By increasing $d$, the equivalence of (1) and (2) covers every fixed $\gamma<1$.}
+{对 $0<\gamma<1-1/d$，取 $a_1=1$、$a_{j+1}=a_j+\lceil2^{\gamma a_j}\rceil$，令 $f(1)=1$，在 $2^{a_j}\le n<2^{a_{j+1}}$ 取 $f(n)=2^{\gamma a_j}$。每个平台对级数贡献至少一，但 $f(n)=n^\gamma$ 无穷多次。因此即使每个纯正幂都给出收敛级数，幂上限仍有作用。增大 $d$，(1) 与 (2) 的等价性可涵盖每个固定的 $\gamma<1$。}
+\end{example}
+
+\bi{The power $1-1/d$ is a natural ceiling. In any infinite connected lattice subgraph choose a finite set $B$ with $|\bd B|\le |B|/L$ and $|B|\ge n$ for $L=\lceil n^{1/d}\rceil$. Such sets exist by polynomial growth, since a uniform positive boundary ratio for all sufficiently large balls forces exponential growth. Partition the lattice into cubes of side $L$ with a uniformly random shift. The expected sum of the boundaries of the pieces of $B$ is at most $(1+2d)|B|/L$. Choose a good shift, group pieces until reaching at least $n$ vertices, and add any final remainder to the last group. Each group has at most $2n+L^d$ vertices, and merging does not increase the sum of boundaries. Some group therefore gives $\Phi_G(n)=O_d(n^{1-1/d})$. Our theorem leaves open the endpoint power ceiling.}
+{幂 $1-1/d$ 是自然上限。对任意无限连通格子子图，令 $L=\lceil n^{1/d}\rceil$，取有限集 $B$ 使 $|\bd B|\le |B|/L$ 且 $|B|\ge n$。这样的集合存在，因为若所有充分大的球都有一致正的边界比例，则球体积指数增长，与多项式上界矛盾。将格子分成边长 $L$ 的立方体并均匀随机平移，$B$ 各碎片的边界之和的期望至多为 $(1+2d)|B|/L$。取一个不超过期望的平移，将碎片逐个合并至至少 $n$ 点即成一组，最后不足的部分并入末组。每组至多 $2n+L^d$ 点，合并不增大边界总和。至少一组给出 $\Phi_G(n)=O_d(n^{1-1/d})$。本定理尚未处理端点幂上限。}
+
+\bi{Our starting point is the variable planar frame of \cite{carpets} and the profile constructions in \cite{notes}. Those notes treat subpower lower bounds and extend the planar argument to $\gamma<1/3$. We thicken the edges of a coarse cube and use random routes through its straight lines. This brings the power ceiling up to any fixed exponent below $1-1/d$. It also proves \eqref{tail} throughout the divergent regime. The comparison concerns lower bounds on $\Phi_G$. It does not prescribe equal profiles for two graphs or compare pressures along different exhaustions.}
+{构造从文献 \cite{carpets} 的变尺度平面外框和 \cite{notes} 的剖面构造出发。后者处理次幂增长的下界，并将平面论证扩展到 $\gamma<1/3$。这里加厚粗立方体的棱，并在贯通直线上选取随机路径，把幂上限推进至 $1-1/d$ 以下任意固定指数。证明还在整个发散区给出式 \eqref{tail}。比较对象是 $\Phi_G$ 的下界，不要求两张图剖面完全一致，也不比较沿不同耗尽的压强。}
+
+\section{\bi{The lattice construction}{格子构造}}
+\bi{Fix an integer $w\ge1$ and set $t=2w$, $W=t^{d-1}$. At level $r\ge1$ choose $b_r=t+Q_r$ with integer $Q_r\ge1$. A digit in $\{0,\dots,b_r-1\}$ is marginal if it is one of the first or last $w$ digits. Start with a single vertex at level zero. Build a level $r$ cube from a $b_r^d$ array of level $r-1$ cubes, retaining exactly the positions at which at most one digit is not marginal. All copies have the same orientation. Keep every nearest-neighbour edge between retained vertices, including across seams. Side length in lattice sites and vertex count are}
+{固定整数 $w\ge1$，置 $t=2w$、$W=t^{d-1}$。第 $r\ge1$ 级取 $b_r=t+Q_r$，其中 $Q_r\ge1$ 为整数。在 $\{0,\dots,b_r-1\}$ 中最小和最大的各 $w$ 个数字称为边缘位。零级为单点。将 $r-1$ 级块按 $b_r^d$ 阵列排列，恰好保留至多一个坐标不取边缘位的位置，构成 $r$ 级块。所有副本同向。保留顶点之间的所有最近邻边，包括跨缝的边。按格点数计的边长及体积为}
+\[
+ L_r=\prod_{i=1}^r b_i,\qquad
+ V_r=\prod_{i=1}^r(t^d+dQ_iW).
+\]
+\bi{In each successive cube identify the old cube alternately with the first and last diagonal corner copy. This defines a nested union in $\Z^d$ and a consistent grid of aligned level $r$ cubes for each $r$. Every vertex belongs to a unique retained cube of each level. The arrays are connected since every retained position can be joined to a corner and the entire coarse one-dimensional skeleton remains. Adjacent copies connect along aligned lines, as described next. Thus the union $G$ is infinite, connected and induced. For $d=2$, $w=1$ these are perimeter frames; for $d>2$ the construction can remove parts of the outer faces.}
+{逐级嵌入时，旧块交替取主对角线首、末两个角的位置。这样在 $\Z^d$ 中得到嵌套并，每一级都有相容对齐的网格。每个顶点在各级都属于唯一保留块。阵列连通，因为每个保留位置都能接到一角，且粗立方体的全部一维棱都保留。相邻副本由下述对齐直线相接。因此并图 $G$ 是无限连通诱导子图。当 $d=2$、$w=1$ 时得到单层外框；当 $d>2$ 时外表面的部分位置也可能被删去。}
+
+\begin{theorem}\label{series}
+\bi{For this family let}
+{对这一图族，记}
+\[
+ S=\sum_{r\ge1}W^{-r}\log b_r.
+\]
+\bi{If $S<\infty$ then $\sum_{j\ge0}1/\Phi_G(2^j)<\infty$ and \eqref{positive} holds for some $\lambda<\infty$. If $S=\infty$ then \eqref{tail} holds at every $p<1$.}
+{若 $S<\infty$，则 $\sum_{j\ge0}1/\Phi_G(2^j)<\infty$，且某个有限 $\lambda$ 使式 \eqref{positive} 成立。若 $S=\infty$，则每个 $p<1$ 均满足式 \eqref{tail}。}
+\end{theorem}
+\bi{Since $1\le b_r/Q_r\le t+1$, convergence is unchanged upon replacing $b_r$ by $Q_r$. In the planar width-one case this is the criterion of \cite{carpets}, up to an overall factor in the sum. The proof below works with actual inter-copy seams and bounds cluster size, which also controls intrinsic distances.}
+{因为 $1\le b_r/Q_r\le t+1$，换成 $Q_r$ 不改变级数敛散性。平面厚度一时，除级数的整体因子外，这正是文献 \cite{carpets} 的判据。下文保留副本间的实际接缝并控制簇体积，从而也能控制图内距离。}
+
+\section{\bi{How much volume can a small cut enclose?}{小割能围住多大体积？}}
+\bi{Put $\alpha=1/(100d)$. A grid vertex of an $r$-cube is a vertex whose mixed-radix digits at all $r$ levels are marginal in all coordinates. In a chosen coordinate direction, fixing all other coordinates at such values gives $W^r$ disjoint complete lines across the cube. Indeed, the varying coordinate can be the sole nonmarginal digit at each level.}
+{置 $\alpha=1/(100d)$。在 $r$ 级块中，若一个点的所有坐标在全部 $r$ 层混合进制表示中都取边缘位，称其为网格点。任选一方向，把其余坐标固定在这类值上，就有 $W^r$ 条互不相交的贯通直线。因为每一层可以让变化坐标成为唯一不取边缘位的坐标。}
+
+\begin{lemma}\label{cut}
+\bi{If $A$ is a finite vertex set and $k=|\bd A|<\alpha W^r$ then}
+{若 $A$ 为有限顶点集，$k=|\bd A|<\alpha W^r$，则}
+\[
+ |A|\le \frac{W}{\alpha}\frac{kV_r}{W^r}<W V_r .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Color $A$ red and the rest white. In a retained $r$-cube let $j$ be its number of internal bichromatic edges. When $j<\alpha W^r$, choose two independent uniform grid vertices. Travel from the first to the second by replacing coordinates in order. Each leg lies on a uniform one of the $W^r$ lines in its direction, hence encounters a cut with probability at most $j/W^r$. The probability that the endpoints disagree is at most $dj/W^r$. This probability equals $2u(1-u)$ where $u\le1/2$ is the minority fraction of grid vertices. Thus $u\le d\alpha$ and the majority color is well defined.}
+{将 $A$ 染红，其余染白。一个保留的 $r$ 级块有 $j$ 条内部异色边。当 $j<\alpha W^r$ 时独立均匀取两个网格点，逐个坐标替换，从前者走到后者。每一段所在的直线在该方向 $W^r$ 条贯通线中均匀分布，故遇到割的概率至多 $j/W^r$。两端异色的概率至多 $dj/W^r$。这个概率等于 $2u(1-u)$，其中 $u\le1/2$ 是网格点中少数色的比例。故 $u\le d\alpha$，可唯一定义主色。}
+
+\bi{In each direction at least a fraction $1-(d+1)\alpha$ of the complete lines are monochromatic in the majority color. This follows by sampling the line through a uniform grid vertex and excluding both a minority vertex and a cut line. In two face-adjacent cubes with fewer than $\alpha W^r$ cuts in total including the seam, the majority colors must agree. Otherwise at least $[1-2(d+1)\alpha]W^r$ matched pairs of lines would contribute distinct cut edges across the seam. This replaces a planar crossing argument which would fail for skew lines in dimension three.}
+{在每个方向，至少 $1-(d+1)\alpha$ 比例的贯通线全为主色。这由取均匀网格点所在的线，再排除少数色点和被割的线得到。两个共用一个面的相邻块若连同接缝总割数小于 $\alpha W^r$，主色必相同。否则至少 $[1-2(d+1)\alpha]W^r$ 对匹配的线在接缝上各贡献一条不同的割边。这里无需平面中横竖线相交的论证，因三维中异向直线可以不相交。}
+
+\bi{Within a cube with $j<\alpha W^r$, the number of all vertices different from its majority color is at most $(W/\alpha)jV_r/W^r$. Induct on $r$ from the single vertex. If $j\ge\alpha W^{r-1}$ the bound is at least $V_r$. Otherwise every retained child has a majority, and the adjacency argument and connectivity give them a common color. Parent grid vertices sample precisely the grid vertices of the children whose location digits are all marginal, with equal weights. Thus the parent has that same majority. Sum the induction bounds over the children, using that the sum of their internal cut counts is at most $j$ and $V_r\ge W V_{r-1}$.}
+{当 $j<\alpha W^r$ 时，块中所有异于主色的顶点数至多为 $(W/\alpha)jV_r/W^r$。从单点起对 $r$ 归纳。若 $j\ge\alpha W^{r-1}$，则该界至少为 $V_r$。否则各保留子块都能定主色，由相邻比较和连通性知主色相同。母块网格点恰好等权取自位置各坐标都为边缘位的子块的网格点。故母块主色也相同。对子块求和应用归纳界，注意内部割数之和至多 $j$ 且 $V_r\ge W V_{r-1}$。}
+
+\bi{Under the hypothesis of the lemma, the graph of retained $r$-cubes is connected, so all their majorities agree. Finiteness of $A$ makes this color white. Summing the internal bounds proves the lemma.}
+{在引理假设下，保留的 $r$ 级块的邻接图连通，故主色全部相同。因 $A$ 有限，主色只能是白色。求和即得引理。}
+\end{proof}
+
+\bi{For $W V_{r-1}<2^j\le W V_r$ the lemma implies $\Phi_G(2^j)\ge\alpha W^{r-1}$. There are at most $1+\log_2(V_r/V_{r-1})$ such indices. Since $V_r/V_{r-1}=W(t+dQ_r)$, summation gives}
+{当 $W V_{r-1}<2^j\le W V_r$ 时，由引理知 $\Phi_G(2^j)\ge\alpha W^{r-1}$。这样的下标至多有 $1+\log_2(V_r/V_{r-1})$ 个。由 $V_r/V_{r-1}=W(t+dQ_r)$ 求和得}
+\[
+ \sum_{j\ge0}\frac1{\Phi_G(2^j)}\le C_{d,w}(1+S).
+\]
+\bi{This proves the finite-sum part of Theorem~\ref{series}.}
+{这证明了定理 \ref{series} 的级数收敛部分。}
+
+\section{\bi{Blocking thick channels}{阻断厚通道}}
+\bi{Fix $0<p<1$. For a vector $\mathbf h=(h_2,\ldots,h_d)\in\{w,t\}^{d-1}$ write $H=\prod h_i$. Form a rectangular stack of one $r$-cube in the first coordinate and $h_i$ copies in each transverse coordinate, with full nearest-neighbour seams. A crossing is an open path within the stack between the two opposite faces normal to the first direction. Denote its failure probability by $A_{r,\mathbf h}$. It is positive for $r\ge1$ since closing all internal edges suffices. Set}
+{固定 $0<p<1$。对 $\mathbf h=(h_2,\ldots,h_d)\in\{w,t\}^{d-1}$，写 $H=\prod h_i$。把 $r$ 级块作矩形堆叠，第一坐标放一块，各横向坐标放 $h_i$ 块，所有最近邻缝边均保留。穿越指在叠层内部用开路连接垂直于第一方向的两端面。记失败概率为 $A_{r,\mathbf h}$。当 $r\ge1$ 时该概率为正，因为可以关闭所有内部边。置}
+\[
+ v_r=\max_{\mathbf h}\frac{-\log A_{r,\mathbf h}}H,\qquad \ell_r=\log Q_r .
+\]
+\begin{lemma}\label{stack}
+\bi{For $r\ge2$ one has}
+{对 $r\ge2$ 有}
+\[
+ v_r\le (Wv_{r-1}-\ell_r)_+ + C_{d,w}.
+\]
+\bi{Here $a_+=\max(a,0)$. If $S=\infty$, then $\Delta_r=\ell_r-Wv_{r-1}$ is unbounded above.}
+{这里 $a_+=\max(a,0)$。若 $S=\infty$，则 $\Delta_r=\ell_r-Wv_{r-1}$ 无上界。}
+\end{lemma}
+\begin{proof}
+\bi{Remove the first and last $w$ layers of child cubes along the crossing direction. Between them every transverse digit must be marginal. In coordinate $i$ there are two outside bands of width $w$ and $h_i-1$ inside bands of width $t$, the latter made of the two sides of a seam. Distinct bands are separated by at least one missing layer. Taking products yields $M=\prod(h_i+1)$ disjoint channels with cross sections $\mathbf h'$ counted with multiplicity. Their areas $H'$ satisfy}
+{沿穿越方向去掉首尾各 $w$ 层子块。中段每个横向坐标必须取边缘位。第 $i$ 个方向有两个宽 $w$ 的外带和 $h_i-1$ 个宽 $t$ 的内带，内带由一条接缝的两侧合成。不同带之间至少有一层空缺。取直积得到 $M=\prod(h_i+1)$ 个互不相接的通道，截面 $\mathbf h'$ 按重数计。面积 $H'$ 满足}
+\[
+ H'\le W,\qquad \sum_{\mathbf h'}H'=HW,\qquad M/H\le 2^{d-1}.
+\]
+\bi{A crossing must traverse one of these channels. Indeed, take the portion between the last exit from the near end region before the first visit to the far end region and that visit. In each of the $Q_r$ successive columns of that channel a subpath crosses the column internally, by the same last-exit argument. Tests read only the edges within each column, and hence are independent over columns and channels. Thus}
+{一次穿越必须通过其中一个通道。取首次到达远端区域之前最后一次离开近端区域到该次到达的路径段即可。沿该通道依次排列的 $Q_r$ 个子列，各自都须有一段内部穿越，理由仍是取最后一次离开前一侧。检验只读取各子列内部的边，在不同子列和通道间独立。因此}
+\[
+ A_{r,\mathbf h}\ge
+ \prod_{\mathbf h'} [1-(1-A_{r-1,\mathbf h'})^{Q_r}].
+\]
+\bi{Using $1-(1-x)^Q\ge(1-e^{-1})\min(1,Qx)$ and dividing the negative logarithm by $H$ bounds it by}
+{使用 $1-(1-x)^Q\ge(1-e^{-1})\min(1,Qx)$，取负对数再除以 $H$，得到上界}
+\[
+ H^{-1}\sum_{\mathbf h'}(H'v_{r-1}-\ell_r)_+
+       +2^{d-1}\log(1/(1-e^{-1})).
+\]
+\bi{Each summand is at most $(H'/W)(Wv_{r-1}-\ell_r)_+$, proving the recursion. If $\Delta_r\le B$ with $B\ge0$ then}
+{每个求和项至多为 $(H'/W)(Wv_{r-1}-\ell_r)_+$，故递推成立。若有 $B\ge0$ 使 $\Delta_r\le B$，则}
+\[
+ W^{-r}v_r\le W^{1-r}v_{r-1}-W^{-r}\ell_r+W^{-r}(B+C_{d,w}).
+\]
+\bi{Summation contradicts $v_r\ge0$ when $S=\infty$.}
+{当 $S=\infty$ 时，求和与 $v_r\ge0$ 矛盾。}
+\end{proof}
+
+\subsection{\bi{From one scale to the whole graph}{从一个尺度到全图}}
+\bi{Assume $S=\infty$. Work in the aligned grid of $r$-cubes. Each corner of the grid collects, from each adjacent retained cube, the $w^d$ children nearest that corner. Call their union a junction. Within each junction we allow free connections, even if the actual pieces are disconnected. No junction contains more than $2^d w^d V_{r-1}$ vertices. Distinct junctions are separated because $Q_r\ge1$.}
+{设 $S=\infty$。考虑对齐的 $r$ 级块网格。每个网格角点从每一相邻保留块中收集最靠近该角的 $w^d$ 个子块，称其并为交叉区。在各自交叉区内部允许任意连接，即使实际各部分不相连。每个交叉区至多含 $2^d w^d V_{r-1}$ 个顶点。因 $Q_r\ge1$，不同交叉区彼此分开。}
+
+\bi{Every remaining child has exactly one nonmarginal digit. It belongs to the middle channel along the corresponding grid edge, between two junctions. The channel has $Q_r$ columns. Its cross section can be incomplete but fits inside a stack of $t$ children in each transverse direction. No edge joins two different channels. Within a cube changing the nonmarginal coordinate direction requires two digits to change. Across a seam, a step can only be transverse to the current channel, and it stays on the same grid edge. The only exits are through the end junctions.}
+{其余子块恰有一个坐标不取边缘位，属于对应网格棱上两个交叉区之间的中间通道。通道共有 $Q_r$ 列，横截面可以不完整，但能补进每个横向宽 $t$ 个子块的叠层。不同通道之间没有直接相接的边。在同一块内更换非边缘位的方向必须同时改动两位。跨过接缝的一步只能在现有通道的横向进行，且仍属同一条网格棱。离开通道只能经过端部交叉区。}
+
+\bi{Mark a grid edge open if its channel has an internal longitudinal crossing, ignoring the edges to the junctions. An empty channel is closed. Marks are independent because their edge sets are disjoint. Completing a channel with independent edges can only help, so by the column tests its success probability is bounded by}
+{若通道内部有纵向穿越，就将对应网格棱标为通，忽略通道与交叉区的接口边。空通道标为不通。这些标记所读边集互不相交，故相互独立。用独立边补全通道只会增大成功概率，由子列检验知此概率至多为}
+\begin{equation}\label{success}
+ (1-A_{r-1,(t,\ldots,t)})^{Q_r}
+ \le\exp[-Q_r e^{-Wv_{r-1}}]=:\epsilon_r=\exp[-e^{\Delta_r}].
+\end{equation}
+\bi{Fix a single $r$ so large along the subsequence from Lemma~\ref{stack} that $(2d)^2\epsilon_r<1/2$. For a root $x$ in a junction start at that grid vertex. For $x$ inside a channel allow its edge for free, starting at either specified end and including the other. A path can move between distinct junctions only by a marked crossing. Thus all visited junctions lie in the resulting grid cluster. Even partial excursions into unmarked channels are accounted for by including every channel incident to this cluster. The number of original vertices per coarse vertex, with all incident channels included, is bounded by}
+{沿引理 \ref{stack} 的子列固定一个足够大的 $r$，使 $(2d)^2\epsilon_r<1/2$。若根 $x$ 在交叉区，就从该网格点出发。若 $x$ 在通道中，免费加入这条棱，指定任一端为起点并计入另一端。路径只能通过标记为通的穿越在不同交叉区间移动。因此所有访问的交叉区都在所得的网格簇中。即使路径只进入未标通的通道一部分，也可把簇所邻接的通道全部计入。每个粗点连同所接通道含有的原图顶点数至多为}
+\[
+ B_r=(2^d w^d+2d Q_r W)V_{r-1}.
+\]
+\bi{A grid cluster of at least $k+1$ vertices contains a rooted tree with $k$ edges. There are at most $(2d)^{2k}$ choices by a depth-first traversal of length $2k$. For $k\ge1$ a fixed tree occurs with probability at most $\epsilon_r^{k-1}$, allowing one free edge. Taking $k=\lceil n/B_r\rceil-1$ proves \eqref{tail} after enlarging the constant for small $n$. The case $p=0$ is immediate. This completes Theorem~\ref{series}.}
+{若网格簇至少含 $k+1$ 个点，则包含一棵有 $k$ 条边的含根树。用长 $2k$ 的深度优先遍历编码，选择至多有 $(2d)^{2k}$ 个。允许一条免费边后，对 $k\ge1$ 固定树的出现概率至多为 $\epsilon_r^{k-1}$。取 $k=\lceil n/B_r\rceil-1$，为小体积放大常数，即得式 \eqref{tail}。$p=0$ 的情形直接成立。定理 \ref{series} 证毕。}
+
+\section{\bi{Choosing scales from a prescribed lower bound}{由给定下界选择尺度}}
+\begin{proof}[\bi{Converse in Theorem~\ref{main}}{定理 \ref{main} 的逆向证明}]
+\bi{Rescale $f$ by a constant to ensure $f\ge1$. Suppose $\sum_j1/f(2^j)=\infty$. Enlarge the requested lower bound by putting}
+{将 $f$ 乘以常数使 $f\ge1$。设 $\sum_j1/f(2^j)=\infty$。为放大目标下界，令}
+\[
+ g(n)=f(n)\left(1+\sum_{2^j\le n}\frac1{f(2^j)}\right).
+\]
+\bi{Then $g/f\to\infty$ and $\sum_j1/g(2^j)=\infty$. Indeed, if $a_j$ denotes the parenthesis at $2^j$, with $a_{-1}=1$, then $a_j/a_{j-1}\le2$ and}
+{则 $g/f\to\infty$ 且 $\sum_j1/g(2^j)=\infty$。事实上将 $2^j$ 处的括号记为 $a_j$，令 $a_{-1}=1$，则 $a_j/a_{j-1}\le2$，且}
+\[
+ \log(a_j/a_{j-1})\le2(a_j-a_{j-1})/a_j=2/g(2^j).
+\]
+\bi{Fix $\gamma<\rho<1-1/d$, with $\rho>0$. Then $g(n)=O(n^\rho)$. Choose an even $t=2w\ge4$ sufficiently large, then $\eta>0$ sufficiently small, to satisfy}
+{固定 $\gamma<\rho<1-1/d$ 且 $\rho>0$，则 $g(n)=O(n^\rho)$。取充分大的偶数 $t=2w\ge4$，再取充分小的 $\eta>0$，使}
+\begin{equation}\label{choice}
+ \rho\log_2(dt^d)<(1-\eta)\log_2 W,\qquad W=t^{d-1}.
+\end{equation}
+\bi{Define $m_0=0$ and for $r\ge1$ put}
+{取 $m_0=0$，对 $r\ge1$ 令}
+\[
+ m_r=\#\{j\ge0:g(2^j)\le W^r\},\qquad
+ u_r=m_r-m_{r-1},\qquad Q_r=\lceil2^{\eta u_r}\rceil,\quad b_r=t+Q_r.
+\]
+\bi{The counts are finite and $m_r\ge r\log_2 W/\rho-O(1)$. Since $g(1)>1$, splitting the divergent series into the levels $W^{r-1}<g(2^j)\le W^r$ gives $\sum_r W^{-r}u_r=\infty$. Therefore $S=\infty$. On the other hand, $t^d+2d t^{d-1}\le dt^d$, so}
+{计数均有限且 $m_r\ge r\log_2 W/\rho-O(1)$。因 $g(1)>1$，将发散级数按 $W^{r-1}<g(2^j)\le W^r$ 分层，得 $\sum_r W^{-r}u_r=\infty$。故 $S=\infty$。另一方面 $t^d+2d t^{d-1}\le dt^d$，故}
+\[
+ \log_2 V_r\le r\log_2(dt^d)+\eta m_r
+              \le(1-\delta)m_r
+\]
+\bi{for all large $r$ and some $\delta>0$, by \eqref{choice}. Given a nonempty finite $A$, take the least $r$ with $k=|\bd A|<\alpha W^r$. By Lemma~\ref{cut}, $|A|\le W V_r$. Thus $r$ must be large for large $|A|$, and then $\log_2|A|\le m_r-1$. Monotonicity and the definition of $m_r$ give}
+{其中最后一步由式 \eqref{choice} 得到，对某个 $\delta>0$ 和所有充分大的 $r$ 成立。给定非空有限集 $A$，取使 $k=|\bd A|<\alpha W^r$ 成立的最小 $r$。由引理 \ref{cut}，$|A|\le W V_r$，所以 $|A|$ 足够大时 $r$ 必然足够大，且 $\log_2|A|\le m_r-1$。由单调性和 $m_r$ 定义，}
+\[
+ g(|A|)\le g(2^{m_r-1})\le W^r\le W k/\alpha .
+\]
+\bi{Hence $\Phi_G(n)\ge(\alpha/W)g(n)$ eventually and $\Phi_G/f\to\infty$. Theorem~\ref{series} proves \eqref{tail}, contradicting (3).}
+{故最终 $\Phi_G(n)\ge(\alpha/W)g(n)$ 且 $\Phi_G/f\to\infty$。由定理 \ref{series} 得到式 \eqref{tail}，与 (3) 矛盾。}
+\end{proof}
+
+\section{\bi{Boundary influence in the Ising model}{Ising 模型的边界影响}}
+\bi{Use dimensionless edge couplings $0\le K_e\le K<\infty$ and real fields $h_x$ with finite-volume weights proportional to $\exp(\sum K_{xy}\sigma_x\sigma_y+\sum h_x\sigma_x)$, $\sigma_x=\pm1$. Distance is graph distance on $G$.}
+{取无量纲边耦合 $0\le K_e\le K<\infty$ 和实场 $h_x$，$\sigma_x=\pm1$，有限体积权重正比于 $\exp(\sum K_{xy}\sigma_x\sigma_y+\sum h_x\sigma_x)$。距离取 $G$ 上的图距离。}
+\begin{corollary}\label{ising}
+\bi{On the graphs of Theorem~\ref{series} with $S=\infty$, each $K<\infty$ admits $C,c>0$ such that for every finite volume, all real fields and fixed or free boundaries,}
+{对定理 \ref{series} 中 $S=\infty$ 的图和每个 $K<\infty$，存在 $C,c>0$，使任意有限体积、任意实场以及固定或自由边界下均有}
+\begin{equation}\label{cov}
+ 0\le\Cov(\sigma_x,\sigma_y)\le C e^{-c\,d_G(x,y)},\qquad
+ \sup_x\sum_y\Cov(\sigma_x,\sigma_y)\le C .
+\end{equation}
+\bi{Changing exterior spins only at distance at least $R$ changes a one-site mean by at most $C e^{-cR}$, after adjusting constants. The infinite-volume Gibbs state is unique. In particular at constant field $h$ its magnetization satisfies $\sup_x|\langle\sigma_x\rangle_h|\le C|h|$. For $S<\infty$, at sufficiently large constant coupling the plus magnetization is bounded away from zero uniformly in $x$ at zero field.}
+{适当调整常数后，只改变距离至少 $R$ 处的外部自旋，单点均值的变化至多为 $C e^{-cR}$。无穷体积 Gibbs 态唯一。特别地，常数场 $h$ 时有 $\sup_x|\langle\sigma_x\rangle_h|\le C|h|$。若 $S<\infty$，则在充分大的常耦合下有零场正边界磁化对 $x$ 一致严格大于零。}
+\end{corollary}
+\begin{proof}
+\bi{Absorb fixed spins into real fields. Ferromagnetic association gives the lower bound and the comparison of Ding, Song and Sun \cite[Corollary 1.3]{dss} bounds the covariance by the zero-field free two-point function on the remaining graph. Recall the Ising bond expansion}
+{把固定自旋吸收入实场。铁磁正关联给出下界，Ding、Song 和 Sun 的比较 \cite[推论 1.3]{dss} 用剩余图上自由边界零场两点函数控制协方差。回顾 Ising 键展开}
+\[
+ e^{K_e\sigma_x\sigma_y}
+ =e^{K_e}\big[(1-p_e)+p_e\ind_{\sigma_x=\sigma_y}\big],\qquad
+ p_e=1-e^{-2K_e}.
+\]
+\bi{Choosing the second term marks an open edge. At zero field each free cluster has two equiprobable signs, so the two-point function is the connection probability. With a plus boundary all boundary vertices are identified and their cluster has fixed sign, so the one-point function is the probability of reaching this cluster. Given all other edges, the conditional open probability is $p_e$ for already connected ends and $p_e/(2-p_e)=\tanh K_e$ otherwise. Sequential sampling thus bounds connections above by independent percolation at $1-e^{-2K}$, and at constant coupling below by independent percolation at $\tanh K$. See also \cite{hag}.}
+{选择第二项表示开边。零场下每个自由簇有两个等概率的符号，故两点函数等于连接概率。正边界时将边界点合并且其簇符号固定，单点函数等于连接至该簇的概率。给定其他所有边，若两端已连通，条件开率为 $p_e$，否则为 $p_e/(2-p_e)=\tanh K_e$。逐边抽样给出开率 $1-e^{-2K}$ 的独立渗流上界，在常耦合时还得到开率 $\tanh K$ 的独立渗流下界，亦见 \cite{hag}。}
+
+\bi{For $S=\infty$, a connection to $y$ requires at least $1+d_G(x,y)$ vertices and the sum of independent connection probabilities equals the expected cluster size. Thus \eqref{tail} gives \eqref{cov}. Changing fixed spins at distance at least $R$ varies the induced fields only at distances at least $R-1$, by at most $4dK$ per site. The field derivative of a one-point mean is the covariance. Integrate along the straight segment of fields and use}
+{当 $S=\infty$ 时，连接至 $y$ 至少需 $1+d_G(x,y)$ 个顶点，且独立渗流连接概率之和等于簇体积期望。故由式 \eqref{tail} 得式 \eqref{cov}。改变距离至少 $R$ 的固定自旋，只在距离至少 $R-1$ 的位置改变诱导场，各点变化至多 $4dK$。单点均值对各外场的导数等于协方差。沿两场之间的线段积分，并用}
+\[
+ \sum_{y:\ d_G(x,y)\ge R-1}\Pr_p(x\leftrightarrow y)
+ \le \mathbb E_p[|C_x|\ind_{|C_x|\ge R}]
+ \le C'e^{-c'R}.
+\]
+\bi{This proves the boundary estimate. Plus and minus limits therefore have equal one-point means. By the ordered coupling they agree at every site almost surely. They bracket every Gibbs state. Integrating the uniform sum bound from field zero in free volumes proves the magnetization bound in the unique state. For $S<\infty$ take $\tanh K\ge1-e^{-\lambda}$ in \eqref{positive}. An infinite independent cluster reaches every exterior boundary, giving the claimed uniform plus magnetization.}
+{由此得到边界影响界。正负极限的单点均值因此相同。在有序耦合下两态几乎必然逐点相等，且任意 Gibbs 态都受它们夹持。在自由体积中从零场起积分统一的协方差和上界，即得唯一态中的磁化估计。当 $S<\infty$ 时，按式 \eqref{positive} 取 $\tanh K\ge1-e^{-\lambda}$。独立渗流无穷簇到达每一外部边界，因此得到一致正磁化。}
+\end{proof}
+\bi{All exponential constants in the divergent regime may deteriorate as $p\uparrow1$ or $K\to\infty$. The argument makes no assertion about decay at the critical coupling of graphs in the convergent regime.}
+{发散情形的所有指数常数在 $p\uparrow1$ 或 $K\to\infty$ 时均可退化。证明不涉及级数收敛情形下图在临界耦合处的衰减。}
+\input{contributions}
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{add}
+\href{https://static1.squarespace.com/static/61b5e1b9ddf3e57d12157290/t/6a1869ce7b81f477514138d8/1779984846718/addbeterwak\%2Bpdf.pdf}{Addendum to “Isoperimetric dimension $>1$ implies $p_c<1$”. More careful bookkeeping}, May 28, 2026.
+\bibitem{hst}
+I. Hartarsky, F. Severo and A. Teixeira,
+\href{https://arxiv.org/abs/2609.07768v1}{Weighted isoperimetry implies percolation}, arXiv:2609.07768v1 (2026).
+\bibitem{carpets}
+\emph{Ising-in-a-field},
+\href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets}{\texttt{paper/carpets}, revision \texttt{c03c196}},
+\texttt{model.tex}, \texttt{frames.tex}, \texttt{crossings.tex}.
+\bibitem{notes}
+\bi{Unpublished project notes on isoperimetric lower bounds for lattice subgraphs, December 2026.}{本项目未发表的格点子图等周下界笔记，2026 年 12 月。}
+\bibitem{dss}
+J. Ding, J. Song and R. Sun,
+\href{https://arxiv.org/abs/2107.09243}{A new correlation inequality for Ising models with external fields}, arXiv:2107.09243.
+\bibitem{hag}
+O. H\"aggstr\"om, \href{https://doi.org/10.1239/aap/1013540021}{Markov random fields and percolation on general graphs}, Adv. Appl. Probab. \textbf{32} (2000), 39--66.
+\end{thebibliography}
+\end{document}

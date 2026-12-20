@@ -1,0 +1,79 @@
+\section{\bi{Cancellations in the inverse covariance}{逆协方差中的消去}}\label{sec:direct}
+\bi{Put $n_i=(1-\sigma_i)/2$, $z=Y^2 X$ and $f=Y^{-1}-1$. With exterior spins fixed positive, a set $A$ of occupied sites in a finite induced graph $\Lambda$ has weight relative to the empty set}
+{置 $n_i=(1-\sigma_i)/2$、$z=Y^2 X$ 和 $f=Y^{-1}-1$。将外部自旋固定为正，在有限诱导图 $\Lambda$ 上，占据点集 $A$ 对空集的相对权重为}
+\[
+ \prod_{i\in A} z_i\prod_{\{i,j\}\subset A,\ i\sim j}(1+f_{ij}),
+ \qquad z_i=z,\quad f_{ij}=f .
+\]
+\bi{Indeed an occupied site changes the field energy by $2H$ and the energy of its four bonds by $8K$ before a rebate of $4K$ per internal bond. Allow distinct activities $z_i$ and bond factors. Write $\Xi$ for the resulting partition sum and $\rho_i=\langle n_i\rangle$. Introduce}
+{因为每个占据点先增加场能 $2H$ 与四条键的键能 $8K$，每条内部键再扣回 $4K$。以下允许不同的活度 $z_i$ 和键因子。记相应配分和为 $\Xi$、$\rho_i=\langle n_i\rangle$。引入}
+\begin{equation}\label{eq:J}
+ J_{ij}=\frac{\partial\log\rho_i}{\partial\log z_j}
+       =\frac{\Cov(n_i,n_j)}{\rho_i},\qquad D=J^{-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+\bi{The matrices $J,D$ are analytic in a polydisk $\max_i|z_i|<\delta$, with uniformly bounded absolute row sums independent of $\Lambda$. Both equal the identity at zero. In $D_{ij}$ for $i\ne j$, the support $A$ of any nonzero monomial contains $j$. In the graph on $A\cup\{i\}$ the sites $i,j$ are connected, and deletion of any single vertex other than $i,j$ leaves them connected. For the uniform infinite system at lattice distance $r=\|i-j\|_1\ge2$, the Taylor series of $D_{ij}$ in $z$ starts at order at least $2r-1$.}
+{矩阵 $J,D$ 在 $\max_i|z_i|<\delta$ 的多圆盘中解析，绝对行和有与 $\Lambda$ 无关的统一上界。两者在零处均为单位阵。在 $i\ne j$ 时，$D_{ij}$ 中任意非零单项式的支撑 $A$ 都含 $j$。在 $A\cup\{i\}$ 上的图中，$i,j$ 连通，删去两者之外任一顶点后仍连通。在均匀无限系统中，若格点距离 $r=\|i-j\|_1\ge2$，则 $D_{ij}$ 关于 $z$ 的 Taylor 级数至少从 $2r-1$ 阶开始。}
+\end{lemma}
+\begin{proof}
+\bi{We give uniform analytic bounds, also allowing the $f_{ij}$ to range over a fixed bounded complex set. Take $B\ge1$ bounding both $|1+f_{ij}|$ and $|f_{ij}|$. On graphs of maximum degree four allow $|z_i|\le\delta B^{4-\deg(i)}$. Deleting $i$ and multiplying activities at any subset of its neighbors by their factors $1+f_{ij}$ preserves this restriction.}
+{我们给出一致解析界，并允许 $f_{ij}$ 取固定有界复集合中的值。取 $B\ge1$ 同时控制 $|1+f_{ij}|$ 和 $|f_{ij}|$。在最大度四的图上允许 $|z_i|\le\delta B^{4-\deg(i)}$。删去 $i$ 后，将任意一部分邻点的活度分别乘以 $1+f_{ij}$，仍满足此限制。}
+
+\bi{Induct on the number of sites. The ratio of occupied to vacant weights at $i$ is}
+{对点数归纳。点 $i$ 的占据与空置权重之比为}
+\[
+ R_i=z_i\frac{\Xi_{\Lambda-i}((1+f_{ij})z_j:j\sim i)}
+                      {\Xi_{\Lambda-i}(z)}
+     =z_i\prod_{j\sim i}(1+f_{ij}\rho_j^{(i,j)}).
+\]
+\bi{Only the indicated activities change in the numerator. The superscript means that neighbors preceding $j$ in a fixed order have already been changed in $\Lambda-i$. If $|\rho_j^{(i,j)}|\le4|z_j|$, sufficiently small $\delta$ gives $|R_i|\le2|z_i|<1/2$. Thus $\Xi\ne0$ and $|\rho_i|=|R_i/(1+R_i)|\le4|z_i|$, proving the induction from the empty graph. Also $\log(\rho_i/z_i)$ has an analytic branch of uniformly bounded modulus by the same product.}
+{分子中只改变标出的活度。上标指在 $\Lambda-i$ 中按固定次序改变了 $j$ 之前的邻点。若 $|\rho_j^{(i,j)}|\le4|z_j|$，取 $\delta$ 充分小便有 $|R_i|\le2|z_i|<1/2$。于是 $\Xi\ne0$，且 $|\rho_i|=|R_i/(1+R_i)|\le4|z_i|$，从空图起归纳成立。同一乘积还给出 $\log(\rho_i/z_i)$ 的模一致有界的解析分支。}
+
+\bi{For $|a_j|\le1$ apply Cauchy's estimate in the direction $(a_jz_j)_j$ to this logarithm on a smaller polydisk. A complex step of modulus up to $\delta/(2\max|z_j|)$ is allowed when $\max|z_j|\le\delta/2$. The resulting derivative is $\sum_j (J-I)_{ij}a_j$. Hence $\|J-I\|_{\infty\to\infty}\le C\max|z_j|$ and the geometric inverse gives the assertions on $D$, after decreasing the radius.}
+{对 $|a_j|\le1$，在较小多圆盘上对该对数沿 $(a_jz_j)_j$ 用 Cauchy 估计。当 $\max|z_j|\le\delta/2$ 时，允许复步长的模达到 $\delta/(2\max|z_j|)$。所得导数为 $\sum_j(J-I)_{ij}a_j$。故 $\|J-I\|_{\infty\to\infty}\le C\max|z_j|$，再缩小半径并用几何级数求逆即得 $D$ 的界。}
+
+\bi{When $z_j=0$ the $j$th column of $J$ is the unit column, hence so is that of $D$. Setting all activities outside $A\cup\{i\}$ to zero leaves exactly the restricted matrices on the retained principal block, by block inversion. First take the retained activities and bond factors real and positive. The resulting rational identities extend to the zero-free polydisk. Disconnection gives a block diagonal covariance. For a separating vertex $k$, conditional independence across components of the graph with $k$ removed gives, for $u,w$ in different components,}
+{当 $z_j=0$ 时，$J$ 的第 $j$ 列是单位列，故 $D$ 也如此。将 $A\cup\{i\}$ 外的活度全置零，由分块求逆可知保留的主子块恰为限制到该集合的矩阵。先令保留的活度及键因子都为正实数。所得有理恒等式延拓到无零点多圆盘。图不连通时协方差为分块对角阵。若有分离点 $k$，给定 $n_k$ 后删去 $k$ 的图的不同分量条件独立，因而对不同分量内的 $u,w$ 有}
+\[
+ \Cov(n_u,n_w)=
+ \frac{\Cov(n_u,n_k)\Cov(n_k,n_w)}{\Var(n_k)} .
+\]
+\bi{Indeed both conditional means are affine in the binary variable $n_k$. The Schur complement after eliminating $k$ is block diagonal. Its inverse gives the corresponding block of the inverse covariance, so $D_{ij}=0$ by \eqref{eq:J}. This is the singleton-separator property of \cite{LW}. The identities extend to the Taylor coefficients by analyticity.}
+{这是因为两个条件均值都是二元变量 $n_k$ 的仿射函数。消去 $k$ 后的 Schur 补为分块对角阵，其逆为逆协方差的相应子块，故由 \eqref{eq:J} 有 $D_{ij}=0$。这就是文献 \cite{LW} 的单点分离性质。解析性使这些恒等式延续到 Taylor 系数。}
+
+\bi{For nonadjacent endpoints the vertex form of Menger's theorem gives two internally disjoint paths. Their union contains at least $2r$ sites, proving $|A|\ge2r-1$. More generally all sites in $A\cup\{i\}$ must be in the component of $i$, since other components do not affect the entry. Thus every fixed order stabilizes on growing boxes. The same locality holds for $J$ and for $\rho_i$, by factorization.}
+{对不相邻的端点，点版 Menger 定理给出两条内部不交的路。其并至少含 $2r$ 个点，故 $|A|\ge2r-1$。更一般地，$A\cup\{i\}$ 的点都必须在含 $i$ 的分量中，因为其他分量不影响矩阵元。因而逐阶系数在增大的方盒中稳定。由因子分解，$J$ 和 $\rho_i$ 也有此局部性。}
+
+\bi{At equal activities the absolute row sums of the coefficients of order $m$ are at most $C^{m+1}$ by Cauchy's formula applied before taking the box limit. The resulting infinite convolutions are inverse by the finite identities order by order. For real positive $z$ in our range the limit in \eqref{eq:J} is the usual plane covariance divided by the density.}
+{在等活度下，先在有限方盒用 Cauchy 公式，得 $m$ 阶系数的绝对行和至多为 $C^{m+1}$。所得无限卷积由有限恒等式逐阶互逆。在所取范围内的正实 $z$ 处，式 \eqref{eq:J} 的极限即通常的平面协方差除以密度。}
+\end{proof}
+
+\subsection{\bi{A bond and a unit square}{一条键与一个单位方格}}
+\bi{Use $D_j=D_{0j}$ in the plane and write $e_1,e_2$ for the coordinate vectors. The needed coefficients are}
+{平面上记 $D_j=D_{0j}$，令 $e_1,e_2$ 为坐标单位向量。所需系数为}
+\begin{align}
+ D_0&=1+z+O(z^2),&
+ D_{e_1}&=-fz+(f-2f^2)z^2+O(z^3),\label{eq:b}\\
+ D_{2e_1}&=O(z^4),&
+ D_{e_1+e_2}&=-f^4z^3+O(z^4).\label{eq:q}
+\end{align}
+\bi{To check \eqref{eq:b}, $J_{ii}=1-\rho_i$ and for a neighboring pair $i,j$ one has}
+{为核对 \eqref{eq:b}，用 $J_{ii}=1-\rho_i$，且对于相邻的 $i,j$ 有}
+\[
+ J_{ij}= fz+(2f^2-3f)z^2+O(z^3).
+\]
+\bi{Indeed $\log(\rho_i/z_i)$ is the log of the numerator partition sum in $R_i/z_i$ minus $\log\Xi_\Lambda$. The terms of $\log\Xi_\Lambda$ through second order are $\sum z_i-\frac12\sum z_i^2+\sum_{i\sim j}f z_i z_j$, counting each bond once. In $J_{ij}$ the quadratic contributions are $-(2f+f^2)$ from $z_j^2$, $-f$ from $z_i z_j$ and $3f^2$ from the other neighbors of $j$. Inverting, the two diagonal factors in $(J-I)^2_{ij}$ supply $-2fz^2$. No vertex is adjacent to both endpoints.}
+{事实上，$\log(\rho_i/z_i)$ 是 $R_i/z_i$ 的分子配分和的对数减去 $\log\Xi_\Lambda$。后者到二阶为 $\sum z_i-\frac12\sum z_i^2+\sum_{i\sim j}f z_i z_j$，每条键计一次。在 $J_{ij}$ 中，二次项由 $z_j^2$ 给出 $-(2f+f^2)$，由 $z_i z_j$ 给出 $-f$，由 $j$ 的其余邻点给出 $3f^2$。求逆时 $(J-I)^2_{ij}$ 中两种含对角元的项给出 $-2fz^2$，没有同时与两端相邻的点。}
+
+\bi{At distance two, a term of order three requires two disjoint shortest paths apart from their endpoints. This excludes $2e_1$. For opposite corners $i,j$ of a square the monomial must use each site except $i$ once. Give the four bonds separate variables. Its coefficient vanishes upon deleting any bond by Lemma~\ref{lem:local}. We verify it is exactly minus the product of the four factors $f_e$.}
+{距离为二时，三阶项要求两条除端点外不交的最短路，排除了 $2e_1$。对于方格对角点 $i,j$，单项式必须对 $i$ 外的三个点各用一次。给四条键各自的变量。由引理 \ref{lem:local}，其系数在删去任一键后消失。下面验证系数恰为四个 $f_e$ 之积的相反数。}
+
+\bi{In $J_{ab}-\delta_{ab}$ the coefficient of $\prod_{k\in T}z_k$ for a nonempty set $T$ vanishes unless $b\in T$. When $a\notin T$ and $b\in T$ the coefficient is}
+{在 $J_{ab}-\delta_{ab}$ 中，非空点集 $T$ 对应的 $\prod_{k\in T}z_k$ 的系数只有在 $b\in T$ 时才可能非零。当 $a\notin T$ 且 $b\in T$ 时系数为}
+\[
+ [\prod_{k\in T}z_k]\,\log\Xi_T
+ \ \cdot\ \left(\prod_{k\sim a,\ k\in T}(1+f_{ak})-1\right).
+\]
+\bi{This follows by setting $z_a=0$ in the formula for $\log(\rho_a/z_a)$. The first factor is the sum of edge products on connected spanning subgraphs of $T$, by splitting graphs into connected components in the exponential series. In a product of entries in the inverse series, the sets $T$ partition the three sites, and each successive starting point is the preceding terminal site. Thus each new block can touch earlier vertices only at its starting point. No edge repeats and a product with two or more blocks cannot contain the full cycle. In the single block $- (J-I)_{ij}$ the three sites form a path, and the two remaining edges incident to $i$ occur together with coefficient one inside the parentheses. This proves \eqref{eq:q}.}
+{这是在 $\log(\rho_a/z_a)$ 的公式中令 $z_a=0$ 所得。第一因子为 $T$ 上连通生成子图的边权积之和，由指数级数按连通分量分解即得。在逆级数的矩阵元乘积中，各个 $T$ 将三个点划分开，且下一步起点是上一步终点。故每个新块只有起点能接触此前各点。没有边重复，含两块以上的乘积不可能包含整环。在单块 $-(J-I)_{ij}$ 中，三个点形成一条路，另两条接触 $i$ 的边在括号中同时出现的系数为一。由此得 \eqref{eq:q}。}

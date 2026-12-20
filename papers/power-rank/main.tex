@@ -1,0 +1,286 @@
+\newcommand{\shortTitle}{\bi{Relative approximation of Ising correlations}{Ising 关联的相对误差逼近}}
+\input{preamble}
+\title{\bi{How many chains approximate the critical Ising\\ correlation along a diagonal?}{沿对角线逼近临界 Ising 关联需要多少条链？}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\err}{\mathcal E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\la}{\lambda}
+\newcommand{\pow}{\mathrm{pow}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Let $D_n$ be the critical zero-field two-point function at displacement $(n,n)$ on the infinite square lattice. Starting from the diagonal product formula of Wu, we approximate the matrix $D_{i+j}$, $1\le i,j\le M$, in maximum entrywise relative error by a matrix of rank at most $q$. Put $T=\log(M/q)$. If $T$ and $q/T$ both tend to infinity, the negative logarithm of the optimal error is asymptotic to $\pi^2q/T$. Mixtures of $q$ ferromagnetic chain correlations achieve the same leading order. We use the exact lattice product to construct a positive spectral density with analytic continuation and a lower bound by a gamma density. The same rank law holds for every fixed positive power of the correlation and for inverse power kernels. A geometric application bounds how accurately spins along a carpet hole can reproduce the planar correlation after arbitrary site-dependent rescaling.}
+{令 $D_n$ 为无穷正方格零场临界模型中位移 $(n,n)$ 处的两点函数。从 Wu 的对角线乘积公式出发，用秩至多为 $q$ 的矩阵逼近 $D_{i+j}$（$1\le i,j\le M$），以逐项相对误差的最大值衡量精度。记 $T=\log(M/q)$。若 $T$ 与 $q/T$ 均趋于无穷，最优误差的负对数渐近等于 $\pi^2q/T$。用 $q$ 条铁磁链的关联作概率混合也能达到同一主阶。证明由真实格点乘积式构造正谱密度，给出其解析延拓及 Gamma 密度下界。同一秩规律也适用于关联的任意固定正次幂和负幂核。作为几何应用，本文限制了地毯孔边自旋在逐点任意正重标度之后拟合平面关联所能达到的精度。}
+\end{abstract}
+
+\section{\bi{Two notions of approximation}{两种逼近方式}}
+\bi{Take Ising spins on $\Z^2$ with Boltzmann weight proportional to $\exp(K\sum_{x\sim y}\sigma_x\sigma_y)$, each edge counted once. Take the infinite-volume free state at $K=\tfrac12\log(1+\sqrt2)$. Write}
+{考虑 $\Z^2$ 上的最近邻 Ising 模型，权重正比于 $\exp(K\sum_{x\sim y}\sigma_x\sigma_y)$，每条边计一次。取 $K=\tfrac12\log(1+\sqrt2)$ 处的无穷体积自由态。记}
+\[
+ D_n=\langle\sigma_{(0,0)}\sigma_{(n,n)}\rangle,\qquad
+ H_{ij}=D_{i+j}=\langle\sigma_{(-i,-i)}\sigma_{(j,j)}\rangle .
+\]
+\bi{We ask how many separable terms suffice to reproduce all these correlations on two segments, including the smallest entries to the prescribed relative accuracy. For a positive sequence $F$ define}
+{两段对角线之间的全部关联需要多少个分离项才能重现？我们要求最小的矩阵元也达到指定的相对精度。对正序列 $F$ 定义}
+\begin{equation}\label{err}
+ \err_q(F;M)=
+ \inf_{\substack{B\in\R^{M\times M}\\ \rank B\le q}}
+ \ \max_{1\le i,j\le M}\left|1-\frac{B_{ij}}{F(i+j)}\right|.
+\end{equation}
+\bi{Let $\err_q^{+}$ restrict the infimum to $B_{ij}=\sum_{\ell=1}^q p_\ell r_\ell^{i+j}$ with $p_\ell\ge0$ and $0<r_\ell<1$. For $F(0)=1$ we also require $\sum p_\ell=1$. At separation $n$ a zero-field one-dimensional Ising chain of coupling $\atanh r$ has correlation $r^n$, by multiplying the successive conditional means. Thus for $F=D$ one can first draw a single coupling and then measure on that chain. Only pair correlations along the chosen diagonal are at issue.}
+{记 $\err_q^{+}$ 为限制 $B_{ij}=\sum_{\ell=1}^q p_\ell r_\ell^{i+j}$、$p_\ell\ge0$、$0<r_\ell<1$ 后的下确界。当 $F(0)=1$ 时另要求 $\sum p_\ell=1$。逐步使用条件均值可知，耦合为 $\atanh r$ 的一维零场 Ising 链在距离 $n$ 处的关联为 $r^n$。因此对 $F=D$，可以先随机抽取一个耦合，再测量相应链。这里仅考察指定对角线上的两点关联。}
+
+\begin{theorem}\label{main}
+\bi{Let $F(n)=D_n^\la$ with fixed $\la>0$ or $F(n)=n^{-\alpha}$ with fixed $\alpha>0$, the latter defined only for $n\ge1$. Let $1\le q<M$ and $T=\log(M/q)$. If $T\to\infty$ and $q/T\to\infty$, then}
+{取 $F(n)=D_n^\la$，其中 $\la>0$ 固定。也可取仅在 $n\ge1$ 定义的 $F(n)=n^{-\alpha}$，其中 $\alpha>0$ 固定。设 $1\le q<M$，$T=\log(M/q)$。若 $T\to\infty$ 且 $q/T\to\infty$，则}
+\begin{equation}\label{th}
+ -\log\err_q(F;M)\sim-\log\err_q^{+}(F;M)\sim\pi^2 q/T .
+\end{equation}
+\bi{For every finite $M$ the exact rank of $[F(i+j)]$ is $M$.}
+{对每个有限 $M$，矩阵 $[F(i+j)]$ 的精确秩为 $M$。}
+\end{theorem}
+
+\bi{For example, take the smallest $q$ giving relative error at most $M^{-\zeta}$, for fixed $\zeta>0$. Both versions give $q\sim\zeta(\log M)^2/\pi^2$. At accuracy $\exp(-M^\zeta)$ with $0<\zeta<1$, both give $q\sim(1-\zeta)M^\zeta\log M/\pi^2$. These follow by testing the proposed values times $1\pm\ep$ and using monotonicity. In the second example replacing $\log(M/q)$ by $\log M$ would miss a factor.}
+{例如，固定 $\zeta>0$，求相对误差至多为 $M^{-\zeta}$ 的最小 $q$。两种方式均给出 $q\sim\zeta(\log M)^2/\pi^2$。若要求误差至多为 $\exp(-M^\zeta)$，其中 $0<\zeta<1$，则均有 $q\sim(1-\zeta)M^\zeta\log M/\pi^2$。将候选值分别乘以 $1\pm\ep$ 代入并使用单调性即可。第二个例子中若将 $\log(M/q)$ 换为 $\log M$ 就会丢失常数因子。}
+
+\bi{The Cauchy case $\alpha=1$ of the unrestricted problem admits the exact Zolotarev characterization of Moussa \cite[Theorem~1]{Mou}, also for finite sets. Exponential sums for power laws obtained by a logarithmic change of variables, trapezoidal quadrature and subsequent compression are studied in \cite[pp.~5--10]{McL}. For absolute error on functions with rates in a compact positive interval, see Koyama \cite[Theorem 2.14]{Koy}. Here the upper construction compresses both ends of a positive quadrature by matching moments. Integer distances make it possible to match the short distances exactly in one part of the quadrature. The lower bound allows arbitrary real factors and uses a well-spaced set of integer sites. For Ising correlations, an asymptotic replacement of $D_n$ by a power law would give no control at the accuracies in \eqref{th}.}
+{在无因子限制的 $\alpha=1$ 情形，Moussa 给出用 Zolotarev 数描述极小误差的精确公式，有限点集也包括在内 \cite[定理1]{Mou}。通过对数换元、梯形求积与后续压缩构造负幂的指数和可参见 \cite[第5–10页]{McL}。对支撑于正实轴紧区间的速率分布，绝对误差估计见 Koyama \cite[定理 2.14]{Koy}。本文通过匹配矩压缩正求积公式的两端。整数距离允许其中一部分求积在短距离精确匹配。下界允许任意实因子，关键在于选取对数间距合适的整数格点。对于 Ising 关联，仅以渐近幂律代替 $D_n$ 将无法控制式 \eqref{th} 所涉及的精度。}
+
+
+\section{\bi{A positive density for the lattice correlation}{格点关联的正谱密度}}
+
+\bi{We use the classical diagonal product \cite{Wu}, with the precise convention and a proof in \cite[Theorem~A.3, (A.4)]{CHM},}
+{采用经典对角线乘积式 \cite{Wu}，具体约定和证明见 \cite[定理A.3，式(A.4)]{CHM}，}
+\[
+ D_n=(2/\pi)^n\prod_{k=1}^{n-1}
+          \left(1-\frac1{4k^2}\right)^{k-n},\quad n\ge1,\qquad D_0=1.
+\]
+\begin{lemma}\label{dens}
+\bi{Both sequences in Theorem~\ref{main} have a representation}
+{定理 \ref{main} 中的两种序列均可写成}
+\begin{equation}\label{lap}
+ F(n)=\int_0^\infty e^{-nt}f(t)\,\dd t.
+\end{equation}
+\bi{Put $\alpha=\la/4$ in the Ising case. There are positive constants $c,C$ such that}
+{在 Ising 情形记 $\alpha=\la/4$。存在正常数 $c,C$ 使}
+\[
+ c t^{\alpha-1}e^{-t/2}\le f(t)\le C t^{\alpha-1}\qquad(t>0).
+\]
+\bi{The function $f$ is holomorphic on $\Re z>0$. For each $0<a<\pi/2$, throughout $|\arg z|\le a$,}
+{函数 $f$ 在 $\Re z>0$ 内全纯。对每个 $0<a<\pi/2$，在扇区 $|\arg z|\le a$ 内有}
+\[
+ |f(z)|\le C_a |z|^{\alpha-1}.
+\]
+\bi{In the Ising case one may multiply the last bound by $e^{-c_a|z|}$ for some $c_a>0$, changing $C_a$.}
+{在 Ising 情形，适当改变 $C_a$ 后，还可在最后一式右端乘以 $e^{-c_a|z|}$，其中 $c_a>0$。}
+\end{lemma}
+
+\begin{proof}
+\bi{For the power kernel take $f(t)=t^{\alpha-1}/\Gamma(\alpha)$. For Ising we first show}
+{负幂核直接取 $f(t)=t^{\alpha-1}/\Gamma(\alpha)$。在 Ising 情形先证明}
+\begin{equation}\label{levy}
+ \log D_n=\int_0^\infty(e^{-nt}-1)\frac{\dd t}{4t\cosh^2(t/4)} .
+\end{equation}
+\bi{At integer $n\ge1$ the second difference of the right hand side is}
+{在整数 $n\ge1$ 处，右端的二阶差分为}
+\[
+ \int_0^\infty e^{-nt}\big(e^{t/2}+e^{-t/2}-2\big)\frac{\dd t}t
+       =-\log(1-1/(4n^2)),
+\]
+\bi{as for the product. Both sides vanish at zero. Their first differences tend to zero, by dominated convergence for the integral and by the Wallis product $\prod_{k\ge1}(1-1/(4k^2))=2/\pi$ for the lattice expression. This proves \eqref{levy}. Its exponent agrees with the Barnes beta law of \cite[Theorem~2.4, (2.6)]{Ost}, with two unit periods and $b_0=b_1=b_2=1/2$, since}
+{与乘积式所得一致。两端在零点都消失。一阶差分都趋于零，积分一端用控制收敛，格点一端用 Wallis 乘积 $\prod_{k\ge1}(1-1/(4k^2))=2/\pi$。式 \eqref{levy} 得证。该指数对应 \cite[定理2.4，式(2.6)]{Ost} 中的 Barnes beta 分布，取两个单位周期及 $b_0=b_1=b_2=1/2$，因为}
+\[
+ \frac1{4\cosh^2(t/4)}=
+ \frac{e^{-t/2}(1-e^{-t/2})^2}{(1-e^{-t})^2}.
+\]
+
+\bi{For explicit control split $\la$ times the measure in \eqref{levy} into $\alpha e^{-t/2}\dd t/t$ and $g(t)\dd t$, where}
+{为获得显式控制，将式 \eqref{levy} 中测度的 $\la$ 倍分为 $\alpha e^{-t/2}\dd t/t$ 与 $g(t)\dd t$，其中}
+\[
+ g(t)=\alpha\big(\sech^2(t/4)-e^{-t/2}\big)/t.
+\]
+\bi{This remainder is nonnegative on the positive axis, bounded at zero and integrable. Let $b=\int_0^\infty g(t)\dd t$. With $\rho(t)=2^{-\alpha}t^{\alpha-1}e^{-t/2}/\Gamma(\alpha)$, the first part gives the transform $(1+2n)^{-\alpha}$ of $\rho$. Expanding the other exponential gives the probability density}
+{余项在正轴上非负，在零点有界，且可积。令 $b=\int_0^\infty g(t)\dd t$。置 $\rho(t)=2^{-\alpha}t^{\alpha-1}e^{-t/2}/\Gamma(\alpha)$，第一部分给出 $\rho$ 的变换 $(1+2n)^{-\alpha}$。展开另一个指数便得到概率密度}
+\[
+ f=e^{-b}\left(\rho+\sum_{j\ge1}\frac{\rho*g^{*j}}{j!}\right).
+\]
+\bi{Here $*$ is convolution on the positive half-line. The first term gives the lower bound.}
+{这里 $*$ 表示正半轴上的卷积。首项给出下界。}
+
+\bi{In the right half-plane use the principal power and integrate along the segment from $0$ to $z$ for each convolution. On the stated sector $|g(z)|\le C_a e^{-d_a|z|}$ with $d_a=\cos(a)/2$, by the removable singularity at zero and the formula in exponentials. Integration over a simplex gives}
+{在右半平面取幂的主支，各次卷积沿 $0$ 到 $z$ 的线段积分。在上述扇区内，由零点处的可去奇点及指数表达式得 $|g(z)|\le C_a e^{-d_a|z|}$，其中 $d_a=\cos(a)/2$。在单纯形上积分得到}
+\[
+ |(\rho*g^{*j})(z)|\le
+   \frac{2^{-\alpha}C_a^j|z|^{\alpha+j-1}e^{-d_a|z|}}{\Gamma(\alpha+j)} .
+\]
+\bi{Rescaling each integral to a fixed simplex gives holomorphy by domination on compact sets. The series converges locally uniformly. Since $C_a^j/\Gamma(\alpha+j)\le C'_a(d_a/2)^j$, the sum has the claimed exponential bound.}
+{把积分缩放到固定单纯形，利用紧集上的可积控制即得全纯性。级数局部一致收敛。由于 $C_a^j/\Gamma(\alpha+j)\le C'_a(d_a/2)^j$，求和得到所需指数界。}
+\end{proof}
+
+\bi{In particular $F(n)\asymp n^{-\alpha}$ for $n\ge1$. The Gram functions $e^{-kt}$ with integer index $1\le k\le M$ are linearly independent in $L^2(f(t)\dd t)$, by setting $r=e^{-t}$ and using polynomial uniqueness. This proves the exact rank assertion.}
+{特别地，$n\ge1$ 时 $F(n)\asymp n^{-\alpha}$。整数下标为 $1\le k\le M$ 的 Gram 函数 $e^{-kt}$ 在 $L^2(f(t)\dd t)$ 中线性无关，只需令 $r=e^{-t}$ 并用多项式唯一性。由此得精确秩结论。}
+
+
+\section{\bi{A lower bound for arbitrary separated sums}{任意分离和的误差下界}}
+\bi{Let $h=(T-\log 2)/q$. For $0\le l\le q$ choose the nearest integer $i_l$ to $qe^{lh}-1/4$, and put $x_l=i_l+1/4$. Eventually these are distinct valid sites, since the largest target is $M/2$ before shifting, and the smallest spacing is at least $qh\to\infty$. Write}
+{令 $h=(T-\log 2)/q$。对 $0\le l\le q$，取最接近 $qe^{lh}-1/4$ 的整数 $i_l$，置 $x_l=i_l+1/4$。最终这些点互异且处于允许范围，因为平移前最大目标是 $M/2$，最小间距至少为 $qh\to\infty$。写成}
+\[
+ u_l=\log x_l=\log q+lh+\delta_l,\qquad
+ \max_l|\delta_l|=O(1/q)=o(h).
+\]
+\bi{Restrict the target matrix to these indices and multiply row and column $l$ by $(2x_l)^{\alpha/2}$. Call the result $A$. The upper bound on $F$ gives $A_{lk}\le C f_0(u_l-u_k)$ with $f_0(u)=(\cosh(u/2))^{-\alpha}$. By exponential decay, all row and column sums are at most $C'/h$. More importantly we have a matrix lower bound}
+{把目标矩阵限制到这些下标上，将第 $l$ 行和列均乘以 $(2x_l)^{\alpha/2}$，所得矩阵记为 $A$。令 $f_0(u)=(\cosh(u/2))^{-\alpha}$，由 $F$ 的上界得 $A_{lk}\le C f_0(u_l-u_k)$。指数衰减使所有行列和至多为 $C'/h$。关键还在于以下矩阵下界}
+\[
+ A\succeq c'[f_0(u_l-u_k)]_{l,k=0}^q .
+\]
+\bi{Indeed, subtracting the lower density in Lemma~\ref{dens} leaves a positive Gram matrix. The subtracted kernel before scaling is proportional to $(i_l+i_k+1/2)^{-\alpha}=(x_l+x_k)^{-\alpha}$.}
+{事实上，减去引理 \ref{dens} 中的密度下界后仍为半正定 Gram 矩阵。被减去的核在缩放前正比于 $(i_l+i_k+1/2)^{-\alpha}=(x_l+x_k)^{-\alpha}$。}
+
+\bi{For the Fourier transform with phase $e^{-\ii \xi u}$, substitution of $e^u$ and the beta integral give}
+{傅里叶变换取相位 $e^{-\ii \xi u}$。以 $e^u$ 换元并使用 beta 积分得}
+\[
+ \widehat f_0(\xi)=\frac{2^\alpha|\Gamma(\alpha/2+\ii\xi)|^2}{\Gamma(\alpha)},
+ \qquad
+ \min_{|\xi|\le\pi/h}\widehat f_0(\xi)
+    \ge c_\alpha h^{(1-\alpha)_+} e^{-\pi^2/h}.
+\]
+\bi{Here $s_+=\max(s,0)$ and the estimate follows by Stirling's formula, using positivity on bounded intervals. In $L^2[-\pi/h,\pi/h]$, orthogonality and expansion of $e^{\ii\xi\delta_l}$ give for any vector $v$}
+{其中 $s_+=\max(s,0)$。估计由 Stirling 公式及有界区间上的严格正性得到。在 $L^2[-\pi/h,\pi/h]$ 中用正交性和 $e^{\ii\xi\delta_l}$ 的幂级数，对任意向量 $v$ 有}
+\[
+ \left\|\sum_l v_l e^{\ii lh\xi}(e^{\ii\xi\delta_l}-1)\right\|_2
+ \le\sqrt{\frac{2\pi}{h}}\,\|v\|_2
+       \left(e^{\pi\max|\delta_l|/h}-1\right).
+\]
+\bi{In fact the term of degree $j$ uses the orthogonal sum with coefficients $v_l\delta_l^j$, followed by multiplication by $(\ii\xi)^j/j!$. The parenthesis tends to zero. Fourier inversion restricted to this band therefore gives}
+{具体说来，第 $j$ 次项先取系数为 $v_l\delta_l^j$ 的正交和，再乘以 $(\ii\xi)^j/j!$。上式括号趋于零。故傅里叶反演只保留此频段就给出}
+\[
+ \lambda_{\min}(A)\ge c h^{-1+(1-\alpha)_+}e^{-\pi^2/h}.
+\]
+\bi{Any approximation of rank at most $q$ is singular on these $q+1$ sites, also after scaling. Its operator norm error is at least $\lambda_{\min}(A)$. If the relative error is $\ep$, that norm is at most $C'\ep/h$ by the absolute row and column sums. Thus}
+{秩至多为 $q$ 的逼近在这 $q+1$ 个点上的限制必奇异，缩放后仍然如此。故其算符范数误差至少为 $\lambda_{\min}(A)$。若相对误差为 $\ep$，则由绝对行列和可知该范数至多为 $C'\ep/h$。因此}
+\begin{equation}\label{lo}
+ -\log\err_q(F;M)\le\pi^2/h+O(1+\log(1/h))\sim\pi^2 q/T.
+\end{equation}
+
+\section{\bi{Positive sums with the matching rate}{达到相同速率的正指数和}}
+\bi{Fix $0<a<\pi/2$. We construct a relative approximation of order $O_a(e^{-w})$ for $w\to\infty$ and $M/w\to\infty$. Put $\Delta=2\pi a/w$, $t_l=e^{l\Delta}$ for all integers $l$. The positive sum}
+{固定 $0<a<\pi/2$。设 $w\to\infty$ 且 $M/w\to\infty$，目标是构造相对误差为 $O_a(e^{-w})$ 的逼近。令 $\Delta=2\pi a/w$，对任意整数 $l$ 置 $t_l=e^{l\Delta}$。正项和}
+\[
+ S(n)=\sum_{l\in\Z}\omega_l e^{-nt_l},\qquad
+ \omega_l=\Delta t_l f(t_l)
+\]
+\bi{has this accuracy uniformly for all integers $n\ge1$, including $n=0$ in the Ising case. To see this, apply the trapezoidal rule to $g_n(u)=e^u f(e^u)\exp(-ne^u)$. Its integral is $F(n)$. On each of the lines $\Im u=\pm a$ the integral of its modulus is at most $C_a n^{-\alpha}$ by Lemma~\ref{dens} and the substitution $t=e^{\Re u}$. For $n=0$ in the Ising case the extra exponential decay gives a constant bound. Shifting the contour therefore gives}
+{对全部整数 $n\ge1$ 一致达到这一精度，Ising 情形还包括 $n=0$。事实上，对 $g_n(u)=e^u f(e^u)\exp(-ne^u)$ 使用梯形公式，其积分为 $F(n)$。由引理 \ref{dens} 并令 $t=e^{\Re u}$ 可知，在 $\Im u=\pm a$ 两直线上，模的积分均至多为 $C_a n^{-\alpha}$。Ising 情形 $n=0$ 时额外的指数衰减给出常数上界。平移积分路径即得}
+\[
+ |\widehat g_n(\xi)|\le C_a F(n)e^{-a|\xi|}.
+\]
+\bi{Periodizing $g_n$ with period $\Delta$ gives a continuous function by uniform convergence on a period. Its absolutely summable Fourier coefficients are $\widehat g_n(2\pi k/\Delta)/\Delta$. Evaluation at zero gives the stated relative error by summing the geometric tail.}
+{以 $\Delta$ 为周期将 $g_n$ 周期化，在一个周期上一致收敛得到连续函数。其傅里叶系数为 $\widehat g_n(2\pi k/\Delta)/\Delta$ 且绝对可和。在零点取值，对几何尾项求和，即得所述相对误差。}
+
+
+\begin{lemma}\label{gauss}
+\bi{For a finite positive measure of infinite support in a bounded interval, $m$ nodes strictly between its extreme support points and positive weights suffice to integrate all polynomials of degree at most $2m-1$ exactly.}
+{对有界区间上支撑无限的有限正测度，取支撑两端严格之间的 $m$ 个节点和相应正权，足以精确积分次数至多为 $2m-1$ 的所有多项式。}
+\end{lemma}
+\begin{proof}
+\bi{The monic orthogonal polynomial of degree $m$ must have $m$ sign changes in the interval. Otherwise the product of its sign-changing linear factors has lower degree and gives a nonzero inner product with it. Take these roots as nodes and integrate the Lagrange interpolation polynomials for weights. Polynomial division and orthogonality give exactness. Applying it to the squares of the interpolation polynomials proves positivity.}
+{首一的 $m$ 次正交多项式在区间内必有 $m$ 个变号点。否则所有变号线性因子的乘积次数较低，却与之内积非零。将这些根作节点，以 Lagrange 插值基函数的积分为权。由多项式除法及正交性得到精确性，再应用到插值基函数的平方即知权为正。}
+\end{proof}
+
+\paragraph{\bi{Small rates.}{小衰减率。}}
+\bi{For $t_l<w/M$, compress the measure of masses $\omega_l$ at $t_l$ by Lemma~\ref{gauss} with $m=\lceil 10w\rceil$. Its mass is at most $C(w/M)^\alpha$ by a geometric sum. For $0\le n\le2M$ we have $nt\le2w$ on the original and compressed supports. The Taylor remainder for $e^{-nt}$ of degree $2m-1$ is bounded by $(2w)^{2m}/(2m)!\le e^{-3w}$. The absolute error is thus at most $2C(w/M)^\alpha e^{-3w}$. Since $F(n)\ge cM^{-\alpha}$ throughout the required range, the relative error is $O(e^{-w})$.}
+{对 $t_l<w/M$，将节点 $t_l$ 处质量为 $\omega_l$ 的测度用引理 \ref{gauss} 压缩，取 $m=\lceil10w\rceil$。几何求和给出总质量至多为 $C(w/M)^\alpha$。对 $0\le n\le2M$，压缩前后的支撑均满足 $nt\le2w$。函数 $e^{-nt}$ 的 $2m-1$ 次 Taylor 余项至多为 $(2w)^{2m}/(2m)!\le e^{-3w}$。故绝对误差至多为 $2C(w/M)^\alpha e^{-3w}$。由所需范围内 $F(n)\ge cM^{-\alpha}$，相对误差为 $O(e^{-w})$。}
+
+\paragraph{\bi{Large rates.}{大衰减率。}}
+\bi{For $t_l>1$, use the variable $r=e^{-t_l}\in(0,e^{-1})$. Set $b=0$ for Ising, $b=1$ for the power kernel. The measure of masses $\omega_l e^{-bt_l}$ has bounded mass by the estimate for $S(b)$. Apply Lemma~\ref{gauss} to this measure with the same $m$. At integer $n\ge b$ the integrand is $r^{n-b}$. Up to $n=b+2m-1$ there is no error. For larger $n$ the absolute error is $O(e^{-(n-b)})$, hence the relative error is $O(e^{-w})$. Multiply the quadrature weights by $r^{-b}$ to return to the common form.}
+{对 $t_l>1$ 改用变量 $r=e^{-t_l}\in(0,e^{-1})$。Ising 情形取 $b=0$，负幂核取 $b=1$。由 $S(b)$ 的估计，节点质量为 $\omega_l e^{-bt_l}$ 的测度总质量有界。以同样的 $m$ 应用引理 \ref{gauss}。对整数 $n\ge b$，被积函数为 $r^{n-b}$。直到 $n=b+2m-1$ 都没有误差。更大 $n$ 时绝对误差为 $O(e^{-(n-b)})$，故相对误差为 $O(e^{-w})$。将求积权乘以 $r^{-b}$ 即回到统一形式。}
+
+\paragraph{\bi{Counting the terms.}{计数。}}
+\bi{Retain the middle rates unchanged. In the Ising case divide all weights by their sum $1+O_a(e^{-w})$ as found at $n=0$. The relative error stays $O_a(e^{-w})$. The number of terms is at most}
+{中间部分保持不变。Ising 情形将所有权除以其和，此和由 $n=0$ 得到，为 $1+O_a(e^{-w})$。相对误差仍为 $O_a(e^{-w})$。项数至多为}
+\[
+ 1+\frac{w}{2\pi a}\log(M/w)+2\lceil10w\rceil .
+\]
+\bi{Fix $0<\ep<1$ and put $w=(1-\ep)2\pi a\, q/T$. Then $\log(M/w)=T+\log T+O_{a,\ep}(1)$ and the count is eventually below $q$. Letting $\ep\downarrow0$ and $a\uparrow\pi/2$ proves Theorem~\ref{main} by \eqref{lo}.}
+{固定 $0<\ep<1$，取 $w=(1-\ep)2\pi a\, q/T$。则 $\log(M/w)=T+\log T+O_{a,\ep}(1)$，项数最终小于 $q$。再令 $\ep\downarrow0$、$a\uparrow\pi/2$，结合式 \eqref{lo} 即证定理 \ref{main}。}
+
+\begin{corollary}\label{cont}
+\bi{For $(x+y)^{-\alpha}$ with arbitrary real $x,y\in[1,M]$, define the same errors using arbitrary sums of $q$ separable functions and positive exponential sums, respectively. The conclusion \eqref{th} holds with $T=\log M$ whenever $T,q/T\to\infty$, with no further relation between them.}
+{对任意实数 $x,y\in[1,M]$ 上的 $(x+y)^{-\alpha}$，分别用任意 $q$ 项分离函数之和以及正指数和定义同样的误差。只要 $T=\log M$ 与 $q/T$ 均趋于无穷，式 \eqref{th} 就成立，无需二者间的其他关系。}
+\end{corollary}
+\begin{proof}
+\bi{For the lower bound take $x_l=e^{lh}$, $h=T/q$, with no shift and no rounding. The Fourier argument applies verbatim. For the upper bound take $n=x+y$ and use the same small-rate compression. Keep all middle nodes up to $t_l\le 2w$. Omit larger rates since $e^{-nt_l}\le e^{-2w}e^{-nt_l/2}$ and $S(n/2)=O(n^{-\alpha})$ by the same integral estimate for real arguments. The middle interval has logarithmic length $T+\log 2$.}
+{下界取 $x_l=e^{lh}$、$h=T/q$，不平移也不取整，傅里叶论证直接适用。上界取 $n=x+y$，小衰减率压缩方式不变。中间节点保留到 $t_l\le2w$。更大衰减率直接略去，因为 $e^{-nt_l}\le e^{-2w}e^{-nt_l/2}$ 且实参数的相同积分估计给出 $S(n/2)=O(n^{-\alpha})$。中间区间的对数长度为 $T+\log2$。}
+\end{proof}
+
+
+\section{\bi{What a hole boundary can reproduce}{孔边关联能复现何种精度}}
+
+\bi{For a separate application, consider a finite planar zero-field Ising ferromagnet with free boundary. Take two disjoint ordered lists of distinct vertices $a_1,\ldots,a_M$ and $b_1,\ldots,b_M$ on a common face, the first list followed cyclically by the reversed second list. If a set of at most $q$ vertices meets every path between the lists, then}
+{作为另一项应用，考虑有限平面零场自由边界铁磁 Ising 模型。在同一面上取两列共 $2M$ 个互异顶点 $a_1,\ldots,a_M$ 和 $b_1,\ldots,b_M$，沿面周界先依次遇到第一列，再逆序遇到第二列。若存在至多含 $q$ 个顶点的集合截断两列间的每条路径，则}
+\[
+ \rank [\,\langle\sigma_{a_i}\sigma_{b_j}\rangle\,]_{i,j=1}^M\le q .
+\]
+\bi{Indeed every minor of order $q+1$ vanishes by the boundary path criterion of Lis \cite[Corollary~2.2 and its proof]{Lis}. One can make the chosen face exterior by changing the plane embedding. The bound passes to a free limit whenever it holds for the same lists in every sufficiently large volume. For arbitrary $A_i,B_j>0$ it follows that}
+{事实上，由 Lis 的边界路径判据 \cite[推论2.2及其证明]{Lis}，每个 $q+1$ 阶子式都为零。改变平面嵌入即可让指定面成为外面。若所有充分大体积对相同的两列点均满足此秩界，取自由极限后仍成立。故对任意 $A_i,B_j>0$ 有}
+\[
+ \max_{i,j}\left|1-
+ \frac{\langle\sigma_{a_i}\sigma_{b_j}\rangle}{A_i B_j F(i+j)}\right|
+ \ge \err_q(F;M),
+\]
+\bi{since diagonal rescaling preserves rank.}
+{因为对角重标度保持秩。}
+
+\begin{example}\label{carpet}
+\bi{Use the frame geometry of \cite{base}. From a single cell form $C_n$ by placing copies of $C_{n-1}$ along just the outermost ring of a $b_n$ by $b_n$ array. Put spins on retained cell centers with edges at unit distance. Assume all $b_i$ are odd and at least three. Write $L=\prod_{i\le n}b_i$, $w=L/b_n$, and suppose $b_n\ge9$. In a noncorner copy of $C_n$ in $C_{n+1}$ let $y=0$ be its side facing the central hole. Use integer coordinates $0,\ldots,L-1$ in this copy, and put}
+{采用文献 \cite{base} 的外框几何。由单个格子开始，在 $b_n\times b_n$ 的阵列中仅沿最外圈放置 $C_{n-1}$ 的副本，得到 $C_n$。在保留格心上放自旋，单位距离连边。设各 $b_i$ 为至少三的奇数。记 $L=\prod_{i\le n}b_i$、$w=L/b_n$，并设 $b_n\ge9$。在 $C_{n+1}$ 中选一个非角位置的 $C_n$，以 $y=0$ 为朝向中央洞的一侧，在此副本内采用整数坐标 $0,\ldots,L-1$。令}
+\[
+ c=(L-1)/2,\qquad c'=\lfloor b_n/4\rfloor w+(w-1)/2,\qquad
+ M=\lfloor L/8\rfloor .
+\]
+\bi{Take the two lists $(c-i,0)$ and $(c+j,0)$, with $1\le i,j\le M$. The intact row makes their graph distance exactly $i+j$. The two vertical segments $x=c',c$, $0\le y\le c$, together contain just $q=2^n$ vertices. In fact, in mixed radix with bases $b_1,\ldots,b_n$ from least to most significant, both columns have only interior digits. Every digit of $y$ must therefore be an endpoint digit, with the top one necessarily zero.}
+{取两列点 $(c-i,0)$ 与 $(c+j,0)$，其中 $1\le i,j\le M$。完整行保证图距离恰为 $i+j$。两条竖线段 $x=c',c$、$0\le y\le c$ 合计仅含 $q=2^n$ 个顶点。事实上，从低到高采用基数 $b_1,\ldots,b_n$ 的混合进制，两列的每一位都取内部数字。因此 $y$ 的每一位都必须是端点数字，且最高位只能为零。}
+
+\bi{These vertices separate the two lists. The first list lies strictly between the columns since $c-c'>M$. It cannot exit across $y=0$ into the hole, and at $y=c$ between the columns both highest digits are interior, so that the entire transverse segment is missing. This separation persists in every larger frame. Hence Theorem~\ref{main} bounds the best fit to either the exact planar diagonal sequence or a power law, uniformly in the couplings.}
+{这些顶点分开了两列点。由于 $c-c'>M$，第一列点严格位于两竖线之间。它不能越过 $y=0$ 进入洞中，而 $y=c$ 时两竖线之间的两个坐标最高位都在内部，整条横段均无格点。这个分隔在所有更大外框中保持。因此定理 \ref{main} 对拟合真实平面对角线序列或负幂核均给出限制，对耦合一致。}
+
+\bi{For instance take $b_i=3^{\lceil 2^i/i^\nu\rceil}$ with fixed $\nu>1$. Summing the final terms of this geometric progression with a polynomial factor gives $\log L\sim 2(\log3)2^n/n^\nu$. Indeed the indices below $n/2$ contribute $O(2^{n/2}+n)$ and for the others the term at $n-j$ relative to that at $n$ is asymptotic to $2^{-j}$ for fixed $j$, bounded by a constant times $2^{-j}$. The maximum relative error is at least}
+{例如取 $b_i=3^{\lceil 2^i/i^\nu\rceil}$，其中 $\nu>1$ 固定。对带多项式因子的几何项从末端求和得 $\log L\sim 2(\log3)2^n/n^\nu$。事实上，低于 $n/2$ 的下标仅贡献 $O(2^{n/2}+n)$。其余项中，固定 $j$ 时第 $n-j$ 项与末项之比趋于 $2^{-j}$，且一致地至多为 $2^{-j}$ 的常数倍。最大相对误差至少为}
+\[
+ \exp\left[-\left(\frac{\pi^2}{2\log3}+o(1)\right)n^\nu\right].
+\]
+\bi{In particular no bound $O(L^{-\delta})$ with fixed $\delta>0$ can hold on these full segments. This is a constraint on a fit along the hole. It does not determine a critical exponent for the carpet interior or an optimum over Ising networks.}
+{所以在这两整段上不可能有固定 $\delta>0$ 的 $O(L^{-\delta})$ 误差界。这是孔边拟合的限制，未确定地毯内部的临界指数或 Ising 网络中的最优误差。}
+\end{example}
+
+\input{contributions}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Mou} J. E. Moussa.
+\href{https://arxiv.org/abs/1909.06911}{Minimax separation of the Cauchy kernel}.
+arXiv:1909.06911.
+\bibitem{Koy} Y. M. Koyama. Exponential sum approximations of finite completely monotonic functions. \href{https://arxiv.org/abs/2301.08931}{arXiv:2301.08931}.
+\bibitem{McL} W. McLean.
+\href{https://arxiv.org/abs/1606.00123}{Exponential sum approximations for $t^{-\beta}$}.
+arXiv:1606.00123.
+\bibitem{Wu} T. T. Wu.
+\href{https://doi.org/10.1103/PhysRev.149.380}{Theory of Toeplitz determinants and the spin correlations of the two-dimensional Ising model. I}.
+\emph{Phys. Rev.} \textbf{149} (1966), 380.
+\bibitem{CHM} D. Chelkak, C. Hongler, R. Mahfouf.
+\href{https://arxiv.org/abs/1904.09168v4}{Magnetization in the zig-zag layered Ising model and orthogonal polynomials}.
+arXiv:1904.09168v4.
+\bibitem{Ost} D. Ostrovsky.
+\href{https://doi.org/10.1214/ECP.v18-2445}{Theory of Barnes beta distributions}.
+\emph{Electron. Commun. Probab.} \textbf{18} (2013).
+\href{https://arxiv.org/abs/1305.4422}{arXiv:1305.4422}.
+\bibitem{Lis} M. Lis.
+\href{https://arxiv.org/abs/1606.06068}{The planar Ising model and total positivity}.
+arXiv:1606.06068.
+\bibitem{base}
+\emph{Local expansions and positive-temperature order for the Ising model on lattices and carpets}.
+No.~40, \href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets}{Ising-in-a-field, c03c196}.
+\end{thebibliography}
+\end{document}

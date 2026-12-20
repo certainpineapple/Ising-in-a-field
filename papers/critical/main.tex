@@ -1,0 +1,431 @@
+\newcommand{\shortTitle}{\bi{Critical Ising correlations on frame carpets}{外框地毯上的临界 Ising 关联}}
+\input{preamble}
+\usepackage{tikz}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\spm}{M_{\mathrm{sp}}}
+\newcommand{\kc}{K_{\mathrm c}}
+\newcommand{\fr}{\mathrm f}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\bi{Critical Ising correlations and field response\\on carpets of growth exponent one}{增长指数为一的地毯上的临界 Ising 关联与外场响应}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We study the critical point of nearest-neighbor Ising ferromagnets on a family of planar frame carpets with variable scale ratios. For the examples constructed here, the volume growth exponent is uniformly one and the spatially averaged magnetization vanishes continuously at the transition. For any prescribed $0<\eta<1$, at criticality the negative logarithm of the correlation at graph distance $R$ has order $(\log R)^\eta$. Another example has order $\log R/\log\log R$. The estimates apply to an average over centers and also, simultaneously in all directions, to almost every root in the local limit. The lower bound holds for every pair. The same orders describe the negative logarithm of the magnetization in field $1/R$. We bound effective couplings between sets of dual spins to construct intersecting open circuits. This also gives a finite-scale sufficient condition for order.}
+{本文研究一族变倍率平面外框地毯上的最近邻铁磁 Ising 模型。在所构造的例子中，球体积的一致增长指数为一，空间平均磁化在临界点连续消失。给定任意 $0<\eta<1$，可使临界两点函数负对数在图距离 $R$ 上为 $(\log R)^\eta$ 阶。另一例子给出 $\log R/\log\log R$ 阶。这些估计适用于球心等权平均，也适用于局部极限中几乎每个根的所有远方向。关联下界适用于每一对点。场强为 $1/R$ 时，磁化的负对数具有相同的阶。证明通过控制对偶自旋集合间的有效耦合构造必相交的开回路，由此还得到有序的有限尺度充分条件。}
+\end{abstract}
+\tableofcontents
+
+\section{\bi{Question and results}{问题与结果}}
+\bi{On a highly inhomogeneous magnet, an average two-point function could be dominated by a sparse set of sites. Does a slowly decaying average say anything about a typical site? We answer this question at the level of the order of the logarithm, on a family with arbitrarily large jumps in length scale. All bonds have the same strength.}
+{在高度非均匀的磁体上，少量位置可能主导两点函数的均值。平均关联衰减缓慢，典型位置上的关联是否也衰减缓慢？本文对一族允许尺度任意大跳跃、所有键强相同的图，在对数的阶上回答这一问题。}
+
+\subsection{\bi{Geometry and conventions}{几何与约定}}
+\bi{Use the frame construction of \cite[model and dimension sections]{base}. Start with one cell $C_0$, and in a $b_i\times b_i$ array put copies of $C_{i-1}$ along the outermost ring only, with integers $b_i\ge3$. The retained cell centers are vertices, joined at unit Euclidean distance, including across seams. Write}
+{沿用文献 \cite[模型与维数部分]{base} 的外框构造。$C_0$ 是一个格子，在 $b_i\times b_i$ 阵列中仅沿最外圈放置 $C_{i-1}$ 的副本构成 $C_i$，其中 $b_i\ge3$ 为整数。保留格心作为顶点，欧氏距离为一即连边，包括跨缝的边。记}
+\[
+ L_n=\prod_{i=1}^n b_i,\qquad V_n=|C_n|=\prod_{i=1}^n4(b_i-1),\qquad
+ n(R)=\min\{i:L_i\ge20R\}.
+\]
+\bi{The empty products are one. Clamping both coordinates to a block maps the graph onto that block without increasing distances since its outer rows are full. Thus graph distance $d$ within a block is intrinsic. Every child touches the perimeter of its parent. The diameter satisfies $D_i\le 2D_{i-1}+2L_i\le6L_i$. An infinite graph is obtained by successively choosing one child position for the previous block, for example alternating opposite corners. For the random root $o$, start at $C_0$ and choose these positions independently and uniformly.}
+{空积为一。将两坐标截到任一块的范围内，因外周完整，得到不增距的图收缩。故块内图距离 $d$ 与外部无关。每个子块接触母块外周，直径满足 $D_i\le 2D_{i-1}+2L_i\le6L_i$。逐层选择旧块在母块中的位置得到无限并图，例如交替选取相对角。随机根 $o$ 从 $C_0$ 出发，每层独立等概率选取子块位置。}
+
+\bi{A coordinate square of radius $R$ meets at most nine aligned $i$-squares when $L_{i-1}\le R<L_i$. Each contributes at most $C(1+R/L_{i-1})V_{i-1}$ sites along its four sides. In any infinite embedding}
+{若 $L_{i-1}\le R<L_i$，坐标半径 $R$ 的方盒至多碰到九个对齐的 $i$ 级方格。每格沿四边贡献至多 $C(1+R/L_{i-1})V_{i-1}$ 个点。任意无限嵌入均有}
+\begin{equation}\label{vol}
+ R+1\le |B_d(x,R)|\le C R4^{n(R)} .
+\end{equation}
+\bi{Hence $\log L_i/i\to\infty$ gives uniform volume growth exponent one.}
+{因此 $\log L_i/i\to\infty$ 时球体积的一致增长指数为一。}
+
+\bi{Use weights $\exp(K\sum_{xy\in E}\sigma_x\sigma_y+h\sum_x\sigma_x)$ with $\sigma_x=\pm1$ and $K>0$. Superscripts $\fr,+$ denote free boundary and the outermost rows fixed plus. Put}
+{自旋 $\sigma_x=\pm1$，权重为 $\exp(K\sum_{xy\in E}\sigma_x\sigma_y+h\sum_x\sigma_x)$，$K>0$。上标 $\fr,+$ 分别指自由边界、最外周自旋固定为正。记}
+\[
+ p(K,h)=\lim_{N\to\infty}V_N^{-1}\log Z_{C_N}^{\fr}(K,h),\quad
+ \spm(K)=\partial_{h+}p(K,0),\quad \kc=\inf\{K:\spm(K)>0\}.
+\]
+\bi{Write $G_N^\xi(x,y)$ for the full zero-field two-point function at $\kc$ and $\Sigma_R(x)$ for the distance-$R$ sphere in $C_N$. For fixed positive integer $R$ the spheres are nonempty for all large $N$. We use}
+{令 $G_N^\xi(x,y)$ 表示 $\kc$ 处零场完整两点函数，$\Sigma_R(x)$ 为 $C_N$ 中距离 $R$ 的球面。固定正整数 $R$ 后，$N$ 足够大时各球面非空。本文取}
+\[
+ g_\xi(R)=\lim_{N\to\infty}\frac1{V_N}\sum_{x\in C_N}
+ \frac1{|\Sigma_R(x)|}\sum_{y\in\Sigma_R(x)}G_N^\xi(x,y),
+ \qquad m(h)=\partial_{h+}p(\kc,h).
+\]
+
+\subsection{\bi{Hypotheses and conclusions}{条件与结论}}
+\bi{We separate three conditions on the ratios. The first is a fractional moment condition, the second supplies isolated corridors, and the third controls transmission across seams.}
+{区分三个倍率条件。第一条控制分数阶矩，第二条保证有足够多的孤立通道，第三条用于控制接缝传递。}
+\begin{align}
+ &\sup_{N\ge1}N^{-1}\sum_{i=1}^N(\log b_i)^\gamma<\infty
+ \quad\text{\bi{for some }{对某个 }}0<\gamma\le1,\tag{H1}\label{h1}\\
+ &\liminf_{N\to\infty}N^{-1}\#\{i\le N:b_i\ge7\}>0,\tag{H2}\label{h2}\\
+ &\max(b_i,b_{i+1})\ge5\quad(i\ge1).\tag{H3}\label{h3}
+\end{align}
+\begin{theorem}\label{main}
+\bi{Under \eqref{h1}--\eqref{h2}, $0<\kc<\infty$, $\spm(\kc)=0$, and $\spm$ is continuous at $\kc$. The two limits $g_{\fr}=g_+=g$ exist and}
+{在 \eqref{h1}、\eqref{h2} 下，$0<\kc<\infty$，$\spm(\kc)=0$ 且 $\spm$ 在 $\kc$ 连续。两个极限 $g_{\fr}=g_+=g$ 存在，且}
+\begin{equation}\label{mean}
+ -\log g(R)\asymp n(R).
+\end{equation}
+\bi{Under \eqref{h3} alone, provided $0<\kc<\infty$, every pair of distinct sites of every $C_N$ satisfies}
+{单独假设 \eqref{h3} 和 $0<\kc<\infty$，则任意 $C_N$ 内任意不同两点均满足}
+\begin{equation}\label{point}
+ G_N^{\fr}(x,y)\ge c\exp[-C n(d(x,y))].
+\end{equation}
+\bi{Under all three conditions, almost surely the random rooted graph has a unique zero-field Gibbs state at $\kc$, and for all sufficiently large $R$ simultaneously}
+{三条条件同时成立时，随机带根图在 $\kc$ 的零场 Gibbs 态几乎必然唯一。几乎必然对所有充分大的 $R$ 同时有}
+\begin{equation}\label{typ}
+ e^{-Cn(R)}\le\inf_{d(o,y)=R}G(o,y)\le
+ \sup_{d(o,y)\ge R}G(o,y)\le e^{-cn(R)} .
+\end{equation}
+\bi{Constants may depend on the ratio sequence, the threshold radius on the root. For the field conclusion suppose also that, for some $\epsilon>0$ and all large $R$, $V_{\lfloor\epsilon n(R)\rfloor}\le R^{1/2}$. Then}
+{常数可依赖倍率序列，起始半径还可依赖根。对外场结论另假设存在 $\epsilon>0$ 使充分大的 $R$ 均有 $V_{\lfloor\epsilon n(R)\rfloor}\le R^{1/2}$。则}
+\[
+ -\log m(h)\asymp n(1/h),\qquad
+ -\log\av{\sigma_o}_{\kc,h}^{\fr}\asymp n(1/h)
+ \quad(h\downarrow0)
+\]
+\bi{with the second assertion almost sure.}{第二式几乎必然成立。}
+\end{theorem}
+
+\begin{example}\label{family}
+\bi{Put $s_i=2^{\nu_2(i)}$, the largest power of two dividing $i$. For $\beta\ge1$ take $b_i=3^{\lceil s_i^\beta\rceil}$. Even indices ensure \eqref{h2} and \eqref{h3}. For $0<\gamma<1/\beta$, summing $2^{k\beta\gamma}\lfloor N/2^k\rfloor$ gives \eqref{h1}. Moreover}
+{令 $s_i=2^{\nu_2(i)}$ 为整除 $i$ 的最大二次幂，对 $\beta\ge1$ 取 $b_i=3^{\lceil s_i^\beta\rceil}$。偶数层保证 \eqref{h2}、\eqref{h3}。取 $0<\gamma<1/\beta$，对 $2^{k\beta\gamma}\lfloor N/2^k\rfloor$ 求和即得 \eqref{h1}。此外}
+\[
+\begin{array}{c|cc}
+ &\log L_N\asymp & n(R)\asymp\\ \hline
+ \beta=1&N\log(N+1)&\log R/\log\log R\\
+ \beta>1&N^\beta&(\log R)^{1/\beta}
+\end{array}
+\]
+\bi{Indeed $\sum_{i<2^k}s_i=k2^{k-1}$, while for $\beta>1$ the largest power of two below or equal to $N$ gives the lower bound and a geometric sum gives the upper bound. Since $V_N\le4^NL_N$, the field hypothesis follows by taking $\epsilon$ small. The first example is $G_+$ of \cite{base}. The second realizes every $\eta=1/\beta\in(0,1)$. In both cases \eqref{vol} gives exponent one.}
+{事实上 $\sum_{i<2^k}s_i=k2^{k-1}$。$\beta>1$ 时不超过 $N$ 的最大二次幂给下界，几何级数给上界。由 $V_N\le4^NL_N$，取足够小的 $\epsilon$ 即得外场假设。第一例为文献 \cite{base} 的 $G_+$，第二例实现任意 $\eta=1/\beta\in(0,1)$。两者都由 \eqref{vol} 得到增长指数一。}
+\end{example}
+
+
+\subsection{\bi{Comparison and strategy}{前作与证明思路}}
+\bi{Vezzani \cite[pp.~2--3]{vez} proved low-temperature order on the standard Sierpiński carpet by counting contours around high-degree dual vertices. For independent bond percolation on the standard carpet, Higuchi and Wu \cite[Theorems 1.1--1.2]{hw} proved continuity of the percolation probability and compared thresholds. The random-cluster measure needed here has cluster weight two. The invariant planar crossing theorem \cite[Theorem 1]{kt} requires symmetries absent from our deterministic deletion pattern. The Ising continuity criteria in \cite[Theorem 1.2]{ads} and \cite[Theorem 1.1]{hut} concern translation-invariant interactions on $\Z^d$ and unimodular transitive nonamenable graphs, respectively.}
+{Vezzani \cite[第 2--3 页]{vez} 通过计数经过高配位对偶顶点的轮廓，证明了标准 Sierpiński 地毯的低温有序。Higuchi 与 Wu \cite[定理 1.1--1.2]{hw} 对标准地毯上的独立键渗流证明了渗流概率连续性并比较了阈值。本文需要簇权为二的随机簇模型。平面穿越定理 \cite[定理 1]{kt} 需要这里的确定性删块规则所缺少的对称性。Ising 连续性判据 \cite[定理 1.2]{ads} 和 \cite[定理 1.1]{hut} 分别涉及 $\Z^d$ 的平移不变作用和单模传递非顺从图。}
+
+\bi{Tensor calculations on the standard carpet \cite[Figs.~5, 9, 12]{gen} indicate position dependence of fitted temperature exponents. The present estimates concern distance and field at the critical coupling on different carpets. They leave room for different constants at different positions. The positive-temperature criterion in \cite{base} concerns existence. Here a bound on dual transmission produces open circuits around selected holes. Summable failure probabilities imply order, so at criticality many scales must obstruct transmission. This yields the upper bound. For the lower bound we show that the same circuits still have probability bounded away from zero. Their placement forces them to intersect.}
+{标准地毯的张量计算 \cite[图 5、9、12]{gen} 提示拟合的温度指数随位置变化。本文估计另一类地毯上临界耦合处的距离和外场响应，允许不同位置出现不同常数。文献 \cite{base} 的正温判据回答有序是否存在。本文用对偶传递量构造围住指定洞的开回路。失败概率可和便能推出有序，因此临界点必须有许多尺度能阻断传递，由此得到上界。下界证明同一组回路仍有一致正的出现概率，并借几何位置迫使它们相交。}
+
+\section{\bi{Pressure, fields and finite graphs}{压强、外场与有限图}}
+\bi{Write $m_i^+(x;K,h)$ for the plus magnetization in $C_i$, $a_i(K,h)$ for its mean and $a_i(K)=a_i(K,0)$. Deleting the edges between $i$-blocks changes the pressure per site by at most $4K L_i/V_i$, and fixing the outer rows changes it by $O_{K,h}(L_i/V_i)$ by counting modified spins and incident edges. Since $L_i/V_i\le(3/8)^i$, the pressure exists and agrees for both boundaries. Fixing every $i$-block perimeter plus increases each magnetization. This bounds $a_N(K,h)$ and the free mean by $a_i(K,h)$ for $N\ge i$. Integrate the free bound from $h$ to $h+t$, let $N\to\infty$ then $t\downarrow0$. Conversely, use the right secant of the plus pressure at $h$ as an upper bound on $a_N(K,h)$ and take the same limits. Thus}
+{记 $C_i$ 中的正边界磁化为 $m_i^+(x;K,h)$，其均值为 $a_i(K,h)$，并记 $a_i(K)=a_i(K,0)$。删除 $i$ 级块间的键使每点压强改变至多 $4K L_i/V_i$。计数改变的自旋及其邻边可知，固定外周的代价为 $O_{K,h}(L_i/V_i)$。由 $L_i/V_i\le(3/8)^i$，压强极限存在且两种边界给出相同极限。将所有 $i$ 级块外周固定为正增大每点磁化，故 $N\ge i$ 时 $a_N(K,h)$ 和自由均值都不超过 $a_i(K,h)$。对自由均值从 $h$ 到 $h+t$ 积分，先令 $N\to\infty$，再令 $t\downarrow0$。反向用正边界压强的右割线控制 $a_N(K,h)$ 后取同样极限。于是}
+\begin{equation}\label{press}
+ a_i(K,h)\downarrow\partial_{h+}p(K,h),\quad
+ \spm(K)=\inf_i a_i(K).
+\end{equation}
+\bi{By Griffiths monotonicity, $\spm$ is increasing in the weak sense. The infimum of continuous functions is upper semicontinuous, hence $\spm$ is right continuous.}
+{由 Griffiths 单调性，$\spm$ 随 $K$ 不减。连续函数的下确界上半连续，故 $\spm$ 右连续。}
+
+\bi{We use standard ferromagnetic correlation inequalities and the Edwards--Sokal coupling \cite{es,cjn}. At zero field each open-edge set has weight proportional to $2^{k}\prod_{e\ {\rm open}}(e^{2K_e}-1)$, with $k$ connected components. Give each component an independent fair sign. Summing edges recovers the spin law, so two-point functions equal connection probabilities. Increasing events are positively associated and enhanced by adding edges or wiring vertices. Wiring means imposing equality, with the common sign still summed. In field $h>0$, summing signs tilts the zero-field law by $\prod_A\cosh(h|A|)$ over components $A$, and the mean sign of $A$ is $\tanh(h|A|)$, as in \cite[Propositions 1--2]{cjn} with their $ha^{15/8}$ replaced by $h$. Merging components increases the tilt. Thus for free boundaries}
+{使用标准铁磁相关不等式及 Edwards--Sokal 耦合 \cite{es,cjn}。零场开边集的权重正比于 $2^k\prod_{e\ {\rm open}}(e^{2K_e}-1)$，其中 $k$ 为连通分支数。给每个分支独立赋等概率正负号，对边求和即得自旋分布，故两点函数等于连接概率。递增事件正关联，加边或接线均增大其概率。接线表示强制自旋相等，仍对公共符号求和。在场 $h>0$ 中，对符号求和给零场分布乘以各簇的 $\prod_A\cosh(h|A|)$，簇 $A$ 的平均符号为 $\tanh(h|A|)$，对应文献 \cite[命题 1--2]{cjn} 中把 $ha^{15/8}$ 换为 $h$。合并簇增大该权重。因此自由边界下}
+\begin{equation}\label{tilt}
+ \av{\sigma_x}_{K,h}^{\fr}\ge \E_{K,0}^{\fr}\tanh(h|A_x|).
+\end{equation}
+
+\section{\bi{Effective interactions and strips}{有效作用与条带}}
+\subsection{\bi{A bound with arbitrary background fields}{任意背景场下的界}}
+\bi{For disjoint terminals $I,O$ wire each separately and write the log partition function for their fixed signs as $c+ua+vb+J_gab$, with background fields $g$ on the other sites. Put $\jj(I,O)=J_0$. Then}
+{对不相交端点集 $I,O$ 各自接线，固定两端符号后将对数配分函数写为 $c+ua+vb+J_gab$，其中 $g$ 是其余点的背景场。记 $\jj(I,O)=J_0$。则}
+\begin{equation}\label{dss}
+ 0\le J_g\le\jj(I,O)=\atanh\av{\sigma_I\sigma_O}_0.
+\end{equation}
+\bi{Indeed FKG gives the first inequality. Add field $-u$ at $I$. The difference of its magnetizations for $b=+1,-1$ is $2\tanh J_g$. By Ding, Song and Sun \cite[Theorem 1.1]{dss}, with infinite perturbation at $O$, this difference is maximal at zero background including zero compensating field. Contract all infinite bonds before applying the theorem.}
+{第一式由 FKG 得到。在 $I$ 加补偿场 $-u$，其在 $b=+1,-1$ 时的磁化之差为 $2\tanh J_g$。用 Ding、Song 与 Sun \cite[定理 1.1]{dss}，在 $O$ 取无穷扰动，把背景场连同补偿场全部清零，该差只增不减。应用前已收缩所有无穷键。}
+
+\begin{lemma}\label{split}
+\bi{For any partition $I=\bigsqcup I_j$ after contraction in a graph $D$,}
+{图 $D$ 中对收缩后的任意分拆 $I=\bigsqcup I_j$，有}
+\[
+ \jj_D(I,O)\le\sum_j\jj_{D\setminus(I\setminus I_j)}(I_j,O).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Fix the parts separately. Change their signs successively from minus to plus. The total increase of the effective field at $O$ is $2\jj_D(I,O)$. Each increment is twice $J_g$ between the current part and $O$, with fields induced by the other fixed parts. Removing those fields in \eqref{dss} amounts to deleting the other parts.}
+{分别固定各部分，将其符号依次从负改为正。$O$ 的有效场总增量为 $2\jj_D(I,O)$。每一步增加当前部分与 $O$ 之间的 $2J_g$，背景场来自其余已固定部分。式 \eqref{dss} 中清零这些场等于删除其余部分。}
+\end{proof}
+
+\subsection{\bi{Dual convention and gluing}{对偶约定和拼接}}
+\bi{Place $m$ copies of $C_r$ in a horizontal row, $r\ge1$, $W=L_r$. Wire the two end columns separately, leave top and bottom free, and denote the end correlation by $t_r(m)$. In the dual use integer corners $(x,y)$, $0<x<mW$, $0\le y\le W$. Wire the top and bottom separately as $T,U$, omit the lateral lines, and use $K^*=-\frac12\log\tanh K$ across present bonds, infinity across missing ones. The corners of each closed hole form one spin. Put}
+{水平拼接 $m$ 个 $C_r$，$r\ge1$，$W=L_r$。左右端列各自接线，上下自由，记端点关联为 $t_r(m)$。对偶取整数角点 $(x,y)$，$0<x<mW$，$0\le y\le W$。上下两排各自合并成 $T,U$，不放左右侧线。横穿原有键用 $K^*=-\frac12\log\tanh K$，横穿缺键用无穷耦合。每个闭洞的角点合成一颗自旋。记}
+\begin{equation}\label{dual}
+ F_r(m)=\jj(T,U)=\tfrac12\log(Z^*_{++}/Z^*_{+-}),\qquad
+ \rho_r(m)=\tanh F_r(m),\qquad t_r(m)=e^{-2F_r(m)} .
+\end{equation}
+\bi{To see the last identity, restore deleted centers as isolated points and drop loops in the end columns. The high-temperature expansion of the end correlation uses even subgraphs in the denominator and subgraphs odd precisely at the two ends in the numerator. With $T=+$, edges crossed by dual sign changes give exactly these two classes for $U=+$ and $U=-$. Conversely parity at each ordinary site gives path-independent signs by integrating the changes from $T$ and end parity fixes $U$. Each change weighs $e^{-2K^*}=\tanh K$. Dual inclusion gives monotonicity of $F_r(m)$ in $m$.}
+{末式可由高温展开验证。补回删去的格心作为孤立点，去掉端列自环。端点关联分母取偶子图，分子取仅两端为奇点的子图。固定 $T=+$，对偶异号边所穿的原边恰在 $U=+$ 和 $U=-$ 时分别给出这两类。反向由普通点偶度保证从 $T$ 积分翻号与路径无关，端点奇偶性决定 $U$。每次翻号权重为 $e^{-2K^*}=\tanh K$。由对偶图包含关系，$F_r(m)$ 随 $m$ 不减。}
+
+\begin{lemma}\label{glue}
+\bi{Consider a rectangular dual strip with fixed top and bottom, free lateral sides and a full vertical buffer $B$ separated from left and right parts $A,C$ by aligned seams. We take a buffer of width at least three with complete outer columns. Across either seam into the buffer all bonds are finite, since they cross primal edges within a complete column. Identifications along a seam from a parent hole belong to that side's exterior weight. The two seams share no unfixed exterior class and the two exterior weights factor once top and bottom are fixed. Write $F$ for vertical effective coupling, $F^\to$ for the horizontal one on rotating the boundary convention. Then}
+{考虑上下固定、左右自由的矩形对偶条带。完整竖带 $B$ 以对齐接缝与左右两段 $A,C$ 分开。缓冲带宽至少为三，两边各有完整外列。跨缝进入缓冲带的耦合都有限，因为对应的原图边位于完整列内。父洞造成的沿缝等同约束归入相应侧的外部权重。两缝之间没有共用的未固定外部等价类，上下固定后，两侧外部权重可以分解。记 $F$ 为纵向有效耦合，$F^\to$ 为旋转边界约定后所得的横向有效耦合。则}
+\[
+ |F(ABC)+F(B)-F(AB)-F(BC)|\le16 F^\to(B).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Fix the top and bottom signs. Let $P(a,b)$ be the partition function strictly between the two seams of $B$, including the couplings to seam inputs $a,b$ with entries in $[-1,1]$. Zero input deletes a seam. All mixed left-right derivatives of $\log P$ are nonnegative by FKG since each is a covariance times nonnegative constants. For two comparable changes the rectangular difference is therefore bounded by the difference over the full intervals from all minus to all plus. This is $4J_g$ for the two wired sides, with top and bottom inducing $g$. By \eqref{dss} it is at most $4F^\to(B)$. Splitting arbitrary changes through coordinatewise minima gives}
+{固定上下符号。以 $P(a,b)$ 表示 $B$ 两缝严格内部的配分函数，计入到接缝输入 $a,b$ 的作用，输入分量在 $[-1,1]$，零输入表示删除接缝。$\log P$ 的左右混合偏导为非负常数乘协方差，由 FKG 非负。两侧分别作可比改变时，矩形四项差受全负到全正的最大区间控制。后者为两侧接线并以上下端提供背景场的 $4J_g$，由 \eqref{dss} 至多 $4F^\to(B)$。任意改变经逐坐标最小值拆开，得到}
+\[
+ \left|\log\frac{P(a,b)P(0,0)}{P(a,0)P(0,b)}\right|\le16F^\to(B).
+\]
+\bi{Multiply the two-sided product inequalities by the separate exterior weights and sum over both inputs. All bonds along each seam including its end bonds belong to its exterior weight. Take logs, then half the difference for equal and opposite vertical signs.}
+{将乘积上下界乘以两边各自的外段权，再对两输入求和。沿各缝的键包括通往上下端的键均归对应外段。取对数，再取上下同号和异号结果之差的一半。}
+\end{proof}
+
+\bi{For one square buffer, adding one more block increases $F_r$ by at most $F_r(2)+15F_r(1)$. Concavity of $\tanh$ and $e_r=\rho_r(2)$ give}
+{取一个方块作缓冲，增添一个块使 $F_r$ 增加至多 $F_r(2)+15F_r(1)$。由 $\tanh$ 凹性，记 $e_r=\rho_r(2)$，则}
+\begin{equation}\label{linear}
+ F_r(m)\le16m F_r(2),\qquad \rho_r(m)\le16m e_r .
+\end{equation}
+\bi{In the next strip, wire each of the two horizontal cuts one child width from the top and bottom respectively. This increases the correlation. Conditioned on cut spins, the parts are independent, and serial zero-field correlations multiply. The middle factor is at most one, including when the cuts coincide after hole contraction. With $b=b_{r+1}$,}
+{在上一级条带中，分别合并离上、下边各一个子块宽的水平截面。这增大关联。给定截面自旋后各段独立，零场串联关联相乘。中间因子至多一，包括洞收缩使两截面重合的情形。取 $b=b_{r+1}$，有}
+\begin{equation}\label{square}
+ \rho_{r+1}(m)\le\rho_r(mb)^2,\qquad e_{r+1}\le (32 b e_r)^2.
+\end{equation}
+
+\section{\bi{Circuits with prescribed holes}{指定包围和排除的洞}}
+\bi{Define the cost at level $j\ge2$ by $U_j=F_{j-1}(2b_j)$. We will use two consequences of one construction. Bounded costs give a fixed price per level to connect two sites. Summable costs give a strictly positive lower bound even after infinitely many levels.}
+{定义 $j\ge2$ 层的代价为 $U_j=F_{j-1}(2b_j)$。以下同一构造有两种用途。代价有界使两点连接在每一层只需付出固定代价。代价可和则经历无穷多层后仍有严格正的下界。}
+
+\subsection{\bi{Separating two sets in the dual}{在对偶中分隔两个集合}}
+\bi{Work in a free rectangle consisting of one block or two adjacent equal blocks. The dual of the free FK law has the perimeter wired as a single exterior vertex \cite[pp.~5--6]{bdc}. Indeed on restoring missing vertices, an open set $A$ and its complementary dual have component counts related by $k^*=|A|-|V|+k+1$. Hence dual edge odds are twice the reciprocal of primal odds, giving $K^*$ above and deterministic dual openings at missing bonds. Keep the original coordinates of contracted holes.}
+{在单块或相邻两等大块组成的自由矩形内工作。自由 FK 分布的对偶将周界接成一个外部点 \cite[第 5--6 页]{bdc}。补回缺失顶点后，开边集 $A$ 与它的对偶补集的分支数满足 $k^*=|A|-|V|+k+1$，故对偶开闭赔率为原赔率倒数乘二，得到上文的 $K^*$，缺键处对偶边恒开。收缩的洞仍保留原坐标。}
+
+\bi{Let $I,O$ be disjoint connected sets of dual vertices, $O$ containing the perimeter. We require every contracted class they meet to be included in full. A primal open simple circuit enclosing $I$ and excluding $O$ exists with probability at least}
+{令 $I,O$ 是两个不交的连通对偶点集，$O$ 包含周界。凡所碰到的恒开等价类均整块纳入。存在包围 $I$ 且排除 $O$ 的原开简单回路的概率至少为}
+\begin{equation}\label{separate}
+ 1-\tanh\jj(I,O).
+\end{equation}
+\bi{Wiring each set separately increases the dual probability of a connection, giving the bound on disconnection. On disconnection take the union of dual clusters meeting $I$. Its edge cut corresponds to a primal even graph of open edges. Decompose it into simple circuits. A dual path from $I$ to $O$ crosses this cut an odd number of times. At least one circuit separates its endpoints, and no circuit crosses an internal link of either connected set.}
+{两集各自接线使对偶连接概率增大，给出断开概率的下界。断开时取所有碰到 $I$ 的对偶簇之并。其割边对应原开边组成的偶图，分解为简单回路。从 $I$ 到 $O$ 的对偶路穿越割边奇数次。至少一条回路分隔该路端点，而回路不横穿任一连通集的内部连线。}
+
+\begin{lemma}\label{side}
+\bi{Inside a $j$-block take its closed central hole $H$ and extend it toward one side by a perpendicular segment from the middle of its face, stopping just short of that side. Use an integer coordinate strictly inside the projection of $H$ and include all smaller holes met. If the entire exit side has been deleted, the effective coupling of this set to terminals on or beyond the other three sides is at most $3U_j$. With no extension or deletion, the coupling of $H$ to the exterior is at most $4U_j$.}
+{在 $j$ 级块内取中央闭洞 $H$，从一个面中部向同侧作垂直线段，止于该侧内邻点。选择严格在洞投影内的整数坐标，纳入所碰的所有小洞。若伸出方向的整条边界已删，该集合与位于其余三侧或以外的端点的有效耦合至多 $3U_j$。不伸出也不删侧时，$H$ 与外界的有效耦合至多 $4U_j$。}
+\end{lemma}
+\begin{proof}
+\bi{Fix the remote terminal plus. Pinning the remaining sides plus increases the local terminal magnetization, whose inverse hyperbolic tangent is the effective coupling. The sides separate the interior from all other external spins. Discard the exterior and factors involving only fixed signs. Represent the local rectangle with individually labeled perimeter sites, all fixed plus. Its internal holes do not meet this perimeter, so this change leaves the interior law unchanged even if some perimeter labels were identified outside. Apply Lemma~\ref{split} to these local sides. In a single-side term the other sides are deleted, and one complete outer row of children separates the electrode from the selected side. The electrode may touch its inner cut but cannot enter the open strip because every smaller hole lies strictly inside one child. Wire the inner cut. The serial correlation is at most that across the row, so its effective coupling is at most $F_{j-1}(b_j)$. The lateral lines are absent as required. Corners assigned to just one side have no direct edge to strictly interior points. Deleted interior sites can be restored monotonically without restoring deleted sides.}
+{将远端固定为正。把其余各侧固定为正增大局部端点的磁化，其反双曲正切即有效耦合。各侧将内部与其余外部自旋分隔。去掉外部和仅涉及固定符号的因子。在局部矩形上把周界点各自保留标号，全取正。内部孔均不碰此周界，因此即使某些标号在外部被等同，局部表示也不改变内部分布。此时才对各局部侧应用引理 \ref{split}。每个单侧项中其余侧已删，电极与选中侧之间隔着一整排子块。电极可以触及内截面，但因更小的洞严格在各自子块内，不能进入条带的开内部。合并内截面后，串联关联至多为穿过该排的关联，有效耦合至多 $F_{j-1}(b_j)$。此时两侧线恰好缺失。角点只归一侧，对严格内部点没有直接连边。删去的内部点可单调补回，已删的侧线不补回。}
+\end{proof}
+
+\subsection{\bi{Two shapes of circuits}{两种回路}}
+\bi{In a $j$-block $P$, $j\ge4$, select up to three noncorner children $D$. Take $I$ to consist of $H_P$ and the holes $H_D$ joined to it by inward segments as in Lemma~\ref{side}. In addition to the perimeter, $O$ can include up to two outward segments, each with its starting hole, of the following types.}
+{在 $j\ge4$ 级块 $P$ 内选至多三个非角子块 $D$。令 $I$ 包含 $H_P$ 及各 $H_D$，各子洞以引理 \ref{side} 的向内线段连到 $H_P$。除周界外，$O$ 还可包括至多两条向外的线段及各自的起始洞，允许下列两类。}
+\begin{enumerate}
+\item \bi{From the central hole of a corner child to either exposed side.}{从角子块的中央洞到其任一外露侧。}
+\item \bi{From the central hole of a noncorner child $E$ of $D$ on the side of $D$ facing the exterior of $P$, straight to that exterior.}{从 $D$ 朝向 $P$ 外周一侧的非角子块 $E$ 的中央洞直达该外周。}
+\end{enumerate}
+\bi{The segments in $O$ stay inside their own blocks up to the perimeter. Use distinct blocks for the outward segments. The extension from $H_D$ goes in the opposite direction and $H_D$ itself only touches the boundary of $E$. Thus $I$ and $O$ are disjoint. Split $O$ first by Lemma~\ref{split}. Each outward segment with its hole, after deletion of the perimeter, costs at most $3U_{j-1}$ or $3U_{j-2}$ by Lemma~\ref{side}. In the perimeter term split $I$ into $H_P$ and the individual child extensions including $H_D$ but omitting $H_P$. Deletion of $H_P$ removes the whole inward side of each such child. The cost is at most $4U_j+9U_{j-1}$ in this term.}
+{各向外线段到周界之前留在各自块内，分别取不同的块。从 $H_D$ 伸出的线段方向相反，且 $H_D$ 仅触及 $E$ 的边界。因此 $I,O$ 不交。先用引理 \ref{split} 分拆 $O$。周界删除后，每根向外线段连同起始洞由引理 \ref{side} 至多花费 $3U_{j-1}$ 或 $3U_{j-2}$。在周界项内，再把 $I$ 拆为 $H_P$ 和每个子洞连同向内线段，但后者不含 $H_P$。删除 $H_P$ 恰删除相关子块整个朝内侧。该项至多花费 $4U_j+9U_{j-1}$。}
+
+\bi{For two horizontally adjacent $j$-blocks take both central holes joined by a horizontal central segment as $I$. On either block choose at most one noncorner child on a side other than the common seam, extending its central hole outward into $O$. Again split $O$ first. The two extensions cost at most $6U_{j-1}$ altogether. For $I$ against the perimeter the proof of Lemma~\ref{side} uses rows of length $2b_j$ above and below and $b_j$ at the ends. The central segment avoids the interiors of all four rows. This costs at most $4U_j$. Rotate for vertical adjacency. Consequently each described circuit event has probability at least}
+{对水平相邻的两个 $j$ 级块，把两中央洞及连接它们的水平中线取为 $I$。每块可在公共缝以外的某侧选一个非角子块，将其中央洞向外接至 $O$。仍先拆 $O$，两条延伸合计至多花费 $6U_{j-1}$。计算 $I$ 对周界时，引理 \ref{side} 的证明在上下用长度 $2b_j$ 的排，在左右用长度 $b_j$ 的排。中线不进入这四排的严格内部。故至多花费 $4U_j$。纵向相邻时旋转即可。综上，两类回路各自的出现概率均至少为}
+\begin{equation}\label{prob}
+ P_j=1-\tanh\big[20(U_j+U_{j-1}+U_{j-2})\big].
+\end{equation}
+
+\subsection{\bi{Forcing intersection}{强制相交}}
+\input{geometry}
+\begin{proposition}\label{intersect}
+\bi{At any fixed $K>0$, for $x,y$ in $C_N$ with $R=d(x,y)\ge1$,}
+{任取固定 $K>0$，对 $C_N$ 内满足 $R=d(x,y)\ge1$ 的 $x,y$，有}
+\[
+ \av{\sigma_x\sigma_y}_{C_N,K,0}^{\fr}\ge c(K,C_4)
+ \prod_{j=4}^{n(R)} P_j^{16}.
+\]
+\end{proposition}
+\begin{proof}
+\bi{If two circuits enclose a common hole and each encloses a hole excluded by the other, they intersect. Otherwise their interiors would be nested or disjoint. An intersection on the square grid gives a shared vertex. All events request the existence of open circuits with stated geometric constraints. They are increasing even when some holes must be outside. We may multiply lower bounds by FKG and domain monotonicity.}
+{若两条回路共同包围一个洞，且各自包围一个被另一条排除的洞，它们必相交，否则内部只能嵌套或不相交。方格上的相交给出共有顶点。所有事件要求存在具备指定几何关系的开回路，即使指定某洞在外，事件仍然递增。可用 FKG 和区域单调性将下界相乘。}
+
+\bi{For each block $D$ along a chain of ancestors preselect a noncorner child $E_D$ on a side needed at the next step. Starting at $x$, maintain a connected path to a circuit in $D$ enclosing both $H_D$ and $H_{E_D}$. At level four open all edges of the starting block, costing at most a fixed factor since conditional opening probabilities are at least $\tanh K$. Smaller systems can be treated entirely this way.}
+{预先在祖先链上每个块 $D$ 中按下一步所需的侧选一个非角子块 $E_D$。从 $x$ 出发，保持一条到达 $D$ 内某条开回路的开路，该回路包围 $H_D,H_{E_D}$。在第四层将起始块内全部边打开，条件开边概率至少 $\tanh K$，故只损失固定因子。更小系统可整体如此处理。}
+
+\bi{In Figure~\ref{geomfig}(a), for a noncorner child $D$ of $P$, take $E_D$ facing the perimeter of $P$. Request in $P$ a circuit enclosing $H_P,H_D,H_{E_P}$ and excluding $H_{E_D}$. The previous circuit excludes $H_P$ by containment in $D$, so the two meet. Repeated labels cost nothing.}
+{如图 \ref{geomfig}(a)，若 $D$ 是 $P$ 的非角子块，取 $E_D$ 朝向 $P$ 的外周。在 $P$ 内要求一条包围 $H_P,H_D,H_{E_P}$ 并排除 $H_{E_D}$ 的回路。旧回路在 $D$ 内，排除 $H_P$，故两者相交。重复标签只计一次。}
+
+\bi{For a corner child $D$ as in Figure~\ref{geomfig}(b), choose its horizontal noncorner neighbor $A$. Place $E_D$ on the exposed top or bottom side. First request the two-block circuit enclosing $H_D,H_A$ and excluding $H_{E_D}$. It intersects the old circuit. In $P$ request a circuit enclosing $H_P,H_A,H_{E_P}$ and excluding $H_D$. It intersects the two-block circuit, which excludes $H_P$.}
+{若 $D$ 是角块，如图 \ref{geomfig}(b)，取水平相邻的非角块 $A$，将 $E_D$ 放在外露的上侧或下侧。先要求双块回路包围 $H_D,H_A$ 且排除 $H_{E_D}$，它与旧回路相交。再要求 $P$ 中的回路包围 $H_P,H_A,H_{E_P}$ 并排除 $H_D$，它与排除 $H_P$ 的双块回路相交。}
+
+\bi{Start likewise at $y$. If the chains meet, at the first common parent combine the two requests in a single parent circuit, omitting its next marker. At most two noncorner children and two exclusions are required, even if the two branches use the same neighbor. If both start in one level-four block, opening that block suffices.}
+{对 $y$ 作相同构造。若两链会合，在首次共有的母块将两路要求合并为同一条母块回路，无需再为下一步设标记。即使两路共用邻块，至多用两个非角子块和两个排除项。若两点同在一个四级块中，打开全块即可。}
+
+\bi{Stop by level $m=\min(N,\max(4,n(R)))$. If the two $m$-blocks differ, a geodesic between the sites has span at most $R$ in both coordinates, hence visits at most four $m$-blocks. Extract a simple chain of neighboring blocks. For each choose a marker on a side other than its at most two chain seams. Install a circuit enclosing the central and marker holes in every block, using the existing circuits at the ends. For each consecutive pair request a two-block circuit enclosing both central holes and excluding both markers. It meets both individual circuits. Each level requires at most sixteen events, including the possible final chain. For $n(R)<4$ absorb the bounded number at level four into the constant.}
+{至迟在 $m=\min(N,\max(4,n(R)))$ 层停止。若两点所在的 $m$ 块不同，两点间测地路在两个坐标上的跨度均至多 $R$，故至多碰到四个 $m$ 块。提取一条无重复的相邻块链。每块在至多两条链接缝以外的侧选标记。在每块内取包围中央洞及标记洞的回路，端块使用已构造的回路。每相邻两块要求包围两中央洞并排除两标记洞的双块回路，它与两条单块回路均相交。计入末端块链后每层至多需要十六个事件。若 $n(R)<4$，把第四层有限个事件并入常数。}
+\end{proof}
+
+\section{\bi{Order and its disappearance}{有序及其消失}}
+\subsection{\bi{A finite-scale criterion}{有限尺度判据}}
+\bi{Assume \eqref{h1}. Put $X_r=-\log e_r$ and}
+{假设 \eqref{h1}。记 $X_r=-\log e_r$ 并取}
+\[
+ B_r=\sum_{d\ge1}2^{1-d}\log(32 b_{r+d}).
+\]
+\bi{The test uses the entire tail of ratios. If the supremum in \eqref{h1} has known bound $A$, a finite sufficient test results on replacing each remaining $\log b_i$ by $(Ai)^{1/\gamma}$ in the tail (the resulting geometric-power series has an effective remainder by the ratio test). These sums converge because $\log b_i=O(i^{1/\gamma})$. By \eqref{square}, $X_{r+1}-B_{r+1}\ge2(X_r-B_r)$. If $X_r>B_r$ for any $r\ge1$, then $e_i\le \exp(-B_i-\kappa 2^i)$ for $i\ge r$ and some $\kappa>0$. By \eqref{linear},}
+{判据要用到倍率的整个尾部。若已知式 \eqref{h1} 中上确界的上界 $A$，可在截断后用 $(Ai)^{1/\gamma}$ 上界各个 $\log b_i$，得到有限的充分判据，尾部多项式乘几何级数的余项可用比值法控制。由 $\log b_i=O(i^{1/\gamma})$，各和收敛。式 \eqref{square} 给出 $X_{r+1}-B_{r+1}\ge2(X_r-B_r)$。若某个 $r\ge1$ 有 $X_r>B_r$，则存在 $\kappa>0$ 使 $i\ge r$ 时 $e_i\le \exp(-B_i-\kappa 2^i)$。由 \eqref{linear}，}
+\[
+ U_{i+1}\le32 b_{i+1}\atanh e_i\le C\exp(-\kappa 2^i).
+\]
+\bi{Hence $\sum(1-P_i)<\infty$. Proposition~\ref{intersect} gives a constant $a>0$ below all free correlations, uniformly in $N$. Consequently $\E |A_x|\ge aV_N$ and $\Prb(|A_x|\ge aV_N/2)\ge a/2$. By \eqref{tilt} and \eqref{press}, first letting $N\to\infty$ at fixed $h>0$ gives $\partial_{h+}p(K,h)\ge a/2$. Right continuity in $h$ yields $\spm(K)>0$.}
+{因此 $\sum(1-P_i)<\infty$。命题 \ref{intersect} 给出所有自由关联对 $N$ 一致的正下界 $a$。故 $\E |A_x|\ge aV_N$，$\Prb(|A_x|\ge aV_N/2)\ge a/2$。用 \eqref{tilt}、\eqref{press}，固定 $h>0$ 先令 $N\to\infty$，得 $\partial_{h+}p(K,h)\ge a/2$。再由右导数对 $h$ 的右连续性得到 $\spm(K)>0$。}
+
+\bi{As $K\to\infty$, $e_1\to0$ on a finite strip. For $4\tanh K<1$ the single-site influence bound gives zero spontaneous magnetization: in a monotone coupling of positive and zero field spins, changing one neighbor changes the conditional probability of plus by at most $\tanh K$, and the field change by at most $h/2$. Thus the maximum mean is at most $h/(1-4\tanh K)$. This proves $0<\kc<\infty$. The strict criterion is open in $K$, so}
+{当 $K\to\infty$ 时，有限条带给出 $e_1\to0$。若 $4\tanh K<1$，单点影响界给零自发磁化。对正场和零场自旋作单调耦合，改变一个邻自旋使取正的条件概率变化至多 $\tanh K$，场的改变量贡献至多 $h/2$。故最大均值至多 $h/(1-4\tanh K)$。这证明 $0<\kc<\infty$。严格判据对 $K$ 是开条件，因此}
+\begin{equation}\label{ecrit}
+ e_r(\kc)\ge e^{-B_r}\qquad(r\ge1).
+\end{equation}
+
+\subsection{\bi{A positive density of contractions}{正密度的收缩层}}
+\bi{Let $A$ bound the means in \eqref{h1}. Subadditivity gives}
+{以 $A$ 表示 \eqref{h1} 中均值的上界。由次可加性，}
+\[
+ \frac1N\sum_{i=1}^N B_{i-1}^\gamma
+ \le (2\log32)^\gamma+A\sum_{d\ge1}2^{(1-d)\gamma}(1+d).
+\]
+\bi{Under \eqref{h2}, choose $B_*$ large enough that a positive lower density of indices $i\ge2$ satisfy $b_i\ge7$ and $B_{i-1}\le B_*$. On these indices $b_i\le e^{B_*}/32$ and by \eqref{dual}, \eqref{ecrit}, $t_{i-1}(m)\le t_*=(1-e^{-B_*})/(1+e^{-B_*})<1$ for $m\ge2$.}
+{由 \eqref{h2} 可取足够大的 $B_*$，使满足 $b_i\ge7$、$B_{i-1}\le B_*$ 的 $i\ge2$ 有正下密度。此时 $b_i\le e^{B_*}/32$，且由 \eqref{dual}、\eqref{ecrit}，$m\ge2$ 时 $t_{i-1}(m)\le t_*=(1-e^{-B_*})/(1+e^{-B_*})<1$。}
+
+\bi{In each noncorner $C_i$ of $C_{i+1}$ take the inward row without its corners. This row of $b_i-2\ge5$ children has holes on both long sides and communicates only at its ends. Select one middle child with at least two children on either arm. Pin the two extreme end columns plus. At each junction of the middle child with an arm wire the two adjacent columns into one spin, called $S$ or $T$. Both operations increase magnetization by monotonicity. Each arm contributes field at most $\atanh t_*$. Integrating out the middle child produces a nonnegative coupling only. Increasing it to infinity gives}
+{在 $C_{i+1}$ 的每个非角 $C_i$ 中，取朝内且去掉两角的那排。该排含 $b_i-2\ge5$ 个子块，两条长边外都是洞，只能从两端进入。取一个中块，使左右两臂各至少有两个子块。先将最外两端列固定为正，再把中块与每臂交界处的两相邻列合并成一颗自旋，分别记 $S,T$。两步均由单调性增大磁化。每臂提供至多 $\atanh t_*$ 的场，中块积分后仅产生非负耦合。令此耦合增至无穷，得到}
+\[
+ \max(\E S,\E T)\le\theta=\tanh(2\atanh t_*)<1 .
+\]
+\bi{Conditionally the middle spin mean at site $x$ has the form $\alpha_x S+\beta_x T$ by spin flip. Both coefficients are nonnegative by monotonicity. Their sum is at most $m_{i-1}^+(x;\kc,0)$ in child coordinates. The selected fraction of children is $(b_{i+1}-2)/[4(b_{i+1}-1)(b_i-1)]\ge1/[8(b_i-1)]$. Bounding other children by their own plus perimeters gives}
+{给定两端后，中块中 $x$ 的条件均值由自旋翻转可写为 $\alpha_x S+\beta_x T$。单调性使两系数非负，其和至多为子块坐标下的 $m_{i-1}^+(x;\kc,0)$。被选中子块的比例为 $(b_{i+1}-2)/[4(b_{i+1}-1)(b_i-1)]\ge1/[8(b_i-1)]$。其余子块以外周全正的磁化控制，得}
+\[
+ a_{i+1}(\kc)\le\left(1-\frac{1-\theta}{8(b_i-1)}\right)a_{i-1}(\kc).
+\]
+\bi{Selecting greedily and skipping the next index after each selection retains positive lower density. Across gaps use \eqref{press}. Thus}
+{按序贪心挑选，每选一个便跳过紧邻的下一个，仍保留正下密度。间隙用 \eqref{press}，故}
+\begin{equation}\label{upper}
+ a_i(\kc)\le C e^{-ci}.
+\end{equation}
+\bi{This proves the assertions on $\spm$ by \eqref{press} and right continuity.}
+{由 \eqref{press} 和右连续性即得关于 $\spm$ 的断言。}
+
+\section{\bi{Uniform lower bound at criticality}{临界逐点下界}}
+\bi{The single and double rows and the grid of junctions below adapt the decomposition for independent bonds in \cite[strip and crossing estimates]{base}. Here it is used for cluster weight two at a fixed coupling.}
+{下面的单排、双排与网格接点分解沿用文献 \cite[条带及穿越估计]{base} 对独立键的几何构造。这里将它用于固定耦合下簇权为二的模型。}
+\bi{Now assume only \eqref{h3} and $0<\kc<\infty$. Write $u_i=t_i(1)$ and let $v_i$ be the analogous end correlation for two $C_i$ stacked vertically, the entire left and right edges wired separately. Set $p_i=b_i-2$, $J(z)=\atanh z$. For $i\ge2$,}
+{现在只假设 \eqref{h3} 和 $0<\kc<\infty$。记 $u_i=t_i(1)$。将两个 $C_i$ 竖向堆放，整条左边和整条右边各自接线，所得端点关联记 $v_i$。置 $p_i=b_i-2$，$J(z)=\atanh z$。对 $i\ge2$，}
+\begin{align}
+ J(u_i)&\le2J(t_{i-1}(p_i))\le2J(u_{i-1}^{p_i}),\label{u}\\
+ J(v_i)&\le2J(u_{i-1}^{p_i})+J(v_{i-1}^{p_i}).\label{v}
+\end{align}
+\bi{Wire all children in each extreme column together and attach each channel end column to the corresponding wire. The remaining channels have $p_i$ children in length. A single square gives two single rows. The stacked rectangle gives two single rows and one double row including its seam. Parallel couplings add. Wiring successive interfaces within each channel gives products of serial correlations, always increasing the original correlations.}
+{把两端最外列的所有子块各自合并，并将每条通道的端列并至对应端点。余下通道长 $p_i$ 个子块。单框给两条单排，叠框给两条单排及一条保留接缝的双排。并联耦合相加。再将通道内各相邻列的界面接线，得到串联关联的乘积，每步均增大原关联。}
+
+\bi{If $u_r<1/8$ at some level, then $u_{i+2}\le16u_i^3\le u_i/4$ along every second level starting at $r$, with at most doubling between. Thus $\sum_{i>r}J(u_{i-1}^{p_i})<\infty$. Equation \eqref{v} bounds $v_i\le v_*<1$. Whenever $p_i\ge3$, convexity of $J$ gives $J(v_{i-1}^{p_i})\le v_*^2 J(v_{i-1})$. The summable errors and infinitely many contractions imply $v_i\to0$.}
+{若某层 $u_r<1/8$，从该层起每隔两层 $u_{i+2}\le16u_i^3\le u_i/4$，中间至多翻倍。故 $\sum_{i>r}J(u_{i-1}^{p_i})<\infty$。式 \eqref{v} 给出 $v_i\le v_*<1$。当 $p_i\ge3$ 时，$J$ 的凸性给出 $J(v_{i-1}^{p_i})\le v_*^2 J(v_{i-1})$。误差可和且收缩无穷多次，故 $v_i\to0$。}
+
+\bi{This excludes order. Fix $i$ so large that $\max(u_{i-1},v_{i-1})<1/8$. In $C_N$, $N\ge i$, use the aligned $L_i$ grid. At each grid vertex wire together the at most four incident corner children, attaching also the end columns of their incident channels. Each grid side between corners carries zero, one or two rows. Different channels communicate only at the wired corners. At zero field each channel has end correlation below $1/8$ by the serial bound. At small positive field $h$ integrate out each channel. There are finitely many channel types. Their effective couplings are continuous in $h$ with hyperbolic tangents below $1/6$ for small $h$. Their end fields are $O_i(h)$ by analyticity, nonnegative by reflection and monotonicity. The wired corner fields are also $O_i(h)$.}
+{这排除有序。固定足够大的 $i$ 使 $\max(u_{i-1},v_{i-1})<1/8$。在 $N\ge i$ 的 $C_N$ 内用边长 $L_i$ 的对齐网格。每个网格角点合并所邻的至多四个角子块，连同各邻接通道的端列。网格每边角块之间含零、一或两排。不同通道只能经接线角点相通。零场时各通道的端点关联由串联界小于 $1/8$。加小正场 $h$，积分掉每条通道。通道类型有限，有效耦合对 $h$ 连续，故小场下其双曲正切小于 $1/6$。端场由解析性为 $O_i(h)$，由反射及单调性非负。接线角点自身场也是 $O_i(h)$。}
+
+\bi{The corner network has degree at most four. The single-site argument above gives maximum magnetization $O_i(h)$. Conditional on the two ends, at zero field each channel mean is a linear combination of the two signs with nonnegative coefficients summing to at most one. The perturbation is uniformly $O_i(h)$. Thus even the wired system has mean $O_i(h)$ uniformly in $N$. Integrating the free upper bound gives $\spm(K)=0$. A strict $u_r<1/8$ persists above $\kc$ if it holds there, a contradiction. Hence at criticality}
+{角点网络的度至多四，上述单点论证给出最大磁化 $O_i(h)$。给定两端，零场时每个通道内点的均值是两符号的线性组合，系数非负且和至多一。小场扰动一致为 $O_i(h)$。于是接线后系统的均值对 $N$ 一致为 $O_i(h)$，积分自由磁化上界即得 $\spm(K)=0$。若在 $\kc$ 有严格的 $u_r<1/8$，它将保持至稍高的耦合，矛盾。故在临界点}
+\[
+ u_r\ge1/8,\qquad t_r(b_{r+1}-2)\ge\tanh(\tfrac12J(1/8))
+\]
+\bi{by \eqref{u}. For $b=b_{r+1}\ge4$, this bounds $F_r(b-2)$. With one square buffer Lemma~\ref{glue} increases the length by $b-3$ at a bounded cost, so a bounded number of steps controls $U_{r+1}=F_r(2b)$.}
+{其中第二式来自 \eqref{u}。若 $b=b_{r+1}\ge4$，已有 $F_r(b-2)$ 的上界。用一个方块缓冲，引理 \ref{glue} 每步可用有界代价增加 $b-3$ 个块，故有界步数即可控制 $U_{r+1}=F_r(2b)$。}
+
+\bi{For $b=3$ this argument alone only controls one square. If $r\ge2$, then $b_r\ge5$ so $U_r$ is bounded by the previous case. In a pair of $r$-blocks take as buffer the rightmost child column of the left block. Lemma~\ref{glue} bounds the vertical coupling by $F_r(1)$ plus that of the right block with this column appended and an error $16F_{r-1}(b_r)$. Use the leftmost child column of the right block as the second buffer. The two central columns together have vertical coupling at most $F_{r-1}(2)$ by wiring the bottom of their top row. Thus}
+{若 $b=3$，上述论证只控制一个方块。当 $r\ge2$ 时有 $b_r\ge5$，故上一情形已控制 $U_r$。在两个并排的 $r$ 级块中，取左块最右一列子块为缓冲。引理 \ref{glue} 给出纵向耦合上界为 $F_r(1)$ 加上右块附该列后的纵向耦合，再加误差 $16F_{r-1}(b_r)$。对附列后的矩形取右块最左一列子块为第二道缓冲。中央两列合起来的纵向耦合至多 $F_{r-1}(2)$，只需合并最上排的下截面。因此}
+\[
+ F_r(2)\le 2F_r(1)+32F_{r-1}(b_r)+F_{r-1}(2).
+\]
+\bi{Use \eqref{linear} for length six. The remaining first level is finite. This proves $\sup_j U_j<\infty$, and Proposition~\ref{intersect} now gives \eqref{point}.}
+{长度六用 \eqref{linear}，余下首层取有限常数。由此 $\sup_j U_j<\infty$，命题 \ref{intersect} 即给出 \eqref{point}。}
+
+\section{\bi{From pointwise estimates to thermodynamic observables}{从逐点估计到热力学观测量}}
+\bi{Under \eqref{h1}--\eqref{h2}, fix $R$. Partition $C_N$ into $C_i$. Centers within distance $R$ of their own perimeter have fraction at most $C(R+1)L_i/V_i$. Other centers have exactly the same sphere in the isolated block. Free correlations increase with volume, so the lower limit of the finite means is at least the mean on $C_i$ minus this error. Taking the upper limit in $i$ gives existence. In a monotone coupling of plus and free spins the probability of disagreement at $x$ is $m_N^+(x;\kc,0)/2$. Each second endpoint can occur for at most $(2R+1)^2$ centers. The difference of means is at most $(1+(2R+1)^2)a_N(\kc)$, which tends to zero.}
+{在 \eqref{h1}、\eqref{h2} 下固定 $R$，将 $C_N$ 分成 $C_i$。距自身外周至多 $R$ 的中心比例至多 $C(R+1)L_i/V_i$，其余中心的球面与孤立块内一致。自由关联随区域增大，故有限均值的下极限至少为 $C_i$ 的均值减去该误差。再对 $i$ 取上极限即得存在性。单调耦合正边界和自由自旋，在 $x$ 处不同的概率为 $m_N^+(x;\kc,0)/2$。每个第二端点至多对应 $(2R+1)^2$ 个中心。两均值之差至多 $(1+(2R+1)^2)a_N(\kc)$，趋于零。}
+
+\bi{For $i=n(R)-6\ge1$ we have $6L_i<R$. Conditioning on the block perimeter and exterior bounds the absolute two-point function with any point at distance at least $R$ by $m_i^+(x;\kc,0)$. This gives the upper bound on $g$ by \eqref{upper}. The lower bound follows from \eqref{point} under \eqref{h3}, and without \eqref{h3} from Appendix~\ref{app}.}
+{对 $i=n(R)-6\ge1$ 有 $6L_i<R$。给定块外周和外部自旋，与距离至少 $R$ 的任一点的关联绝对值至多 $m_i^+(x;\kc,0)$。于是由 \eqref{upper} 得 $g$ 的上界。下界在 \eqref{h3} 下由 \eqref{point} 得到，去掉 \eqref{h3} 时见附录 \ref{app}。}
+
+\bi{The random address makes $o$ uniform in every $C_i$. For each fixed $R$ the perimeter error is summable in $i$, so almost surely all fixed neighborhoods eventually stabilize in the interior. This identifies the local limit. By \eqref{upper} and Markov's inequality, except for an event of probability at most $Ce^{-ci/2}$,}
+{随机地址使 $o$ 在每个 $C_i$ 中均匀分布。对每个固定 $R$，上述周界误差关于 $i$ 可和，故几乎必然所有固定邻域最终稳定在内部。这给出局部极限。由 \eqref{upper} 及 Markov 不等式，除去概率至多 $Ce^{-ci/2}$ 的事件，}
+\[
+ m_i^+(o;\kc,0)\le e^{-ci/2}.
+\]
+\bi{By Borel--Cantelli the bound holds eventually, giving the upper estimate in \eqref{typ} for any Gibbs state. The root has zero plus magnetization. A neighbor with positive plus magnetization would by Griffiths' inequality give the root at least $\tanh(\kc)$ times that value. Propagation through the connected graph and monotone coupling identify plus and minus states, proving uniqueness. The free limit and \eqref{point} give the lower estimate in \eqref{typ} under \eqref{h3}. For a uniform center already in finite volume the same exceptional probability applies whenever $N\ge n(R)$. Thus all fixed interior quantiles and the geometric mean have negative logarithm of order $n(R)$, even for an arbitrary choice of partner at distance $R$.}
+{由 Borel--Cantelli 引理，此界最终成立，对任意 Gibbs 态均给出 \eqref{typ} 的上界。根的正态磁化为零。若邻点有正磁化，Griffiths 不等式使根磁化至少为该值乘 $\tanh(\kc)$。沿连通图传播并单调耦合可知正负态相同，得到唯一性。在 \eqref{h3} 下，自由极限及 \eqref{point} 给出 \eqref{typ} 的下界。有限体积中等权选中心且 $N\ge n(R)$ 时已有同一例外概率。因此即使任意选择距离 $R$ 的另一点，所有固定内部分位数和几何平均的负对数也为 $n(R)$ 阶。}
+
+\bi{For the field use $R=\lceil1/h\rceil$ and a point at distance $R$. In any sufficiently large block \eqref{tilt} and \eqref{point} give a lower bound $\tanh(1)c e^{-Cn(R)}$ at every center since connection implies a cluster of size at least $R$. This passes to the free limit and to $m(h)$ via \eqref{press}. For the upper bound take $i=\lfloor\epsilon n(1/h)\rfloor$. Differentiating at fixed $i$ gives a sum of covariances, hence}
+{对外场取 $R=\lceil1/h\rceil$ 和距离 $R$ 的一点。连接意味着簇至少含 $R$ 个点，故在任意充分大的块中，\eqref{tilt}、\eqref{point} 在每个中心给出下界 $\tanh(1)c e^{-Cn(R)}$。此界传至自由极限，也由 \eqref{press} 传至 $m(h)$。上界取 $i=\lfloor\epsilon n(1/h)\rfloor$。固定 $i$ 求导得到协方差之和，故}
+\[
+ m_i^+(x;\kc,h)\le m_i^+(x;\kc,0)+hV_i\le m_i^+(x;\kc,0)+\sqrt h.
+\]
+\bi{Use \eqref{upper} for the mean, and the eventual root bound for the local result. Since $n(1/h)=O(\log(1/h))$ and rounding changes the index by at most one, this proves Theorem~\ref{main}. Replacing the field derivative by the $K$ derivative costs at most $2V_i$ per site. In particular $\spm(\kc+t)\le C e^{-c n(1/t)}$ under the same size hypothesis. No reverse temperature estimate is asserted.}
+{对平均用 \eqref{upper}，对根用最终成立的逐根界。由 $n(1/h)=O(\log(1/h))$ 且取整改变的层数至多一，定理 \ref{main} 得证。改为对 $K$ 求导时每点至多付出 $2V_i$，故在同一体积假设下 $\spm(\kc+t)\le C e^{-c n(1/t)}$。温度方向只得到这一侧的界。}
+
+\section{\bi{Interpretation and limits}{物理含义与限制}}
+\bi{For Example~\ref{family} the decay is slower than every positive power of $1/R$ and faster than every positive power of $1/\log R$. In particular a fixed positive spin dimension with a prefactor $R^{o(1)}$ cannot explain these averages. A constant contribution alone cannot reproduce them either. Continuation in spatial dimension and scaling on an actual fractal require separate hypotheses \cite[pp.~9--10]{gold}.}
+{例 \ref{family} 中，关联衰减慢于 $1/R$ 的任意正幂，却快于 $1/\log R$ 的任意正幂。固定正自旋标度维数乘以 $R^{o(1)}$ 前因子无法解释这些平均值，单独的常数贡献也不行。空间维数的解析延拓与实际分形上的标度需要分开考察 \cite[第 9--10 页]{gold}。}
+
+\bi{The common logarithmic order does not identify the fraction of the mean carried by rare pairs. Even two different constants in the exponential could produce a large separation in amplitude. The alternating corner address is exceptional for the random-root argument. It enjoys the pointwise lower bound, but we have no matching upper bound for that specified root. In contrast, summing free correlations out to $R$ along just one geodesic gives at least $cR e^{-Cn(R)}$. With \eqref{vol}, this implies a truncated sum $R^{1+o(1)}$ at every root of Example~\ref{family}.}
+{对数同阶仍未确定稀少点对对均值贡献的比例。指数中的常数不同就可能导致幅度相差很大。交替角地址在随机根论证中属于例外。它有逐点下界，但本文尚未得到该指定根的同阶上界。另一方面，仅沿一条测地路将自由关联求和至 $R$ 就有下界 $cR e^{-Cn(R)}$。结合 \eqref{vol}，例 \ref{family} 的每个根在半径 $R$ 内的截断关联和均为 $R^{1+o(1)}$。}
+
+\appendix
+\section{\bi{A mean lower bound without bounded gaps}{无需限制间隔的平均下界}}\label{app}
+\bi{We give the additional argument needed in \eqref{mean}. Assume only $0<\kc<\infty$, take the alternating embedding, and let $Q_s(x)$ be the coordinate square of radius $s$ in the maximum norm. For $x\in S$ finite put}
+{这里补齐 \eqref{mean} 所需的额外论证。只假设 $0<\kc<\infty$，取交替嵌入，$Q_s(x)$ 为最大范数下坐标半径 $s$ 的方盒。对有限集 $S\ni x$ 记}
+\[
+ \varphi_K(x,S)=\tanh K\sum_{u\in S,\,v\notin S:\,u\sim v} G_S(x,u),
+\]
+\bi{where $G$ in this appendix denotes zero-field free correlations at the indicated coupling. For $x\in S\subset D$, $z\in D\setminus S$, the finite-graph step of \cite[Lemma 2.7, pp.~19--20]{dt} gives}
+{本附录 $G$ 表示相应耦合下的零场自由关联。对 $x\in S\subset D$、$z\in D\setminus S$，文献 \cite[引理 2.7，第 19--20 页]{dt} 证明中的有限图步骤给出}
+\begin{equation}\label{simon}
+ G_D(x,z)\le\sum_{u\in S,\,v\in D\setminus S:\,u\sim v}
+ G_S(x,u)\tanh K_{uv}\,G_D(v,z).
+\end{equation}
+\bi{Use their backbone split at the first exit with no additional field. A field vertex if needed below is just an ordinary vertex of $D$. Truncating $S$ to a finite domain and counting only retained edges cannot increase the coefficient sum.}
+{取该文主干首次离开时的分解，额外场为零。下文需要的场点作为 $D$ 中的普通顶点。将 $S$ 截到有限区域并只计保留边，不会增加系数和。}
+
+\bi{For each positive integer $s$ there is an $x$ with $\varphi_{\kc}(x,S)\ge1$ for every $x\in S\subseteq Q_{4s}(x)$. Otherwise finitely many local patterns, including the exterior neighbors, give a common $K'>\kc$ and $a<1$ allowing at every center a set with coefficient sum at most $a$. Join an auxiliary spin $z$ to all spins of $C_N$ by coupling $h>0$. Its correlation with $x$ equals the free magnetization in field $h$. Equation \eqref{simon} with the chosen set truncated to $C_N$ bounds the maximum mean by $(8s+1)^2\tanh h$ plus $a$ times itself. Integrating contradicts $\spm(K')>0$.}
+{每个正整数 $s$ 都存在 $x$，使所有 $x\in S\subseteq Q_{4s}(x)$ 满足 $\varphi_{\kc}(x,S)\ge1$。否则计入外邻点的局部图案只有有限种，可取公共的 $K'>\kc$、$a<1$，使每个中心都能选到系数和至多 $a$ 的集合。以耦合 $h>0$ 将辅助自旋 $z$ 连到 $C_N$ 所有点，它与 $x$ 的关联即外场 $h$ 下的自由磁化。将所选集合截到 $C_N$，式 \eqref{simon} 给最大均值的上界为 $(8s+1)^2\tanh h$ 加上自身的 $a$ 倍。积分与 $\spm(K')>0$ 矛盾。}
+
+\bi{Fix $R$, $n=n(R)$, $L=L_n$, $w=L_{n-1}$. Call a center usable if the above property at $s=R$ holds with threshold $1/2$. Summing over $S=Q_t(x)$ for integers $3R\le t<4R$ and using degree four gives total correlation at least $R/8$ to that shell inside $Q_{4R}(x)$. Its volume is $O(R4^n)$ by the coordinate estimate before \eqref{vol}. Thus a pair at coordinate separation at least $3R$ has internal correlation $\ge c4^{-n}$.}
+{固定 $R$、$n=n(R)$、$L=L_n$、$w=L_{n-1}$。若在 $s=R$ 时以上性质对阈值 $1/2$ 成立，称该中心可用。对 $S=Q_t(x)$、整数 $3R\le t<4R$ 求和，用度至多四，得在 $Q_{4R}(x)$ 内到该环带的总关联至少 $R/8$。由 \eqref{vol} 前的坐标估计，盒体积为 $O(R4^n)$。故有一对坐标距离至少 $3R$ 的点内部关联 $\ge c4^{-n}$。}
+
+\bi{For $N\ge n+2$ we claim at least $cV_N/[(n+1)R4^n]$ disjoint copies, permitting additional sites and edges. If $L\le A(n+1)R$ for a large absolute $A$, fit the square into a $2\times2$ array of $n$-blocks. Pair consecutive $(n+1)$-blocks around each $(n+2)$-frame. Along each common side one obtains $\lfloor b_{n+1}/2\rfloor$ disjoint arrays. This gives at least $cV_N/V_n$ copies.}
+{当 $N\ge n+2$ 时，至少能放入 $cV_N/[(n+1)R4^n]$ 个互不相交的副本，允许补点加边。若 $L\le A(n+1)R$，其中 $A$ 为大的绝对常数，则方盒可装入 $2\times2$ 的 $n$ 级方阵。沿每个 $n+2$ 级外框依次将相邻的 $n+1$ 级块两两配对，每条公共边上有 $\lfloor b_{n+1}/2\rfloor$ 个不交方阵，共至少 $cV_N/V_n$ 个。}
+
+\bi{Otherwise some usable center lies farther than $L/20$ from every $L$-grid corner. Suppose the contrary. Start with the threshold-one center $x_0$ for $s=L$, hence usable and near a corner. Choose an integer $t\in[L/5,L/4]$ with at most $C4^n$ exit edges from $D=Q_t(x_0)$ by summing over shells in a region of volume at most $9V_n$. Each inner exit endpoint is between $0.15L$ and $0.30L$ from that corner. Apply \eqref{simon} from it toward $x_0$ in $D$. For $k=\lfloor L/(200R)\rfloor$ steps of size at most $4R+1$ each center stays farther than $L/20$ from all corners and its small square avoids $x_0$. Each step costs at most $1/2$ by the contrary assumption. Thus $1\le\varphi_{\kc}(x_0,D)\le C4^n 2^{-k}<1$. The first inequality uses the larger initial scale.}
+{否则必有可用中心距所有 $L$ 网格角点均超过 $L/20$。反设没有。先取 $s=L$ 的阈值一中心 $x_0$，它也可用，故靠近某角点。在 $[L/5,L/4]$ 中选整数 $t$ 使 $D=Q_t(x_0)$ 出边数至多 $C4^n$，只需在体积至多 $9V_n$ 的区域分壳求和。出边内端点到该角点的距离介于 $0.15L$ 与 $0.30L$。从它在 $D$ 内向 $x_0$ 迭代 \eqref{simon}。前 $k=\lfloor L/(200R)\rfloor$ 步每步至多移动 $4R+1$，中心始终距所有角点超过 $L/20$，小盒避开 $x_0$。由反设每步代价至多 $1/2$。于是 $1\le\varphi_{\kc}(x_0,D)\le C4^n 2^{-k}<1$。首个不等式用到了初始的大尺度。}
+
+\bi{The resulting square lies in a straight one- or two-row strip, using at most $\lceil(8R+1)/w\rceil+2$ columns. Pair neighboring $n$-blocks in each frame as before. Their common sides each hold at least $cL/R$ copies since $w<20R$. This proves the claim.}
+{所得方盒在单排或双排直带内，至多占 $\lceil(8R+1)/w\rceil+2$ 列。如前配对各外框中的相邻 $n$ 级块。因 $w<20R$，每条公共边至少放入 $cL/R$ 个副本，计数得证。}
+
+\bi{Finally every sphere has size at most $9\cdot1024^n$. Begin with at most nine $n$-squares. At any level reserve four corner children and combine facing rows of noncorner children into one strip. It has no side exits. Write $w'$ for child width, $\ell$ for strip length, and $a,b$ for minimum distances from the center to the two end sections. For a site at longitudinal coordinate $t=0,\ldots,\ell-1$, its distance lies between $f(t)$ and $f(t)+20w'$, where}
+{最后，每个球面大小至多 $9\cdot1024^n$。从至多九个 $n$ 级方格开始。任一级均留出四个角子块，把相邻两排相对的非角子块视作一条无侧出口的带。设子块宽 $w'$，带长 $\ell$，球心到两端截面的最小距离为 $a,b$。纵向坐标 $t=0,\ldots,\ell-1$ 的点到球心的距离介于 $f(t)$ 与 $f(t)+20w'$ 之间，其中}
+\[
+ f(t)=\min\{a+t,b+\ell-1-t,|t-t_x|\}.
+\]
+\bi{Keep the last term only for a center inside the strip. Use the last entry for the lower bound and a full longitudinal row for the upper, paying at most $6w'+1$ at each end to reach it. Thus at most four intervals of length $20w'$ can contribute per side, each meeting at most 22 columns. Recursing on at most 1024 children proves the size bound. In each successful FK connection inside a copy, the first $R$ vertices of a simple open path each have an open partner at distance exactly $R$ along that path, since the endpoint is still at least $2R$ away. Take expectations and divide by volume and the sphere bound. The mean is at least $c/[(n+1)(16\cdot1024)^n]$, as required.}
+{最后一项仅在球心位于带内时保留。下界看最后一次入带，上界沿贯穿整带的完整行走，两端各付至多 $6w'+1$ 步到达该行。因此每侧至多四个长 $20w'$ 的区间有贡献，每个至多碰到 22 列。每层递归至多 1024 个子块即得球面界。每个副本内 FK 连接成功时，简单开路的前 $R$ 个点各有图距离恰为 $R$ 的开路伙伴，因为终点离它们仍至少 $2R$。取期望并除以体积及球面上界，均值至少 $c/[(n+1)(16\cdot1024)^n]$，得证。}
+
+\input{contributions}
+\begin{thebibliography}{99}\raggedright
+\bibitem{base} \emph{Local expansions and positive-temperature order for the Ising model on lattices and carpets}, No.~40, \href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets}{Ising-in-a-field, c03c196}.
+\bibitem{vez} A. Vezzani, Spontaneous magnetization of the Ising model on the Sierpinski carpet fractal, a rigorous result. \arc{cond-mat/0212497}.
+\bibitem{hw} Y. Higuchi and X.-Y. Wu, Uniqueness of the critical probability for percolation in the two dimensional Sierpiński carpet lattice. \arc{math/0610583}.
+\bibitem{kt} L. Köhler-Schindler and V. Tassion, Crossing probabilities for planar percolation. \arc{2011.04618}.
+\bibitem{ads} M. Aizenman, H. Duminil-Copin and V. Sidoravicius, Random currents and continuity of Ising model's spontaneous magnetization. \arc{1311.1937}.
+\bibitem{hut} T. Hutchcroft, Continuity of the Ising phase transition on nonamenable groups. \arc{2007.15625}.
+\bibitem{gen} J. Genzor, A. Gendiar and T. Nishino, Measurements of magnetization on the Sierpiński carpet. \arc{1904.10645v3}.
+\bibitem{es} R. G. Edwards and A. D. Sokal, Generalization of the Fortuin--Kasteleyn--Swendsen--Wang representation and Monte Carlo algorithm. \href{https://doi.org/10.1103/PhysRevD.38.2009}{Phys. Rev. D 38, 2009 (1988)}.
+\bibitem{cjn} F. Camia, J. Jiang and C. M. Newman, FK-Ising coupling applied to near-critical planar models. \arc{1709.00582}.
+\bibitem{dss} J. Ding, J. Song and R. Sun, A new correlation inequality for Ising models with external fields. \arc{2107.09243}.
+\bibitem{bdc} V. Beffara and H. Duminil-Copin, Smirnov's fermionic observable away from criticality. \arc{1010.0526}.
+\bibitem{gold} J. Golden and M. F. Paulos, (No) Bootstrap for the fractal Ising model. \arc{1411.7932}.
+\bibitem{dt} H. Duminil-Copin and V. Tassion, A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model. \arc{1502.03050}.
+\end{thebibliography}
+\end{document}

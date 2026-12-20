@@ -1,0 +1,56 @@
+\section{\bi{The sampling problem}{取样问题}}
+\bi{At the critical coupling $K_c=\log(1+\sqrt2)/2$ and field zero, take the infinite-volume square-lattice Ising measure with nearest-neighbor weights $\exp(K_c\sigma_i\sigma_j)$. We observe the spins at points of a compact set. Every lattice bond is retained. In particular the sampling dimension does not specify the dimension of a graph on which the spins interact.}
+{取临界耦合 $K_c=\log(1+\sqrt2)/2$、外场零、最近邻权为 $\exp(K_c\sigma_i\sigma_j)$ 的无限体积正方晶格 Ising 测度。观测点取自一个紧集。所有晶格键都保留，取样维数与产生自旋相互作用的图的维数须分开。}
+
+\bi{Fix a Borel probability $\mu$ on this set with support $S$ and constants $0<c\le C$ such that}
+{固定支撑为 $S$ 的 Borel 概率测度 $\mu$。假设存在常数 $0<c\le C$ 满足}
+\[
+ cr^s\le\mu(B(x,r))\le Cr^s,\qquad x\in S,\quad 0<r\le1.
+\]
+\bi{Here $s>0$. Constants may depend on the measure. Let $\pi_a x$ be the nearest site of $a\Z^2$ with a fixed measurable tie rule. Write $\sigma_{\pi_a x}$ for that spin. Set $p=1/4$ and define}
+{这里 $s>0$，常数允许依赖测度。取 $a\Z^2$ 中距 $x$ 最近的点 $\pi_a x$，等距时固定可测的选取规则，记该自旋为 $\sigma_{\pi_a x}$。置 $p=1/4$，定义}
+\[
+ X_a(f)=a^{-p/2}\int f(x)\sigma_{\pi_a x}\dd\mu(x),\quad
+ V_a=\E X_a(1)^2,\qquad Y_a(f)=X_a(f)/\sqrt{V_a}.
+\]
+\bi{Write $F_a$ for the distribution function of $Y_a(1)$, $\Phi,\phi$ for the standard normal distribution function and density, and $\Err_a=3-\E Y_a(1)^4$. Put}
+{记 $Y_a(1)$ 的分布函数为 $F_a$，标准正态分布函数与密度为 $\Phi,\phi$，令 $\Err_a=3-\E Y_a(1)^4$，并记}
+\[
+ H_3(x)=x^3-3x,\qquad
+ B_s(a)=\begin{cases}a^{s/2}&s<p,\\ a^{1/8}/\sqrt{\Lp}&s=p.\end{cases}
+\]
+
+\begin{theorem}\label{th:rates}
+\bi{For $0<s\le p$, as $a\downarrow0$,}
+{对 $0<s\le p$，当 $a\downarrow0$ 时，}
+\begin{equation}\label{eq:rate}
+ V_a\asymp\begin{cases}a^{s-p}&s<p,\\ \Lp&s=p,\end{cases}
+\quad
+ \Err_a\asymp
+ \begin{cases}
+ a^s&0<s<1/6,\\
+ a^{1/6}\Lp&s=1/6,\\
+ a^{2(p-s)}&1/6<s<p,\\
+ (\Lp)^{-2}&s=p .
+ \end{cases}
+\end{equation}
+\bi{The uniform distributional error satisfies}
+{分布函数的一致误差满足}
+\begin{equation}\label{eq:ed}
+ \left\|F_a-\Phi-\frac{\Err_a}{24}H_3\phi\right\|_\infty
+ \le C\left(\Err_a^{3/2}+B_s(a)\right).
+\end{equation}
+\bi{In particular for $1/5<s\le p$,}
+{特别地，对 $1/5<s\le p$，}
+\[
+ \frac{\|F_a-\Phi\|_\infty}{\Err_a}\ \longrightarrow\ \frac{\|H_3\phi\|_\infty}{24}.
+\]
+\bi{For every $0<s\le1/5$ there exist an $s$-regular measure and a sequence of meshes along which both the left side of \eqref{eq:ed} and $\|F_a-\Phi\|_\infty$ are at least $c a^{s/2}$.}
+{对每个 $0<s\le1/5$，存在 $s$ 维正则测度和一列网格，使得式 \eqref{eq:ed} 左边与 $\|F_a-\Phi\|_\infty$ 都至少为 $c a^{s/2}$。}
+\end{theorem}
+
+\bi{The change at $1/6$ comes from integrating a fourth-order correlation over four nearby points. The change at $1/5$ comes from comparing that correction with the spacing of the observed sums. Only the second assertion is a worst-case statement about rounding. For equal cell masses we also identify the lattice correction, Corollary~\ref{cor:jump}. For $s>p$ the unnormalized signal $X_a(1)$ has a non-Gaussian limit, as shown below.}
+{在 $1/6$ 处的变化来自四个近点上四阶关联的积分。在 $1/5$ 处的变化来自这一修正与观测和离散间距的竞争。后者涉及舍入效应的最坏情形。格子质量相等时还能给出格点修正，见推论 \ref{cor:jump}。下文还会说明 $s>p$ 时未经方差归一的 $X_a(1)$ 有非高斯极限。}
+
+\bi{Camia, Garban and Newman \cite{CGN1,CGN2} construct the critical magnetization field and control the Fourier transform of its integral over a square. In our setting the variance of the integral diverges for $s\le p$. The Gaussian comparison of Ising moments goes back to the work reviewed in \cite[Sec.~3]{AD}. For commensurable positive weights the circle theorem puts the probability polynomial of the affine lattice index in the class of \cite[Theorem 1.1]{HZ}, where convergence of the fourth standardized moment to three already implies a central limit theorem. One can also pass to real weights by approximation on each finite mesh. Section~\ref{sec:higher} gives the distinct threshold for each higher cumulant and an entire limit after removal of a finite number of cumulants when $s>1/8$. Newman's factorization \cite[Proposition 2]{New} controls low frequencies. Related quantitative normal approximations from complex zeros for total spins on boxes under other assumptions appear in \cite[Theorems 1.3--1.4]{Dinh}. Here we need decay up to frequencies set by the sampling measure, including the logarithmic endpoint. Sections~\ref{sec:weight}--\ref{sec:examples} determine which spatial information survives the normalization.}
+{Camia、Garban、Newman \cite{CGN1,CGN2} 构造了临界磁化场，并控制了其正方形积分的 Fourier 变换。我们这里在 $s\le p$ 时的积分方差发散。Ising 矩的高斯比较可追溯到文献 \cite[第 3 节]{AD} 所回顾的工作。若正权重可公度，圆定理使仿射格点编号的概率多项式属于文献 \cite[定理 1.1]{HZ} 的类别，其中标准化四阶矩趋于三已足以推出中心极限定理。逐个有限网格逼近还可传到实权重。第 \ref{sec:higher} 节给出各个高阶累积量的不同阈值，并在 $s>1/8$ 时扣除有限个累积量后得到整函数极限。Newman 的分解 \cite[命题 2]{New} 控制低频。其他假设下从复零点得到盒内总自旋的定量正态逼近，见文献 \cite[定理 1.3--1.4]{Dinh}。这里要一直控制到由取样测度决定的频率，包括对数端点。第 \ref{sec:weight}--\ref{sec:examples} 节讨论归一化后还保留哪些空间信息。}

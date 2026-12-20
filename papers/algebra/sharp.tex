@@ -1,0 +1,22 @@
+\begin{proposition}\label{sharp}
+\bi{Fix $0<\eta<1$. There are integers $j=j_n$ with $j/V\to\eta$ such that for all sufficiently large $n$ the contribution of single droplets to the coefficient in Theorem~\ref{count} is at least}
+{给定 $0<\eta<1$。存在整数 $j=j_n$ 满足 $j/V\to\eta$，使得对所有充分大的 $n$，定理 \ref{count} 中所计系数的单液滴贡献至少为}
+\[
+ \exp\{c_\eta j^{1-1/d}\log j\},\qquad c_\eta>0.
+\]
+\bi{In particular the logarithm in \eqref{ent} is necessary for the absolute sum, even at arbitrarily small fixed positive limiting deficit fractions.}
+{所以即使亏量所占比例趋于任意小的固定正数，绝对和上界 \eqref{ent} 中的对数也不能删去。}
+\end{proposition}
+
+\begin{proof}
+\bi{The positions of holes enter the planar upper bound in \cite[eq.~(49)]{LT2}. We count a family for which these positions are free. Put $a=\sum_i v_i$ and choose an integer $r\equiv n\bmod a$ within $a$ of $(1-\eta)^{1/d}n$. In the box of side lengths $v_i r$, take the interior points whose coordinates are multiples of three. From these $N\asymp n^d$ points delete any}
+{平面上界 \cite[式 (49)]{LT2} 计入了孔的位置。这里让每个孔在指定点集中任选位置。令 $a=\sum_i v_i$，取整数 $r\equiv n\bmod a$，使它与 $(1-\eta)^{1/d}n$ 相差不超过 $a$。在边长为 $v_i r$ 的盒内取各坐标为三的倍数的内点，共 $N\asymp n^d$ 个，从中任删}
+\[
+ b=\frac{dW(n^{d-1}-r^{d-1})}{a}\asymp n^{d-1}
+\]
+\bi{of them. The congruence makes $b$ integral. Each deletion increases each $p_i$ by one, giving total weight $M$. The remaining set is connected. Indeed, the cube of radius one in the maximum norm around each deleted point lies in the box, contains no other deletion and stays connected after removal of its centre since $d\ge2$. Any path in the box can therefore be rerouted around the holes.}
+{个点。同余条件保证 $b$ 为整数。每次删点使每个 $p_i$ 增加一，故总权恰为 $M$。余集连通。事实上，每个删点的最大范数单位球都在盒内，不含其他删点，且因 $d\ge2$，去掉球心后仍连通。由此可将盒内路径改为绕过各孔的路径。}
+
+\bi{The intact faces determine the box, so the choices are distinct up to translation. Each carries weight one and has deficit $j=W(n^d-r^d)+b$. The claim follows from $\binom{N}{b}\ge (N/b)^b$. Contributions of several droplets may cancel part of this count in the signed coefficient.}
+{完整保留的各个面确定了外盒，故这些选择按平移计仍然不同。每项权重为一，亏量均为 $j=W(n^d-r^d)+b$。由 $\binom{N}{b}\ge (N/b)^b$ 即得结论。在有符号系数中，多液滴贡献可能抵消这部分计数。}
+\end{proof}

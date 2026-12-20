@@ -1,0 +1,59 @@
+\section{\bi{A determinant with positive coefficients}{一个系数非负的行列式}}
+\bi{Following the trace construction in \cite[Proposition 3.5]{Wat}, assign the vertex field at the split entirely to the left terminal. Sum over internal spins at given terminal signs to form the $2\times2$ transfer matrix $T$. We allow a separate field $h_i$ at each base vertex, repeated in every copy. Thus $Z_{G_n}=\tr T^n$, $\tr T=Z_G$. At the common field define}
+{沿用文献 \cite[命题 3.5]{Wat} 的迹构造，把拆点处的外场全部分给左端。固定两端符号，对内部自旋求和，得到 $2\times2$ 转移矩阵 $T$。容许每个基底顶点有独立外场 $h_i$，在各份中重复取值。故 $Z_{G_n}=\tr T^n$，$\tr T=Z_G$。在公共场处定义}
+\[
+ u=\frac{\det T}{(\tr T)^2},\qquad
+ d_i=-t^{-1}\partial_{h_i}u.
+\]
+\begin{lemma}\label{le:det}
+\bi{The series $u$ vanishes below order $g$ and is positive at every order from $g$ onward. The same holds for $d_i$ with starting order $r_i$.}
+{级数 $u$ 在 $g$ 阶前系数为零，从 $g$ 阶起各项严格为正。对 $d_i$ 有相同结论，起始阶为 $r_i$。}
+\end{lemma}
+\begin{proof}
+\bi{Since $2\det T=Z_G^2-Z_{G_2}$, apply the double-cover expansion \cite[Theorem 4.2]{Wat}. Give a minus sign to each edge at the right terminal, and a plus sign to every other edge. In the $s,d$ variables the edge factors for $G_2$ are}
+{由 $2\det T=Z_G^2-Z_{G_2}$，可用二重覆盖展开 \cite[定理 4.2]{Wat}。为右端的关联边赋负号，其余边赋正号。用 $s,d$ 变量时，$G_2$ 的键因子为}
+\[
+  \exp(2J_e s_a s_b)\exp(2\epsilon_e J_e d_a d_b),\qquad e=ab .
+\]
+\bi{Expand the second exponential in integer powers. At every occupied vertex $s=0$ and sign summation imposes even degree. In the difference, currents with negative sign contribute twice their unsigned weights. A connected component of negative sign must contain a crossing cycle by decomposition of its odd edges into cycles. All crossing cycles pass through $v$, so precisely one component has negative sign. The complement has no twist and reconstructs $Z_{G-S}^2$ for component vertex set $S$. Thus for independent fields,}
+{将第二个指数按整数幂展开。各占用点的 $s=0$，符号求和要求偶度。在差值中，符号为负的流贡献两倍的无符号权。将其奇重边分解为圈可知，一个负号连通分量必须包含跨越圈。所有跨越圈都经过 $v$，故恰有一个负号分量。若该分量的点集为 $S$，余图没有扭转，恰好重构 $Z_{G-S}^2$。因此对各点独立场有}
+\[
+ \det T=\sum_S C_S Z_{G-S}^2,\qquad
+ C_S=2^{|S|}\sum_{\mathbf m}\prod_{e\subset S}\frac{(2J_e)^{m_e}}{m_e!}.
+\]
+\bi{Here the support in $S$ must be connected, spanning, even at every vertex and of negative sign. Hence $C_S>0$ precisely for connected sets containing a crossing cycle. For sufficiency take the cycle once and double the edges of a forest extending it to all of $S$.}
+{这里 $S$ 内的支撑须连通、覆盖 $S$、各点偶度且带负号。所以 $C_S>0$ 恰对应包含跨越圈的连通集。充分性可取跨越圈一次，以重数二的森林将其扩至整个 $S$。}
+
+\bi{Divide by $Z_G^2$ and differentiate before setting fields equal. We get}
+{除以 $Z_G^2$，先求导再令各场相同，得到}
+\begin{equation}\label{eq:weights}
+ u=\sum_S b_S,\qquad d_i=2\sum_S b_S(F_{G,i}-F_{G-S,i}),\qquad
+ b_S=C_S(x/4)^{|S|}R_S^2\prod_{e:e\cap S\ne\varnothing}q_e .
+\end{equation}
+\bi{By Lemma~\ref{le:del} the first order for $d_i$ is $\min_{C_S>0}(|S|+\dist(i,S))$. It equals $r_i$ by taking a cycle alone in one direction and by using at most $|S|-|C|$ further edges within $S$ to reach a cycle in the other. The factor $R_S^2$ gives strictness throughout the tail.}
+{由引理 \ref{le:del}，$d_i$ 的首阶为 $\min_{C_S>0}(|S|+\dist(i,S))$。它等于 $r_i$，因为一方面可以只取一个圈，另一方面从 $S$ 中任一点到内部圈只需再走至多 $|S|-|C|$ 条边。因子 $R_S^2$ 保证此后各阶严格为正。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{th:root}}{定理 \ref{th:root} 的证明}]
+\bi{For $\lambda_\pm=(1\pm\sqrt{1-4u})/2$ put $H_n=\lambda_+^n+\lambda_-^n$. This polynomial has $H_1=1$, $H_2=1-2u$ and $H_{n+2}=H_{n+1}-uH_n$. It factors as}
+{对 $\lambda_\pm=(1\pm\sqrt{1-4u})/2$ 置 $H_n=\lambda_+^n+\lambda_-^n$。此多项式满足 $H_1=1$、$H_2=1-2u$、$H_{n+2}=H_{n+1}-uH_n$。其因式分解为}
+\[
+ H_n(u)=\prod_{j=1}^{\lfloor n/2\rfloor}(1-u/u_{j,n}),\qquad
+ u_{j,n}=\frac1{4\cos^2 \theta_{j,n}},\qquad
+ \theta_{j,n}=\frac{(j-1/2)\pi}{n}.
+\]
+\bi{Indeed at these values the roots have arguments $\pm\theta_{j,n}$ and the powers cancel. These exhaust the degree bound. The trace identity gives $P_{G_n}=P_G^n H_n(u)$ and, by the repeated-field derivative,}
+{在这些值上，两根的辐角为 $\pm\theta_{j,n}$，其幂相消。这些根已达到次数上限。由迹恒等式得 $P_{G_n}=P_G^n H_n(u)$，再对重复的场求导得}
+\[
+ F_{n,i}=F_{G,i}+d_i S_n(u),\qquad
+ S_n(u)=-\frac{H'_n(u)}{n H_n(u)}
+ =\frac1n\sum_j\frac1{u_{j,n}-u}.
+\]
+\bi{Substituting the two powers and using $\lambda_+\lambda_-=u$ yields}
+{代入两根的幂并用 $\lambda_+\lambda_-=u$ 得}
+\begin{equation}\label{eq:difference}
+ S_{n+1}-S_n=\frac{u^{n-1}}{H_n H_{n+1}} .
+\end{equation}
+\bi{Both reciprocals have nonnegative coefficients in $u$ and constant term one. Lemma~\ref{le:det} proves \eqref{eq:strict}. The infinite limit exists coefficientwise, and at real fields it agrees with the positive-matrix limit using the larger eigenvalue.}
+{两个倒数关于 $u$ 的系数都非负，常数项为一。由引理 \ref{le:det} 即得式 \eqref{eq:strict}。逐项极限存在，在实场下与正矩阵最大特征值给出的极限一致。}
+\end{proof}

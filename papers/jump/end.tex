@@ -1,0 +1,46 @@
+\section{\bi{Critical product and its scope}{临界乘积与适用范围}}\label{sec:end}
+\begin{proof}[\bi{Proof of \eqref{eq:high}}{式 \eqref{eq:high} 的证明}]
+\bi{Choose $\mu<m$, $K_*<K_-$ and $\gamma>1$ with $2\beta K_*\mu^2>\gamma$. Choose an integer $R_0$ as in Lemma~\ref{le:start}. Fix its $\xi,D$. On the layers of Lemma~\ref{le:record} divide the $b-1$ children of each side into}
+{选择 $\mu<m$、$K_*<K_-$ 和 $\gamma>1$ 使 $2\beta K_*\mu^2>\gamma$。按引理 \ref{le:start} 选择整数 $R_0$，固定其中的 $\xi,D$。沿引理 \ref{le:record} 的层，将每条边的 $b-1$ 个子块尽量均分成}
+\[
+                   h=\left\lfloor\frac{b-1}{N+2}\right\rfloor
+\]
+\bi{nearly equal base blocks. The group sizes are at least $N+2$ and uniformly $(1+o(1))N$, so the grouping conditions hold for large layers. Each block contains $N$ shifted periods. A vertical side uses the vertical strip, without rotating the interaction. For fixed integer $q$ divide each base block into $2^{q+8}$ almost equal consecutive groups of children. Require a cluster of fraction at least $\mu$ in the block and at least $m/2$ in each group. This is an increasing event. Proposition~\ref{pr:strip} and free domain comparison give probability tending to one. Indeed, both ends differ from the shifted segment by $o(N)$ columns, negligible at fixed $q$.}
+{个基块。各组长度至少为 $N+2$ 且一致为 $(1+o(1))N$，故大层满足分组条件。每个基块可容纳 $N$ 个平移周期。竖边使用竖直条带，无需旋转作用。固定整数 $q$，将每个基块尽量均分成 $2^{q+8}$ 个连续子块组。要求有一簇在基块内占比至少为 $\mu$，在每个小组中至少为 $m/2$。这是增事件。由命题 \ref{pr:strip} 及自由域比较，成功率趋于一。因为两端与平移截段只差 $o(N)$ 列，固定 $q$ 时可忽略。}
+
+\bi{For adjacent base blocks take one skeleton contact and, within each block, choose the longer direction from its contact column. For $j=1,\ldots,q$ take columns at distances in $[\ell_j,2\ell_j)$ from the contact column, with $\ell_j=2^{-j-2}N$. Each range contains complete small groups totaling at least half its length. Each selected cluster therefore contributes at least $c m\ell_j V$ sites. Distances across the two ranges are at most $C\ell_j a<ba$ by the contact. Omitting pairs at distance below $R_0$ loses at most half the pairs for large layers. Thus the dimensionless coupling contributed at each $j$ is at least}
+{对相邻基块选一个骨架接触，在各自基块中自接触列朝较长一端走。对 $j=1,\ldots,q$，取距接触列 $[\ell_j,2\ell_j)$ 的列，$\ell_j=2^{-j-2}N$。每段中完整小组的总长至少为其一半，故各选簇贡献至少 $c m\ell_j V$ 个点。由接触关系，两段间点距至多为 $C\ell_j a<ba$。在大层忽略距离小于 $R_0$ 的点对至多损失一半点对。因此每个 $j$ 所贡献的无量纲耦合至少为}
+\[
+ \frac{\beta K_*(cm\ell_j V)^2}{2(C\ell_j V)^2} .
+\]
+\bi{The ranges are disjoint. Choose $q$ large enough to exceed $2D$ in total, then a finite layer large enough for success probability $>1-\xi/2$ and strict \eqref{eq:margin}. There are only finitely many block shapes at this fixed layer. By continuity of their finite laws, and linear scaling of dimensionless couplings, all hypotheses of Lemma~\ref{le:start} hold at a slightly smaller $\beta'>0$. This proves \eqref{eq:high}.}
+{各段不交。先取 $q$ 足够大使总和超过 $2D$，再固定足够大的有限层，使成功率 $>1-\xi/2$ 且式 \eqref{eq:margin} 严格成立。固定该层后只有有限种基块形状。由有限律连续性及无量纲耦合的线性缩放，引理 \ref{le:start} 的全部条件在稍小的 $\beta'>0$ 仍成立。式 \eqref{eq:high} 得证。}
+\end{proof}
+
+\begin{theorem}\label{th:gen}
+\bi{Under \eqref{eq:F} and the displacement-kernel assumptions of \eqref{eq:coeff}, if $K_->0$, then $0<\bc<\infty$ and}
+{在式 \eqref{eq:F} 和式 \eqref{eq:coeff} 的位移核假设下，若 $K_->0$，则 $0<\bc<\infty$，且}
+\begin{equation}\label{eq:bracket}
+               2\bc K_- \mc^2\le1\le2\bc K_a\mc^2.
+\end{equation}
+\bi{If $K_-=K_a=K$, all conclusions of Theorem~\ref{th:main} hold, including the statements away from criticality at prescribed vertices.}
+{若 $K_-=K_a=K$，定理 \ref{th:main} 的全部结论均成立，包括离开临界点时的指定点结论。}
+\end{theorem}
+\begin{proof}
+\bi{At small $\beta$, $s=2\beta\sup_x\sum_y J(y-x)<1$. An open simple path of length $l$ from a given site has total probability over all such paths at most $s^l$. The contribution of paths of bounded length escaping a large ball tends uniformly to zero by \eqref{eq:tail}, since they must use a long edge. Hence the averaged plus magnetization vanishes by the negligible outer boundary fraction.}
+{在小 $\beta$ 下，$s=2\beta\sup_x\sum_y J(y-x)<1$。从给定点出发的长 $l$ 简单开路，对所有此类路径求概率和至多为 $s^l$。有限步数内逃出大球必用长边，由式 \eqref{eq:tail} 此项一致趋零。故由外边界占比可忽略，平均正边界磁化为零。}
+
+\bi{For large $\beta$ take complete $C_s$ base blocks with $V_s>2(2R_0+1)^2$ for $R_0$ chosen at some $0<K_*<K_-$. Every pair of sites has a common far neighbor within the block, so the internal positive-bond graph is connected. At least one positive bond crosses any seam. The probability of internal connectivity tends to one, and the neighboring coupling of full clusters diverges. Lemma~\ref{le:start} with $\mu=1$ and fixed $\gamma>1$ gives uniform order.}
+{对于大 $\beta$，固定 $0<K_*<K_-$ 及相应的 $R_0$，以满足 $V_s>2(2R_0+1)^2$ 的完整 $C_s$ 为基块。任意两点在块内有共同远邻，故内部正作用图连通，任一接缝也有正作用边。内部连通概率趋于一，相邻整块簇间耦合趋于无穷。以 $\mu=1$ 和固定 $\gamma>1$ 应用引理 \ref{le:start} 得到一致有序。}
+
+\bi{Let $\beta\downarrow\bc$ in \eqref{eq:low} and use right continuity. This gives the right inequality in \eqref{eq:bracket} and $\mc>0$. A strict violation on the left would give a smaller ordered inverse temperature by \eqref{eq:high}. When the two coefficients coincide, \eqref{eq:product} follows and every $\beta>\bc$ has strict surplus by monotonicity. Use \eqref{eq:high} and monotonicity again. Below $\bc$ use \eqref{eq:zero}. This also proves Theorem~\ref{th:main}.}
+{在式 \eqref{eq:low} 中令 $\beta\downarrow\bc$，利用右连续性得到式 \eqref{eq:bracket} 右侧及 $\mc>0$。若左侧不等式被严格违反，式 \eqref{eq:high} 将给出更小的有序逆温。两系数相同时式 \eqref{eq:product} 成立，由单调性每个 $\beta>\bc$ 均有严格余量。再次用式 \eqref{eq:high} 和单调性即可。低于 $\bc$ 时用式 \eqref{eq:zero}。这也证明定理 \ref{th:main}。}
+\end{proof}
+
+\begin{example}
+\bi{Suppose $u(z)=k(z/|z|_2)+o(1)$ uniformly as $|z|_\infty\to\infty$, where $k$ is continuous, positive and even on the Euclidean unit circle. If a minimum of $k$ is attained at a coordinate direction, then $K_-=K_a=\min k$. For example $k(\theta)=K+\lambda\theta_2^2$ with $\lambda\ge0$ leaves the product with $K$ unchanged, even though the vertical rows can be much more strongly coupled. Arbitrary finite changes of the displacement kernel preserving nonnegativity and inversion symmetry are allowed, including missing short bonds.}
+{设 $|z|_\infty\to\infty$ 时一致地有 $u(z)=k(z/|z|_2)+o(1)$，其中 $k$ 是欧氏单位圆上的连续正偶函数。若其最小值在某个坐标方向达到，则 $K_-=K_a=\min k$。例如 $k(\theta)=K+\lambda\theta_2^2$、$\lambda\ge0$ 时，尽管竖排耦合可以强很多，含 $K$ 的乘积仍不变。允许对有限个位移作任意保持非负性及反演对称性的修改，包括去掉短键。}
+\end{example}
+
+\bi{The argument uses the uniform lower tail when joining branches, but the cheapest axial passages for the converse. If these coefficients differ, \eqref{eq:bracket} leaves an interval. At the critical point itself the strict margin needed to connect a prescribed base block is absent. The critical value of $m_v^+$ remains undetermined by this proof.}
+{连接分支时用到统一的尾下界，反向估计则取代价最低的轴向通道。若两系数不同，式 \eqref{eq:bracket} 仍留下一个区间。在临界点本身，连接指定基块所需的严格余量不再具备。这份证明尚未确定 $m_v^+$ 的临界值。}

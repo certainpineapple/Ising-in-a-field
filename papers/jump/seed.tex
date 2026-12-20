@@ -1,0 +1,80 @@
+\section{\bi{A finite starting condition on the graph}{原图的有限起步条件}}\label{sec:seed}
+
+\bi{We now transfer strip order to the full graph. The argument follows the local failure analysis of \cite[Lemma 2 and \S3.2]{DGT}. Three changes matter here. Starting blocks may have different masses, a pair of neighboring regions may meet at an interior column, and completing a frame changes the number of routes.}
+{现在将条带有序传回全图。论证借鉴文献 \cite[引理 2 及第 3.2 节]{DGT} 的局部失败分析。这里有三处变化。起步块的质量可以不同，相邻两区可能在内部列接触，跨过完整一层还会改变通路数。}
+
+\subsection{\bi{Partitions and the auxiliary model}{分块和辅助模型}}
+\bi{Read the ring of children in each frame cyclically, assigning its starting corner to each side but excluding its terminal corner. A side therefore has $b_r-1$ children. Our base blocks are either complete copies of one $C_s$, or groups of consecutive children on the sides of a fixed large layer $r$. In the latter case divide each side as evenly as possible into the same number $h\ge8$ of groups and require each group length to be at most $b_r/3$. Denote a base block by $B$, its mass by $|B|$, and the minimum mass by $v_0$. Two blocks are adjacent when there is a skeleton edge between them.}
+{沿环顺次读各框子块，每边计起角不计终角，故有 $b_r-1$ 个子块。基块或取同一级完整的 $C_s$，或取某固定大层 $r$ 的边上连续成组的子块。后一情形中每条边尽量均分为同样的 $h\ge8$ 组，每组长度至多为 $b_r/3$。基块记作 $B$，质量为 $|B|$，最小质量记为 $v_0$。若两个块之间有骨架边就称其相邻。}
+
+\bi{Make nested partitions above this scale. At a side with $h$ groups, recursively bisect the list into nearly equal halves down to single groups, keeping singletons unchanged until the last split. Read these steps backwards to obtain successively larger units, then unite the four sides. Use the same procedure in each subsequent layer, now with $h=b_i-1$ children. From the resulting chain of partitions exclude the last two intermediate steps before each complete frame, if present, never excluding the starting or complete partitions. Thus every retained intermediate unit contains at most $b_i/3$ children, since its length is at most $\lceil(b_i-1)/4\rceil$ in ordinary layers and the special starting layer obeys the same bound up to rounding of the base lengths. In the latter case choose $h$ sufficiently large: the upper bound is $(h/4+1)((b_r-1)/h+1)$, and we require $h\to\infty$, $h/b_r\to0$ in that construction.}
+{自这一尺度向上构造嵌套分块。在一条有 $h$ 组的边上反复将列表尽量平分为两半，直至单组，早已成为单组的保持到最后一步。逆读各步得到越来越大的单元，最后合并四边。在以后每一层重复同样过程，此时 $h=b_i-1$ 为子块数。所得分块链中，跳过每个完整框之前最后两个中间步骤（若有），保留起步和完整层。这样保留的中间单元至多含 $b_i/3$ 个子块，因为普通层其长度不超过 $\lceil(b_i-1)/4\rceil$，特殊起步层另有基块长度的取整误差。后一情形取 $h$ 充分大，长度上界为 $(h/4+1)((b_r-1)/h+1)$，该构造中要求 $h\to\infty$ 且 $h/b_r\to0$。}
+
+\bi{For precision, in the grouped construction below we impose $(h/4+1)((b_r-1)/h+1)\le b_r/3$ on the fixed starting layer. At depth $i$ in a bisection, lengths in list entries lie between $\lfloor h/2^i\rfloor$ and $\lceil h/2^i\rceil$, with minimum one. Hence masses at one step and mass ratios across consecutive steps are bounded up to absolute factors. Skipping at most two steps changes only the constants. A unit of $k$ children has diameter at most $kL_{r-1}$ and mass $kV_{r-1}$, with $F(kL_{r-1})=kV_{r-1}$ for $k<b_r$. For a complete frame use $F(L_r)=V_r$. By \eqref{eq:tail} and doubling, each unit has boundedly many neighbors at its step.}
+{为明确起见，下文分组构造在固定起步层要求 $(h/4+1)((b_r-1)/h+1)\le b_r/3$。平分至深度 $i$ 时，按列表项数计的长度介于 $\lfloor h/2^i\rfloor$ 与 $\lceil h/2^i\rceil$ 之间，最小取一。故同一步质量比及相邻步质量比有绝对上界，跳过至多两步只改变常数。含 $k$ 个子块的单元直径至多 $kL_{r-1}$，质量为 $kV_{r-1}$，$k<b_r$ 时有 $F(kL_{r-1})=kV_{r-1}$。完整框则用 $F(L_r)=V_r$。由式 \eqref{eq:tail} 及倍增性，同一步每个单元的邻居数有绝对上界。}
+
+\begin{lemma}\label{le:start}
+\bi{Fix $\gamma>1$. Suppose that, independently in each base block under its internal free FK law, with probability at least $1-\xi$ one can select a cluster $A_B$ of size at least $\mu|B|$ for some $\mu>0$. For any two allowed selections in adjacent blocks assume}
+{固定 $\gamma>1$。设各基块在内部自由 FK 律下独立抽样，以至少 $1-\xi$ 的概率可选出大小至少为 $\mu|B|$ 的簇 $A_B$，其中 $\mu>0$。对相邻两块任意允许的选择，假设}
+\[
+ \beta\sum_{x\in A_B,y\in A_{B'}}J(y-x)\ge D .
+\]
+\bi{Suppose $J(z)\ge K_*/F(|z|_\infty)^2$ for $|z|_\infty\ge R_0$ and}
+{设 $|z|_\infty\ge R_0$ 时 $J(z)\ge K_*/F(|z|_\infty)^2$，且}
+\begin{equation}\label{eq:margin}
+ 2\beta K_*\mu^2\left(1-\frac{(2R_0+1)^2}{\mu v_0}\right)\ge\gamma .
+\end{equation}
+\bi{If $\xi$ is sufficiently small and $D$ sufficiently large depending only on $\gamma$, then $\inf_v m_v^+(\beta)>0$.}
+{若 $\xi$ 足够小、$D$ 足够大，门槛只依赖于 $\gamma$，则 $\inf_v m_v^+(\beta)>0$。}
+\end{lemma}
+\begin{proof}
+\bi{On a finite union of base blocks first sample independent free interiors. Then sample cross edges conditionally on the interior wiring. The actual free law dominates this construction: its interior marginal dominates the independent free interiors, and its cross-edge conditional law is monotone in the wiring. Choose clusters by any fixed rule on successful blocks. Drop all other clusters and contract the selected ones. Between successful blocks take as dimensionless coupling the infimum of the total coupling between any two allowed selections. The resulting auxiliary model has independent site retention followed by free FK with deterministic pair couplings on retained vertices. Its clusters are realized inside clusters of the original model under a coupling. No monotonicity of the selection rule is needed. Give a vertex the mass of its entire base block, counting missing vertices in all denominators.}
+{在有限个完整基块的并上先抽取各自独立的自由内部边，再按内部接线条件抽取跨块边。真实自由律支配这个过程，因为其内部边缘律支配独立自由内部律，跨块边的条件律又对接线单调。在成功块中按任一固定规则选簇，删去其他簇并缩并各选簇。成功块间的无量纲耦合取遍所有允许选择的簇对总耦合下确界。所得辅助模型先独立留点，再在保留点上以确定的点对作用抽取自由 FK。通过耦合，辅助簇在原模型中均落在某个簇内。这不要求选簇规则单调。以整个基块质量为点权，缺失点仍计入所有分母。}
+
+\bi{All remaining tests refer to this one auxiliary model. On any subregion the internal law dominates the corresponding free test. For disjoint regions simultaneous failures of increasing tests have probability at most the product of the free failure probabilities: condition on the retained sites, compare with independent free restrictions by deleting cross edges, then use independence of the site variables.}
+{以下检验全在这一辅助模型上进行。任一子域的内部律支配相应的自由检验律。不交两域的增事件同时失败的概率至多为各自自由失败率之积。可先给定留点，删去跨域边与独立自由限制比较，再用留点独立性。}
+
+\paragraph{\bi{One enlargement.}{一轮放大。}}
+\bi{At stage $j$, test each unit and each union of two adjacent units for an internal cluster of mass fraction at least $1-\epsilon_j$. Suppose their free failure probabilities are at most $p_j$. Initially $\epsilon_0=0$ and $p_0\le2\xi+1-\tanh D$. We keep $\epsilon_j\le\epsilon_*$, small enough that a successful pair cluster intersects both successful single clusters by mass comparability. Require also $\alpha=\gamma(1-\epsilon_*)^2>1$.}
+{第 $j$ 轮检验每个单元及每对相邻单元的并，要求内部有质量占比至少 $1-\epsilon_j$ 的簇。设自由失败率均至多 $p_j$。初始 $\epsilon_0=0$、$p_0\le2\xi+1-\tanh D$。保持 $\epsilon_j\le\epsilon_*$，由质量可比性取 $\epsilon_*$ 足够小，使成功的双单元簇必与两成功单元簇都相交。另要求 $\alpha=\gamma(1-\epsilon_*)^2>1$。}
+
+\bi{Choose the first later partition whose minimum mass is at least $C_j$ times the maximum old mass. Each new unit contains between $c C_j$ and $C C_j$ old units by the preceding bounds. In one new unit or an adjacent pair, test all old units and adjacent pairs inside the region. There are $O(C_j)$ tests. Two failures with disjoint supports have total probability at most $C C_j^2p_j^2$. In the remaining case, if any failure occurs, fix its support $B$ of one or two adjacent old units. All old tests disjoint from $B$ succeed. We will sum over all possible supports. Given the sites and the edges within and between adjacent old units, the large clusters on each surviving connected part are joined. Edges between nonadjacent old units have not been seen. If no test fails, all old large clusters are joined.}
+{选择之后第一个最小质量至少为旧单元最大质量 $C_j$ 倍的分块。由上述界，每个新单元含 $c C_j$ 至 $C C_j$ 个旧单元。在一个新单元或相邻两个新单元的并内，检验所有旧单元和相邻对。检验数为 $O(C_j)$。存在两次支撑不交的失败的概率至多为 $C C_j^2p_j^2$。余下情形若有失败，固定一次失败的支撑 $B$，即一个或两个相邻旧单元。凡与 $B$ 不交的旧检验均成功。随后将对所有可能的支撑求和。给定点集及旧单元内部和相邻旧单元之间的边，余下各连通部分的大簇均已接通。非相邻旧单元间的边还未看过。若无失败，所有旧单元大簇已经连通。}
+
+\paragraph{\bi{Across a complete frame.}{越过完整框。}}
+\bi{If the enlargement passes through or ends at a complete frame step, consider the first such step strictly after the old one. Old units around each of these frames form a cycle. Deleting $B$ removes one unit, two consecutive units on one cycle, or one unit from each of two cycles. Each affected cycle remains connected. Adjacent frames have a seam with $b_i$ child contacts at that level $i$. A removed unit obscures at most $b_i/3$ contacts, since an old unit is either a single child or a retained group. So at least one contact remains at every seam. The whole region consists of connectedly arranged complete frames at this first step. The surviving parts are thus connected and lose at most $C/C_j$ of the mass in addition to the old deficit.}
+{若放大过程中经过或到达完整框尺度，取严格晚于旧尺度的第一个完整框步骤。每框内旧单元成环。删去 $B$ 时，可能删一个单元、同一环上连续两个单元，或两环各一个单元。各受影响环的剩余部分仍连通。在这一层 $i$ 相邻框的接缝有 $b_i$ 个子块接触位置。每个被删单元是一个子块或一个保留组，至多挡住 $b_i/3$ 个位置，故每条接缝至少还剩一个接触点。整个区域由该步骤的完整框连通拼接而成，因而剩余部分仍连通，除旧缺额外至多再损失 $C/C_j$ 的质量比例。}
+
+\paragraph{\bi{Within one layer.}{同一层内。}}
+\bi{Otherwise the new region is one straight group or two adjacent straight groups of children in a single layer, possibly in different frames. Take the old chain edges along each group and one actual contact between the groups. This tree has at most two degree-three vertices. After removing $B$ each surviving branch of the tree starts at a neighbor of $B$ and there are boundedly many branches. The two deleted units, if present, need only be adjacent in the original skeleton quotient. Discard branches of fewer than $\delta C_j$ old units, losing at most $C(\delta+C_j^{-1})$ in total including $B$. From a neighbor of $B$ in each remaining branch there is a simple path of at least $c\delta C_j$ units, since cutting at the boundedly many junctions leaves boundedly many chains.}
+{否则新区域是同一层内一条直段，或两条相邻直段，可以属于不同外框。取每条直段内的旧单元链边，再选两段之间一个实际接触。所得树至多有两个三叉点。删去 $B$ 后，每个剩余树分支都有一个与 $B$ 相邻的起点，分支数有绝对上界。若删两个单元，只需它们在原骨架商图中相邻。舍弃不足 $\delta C_j$ 个旧单元的分支，连同 $B$ 共损失至多 $C(\delta+C_j^{-1})$。从各其余分支与 $B$ 相邻的起点均有长至少 $c\delta C_j$ 个单元的简单路径，因为在有界个分叉点处切开只得到有界条链。}
+
+\bi{Write $a,V,b$ for the child side, child mass and side ratio in this layer. Each old unit contains $h_i\in[k,Ck]$ children, $k$ the minimum. Along the paths in two large branches accumulate lengths in children, with successive right endpoints $s_i,t_l$ and lengths $h_i,h'_l$. The distance between any two sites in the corresponding old units is at most $(s_i+t_l+Ck)a$. Indeed, pass through the deleted units using their original contact and use the diameter bound for each visited unit, including the single-cell steps at contacts. More precisely a group of $h_i$ children fits in a rectangle of length $h_i a$, so its center-to-center diameter is at most $h_i a-1$. Choose $R=c'\delta C_j k$ with $c'$ small so both paths reach $R$ and $2R+Ck<b$, using $C_j k\le C b$ and large $\delta C_j$. Retain only right endpoints at most $R$.}
+{以 $a,V,b$ 记本层子块边长、子块质量和倍率。每个旧单元含 $h_i\in[k,Ck]$ 个子块，$k$ 为最小值。沿两个大分支的路径按子块数累加长度，右端点为 $s_i,t_l$，长度为 $h_i,h'_l$。对应旧单元之间任意点距至多为 $(s_i+t_l+Ck)a$。可沿被删单元的原有接触经过它们，对沿途各单元用直径界，并计入接触处的一格步长。具体说，含 $h_i$ 个子块的直段落在长 $h_i a$ 的矩形内，故格心直径至多 $h_i a-1$。由 $C_j k\le C b$ 和 $\delta C_j$ 足够大，取小 $c'$ 使 $R=c'\delta C_j k$ 两路径均能达到，且 $2R+Ck<b$。只取右端点至多为 $R$ 的部分。}
+
+\bi{If the two branches are not already joined by the observed edges, no old unit of one is adjacent to a unit of the other. Such an adjacency would already have joined their large clusters by the successful pair test. Thus all edges between them are fresh. For two base blocks, the fraction of selected pairs at distance below $R_0$ is at most $(2R_0+1)^2/(\mu v_0)$. All other pairs have $F(d)\le(s_i+t_l+Ck)V$ by the choice of $R$. Both bounds are uniform over allowed cluster selections, so they pass to the infimum defining each auxiliary edge. The large old clusters have auxiliary masses at least $(1-\epsilon_*)h_i V$ and $(1-\epsilon_*)h'_l V$. Hence the total remaining dimensionless coupling $D'$ between the two branches satisfies}
+{若两分支尚未由已看边连通，则一侧的旧单元与另一侧均不相邻。否则相邻双单元检验已成功，会将大簇接通。故两分支间的边都未看过。对两个基块，所选簇对中距离小于 $R_0$ 的点对比例至多为 $(2R_0+1)^2/(\mu v_0)$。由 $R$ 的选法，其他点对有 $F(d)\le(s_i+t_l+Ck)V$。两界对任意允许的选簇均成立，因此对辅助边定义中的下确界仍然有效。旧大簇辅助质量分别至少为 $(1-\epsilon_*)h_i V$ 和 $(1-\epsilon_*)h'_l V$。因此两分支间未看边无量纲总耦合 $D'$ 满足}
+\begin{align}
+ 2D'&\ge\alpha\sum_{i,l}\frac{h_i h'_l}{(s_i+t_l+Ck)^2}\notag\\
+ &\ge\alpha\int_0^{R-Ck}\!\int_0^{R-Ck}\frac{\dd x\dd y}{(x+y+C'k)^2}
+ \ge\alpha[\log(\delta C_j)-C''] . \label{eq:arms}
+\end{align}
+\bi{The rectangles cover the integration square, and the right endpoints differ from their coordinates by $O(k)$. This preserves the coefficient of the logarithm. Given the observed edges, each branch cluster is wired internally. Parallel edges between them fail to connect with probability at most $2/(1+e^{2D'})$. A union bound over branch pairs gives failure probability at most $C(\delta C_j)^{-\alpha}$. The constant depends on the chosen $\gamma$, even if the actual margin in \eqref{eq:margin} is much greater.}
+{各小矩形覆盖积分正方形，右端点与坐标相差 $O(k)$，故保留对数前的系数。给定已看边，每个分支大簇均已内部接线。两者间平行边不接通的概率至多为 $2/(1+e^{2D'})$。对分支对取并集界，失败率至多为 $C(\delta C_j)^{-\alpha}$。即使式 \eqref{eq:margin} 实际余量更大，常数也只需依赖所选的 $\gamma$。}
+
+\paragraph{\bi{Iteration and a prescribed root.}{迭代与指定根。}}
+\bi{Each fixed failed support has probability at most $p_j$ before the fresh edges are tested. Summing over supports and including the disjoint failures gives}
+{在测试未看边前，每个固定失败支撑的失败概率至多为 $p_j$。对各支撑求和并计入不交失败得到}
+\begin{align}
+ \epsilon_{j+1}&=\epsilon_j+C(\delta+C_j^{-1}),\notag\\
+ p_{j+1}&\le C C_j^2p_j^2+C C_jp_j(\delta C_j)^{-\alpha}. \label{eq:grow}
+\end{align}
+\bi{Choose $\eta>0$ with $\alpha(1-\eta)>1$, $C_j=C_0 2^j$, $\delta=C_j^{-\eta}$. Take $C_0$ sufficiently large for the total loss to be below $\epsilon_*$ and the linear coefficient at most $1/16$. Starting with $p_0\le c C_0^{-2}$ for sufficiently small $c$, induction gives $p_j\le c C_j^{-2}$ since the quadratic term is at most $p_j/16$.}
+{选 $\eta>0$ 使 $\alpha(1-\eta)>1$，取 $C_j=C_0 2^j$ 和 $\delta=C_j^{-\eta}$。选 $C_0$ 足够大，使总损失低于 $\epsilon_*$ 且线性项系数至多为 $1/16$。取足够小的 $c$，从 $p_0\le c C_0^{-2}$ 起步，因二次项至多为 $p_j/16$，归纳得 $p_j\le c C_j^{-2}$。}
+
+\bi{Fix $v$ and its base block $B_v$. Work in any finite ancestor at a selected stage. At every enlargement along its line of ancestors require \emph{all} old unit and pair tests inside the next ancestor to succeed. By domain comparison the total failure probability is at most $\sum_j C C_j p_j<1/2$ on taking $C_0$ large. Then the retained vertex for $B_v$ belongs successively to the unique majority cluster in each ancestor, since all old clusters are joined and cover a majority. Thus with probability at least $1/2$ some site in $B_v$ connects outside any prescribed finite box, taking the ancestor sufficiently large. This is now an increasing event in the original free model.}
+{固定 $v$ 及其基块 $B_v$。在任一选定步骤的有限祖先内工作。沿祖先链每次放大，要求下一祖先内全部旧单元及相邻对的检验都成功。由域比较，取 $C_0$ 足够大后，总失败率至多为 $\sum_j C C_j p_j<1/2$。此时代表 $B_v$ 的保留点逐层属于祖先中唯一的过半簇，因为各旧簇均已接通且合计覆盖过半。故对任一指定有限盒，取足够大的祖先，至少以 $1/2$ 的概率有 $B_v$ 中某一点连接到盒外。这已是原始自由模型的增事件。}
+
+\bi{To include $v$ itself, choose for each base block a finite connected set of positive bonds joining all its sites. If the internal positive-bond graph is not connected, a common additional far site suffices. Indeed, a fixed later complete frame has more than $(2R_0+1)^2|B_v|$ sites and one can take a site farther than $R_0-1$ from all of $B_v$. These enlarged sets can be chosen with uniformly bounded size and diameter since the base scale is now fixed. Forcing the chosen bonds open costs a uniformly positive probability by the conditional edge bound. Intersect with the preceding event by positive association, enlarging the finite domain if necessary. Passing to wired boxes yields $\inf_v m_v^+>0$.}
+{为使 $v$ 自身也连通，对每个基块选有限组正作用边，把其中所有点相连。若内部正作用图不连通，可共用一个额外远点。事实上，在固定的更高完整层，点数超过 $(2R_0+1)^2|B_v|$，可取距整个基块至少 $R_0$ 的点。因基块尺度已经固定，所选集合的大小与直径可一致有界。由条件开率下界，强制这些边全开有一致正概率。必要时扩大有限域，利用正关联与前一事件取交。转入接线盒得到 $\inf_v m_v^+>0$。}
+\end{proof}

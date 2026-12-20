@@ -1,0 +1,105 @@
+\section{\bi{Order inside a free segment}{自由截段内部的有序}}\label{sec:profile}
+
+\bi{Assume $2\beta K_-m^2>1$ and take the layers and lengths in Lemma~\ref{le:record}. Work in either direction and suppress $r,e$ where possible. We will prove that the free zero-field segment of length $N$ contains a cluster whose fraction in each of any fixed finite list of positive-length subintervals tends to $m$ in probability. Subintervals are specified on $[0,1]$ and rounded to whole periods.}
+{设 $2\beta K_-m^2>1$，取引理 \ref{le:record} 的层与长度。以下任选一个方向，尽量略去 $r,e$。我们将证明在长 $N$ 的自由零场截段内存在一簇，对任意预先固定的有限组正长度子区间，该簇在每个区间内的比例均依概率趋于 $m$。子区间取在 $[0,1]$ 上，实际端点取整到整周期。}
+
+\subsection{\bi{A small field on the infinite strip}{无限条带的小场响应}}
+\begin{lemma}\label{le:field}
+\bi{For every fixed $z>0$, $p_r'(z/N)\to m$. Also $\limsup p_r'(h_r)\le m$ whenever $h_r\to0^+$.}
+{对每个固定 $z>0$，有 $p_r'(z/N)\to m$。对任意 $h_r\to0^+$，还有 $\limsup p_r'(h_r)\le m$。}
+\end{lemma}
+\begin{proof}
+\bi{For the upper bound, embed any column and $\lfloor b/4\rfloor$ columns on each side into an actual row. For a block of fixed level $n$ in the central column, imposing plus conditions on its exterior can only increase magnetization. Relative to the actual graph with the block exterior fixed to plus, missing sites lower the applied fields, while the extra remote strip sites add at most $C/F(ba/5)$ per spin by \eqref{eq:tail}. The fixed block has bounded response. Thus the mean is at most $M_n+o_r(1)$, also after averaging over columns. Take $n\to\infty$. Derivatives exist at positive fields as detailed below.}
+{上界方面，将任一列及两侧各 $\lfloor b/4\rfloor$ 列嵌入实际直边。在中央列内固定层号为 $n$ 的块外施加正边界只会增加磁化。与实际图上块外全正相比，少掉的点降低作用场，多出的条带远端点由式 \eqref{eq:tail} 每自旋至多增加 $C/F(ba/5)$。固定块的响应有界。故平均磁化至多为 $M_n+o_r(1)$，对各列平均后仍然成立。再令 $n\to\infty$。正场导数存在性见下文。}
+
+\bi{For the lower bound choose a plus-boundary $C_{r+1}$ with zero-field mean at least $m-o(1)$. In every noncorner $C_r$ on its two sides parallel to the chosen direction, take $T_r$ shifted periods centrally in the row facing the parent hole. The segments together occupy a fraction bounded below. Their complement is a union of complete $n$-blocks up to at most two partial columns per segment, a total fraction $O(1/b)$. Its complete blocks have mean at most $M_n$. First take $r$ large and then $n$ large. At least one chosen segment has mean $\ge m-o(1)$, which can only increase on imposing plus conditions outside it. The cost to make it free is $O(E_r+D_r)$. Same-row edges are covered by Lemma~\ref{le:cost}, while other sites are at distance at least $cba$ by the two adjacent holes and the central placement, costing $O(1)$ in total. Comparing the plus and free partition functions at both fields and using convexity gives}
+{下界方面，选一个零场正边界平均磁化至少为 $m-o(1)$ 的 $C_{r+1}$。在平行于指定方向的两边上，对每个非角位置的 $C_r$，于其朝向母孔的一排中央取 $T_r$ 个平移周期。这些截段合计占比有统一正下界。补集除每段至多两列碎片外由完整 $n$ 级块组成，碎片总占比 $O(1/b)$。完整块的平均磁化至多为 $M_n$。先取大 $r$，再取大 $n$。至少有一段平均磁化 $\ge m-o(1)$，将段外固定全正只会使其增加。改成自由段的代价为 $O(E_r+D_r)$。同行边由引理 \ref{le:cost} 控制，由于两侧是孔且选段居中，其他点距离至少为 $cba$，合计只需 $O(1)$。在两个场值下比较正边界与自由配分函数，利用凸性得}
+\[
+ p_r(h)-p_r(0)\ge h(m-o(1))-C(E_r+D_r)/T_r,\qquad h>0 .
+\]
+\bi{Here passing to the strip pressure costs at most the same order by Lemma~\ref{le:cost} at zero field and superadditivity at positive field. Since $N(E_r+D_r)/T_r\to0$, the secant at $h=z/N$ gives the lower bound.}
+{改用条带压强时，零场用引理 \ref{le:cost}，正场用超可加性，代价至多同阶。因 $N(E_r+D_r)/T_r\to0$，取 $h=z/N$ 的割线即得下界。}
+\end{proof}
+
+\begin{lemma}\label{le:delete}
+\bi{Let $U$ be a periodic ferromagnet obtained by weakening the strip couplings, with total loss at each spin at most $C_*/(NV)$, $C_*$ fixed along the sequence. Normalize its pressure per original period. Then $p_U'(z/N)\to m$ at every $z>0$, and}
+{从条带各无量纲点对作用中扣除非负部分，余下模型 $U$ 仍为周期铁磁体。设每自旋损失总量至多 $C_*/(NV)$，沿序列 $C_*$ 固定。压强仍按原周期归一。则每个 $z>0$ 上 $p_U'(z/N)\to m$，且}
+\[
+ \int_0^{z/N}(p_r'-p_U')(h)\dd h=o_r(1/N).
+\]
+\end{lemma}
+\begin{proof}
+\bi{We spell out the change of scale in the argument of \cite[supplement S2]{Bhat}. At real $z>C_*$, comparison of single-site conditional fields and GKS give}
+{按文献 \cite[补充材料 S2]{Bhat} 的方法，明确这里的场缩放。对实数 $z>C_*$，单点条件场比较和 GKS 给出}
+\[
+ p_r'((z-C_*)/N)\le p_U'(z/N)\le p_r'(z/N).
+\]
+\bi{For the lower bound even the configuration with every other spin positive loses at most the compensated field. To pass to smaller $z$, use the Lee--Yang circle theorem \cite{LY}. In a finite segment of complete periods the magnetization per spin is the average of $(\zeta+w)/(\zeta-w)$ over the field-polynomial zeros $|\zeta|=1$, where $w=\exp(-2z/(NV))$. Its real part is positive in $\Re z>0$. The Cayley transforms therefore form a bounded normal family. For fixed $r$ convex convergence of the pressures determines the limit on almost every positive real argument. Analytic uniqueness fixes it throughout the half-plane. The inverse transform has no pole since real magnetizations are in $[0,1]$ and the maximum principle applies. Integration on compact real intervals identifies the analytic limit with the pressure derivative. This applies equally on periodic rings by truncating the interaction at fixed $r$, taking the ring length to infinity and then restoring the uniformly summable tail.}
+{下界中，即使其余自旋全正，损失也不超过补偿场。为传到更小的 $z$，使用 Lee--Yang 圆定理 \cite{LY}。有限整周期段内每自旋磁化为 $(\zeta+w)/(\zeta-w)$ 对场多项式全部零点 $|\zeta|=1$ 的平均，$w=\exp(-2z/(NV))$。在 $\Re z>0$ 上实部为正。故 Cayley 变换后得到有界正规族。固定 $r$ 时压强凸收敛确定几乎处处的正实轴极限，解析唯一性确定整个半平面内的极限。实磁化在 $[0,1]$ 内，由最大值原理，反变换没有极点。在紧实区间积分即知解析极限为压强导数。周期环同理，固定 $r$ 后先截尾、取环长极限，再恢复一致可和的尾部。}
+
+\bi{Apply the same normal-family argument as $r\to\infty$. Lemma~\ref{le:field} and the comparison fix the constant limit $m$ on $z>C_*$, hence on the entire positive axis. Bounded convergence gives the integral.}
+{在 $r\to\infty$ 时再用同一正规族论证。引理 \ref{le:field} 和比较先在 $z>C_*$ 上确定常数极限 $m$，故正实轴上处处成立。有界收敛即得积分式。}
+\end{proof}
+
+\subsection{\bi{Two deletions on the same segment}{同一截段的两次删键}}
+\bi{Choose $0<\mu<m$ and $0<K_1<K_*<K_-$ so that $2\beta K_1\mu^2>1$. Fix $R_0$ with $J(z)\ge K_*/F(|z|_\infty)^2$ for $|z|_\infty\ge R_0$. Fix a dyadic integer $n\ge4$. Partition the strip into bins $I_i$ of $\ell=N/n$ periods, each with $M_0=\ell V$ spins. The free $N$-period segment consists of bins $1,\ldots,n$. Let $X_i$ be the spin mean in $I_i$. All $o_r(1)$ errors below may depend on fixed $n$.}
+{选 $0<\mu<m$ 和 $0<K_1<K_*<K_-$ 使 $2\beta K_1\mu^2>1$。取 $R_0$ 使 $|z|_\infty\ge R_0$ 时 $J(z)\ge K_*/F(|z|_\infty)^2$。固定二进整数 $n\ge4$。将条带分成各含 $\ell=N/n$ 个周期的小段 $I_i$，每段有 $M_0=\ell V$ 个自旋。长 $N$ 周期的自由截段含第 $1,\ldots,n$ 段。记 $X_i$ 为小段自旋平均。下文所有 $o_r(1)$ 均允许依赖固定的 $n$。}
+
+\bi{For every pair of spins in bins at index distance $d'$ on the infinite strip, reserve the following dimensionless coupling and call the remaining model $P$.}
+{先在整条无限条带上，对编号相距 $d'$ 的两段之间每对自旋预留以下无量纲耦合，余下模型记为 $P$。}
+\[
+ \frac{w_{d'}}{M_0^2},\qquad
+ w_{d'}=\frac{\beta K_1}{(d'+1)^2}\ind_{\{2\le d'<n\}},\qquad w=\sum_{d'\ge2}w_{d'} .
+\]
+\bi{Next for each $I_i\cup I_{i+1}$ subtract $\lambda/(2M_0)^2$ from every distinct pair at distance at least $R_0$, with $\lambda=\beta K_*/16$. Call the result $U$. Same-bin pairs are charged twice in this step. The two deletions have disjoint pair supports. In the first, distances are between $\ell a$ and $(d'+1)\ell a$, and in the second at most $2\ell a$. Since $N<b$, $F$ at these upper distances is at most $(d'+1)M_0$ and $2M_0$, respectively. The residual interactions are ferromagnetic and the loss per spin is at most $(2w+\lambda)/M_0$.}
+{再对每个 $I_i\cup I_{i+1}$ 内距离至少 $R_0$ 的不同点对扣除 $\lambda/(2M_0)^2$，取 $\lambda=\beta K_*/16$。所得模型记为 $U$。同段点对在此步计两次。两类删键无共同点对。第一类距离在 $\ell a$ 与 $(d'+1)\ell a$ 之间，第二类至多 $2\ell a$。因 $N<b$，相应的 $F$ 至多为 $(d'+1)M_0$ 和 $2M_0$。余核仍铁磁，每自旋损失至多为 $(2w+\lambda)/M_0$。}
+
+\begin{proposition}\label{pr:bins}
+\bi{In the free zero-field $N$-period segment of $P$,}
+{在 $P$ 的自由零场 $N$ 周期截段上，}
+\begin{equation}\label{eq:bins}
+ \limsup_{r\to\infty}\E_P\left[\sum_{i=1}^n |X_i^2-m^2|+
+ \sum_{i=1}^{n-1}(X_i-X_{i+1})^2\right]\le C(1+\log n)
+\end{equation}
+\bi{with $C$ independent of $n$.}{其中 $C$ 与 $n$ 无关。}
+\end{proposition}
+\begin{proof}
+\bi{Interpolate from $U$ to the original model on a periodic ring at field $z/N$ per period, $z>0$. Take the ring length to be a sufficiently large multiple of $\ell$. GKS bounds each pair expectation from below by the product of its one-point means in $U$. Bin averages are identical by periodicity. For each index distance there is one pair of bins per bin. For the overlapping double bins use the square of the sum and subtract the diagonal. Skipping distances below $R_0$ and the diagonal changes the result by $O_{R_0}(1/M_0)$ per bin, since each spin has boundedly many such partners. Take the ring limit. By Lemma~\ref{le:delete} with $C_*=(2w+\lambda)n$, the same bound at zero field is}
+{在周期环上从 $U$ 插值到原模型，每周期场为 $z/N$，$z>0$。环长取 $\ell$ 的充分大倍数。GKS 将各点对期望下界为 $U$ 中两单点期望的乘积。由周期性，每个小段的平均相同。对每个编号间距，每段计一对。重叠双段用总和的平方扣除对角线。跳过距离小于 $R_0$ 的点对和对角线只使每段改变 $O_{R_0}(1/M_0)$，因为每点只有有界个此类伙伴。取环长极限。以 $C_*=(2w+\lambda)n$ 应用引理 \ref{le:delete}，传回零场即得}
+\[
+ N\Delta p=N[p_r(0)-p_U(0)]\ge n(w+\lambda/2)m^2-o_r(1).
+\]
+\bi{Use $B_U(N)\ge B_U(\ell)\ge B_r(\ell)-\ell\Delta p$, the second inequality following from $Z_U(\ell)\le Z_r(\ell)$. With \eqref{eq:record},}
+{利用 $B_U(N)\ge B_U(\ell)\ge B_r(\ell)-\ell\Delta p$，第二个不等式来自 $Z_U(\ell)\le Z_r(\ell)$。结合式 \eqref{eq:record} 得}
+\begin{align}
+ \log Z_r(N)-\log Z_U(N)
+ &=N\Delta p-B_r(N)+B_U(N)\notag\\
+ &\ge (n-1)(w+\lambda/2)m^2-C\log n-o_r(1). \label{eq:total}
+\end{align}
+
+\bi{In either the original or the $P$ segment, applying a field only to bin $i$ and then extending the field and the couplings to the entire original strip yields by GKS}
+{在原模型或 $P$ 的自由截段上，先只对第 $i$ 段施场，再将场与耦合扩展到原始无限条带，由 GKS 有}
+\[
+ \log\E\exp(h\ell X_i)\le\ell[p_r(h)-p_r(0)]\le h\ell p'_r(h).
+\]
+\bi{For the first inequality one may embed the segment in large periodic rings, integrate the single-bin derivative and take the ring limit. Take $h=N^{-1/2}$. Since $h\ell\to\infty$, Lemma~\ref{le:field}, spin reversal and exponential Markov give $\Prb(\max_i|X_i|>m+\eta)\to0$ for each $\eta>0$. Thus $\E\sum_i(X_i^2-m^2)_+=o_r(1)$. Jensen's inequality gives}
+{第一式可将截段嵌入大周期环，积分单段导数，再取环长极限。取 $h=N^{-1/2}$。因 $h\ell\to\infty$，由引理 \ref{le:field}、自旋翻转和指数 Markov 界，对每个 $\eta>0$ 有 $\Prb(\max_i|X_i|>m+\eta)\to0$。故 $\E\sum_i(X_i^2-m^2)_+=o_r(1)$。由 Jensen 不等式，}
+\[
+ \log Z_r(N)-\log Z_P(N)
+ \le\sum_{d'=2}^{n-1}w_{d'}\sum_{i=1}^{n-d'}\E_r X_i X_{i+d'}
+ \le n w m^2+o_r(1) .
+\]
+\bi{Subtract this from \eqref{eq:total}. Using Jensen again, $\log Z_P(N)-\log Z_U(N)$ is at most the expected double-bin interaction removed from $P$, bounded above by}
+{从式 \eqref{eq:total} 扣去此项。再用 Jensen 不等式，$\log Z_P(N)-\log Z_U(N)$ 不超过从 $P$ 扣除的双段作用的期望，其上界为}
+\[
+ \frac{\lambda}{2}\sum_{i<n}\E_P\left(\frac{X_i+X_{i+1}}2\right)^2+O(1)+o_r(1).
+\]
+\bi{The constant covers two partial double bins at the ends. Now $w$ is bounded and}
+{常数项控制两个端点的部分双段。利用 $w$ 有界及恒等式}
+\[
+ m^2-\left(\frac{x+y}2\right)^2=
+ \frac{m^2-x^2+m^2-y^2}{2}+\frac{(x-y)^2}{4}.
+\]
+\bi{The excess bound on $X_i^2$ proves \eqref{eq:bins}, with at least half weight even at the ends.}
+{再用 $X_i^2$ 的超额界即得式 \eqref{eq:bins}，端段也至少有一半权重。}
+\end{proof}

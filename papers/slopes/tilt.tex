@@ -1,0 +1,73 @@
+\section{\bi{A bounded parametrization of the dual boundary}{对偶边界的有界参数化}}\label{sec:tilt}
+
+\bi{For a real tilt $(t,h)$ put}
+{对实倾斜向量 $(t,h)$，置}
+\[
+ a=2\alpha X,\qquad U=a\cosh t,\qquad V=a\cosh h .
+\]
+\bi{The auxiliary coordinate $h$ is unrelated to the physical field $H$. By the two reflections and exchange of axes, the following symbol is symmetric in $U,V$,}
+{辅助坐标 $h$ 与物理场 $H$ 无关。由两次轴反射和坐标交换，下列函数关于 $U,V$ 对称，}
+\begin{equation}\label{eq:sym}
+ \Dsym(U,V,X)=\frac1{D_0}\sum_{j\in\Z^2} D_j e^{tj_1+hj_2}.
+\end{equation}
+\begin{lemma}\label{lem:sym}
+\bi{On bounded complex $U,V$ sets and for sufficiently small $|X|$, the symbol extends holomorphically, also in $Y$ near the chosen compact interval, and}
+{在有界复 $U,V$ 集合上，对充分小的 $|X|$，该函数全纯延拓，关于选定紧区间附近的 $Y$ 也全纯，且}
+\begin{equation}\label{eq:exp}
+ \Dsym=1-(1+cX)(U+V)-dXUV+O(X^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{For $m\ge1$, $(\alpha X)^m(e^{mt}+e^{-mt})$ is a polynomial in $U,X$, with initial terms $2,U$ at $m=0,1$ and recurrence $P_{m+1}=U P_m-(\alpha X)^2P_{m-1}$. On bounded sets its modulus is at most $2C^m$. Use factor one for an unreflected coordinate equal to zero. By Lemma~\ref{lem:local}, at distance $r\ge2$ the absolute row sum of $D_j$ is at most $C^r |X|^{2r-1}$, so after the factors $(\alpha X)^{-r}$ the terms with $r\ge3$ sum normally to $O(X^2)$. The same bounds give absolute convergence of the real exponential sum for bounded $U,V$ and positive $X$. Equations \eqref{eq:b}--\eqref{eq:q} now suffice since $fz=\alpha X$, $(2f-2)z=cX$ and $f^2z=dX$.}
+{当 $m\ge1$，$(\alpha X)^m(e^{mt}+e^{-mt})$ 是 $U,X$ 的多项式，在 $m=0,1$ 的初值为 $2,U$，递推式为 $P_{m+1}=U P_m-(\alpha X)^2P_{m-1}$。有界集合上其模至多为 $2C^m$。坐标为零时无须反射，使用因子一。由引理 \ref{lem:local}，距离 $r\ge2$ 处的 $D_j$ 绝对行和至多为 $C^r |X|^{2r-1}$，故乘上 $(\alpha X)^{-r}$ 后，$r\ge3$ 的项正规收敛且总和为 $O(X^2)$。同一估计给出有界 $U,V$ 和正 $X$ 下实指数级数的绝对收敛。再用式 \eqref{eq:b}--\eqref{eq:q} 以及 $fz=\alpha X$、$(2f-2)z=cX$ 和 $f^2z=dX$ 即得结论。}
+\end{proof}
+
+\bi{In particular, for $0\le V\le3/5$ there is a root $U=R(V,X)$ with}
+{特别地，对 $0\le V\le3/5$ 有根 $U=R(V,X)$，满足}
+\begin{equation}\label{eq:R}
+ R(V,X)=1-V-X[c+dV(1-V)]+O(X^2).
+\end{equation}
+\bi{The implicit function theorem applies on a fixed complex neighborhood by compactness. All fixed derivatives in $V,Y$ preserve the order of the remainder. Write $V_{\sd}$ for the unique fixed point of $R$ near $1/2$.}
+{由紧性可在固定复邻域使用隐函数定理。关于 $V,Y$ 的任意固定阶导数保留余项阶数。记 $R$ 在 $1/2$ 附近的唯一不动点为 $V_{\sd}$。}
+
+\begin{lemma}\label{lem:polar}
+\bi{For real $a\le V\le V_{\sd}$ the point}
+{对实数 $a\le V\le V_{\sd}$，点}
+\begin{equation}\label{eq:param}
+ (t,h)=\left(\acosh(R/a),\,\acosh(V/a)\right)
+\end{equation}
+\bi{belongs to the boundary of $\Kbody=\{w\in\R^2:w\cdot v\le\xi(v)\ \text{for all }v\}$. The assertion holds also slightly beyond $V_{\sd}$ and by reflection for negative $h$.}
+{属于 $\Kbody=\{w\in\R^2:w\cdot v\le\xi(v)\ \text{对所有 }v\}$ 的边界。超过 $V_{\sd}$ 少许也成立，反射后适用于负 $h$。}
+\end{lemma}
+\begin{proof}
+\bi{The interior of $\Kbody$ is exactly the interior of convergence of $\sum_j J_{0j} e^{w\cdot j}$. Indeed $J_{0j}=G(j)/(4\rho_0)$, so convergence inside follows from the norm bound. Outside $\Kbody$ take a lattice direction violating the defining inequality and apply the limit defining $\xi$. Only the interior is needed.}
+{$\Kbody$ 的内部恰为 $\sum_j J_{0j}e^{w\cdot j}$ 的收敛域内部。事实上 $J_{0j}=G(j)/(4\rho_0)$，内部收敛由范数界得出。在 $\Kbody$ 外取违反定义不等式的格方向，用定义 $\xi$ 的极限即得发散。这里只用收敛域的内部。}
+
+\bi{Fix $w=(t,h)$ as in \eqref{eq:param} and move along $sw$, $0\le s\le1$. Both arguments of $\Dsym$ are nondecreasing, the first strictly so. On this whole rectangle $\Dsym_U,\Dsym_V=-1+O(X)$, so the first zero is at $s=1$. While inside $\Kbody$ the absolutely convergent convolution identity gives}
+{固定式 \eqref{eq:param} 中的 $w=(t,h)$，沿 $sw$ 从 $s=0$ 走到 $s=1$。$\Dsym$ 的前两个变量均不减，第一个严格增加。在整个矩形上 $\Dsym_U,\Dsym_V=-1+O(X)$，故第一个零点在 $s=1$。在 $\Kbody$ 内部由绝对收敛的卷积恒等式有}
+\[
+ \sum_j J_{0j}e^{s w\cdot j}=
+ \frac{1}{D_0\Dsym(a\cosh(st),a\cosh(sh),X)}.
+\]
+\bi{Thus $w$ cannot be interior. If the boundary were met at $s_0<1$, the right side would extend analytically across $s_0$. The Taylor series on the left at zero has nonnegative coefficients by reflection and the nonnegative spin covariance. For real $s\ge0$ its sum, allowing infinity, equals the exponential sum by expanding cosh in pairs. Its radius is therefore $s_0$. This contradicts the positive-axis singularity theorem for nonnegative power series. Equivalently, all derivatives from below at $s_0$ would converge to the analytic derivatives there and expanding at $s_0$ with a small positive increment would yield convergence beyond $s_0$ by nonnegative summation.}
+{因此 $w$ 不在内部。若在 $s_0<1$ 就遇到边界，则右边能解析穿过 $s_0$。由反射对称性和自旋协方差非负，左边在零点的 Taylor 级数系数非负。对实数 $s\ge0$，配对后展开双曲余弦可知其和等于原指数级数，允许取无穷。因此其半径为 $s_0$。这与非负系数幂级数的正轴奇点定理矛盾。具体地，从下方趋于 $s_0$ 时各阶导数都会收敛到该处的解析导数，再从 $s_0$ 作小正增量的展开，由非负求和即可得到超过 $s_0$ 的收敛性。}
+\end{proof}
+
+\bi{For the rest of the proof write}
+{余下证明记}
+\[
+ T=\sqrt{R^2-a^2},\qquad W=\sqrt{V^2-a^2},\qquad B=-R_V .
+\]
+\bi{Here $B=1+O(X)$ and $T=1-V+O(X)$, both bounded below. Regarding $t$ as a function of $h$ in \eqref{eq:param} gives}
+{这里 $B=1+O(X)$ 且 $T=1-V+O(X)$，均有正下界。在式 \eqref{eq:param} 中视 $t$ 为 $h$ 的函数，得到}
+\begin{equation}\label{eq:normal}
+ -\frac{\dd t}{\dd h}=\frac{BW}{T}=\frac{p}{1-p},\qquad
+ p=\frac{BW}{T+BW}.
+\end{equation}
+\bi{In fact $B/T=1/(1-V)+O(X)$ with its first derivative, so $BW/T$ increases strictly with $V$, from zero to one by symmetry ($B=1$ at $V_{\sd}$). Its derivative in $h$ is positive even at $h=0$, where $W=a\sinh h$ on the positive half. Hence the choice of $h$ for each $p$ is analytic locally at positive $X$, using the odd continuation of $W$ in $h$. The outward normal is parallel to $v_p$. By convexity and duality of norms,}
+{事实上 $B/T=1/(1-V)+O(X)$，一阶导数也有同阶误差，故 $BW/T$ 随 $V$ 严格增加，由对称性知其从零增至一（$V_{\sd}$ 处 $B=1$）。对 $h$ 的导数即使在 $h=0$ 也为正，因为正半轴上 $W=a\sinh h$。以 $W$ 关于 $h$ 的奇延拓可知，每个 $p$ 对应的 $h$ 在正 $X$ 处局部解析。外法线平行于 $v_p$。由凸性及范数对偶性，}
+\begin{equation}\label{eq:xi}
+ \xi(v_p)=(1-p)t+p h .
+\end{equation}
+\bi{This proves existence of the field derivative in the stated regime. In particular the limiting slope two comes from $t\sim-\log X$ on the axis and both tilt coordinates of this order at a fixed oblique direction. We next compute the derivative directly.}
+{这证明了所述范围内场导数的存在性。沿格轴有 $t\sim-\log X$，沿固定斜向两个倾斜坐标都有该渐近式，对应的极限斜率为二。下面直接计算导数。}

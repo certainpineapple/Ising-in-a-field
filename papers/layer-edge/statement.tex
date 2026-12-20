@@ -1,0 +1,62 @@
+\section{\bi{An integer energy window}{整数能窗}}
+\bi{Take spins $\sigma=\pm1$ with weight $\exp(K\sum_{x\sim y}\sigma_x\sigma_y+H\sum_x\sigma_x)$, each edge once. Fix $K>0$ and put}
+{取自旋 $\sigma=\pm1$ 和权重 $\exp(K\sum_{x\sim y}\sigma_x\sigma_y+H\sum_x\sigma_x)$，每条边计一次。固定 $K>0$，记}
+\[
+ X=e^{-2H},\qquad Y=e^{-4K},\qquad w=Y^{-1}-1,\qquad
+ \alpha=Y(1-Y),\qquad V=(1-Y)^2.
+\]
+\bi{Rows are cycles of $n\ge 4$ sites. Index a row by its set $A$ of minus sites. Write $a=|A|$, let $e(A)$ count edges inside $A$, and set $d_A=Y^{a-e(A)/2}$. With the all-plus weight divided out, the symmetric one-step matrix is}
+{每行是 $n\ge4$ 点的环，按负点集 $A$ 编号。写 $a=|A|$，令 $e(A)$ 为 $A$ 内边数，$d_A=Y^{a-e(A)/2}$。除去全正权重后，对称单步矩阵为}
+\begin{equation}\label{eq:T}
+ T_{AB}=X^{(a+b)/2}d_A d_B (1+w)^{|A\cap B|},\qquad b=|B|.
+\end{equation}
+\bi{Write $\lambda_0>\lambda_1\ge\cdots>0$ for its eigenvalues with multiplicities. On the infinite plane put}
+{记按重数排列的本征值为 $\lambda_0>\lambda_1\ge\cdots>0$。在无限平面上定义}
+\[
+ \mu=-\lim_{\ell\to\infty}\ell^{-1}\log\Cov(\sigma_{0,0},\sigma_{0,\ell}).
+\]
+\bi{The proof below also gives this limit in our regime. Define}
+{下文也证明所需区域内此极限存在。令}
+\[
+ N_j(n,X)=\#\{i\ge0:-\log(\lambda_i/\lambda_0)\le j\mu\},\qquad
+ L_j(n)=\sum_{a=0}^{j-1}\binom na+
+ \#\{A:|A|=j,\ e(A)>0\}.
+\]
+\bi{For $u>0$ let $I_j(u)$ be the probability of the event}
+{对 $u>0$，用 $I_j(u)$ 表示下列事件的概率}
+\begin{equation}\label{eq:I}
+ u>2\cos(q/2),\qquad
+ u+\frac{4\cos^2(q/2)}{u}>4+2\sum_{i=1}^{j-2}(1-\cos k_i),
+\end{equation}
+\bi{where $q,k_1,\ldots,k_{j-2}$ are independent uniform variables on $[-\pi,\pi]$.}
+{其中 $q,k_1,\ldots,k_{j-2}$ 独立且均匀分布在 $[-\pi,\pi]$。}
+\begin{theorem}\label{th:main}
+\bi{For each fixed integer $j\ge2$ there are $X_0>0,n_0$ depending on $K,j$ such that, uniformly for $n\ge n_0$, $0<X<X_0$,}
+{每个固定整数 $j\ge2$ 都有只依赖 $K,j$ 的 $X_0>0,n_0$，使得在 $n\ge n_0$、$0<X<X_0$ 上一致有}
+\[
+ L_j(n)\le N_j(n,X)\le C_{K,j} n^{j-1}.
+\]
+\bi{For $Y>1/3$ the lower bound is an equality throughout this range, after adjusting the constants. For every $Y\in(0,1)$ one has}
+{对 $Y>1/3$，适当调整常数后，下界在整个范围内取等号。对所有 $Y\in(0,1)$ 有}
+\begin{equation}\label{eq:limit}
+ \lim_{\substack{n\to\infty\\ X\downarrow0}}
+ \frac{N_j(n,X)-L_j(n)}{n^{j-1}}
+ =\frac{I_j((1-Y)/Y)}{(j-2)!}.
+\end{equation}
+\bi{The two limits may be approached along any common sequence.}
+{周长和外场可沿任意共同序列趋于极限。}
+\end{theorem}
+
+\bi{Here $L_j(n)/n^{j-1}\to1/(j-1)!+1/(j-2)!$, by marking one edge and bounding double markings by $O_j(n^{j-2})$. The first inequality in \eqref{eq:I} selects a decaying relative wave. The second compares its energy plus those of the remaining particles with the global threshold. For $u\le2$ the two are incompatible, and for $u>2$ an open set around zero contributes. In particular}
+{标一条边并将重复标记数界为 $O_j(n^{j-2})$，即得 $L_j(n)/n^{j-1}\to1/(j-1)!+1/(j-2)!$。式 \eqref{eq:I} 第一项选出衰减的相对波函数，第二项把它与其余粒子的能量之和同全局阈值比较。当 $u\le2$ 时两者不相容，当 $u>2$ 时零点附近的开集有贡献。特别地}
+\[
+ I_2(u)=\frac2\pi\arcsin\!\left(\min\{1,\max\{0,(u-2)/2\}\}\right).
+\]
+\bi{The formula gives no exact subleading count at $Y=1/3$. For $j=1$ the count is bounded and includes the ground state. An exponentially small displacement of the first band at zero momentum matters to the exact count there.}
+{在 $Y=1/3$ 处公式没有给出精确的次阶计数。对 $j=1$，计数有界且包含基态。此时第一带零动量处的指数小位移会影响精确计数。}
+
+\paragraph{\bi{Relation to previous work.}{与前作的关系。}}
+\bi{Khrapov \cite[Thms.~1--2]{Kh} used ordered conditional centering of contour segments and identified a separated one-particle subspace at strong field. We condition site indicators in a row. In the earlier manuscripts \cite{Bands,Disp}, smooth tests yield a counting law away from integer thresholds, and a separate argument isolates the one-site and adjacent-pair branches above a fixed cut $\theta X^2$, $\alpha^2<\theta<Y(1-Y)^2$. At our second threshold the cut is instead $e^{-2\mu}=\alpha^2 X^2(1+O(X))$. A displacement of relative order $X$ resolves the attraction at distance two. We derive the needed spectral estimates directly.}
+{Khrapov \cite[定理~1--2]{Kh} 按序对轮廓线段作条件中心化，在强场下分离出单粒子子空间。这里对一行的格点占据指标作条件化。前稿 \cite{Bands,Disp} 用光滑测试函数给出非整数阈值下的计数律，另由固定截断 $\theta X^2$、$\alpha^2<\theta<Y(1-Y)^2$ 分离出单点及相邻对分支。本文第二个阈值取 $e^{-2\mu}=\alpha^2 X^2(1+O(X))$。相对量级为 $X$ 的位移分辨出间距二处的吸引。下文直接导出所需的谱估计。}
+\bi{Orthogonal changes of basis respecting disconnected clusters have a long history in multiparticle series expansions \cite{Linked,PC}. Our leading comparison problem is a constrained XXZ chain \cite{AB}. We need convergence in operator norm uniform in the row length, and bounds on all higher coefficients relative to a kinetic form which has no uniform spectral gap. Sections~\ref{sec:basis}--\ref{sec:bands} obtain this locality using conditional probabilities and graphs with deleted horizontal edges.}
+{在多粒子级数展开中，尊重断开簇的正交换基已有前例 \cite{Linked,PC}。下文的首阶比较问题对应受限 XXZ 链 \cite{AB}。这里需要关于行长一致的算子范数收敛，并需相对于没有一致谱隙的动能型控制全部高阶系数。第 \ref{sec:basis} 至 \ref{sec:bands} 节借助条件概率和删去部分水平边的图取得这一局部性。}

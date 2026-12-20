@@ -1,0 +1,50 @@
+\section{\bi{Components with prescribed parity}{指定奇偶性的分量}}\label{sec:comp}
+
+\bi{We work first on finite induced graphs. The conditional sign model and the association of the disagreement set go back to Lebowitz \cite[Sec.~2, (2.6)--(2.10), (2.13)--(2.15)]{Leb}. For two independent spin configurations let $d_i=(\sigma_i-\sigma'_i)/2$ and $S=\{i:d_i\ne0\}$. The disagreement set has weight $Z_S(2K,0)Z_{S^c}(2K,2\mathbf h)$, in the notation that displays the coupling first. On $S$ expand}
+{先在有限诱导图上工作。给定分歧集的符号模型及分歧集的正关联可追溯到 Lebowitz \cite[第 2 节，式 (2.6)--(2.10)、(2.13)--(2.15)]{Leb}。对两组独立自旋令 $d_i=(\sigma_i-\sigma'_i)/2$、$S=\{i:d_i\ne0\}$。把耦合写在首位时，分歧集的权重为 $Z_S(2K,0)Z_{S^c}(2K,2\mathbf h)$。在 $S$ 内展开}
+\[
+ e^{2Kd_i d_j}=1+A+B d_i d_j,\qquad A=\cosh(2K)-1,\quad B=\sinh(2K).
+\]
+\bi{Call the last two edge choices active and the last odd. An edge component $F$ is a connected nonempty active edge set with a specified odd subset $\eta$. Put $V_F=V(F)$ and write $\partial\eta$ for the vertices of odd degree in $\eta$. For an unordered disjoint list $\mathcal F$ of such complete components, let $D$ be their joint vertex set and use the weight}
+{后两种选法称活跃，最后一种称奇。一个边分量 $F$ 是非空连通的活跃边集，附有指定的奇边子集 $\eta$。记 $V_F=V(F)$，以 $\partial\eta$ 表示 $\eta$ 中度为奇数的点。对一组无序且顶点不交的完整分量 $\mathcal F$，记顶点并集为 $D$，采用权重}
+\begin{equation}\label{eq:W}
+ W_{G,\mathbf h}(\mathcal F)=
+ D_{G,\mathbf h}(D)\prod_{F\in\mathcal F}A^{|F\setminus\eta|}B^{|\eta|},
+ \qquad D_{G,\mathbf h}(D)=2^{|D|}(Z_{G-D}/Z_G)^2 .
+\end{equation}
+\bi{If $\prod_{i\in Q}d_i$ is inserted, summation over the signs on $S$ requires odd vertex set $Q$. When the listed components contain all sources and have this joint parity, all unused bonds meeting $D$ have factor one. The rest sums to $Z_{G-D}^2$. In particular for $x\ne y$}
+{插入 $\prod_{i\in Q}d_i$ 后，在 $S$ 上对符号求和要求奇点集为 $Q$。若所列分量包含全部源且联合奇点集恰为 $Q$，接触 $D$ 的未用键因子都为一，剩余求和为 $Z_{G-D}^2$。特别地，$x\ne y$ 时}
+\begin{equation}\label{eq:pair}
+ U_G(x,y)=2\sum_{F:\partial\eta=\{x,y\}} W_{G,\mathbf h}(F).
+\end{equation}
+\bi{Indeed both sources lie in the same component and $\E(d_xd_y)=U_G(x,y)/2$. We identify one component with its singleton list.}
+{这是因为两个源必在同一分量中，且 $\E(d_xd_y)=U_G(x,y)/2$。单个分量也表示只包含它的列表。}
+
+\begin{lemma}\label{le:sums}
+\bi{Specify a set of roots and exactly the complete edge components incident to those roots, every listed component touching a root and every root touching a listed edge. For a prescribed joint parity $Q$ in the list the sum of weights is at most one. At uniform field $h>0$ the sum with $|D|\ge n$ is at most $e^{-\gamma n}$, where $\gamma=h\tanh(h/2)$. Still at the same uniform finite field, let $u,v$ be any two vertices of $G$. If the listed edges together with one prescribed path of length $l$ in $G$ must connect $u$ and $v$, the sum is at most}
+{预先指定根集，只列与根相接的全部完整边分量，每个分量须触及根，每个根须接触所列的边。给定列表的联合奇点集 $Q$ 后，权重和至多为一。均匀场 $h>0$ 下，限于 $|D|\ge n$ 的和至多为 $e^{-\gamma n}$，其中 $\gamma=h\tanh(h/2)$。仍取同一有限均匀场，令 $u,v$ 为 $G$ 中任意两点。若所列边加上 $G$ 内一条长 $l$ 的预定路径必须连通 $u,v$，则总和至多为}
+\begin{equation}\label{eq:aux}
+ e^{C l}U_G(u,v)/2\quad(u\ne v).
+\end{equation}
+\bi{The constant depends only on $K,h,d$. A path of length zero supplies no edges.}
+{常数只依赖于 $K,h,d$。长度为零的路径不补充任何边。}
+\end{lemma}
+\begin{proof}
+\bi{The rooted specification counts any full edge configuration at most once. Positivity of the expansion gives the first bound since $|\E\prod_{i\in Q}d_i|\le1$. At nonnegative fields $D_{G,\mathbf h}(D)$ decreases in every $h_i$. In fact the derivative of its logarithm is $2(m_{G-D}(i)-m_G(i))\le0$ by the ferromagnetic correlation inequalities \cite[Theorem 3.20]{FV}. On $D$ the second mean is at least $\tanh(h/2)$ as a uniform field varies from $h/2$ to $h$. Integrating yields the tail.}
+{给定根后，每个完整边构型至多计一次。由展开正性与 $|\E\prod_{i\in Q}d_i|\le1$ 得第一界。在非负外场下，$D_{G,\mathbf h}(D)$ 随每个 $h_i$ 非增。由铁磁关联不等式 \cite[定理 3.20]{FV}，其对数导数为 $2(m_{G-D}(i)-m_G(i))\le0$。当均匀外场在 $h/2$ 与 $h$ 之间变化时，对 $D$ 中的点，后一个磁化至少为 $\tanh(h/2)$。积分得到尾界。}
+
+\bi{To prove \eqref{eq:aux}, split the unused term $1=e^{-2K}+(B-A)$ on $S$. Declare the second term and all active edges open. Drop all restrictions except the open connection with the path supplied and the prescribed parity. Each open edge now has equal even and odd weight $B$. For fixed open set the allowed odd subsets are empty or a translate of the cycle space over $\mathbb F_2$. Their number is bounded by the sourceless count. Thus the sum is bounded by the probability of the connection with the path supplied in the following mixture. First sample $S$, then take the free random-cluster model on $S$ with cluster weight two and edge parameter $1-e^{-4K}$. This follows also by using the open factor $B(1+d_i d_j)$. Without any path the connection probability is $U_G(u,v)/2$ by coloring open components with independent symmetric signs.}
+{为证式~\eqref{eq:aux}，在 $S$ 上将未用项分为 $1=e^{-2K}+(B-A)$。第二项及全部活跃边均视为开。只保留补路后连通及指定奇偶性两项限制。每条开边的奇、偶权重都变成 $B$。给定开边集，允许的奇边子集或者不存在，或者是 $\mathbb F_2$ 上循环空间的平移。其数目不超过无源计数。因此总和至多为如下混合模型补路后的连通概率。先抽取 $S$，再在 $S$ 上抽取簇权重为二、边参数为 $1-e^{-4K}$ 的自由随机簇模型。这也可由开边因子 $B(1+d_i d_j)$ 看出。不补路时，给各开簇赋予独立均匀符号可知连通概率为 $U_G(u,v)/2$。}
+
+\bi{This mixture is positively associated. For induced subgraphs $\log Z$ is supermodular in the vertex set. Indeed, retain all vertices with the omitted ones isolated. This adds a modular term. In the bond variables the log partition function is increasing and has nonnegative mixed derivatives by GKS. Induced bonds preserve intersections, and taking the induced union can only add bonds. This proves supermodularity, also after complementation, so the law of $S$ satisfies FKG \cite{FKG}. The conditional random-cluster law is positively associated and increases with $S$. This follows from the single-edge odds, $e^{4K}-1$ when already connected and half as large otherwise, by monotone updating. The two assertions together give association after averaging over $S$.}
+{这个混合模型正关联。诱导子图的 $\log Z$ 对点集超模。保留全部顶点而把被删顶点孤立，只增加一个模函数。由 GKS，对数配分函数随各键强度增加，混合二阶导数非负。诱导边集保持交，取点集并的诱导边只会更多。这就证明超模性，取补集后也成立。因此 $S$ 的分布满足 FKG \cite{FKG}。条件随机簇分布正关联且随 $S$ 增大。单边条件赔率在两端已经连通时为 $e^{4K}-1$，否则减半，单调更新即得上述性质。对 $S$ 平均后仍正关联。}
+
+\bi{For $l\ge1$, the path is fully open with probability at least $e^{-Cl}$. Prescribe opposite constant values of the two original spin configurations along it at bounded cost per vertex and then open its edges using the random-cluster coupling with the disagreement spins. Association now compares the supplied connection with the actual connection and proves \eqref{eq:aux}.}
+{$l\ge1$ 时，路径全开的概率至少为 $e^{-Cl}$。先以逐点有界的代价指定两个原始自旋构型在路径上各为常数且互反，再用分歧自旋的随机簇耦合开启各边。正关联遂将补路连通与实际连通联系起来，证明式~\eqref{eq:aux}。}
+\end{proof}
+
+\bi{Two useful consequences will be used below. For fixed finite candidates the weights on the full lattice are limits along boxes by Lemma~\ref{le:local}. All the upper bounds pass to the limit by positivity. For a source pair, the sum itself passes to the limit because large components have a uniform exponential tail and bounded-size rooted components lie in a finite ball. Also, on disjoint sets $D_1,D_2$, supermodularity gives}
+{下面用到两个推论。对固定的有限候选分量，引理~\ref{le:local} 给出权重沿方盒到全晶格的极限。由正性，所有上界在极限中保持。对双源，因大分量尾部一致指数小，且有界大小的有根分量位于有限球内，求和本身也可取极限。此外，对不交集 $D_1,D_2$，超模性给出}
+\begin{equation}\label{eq:super}
+ D_{G,\mathbf h}(D_1\cup D_2)\ge D_{G,\mathbf h}(D_1)D_{G,\mathbf h}(D_2).
+\end{equation}

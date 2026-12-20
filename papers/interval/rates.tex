@@ -1,0 +1,73 @@
+\section{\bi{One-sided bounds at finite order}{有限阶单侧界}}\label{sec:one}
+\bi{In this section $d\ge2$. Write $\yc=e^{-4\jc}$ and evaluate $\ell_N$ at $K=-\tfrac14\log y$ with its continuous endpoint values. Set}
+{本节取 $d\ge2$。记 $\yc=e^{-4\jc}$，在 $K=-\tfrac14\log y$ 处计算 $\ell_N$，端点取连续值。令}
+\[
+ G_N(y)=y+(1-y)\ell_N(K)^2,\quad
+ U_N=\min_{0\le y\le1}G_N(y),\qquad
+ L_N=\sup_{K>0} K\sqrt{1-\ell_N(K)^2}.
+\]
+\begin{proposition}\label{prop:single}
+\bi{For $N\ge1$, $U_N$ is algebraic, $U_N\downarrow\yc$ strictly, and}
+{对 $N\ge1$，$U_N$ 是代数数，严格递减至 $\yc$，且}
+\[
+ 0<-\tfrac14\log U_N\le L_N\le\jc,\qquad L_N\uparrow\jc.
+\]
+\bi{If $M(\jc,h)\le Ch^\alpha$ for $0<h\le1$, then $U_N-\yc\le4C^2 N^{-\alpha}$.}
+{若 $0<h\le1$ 时 $M(\jc,h)\le Ch^\alpha$，则 $U_N-\yc\le4C^2 N^{-\alpha}$。}
+\end{proposition}
+\begin{proof}
+\bi{For $v=\sqrt{1-\ell_N^2}$, convexity gives $y^v\le y+(1-y)(1-v)\le G_N(y)$. Use \eqref{eq:dct} to bound $Kv\le\jc$. The minimum is interior since both endpoints give one while every interior value is smaller. Apply strict coefficient descent at a minimizer and use the polynomial critical points for algebraicity. At every $K<\jc$, $\ell_N(K)\to0$, so $L_N\to\jc$ and $\lim U_N\le y$. Now send $K\uparrow\jc$. The function defining $L_N$ vanishes at both ends, since it is $O(Ke^{-2K})$ at infinity by polynomiality. Its maximum is attained inside, so strict descent of $\ell_N$ implies strict increase of $L_N$. For the rate simply evaluate $G_N$ at $\yc$ and apply \eqref{eq:lowermean}.}
+{置 $v=\sqrt{1-\ell_N^2}$。由凸性得 $y^v\le y+(1-y)(1-v)\le G_N(y)$，再用式 \eqref{eq:dct} 得 $Kv\le\jc$。两端值均为一，内部值均较小，故极小点在内部。代入极小点并用系数严格递减即可比较相邻阶，代数性由多项式的驻点给出。在每个 $K<\jc$ 处，$\ell_N(K)\to0$，故 $L_N\to\jc$ 且 $\lim U_N\le y$，再令 $K\uparrow\jc$。定义 $L_N$ 的函数在两端趋零，因为多项式性使其在无穷远为 $O(Ke^{-2K})$。极大值在内部达到，故 $\ell_N$ 严格递减蕴含 $L_N$ 严格递增。将 $\yc$ 代入 $G_N$ 并用式 \eqref{eq:lowermean} 即得速度。}
+\end{proof}
+
+\bi{The last statement applies in particular with the input in \cite[Corollary 1.3]{Pei}. If $4C^2N^{-\alpha}<1$ with known $C,\alpha$, the root of $\ell_N^2=4C^2N^{-\alpha}$ lies at or above $\jc$ and \eqref{eq:dct} bounds the error. This short implication uses a quantitative estimate at the critical point. Theorem~\ref{th:int} avoids this input by moving the coupling a little.}
+{最后一条特别适用于文献 \cite[推论 1.3]{Pei} 的结果。若已知 $C,\alpha$ 且 $4C^2N^{-\alpha}<1$，则 $\ell_N^2=4C^2N^{-\alpha}$ 的根不低于 $\jc$，式 \eqref{eq:dct} 控制误差。这一简短推论用到了临界点上的定量估计。定理 \ref{th:int} 通过微调耦合绕开了这项输入。}
+
+\subsection{\bi{Two comparisons with the cubic-lattice procedures}{和立方格两种方法的比较}}
+\bi{To use the threshold from \cite[(8.2), (8.5)]{Li}, solve $X_N(K_N)=(N+1)^{1/4}$ with $X_N=\sum_{j=0}^N b_j\ell_j$. There is exactly one positive root, since $X_N$ goes strictly from one to $B_N>\sqrt{N+1}$. The inequality $\ell_N\le X_N/B_N$ gives}
+{按文献 \cite[式 (8.2)、(8.5)]{Li} 的阈值法，定义 $X_N=\sum_{j=0}^N b_j\ell_j$，求解 $X_N(K_N)=(N+1)^{1/4}$。由于 $X_N$ 从一严格增至 $B_N>\sqrt{N+1}$，正根唯一。由 $\ell_N\le X_N/B_N$ 得}
+\begin{equation}\label{eq:liA}
+ K_N\sqrt{1-(N+1)^{-1/2}}<
+ K_N\sqrt{1-\ell_N(K_N)^2}\le L_N .
+\end{equation}
+\bi{In $d=3$ the left side is exactly the lower bound on inverse temperature there. Since $L_N$ is nondecreasing, the strict comparison includes every earlier order.}
+{三维时左端正是该文给出的逆温下界。因 $L_N$ 非减，严格比较也包含所有更低阶。}
+
+\bi{For the second procedure \cite[Theorem 8.2, (8.8)]{Li}, let $n\ge1$, $r=n^2$, $P_{d,r}=\sum_k p_{r,k}y^k$. The beta integral gives}
+{对第二种方法 \cite[定理 8.2 和式 (8.8)]{Li}，令 $n\ge1$、$r=n^2$、$P_{d,r}=\sum_k p_{r,k}y^k$。贝塔积分给出}
+\begin{align*}
+ I_n&=\int_0^1y^n a_r(y)\dd y
+  =\frac{2}{4^r(r+1)}\sum_k\frac{p_{r,k}}{\binom{n+r+k+1}{r+1}},\\
+ \widehat y_n&=\big[4(r+1)(n+1)(n+2)I_n\big]^{1/(n+2)} .
+\end{align*}
+\bi{For $0\le y\le U_r$ we have $U_r-y\le(1-y)\ell_r^2\le\ell_r$. Integrating this lower bound gives}
+{对 $0\le y\le U_r$，有 $U_r-y\le(1-y)\ell_r^2\le\ell_r$。积分后得}
+\[
+ I_n\ge\frac{b_r U_r^{n+2}}{(n+1)(n+2)},\qquad
+ \yc\le U_r\le\frac{\widehat y_n}{[4(r+1)b_r]^{1/(n+2)}}<\widehat y_n .
+\]
+\bi{The final inequality follows from $b_r\ge1/(2r+1)$. If $\widehat y_n\ge1$, only $U_r$ of these two gives a finite upper bound on temperature. At the same polynomial order, $L_N$ thus strictly improves both procedures whenever they apply.}
+{末步用到 $b_r\ge1/(2r+1)$。若 $\widehat y_n\ge1$，这两个量中仅 $U_r$ 给出有限温度上界。因此在同一多项式阶数上，只要对应方法可用，$L_N$ 对两种方法都有严格改善。}
+
+\subsection{\bi{Scale of the bounds}{界的实际大小}}
+\bi{The table shows the left side of \eqref{eq:liA}, the polynomial minimum, and a lower bound on $L_N$ obtained at a single trial value of $y$. Decimals are rounded. The comparisons are at equal maximum degree in the field variable, without a claim of equal running times.}
+{下表给出式 \eqref{eq:liA} 左端、多项式极小值和在一个试验 $y$ 处计算的 $L_N$ 下界。小数经四舍五入。比较时外场展开的最高阶相同，计算用时可以不同。}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$d$&$N$&\eqref{eq:liA} \bi{left}{左端}&$U_N$&$-\log U_N/4$&$y$&\bi{trial}{试验下界}\\
+\midrule
+2&7&0.094878&0.527454&0.159923&0.319&0.209340\\
+3&7&0.061258&0.660975&0.103510&0.480&0.132611\\
+4&6&0.042472&0.744646&0.073711&0.581&0.095047\\
+5&6&0.033715&0.790674&0.058717&0.650&0.075237\\
+6&6&0.027954&0.822635&0.048811&0.699&0.062280\\
+10&6&0.016608&0.889874&0.029169&0.808&0.036904\\
+20&6&0.008245&0.943453&0.014552&0.899&0.018293\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{The accompanying script uses exact rational Bernstein subdivision to enclose each $U_N$ to width $10^{-14}$. It uses bisection for the threshold and a mesh with spacing $10^{-3}$ for the trial. Logarithms and square roots in the displayed comparisons use floating point. For perspective, Qiu \cite{Qiu} reports $0.2164203058<\jc<0.2293910295$ in three dimensions by different methods. Even the best trial in the three-dimensional row above falls far short of that lower bound. The cost of generating high orders and the gap between the guaranteed and practical rates remain open questions.}
+{附带程序用精确有理数的 Bernstein 细分把每个 $U_N$ 夹在宽度至多 $10^{-14}$ 的区间内。阈值使用二分法，试验网格的间距为 $10^{-3}$。表中比较所需的对数和平方根使用浮点数。作为参照，Qiu \cite{Qiu} 以不同方法在三维给出 $0.2164203058<\jc<0.2293910295$。上表三维一行中最好的试验值依然远低于该下界。生成高阶系数的成本，以及保证速度与实际速度之间的差距，仍值得研究。}

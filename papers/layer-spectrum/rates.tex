@@ -1,0 +1,52 @@
+\section{\bi{Decay after cancellation}{消去首项后的衰减}}\label{sec:rates}
+\bi{Here is a finite prescription for the amplitudes. For a generator $f=a_j$ or $b'_j$, let $h_f(\gamma)$ be its creation coefficient after division by $A_\alpha$ in \eqref{eq:forms}. Its annihilation coefficient after division is $\epsilon_f h_f$, where $\epsilon_{a_j}=1,\epsilon_{b'_j}=-1$. For a pair of factors in their original order the contraction is}
+{下面给出振幅的有限计算规则。对生成元 $f=a_j$ 或 $b'_j$，以 $h_f(\gamma)$ 表示式 \eqref{eq:forms} 中除以 $A_\alpha$ 的创建系数。相应的湮灭系数为 $\epsilon_f h_f$，其中 $\epsilon_{a_j}=1,\epsilon_{b'_j}=-1$。按原顺序取两个因子，收缩为}
+\[
+ \langle\Om,f g\Om\rangle=\epsilon_f\int h_f h_g\dd\mu_k.
+\]
+
+\bi{For a product in $X_j$ choose disjoint pairs of factors to contract, leaving $\ell$ factors $f_1,\ldots,f_\ell$ in their original order. Bring the pairs to the front in order of their first labels, keeping each pair ordered. Multiply the sign of this permutation by $(-1)^{j-1}$, the contractions and}
+{在 $X_j$ 的乘积中选互不相交的若干对作收缩，按原顺序留下 $\ell$ 个因子 $f_1,\ldots,f_\ell$。按首标号排序将各对移到最前面，保持对内顺序。将此置换的符号乘以 $(-1)^{j-1}$、各个收缩及}
+\[
+ \det[h_{f_i}(\gamma_l)]_{1\le i,l\le\ell}.
+\]
+\bi{Sum over choices to obtain $F^{(k)}_{j,\ell}$. This rule follows by commuting annihilators to the right until they meet a creator in a contraction or kill $\Om$. The remaining creators contribute the determinant by antisymmetry. On distinct ordered modes the coefficient is this function times $\prod_l A_{\alpha_l}$. Thus, with $F^{(k)}_{q,\ell}=\sum q_j F^{(k)}_{j,\ell}$, the strip correlation is}
+{对全部选择求和得到 $F^{(k)}_{j,\ell}$。该规则来自将湮灭算子向右交换，直至与创建算子收缩或作用于 $\Om$ 得零。剩余的创建算子因反对称性给出行列式。对互异有序模式，系数为此函数乘以 $\prod_l A_{\alpha_l}$。置 $F^{(k)}_{q,\ell}=\sum q_j F^{(k)}_{j,\ell}$，则条带关联为}
+\begin{equation}\label{eq:integral}
+ G^{(k)}_q(r)=\sum_{\substack{1\le\ell\le 2J-1\\\ell\ {\rm odd}}}
+ \frac1{\ell!}\int e^{-r\sum\gamma_l}
+    F^{(k)}_{q,\ell}(\gamma_1,\ldots,\gamma_\ell)^2
+    \prod_{l=1}^\ell \dd\mu_k(\gamma_l).
+\end{equation}
+\bi{The determinant vanishes at coinciding modes. Define $F_{j,\ell},F_{q,\ell}$ by using $\mu$ throughout. For fixed $J$ these functions are polynomials in the hyperbolic sines and cosines, with coefficients changing by $O(k^{-1})$ in the limit, by the quadrature bound. Passing to the limit in \eqref{eq:integral} gives $G_q$ with $F_{q,\ell},\mu$, since the infinite strips exhaust the half-plane.}
+{模式重合时行列式为零。全程改用 $\mu$ 定义 $F_{j,\ell},F_{q,\ell}$。固定 $J$ 时这些函数是双曲正弦及余弦的多项式，由求积估计，条带系数与极限系数相差 $O(k^{-1})$。无限长条带穷竭半平面，故在式 \eqref{eq:integral} 中取极限，用 $F_{q,\ell},\mu$ 就得到 $G_q$。}
+
+\begin{lemma}\label{le:poly}
+\bi{The one-particle function $F_{j,1}=p_j(\cosh\gamma)$ is a polynomial of degree exactly $j-1$ in $\cosh\gamma$, and $p_1=1$.}
+{单粒子函数 $F_{j,1}=p_j(\cosh\gamma)$ 关于 $\cosh\gamma$ 的次数恰为 $j-1$，且 $p_1=1$。}
+\end{lemma}
+\begin{proof}
+\bi{Contractions between two distinct $a$'s or two distinct $b'$'s vanish by orthogonality. The sole unpaired factor must be an $a$. Only leaving $a_j$ can produce degree $j-1$. Its multiplier on the strip is $\langle\Om,Z_1\cdots Z_{j-1}\Om\rangle$. To bound this away from zero, flip the first $j-1$ spins of the row index of $H$ in the configuration basis. The horizontal weights decrease by at most a factor $e^{2K(j-1)}$ and the vertical half weight by at most $e^K$. Apply the eigenvector equation to see that the flipped component of $\Om$ is at least $e^{-2K(j-1)-K}$ times the original one. Thus this multiplier stays positive in the limit. The leading coefficient of $P_{j-1}$ is nonzero by the recurrence.}
+{由正交性，两个不同的 $a$ 或两个不同的 $b'$ 之间收缩为零。唯一未配对因子必为 $a$，且只有留下 $a_j$ 才能给出 $j-1$ 次。条带上它的乘子是 $\langle\Om,Z_1\cdots Z_{j-1}\Om\rangle$。为给出正下界，在构型基下翻转 $H$ 行指标的前 $j-1$ 个自旋。水平权的新旧比至少为 $e^{-2K(j-1)}$，竖直半步权的新旧比至少为 $e^{-K}$。由本征方程，翻转后 $\Om$ 的分量至少为原来的 $e^{-2K(j-1)-K}$ 倍。因此乘子在极限中仍为正。$P_{j-1}$ 的首项系数由递推可知非零。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{th:rates}}{定理 \ref{th:rates} 的证明}]
+\bi{For each nonzero function $F_{q,\ell}$ denote its lowest homogeneous Taylor term by $H_\ell$ and the degree of this term by $d_\ell$. If $\ell=2h+1$, there are $h$ unpaired $b'$'s in each contributing determinant. Simultaneously changing the signs of all energies thus multiplies the function by $(-1)^h$. By antisymmetry $H_\ell$ is divisible by the Vandermonde polynomial. Consequently}
+{对每个不恒为零的 $F_{q,\ell}$，以 $H_\ell$ 表示最低次 Taylor 齐次项，次数记为 $d_\ell$。若 $\ell=2h+1$，则每个有贡献的行列式中都有 $h$ 个未配对的 $b'$。因此同时改变所有能量的符号会使函数乘以 $(-1)^h$。由反对称性，$H_\ell$ 可被 Vandermonde 多项式整除。所以}
+\[
+ d_\ell\ge\ell(\ell-1)/2,\qquad d_\ell\equiv h\bmod 2,\qquad
+ \ell+2d_\ell\equiv1\bmod 4 .
+\]
+\bi{The next possible degree is $d_\ell+2$. Since the density in \eqref{eq:density} is $C_0+O(\gamma^2)$ at zero, rescaling the energies in \eqref{eq:integral} gives for this summand}
+{下一可能次数为 $d_\ell+2$。因式 \eqref{eq:density} 的密度在零点为 $C_0+O(\gamma^2)$，在式 \eqref{eq:integral} 中重标能量后，该项为}
+\[
+ r^{-\ell-2d_\ell}\left\{
+ \frac{C_0^\ell}{\ell!}\int_{(0,\infty)^\ell}
+       H_\ell(y)^2 e^{-\sum y_i}\dd y+O_q(r^{-2})\right\}.
+\]
+\bi{Indeed the part outside a small cube is exponentially small, and in the cube the Taylor remainder after squaring is bounded by a constant times $|\gamma|^{2d_\ell+2}$. The integrals are positive. Take the smallest exponent and add its coefficients. By Lemma~\ref{le:poly} the one-particle polynomial $\sum q_jp_j$ is nonzero and has a root at one of order at most $J-1$, counting a nonroot as order zero. This proves the bound on the exponent and allows the calculation to stop at $4J-3$.}
+{事实上小立方体外的部分指数小，内部平方后的 Taylor 余项至多为常数乘 $|\gamma|^{2d_\ell+2}$。各个积分均为正。取最小指数并将相应系数相加。由引理 \ref{le:poly}，单粒子多项式 $\sum q_jp_j$ 非零，在一处的消失阶至多为 $J-1$，不消失时算零阶。由此得到指数上界，计算也只需做到 $4J-3$ 阶。}
+
+\bi{Set $b_j=p_j(1)$. The one-particle contribution gives \eqref{eq:rankone} by polarization. By the Griffiths product inequality $g_{j1}(r)\ge t^{j-1}g_{11}(r)$, using a vertical chain of nearest neighbors. Therefore $b_j\ge t^{j-1}$. For $J=2,3$ choose the unique $q$ such that $\sum q_j p_j(\lambda)=(\lambda-1)^{J-1}$. The one-particle exponent is then $4J-3$ and every higher sector has exponent at least nine. For $J=2$ the amplitude is $6C_0$. For $J=3$ the coefficient includes the three-particle integral whenever $d_3=3$.}
+{置 $b_j=p_j(1)$。将单粒子贡献极化得到 \eqref{eq:rankone}。沿竖直最近邻链应用 Griffiths 乘积不等式，得 $g_{j1}(r)\ge t^{j-1}g_{11}(r)$，所以 $b_j\ge t^{j-1}$。取 $J=2,3$，唯一选择 $q$ 使 $\sum q_j p_j(\lambda)=(\lambda-1)^{J-1}$，此时单粒子指数为 $4J-3$，更高粒子数的指数都至少为九。$J=2$ 时振幅为 $6C_0$。$J=3$ 时若 $d_3=3$，系数还包括三粒子积分。}
+\end{proof}

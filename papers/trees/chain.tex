@@ -1,0 +1,34 @@
+\section{\bi{What the chain detects}{一维链的两项检验}}
+\bi{For the infinite chain write $M=\langle\sigma_0\rangle$, $v=1-M^2$ and}
+{对无限链记 $M=\langle\sigma_0\rangle$、$v=1-M^2$ 以及}
+\[
+ \lambda_\pm=e^K\big(\cosh h\pm\sqrt{\sinh^2h+e^{-4K}}\big),\qquad
+ \rho=\lambda_-/\lambda_+ .
+\]
+\bi{The transition matrix of the stationary Markov chain is obtained from the transfer matrix by conjugating with its Perron vector and dividing by $\lambda_+$. The centered variable $Y_i=\sigma_i-M$ spans the other eigenspace. Therefore $\E(Y_j\mid\sigma_i)=\rho^{|j-i|}Y_i$, $Y_i^2=v-2MY_i$ and $U(0,n)=v\rho^n$ for $n\ge0$.}
+{平稳马尔可夫链的转移矩阵由转移算子按 Perron 向量作对角相似变换，再除以 $\lambda_+$ 得到。中心化变量 $Y_i=\sigma_i-M$ 张成另一个特征空间。因此 $\E(Y_j\mid\sigma_i)=\rho^{|j-i|}Y_i$、$Y_i^2=v-2MY_i$，且 $n\ge0$ 时 $U(0,n)=v\rho^n$。}
+
+\paragraph{\bi{Loss in an auxiliary kernel.}{辅助核的指数损失。}}
+\bi{The kernel $K_{\rm AF}$ of \cite[Definition 4.5]{AF}, used in \cite[(12.167)]{FFS}, sums currents whose backbone first reaches its target before the ghost. In a free interval $[0,n]$ this requires odd current on every spatial edge and even current on every ghost bond. The normalized weight is}
+{文献 \cite[定义 4.5]{AF} 的核 $K_{\rm AF}$ 出现在 \cite[式 (12.167)]{FFS} 中，对骨架先到目标而尚未到虚点的流求和。在自由区间 $[0,n]$ 上，这要求每条空间边的流为奇，每条虚边的流为偶。归一化权重为}
+\[
+ K_{\rm AF}^{[0,n]}(0,n)=
+ \frac{(\sinh K)^n(\cosh h)^{n+1}}{2^{-n-1}Z_{[0,n]}}
+ \asymp q^n,\qquad q=\frac{2\sinh K\cosh h}{\lambda_+}.
+\]
+\bi{For the lower bound in any larger free interval restrict the two exterior bonds adjacent to the segment to even currents. The two tails then contribute their sourceless sums. Joining the two bonds changes the partition function by a factor between $e^{-2K}$ and $e^{2K}$. This proves a lower bound $c q^n$ independent of the larger interval, sufficient for the comparison. Since $\lambda_+\lambda_-=4\sinh K\cosh K$,}
+{在更大的自由区间中，将线段两侧紧邻的外接键限制为偶流，可得下界。两端外段各贡献无源流之和，接回两条键使配分函数改变的因子在 $e^{-2K}$ 与 $e^{2K}$ 之间。于是得与大区间无关的下界 $c q^n$，这已足以作比较。由 $\lambda_+\lambda_-=4\sinh K\cosh K$ 得}
+\[
+ \frac q\rho=\frac{\lambda_+\cosh h}{2\cosh K}>1 .
+\]
+\bi{At $0,n,2n$, the single junction $n$ in the first sum of \cite[(12.167)]{FFS} thus contributes at least a constant times $q^{2n}$ to the upper bound on $|T|$, while the conditional expectation above gives $|T|=2Mv\rho^{2n}$.}
+{对 $0,n,2n$，仅取 \cite[式 (12.167)]{FFS} 第一项和中的接点 $n$，对 $|T|$ 上界的贡献就至少为常数乘 $q^{2n}$，而上述条件期望给出 $|T|=2Mv\rho^{2n}$。}
+
+\paragraph{\bi{Cancellation at order four.}{四阶的抵消。}}
+\bi{For $x<y<z<w$, condition at $y,z$ to get $\E Y_xY_yY_zY_w=\rho^{y-x+w-z}(v^2+4M^2v\rho^{z-y})$. Subtracting the three pairings gives}
+{对 $x<y<z<w$ 在 $y,z$ 处作条件期望，得 $\E Y_xY_yY_zY_w=\rho^{y-x+w-z}(v^2+4M^2v\rho^{z-y})$。减去三种配对得}
+\[
+ \UU(x,y,z,w)=v\rho^{w-x}\big(4M^2-2v\rho^{z-y}\big).
+\]
+\bi{Fix $K>0$ and a positive integer gap $z-y$. The bracket is negative at $h=0$ and positive as $h\to\infty$, so a fixed positive field makes the cumulant vanish for every choice of the outer gaps. Thus distinct lattice sites alone cannot imply a matching lower rate. Here the two middle marks have the same macroscopic limit. Equality at higher orders with all limiting marks distinct remains a separate question.}
+{固定 $K>0$ 和正整数间距 $z-y$。括号在 $h=0$ 时为负，在 $h\to\infty$ 时为正，故可固定一个正场使任意两个外侧间距下的累积量均为零。因此仅凭格点互异无法给出匹配的下界。这里两个中间点的宏观极限重合。高阶且宏观点全异的一般情形仍待研究。}

@@ -1,0 +1,46 @@
+\section{\bi{Site costs and deletion locality}{格点代价与删点的局域性}}\label{sec:field}
+
+\bi{We first separate a uniform-in-order estimate from the directional estimate. Here an edge $e$ may have any nonnegative coupling $K_e$. Write $z_v=e^{-2h_v}$. After removal of the all-plus weight the partition polynomial is}
+{先把对阶数一致的估计与方向性估计分开。本节允许每条边的耦合 $K_e$ 任意非负。记 $z_v=e^{-2h_v}$。除去全正构型的权重后，配分多项式为}
+\[
+ P_G(\mathbf z)=\sum_{A\subset V}\exp\bigg(-2\sum_{e\in\partial A}K_e\bigg)\prod_{v\in A}z_v .
+\]
+\bi{It is nonzero in the open unit polydisk by Lee--Yang \cite{LY}. For completeness take one copy of $1+q(z+w)+zw$, $q=e^{-2K_e}$, per edge with separate end variables. It is nonzero since $|q+z|\le|1+qz|$. At a shared vertex replace $a+bz+cw+dzw$ by $a+du$. Indeed $a\ne0$ and $|d|\le |a|$ by putting $z=w$ and using the product of the roots. Repeating this contraction keeps exactly the configurations with agreeing ends at every vertex. Add $1+z_v$ at isolated vertices. In particular if $P_G=a+z_v b$ then $|b/a|\le1$ with the other variables in their disks.}
+{由 Lee--Yang 定理 \cite{LY}，它在开单位多圆盘内无零点。为完整起见，先给每条边的两个端点独立变量，取因子 $1+q(z+w)+zw$，其中 $q=e^{-2K_e}$。由 $|q+z|\le|1+qz|$ 可知该因子非零。同一顶点处把 $a+bz+cw+dzw$ 换为 $a+du$。取 $z=w$ 后由两根之积得 $a\ne0$ 和 $|d|\le |a|$。逐次收缩恰好保留每个顶点的各个键端取值一致的构型。孤立点另乘 $1+z_v$。特别地，其余变量在圆盘内时，若 $P_G=a+z_v b$ 则 $|b/a|\le1$。}
+
+\begin{proposition}\label{pr:weight}
+\bi{Let $A$ be the support of a list $I$ of $k\ge2$ sites with multiplicities $r_v$. Suppose $\Re h_v>0$ everywhere and $\Re h_v\ge h_*>0$ on $A$. Then for a finite graph}
+{令 $A$ 为 $k\ge2$ 个标记组成的列表 $I$ 的支撑，重数为 $r_v$。设各点 $\Re h_v>0$，且在 $A$ 上 $\Re h_v\ge h_*>0$。则有限图上}
+\begin{equation}\label{eq:cost}
+ |\UU_G(I)|\le C(h_*)^k \prod_{v\in A}r_v!
+ \exp\bigg\{-2\min_{\substack{D\supset A\\D\ {\rm connected}}}\sum_{v\in D}\Re h_v\bigg\}.
+\end{equation}
+\bi{A missing connection gives zero. Neither degree nor the interaction strengths enter the constant.}
+{不存在连接时右端为零。常数与度数及耦合强度无关。}
+\end{proposition}
+
+\begin{proof}
+\bi{Choose $0<\delta<\min(h_*/3,1)$. Write $w_v=2\Re h_v-4\delta\ind_{v\in A}$ and $j_v=\lfloor Nw_v\rfloor$ for large $N$ so that all $j_v\ge1$. In the expression for the mean at $a\in A$, replace the activities by}
+{选 $0<\delta<\min(h_*/3,1)$。记 $w_v=2\Re h_v-4\delta\ind_{v\in A}$，取足够大的 $N$ 使 $j_v=\lfloor Nw_v\rfloor\ge1$。在 $a\in A$ 处的磁化表达式中作代换}
+\[
+ z_v\longmapsto z_v e^{-2u_v} t^{j_v},\qquad |t|<e^{1/N},
+ \quad |u_v|\le\delta\ (v\in A),\quad u_v=0\ (v\notin A).
+\]
+\bi{All moduli are below one and the marked ones are at most $e^{-2\delta}$. Thus $|m_G(a)|=|(a_0-z'_a b)/(a_0+z'_a b)|\le\coth\delta$, where $a_0,b$ are the two coefficients at $a$ and $z'_a$ is the substituted variable. Differentiate in $u$ for the remaining $k-1$ marks. Cauchy's estimate gives $\coth\delta\,\delta^{1-k}\prod r_v!$ throughout the $t$ disk. At $t=1,\mathbf u=0$ the derivative gives the desired cumulant.}
+{所有模都小于一，标记点的模至多为 $e^{-2\delta}$。于是 $|m_G(a)|=|(a_0-z'_a b)/(a_0+z'_a b)|\le\coth\delta$，其中 $a_0,b$ 是对 $a$ 点变量展开的两个系数，$z'_a$ 是代入后的变量。对剩余 $k-1$ 个标记按 $u$ 求导。Cauchy 估计在整个 $t$ 圆盘给出上界 $\coth\delta\,\delta^{1-k}\prod r_v!$。取 $t=1,\mathbf u=0$ 即得所求累积量。}
+
+\bi{Every nonconstant term of $\log P_G$ has connected support. Setting all other activities to zero factors the polynomial over the induced components, so a mixed term spanning distinct components vanishes. Field differentiation selects monomials containing all marks. The derivative above therefore vanishes at $t=0$ to order at least $\min_D\sum_{v\in D}j_v$. Divide by that power of $t$ and use the maximum principle, then let $N\to\infty$. The loss $e^{4\delta |A|}$ is absorbed into $C^k$.}
+{$\log P_G$ 的非常数项都有连通支撑。将支撑外的活度置零，多项式按诱导分量分解，故横跨不同分量的混合项消失。对外场求导只留下含全部标记的单项式。因此上述导数在 $t=0$ 至少消失到 $\min_D\sum_{v\in D}j_v$ 阶。除去这一幂后使用最大模原理，再令 $N\to\infty$。损失 $e^{4\delta |A|}$ 可并入 $C^k$。}
+\end{proof}
+
+\bi{The field cost need not equal the pair cost. On a homogeneous line the transfer eigenvalues are $e^K(\cosh h\pm\sqrt{\sinh^2 h+e^{-4K}})$. Their log ratio exceeds $2h$ at finite $K$ and decreases to $2h$ as $K\to\infty$. Thus even for pairs the coefficient of the field sum in \eqref{eq:cost} cannot be increased uniformly in the couplings.}
+{单看外场所得的代价与两点代价可能不同。均匀链的转移矩阵本征值是 $e^K(\cosh h\pm\sqrt{\sinh^2 h+e^{-4K}})$。有限 $K$ 时其比值的对数超过 $2h$，在 $K\to\infty$ 时降至 $2h$。即使只看两点，也不能对所有耦合统一增大式~\eqref{eq:cost} 中场强和的系数。}
+
+\begin{lemma}\label{le:local}
+\bi{For induced subgraphs of $\Z^d$ at constants $K,h>0$, the logarithm of $Z_{G-v}/Z_G$ is bounded. If the rooted weighted graphs agree through distance $l$ about $v$, the log ratios differ by $O(e^{-cl})$ uniformly in any previous deletions for which these neighborhoods agree. Fixed local cumulants converge under exhaustion.}
+{在常数 $K,h>0$ 的 $\Z^d$ 诱导子图上，$Z_{G-v}/Z_G$ 的对数有界。以 $v$ 为根的带权邻域在距离 $l$ 内相同时，两对数比之差为 $O(e^{-cl})$。估计对保持该邻域相同的先前删点一致。固定的局部累积量沿耗尽收敛。}
+\end{lemma}
+\begin{proof}
+\bi{Factor out the plus weight. With all activities $t$, pinning $v$ to plus sets its activity to zero. The incident bonds then multiply neighboring activities by $e^{-2K}$. Undo these multipliers to obtain the polynomial on $G-v$. Each change of one variable through zero has log cost bounded by $2|\log(1-r)|$ on $|t|\le r<1$ by the one-site bound. There are at most $2d+1$ sites to change. The constant from the plus weight is $-h-K\deg_G v$. Taylor coefficients of the log correction come from connected supports meeting this star. Coefficients through degree $l-2$ agree because their supports and incident bonds are local. Take $e^{-2h}<r<1$ and sum the Cauchy tail. The same argument for the mean and finitely many derivatives, allowing small variations of the marked fields, gives the last assertion.}
+{除去全正权重。先令所有活度为 $t$，将 $v$ 固定为正相当于把它的活度置零。其邻点活度因此乘 $e^{-2K}$。再去掉这些乘子便得 $G-v$ 的多项式。由单点估计，在 $|t|\le r<1$ 上经零点改变一个变量的对数代价不超过 $2|\log(1-r)|$。最多改动 $2d+1$ 个点。全正权重给出的常数是 $-h-K\deg_G v$。对数修正的 Taylor 系数只涉及触及该星形邻域的连通支撑。直到 $l-2$ 阶，支撑和关联键都由局部决定，故系数相同。取 $e^{-2h}<r<1$ 并对 Cauchy 尾项求和。允许标记处外场小幅变动，同样处理磁化与有限次导数即得最后一项。}
+\end{proof}

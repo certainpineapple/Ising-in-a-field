@@ -1,0 +1,131 @@
+\section{\bi{A uniform bound on a free FK arm}{自由 FK 单臂概率的一致上界}}\label{arm:sec}
+
+\bi{Write $\Lambda_R=[-R,R]^d\cap\Z^d$ and $\partial\Lambda_R=\{x:\|x\|_\infty=R\}$. Let $\phi_K$ be the infinite-volume free random-cluster measure with cluster weight two, bond parameter $p_b=1-e^{-2K}$ and no field. Put $\pi_K(R)=\phi_K(0\leftrightarrow\partial\Lambda_R)$. The connection can be tested inside the box.}
+{记 $\Lambda_R=[-R,R]^d\cap\Z^d$ 和 $\partial\Lambda_R=\{x:\|x\|_\infty=R\}$。令 $\phi_K$ 为无外场时簇权重为二、键参数 $p_b=1-e^{-2K}$ 的无限体积自由随机簇测度。置 $\pi_K(R)=\phi_K(0\leftrightarrow\partial\Lambda_R)$。该连通事件在盒内即可判断。}
+
+\begin{proposition}\label{arm:prop}
+\bi{For $d\ge3$, $0\le K\le2$, and integers $R\ge8$, $1\le s\le R/4$,}
+{设 $d\ge3$、$0\le K\le2$，整数 $R\ge8$、$1\le s\le R/4$，则}
+\begin{equation}\label{arm:bound}
+ \pi_K(2R)^2\le m_0(K)^2+A_d s^{2-d}
+      +D_d\big(s^{d+1}+m_0(K)^2s^{2d-1}\big)\sqrt{\frac{\log R}{R}},
+\end{equation}
+\bi{where $m_0(K)=\M(K)\ind_{\{K>\jc\}}$ and we may take}
+{其中 $m_0(K)=\M(K)\ind_{\{K>\jc\}}$，常数可取}
+\begin{align*}
+ B_d&=256d^2,\qquad A_d=4d^{d-1} C_d,\\
+ D_d&=16d^3\,3^{d-1}14^d(C_d/a) B_d .
+\end{align*}
+\bi{In particular for $K\le\jc$ both terms involving $m_0$ vanish.}
+{特别地，当 $K\le\jc$ 时，含 $m_0$ 的两项均消失。}
+\end{proposition}
+
+\bi{The argument for the free arm follows Pei \cite[\S\S3--6]{Pei}. In particular we use the conditional independent-edge count there and the reduction of two separated clusters to a pair at one bond. These steps draw on the work of Gandolfi, Grimmett and Russo, Cerf and Hutchcroft \cite{GGR,Cerf,Hutch}. Here we explore only the first cluster and use conditional positive association for the second connection. We retain the zero mode when bounding the resulting weighted sum.}
+{自由单臂的证明沿用 Pei \cite[第 3--6 节]{Pei} 的思路，特别是给定自旋后对独立边的计数，以及将两个分离的簇归约到一条键两端的做法。这些步骤源自 Gandolfi、Grimmett 与 Russo、Cerf 及 Hutchcroft 的工作 \cite{GGR,Cerf,Hutch}。这里仅探索第一个簇，借助条件正关联处理第二次连接。估计所得的加权和时保留零模。}
+
+\subsection{\bi{Choosing a point on the boundary}{选取边界点}}
+\bi{Let $C_U(x,y)$ denote the zero-field spin correlation with free boundary on the induced graph on $U$, and $C_\infty$ its free limit. Throughout the proof until the last step, $\jc\le K\le2$. Set $W=\Lambda_{2s}$. We claim that for some $b\in\partial\Lambda_s$,}
+{记 $C_U(x,y)$ 为 $U$ 所诱导的图上自由边界零场自旋关联，$C_\infty$ 为自由极限。直到证明的最后一步均设 $\jc\le K\le2$。令 $W=\Lambda_{2s}$。我们先证存在 $b\in\partial\Lambda_s$ 满足}
+\begin{equation}\label{arm:axis}
+ c_s:=\frac{1}{4d^2(3s)^{d-1}}
+ \le C_W(0,b)\le C_\infty(0,b)
+ \le m_0(K)^2+A_d s^{2-d}.
+\end{equation}
+
+\bi{For the upper bound we give the reflection argument behind the Messager--Miracle-Sol\'e comparison \cite{MMS}. For a lattice reflection $\theta$ in a plane $x_1-x_i=t$ ($i>1$, $t$ integral) or $x_1=t$ ($2t$ integral), and $u,v$ on the same side, $C_\infty(u,v)\ge C_\infty(u,\theta v)$. Indeed, take a reflection-symmetric free exhaustion. Condition on spins on the fixed plane if there are any. Pair the two halves by reflection, and at each pair write the half-sum and half-difference of the spins. Given the set of disagreeing pairs, the differences there form a zero-field Ising model with coupling $2K$, independent of the sums. Bonds to the fixed plane use only the sums. For a half-integral cut, bonds across the cut join a spin to its own reflection and give constants at fixed disagreement set. Thus the conditional product of two differences has nonnegative expectation by GKS \cite{GKS}. By symmetry this expectation, averaged over the conditioning, is half the difference of the two correlations. Points on the plane give equality.}
+{上界用 Messager--Miracle-Sol\'e 比较 \cite{MMS} 背后的反射论证。取格点反射 $\theta$，反射面为 $x_1-x_i=t$（$i>1$，$t$ 为整数）或 $x_1=t$（$2t$ 为整数）。若 $u,v$ 在同侧，则 $C_\infty(u,v)\ge C_\infty(u,\theta v)$。实际上，取反射对称的自由耗尽。若面上有格点，则先给定这些点的自旋。将两侧自旋按反射配对，取每对的半和与半差。给定自旋不同的配对所成的集合，在其上半差服从耦合为 $2K$ 的零场 Ising 分布，与半和独立。通往反射面的键只涉及半和。半整数截面上的跨界键连接每个自旋与其反射像，给定分歧集后贡献常数。由 GKS \cite{GKS}，两个半差的乘积的条件期望非负。由对称性，去掉条件后这一期望等于所比两关联之差的一半。面上的点给出等号。}
+
+\bi{After reflecting coordinates to make them nonnegative, the first type of plane takes a pair of coordinates $(t,r)$ to $(t+r,0)$, with the origin on the same side as the starting point. Iteration and then the second type of plane give $C_\infty(0,x)\ge C_\infty(0,se_1)$ whenever $\|x\|_1\le s$. For any boundary point $b$ with $b_1=s$, successive reflections in the planes $x_i=b_i/2$ for $i>1$ give $C_\infty(0,se_1)\ge C_\infty(0,b)$. By symmetry this applies to the whole boundary. Average over differences in a cube of side $L=\lfloor s/d\rfloor+1$. The free correlations are bounded above in the limit by periodic ones, by embedding any fixed finite free subgraph and applying GKS. Equation~\eqref{eq:ir} and $K\ge a$ give the upper bound. At $K=\jc$ the term $\M(K)^2$ can be dropped. Apply the same upper estimate at $K'<\jc$, retaining $1/K'$ in place of $1/a$, and let $K'\uparrow\jc$. Free correlations are left continuous since they are increasing suprema of continuous finite-volume correlations.}
+{先用坐标反射使各坐标非负，再用第一类平面将两个坐标 $(t,r)$ 变成 $(t+r,0)$，原点与起始点位于同侧。迭代后再用第二类平面可得，只要 $\|x\|_1\le s$ 就有 $C_\infty(0,x)\ge C_\infty(0,se_1)$。若边界点 $b$ 满足 $b_1=s$，则对 $i>1$ 依次关于平面 $x_i=b_i/2$ 反射即得 $C_\infty(0,se_1)\ge C_\infty(0,b)$。由对称性这对整个边界成立。取边长 $L=\lfloor s/d\rfloor+1$ 的方盒，对盒内点对之差平均。把任意固定自由子图嵌入大环面并用 GKS，可知极限中自由关联不超过周期关联的下极限。由式~\eqref{eq:ir} 和 $K\ge a$ 即得上界。$K=\jc$ 时可以去掉 $\M(K)^2$。只需在 $K'<\jc$ 处应用同一上界，保留 $1/K'$ 代替 $1/a$，再令 $K'\uparrow\jc$。自由关联是连续有限体积关联的单调上确界，因而左连续。}
+
+\bi{We recall a version of the Simon--Lieb inequality \cite{Lieb}. For a finite zero-field graph $G$ with couplings $J_{ij}\ge0$ and $x\in S\subset V(G)$, $y\notin S$,}
+{回顾 Simon--Lieb 不等式 \cite{Lieb} 的一个版本。对耦合 $J_{ij}\ge0$ 的有限零场图 $G$，若 $x\in S\subset V(G)$、$y\notin S$，则}
+\begin{equation}\label{arm:sl}
+ C_G(x,y)\le\sum_{i\in S,\ j\notin S:\ i\sim j}
+            C_S(x,i)J_{ij}C_G(j,y).
+\end{equation}
+\bi{For clarity, expand each exponential in powers of its bond coupling and sum the spins. The weight of multiplicities $n$ is $\prod_e J_e^{n_e}/n_e!$, with odd degrees precisely at the inserted vertices, counted modulo two. Multiply the numerator of $C_G(x,y)$ by the sourceless sum on $S$. In the first current follow a simple occupied path from $x$ to $y$ and mark its first exit $ij$. Removing one unit there costs at most $J_{ij}$, leaving sources $x,i,j,y$ in the first current. In $S$ the two currents together still connect $x$ and $i$. For fixed combined multiplicities, label the parallel copies of each edge. All admissible assignments of copies in $S$ to the two currents have the same weight after factoring out the combined factorials. Switch assignments along a fixed path from $x$ to $i$ determined by the combined edges in $S$. This bijection leaves sources $j,y$ in $G$ and $x,i$ in $S$. Dropping the connection and exit restrictions and dividing by the two sourceless sums gives \eqref{arm:sl}.}
+{为清楚起见，把各键的指数函数展开再对自旋求和。重数 $n$ 的权为 $\prod_e J_e^{n_e}/n_e!$，奇度点恰为模二计数的插入点。将 $C_G(x,y)$ 的分子乘以 $S$ 上的无源流之和。在第一条流中取从 $x$ 到 $y$ 的一条简单占用路，标出首次离开 $S$ 的边 $ij$。在该边减去一个单位，代价至多为 $J_{ij}$，第一条流余下的源为 $x,i,j,y$。两条流在 $S$ 内的并仍连通 $x,i$。固定各边总重数后给每条平行边编号。除去总重数的阶乘因子后，$S$ 内平行边分给两条流的各合法方案等权。按 $S$ 内的合并边确定一条从 $x$ 到 $i$ 的路径，沿路交换所属的流。此双射在 $G$ 中留下源 $j,y$，在 $S$ 中留下源 $x,i$。去掉连接和首次出界的限制，再除以两个无源和，就得式~\eqref{arm:sl}。}
+
+\bi{For any finite $S\ni0$, the finite-set criterion of \cite[\S2]{DCT} gives in particular}
+{对任意有限集合 $S\ni0$，文献 \cite[第 2 节]{DCT} 的有限集判据特别给出}
+\begin{equation}\label{arm:dct}
+ K\sum_{i\in S,\ j\notin S:\ i\sim j} C_S(0,i)\ge1,\qquad K\ge\jc .
+\end{equation}
+\bi{Indeed, for $K>\jc$ adjoin a ghost vertex to a large torus with bonds of strength $h>0$ from all sites. A correlation to the ghost is the magnetization in field $h$ by spin-flip symmetry. Use \eqref{arm:sl} from the origin to the ghost. The ghost bonds out of $S$ contribute at most $h|S|$ and the ordinary exit terms contain the common torus magnetization. Send the torus size to infinity and then $h$ to zero, and divide by $\M(K)>0$. Continuity on the finite set gives the endpoint.}
+{事实上，取 $K>\jc$，在大环面上加入一个虚点，从各格点到虚点的键强均为 $h>0$。由自旋反演对称性，到虚点的关联等于外场 $h$ 下的磁化。对原点到虚点应用式~\eqref{arm:sl}。由 $S$ 通往虚点的边贡献至多为 $h|S|$，普通出边项都含有相同的环面磁化。先取环面极限再令 $h$ 趋零，除以 $\M(K)>0$。有限集上的连续性给出端点情形。}
+
+\bi{At most $2d(2s+1)^{d-1}$ sites are on the boundary of $\Lambda_s$, each with at most $d$ outgoing edges. By \eqref{arm:dct} and $K\le2$, some boundary point $b$ has $C_{\Lambda_s}(0,b)\ge c_s$. Enlarging to $W$ by GKS gives \eqref{arm:axis}. The axial construction in \cite[Lemma 5.1]{Pei} joins two reflected copies. Allowing the point $b$ to depend on $K$ and $s$ lets us use a single copy.}
+{盒 $\Lambda_s$ 的边界点至多有 $2d(2s+1)^{d-1}$ 个，每点至多有 $d$ 条出边。由式~\eqref{arm:dct} 及 $K\le2$，有边界点 $b$ 满足 $C_{\Lambda_s}(0,b)\ge c_s$。用 GKS 将盒扩大到 $W$，即得式~\eqref{arm:axis}。文献 \cite[引理 5.1]{Pei} 的轴向构造拼接了两个对称的盒。容许所选点 $b$ 随 $K,s$ 变化后，只用一个盒即可。}
+
+\subsection{\bi{Counting neighbouring clusters reaching the boundary}{计数到达边界的相邻簇}}
+\bi{For an edge $e$ in a cube $Q$, let $T_Q(e)$ mean that its endpoints belong to distinct open clusters of the graph restricted to $Q$, both meeting its inner vertex boundary. For every $e$ in $W$ we will show}
+{对方盒 $Q$ 中的边 $e$，记 $T_Q(e)$ 为两端点分属限制在 $Q$ 内的不同开簇，且两簇均触及 $Q$ 的内部点边界这一事件。对 $W$ 中的每条边 $e$，我们将证}
+\begin{equation}\label{arm:edge}
+ \phi_K(T_{\Lambda_R}(e))\le B_d\sqrt{(\log R)/R}.
+\end{equation}
+
+\bi{Put $n=\lfloor R/4\rfloor$, $q_0=2n+1$, $Q=\Lambda_n$, $V=q_0^d$. First work in any large finite free volume containing $Q$. Conditional on its Edwards--Sokal spins \cite{ES}, edges of $Q$ with equal endpoint spins form a set $E_0$ of independent trials with success probability $p_b$. Other edges in $Q$ are closed. Count by $H_0$ the edges in $E_0$ between distinct boundary clusters of $Q$. For each such cluster $F$ write $k_F,o_F$ for the numbers of incident edges of $E_0$ and of open incident edges respectively, counting internal edges once. With expectation conditional on spins,}
+{令 $n=\lfloor R/4\rfloor$、$q_0=2n+1$、$Q=\Lambda_n$、$V=q_0^d$。先在含 $Q$ 的任意大有限自由体积中工作。给定 Edwards--Sokal 自旋 \cite{ES} 后，$Q$ 中两端同号的边构成集合 $E_0$，各以概率 $p_b$ 独立开启，其余边关闭。用 $H_0$ 计数 $E_0$ 中连接 $Q$ 内两个不同边界簇的边。对每个边界簇 $F$，记接触它的 $E_0$ 边数和其中的开边数为 $k_F,o_F$，内部边只计一次。给定自旋取期望，有}
+\[
+ p_b\,\E H_0=\E\sum_F(p_b k_F-o_F).
+\]
+\bi{Indeed, for each edge test whether an endpoint connects to the boundary without that edge. This test is independent of the edge. On success it contributes one to $\sum_F k_F$ plus one more if counted in $H_0$, and contributes to $\sum_F o_F$ exactly when the edge is open. On failure both contributions vanish.}
+{实际上，对每条边检验是否有端点不经该边连至边界。这项检验与该边独立。检验通过时对 $\sum_F k_F$ 贡献一，若计入 $H_0$ 则再加一，且恰在边开时对 $\sum_F o_F$ 贡献一。检验不通过时两项贡献均为零。}
+
+\bi{Explore the cluster of each fixed vertex by revealing fresh incident trials until none remains. The revealed values, continued with independent trials, form a Bernoulli sequence. For fixed $k\ge1$ the event $k_F=k,\ |p_b k_F-o_F|\ge t\sqrt k$ for that cluster has probability at most $2e^{-2t^2}$ by Hoeffding's inequality. Take a union bound over $V$ seeds and $k\le dV$. Since $\sum_F k_F\le2dV$ and there are at most $2dV/q_0$ boundary clusters, Cauchy--Schwarz off the exceptional event and the trivial bound on it give}
+{从任一固定顶点探索其簇，每次揭示一条新接触边，直至无边可查。揭示的值用独立试验续接后组成伯努利序列。对固定 $k\ge1$，该簇满足 $k_F=k,\ |p_b k_F-o_F|\ge t\sqrt k$ 的概率由 Hoeffding 不等式至多为 $2e^{-2t^2}$。对 $V$ 个起点和 $k\le dV$ 取并集界。由于 $\sum_F k_F\le2dV$，边界簇数至多为 $2dV/q_0$，在例外事件外用 Cauchy--Schwarz 不等式，在例外事件上用平凡上界，得到}
+\[
+ p_b\,\E H_0\le 2dVt/\sqrt{q_0}+4d^2 V^3 e^{-2t^2}
+ \le 2dVt/\sqrt{q_0}+1,\qquad t=\sqrt{3d\log q_0}.
+\]
+\bi{Conversely, given all bonds in the large volume, two endpoints in distinct restricted clusters have equal spins with probability at least $1/2$, even if their clusters join outside. Average and take the free limit. Thus $\sum_{f\in E(Q)}\phi_K(T_Q(f))$ is at most twice the last bound divided by $p_b$. For each $f\in E(Q)$ translate and rotate $Q$ to send $f$ to $e$. The resulting cube lies inside $\Lambda_R$ because $2s+2n\le R$. The event in \eqref{arm:edge} implies the corresponding event there. Divide by $|E(Q)|\ge dV/2$ and use $q_0\ge R/4$, $q_0\le R$ and $p_b\ge a$. This proves \eqref{arm:edge}.}
+{反过来，给定大体积中的全部键，分属不同受限簇的两个端点自旋相同的概率至少为 $1/2$，即使两簇在外部相连也是如此。平均后取自由极限，得 $\sum_{f\in E(Q)}\phi_K(T_Q(f))$ 至多为上式末项的两倍除以 $p_b$。对每条 $f\in E(Q)$，将 $Q$ 旋转平移，使 $f$ 映到 $e$。所得盒在 $\Lambda_R$ 内，因为 $2s+2n\le R$。式~\eqref{arm:edge} 左端的事件蕴含该盒内相应的事件。除以 $|E(Q)|\ge dV/2$，用 $q_0\ge R/4$、$q_0\le R$ 和 $p_b\ge a$，即得式~\eqref{arm:edge}。}
+
+\subsection{\bi{Exploring only one of the two clusters}{只探索两个簇中的一个}}
+\begin{proof}[\bi{Proof of Proposition~\ref{arm:prop}}{命题~\ref{arm:prop} 的证明}]
+\bi{We first control the sum of correlations in $W$. A cube of side $8s+1$ contains at least $(6s+1)^d$ ordered pairs at each displacement in $W$. By positivity, \eqref{eq:ir} and the same free-volume comparison (including left continuity at $\jc$),}
+{先估计 $W$ 内关联之和。边长为 $8s+1$ 的方盒对 $W$ 中每个位移都至少有 $(6s+1)^d$ 个有序点对。由非负性、式~\eqref{eq:ir} 及相同的自由体积比较（包括在 $\jc$ 处的左连续性），}
+\begin{equation}\label{arm:sum}
+ \sum_{u\in W} C_W(0,u)
+ \le \frac{(8s+1)^{2d}}{(6s+1)^d}
+     \left(m_0(K)^2+\frac{C_d}{K(8s+1)^{d-2}}\right)
+ \le 14^d\big(s^d m_0(K)^2+(C_d/a)s^2\big).
+\end{equation}
+
+\bi{Denote by $P_{\rm sep}$ the probability that the clusters of $0,b$ inside $\Lambda_R$ are distinct and both meet $\partial\Lambda_R$. First work in a larger finite free volume. Explore the cluster $A$ of $0$ using only edges inside $\Lambda_R$. Reveal every edge there incident to $A$, including edges internal to it, and no others. Condition on the complete exploration record. This fixes only the states of the revealed edges, since the exploration can be run in a deterministic order. The unexamined bonds have an FK law with the induced boundary identifications. In particular they are positively associated and dominate the free law on each remaining induced subgraph with no revealed internal bonds. This follows from the FK lattice condition and the single-edge open probabilities $p_b$ for already connected endpoints and $p_b/(2-p_b)$ otherwise.}
+{记 $P_{\rm sep}$ 为 $0,b$ 在 $\Lambda_R$ 内的簇互异且均触及 $\partial\Lambda_R$ 的概率。先在一个较大的有限自由体积中工作。只用 $\Lambda_R$ 内部的边探索 $0$ 所在的簇 $A$。揭示盒内所有接触 $A$ 的边，包括其内部边，其余边不揭示。给定完整的探索记录。由于探索可以按确定的次序执行，这个条件只固定了已揭示边的状态。未查边仍服从带有相应边界识别的 FK 分布。特别地，这些边正关联，在任何内部边均未揭示的剩余诱导子图上随机占优于自由分布。这由 FK 格条件和单边条件开边概率可得，两端已连通时该概率为 $p_b$，否则为 $p_b/(2-p_b)$。}
+
+\bi{Restrict attention to records with $A$ meeting $\partial\Lambda_R$ and $b\notin A$. Write $U=W\setminus A$, and let $F_b$ be the event that $b$ reaches $\partial\Lambda_R$ inside $\Lambda_R\setminus A$. The single cut \eqref{arm:sl} from $b$ to $0$ in $W$ with set $U$ gives}
+{只需考虑 $A$ 触及 $\partial\Lambda_R$ 且 $b\notin A$ 的记录。置 $U=W\setminus A$，令 $F_b$ 表示 $b$ 在 $\Lambda_R\setminus A$ 中连至 $\partial\Lambda_R$ 的事件。在 $W$ 内从 $b$ 到 $0$ 以 $U$ 为集合应用一次式~\eqref{arm:sl}，得到}
+\begin{equation}\label{arm:bridge}
+ c_s\le C_W(0,b)\le K
+   \sum_{\substack{u\in W\cap A,\ u'\in U\\ u\sim u'}}
+     C_W(0,u) C_U(u',b).
+\end{equation}
+\bi{For each summand, both $F_b$ and $\{u'\leftrightarrow b\text{ in }U\}$ are increasing events of the unexamined edges. Writing $\pr_*$ for the conditional law, we obtain}
+{对每个被加项，$F_b$ 与 $\{u'\text{ 在 }U\text{ 中连至 }b\}$ 都是未查边上的递增事件。记条件分布为 $\pr_*$，则}
+\[
+  \pr_*(F_b)\, C_U(u',b)
+  \le\pr_*\big(F_b\cap\{u'\leftrightarrow b\ \bi{\text{in}}{\text{于}}\ U\}\big)
+  \le\pr_*\big(T_{\Lambda_R}(uu')\big).
+\]
+\bi{Indeed $u$ belongs to the first boundary cluster, and the edge $uu'$ and all other exits from $A$ inside the box are closed. The second connection therefore puts $u'$ in a different boundary cluster on $F_b$. Multiplying \eqref{arm:bridge} by $\pr_*(F_b)$ and averaging over the indicated records gives an unrestricted sum over oriented edges after discarding the record constraints in each term. Take the free limit and apply \eqref{arm:edge} and \eqref{arm:sum} to get}
+{事实上 $u$ 属于第一个边界簇，且 $uu'$ 及盒内所有离开 $A$ 的边均关闭。因而在 $F_b$ 上，第二个连接使 $u'$ 属于另一个边界簇。将式~\eqref{arm:bridge} 乘以 $\pr_*(F_b)$，再对上述记录平均，逐项去掉记录限制即可对全部有向边求和。取自由极限并应用式~\eqref{arm:edge} 和~\eqref{arm:sum}，得}
+\begin{align*}
+ c_s P_{\rm sep}
+ &\le K\sum_{u\in W} C_W(0,u)
+         \sum_{u'\in W:\,u'\sim u}\phi_K(T_{\Lambda_R}(uu'))\\
+ &\le 4d\,14^d\big(s^d m_0(K)^2+(C_d/a)s^2\big)B_d\sqrt{(\log R)/R}.
+\end{align*}
+\bi{The two events of reaching $\partial\Lambda_R$ from $0,b$ inside $\Lambda_R$ each have probability at least $\pi_K(2R)$. By positive association the square of this quantity is at most the probability of their intersection. If the two clusters coincide, the probability is bounded by $C_\infty(0,b)$, as is seen first in finite free volumes. Combining with \eqref{arm:axis} proves the claim for $K\ge\jc$, including the stronger endpoint assertion. Monotonicity of $\pi_K$ gives the claim below $\jc$.}
+{从 $0,b$ 分别在 $\Lambda_R$ 内连至 $\partial\Lambda_R$ 的两个事件，概率均不小于 $\pi_K(2R)$。由正关联，其平方不超过两事件交集的概率。若两簇重合，相应概率由 $C_\infty(0,b)$ 控制，这可先在有限自由体积中看出。结合式~\eqref{arm:axis} 就证明了 $K\ge\jc$ 的结论，包括端点处的加强。由 $\pi_K$ 的单调性即得 $\jc$ 以下的结论。}
+\end{proof}
+
+\bi{For example, let $s$ be the integer part of $(R/\log R)^{1/(2(2d-1))}$ for large $R$. Then}
+{例如对充分大的 $R$，取 $s$ 为 $(R/\log R)^{1/(2(2d-1))}$ 的整数部分。于是}
+\[
+ \pi_{\jc}(2R)=O_d\left((\log R/R)^{(d-2)/(4(2d-1))}\right).
+\]
+\bi{In dimension three the exponent here is $1/20$. The corresponding exponent in \cite[Theorem 1.1]{Pei} is $1/68$ up to logarithms. The improvement comes from choosing $b$ on the boundary and using one cut weighted by $C_W(0,u)$. This estimate concerns the infinite-volume free measure. It does not address the finite wired exponent. Li, Mei and Xia \cite[Theorem 1.1, (1.2)]{LMX} give the much stronger three-dimensional asymptotic upper bound $O_\theta(R^{-\theta})$ for every $\theta<1/2$, even with wired boundary. Our use of the estimate here is for its explicit constants and its version with $m_0(K)$ away from criticality.}
+{三维所得指数为 $1/20$，文献 \cite[定理 1.1]{Pei} 的相应指数为 $1/68$（略去对数修正）。改进来自在边界选取 $b$，以及按 $C_W(0,u)$ 加权的单次切割。此估计针对无限体积自由测度，没有涉及有限盒的接线边界指数。Li、Mei、Xia \cite[定理 1.1，式 (1.2)]{LMX} 在三维已经给出强得多的渐近上界，对每个 $\theta<1/2$ 都有 $O_\theta(R^{-\theta})$，接线时也成立。本文使用这里的估计是为了写明常数，并保留非临界时带 $m_0(K)$ 的版本。}

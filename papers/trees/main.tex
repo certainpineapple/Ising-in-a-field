@@ -1,0 +1,37 @@
+\newcommand{\shortTitle}{\bi{Steiner costs for Ising cumulants}{Ising 累积量的最短网络代价}}
+\input{preamble}
+\title{\bi{Steiner bounds for spin cumulants in a field\\and the exact three-point rate}
+{外场中自旋累积量的最短网络上界\\与三点关联的精确指数}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\HS}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\St}{\mathcal S}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\pps}{\mathbb P}
+\newcommand{\cK}{\mathfrak C}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Consider the nearest-neighbor Ising ferromagnet on $\Z^d$ at fixed positive coupling and field. Following earlier work on tree decay, we measure network lengths in the two-point inverse correlation norm studied by Ott. At each fixed order the shortest network gives an exponential upper bound for the absolute spin cumulant at macroscopic separation. Three distinct limiting points attain this decay rate. A local field derivative selects a pair component that passes near the minimizing junction even when the ordinary pair component avoids it. We prove these statements by tracking complete disagreement components through successive deletions. When several components occupy the same macroscopic segment, its cost can be charged to the first one. We also give a field-weighted bound on finite graphs which is uniform in the number of distinct insertions.}
+{在 $\Z^d$ 上的最近邻铁磁 Ising 模型中，固定正耦合与正外场。沿用已有的树形衰减思路，我们以 Ott 研究的两点逆关联长度范数度量网络长度。对每个固定阶数，最短连通网络给出宏观分离时自旋累积量绝对值的指数上界。三点的宏观极限位置互异时，衰减率达到该界。对一处外场求导会选出靠近最优分支点的双源分量，即使通常的双源分量避开了该点。证明沿删点次序追踪完整的副本分歧分量，多个分量重合的宏观线段只向最早到达的分量计费。另给出按格点外场加权的有限图估计，显式控制不同插入点的个数。}
+\end{abstract}
+\tableofcontents
+\input{questions}
+\input{field}
+\input{components}
+\input{networks}
+\input{triple}
+\input{chain}
+
+\bi{This manuscript reworks the three-source argument in \cite{B23} and the geometric estimate of \cite{B22}.}
+{本文重写了文献 \cite{B23} 的三源论证与文献 \cite{B22} 的几何估计。}
+
+\input{contributions}
+\input{literature}
+\end{document}

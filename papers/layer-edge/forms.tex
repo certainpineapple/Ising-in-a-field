@@ -1,0 +1,66 @@
+\section{\bi{Controlling the error by the kinetic form}{用动能型控制误差}}\label{sec:forms}
+\bi{Fix $j\ge2$. For a configuration $A$ of $j$ distinct points let $\dc(A)$ be its minimum cyclic separation. For functions $u$ on $\mathcal A_j$, extend by zero to all ordered $j$-tuples, assigning $u(A)/\sqrt{j!}$ to each ordering of a valid set. This is an isometry $P$ into the tensor product. Then $D_j=P\trp\sum_i\Delta_i P$ where $\Delta_i$ is the positive nearest-neighbour Laplacian in coordinate $i$. In particular}
+{固定 $j\ge2$。对 $j$ 个不同点的构型 $A$，以 $\dc(A)$ 表示最小环距离。对 $\mathcal A_j$ 上函数 $u$，在每个合法集合的各个排序上赋值 $u(A)/\sqrt{j!}$，再以零扩充到所有有序 $j$ 元组。这给出到张量积的等距映射 $P$。则 $D_j=P\trp\sum_i\Delta_i P$，其中 $\Delta_i$ 为第 $i$ 个坐标上的正最近邻拉普拉斯算子。特别地}
+\begin{equation}\label{eq:poin}
+ D_j\ge 2 C_j,\qquad D_j\ge c_j n^{-2}I,\qquad
+ \sum_A e^{-\delta\dc(A)}|u(A)|^2
+ \le C_{j,\delta}\langle u,D_j u\rangle\quad(\delta>0).
+\end{equation}
+\bi{The first bound counts forbidden moves. For the other two, fix every coordinate but one and telescope from an occupied site of another coordinate where the extension vanishes. At distance $r$ the squared value is at most $r$ times the sum of squared differences on the path. Summing gives the second bound with $n^2$. For the third sum with weight $e^{-\delta r}$ on the two sides of the fixed point, then sum over ordered pairs of coordinates.}
+{第一界来自被禁止的移动数。对后两界，固定除一个坐标外的所有坐标，从另一个坐标占据的位置起作望远镜求和，该处扩充的函数为零。距离 $r$ 处的值平方至多为路径上差分平方和的 $r$ 倍。求和得到含 $n^2$ 的第二界。第三界在固定点两侧带权 $e^{-\delta r}$ 求和，再对有序坐标对求和。}
+
+\bi{To compare with free motion let $P_*$ denote the analogous isometry on all $j$-subsets. Set}
+{为比较自由运动，令 $P_*$ 表示所有 $j$ 元子集上的类似等距映射。置}
+\[
+ V_*=\eff_j-P_*\trp\eff_1^{\otimes j}P_* .
+\]
+\bi{An entry of $[X^r]V_*$ vanishes unless $\dc(A)\le C_j'(r+1)$ for the row index $A$. Indeed on any graph having fewer edges than this separation, all particles of $A$ lie in separate components. The product rule in Proposition~\ref{prop:eff} makes that row identical to the free row there: the normalized symmetrization counts the unique matching between components once. Multilinear inversion and the degree bound prove the assertion. Also an entry of either matrix can be nonzero at that order only if the output points can be matched to the input points within distance $C_j'(r+1)$, by applying the same argument to component counts. Thus each coefficient has at most $(C_j''(r+1))^j$ nonzero entries per row. Together with the uniform analytic bounds this gives, for $l=1,2$,}
+{$[X^r]V_*$ 的一行只有当行指标 $A$ 满足 $\dc(A)\le C_j'(r+1)$ 时才可能非零。事实上，在边数少于该最小距离的任何图上，$A$ 的各粒子分处不同分支。由命题 \ref{prop:eff} 的乘积法则，这一行与自由行相同，因为归一化对称化恰将各分支间唯一的匹配计一次。再用多线性反演和次数界即得。类似地比较分支粒子数可知，两矩阵中任一矩阵元在该阶非零，都要求输出点能在距离 $C_j'(r+1)$ 内与输入点匹配。故每阶每行至多有 $(C_j''(r+1))^j$ 个非零元。合并一致解析界，对 $l=1,2$ 得}
+\begin{equation}\label{eq:tail}
+ \sum_B\left|\sum_{r\ge l}X^r([X^r]V_*)_{AB}\right|
+ \le C X^l e^{-\delta\dc(A)}
+\end{equation}
+\bi{for some $\delta>0$. The same estimate holds for the off-diagonal block of $\eff_j$ from $\mathcal A_j$ to its complement at $l=1$, since matching to a set containing neighbours requires $\dc(A)\le 2C_j'(r+1)+1$.}
+{其中 $\delta>0$。当 $l=1$ 时，$\eff_j$ 从 $\mathcal A_j$ 到补集的非对角块也满足相同估计，因为匹配到含相邻点的集合要求 $\dc(A)\le 2C_j'(r+1)+1$。}
+
+\begin{proposition}\label{prop:forms}
+\bi{Let $\Neg_+(A)$ count nonnegative eigenvalues with multiplicity. For all sufficiently large $n$ and sufficiently small $X>0$, uniformly,}
+{以 $\Neg_+(A)$ 计矩阵的非负本征值总重数。对所有充分大的 $n$ 和充分小的 $X>0$ 一致有}
+\begin{equation}\label{eq:sand}
+ \Neg_+(V C_j-(\alpha+CX)D_j)
+ \le N_j-L_j\le
+ \Neg_+(V C_j-(\alpha-CX)D_j).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{By Proposition~\ref{prop:eff} and Lemma~\ref{lem:mass} only level $j$ is undecided. Subtract $h(0,X)^j I$ from $\eff_j$. Its block on sets containing neighbours is uniformly positive by \eqref{eq:lead}. Eliminate it by congruence. Its contribution to the count, together with lower levels, is $L_j$. The correction in the Schur complement is bounded in absolute form by $C X^2 D_j$: if $B$ is the block from independent rows to adjacent columns, then}
+{由命题 \ref{prop:eff} 和引理 \ref{lem:mass}，只有第 $j$ 层尚待判定。从 $\eff_j$ 减去 $h(0,X)^j I$。式 \eqref{eq:lead} 保证含相邻点的集合上的块一致正定。用合同变换消去该块。它对计数的贡献同低层合计正好为 $L_j$。Schur 补修正的绝对二次型至多为 $C X^2 D_j$。事实上若 $B$ 为以独立集为行、含相邻点集为列的块，则}
+\[
+ \|B\trp u\|^2\le
+ \left(\max_b\sum_a |B_{ab}|\right)\sum_a |u_a|^2\sum_b|B_{ab}|
+ \le C X^2 \langle u,D_j u\rangle
+\]
+\bi{by \eqref{eq:tail}, the analogous column bound without the exponential, and \eqref{eq:poin}. The order-two tail of $V_*$ on independent sets satisfies this same form bound by symmetry and $2|u_a u_b|\le|u_a|^2+|u_b|^2$.}
+{此处使用式 \eqref{eq:tail}、不含指数因子的相应列界和式 \eqref{eq:poin}。由对称性和 $2|u_a u_b|\le|u_a|^2+|u_b|^2$，$V_*$ 在独立集上的二阶起余项也满足此型界。}
+
+\bi{For the free tensor product, before compression the difference from $h(0,X)^j I$ is diagonal in Fourier coordinates. Its symbol divided by $\alpha^j$ is}
+{自由张量积在压缩之前与 $h(0,X)^j I$ 之差在 Fourier 坐标下对角化。其符号除以 $\alpha^j$ 后为}
+\[
+ -\alpha X\sum_i2(1-\cos k_i)
+ +O\!\left(X^2\sum_i2(1-\cos k_i)\right)
+ +O((C'X)^{c_0 n}).
+\]
+\bi{This uses the even $C^2$ estimate of Section~\ref{sec:first}. After compression both errors are bounded in form by $C X^2 D_j$ since $n^2(C'X)^{c_0 n}\le C X^2$ uniformly for large $n$. Insert the exact first-order coefficient \eqref{eq:first} and divide the Schur complement by $\alpha^j X$. Inertia under congruence and min--max give \eqref{eq:sand}.}
+{此处用第 \ref{sec:first} 节的偶函数 $C^2$ 估计。压缩后两个误差的二次型均由 $C X^2 D_j$ 控制，因为对大 $n$ 一致有 $n^2(C'X)^{c_0 n}\le C X^2$。代入式 \eqref{eq:first} 的精确首阶系数，并将 Schur 补除以 $\alpha^j X$。由合同下惯性不变和极小极大原理得到式 \eqref{eq:sand}。}
+\end{proof}
+
+\bi{For comparison, put $u=V/\alpha$ and use the spin Hamiltonian $H_1(\Delta)$ of \cite[Eq.~(4)]{AB} on the $j$-up-spin sector with $\Delta=u/2$. Expanding $\sigma_i^z=2n_i-1$ gives}
+{为与已有结果比较，令 $u=V/\alpha$，取文献 \cite[式~(4)]{AB} 的自旋哈密顿量 $H_1(\Delta)$ 在 $j$ 个向上自旋扇区的限制，$\Delta=u/2$。展开 $\sigma_i^z=2n_i-1$ 得}
+\[
+ u C_j-D_j=-H_1(\Delta)+(\Delta(4j-n)/2-2j)I.
+\]
+\bi{At $u=2$, $D_j-2C_j$ is exactly the graph Laplacian of allowed moves, since each doubly flanked hole forbids two moves. Thus the constant vector has zero energy at first order. The two bounds in \eqref{eq:sand} put this direction on opposite sides of zero.}
+{在 $u=2$ 时，$D_j-2C_j$ 恰为合法移动图的拉普拉斯算子，因为每个两侧均被占据的空点禁止两次移动。因此常向量的一阶能量为零。式 \eqref{eq:sand} 两个比较算子在这个方向上的二次型异号。}
+
+\bi{Since $D_j$ is positive definite and the rank of $C_j$ is $O_j(n^{j-1})$, the order bound follows. If $Y>1/3$, then $V<2\alpha$, and \eqref{eq:poin} makes the upper comparator strictly negative for small $X$. This proves the exact count in this case.}
+{由于 $D_j$ 正定且 $C_j$ 的秩为 $O_j(n^{j-1})$，即得数量级。若 $Y>1/3$，则 $V<2\alpha$，由式 \eqref{eq:poin} 知上比较矩阵在小 $X$ 时严格负定。此时的精确计数得证。}

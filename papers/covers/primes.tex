@@ -1,0 +1,32 @@
+\section{\bi{Interpolation between primes}{在不同素数之间插值}}
+\begin{proof}[\bi{Proof of Theorem~\ref{th:main}}{定理 \ref{th:main} 的证明}]
+\bi{A uniformly random linear form on $\F_p^d$, including zero, vanishes on an $s$-dimensional subspace with probability $p^{-s}$. By Lemma~\ref{le:lift} the multiplier of $\A_p$ on any term with reduced winding rank $s$ is}
+{在 $\F_p^d$ 的全部线性形式中等概率抽一个，包括零形式。它在 $s$ 维子空间上恒为零的概率是 $p^{-s}$。由引理 \ref{le:lift}，$\A_p$ 对约化绕行秩为 $s$ 的项赋予乘数}
+\[
+ \frac{p^{1-s}-1}{p-1}=
+ \begin{cases}
+ 1&s=0,\\
+ -\sum_{j=1}^{s-1}p^{-j}&s\ge1.
+ \end{cases}
+\]
+\bi{For $n<D$, Lemma~\ref{le:minor} ensures the same rank at every prime in \eqref{eq:mix}, namely the rational rank. For $s>0$ the multiplier is a polynomial in $1/p$ of degree at most $d-1$ with zero constant. The $\lambda_i$ evaluate that polynomial at zero by Lagrange interpolation, while preserving the rank-zero contribution. This proves coefficient recovery. With rectangular periods one may use the same argument replacing $m$ at rank $s$ by the geometric mean of the $s$ shortest periods.}
+{当 $n<D$ 时，由引理 \ref{le:minor}，式 \eqref{eq:mix} 中各素数下的秩都等于有理秩。若 $s>0$，乘数是关于 $1/p$ 的至多 $d-1$ 次多项式，常数项为零。按 Lagrange 插值，权重 $\lambda_i$ 给出该多项式在零点的值，同时保留零秩项。系数恢复得证。对矩形周期，只需把秩 $s$ 对应的 $m$ 换成最短的 $s$ 个周期的几何平均。}
+
+\bi{Take the $d$ largest primes at most $P$. For fixed $d$, $q/P\to1$ by the prime number theorem. The minimum defining $D$ is eventually attained at $s=d$. To bound a single input, let $\ell$ be the shortest nonzero $\ell^1$ length in $L$. The first discrepancy occurs at exactly $m\ell$. Indeed a nonzero winding needs a simple cycle of at least that length. At equality every label lies on a shortest winding cycle, along which any repeated location would contradict minimality. A chord splits it into two shorter cycles, one necessarily winding. Hence only simple cycles contribute and all weights are positive. A shortest displacement supplies at least one such cycle.}
+{取不超过 $P$ 的最大 $d$ 个素数。固定 $d$ 时由素数定理有 $q/P\to1$。定义 $D$ 的极小值最终在 $s=d$ 处达到。考察单个输入，令 $\ell$ 为 $L$ 中非零向量的最小 $\ell^1$ 长度。首个误差恰出现在 $m\ell$ 阶。因为非零绕行必有至少这样长的简单圈，等号时所有标号都在最短绕行圈上，若有位置重合则与最短性矛盾。一条弦会将它分为两个更短的圈，其中至少一个绕行。因此仅有简单圈贡献，所有权都正。最短位移至少给出一个这样的圈。}
+
+\bi{In this argument simplicity is required on the cover. Several vertices may project to the same base site. For general periods put $D_L=\min_{0\ne z\in L}\sum_i m_i|z_i|$. For each shortest displacement the steps in each coordinate have fixed sign. Counting words from one root, then dividing by $2D_L$ for rooting and orientation, gives}
+{上述简单性要求针对覆盖图。多个顶点可以投影到同一基底格点。对一般周期令 $D_L=\min_{0\ne z\in L}\sum_i m_i|z_i|$。达到最短位移时各方向的步都有固定符号。从一个根计步序，再除以根与朝向的重数 $2D_L$，得}
+\begin{equation}\label{eq:short}
+ [a^{D_L}](P_L-P_0)=\frac{1}{2D_L}
+ \sum_{\substack{z\in L\\\sum_i m_i|z_i|=D_L}}
+ \frac{D_L!}{\prod_i(m_i|z_i|)!}\prod_i u_i^{m_i|z_i|}.
+\end{equation}
+\bi{The open $\ell^1$ ball of radius $D_L/2$ in $\R^d$ projects injectively modulo $ML$, since any difference has length less than $D_L$. Its volume, found by summing the $2^d$ simplices in the orthants, is at most the covolume. Hence $D_L^d/d!\le(\prod_i m_i)[\Z^d:L]$. For equal periods this gives the stated bound. In the seven-sheet example $\ell^2\le14$ gives $\ell\le3$.}
+{在 $\R^d$ 中，半径 $D_L/2$ 的 $\ell^1$ 开球模 $ML$ 投影为单射，因为球内两点之差的长度小于 $D_L$。其体积是各卦限中 $2^d$ 个单形的体积之和，至多等于格的余体积。因此 $D_L^d/d!\le(\prod_i m_i)[\Z^d:L]$。等周期时即得所述上界。七层算例中 $\ell^2\le14$ 给出 $\ell\le3$。}
+\end{proof}
+
+\begin{remark}
+\bi{For a prescribed margin $\eta>0$, choose $d$ disjoint subintervals of $[(1-\eta)P,P]$ with gaps proportional to $P$ (take $0<\eta<1$). Selecting one prime from each keeps $\sum_i|\lambda_i|$ bounded in $P$ at the cost of a factor at least $(1-\eta)^{1/d}$ in the asymptotic guarantee. This avoids ill-conditioning from nearby primes.}
+{给定 $0<\eta<1$，在 $[(1-\eta)P,P]$ 选 $d$ 个间距与 $P$ 成正比的互不相交子区间，各区间长度也与 $P$ 成正比。在每段选择一个素数，$\sum_i|\lambda_i|$ 就对 $P$ 有界，渐近保证阶数至少保留 $(1-\eta)^{1/d}$ 的比例。这样可避免素数太近引起的数值不稳定。}
+\end{remark}

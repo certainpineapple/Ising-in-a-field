@@ -1,62 +1,255 @@
-# Citing the manuscripts
+# Sources and scope · 文献与结论范围
 
-Use the title of the manuscript, the language, and the exact revision consulted. To make a permanent link, open the PDF on GitHub and use the commit identifier in place of the branch name. Each paper has a bibliography, with source entries in [references.bib](paper/references.bib).
+The notes below identify a few inputs and the question addressed in each paper. The links use local bibliography keys. The [full index](catalogue/references.tsv) locates 244 entries across 24 papers, including repeated sources, at their definitions and uses in the TeX files. B07 also cites an unpublished project note. For precise hypotheses and proof dependencies see the manuscripts.
 
-## Origins of the pressure series
+下列短注列出各篇的主要文献和讨论范围，链接名沿用各篇的引文键。[完整索引](catalogue/references.tsv)给出 24 篇中 244 条书目及正文引用的源码位置，同一文献在不同论文中分别计数。B07 含一条未发表的项目笔记。完整假设和证明所依赖的结果见各篇正文。
 
-[Bessis, Drouffe and Moussa (1976)](https://doi.org/10.1088/0305-4470/9/12/015) studied the expansion of the magnetization in $x=1-\tanh^2h$ and tabulated its coefficients. [Moussa (1983, pp. 315–316)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) related $M/\tanh h$ to moments of the Lee-Yang zeros. [Equation (43)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=9) also gives the isotropic divisibility factor for regular lattices of even coordination. In our notation this factor is $(1-y)^n$ with $y=e^{-4K}$.
+## Two points of attribution · 两处文献说明
 
-Integration with respect to the field gives the pressure series. The coefficient comparisons in paper 05, finite-moment quadrature in paper 10 and graph limits in paper 40 use this earlier representation.
+**A01 and A06.** For the [1976 paper by Bessis, Drouffe and Moussa](https://doi.org/10.1088/0305-4470/9/12/015), the historical account follows [Moussa (1983), pp. 315–316 and Ref. 7](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8). We did not consult the full 1976 text. The divisibility statement for even coordination is [equation (43) on p. 316](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=9).
 
-## Related work
+关于 1976 年强场矩展开的历史归属，本文依据 Moussa 1983 年原刊第 315–316 页和参考文献 7，未直接查阅 1976 年论文全文。偶配位数时的整除性见第 316 页式（43）。
 
-- [A two-matrix variational formula for the Ising pressure and the error at finite dimension](output/pdf/matrices-en.pdf) uses the corner transfer framework of [Baxter](https://doi.org/10.1016/0378-4371(81)90203-X). [Okunishi, Hieida and Akutsu](https://arxiv.org/abs/cond-mat/9810239) studied the spectral scale. We compare the optimized pressure error with the discarded spectral mass. The weighted cut argument was motivated by [Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex).
-- [The first Lee–Yang zero on a square torus near criticality](output/pdf/edge-en.pdf) uses the mass comparison and block estimate of [Borgnia, Chung and Shapiro](https://arxiv.org/abs/2609.25348v1) and the spin moment limit of [Palmer and Tracy](https://www.math.ucdavis.edu/~tracy/selectedPapers/1980s/CV18.pdf). [Douglas and Mghirbi](https://doi.org/10.5281/zenodo.25213678) treat the real-background strip. [Zhang and Cui](https://github.com/DelicateNorman/pc-90110/blob/61ae587be64d9b4979a72c506d858be47df405fb/proof.md) derive the limiting normalized edge and bounds on high moments using a window in the plane. Our argument compares periodic pressures and estimates the first zero of the torus.
-- [Positive mixtures of Ising chains for the square-lattice equation of state](output/pdf/chains-en.pdf) considers the kernels, inversion and atom in [Jha, Section V](https://arxiv.org/pdf/2504.18744v2#page=6). The question here is positivity over temperature intervals. The obstruction uses the imaginary-field formula given in [Matveev and Shrock](https://arxiv.org/abs/hep-lat/9412105).
-- [Algebraic independence of the mixed derivatives of the square-lattice Ising pressure](output/pdf/mixed-en.pdf) uses the near-square coefficient band from [Luo and Tian](https://arxiv.org/abs/2611.08033). For a related linearization method in three dimensions see [Li, Li, Qi and Sun](https://arxiv.org/abs/2612.02396). The variables here are a common square-lattice coupling and an independently varying field.
-- [Strong-field coefficients](output/pdf/positive-en.pdf) uses the replica argument of [Camia, Jiang and Newman](https://arxiv.org/abs/2611.09151) at a different expansion point. For the comparisons in [Watanabe, Section 12](https://arxiv.org/pdf/2612.02542#page=135), the ratio result covers towers of double covers. The rooted inequality has an additional restriction.
-- [Paths and finite-size effects](output/pdf/paths-en.pdf) uses the [random-current crossing identity](https://arxiv.org/abs/1801.04960), [planar strong mixing](https://doi.org/10.4171/AIHPD/195) and [Ott’s directional asymptotic](https://arxiv.org/abs/1810.06869). The finite-volume estimates compare whole boundaries and cylinder corrections.
-- [Stable expansions and sparse cuts](output/pdf/blocks-en.pdf) compares the finite-lattice method with the [series calculations of Chan](https://arxiv.org/abs/1107.1677). The restricted lower bound uses the planar spectral functionals and error estimates in [Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex).
-- [Interpolation and moments](output/pdf/axial-en.pdf) uses [Lee–Yang stability](https://doi.org/10.1103/PhysRev.87.410), [Schur interpolation](https://doi.org/10.1515/crll.1917.147.205), and the chain discriminant of [Matveev and Shrock](https://arxiv.org/pdf/0711.4639#page=3). For low-temperature zero densities see [Biskup et al.](https://arxiv.org/pdf/math-ph/0312041#page=11).
-- [Dilution and coupled layers](output/pdf/sampling-en.pdf) uses [critical spin correlations](https://arxiv.org/abs/1202.2838), the [FK circuit estimate](https://arxiv.org/pdf/0912.4253#page=24) and the [weak-field magnetization amplitude](https://arxiv.org/pdf/1709.00582#page=4). For bounded domains see [Junnila, Saksman and Webb](https://arxiv.org/abs/1806.02118). The soliton formula is a separate hypothesis.
-- [Matching roots and spectral moments](output/pdf/spectral-en.pdf) compares the [weak-coupling matching limit](https://arxiv.org/pdf/2612.02542#page=100), [thermodynamic zero limit](https://arxiv.org/abs/2210.03602), and [matching measure](https://arxiv.org/abs/1405.6740). [Butera and Pernici, Table I](https://arxiv.org/pdf/1206.0872#page=4) provides a check of the first 24 dimer coefficients.
-- [Plus boundaries and uniform approximation](output/pdf/uniform-en.pdf) The [real-field surface transition](https://www.cts.cuni.cz/~kotecky/publ/KM.pdf) fixes the sign and units in the complex limit. [Critical magnetization](https://arxiv.org/abs/1709.00582) and [analyticity](https://arxiv.org/abs/1905.12928) enter different temperature regimes.
-- [Zero-field reconstruction](output/pdf/reconstruction-en.pdf) We use the [planar determinant identity](https://arxiv.org/abs/1709.06052) for zero-field sources and [contour methods](https://arxiv.org/abs/math-ph/0312041) for the complex temperature disk. The contour proof for real edge weight is shared with the chain paper.
-- [Corner spectra and temperature expansions](output/pdf/endpoints-en.pdf) [Sharpness on the plane](https://arxiv.org/abs/1502.03050), [FK comparison](https://arxiv.org/abs/1111.0144) and [correlation bounds with fields](https://arxiv.org/abs/2107.09243) supply the real estimates. The extension to covers uses a single branch face.
-- [Directional series](output/pdf/directional-en.pdf) The large-area calculation uses the weighted-polygon estimate of [Prellberg and Owczarek](https://arxiv.org/abs/cond-mat/9809156) and the absolute cluster bound in [Luo and Tian](https://arxiv.org/abs/2611.08033). The coefficient identities, including the multiple-return correction, have finite proofs.
-- [Two directional denominators](output/pdf/poles-en.pdf) The transfer inversion is related to [Jaekel and Maillard](https://www.lptmc.jussieu.fr/files/maillard/Inverse_jav16i9p1975.pdf). The loop expansion follows [Chertkov and Chernyak](https://arxiv.org/abs/cond-mat/0601487) and [Watanabe and Fukumizu](https://arxiv.org/abs/0808.1155). The auxiliary particle calculation uses the XXZ product state of [Fischbacher and Stolz](https://arxiv.org/abs/1309.1858).
-- [Field responses](output/pdf/responses-en.pdf) The susceptibility comparison uses [Orrick et al.](https://arxiv.org/abs/cond-mat/0103074) and [Guttmann et al.](https://arxiv.org/abs/1607.04168). Related arguments with cyclotomic poles appear in [Li et al.](https://arxiv.org/abs/2612.02396). The physical expansion is checked against [Butera and Comi](https://arxiv.org/abs/hep-lat/0204007). The joint result requires independent couplings.
-- [Corner equations and boundary probabilities](output/pdf/corners-en.pdf) uses [Baxter’s corner method](https://doi.org/10.1016/0378-4371(81)90203-X) and compares with [Chan’s series algorithms](https://arxiv.org/abs/1107.1677). For the boundary method see [Gamarnik and Katz](https://arxiv.org/abs/0807.1551) and the discussion of Kaluza sequences in [Duchamps, Pitman and Tang](https://arxiv.org/abs/1707.07776). The finite FKG and GHS arguments are included. The appendix shares the transfer estimates with the two-matrix paper.
-- [Diagonal strips and endpoint data](output/pdf/diagonal-en.pdf) uses finite-lattice expansions as in [Enting](https://doi.org/10.1071/PH780515) and [Arisue and Tabata](https://arxiv.org/abs/cond-mat/9704148). The covering lower bound is a case of [Ruozzi’s inequality](https://arxiv.org/abs/1202.6035). The manuscript derives the upper bound from exterior powers in the activity disk. See also [Khrapov](https://www.mathnet.ru/eng/tmf5181) on strong-field transfer spectra.
-- [Algebraic layers of cylinder pressures](output/pdf/layers-en.pdf) The stationary basis uses [Wick polynomials](https://arxiv.org/abs/1503.05851). For ordinary magnetic and temperature expansions see [Meissner et al.](https://doi.org/10.1007/s10955-023-03161-z). The coefficients here belong to a generating function of period differences.
-- [Square of periods and magnetic polynomials](output/pdf/window-en.pdf) The magnetic variable and table follow [Meissner et al., version 1](https://arxiv.org/abs/2303.12453v1). The independent-set check uses the relation studied by [Butera and Pernici](https://arxiv.org/abs/1510.06172) and can be compared with [Chan’s low-density series](https://sites.google.com/site/yaoban/research-1).
-- [Winding cancellation](output/pdf/windings-en.pdf) [Bhanot et al.](https://arxiv.org/abs/hep-lat/9303002) combine helical periods. [Watanabe](https://arxiv.org/abs/2612.02542) treats cover comparisons and [van Engelenburg, Heeney and Lis](https://arxiv.org/abs/2609.01362) prove association results. Here common labels organize the five specific terms, the count of the first defect and comparisons between different seams.
-- [Purity and correlation lengths](output/pdf/purity-en.pdf) The [squaring lemma](https://github.com/openai/math/blob/main/preprints/The-periodic-spin-one-Haldane-gap-September-24-2026/build/bootstrap.tex) and [Grover’s extensions](https://arxiv.org/abs/2611.07400) motivate the iteration. [Ott](https://arxiv.org/abs/1810.06869) supplies the directional norm. The input bound uses two binary labels on the same random subspace. The rate proof controls one whole component at a time.
-- [Three-point functions and winding rates](output/pdf/branches-en.pdf) [Ott and Velenik](https://arxiv.org/abs/1905.06207) discuss decay of higher cumulants. We use [Ott’s two-point norm](https://arxiv.org/abs/1810.06869) and the common four-copy expansion in the purity paper. The statements fix positive coupling and positive field. They concern exponential rates without a power-law prefactor.
-- [Bessel scaling and three spins](output/pdf/bessel-en.pdf) [Bhanot et al.](https://arxiv.org/abs/hep-lat/9303002) cancel loops. [Dousse and Féray](https://www.numdam.org/item/AIHPD_2019__6_4_533_0.pdf) bound cumulants by tree length. Joyce (1990) treats zeros of one-dimensional high-field coefficient polynomials. Here the field grows with separation and the zeros belong to differences of observables.
-- [Analyticity and the first transfer band](output/pdf/renewal-en.pdf) [Ott](https://arxiv.org/abs/1810.06869) supplies the positive-field cone theorem. Compare [Campanino, Ioffe and Velenik](https://arxiv.org/abs/math/0304349) on mass shells, [D’Alimonte and Gassmann](https://arxiv.org/abs/2610.23843) on FK and Potts correlation lengths, and [Grinza and Rago](https://arxiv.org/abs/cond-mat/0210046) on finite-temperature corrections. The proof keeps the lattice spacing fixed.
-- [Double currents and the magnetic error](output/pdf/magnetic-en.pdf) [Hansen, Jiang and Klausen](https://arxiv.org/abs/2506.10765) give the coloring coupling. [Ott](https://arxiv.org/abs/1905.12928) gives the mixing input. The proof uses the error rates and joint analyticity in the three-point and lowest-band manuscripts.
-- [Transfer levels and tilted cylinders](output/pdf/bands-en.pdf) uses [weak mixing](https://arxiv.org/abs/1905.12928) and [planar two-point asymptotics](https://arxiv.org/abs/1810.06869). See [Khrapov](https://doi.org/10.1007/BF01018259) for strong fields and [Bhanot et al.](https://arxiv.org/abs/hep-lat/9303002) for recursive series on helical lattices.
-- [Diagonal half steps and plus strips](output/pdf/halfstep-en.pdf) uses the [two-dimensional square mixing theorem](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=93-154), [planar cone points](https://arxiv.org/abs/1810.06869) and the [row estimates](output/pdf/bands-en.pdf).
-- [Adjacent-pair dispersion](output/pdf/dispersion-en.pdf) takes [Khrapov’s one-particle theorem](https://doi.org/10.1007/BF01018259) as background. The strong-field argument uses the [all-orders cylinder cancellation](output/pdf/bands-en.pdf).
-- [Torus moments and cylinder series](output/pdf/filters-en.pdf) uses [the spectral window expansion](output/pdf/bands-en.pdf) and [the edge phase](output/pdf/halfstep-en.pdf). Compare [Lasserre’s moment bounds](https://arxiv.org/abs/1011.0138) and [Chebyshev reconstruction](https://arxiv.org/abs/2001.11779).
-- [Weighted minors and short strips](output/pdf/profiles-en.pdf) compares prefix selection with [Massei’s ratio rule](https://arxiv.org/abs/2007.04858) and uses the [transfer window counts](output/pdf/bands-en.pdf).
-- [Quadratic pressure bounds](output/pdf/quadratic-en.pdf) [Simon](https://arxiv.org/abs/0806.1528) reviews the Christoffel variational principle. Here a comparison with the first tensor power controls the alternating terms generated by a log trace.
-- [A moving threshold in cylinder pressure](output/pdf/threshold-en.pdf) [Khrapov](https://doi.org/10.1007/BF01018259) studies the strong-field transfer spectrum. Here a moving zero and branch point govern the second term in a sum of cylinder pressures and its Fourier coefficients.
-- [Hankel estimates and threshold equations](output/pdf/hankel-en.pdf) [Shanks](https://doi.org/10.1002/sapm19553411) introduces the extrapolation used on cylinder windows. [Borghi and Weniger](https://arxiv.org/abs/1405.2474) study the related factorial series approach. The signed jump near the moving branch point controls the error here.
-- [Block comparison and complex bonds](output/pdf/screen-en.pdf) The proof uses the real-field inequality of [Ding, Song and Sun](https://arxiv.org/abs/2107.09243), the replica deletion of [Camia, Jiang and Newman](https://arxiv.org/abs/2611.09151) and the multiscale estimates in [Feng](https://arxiv.org/abs/2610.32860). The transition from internal increasing events to bounded functions of the full boundary partition is proved in Section 13.
-- [Magnetic cutoff of the specific heat](output/pdf/heat-en.pdf) [Mangazeev et al.](https://arxiv.org/abs/1002.4234) give the scaling prediction. The subtraction uses [critical mixed correlations](https://arxiv.org/abs/2103.10263), [torus correlations](https://arxiv.org/abs/2104.01084) and [Salas](https://arxiv.org/abs/cond-mat/0009054).
-- [Thermal responses and crossover pressure](output/pdf/crossover-en.pdf) Use the integrated two-phase zero-field moments in [Palmer and Tracy](https://www.math.ucdavis.edu/~tracy/selectedPapers/1980s/CV18.pdf) and compare [Park](https://arxiv.org/abs/2211.13468). The scaling conventions are related to [Mangazeev et al.](https://arxiv.org/abs/1002.4234).
-- [A zero-free disk at the magnetic scale](output/pdf/disk-en.pdf) Compare [Ott](https://arxiv.org/abs/1905.12928) on local analyticity, [Junnila, Saksman and Webb](https://arxiv.org/abs/1806.02118) on nearest-neighbour moments, and [Fonseca and Zamolodchikov](https://arxiv.org/abs/hep-th/0112167) on the scaling expansion.
-- [Fisher zeros and periodic errors](output/pdf/fisher-en.pdf) For zero-field densities see [Lu and Wu](https://arxiv.org/abs/cond-mat/0001409). [Matveev and Shrock, Section 4.1](https://arxiv.org/pdf/cond-mat/9507120#page=12) discuss arc endpoints. The explicit all-temperature estimate uses Lee–Yang and a connected expansion, related to [Liu, Sinclair and Srivastava, Section 3.4](https://arxiv.org/abs/1704.06493).
-- [Local expansions and positive-temperature order](output/pdf/carpets-en.pdf) extends the [finite-graph coefficient comparison](output/pdf/positive-en.pdf) and [quadrature](output/pdf/spectral-en.pdf). The cubic normalization and the threshold in Proposition 3.2 follow [Li, Li, Qi and Sun](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf), in particular Eq. (1.9) and Theorem 8.1 for the threshold. For the contour and isoperimetric inputs see [Vezzani](https://arxiv.org/abs/cond-mat/0212497) and [Hartarsky, Severo and Teixeira](https://arxiv.org/abs/2609.07768). The periodic upper bound uses [Cimasoni and Duminil-Copin](https://arxiv.org/abs/1209.0951). [Ben Alì Zinati, Gori and Codello](https://arxiv.org/abs/2512.20295) give numerical periodic temperatures and an extrapolation.
+**A02.** [Luo and Tian, p. 16 and Ref. 49](https://arxiv.org/pdf/2611.08033v1#page=16) announce a treatment of the remaining higher-dimensional fugacities. A02 follows that outline and explains the role of equations (34) and (47) of their [earlier paper](https://arxiv.org/abs/2610.20569v1). It also uses the linearization step in [Li, Li, Qi and Sun, §2.4 and Lemma 3.7](https://arxiv.org/abs/2612.02396) and discusses Theorems 6.6 and 6.8 of their [field manuscript](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf).
 
-## 引用说明
+Luo 与 Tian 在第 16 页和参考文献 49 预告了对高维剩余逸度的处理。A02 沿用该思路，标明与其前文式（34）、（47）的关系，并注明 Li、Li、Qi 和 Sun 第 2.4 节及引理 3.7 中的线性化步骤和外场稿定理 6.6、6.8 的适用范围。
 
-[Bessis、Drouffe 和 Moussa（1976）](https://doi.org/10.1088/0305-4470/9/12/015) 已研究磁化在 $x=1-\tanh^2h$ 中的展开并列出系数。[Moussa（1983，第 315–316 页）](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=8) 将 $M/\tanh h$ 表为 Lee-Yang 零点矩的生成函数。其[式 (43)](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=9) 还给出偶配位规则晶格各向同性情形的整除因子，用本文记号为 $(1-y)^n$，其中 $y=e^{-4K}$。
+## A01
 
-将磁化对外场积分即可得到压强级数。第 05 篇的系数逐项比较、第 10 篇的有限矩求积和第 40 篇的图极限均以这一已有表示为基础。
+[Bracketing the transition from one coefficient](output/pdf/interval-en.pdf) · [由单个系数多项式估计临界点](output/pdf/interval-zh.pdf) · [TeX](papers/interval/main.tex)
 
-引用时请注明论文题名、所读语种及对应的 Git 提交版本。各篇正文分别说明所用定理和本文论证的区别，完整书目见各篇文末。复用计算结果时请同时注明所用的[脚本](scripts)和[数据](data)。
+Earlier work gives the high-field moments and a one-sided estimate. A01 uses the order-N temperature polynomial to bracket the critical coupling in dimensions three and higher. Its explicit constants limit numerical precision at small N.
 
-[任意维晶格与分形地毯](output/pdf/carpets-zh.pdf)沿用本系列的有限图逐项比较和求积公式。命题 3.2 的阈值取自 Li、Li、Qi 与 Sun 的式 (1.9) 和定理 8.1。正文分别说明了固定规则与变尺度外框、周期图温度与无限地毯温度的区别。复用临界温度区间时请同时注明[两端的计算证书](data/carpets)和[复算入口](scripts/check_carpets.py)。
+已有工作给出强场矩和单侧估计。A01 用第 N 阶的温度多项式给出三维及以上临界耦合的双侧区间，四维含对数修正。显式常数较大，低阶结果不足以确定三维临界点的精确小数。
+
+[BDM](https://doi.org/10.1088/0305-4470/9/12/015) · [Mou](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf) · [Li](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf) · [LMX](https://arxiv.org/abs/2612.27027v1) · [Huang](https://hexagonmath.org/2612.01421v1)
+
+## A02
+
+[Mixed derivatives and differential transcendence](output/pdf/algebra-en.pdf) · [混合偏导与微分超越性](output/pdf/algebra-zh.pdf) · [TeX](papers/algebra/main.tex)
+
+The fixed-field argument follows the higher-dimensional approach announced by Luo and Tian. Li, Li, Qi and Sun treat differential transcendence in the field at a transcendental thermal weight. A02 also studies mixed derivatives and the common coupling scale at fixed nonzero dimensionless field in three dimensions, with positive rational coupling ratios. It makes no priority claim for the approach or overlapping results.
+
+固定场部分沿用 Luo 与 Tian 预告的高维思路。Li、Li、Qi 和 Sun 已研究热权重为超越数时关于外场的微分超越性。A02 还讨论混合偏导，以及三维中固定非零无量纲外场、各方向耦合比为正有理数时对公共耦合尺度的微分超越性。对这一路线和可能重合的结论均不主张优先权。
+
+[LT1](https://arxiv.org/abs/2610.20569v1) · [LT2](https://arxiv.org/abs/2611.08033v1) · [LT2 (2)](https://arxiv.org/pdf/2611.08033v1#page=16) · [Li0](https://arxiv.org/abs/2612.02396) · [LiH](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf) · [Mixed](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/mixed-en.pdf) · [Tu](https://arxiv.org/abs/2611.37518)
+
+## A03
+
+[Winding rank and cyclic covers](output/pdf/covers-en.pdf) · [绕行秩与多素数覆盖](output/pdf/covers-zh.pdf) · [TeX](papers/covers/main.tex)
+
+Starting from the helical lattice method of Bhanot and collaborators, A03 combines cyclic covers by winding rank. The comparison bounds the number of sheets per cover. Total running time is a separate question.
+
+沿用 Bhanot 等的螺旋格消圈方法，按绕行秩组合多张循环覆盖。比较限制每张覆盖的层数，总计算成本仍需另行分析。
+
+[BCL](https://arxiv.org/pdf/hep-lat/9206020) · [BCH](https://arxiv.org/pdf/hep-lat/9303002) · [BCH (2)](https://doi.org/10.1103/PhysRevE.49.2445) · [Ler](https://arxiv.org/pdf/math/0401001) · [Bacher](https://arxiv.org/pdf/1102.2708)
+
+## A04
+
+[Rooted coefficients on rings of split graphs](output/pdf/rings-en.pdf) · [拆点环接后的逐点系数](output/pdf/rings-zh.pdf) · [TeX](papers/rings/main.tex)
+
+Watanabe gives the ring construction, trace and first zero. A04 compares individual sites and coefficient orders under changes in ring length. Strictness requires a connecting path through the split graph.
+
+环接构造、迹和首零见 Watanabe。A04 对不同环长逐点逐阶作比较，严格性要求拆点后的图有贯通路径。一般覆盖问题仍然开放。
+
+[Wat](https://arxiv.org/pdf/2612.02542v1) · [old](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/replicas.tex) · [old (2)](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/covers.tex) · [Corr](https://arxiv.org/pdf/2611.09151)
+
+## A05
+
+[Finite information in positive chain mixtures](output/pdf/chain-width-en.pdf) · [正链混合中的有限信息](output/pdf/chain-width-zh.pdf) · [TeX](papers/chain-width/main.tex)
+
+A05 uses Jha’s chain representation and results on moment spaces to compare magnetization and pressure uncertainties. Bounds depend on assumptions on the reference measure. Extremizers need not describe lattice models.
+
+利用 Jha 的链表示和矩空间理论，比较有限信息下磁化与压强的不确定度。界依赖参考测度的条件，极值测度未必对应真实晶格。
+
+[Jha](https://arxiv.org/abs/2504.18744) · [DS](https://arxiv.org/abs/1306.4872) · [axial](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/axial/moments.tex) · [chains](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/chains)
+
+## A06
+
+[Can the coefficients obey an algebraic recurrence?](output/pdf/recurrence-en.pdf) · [割边数与代数递推](output/pdf/recurrence-zh.pdf) · [TeX](papers/recurrence/main.tex)
+
+A06 asks about algebraic recurrences in the coefficient index. A moving-pole argument gives obstructions for symbolic or fixed transcendental bond weights, including Cartesian products of infinite transitive graphs under the stated hypotheses. Specialization to algebraic weights remains open.
+
+研究系数阶数上的代数递推。移动极点论证适用于符号键权或固定超越键权，涵盖满足文中条件的无限传递图的笛卡尔积。指定代数键权的情形仍待解决。
+
+[BDM](https://doi.org/10.1088/0305-4470/9/12/015) · [Mou](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf) · [LiField](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf) · [BLPS](https://rdlyons.pages.iu.edu/pdf/invar.pdf) · [HJL](https://arxiv.org/abs/math/0008191) · [Cad](https://doi.org/10.1007/s00224-021-10046-9) · [Bez](https://doi.org/10.1016/S0012-365X%2899%2900013-8) · [AB](https://www.math.uni-bielefeld.de/ahlswede/homepage/public/99.pdf)
+
+## B07
+
+[Isoperimetry and the onset of percolation](output/pdf/profiles-en.pdf) · [等周下界能否保证渗流？](output/pdf/profiles-zh.pdf) · [TeX](papers/profiles/main.tex)
+
+The summability criterion is due to earlier work, including Hartarsky, Severo and Teixeira. B07 constructs induced lattice subgraphs for the converse question under a monotonicity condition and a strict power bound on the profile. The endpoint power is outside the construction.
+
+可和性充分条件沿用 Hartarsky、Severo 和 Teixeira 等的结果。B07 在固定维格点诱导子图上构造反向例，要求给定下界非减且增长幂严格低于格点等周幂。端点情形仍未解决。
+
+[add](https://static1.squarespace.com/static/61b5e1b9ddf3e57d12157290/t/6a1869ce7b81f477514138d8/1779984846718/addbeterwak%2Bpdf.pdf) · [hst](https://arxiv.org/abs/2609.07768v1) · [dss](https://arxiv.org/abs/2107.09243) · [hag](https://doi.org/10.1239/aap/1013540021) · [carpets](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets) · [notes (unpublished)](papers/profiles/main.tex#L265)
+
+## B08
+
+[Critical correlations on carpets of growth exponent one](output/pdf/critical-en.pdf) · [增长指数一的临界地毯](output/pdf/critical-zh.pdf) · [TeX](papers/critical/main.tex)
+
+Earlier work treats ordering on wedges and carpets. B08 gives examples of different critical decay laws at the same volume growth exponent one. The statements for all pairs, typical roots and averages have different hypotheses.
+
+楔形与地毯图上的正温有序已有先例。B08 构造体积增长指数同为一、临界衰减规律不同的最近邻模型。全点对、典型根和空间平均的结论各有适用条件。
+
+[base](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets) · [vez](https://arxiv.org/abs/cond-mat/0212497) · [hut](https://arxiv.org/abs/2007.15625)
+
+## B09
+
+[The magnetization jump on variable frames](output/pdf/jump-en.pdf) · [变倍率外框上的磁化跳跃](output/pdf/jump-zh.pdf) · [TeX](papers/jump/main.tex)
+
+The inverse-square chain has a long history, including the critical equality in Bhattacharya’s preprint. B09 examines a long-range interaction on variable frames under a specified divergence condition. Magnetization here is the right field derivative of pressure.
+
+反平方整链已有跳跃不等式，Bhattacharya 的预印本已给出临界等式。B09 研究变倍率外框上按体积尺度定义的长程作用，要求指定级数发散。磁化按压强在零场的右导数定义。
+
+[ACCN](https://doi.org/10.1007/BF01022985) · [IN](https://uva.theopenscholar.com/files/john-imbrie/files/intermediatephase.pdf) · [DGT](https://arxiv.org/pdf/2011.04642v2) · [Wang](https://arxiv.org/pdf/2611.41391v1) · [Bhat](https://arxiv.org/pdf/2610.36131v1) · [frames](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/carpets-en.pdf)
+
+## B10
+
+[Weighted cuts and uniform order](output/pdf/cohesion-en.pdf) · [加权割与一致有序](output/pdf/cohesion-zh.pdf) · [TeX](papers/cohesion/main.tex)
+
+B10 weights a cut by connectivity on either side. With a uniform lower bound on cut capacity the resulting criterion concerns a positive lower bound over all roots, a stronger requirement than ordering at a selected point.
+
+借助已有割集和等周判据，按割两侧的连通概率赋权。在割容量有统一下界时，考察所有根都具有共同正下界的有序性。指定点有序的要求较弱。
+
+[EST](https://doi.org/10.1017/fmp.2025.10011) · [EST (2)](https://arxiv.org/abs/2412.04539v2) · [HST](https://arxiv.org/abs/2609.07768v1) · [JLS](https://arxiv.org/abs/2610.26419v1)
+
+## B11
+
+[Ordering near the boundary of hyperbolic balls](output/pdf/balls-en.pdf) · [双曲球边缘的相变](output/pdf/balls-zh.pdf) · [TeX](papers/balls/main.tex)
+
+B11 relates the free and wired random-cluster thresholds near the boundary of regular hyperbolic balls to the uniqueness threshold on the full tiling. The cluster weight is two and the root stays a bounded depth from the boundary.
+
+从 Benjamini 的图极限问题出发，比较正则双曲球边缘的自由和接线随机簇阈值与完整镶嵌的唯一性阈值。限定簇权为二，根到边界的距离有界。
+
+[Ben](https://arxiv.org/abs/1707.08544) · [HJL](https://arxiv.org/abs/math/0008191) · [Hut](https://arxiv.org/abs/2007.15625)
+
+## C12
+
+[The total response beyond a graph distance](output/pdf/agler-en.pdf) · [有外场时远点的总响应](output/pdf/agler-zh.pdf) · [TeX](papers/agler/main.tex)
+
+Lebowitz and Penrose give a pairwise estimate. C12 studies the sum of distant responses using a multivariable positive kernel. A layer-by-layer improvement holds for maximum degree at most four. Optimality with a fixed coupling bound remains open.
+
+Lebowitz 和 Penrose 已给出单对关联估计。C12 用多变量正核控制远点响应之和，最大度不超过四时可逐层改善。耦合有固定上界时的最优指数仍待研究。
+
+[lp](https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/55__Alayltic_clustering.pdf) · [fr](https://arxiv.org/abs/1512.05707) · [kn](https://arxiv.org/abs/1008.4560)
+
+## C13
+
+[The shortest network for spin cumulants](output/pdf/trees-en.pdf) · [最短网络和三点关联](output/pdf/trees-zh.pdf) · [TeX](papers/trees/main.tex)
+
+C13 measures a connecting network with the directional two-point norm studied by Ott. In a positive field this yields a proposed exponential upper bound for each fixed cumulant order and equality of rates at order three. Higher orders can exhibit cancellations.
+
+沿用树形衰减方法，以 Ott 研究的两点方向范数度量网络。正场下给出各固定阶累积量的指数上界，三阶可取等。更高阶可能发生抵消。
+
+[DIS](https://doi.org/10.1007/BF01646352) · [AF](https://doi.org/10.1007/BF01011304) · [FFS](https://webspace.science.uu.nl/~ferna107/papers/root.pdf) · [Ott](https://arxiv.org/abs/1810.06869) · [B23](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/branches-en.pdf)
+
+## C14
+
+[Field derivatives of the directional mass](output/pdf/slopes-en.pdf) · [质量的场导数随方向如何改变？](output/pdf/slopes-zh.pdf) · [TeX](papers/slopes/main.tex)
+
+For a square lattice at fixed positive coupling, C14 examines the field derivative of the directional inverse correlation length. Its angular expansion and minimum use lattice one-norm normalization and a strong positive field.
+
+在固定正耦合的方格上研究逆关联长度的场导数。方向按格点一范数归一，角度展开和极小值的结论适用于强正场。
+
+[Khr](https://www.mathnet.ru/eng/tmf5181) · [Ott](https://arxiv.org/abs/1810.06869v2) · [AK](https://doi.org/10.1103/PhysRevLett.39.1011) · [LW](https://arxiv.org/abs/1212.0478) · [Paths](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/paths) · [Renewal](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/renewal)
+
+## C15
+
+[Transfer spectra at integer mass thresholds](output/pdf/layer-edge-en.pdf) · [整数质量阈值的转移谱](output/pdf/layer-edge-zh.pdf) · [TeX](papers/layer-edge/main.tex)
+
+C15 draws on earlier low-band analysis and the constrained XXZ model. It counts states at fixed integer multiples of the axial mass as circumference and field grow together. Weakly bound pairs affect some thresholds.
+
+借鉴已有的低能带分析和受限 XXZ 模型，在周长与外场同时增大时，计算固定整数倍轴向质量阈值内的态数。部分阈值需要计入弱束缚对。
+
+[Kh](https://doi.org/10.1007/BF01018259) · [Bands](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/bands) · [Disp](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/dispersion) · [AB](https://arxiv.org/abs/cond-mat/9904042) · [XXZ](https://arxiv.org/abs/1309.1858) · [Kato](https://www.math.caltech.edu/SimonPapers/R62.pdf)
+
+## C16
+
+[Competing windings on sheared tori](output/pdf/shear-en.pdf) · [剪切环面上的双向交叉](output/pdf/shear-zh.pdf) · [TeX](papers/shear/main.tex)
+
+C16 uses helical cancellation to study competing windings on a sheared torus. The field grows with size. The complex zeros concern a signed combination of pressures.
+
+沿用螺旋格消圈方法，在外场随尺寸增大时比较剪切环面的两种绕行。复零点的对象是带符号的压强组合。
+
+[BC](https://arxiv.org/abs/hep-lat/9303002) · [DF](https://arxiv.org/abs/1610.05082) · [HH](https://arxiv.org/abs/1803.10155) · [Bessel](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/bessel)
+
+## D17
+
+[From the field edge to Fisher zeros](output/pdf/edge-en.pdf) · [从磁场边缘到复温度零点](output/pdf/edge-zh.pdf) · [TeX](papers/edge/main.tex)
+
+D17 uses results on the high-temperature Lee–Yang edge to bound the distance to Fisher zeros at small real field. It gives density estimates in specified regions and leaves the full limiting curve open.
+
+由实高温 Lee–Yang 边缘的已有结果，给出小实场下到 Fisher 零点的距离上界及指定区域内的密度估计。完整极限曲线仍待确定。
+
+[BCS](https://arxiv.org/abs/2609.25348v1) · [ZC](https://github.com/DelicateNorman/pc-90110/blob/61ae587be64d9b4979a72c506d858be47df405fb/proof.md) · [FZ](https://arxiv.org/abs/hep-th/0112167) · [IPZ](https://doi.org/10.1016/0550-3213%2883%2990499-6)
+
+## D18
+
+[Zeros at the Wulff transition](output/pdf/droplet-en.pdf) · [Wulff 过渡处的零点](output/pdf/droplet-zh.pdf) · [TeX](papers/droplet/main.tex)
+
+Real-field peak estimates of Kotecký and Medveď already imply a qualitative fixed-index limit. D18 locates zeros over a growing range and separates distance to the real axis from distance to the origin under plus boundary conditions below the critical temperature.
+
+Kotecký 和 Medveď 的实场峰估计已能推出固定序号的定性极限。D18 在低于临界温度的正边界模型中定位随尺寸增长的一段零点，并区分到实轴和到原点的距离。
+
+[KM](https://www.cts.cuni.cz/~kotecky/publ/KM.pdf) · [BB](https://arxiv.org/abs/math-ph/0304007) · [Lee](https://arxiv.org/abs/cond-mat/9411040) · [IS](https://www.wias-berlin.de/preprint/355/wias_preprints_355.pdf#page=13)
+
+## D19
+
+[Fractal samples of critical planar spins](output/pdf/sampling-en.pdf) · [在分形上取样临界自旋](output/pdf/sampling-zh.pdf) · [TeX](papers/sampling/main.tex)
+
+D19 samples spins on a fractal set in the full critical square lattice. All lattice bonds remain in place. It studies cumulant thresholds and the first zero. At dimension 1/8 the first-zero estimates still differ by a square root of a logarithm.
+
+在完整临界方格上按分形测度取样，保留全部晶格相互作用。D19 研究各阶累积量的维数分界和首零。在维数 1/8 处，首零的上下界仍相差一个对数平方根因子。
+
+[Dub](https://arxiv.org/pdf/1112.4399) · [New](https://doi.org/10.1007/BF01608542) · [BCSpair](https://arxiv.org/pdf/2609.25348v1) · [CJNErr](https://arxiv.org/pdf/2611.09151v1) · [JKNmod](https://arxiv.org/abs/0807.4739)
+
+## E20
+
+[Exact ranks of reflected spin windows](output/pdf/grid-en.pdf) · [镜像窗口的精确秩](output/pdf/grid-zh.pdf) · [TeX](papers/grid/main.tex)
+
+E20 uses boundary Pfaffians and nonintersecting paths to determine reflection ranks for specified windows with free boundaries, zero field and reflection symmetry. Quantitative lower bounds need space around the windows.
+
+利用同面 Pfaffian 和不交路径，确定自由边界、零场和反射对称条件下指定窗口的镜像矩阵秩。量化下界还要求窗口周围有足够空间。
+
+[GBK](https://www.lorentz.leidenuniv.nl/IL-publications/dissertations/sources/Boel_1978.pdf#page=21) · [Lis](https://arxiv.org/abs/1606.06068) · [Xia](https://arxiv.org/abs/1511.01230) · [Chen](https://arxiv.org/abs/1511.00778)
+
+## E21
+
+[Spin combinations near a free boundary](output/pdf/layer-spectrum-en.pdf) · [自由边界附近的层组合](output/pdf/layer-spectrum-zh.pdf) · [TeX](papers/layer-spectrum/main.tex)
+
+Building on Bariev’s boundary correlations and work on Hankel spectra, E21 studies powers and amplitudes after cancellation between layers. The number of layers and the coefficients of the combination stay fixed.
+
+从 Bariev 的边界关联和已有 Hankel 谱理论出发，研究层间抵消后的衰减幂和振幅。层数与线性组合系数都须固定。
+
+[Bar](https://www.mathnet.ru/eng/tmf2370) · [Wu](https://doi.org/10.1103/PhysRev.149.380) · [CHM](https://arxiv.org/abs/1904.09168v4) · [Fedele](https://arxiv.org/abs/1903.11572)
+
+## E22
+
+[Approximating a critical correlation by chains](output/pdf/power-rank-en.pdf) · [逼近临界关联需要多少条链？](output/pdf/power-rank-zh.pdf) · [TeX](papers/power-rank/main.tex)
+
+E22 uses Wu’s product formula and earlier exponential-sum approximation results to study the leading constant in the best entrywise relative error at rank q. Both log(M/q) and q/log(M/q) must tend to infinity.
+
+利用 Wu 的乘积公式和已有指数和逼近方法，研究秩 q 下最佳逐项相对误差的主常数。要求 log(M/q) 与 q/log(M/q) 同时趋于无穷。
+
+[Mou](https://arxiv.org/abs/1909.06911) · [Koy](https://arxiv.org/abs/2301.08931) · [Wu](https://doi.org/10.1103/PhysRev.149.380) · [CHM](https://arxiv.org/abs/1904.09168v4)
+
+## E23
+
+[Two-matrix error at criticality](output/pdf/critical-matrix-en.pdf) · [临界压强的双矩阵误差](output/pdf/critical-matrix-zh.pdf) · [TeX](papers/critical-matrix/main.tex)
+
+E23 gives two power bounds for a particular ratio of operator norms in the critical variational problem. Their exponents differ. The estimates leave the predicted finite-entanglement exponent open.
+
+对临界变分问题中特定的算子范数商给出两侧幂律界。两端指数仍有差距，有限纠缠标度预言的指数尚未确定。
+
+[base](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/matrices) · [poll](https://arxiv.org/abs/0812.2903) · [tnr](https://arxiv.org/abs/1412.0732) · [fc](https://arxiv.org/abs/1003.1110) · [fedele](https://arxiv.org/abs/1903.11572)
+
+## E24
+
+[Boundary runs and renewal equations](output/pdf/renewal-en.pdf) · [边界连续段与更新方程](output/pdf/renewal-zh.pdf) · [TeX](papers/renewal/main.tex)
+
+E24 starts from the pressure representation of Gamarnik and Katz. It estimates the endpoint atom and the pressure error from finite boundary runs. The input is a set of exact half-plane probabilities whose computation has its own cost.
+
+从 Gamarnik 和 Katz 的压强表示出发，估计端点原子和有限连续段带来的压强误差。输入为精确半平面段概率，计算这些概率本身另有成本。
+
+[GK](https://arxiv.org/abs/0807.1551) · [corners](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/corners) · [Ott](https://arxiv.org/abs/1810.06869) · [Kaluza](https://www.columbia.edu/~wt2319/Renewalseq.pdf) · [Leb](https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll.pub_101.pdf)

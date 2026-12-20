@@ -1,0 +1,80 @@
+\section{\bi{From moments to the distribution function}{从矩到分布函数}}
+\bi{Let $Y=Y_a(1)=\sum_j w_j\sigma_j$ over occupied cells with masses $\mu_j>0$. Write $D=\Err_a$, $\psi(t)=\E e^{\ii tY}$ and}
+{在质量 $\mu_j>0$ 的占用格子上写 $Y=Y_a(1)=\sum_j w_j\sigma_j$。记 $D=\Err_a$，$\psi(t)=\E e^{\ii tY}$，并令}
+\[
+ w_j=a^{-p/2}\mu_j/\sqrt{V_a},\qquad
+ A_a=\frac{a^{s-p}}{V_a},\qquad
+ \psi_0(t)=e^{-t^2/2}(1-Dt^4/24).
+\]
+\bi{There are $O(a^{-s})$ cells by a packing at distance $a$ and each has mass at most $Ca^s$. Cauchy--Schwarz and the maximum bound give}
+{用间距 $a$ 的点集作堆积可知占用格子数为 $O(a^{-s})$，每格质量至多为 $Ca^s$。由 Cauchy--Schwarz 及最大值界有}
+\[
+ \sum_j w_j^2\asymp A_a,\quad
+ \max_j w_j\asymp a^{s/2}\sqrt{A_a}\asymp B_s(a),\quad
+ A_a\asymp
+ \begin{cases}1&s<p,\\1/\Lp&s=p.\end{cases}
+\]
+
+\begin{lemma}\label{le:cf}
+\bi{With $T_a=\pi/(2\max_j w_j)$ one has}
+{令 $T_a=\pi/(2\max_j w_j)$，则}
+\[
+ \int_0^{T_a}|\psi(t)-\psi_0(t)|(1+1/t)\dd t=O(D^{3/2}),\qquad
+ \int_0^{T_a}|\psi(t)|(1+t)\dd t=O(1).
+\]
+\end{lemma}
+\begin{proof}
+\bi{By the Lee--Yang property for nonnegative linear combinations and Newman's product \cite[Theorem 1 and Proposition 2]{New},}
+{由非负线性组合的 Lee--Yang 性质与 Newman 的乘积表示 \cite[定理 1 与命题 2]{New}，}
+\[
+ \psi(t)=e^{-bt^2}\prod_k(1-\lambda_k t^2),\quad
+ b,\lambda_k\ge0,\qquad b+\sum_k\lambda_k=\tfrac12,\qquad
+ \sum_k\lambda_k^2=D/12.
+\]
+\bi{For a fixed mesh the variable is bounded. Free-volume approximation gives locally uniform convergence of the entire transforms, so Hurwitz gives the zero condition in the limit. The identities follow by comparison at zero. For $t\le D^{-1/4}$ expand the logarithm, using $\max\lambda_k\le\sqrt{D/12}$. Then}
+{固定网格时变量有界。自由边界有限体积逼近给出整函数变换在紧集上一致收敛，由 Hurwitz 定理将零点条件传到极限。比较零点附近的系数得到恒等式。对 $t\le D^{-1/4}$，用 $\max\lambda_k\le\sqrt{D/12}$ 展开对数。于是}
+\[
+ 0\le -\log\psi(t)-t^2/2-Dt^4/24\le C D^{3/2}t^6 .
+\]
+\bi{It follows that $|\psi-\psi_0|\le C e^{-t^2/2}(D^{3/2}t^6+D^2t^8)$ on this interval. The range of Gaussian decay is longer. From $(1-x)^2\le\exp(-2x+x^2)$,}
+{从而在此区间 $|\psi-\psi_0|\le C e^{-t^2/2}(D^{3/2}t^6+D^2t^8)$。高斯衰减还能延伸到更远。由 $(1-x)^2\le\exp(-2x+x^2)$ 得}
+\begin{equation}\label{eq:long}
+ |\psi(t)|\le \exp(-t^2/2+Dt^4/24)\le e^{-t^2/4}
+ \qquad (|t|\le\sqrt{6/D}).
+\end{equation}
+
+\bi{Of the two lattice parity classes choose the one carrying at least half the squared weight. Given its complement its spins are independent, with both probabilities bounded below by $(1+e^{8K_c})^{-1}$. A single factor has squared modulus $1-4q(1-q)\sin^2(tw_j)$ where $q$ is its conditional plus probability. Therefore}
+{在格点的两个奇偶类中，选取至少占平方权重一半的一类。给定其余自旋后，这类自旋相互独立，两种符号的条件概率都至少为 $(1+e^{8K_c})^{-1}$。单个因子的模平方为 $1-4q(1-q)\sin^2(tw_j)$，其中 $q$ 是条件正号概率。故}
+\begin{equation}\label{eq:parity}
+ |\psi(t)|\le\exp(-c A_a t^2)\qquad(|t|\le T_a).
+\end{equation}
+\bi{Above $\sqrt{6/D}$ the integrals of this bound with either weight are $O((1+A_a^{-1})\exp(-c'A_a/D))$. For $s<p$ this is smaller than any power of $D$. At $s=p$, $A_a/D\asymp\Lp$ so the same holds. This last comparison uses the longer range in \eqref{eq:long}. The Gaussian polynomial has negligible tails as well.}
+{在 $\sqrt{6/D}$ 以上，以上两种权重的积分均为 $O((1+A_a^{-1})\exp(-c'A_a/D))$。当 $s<p$ 时它比 $D$ 的任意正幂都小。当 $s=p$ 时，$A_a/D\asymp\Lp$，结论仍然成立。这最后一步用到了式 \eqref{eq:long} 延长的控制区间。高斯乘多项式的尾部也可忽略。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of \eqref{eq:ed}}{式 \eqref{eq:ed} 的证明}]
+\bi{The signed function $G=\Phi+DH_3\phi/24$ has bounded derivative with Fourier transform $\psi_0$. We recall the smoothing step. Convolve $F_a-G$ with the probability density $T_a k(T_a x)$, where $k$ is a normalized fourth power of $\sin(x/4)/(x/4)$. Its Fourier transform is supported in $[-1,1]$ before rescaling. Fourier inversion bounds the smoothed supremum by $C\int_0^{T_a}|\psi-\psi_0|\dd t/t$. To recover the original supremum $E$, choose $L$ with $\int_{-L}^L k\ge3/4$. Near a positive maximum evaluate the convolution $L/T_a$ to its right. By monotonicity of $F_a$ the central part averages values at least $E-o(1)-2L\|G'\|_\infty/T_a$ and the rest at least $-E$. At a negative extremum shift left and change sign. Taking the approximation to the supremum arbitrarily close proves $E\le C(D^{3/2}+1/T_a)$.}
+{带符号的分布函数 $G=\Phi+DH_3\phi/24$ 有有界导数，导数的 Fourier 变换为 $\psi_0$。说明平滑步骤。取 $\sin(x/4)/(x/4)$ 的四次方并归一化为概率密度 $k$，缩放前其 Fourier 变换支撑于 $[-1,1]$。将 $F_a-G$ 与 $T_a k(T_a x)$ 卷积。由 Fourier 反演，平滑后的一致范数至多为 $C\int_0^{T_a}|\psi-\psi_0|\dd t/t$。为恢复原一致范数 $E$，选取 $L$ 使 $\int_{-L}^L k\ge3/4$。若正值逼近上确界，在该点向右移 $L/T_a$ 后计算卷积。由 $F_a$ 单调，中心部分的被积函数至少为 $E-o(1)-2L\|G'\|_\infty/T_a$，其余部分至少为 $-E$。负极值时向左移并变号。让上确界逼近误差任意小，得到 $E\le C(D^{3/2}+1/T_a)$。}
+\end{proof}
+
+\begin{corollary}\label{cor:jump}
+\bi{Suppose all $n$ occupied cells have the same mass, hence the same weight $w$. Set $\Lambda=-nw+2w\Z$ and let $z$ be the largest member of $\Lambda$ not exceeding $x$. Uniformly,}
+{设 $n$ 个占用格子的质量相等，从而权重都等于 $w$。令 $\Lambda=-nw+2w\Z$，取 $z$ 为 $\Lambda$ 中不超过 $x$ 的最大元素。一致地有}
+\begin{align*}
+ \Prob(Y=z)/(2w)&=G'(z)+O(D^{3/2}),\\
+ F_a(x)&=G(x)+(z+w-x)\phi(x)+O(D^{3/2}+w^2).
+\end{align*}
+\end{corollary}
+\begin{proof}
+\bi{Fourier inversion on one period $[-T_a,T_a]$ gives the first statement by Lemma~\ref{le:cf}. Add an independent uniform variable on $[-w,w]$. At $z+w$ its new distribution function equals $F_a(x)$. Its transform is $\psi(t)\sin(wt)/(wt)$. Up to $T_a$ the extra factor costs at most $Cw^2\int_0^{T_a} t|\psi(t)|\dd t$ in the integrated inversion bound. For $t=k\pi/w+u$ with $|u|\le T_a$ and $k\ge1$, $|\psi(t)|=|\psi(u)|$ and}
+{由引理 \ref{le:cf} 在一个周期 $[-T_a,T_a]$ 上作 Fourier 反演即得第一式。加一个独立的 $[-w,w]$ 上均匀变量。在 $z+w$ 处新分布函数等于 $F_a(x)$。其变换为 $\psi(t)\sin(wt)/(wt)$。直到 $T_a$ 为止，附加因子在积分反演界中的代价至多为 $Cw^2\int_0^{T_a} t|\psi(t)|\dd t$。对 $t=k\pi/w+u$，其中 $|u|\le T_a$ 且 $k\ge1$，有 $|\psi(t)|=|\psi(u)|$ 及}
+\[
+ \int_{-T_a}^{T_a}|\psi(u)|\frac{|\sin(wt)|}{w t^2}\dd u
+ \le Cw^2 k^{-2}\int_{-T_a}^{T_a}|u\psi(u)|\dd u .
+\]
+\bi{Summing gives absolute integrability of the difference of the transforms divided by $t$, with total norm $O(D^{3/2}+w^2)$. Invert at $z+w$ and expand $G$ at $x$, absorbing $wD$ into $w^2+D^2$.}
+{求和可知变换之差除以 $t$ 后绝对可积，总范数为 $O(D^{3/2}+w^2)$。在 $z+w$ 处反演并在 $x$ 处展开 $G$，将 $wD$ 吸收到 $w^2+D^2$ 中。}
+\end{proof}
+
+\bi{To realize the last assertion of Theorem~\ref{th:rates}, take a large integer base $M$. At each level choose $b_l$ equal to one of two neighboring integers bracketing $M^s$ in such proportions that $\prod_{l\le n} b_l\asymp M^{ns}$. Round down the cumulative number of larger choices using linear interpolation of the two logarithms. In case of equality use a constant sequence. At level $l$ use $b_l$ roughly equally spaced integer digits in $[0,(M-1)/4]$, independently with uniform probabilities. The law of $\sum_{l\ge1}d_l M^{-l}$ on the horizontal axis is regular. Indeed a prefix of length $n$ has diameter at most $M^{-n}/4$, mass comparable to $M^{-ns}$ and starting point on $M^{-n}\Z$. For $M^{-n}\le r<M^{1-n}$ a ball meets at most $2M+2$ such pieces and contains its own. At mesh $M^{-n}$ each prefix occupies one cell. Thus $w\asymp a^{s/2}$ and the central jump has size asymptotic to $2w\phi(0)$. The distance to any continuous function is at least half this jump. This completes the proof.}
+{为实现定理 \ref{th:rates} 的最后一项，选大整数进制 $M$。每级的 $b_l$ 取夹住 $M^s$ 的两个相邻整数之一，按两者对数作线性插值，将累计取大数的次数向下取整，使 $\prod_{l\le n} b_l\asymp M^{ns}$。恰相等时用常值序列。第 $l$ 级从 $[0,(M-1)/4]$ 内 $b_l$ 个近似等距的整数中独立均匀取数字 $d_l$。水平轴上 $\sum_{l\ge1}d_l M^{-l}$ 的分布正则。事实上长度 $n$ 的前缀块直径至多为 $M^{-n}/4$，质量与 $M^{-ns}$ 同阶，起点在 $M^{-n}\Z$ 上。$M^{-n}\le r<M^{1-n}$ 时球至多碰到 $2M+2$ 个这样的块，且包含自身所在块。网格取 $M^{-n}$ 时每个前缀占一个格子。故 $w\asymp a^{s/2}$，中央跳跃大小渐近为 $2w\phi(0)$。与任何连续函数的距离至少是该跳跃的一半。至此证毕。}

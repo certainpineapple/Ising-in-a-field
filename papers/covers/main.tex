@@ -1,0 +1,37 @@
+\newcommand{\shortTitle}{\bi{Winding ranks and finite Ising covers}{Ising 有限覆盖的绕行秩}}
+\input{preamble}
+\title{\bi{Recovering bulk Ising coefficients from finite covers\\by interpolating winding ranks}
+{用绕行秩插值从有限覆盖\\恢复 Ising 体相系数}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Avol}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\GB}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{p}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Consider a $d$-dimensional nearest-neighbor Ising ferromagnet on a torus of side $m$. Following the winding cancellations of Bhanot and collaborators, we combine pressure data from cyclic covers of prime degree to recover bulk high-field coefficients. Combining $d$ different primes cancels every nonzero winding rank until an integer minor loses rank under reduction. If at most $P$ sheets are allowed per cover, the guaranteed order is asymptotic to $dm P^{1/d}$ at fixed $d,m$. Any single translation cover under the same constraint has its first error by order $m(d!P)^{1/d}$. The combination uses many covers. At one prime we determine the unique weights that remove the first several ranks separately and compute the leading error for unequal periods and couplings. A bound at every real nonzero field follows from the circle theorem.}
+{考虑 $d$ 维、边长为 $m$ 的环面上的最近邻铁磁 Ising 模型。沿用 Bhanot 等人消去绕行贡献的想法，我们组合素数重循环覆盖的压强数据来恢复体相强场系数。组合 $d$ 个不同素数，可以同时消去所有非零绕行秩，直至某个整子式在模素数约化时使秩降低。若每张覆盖至多有 $P$ 层，在固定 $d,m$ 下，保证恢复的阶数渐近为 $dm P^{1/d}$。相同层数限制下，任何单张平移覆盖的首个误差至晚出现在 $m(d!P)^{1/d}$ 阶。该组合需用多张覆盖。在单一素数下，我们确定逐一消去前若干绕行秩的唯一权重，并在各方向周期和耦合不同时算出首项偏差。由圆定理还可得全部非零实场的误差界。}
+\end{abstract}
+\tableofcontents
+\input{model}
+\input{lift}
+\input{primes}
+\input{single}
+\input{checks}
+
+\bi{The rank-one test in two dimensions comes from the earlier manuscript \cite{old}.}
+{二维的秩一检验沿用早期文稿 \cite{old}。}
+
+\input{contributions}
+\input{sources}
+\end{document}

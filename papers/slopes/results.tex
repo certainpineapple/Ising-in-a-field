@@ -1,0 +1,83 @@
+\section{\bi{The angular profile}{场导数的方向分布}}
+
+\bi{On $\Z^2$ take spins $\sigma_i=\pm1$ with weight proportional to}
+{在 $\Z^2$ 上取自旋 $\sigma_i=\pm1$，权重正比于}
+\[
+ \exp\left\{K\sum_{\langle i,j\rangle}\sigma_i\sigma_j+H\sum_i\sigma_i\right\},
+ \qquad K,H>0 .
+\]
+\bi{Each unoriented nearest-neighbor bond occurs once. For the infinite-volume covariance $G(j)=\Cov(\sigma_0,\sigma_j)$ write}
+{每条无向最近邻键只计一次。记无限体积协方差为 $G(j)=\Cov(\sigma_0,\sigma_j)$，令}
+\[
+ \xi(v)=-\lim_{n\to\infty}n^{-1}\log G(\lfloor nv\rfloor),\qquad
+ v\in\R^2\setminus\{0\}.
+\]
+\bi{By Ott \cite[Theorem 1.2]{Ott}, $\xi$ extends to a norm and $G(j)\le e^{-\xi(j)}$. Ott uses nearest points. By covariance supermultiplicativity \cite[Lemma 3.1, (8)]{Ott}, a bounded endpoint displacement changes $\log G$ by $O(1)$, so coordinatewise floors give the same norm. We take the derivative in $H$ at fixed $K$ and fixed $v$. Since the fewest bonds on a path between two lattice points is their $\ell^1$ distance, we normalize by $\|v\|_1$. By the lattice symmetries and homogeneity we need only the directions}
+{由 Ott \cite[定理 1.2]{Ott}，$\xi$ 延拓为范数且 $G(j)\le e^{-\xi(j)}$。Ott 取最近点。由协方差超乘性 \cite[引理 3.1 式 (8)]{Ott}，终点作有界移动只使 $\log G$ 改变 $O(1)$，逐坐标向下取整所得范数相同。对 $H$ 求导时固定 $K$ 和 $v$。由于两格点间最短路的键数是其 $\ell^1$ 距离，我们按 $\|v\|_1$ 归一化。由格点对称性与齐次性只需研究方向}
+\[
+ v_p=(1-p,p),\qquad 0\le p\le\tfrac12.
+\]
+\bi{Use the variables}
+{取变量}
+\[
+ X=e^{-2H},\quad Y=e^{-4K},\quad \alpha=Y(1-Y),\quad
+ c=2Y(1-2Y),\quad d=(1-Y)^2.
+\]
+\bi{All strong-field assertions hold uniformly for $Y$ in an arbitrary fixed compact subinterval of $(0,1)$, with $0<X<X_0$ for a sufficiently small $X_0$ depending on that interval. In particular we make no uniform claim at zero or infinite coupling.}
+{下列强场结论对 $(0,1)$ 的任意固定紧子区间内的 $Y$ 一致成立，要求 $0<X<X_0$，其中足够小的 $X_0$ 依赖于该区间。特别地，在耦合趋于零或无穷时未给出一致结论。}
+
+\begin{theorem}\label{thm:shape}
+\bi{For all $0\le p\le1/2$ define the scaled excess over the limiting slope by}
+{对 $0\le p\le1/2$，将场导数超过极限值的部分按如下方式缩放}
+\[
+ S(p)=\frac{\tfrac12\partial_H\xi(v_p)-1}{X}.
+\]
+\bi{The derivative exists and the following expansion is uniform, including directions that vary with the field,}
+{该导数存在，且下式一致成立，允许方向随外场改变，}
+\begin{equation}\label{eq:S}
+ S(p)= c+d\,p(1-p)+\frac{\sqrt{p^2+4\alpha^2 X^2}-p}{X}+O(X).
+\end{equation}
+\bi{There is exactly one interior minimum $p_{\sm}$. The function is strictly decreasing up to $p_{\sm}$ and strictly increasing from $p_{\sm}$ to $1/2$. Moreover}
+{存在唯一内点极小值点 $p_{\sm}$。函数到 $p_{\sm}$ 为止严格递减，从 $p_{\sm}$ 到 $1/2$ 严格递增。并且}
+\begin{align}
+ p_{\sm}&=\sqrt2\,Y\sqrt X+O(X),\label{eq:pmin}\\
+ S(p_{\sm})&=c+2\sqrt{2d}\,\alpha\sqrt X+O(X).\label{eq:smin}
+\end{align}
+\end{theorem}
+
+\bi{Along the axis the correction in \eqref{eq:S} tends to $c+2\alpha$. In every fixed direction off the axis it tends to $c+d\,p(1-p)$. These limits do not match as $p\downarrow0$. For $p$ of order $X$ the square root is essential. For $X\ll p\ll1$ it contributes a decaying term of order $X/p$, whose competition with $dp$ puts the minimum on the larger scale $\sqrt X$. We prove strict monotonicity using an exact parametrization, since differentiating the $O(X)$ bound in \eqref{eq:S} would not suffice.}
+{沿格轴，式 \eqref{eq:S} 的主项趋于 $c+2\alpha$。在离轴的任意固定方向，主项趋于 $c+d\,p(1-p)$。当 $p\downarrow0$ 时两种极限不衔接。$p$ 与 $X$ 同阶时须保留根式。在 $X\ll p\ll1$ 时根式项按 $X/p$ 的量级衰减，与 $dp$ 竞争使极小值点落在更大的尺度 $\sqrt X$ 上。式 \eqref{eq:S} 中的 $O(X)$ 界不足以控制导数，我们用精确参数化证明严格单调性。}
+
+\begin{corollary}\label{cor:sign}
+\bi{On any such compact interval containing $1/2$ and $2/3$ in its interior, the minimum, the diagonal value and the axial value of $S$ each change sign once, from positive to negative as $Y$ increases. The respective zeros satisfy}
+{在上述任意内部含 $1/2$ 与 $2/3$ 的紧区间上，$S$ 的最小值、对角值与轴向值随 $Y$ 增大各从正变负一次。相应的零点满足}
+\begin{equation}\label{eq:thresholds}
+ Y_{\sm}=\frac12+\frac{\sqrt2}8\sqrt X+O(X),\quad
+ Y_{\sd}=\frac{3+2\sqrt6}{15}+O(X),\quad
+ Y_{\sa}=\frac23+O(X).
+\end{equation}
+\bi{The first is analytic in $\sqrt X$ near zero and the other two are analytic in $X$. In particular, the signs at $p=0,p_{\sm},1/2$ and the number of directions in the open interval $0<p<1/2$ with slope two are as follows.}
+{第一个阈值在零点附近关于 $\sqrt X$ 解析，后两个关于 $X$ 解析。特别地，$p=0,p_{\sm},1/2$ 处的符号以及开区间 $0<p<1/2$ 中场导数为二的方向数如下。}
+\[
+\begin{array}{c|ccc|c}
+ & S(0)& S(p_{\sm}) & S(1/2)&\#\{p\in(0,1/2):S(p)=0\}\\\hline
+ Y<Y_{\sm} & +&+&+&0\\
+ Y_{\sm}<Y<Y_{\sd}&+&-&+&2\\
+ Y_{\sd}<Y<Y_{\sa}&+&-&-&1\\
+ Y>Y_{\sa}&-&-&-&0
+\end{array}
+\]
+\end{corollary}
+
+\bi{For instance, at $Y=0.51$ the limiting values of $S$ at $p=0,1/50,1/2$ have signs $+,-,+$. These are three fixed directions at one coupling. This comparison concerns the rate of change of a positive mass. Even where $S$ is negative, $\partial_H\xi(v_p)$ is positive.}
+{例如 $Y=0.51$ 时，$S$ 在 $p=0,1/50,1/2$ 的极限符号依次为 $+,-,+$。这是同一耦合下的三个固定方向。这里比较的是正质量的变化率。即使 $S$ 为负，$\partial_H\xi(v_p)$ 仍为正。}
+
+\subsection*{\bi{Relation to earlier work}{与前作的关系}}
+\bi{Khrapov \cite[Theorem 2]{Khr} reported a separated one-particle sector of the strong-field transfer operator. That announcement gives the scale $X$ of the leading excitation. Comparing slopes here requires a further order and control of unbounded real tilts across directions.}
+{Khrapov \cite[定理 2]{Khr} 报告了强场转移算子中分离的单粒子子空间。该简报给出最低激发的 $X$ 量级。这里比较场导数还需多算一阶，并控制跨方向的无界实倾斜参数。}
+
+\bi{Ott \cite[Theorems 1.2--1.3]{Ott} proves directional analyticity and sharp asymptotics at fixed positive field. The companion manuscripts \cite{Paths,Renewal} study field increments and parameter dependence. In \cite{Dispersion} the axial first correction follows from the zero-momentum transfer energy, with the coefficient $c+2\alpha$. We derive it here from the plane and do not assume results from those manuscripts.}
+{Ott \cite[定理 1.2--1.3]{Ott} 证明了固定正场下的方向解析性及精确渐近。同项目稿件 \cite{Paths,Renewal} 研究了外场增量和参数依赖。稿件 \cite{Dispersion} 的零动量转移能量给出轴向首项修正，系数为 $c+2\alpha$。本文从平面系统直接推导，不依赖这些稿件的结论。}
+
+\bi{The inverse covariance is closely related to the direct correlation function of Ornstein--Zernike theory. For low-density classical fluids see Abraham and Kunz \cite{AK} and the convergent density expansion in two-connected graphs of Kuna and Tsagkarogiannis \cite[Theorem 2.9]{KT}. The vanishing of inverse covariance entries across a single separating vertex in a discrete graphical model is explicit in Loh and Wainwright \cite[discussion after Corollary 2]{LW}. We apply this fact to the support of each activity monomial. The resulting expansion is uniform even for tilts diverging with $H$. This gives both angular scales and the sign changes above.}
+{逆协方差与 Ornstein--Zernike 理论的直接关联函数紧密相关。低密度经典流体方面见 Abraham 与 Kunz \cite{AK}，以及 Kuna 与 Tsagkarogiannis \cite[定理 2.9]{KT} 以二连通图给出的收敛密度展开。离散图模型中被单个顶点分离的两点之间逆协方差矩阵元为零，这一性质已见 Loh 与 Wainwright \cite[推论 2 后的讨论]{LW}。我们将其用于每个活度单项式的支撑，所得展开在指数倾斜参数随 $H$ 发散时仍一致，由此得到上述两种角度尺度及符号变化。}

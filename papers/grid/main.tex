@@ -1,0 +1,387 @@
+\newcommand{\shortTitle}{\bi{Ranks of reflected Ising correlations}{Ising 镜像关联的秩}}
+\input{preamble}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\hs}[1]{\lVert #1\rVert_{2,\mathrm{tr}}}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\vac}{|\varnothing\rangle}
+\title{\bi{Exact ranks of reflected spin correlations\\in rectangular Ising models}{矩形 Ising 模型中镜像自旋关联的精确秩}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{How much information about a spin window survives across a reflection plane? We treat zero-field nearest-neighbour rectangular Ising models with free sides and reflection-symmetric positive couplings, allowing spatial variation. For the interior windows specified below, the single-spin mirror matrix has full rank. For the full joint law of a rectangle and its mirror, the rank is exactly the number of perimeter configurations. We bound the least eigenvalues for spins and perimeter indicators below by $\exp(-C R^2)$ in terms of the height plus twice the maximum depth, uniformly in the enclosing volume once there is room around the window. The proof opens a slit on the reflection plane and uses boundary Pfaffians and disjoint paths to control a local transfer norm. Two different triangular arguments then separate single spins and perimeter data. In contrast, a free $2L$ by $2L$ square has single-spin half-square rank $2L^2-2L+2$. We also give a sharp depth-dependent separator bound for products of spins.}
+{一个自旋窗口的信息有多少能传到反射面的另一侧？本文研究零场、自由边界、最近邻的矩形 Ising 模型，允许各处正耦合随位置变化且关于中线对称。对下文指定的内部窗口，单自旋镜像关联矩阵满秩。对于矩形和镜像的完整联合分布，秩恰为周界构型数。若周围有足够空间，单自旋和周界构型指示函数的镜像矩阵最小特征值均不小于 $\exp(-C R^2)$，其中 $R$ 为高度加上最大深度的两倍，常数不随外盒增大。证明先把反射面切开一段，用边界 Pfaffian 和不交路径控制局部转移的范数，再分别用两种三角结构分辨单自旋和周界数据。相较之下，自由 $2L\times2L$ 方格上整个半方格的单自旋秩只有 $2L^2-2L+2$。最后给出依赖深度的多自旋分隔秩锐界。}
+\end{abstract}
+
+\section{\bi{Two geometries for the same observations}{同一组测量的两种几何环境}}
+
+\bi{On a $k$ by $2L+\delta$ grid, $\delta=0,1$, give spins $\sigma_x=\pm1$ weight $\exp(\sum_{e=xy}K_e\sigma_x\sigma_y)$ on all nearest-neighbour edges. The outside is free, $0<K_e<\infty$ and $K_{\theta e}=K_e$ for reflection $\theta$ about the vertical midline. Number rows from above by $j$, left columns from the outer side by $c=1,\ldots,L$ and from the mirror by $n=L-c+1$. A central column, if present, is unobserved. For real observables on the left set}
+{在高 $k$、宽 $2L+\delta$ 的方格上取 $\delta=0,1$，自旋 $\sigma_x=\pm1$ 的权重为 $\exp(\sum_{e=xy}K_e\sigma_x\sigma_y)$，包含全部最近邻边。外侧自由，$0<K_e<\infty$，沿竖直中线反射 $\theta$ 保持耦合 $K_{\theta e}=K_e$。从上往下编号行 $j$，左半从外向内编号列 $c=1,\ldots,L$，从镜面起计深度 $n=L-c+1$。中列若存在不作观测。对左半实观测量记}
+\[
+ {\cal M}(f,g)=\E[f(\sigma)g(\theta\sigma)],\qquad
+ M_E=({\cal M}(\sigma_x,\sigma_y))_{x,y\in E},\qquad
+ J_E=( {\cal M}(\ind_{\sigma_E=u},\ind_{\sigma_E=v}))_{u,v}.
+\]
+\bi{Thus $J_E$ is a joint probability matrix. For all uniform estimates fix $0<K_-\le K_e\le K_+<\infty$. A constant $C$ may change and depends only on these bounds.}
+{所以 $J_E$ 是联合概率矩阵。一致估计中固定 $0<K_-\le K_e\le K_+<\infty$，常数 $C$ 可变且只依赖这两个界。}
+
+\begin{theorem}\label{th:inside}
+\bi{Let the observations lie in $\ell$ consecutive rows and at depths at most $N$. Put $R=\ell+2N$. Suppose that $L\ge R$ and there are at least $N$ unused rows both above and below this interval, with at least $R+N$ on one of the two sides. Then}
+{设测量落在连续 $\ell$ 行，深度至多 $N$。令 $R=\ell+2N$。假设 $L\ge R$，行区间上下各至少空出 $N$ 行，其中一侧至少空出 $R+N$ 行。则}
+\begin{equation}\label{eq:spin}
+ M_E\succeq e^{-CR^2}\ind_{\rm op}
+ \qquad\bi{\text{for every set of distinct sites in this region}}{\text{对区域内任意互异点集成立}} .
+\end{equation}
+\bi{If $Q$ is an $a$ by $b$ rectangle there, write $P$ for its perimeter sites (all sites for a single row or column). Then}
+{若 $Q$ 是该区域中高 $a$ 宽 $b$ 的矩形，$P$ 为周界格点集，单行或单列时为全部格点。则}
+\begin{equation}\label{eq:peri}
+ J_P\succeq e^{-CR^2}\ind_{\rm op},\qquad
+ \rank J_Q=2^{|P|},\qquad
+ \ker J_Q=\{f:\E[f(\sigma_Q)\mid\sigma_P]=0\}.
+\end{equation}
+\bi{Centering the indicators lowers the rank by one. These conclusions persist in the full plane in the free limit along symmetric boxes.}
+{构型指示函数居中后秩减一。沿对称盒取自由极限，在全平面仍有以上结论。}
+\end{theorem}
+
+\bi{Here $\ind_{\rm op}$ denotes the identity. In particular $|P|=2a+2b-4$ for $a,b\ge2$. Arbitrary functions lose exactly the information erased by conditional averaging over the interior. No nonzero linear combination of single spins is lost. Our room conditions are sufficient.}
+{这里 $\ind_{\rm op}$ 为恒等算符。特别地，$a,b\ge2$ 时 $|P|=2a+2b-4$。任意函数损失的信息恰好来自对内部的条件平均。单自旋的非零线性组合不会消失。所列留边条件为充分条件。}
+
+\begin{theorem}\label{th:outer}
+\bi{Let $k\ge2$ and $L\le\lceil k/2\rceil$. Write $B=\{c=1\}\cup\{j=1,k\}$ on the left. For every $E$ on the left,}
+{设 $k\ge2$ 且 $L\le\lceil k/2\rceil$。以 $B=\{c=1\}\cup\{j=1,k\}$ 表示左半的外边。对左半任意点集 $E$，}
+\[
+ \rank M_E=|E\setminus B|+\rank M_{E\cap B},
+ \qquad \rank M_{\rm left}= k+(k-2)(L-1).
+\]
+\bi{The boundary term equals the largest number of pairwise vertex-disjoint paths from $E\cap B$ to its mirror. Every single row has rank $L$.}
+{边界项等于从 $E\cap B$ 到其镜像的两两顶点不交路径最大数。每一单行的秩均为 $L$。}
+\end{theorem}
+
+\bi{For example the half of an $8$ by $8$ free grid has rank $26$. The identical $32$ sites and their mirror embedded in a sufficiently large box give rank $32$. In contrast to these fixed-grid results, Section~\ref{sec:sep} varies the graph or its couplings and asks for the largest possible rank subject to planar exposure of the observations.}
+{例如 $8\times8$ 自由方格的半边秩为 $26$。同样的 $32$ 个格点与其镜像放进足够大的盒子后秩为 $32$。第~\ref{sec:sep} 节改为允许图或耦合变化，在测量点能按指定方式暴露于同一面的约束下求最大可能秩。}
+
+\subsection{\bi{Relation to earlier results}{与前作的关系}}
+\bi{The boundary Pfaffian of Groeneveld, Boel and Kasteleyn \cite{GBK,ADTW} and Lis's two-point minors and double currents \cite{Lis} are essential. Galashin and Pylyavskyy \cite{GP} describe the entire space of planar boundary correlation matrices. On two disjoint successive boundary arcs the rank of the full probability matrix follows immediately by exterior powers (Lemma~\ref{lem:compound}). The rank identity is also the normalized Pfaffian case of Xia's matchgate reduction \cite[Theorem 4.1, proof, steps 3--7]{Xia}. After eliminating the same-side blocks, row and column operations leave a matching of size equal to the cross-block rank. Chen \cite[Theorem 4.1]{Chen} proves rank rigidity for pseudo-signatures. We include the exterior calculation to bound the inverse. Our interior sites need not share a face. We apply the boundary theorem to an auxiliary cut in a squared transfer amplitude.}
+{Groeneveld、Boel 和 Kasteleyn 的边界 Pfaffian \cite{GBK,ADTW} 以及 Lis 的两点子式和双流公式 \cite{Lis} 是关键输入。Galashin 和 Pylyavskyy \cite{GP} 刻画了平面边界关联矩阵的整个空间。若点集落在先后相接的两段边界上，由外幂可直接读出完整概率矩阵的秩（引理~\ref{lem:compound}）。这个秩等式也是 Xia 的匹配门化简 \cite[定理 4.1 证明第 3--7 步]{Xia} 对归一化 Pfaffian 的特例。消去同侧块后，行列变换留下的匹配大小就是交叉块的秩。Chen \cite[定理 4.1]{Chen} 证明了伪签名的秩刚性。本文写出外代数计算以控制逆范数。这里的内部格点不必共面。我们把边界定理用于转移振幅平方中另开的切缝。}
+
+\bi{The separator upper bound on a joint probability matrix is a standard consequence of conditional independence \cite{Sul}. Sharp rank formulas are known for tree models \cite{SFB}. In tensor networks one may maximize over unrestricted local tensors \cite{Cui}. Classical Gibbs weights also give projected entangled pair states, whose boundary-to-volume injectivity depends on the number of outgoing edges per site \cite{PEPS}. These comparisons distinguish the map studied here, which sums over the entire environment between two measured rectangles with the actual Ising weights fixed. The degree decomposition behind our proof is familiar in fermionic circuits \cite{Helsen}. We give the real transfer calculation, including the estimates needed for spatially varying couplings.}
+{联合概率矩阵的分隔上界是条件独立的标准推论 \cite{Sul}。树模型已有精确秩公式 \cite{SFB}。张量网络中可以对任意局部张量取最大秩 \cite{Cui}。经典 Gibbs 权重还能给出投影纠缠对态，其边界到体内映射的单射性取决于每点出边数 \cite{PEPS}。这里所研究的映射固定实际 Ising 权重，对两个测量矩形之间的全部环境求和。证明中的次数分解在费米线路中已有应用 \cite{Helsen}。下面给出实转移的直接计算和空间非均匀情况下所需的估计。}
+
+\bi{Earlier working notes in this project treated the outer-edge formula for equal couplings, used critical scaling for full-plane spins, and obtained the planar separator bound with a construction allowing missing edges. We reproduce the needed arguments. The slit estimate, quantitative interior statements and the complete-grid construction below require no result from those notes.}
+{本项目早期工作笔记曾讨论等耦合的外边公式，用临界标度处理全平面单自旋，并给出允许缺边构造的平面分隔界。本文重写所需论证。下文的切缝估计、内部定量结论和满格构造均不依赖这些笔记中的未证输入。}
+
+
+\section{\bi{A slit and a local norm}{切缝与局部范数}}
+
+\subsection{\bi{From boundary spins to all boundary events}{从边界自旋到全部边界事件}}
+\begin{lemma}\label{lem:compound}
+\bi{Consider a finite planar zero-field ferromagnet with free boundary and distinct sites $a_1,\ldots,a_m,b_s,\ldots,b_1$ in that order on one face. Let $H_{uv}=\Pr(\sigma_a=u,\sigma_b=v)$ and $C_{ij}=\E[\sigma_{a_i}\sigma_{b_j}]$. Then $\rank H=2^{\rank C}$. For $m=s$ and $\det C>0$,}
+{有限平面零场自由边界铁磁模型的同一面上依次取互异点 $a_1,\ldots,a_m,b_s,\ldots,b_1$。记 $H$ 为两组自旋的联合分布矩阵，记 $C_{ij}=\E[\sigma_{a_i}\sigma_{b_j}]$。则 $\rank H=2^{\rank C}$。若 $m=s$ 且 $\det C>0$，则}
+\[
+ \|H^{-1}\|_{\rm op}\le 2^{4m}m!/\det C .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Order the exterior variables as $e_1,\ldots,e_m,f_s,\ldots,f_1$. Set $\Omega_a=\sum_{i<j}\E[\sigma_{a_i}\sigma_{a_j}]e_i e_j$, and use descending indices for $\Omega_b$. By the boundary Pfaffian identity \cite[Theorem 1.1]{ADTW} the coefficient matrix of}
+{沿边界依次取外变量 $e_1,\ldots,e_m,f_s,\ldots,f_1$。记 $\Omega_a=\sum_{i<j}\E[\sigma_{a_i}\sigma_{a_j}]e_i e_j$，$\Omega_b$ 用降序下标。由边界 Pfaffian 恒等式 \cite[Theorem 1.1]{ADTW}，下式的系数矩阵}
+\[
+ \exp(\Omega_a)\exp\Big(\sum_{ij}C_{ij}e_i f_j\Big)\exp(\Omega_b)
+\]
+\bi{is the spin-moment matrix, obtained from $H$ by unnormalized Walsh transforms on both sides. The middle coefficients are $\bigoplus_r\wedge^r C$ using increasing indices for minors. Reversing the $f$ order cancels the sign from collecting the $e$'s. The side multiplications are invertible, so summing the compound ranks gives $2^{\rank C}$. For the inverse each side has entries bounded by one, since changing $\Omega$ to $-\Omega$ only changes signs of moments. By the complementary minor identity, entries in the inverse middle matrix are bounded by $m!/\det C$. The three matrix norms cost at most $2^{3m}$ times these entry bounds, and the two Walsh factors cost $2^m$.}
+{就是自旋矩矩阵，由 $H$ 两侧作未归一化 Walsh 变换得到。中间系数为 $\bigoplus_r\wedge^r C$，子式均按升序取。将 $f$ 倒序恰好抵消收集 $e$ 带来的符号。两侧乘法可逆，各外幂秩求和给出 $2^{\rank C}$。两侧逆矩阵的元素绝对值至多为一，因为 $\Omega$ 改成 $-\Omega$ 只改变矩的符号。由补余子式公式，中间逆矩阵各项绝对值不超过 $m!/\det C$。三个矩阵的算符范数合计至多再损失因子 $2^{3m}$，两次 Walsh 变换损失 $2^m$。}
+\end{proof}
+
+\begin{lemma}\label{lem:path}
+\bi{In the square case $m=s$ suppose the graph has bounded degree, the positive couplings are bounded above and away from zero, and vertex-disjoint paths join $a_i$ to $b_i$ with total length $D$. Then $\det C\ge e^{-C_0 D}$, with $C_0$ depending only on these bounds.}
+{在 $m=s$ 的情形，若图的度数有界，正耦合有统一正下界和有限上界，且存在总长度为 $D$ 的顶点不交路径分别连接 $a_i,b_i$，则 $\det C\ge e^{-C_0 D}$，常数只依赖上述界。}
+\end{lemma}
+\begin{proof}
+\bi{Write $Z_U$ for the sum of weights $\prod_e K_e^{n_e}/n_e!$ over edge currents of nonnegative integers with odd-degree set $U$. Spin expansion gives the moment $Z_U/Z_\varnothing$. By \cite[Theorem 2.3 and Lemma 5.6]{Lis}, $\det C$ is the sum of double-current weights with sources $(\{a_i,b_i:1\le i\le m\},\varnothing)$ and mutually separate pair connections in their union, divided by $Z_\varnothing^2$. Use one copy of each path edge in the first current. On all edges incident to the paths set both currents otherwise to zero. Leave two arbitrary sourceless currents on the rest. Deleting those $O(D)$ edges decreases $Z_\varnothing$ by a factor at most $\exp(O(D))$ by its uniform-spin expectation formula. The chosen path weights cost at most another such factor.}
+{令 $Z_U$ 表示非负整数边流按 $\prod_e K_e^{n_e}/n_e!$ 加权求和，要求奇度点集为 $U$。展开权重得自旋矩 $Z_U/Z_\varnothing$。据 \cite[Theorem 2.3 and Lemma 5.6]{Lis}，$\det C$ 等于源集为 $(\{a_i,b_i:1\le i\le m\},\varnothing)$ 的双流中各对相连且不同对在并流中分开的权重和除以 $Z_\varnothing^2$。第一流在每条路径边上取一份。对接触路径的边，除此以外两流均取零。其余部分允许两份任意无源流。由 $Z_\varnothing$ 的均匀自旋平均公式，删除这些 $O(D)$ 条边至多损失 $\exp(O(D))$ 因子。指定的路径权重至多再损失同阶因子。}
+\end{proof}
+
+\subsection{\bi{Transfer and reflection}{转移和反射}}
+\bi{Use the orthonormal spin basis of a column and its normalized Walsh basis $|A\rangle=2^{-k/2}(\prod_{i\in A}s_i)_s$. Set $X_i|A\rangle=|A\triangle\{i\}\rangle$ and $Z_i|A\rangle=(-1)^{\ind_{i\in A}}|A\rangle$. Thus $X_i$ multiplies by spin $s_i$. Up to scalars vertical and horizontal factors are}
+{一列上取标准正交自旋基和归一化 Walsh 基 $|A\rangle=2^{-k/2}(\prod_{i\in A}s_i)_s$。记 $X_i|A\rangle=|A\triangle\{i\}\rangle$ 和 $Z_i|A\rangle=(-1)^{\ind_{i\in A}}|A\rangle$，故 $X_i$ 是乘自旋 $s_i$。略去公共标量，竖向和横向因子分别为}
+\[
+ V_c=\exp\sum_{i<k}K^v_{ci} X_iX_{i+1},\quad
+ D_c|A\rangle=\prod_{i\in A}\tanh K^h_{ci}\,|A\rangle,
+\]
+\[
+ D_c\propto\exp\sum_i h_{ci}Z_i,\quad
+ h_{ci}=-\tfrac12\log\tanh K^h_{ci}.
+\]
+\bi{Here $D_c$ passes from column $c$ to $c+1$, by the two eigenvalues of a single bond. Use}
+{这里 $D_c$ 由单键的两个本征值给出，从第 $c$ 列推进到第 $c+1$ 列。令}
+\[
+ (D_*,W)=
+ \begin{cases}(D_L^{1/2},1),&\delta=0,\\(D_L,V_{L+1}),&\delta=1,\end{cases}
+ \quad F=D_* V_L D_{L-1}\cdots V_2 D_1 V_1,\qquad \psi=F\vac .
+\]
+\bi{For $L=1$ use $F=D_*V_1$. Insert a monomial at its columns as a product of $X$'s next to the corresponding $V$'s, extending linearly to $F_f$. Put $A_f=F_f F^{-1}$. Summation over the two halves gives}
+{当 $L=1$ 时取 $F=D_*V_1$。自旋单项式在各自列的 $V$ 旁插入相应 $X$ 的乘积，线性延拓得 $F_f$。置 $A_f=F_f F^{-1}$。两半求和得到}
+\begin{equation}\label{eq:Gram}
+ {\cal M}(f,g)=\frac{\langle A_f\psi,W A_g\psi\rangle}{\langle\psi,W\psi\rangle}.
+\end{equation}
+\bi{For a single spin this is conjugation of $X_j$ by the suffix of $F$ after column $c$, starting with $D_c$ if $c<L$, ending with $D_*$. A monomial gives the ordered product with the latest column on the left. Each vertical layer enlarges support by at most one row on either side because all its factors commute. Horizontal layers preserve row support. Thus under Theorem~\ref{th:inside} all $A_f$ are supported in $I$, the observed row interval enlarged by $N$ rows at each end. Equivalently one can calculate $A_f$ entirely on these $R$ rows, omitting all other bonds.}
+{对单个自旋，$A_f$ 是用第 $c$ 列之后的 $F$ 后段共轭 $X_j$。当 $c<L$ 时从 $D_c$ 开始，最后一步均为 $D_*$。单项式给出有序乘积，靠近镜面的列在左。每一竖向层内部因子可交换，支撑向上下至多各扩大一行。横向层不改变行支撑。因此在定理~\ref{th:inside} 下，全部 $A_f$ 支撑于行区间 $I$，即测量行向两端各扩 $N$ 行。等价地，计算 $A_f$ 时可以只保留这 $R$ 行，省去其他所有键。}
+
+\subsection{\bi{Uniform control on a finite interval}{有限区间的一致控制}}
+\begin{proposition}\label{prop:slit}
+\bi{Under the room conditions in Theorem~\ref{th:inside}, with $\hs{A}^2=2^{-k}\tr A^\top A$ the normalized Hilbert--Schmidt norm squared,}
+{在定理~\ref{th:inside} 的留边条件下，用 $\hs{A}^2=2^{-k}\tr A^\top A$ 表示归一化 Hilbert--Schmidt 范数平方，则}
+\[
+ {\cal M}(f,f)\ge e^{-CR^2}\hs{A_f}^2.
+\]
+\end{proposition}
+\begin{proof}
+\bi{Drop from $W$ all bonds meeting $I$, obtaining $W_0$ which commutes with $A_f$. There are at most $R+1$ dropped bonds, so using $W_0$ in both parts of \eqref{eq:Gram} costs a factor at most $e^{CR}$. Normalize $W_0^{1/2}\psi$ to a unit vector $\chi$. Write $\rho$ for its reduced matrix on $I$, i.e. $\rho_{uv}=\sum_w\chi(u,w)\chi(v,w)$ with $w$ off $I$. The new quotient is $\tr(A_{f,I}^\top A_{f,I}\rho)$, where $A_f=A_{f,I}\otimes 1$.}
+{在 $W$ 中删去接触 $I$ 的键，所得 $W_0$ 与 $A_f$ 交换。至多删去 $R+1$ 条键，故式 \eqref{eq:Gram} 分子分母同时换成 $W_0$ 至多损失因子 $e^{CR}$。将 $W_0^{1/2}\psi$ 归一化为单位向量 $\chi$。记其在 $I$ 上的约化矩阵为 $\rho$，即 $\rho_{uv}=\sum_w\chi(u,w)\chi(v,w)$，$w$ 跑遍 $I$ 外构型。新比值为 $\tr(A_{f,I}^\top A_{f,I}\rho)$，其中 $A_f=A_{f,I}\otimes 1$。}
+
+\bi{In the spin basis, $\rho$ divided by its entry sum is the joint law of two lists of dangling spins. Indeed the sum over $w$ identifies the terminal columns outside $I$ while inside $I$ their copies are separate and lack vertical bonds. In the bond-reflection case $D_* $ adds a spin per row with coupling $\atanh\sqrt{\tanh K^h_{Li}}$ on each half bond. These couplings also stay in a positive compact interval. The two lists lie along one slit face in opposite orders.}
+{在自旋基中，$\rho$ 除以所有元素之和，正是两列悬端自旋的联合分布。对 $w$ 求和把两半的末列在 $I$ 外粘合，而 $I$ 内的两份分开且没有竖键。在键反射情形，$D_*$ 在每行增加一个自旋，半键耦合为 $\atanh\sqrt{\tanh K^h_{Li}}$，仍落在一个正紧区间内。两列悬端在切缝形成的同一面边界上逆序排列。}
+
+\bi{Take the larger margin above and number the slit rows $1,\ldots,R$. From the left terminal on row $i$ go $i$ columns left, up to row $1-i$, across the identified seam to the symmetric column, down and back to the right terminal. These nested paths are vertex-disjoint, of total length $O(R^2)$. With a larger lower margin reverse the row numbering. Lemmas~\ref{lem:compound} and~\ref{lem:path} give inverse norm at most $e^{CR^2}$ for the joint law. The entry sum of $\rho$ is at least its trace, one. Hence $\rho\succeq e^{-CR^2}\ind_{\rm op}$, proving the assertion.}
+{设较大留边在上，将缝的行编号为 $1,\ldots,R$。从左侧第 $i$ 行悬端向左走 $i$ 列，上到第 $1-i$ 行，横穿已粘合的中线到达对称列，再向下折回右侧悬端。这些嵌套路径顶点不交，总长 $O(R^2)$。较大留边在下时反向编号。引理~\ref{lem:compound} 和~\ref{lem:path} 给出该联合分布的逆范数至多 $e^{CR^2}$。$\rho$ 的元素之和不小于其迹一，故 $\rho\succeq e^{-CR^2}\ind_{\rm op}$，得证。}
+\end{proof}
+
+
+\section{\bi{Single spins at positive depth}{不同深度的单自旋}}
+
+\subsection{\bi{Real Clifford coordinates}{实 Clifford 坐标}}
+\bi{On any consecutive chain, restarting its numbering at one, introduce in alternating order}
+{对任意连续链，从一重新编号，按交错顺序引入}
+\[
+ a_i=Z_1\cdots Z_{i-1}X_i,\quad b_i=Z_1\cdots Z_i X_i,\qquad
+ (a_1,b_1,a_2,b_2,\ldots).
+\]
+\bi{Distinct generators anticommute, $a_i^2=1$, $b_i^2=-1$, $Z_i=-a_i b_i$, $X_iX_{i+1}=-b_i a_{i+1}$. The ordered monomials are an orthonormal operator basis for the normalized trace inner product. Indeed they are signed Pauli strings, spanning since each $X_i,Z_i$ can be recovered, and their number equals the operator dimension. In particular $X_j$ is up to sign the prefix of length $q=2j-1$.}
+{不同生成元反对易，$a_i^2=1$、$b_i^2=-1$、$Z_i=-a_i b_i$、$X_iX_{i+1}=-b_i a_{i+1}$。有序单项式是归一化迹内积下的标准正交算符基。它们是带符号的 Pauli 串，可恢复所有 $X_i,Z_i$，且总数等于算符空间维数。特别地，$X_j$ 除符号外就是长度 $q=2j-1$ 的前缀。}
+
+\bi{For conjugation $U(\cdot)U^{-1}$ by successive $D,V$ layers replace both generators at $i$ by $(-1)^{i-1}$ times themselves. For inverse layers give $b_i$ an additional minus sign. In either convention the one-generator transformation is made of adjacent blocks}
+{对逐层 $D,V$ 共轭 $U(\cdot)U^{-1}$，将位置 $i$ 的两个生成元均乘 $(-1)^{i-1}$。使用逆层时再给 $b_i$ 多一个负号。两种约定下单生成元变换均由相邻块组成}
+\[
+ \begin{pmatrix}\cosh v&\sinh v\\ \sinh v&\cosh v\end{pmatrix},
+ \qquad
+ \begin{cases}
+ (2i-1,2i): v=2h_{ci} & (D_c),\\
+ (2i,2i+1): v=2K^v_{ci}&(V_c).
+ \end{cases}
+\]
+\bi{Halve $v$ for a square root. This follows by multiplying out the exponentials of the involutions $Z_i,X_iX_{i+1}$. The block determinant is one, so a doubly occupied pair stays unchanged, as does the empty pair. A single occupied label can stay or switch, with the displayed positive weights. This proves directly that the action on products of distinct generators is by exterior powers. Equivalently each coefficient is a sum of positive weights of histories of occupations, up to the common initial sign.}
+{平方根层将 $v$ 减半。这由对合算符 $Z_i,X_iX_{i+1}$ 的指数直接相乘得到。每块行列式为一，故双占或皆空均保持不变。恰有一个标号被占据时，可停留或交换，权重为所示正数。这直接证明不同生成元的乘积按外幂变换。等价地，除初始公共符号外，每一系数均是占据历史的正权和。}
+
+\subsection{\bi{Comparing histories of different lengths}{比较长度不同的占据历史}}
+\bi{Work on $I$ with forward layers. At depth $n$ there are $r_n=2n-1$ layers, alternating $D,V$ and ending with $D_*$. No endpoint truncates the following construction. Starting with prefix $q$, the only blocks that can change at step $t$ have left labels}
+{在 $I$ 上使用正向层。深度 $n$ 对应 $r_n=2n-1$ 层，按 $D,V$ 交替，最终为 $D_*$。下述构造不会碰到端点截断。从前缀 $q$ 出发，第 $t$ 步可能变化的块的左标号仅有}
+\[
+ p=q-t+1,\ q-t+3,\ \ldots,\ q+t-1 .
+\]
+\bi{This follows inductively from the filled and empty regions on either side. There is a history changing $10$ to $01$ in every indicated block. Its final set and weight are}
+{这由两侧的全满和全空区域归纳得到。在每个列出的块内都作 $10$ 到 $01$ 的变化可行，末态和权重为}
+\[
+ T_n=\{1,\ldots,q-r_n\}\cup
+ \{q-r_n+2,q-r_n+4,\ldots,q+r_n\},\qquad
+ d_n=\prod_{t,p}\sinh v_{t,p}\ge e^{-Cn^2}.
+\]
+\bi{It uniquely maximizes the sum of occupied labels, since the increase per indicated block is at most one. A shorter depth cannot reach $T_n$.}
+{这一历史唯一地使占据标号之和最大，因为每块的增量至多为一。更浅的深度无法到达 $T_n$。}
+
+\begin{lemma}\label{lem:tri}
+\bi{For $s<n$, the coefficient at $T_s$ for depth $n$ has absolute value at most $d_s\exp(Cn(n-s))$.}
+{对 $s<n$，深度 $n$ 在 $T_s$ 处的系数绝对值至多 $d_s\exp(Cn(n-s))$。}
+\end{lemma}
+\begin{proof}
+\bi{Compare each history with the maximizing history of depth $n$. Mark a wire when the occupations differ. At each indicated block, if the four marks are $u_L,u_R$ on input and $w_L,w_R$ on output, conservation of occupation says}
+{把每个历史与深度 $n$ 的最大历史比较。占据不同的连线作标记。设一个所列块的输入标记是 $u_L,u_R$，输出标记是 $w_L,w_R$，占据数守恒给出}
+\[
+ 1-u_L+u_R=w_L+1-w_R,\quad
+ u_L+w_L=u_R+w_R .
+\]
+\bi{Pair right marks to left marks within each block by a fixed rule. Moving right to left, a left output leads to the right input of the next layer one position to the left. A left input leads to the right output of the previous layer one position to the left. Thus the left block label strictly decreases, excluding cycles. There are no initial marks or marks beyond the indicated region. At the last layer $T_s$ differs from $T_n$ by $n-s$ missing right outputs and $n-s$ extra left outputs, as is seen from the sets above. Hence the marks consist of $n-s$ paths of length at most $4n$ each.}
+{在每块内按固定规则把右标记与左标记配对。从右向左行走时，左输出连向下一层左移一位的块的右输入，左输入连向上一层左移一位的块的右输出。块的左标号严格下降，无圈。初始无标记，所列区域以外也无标记。由末态集合可见，$T_s$ 相对 $T_n$ 少 $n-s$ 个右输出，多 $n-s$ 个左输出。因此标记组成 $n-s$ 条路径，每条长度至多 $4n$。}
+
+\bi{Their starting outputs are fixed, and there are at most two choices per visited block. The paths recover the history. Both the number of histories and the weight ratio to $d_n$ are at most $\exp(Cn(n-s))$, since only visited blocks change and each weight ratio is bounded. Finally, align the last $r_s$ layers of the two depths. All the maximizing blocks of depth $s$ occur there with identical parameters. The number of extra blocks is $\sum_{t\le r_n}t-\sum_{t\le r_s}t=O(n(n-s))$. This compares $d_n$ with $d_s$ and completes the proof.}
+{路径起点固定，每访问一块至多有两种选择，路径能恢复历史。只有访问过的块才改变，且每块的权比有界。因此历史数以及每个历史与 $d_n$ 的权比均至多 $\exp(Cn(n-s))$。最后对齐两个深度末尾的 $r_s$ 层。深度 $s$ 最大历史的全部活动块在其中逐一出现，参数完全相同。额外块数为 $\sum_{t\le r_n}t-\sum_{t\le r_s}t=O(n(n-s))$。这就比较了 $d_n$ 与 $d_s$。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of \eqref{eq:spin}}{式 \eqref{eq:spin} 的证明}]
+\bi{For fixed $j$ restrict the coefficient matrix of the $N$ spin operators to rows $T_s$. Removing signs and dividing row $s$ by $d_s$ gives a unit upper triangular matrix with entries at most $\exp(C(n^2-s^2))$ for $s<n$. Its inverse is a sum over increasing chains. The exponents telescope and there are at most $2^N$ chains per entry. Restoring the diagonal factors gives inverse norm at most $\exp(CN^2)$. Distinct rows $j$ have orthogonal Clifford degrees. Hence $\hs{A_f}\ge e^{-CN^2}\|u\|_2$ for $f=\sum u_x\sigma_x$, adding zero coefficients at unobserved sites. Apply Proposition~\ref{prop:slit}.}
+{固定 $j$，将 $N$ 个单自旋算符的系数矩阵限制到 $T_s$ 各行。除去符号且第 $s$ 行除以 $d_s$，得到单位上三角阵，$s<n$ 的元素至多 $\exp(C(n^2-s^2))$。逆矩阵按递增链求和，指数逐项抵消，每项至多有 $2^N$ 条链。恢复对角因子后逆范数至多 $\exp(CN^2)$。不同 $j$ 的 Clifford 次数正交。令 $f=\sum u_x\sigma_x$，未观测点补零系数，即有 $\hs{A_f}\ge e^{-CN^2}\|u\|_2$。再用命题~\ref{prop:slit}。}
+\end{proof}
+
+\section{\bi{Recovering a perimeter}{周界构型的分辨}}
+\subsection{\bi{Fields on one free end}{自由端的磁场}}
+\begin{lemma}\label{lem:end}
+\bi{Consider a chain of $h$ rows and $m+2$ consecutive columns. Keep all horizontal transfers between them and all vertical transfers of the middle $m$ columns. At one fixed free end of the chain, multiply each middle column by $\exp(\kappa_i u_i X_1)$, $u_i=\pm1$, $\kappa_i\in[K_-,K_+]$, numbering rows from that end. Call the resulting transfer $B_u$. For $h\ge m+1$,}
+{考虑高 $h$ 行、连续 $m+2$ 列的链。保留列间横向转移及中间 $m$ 列的竖向转移。从链的某一固定自由端起编号，在每个中间列乘上 $\exp(\kappa_i u_i X_1)$，其中 $u_i=\pm1$、$\kappa_i\in[K_-,K_+]$。记所得转移为 $B_u$。若 $h\ge m+1$，则}
+\[
+ \hs{\sum_u z_u B_u}\ge e^{-C h(m+1)}\|z\|_2.
+\]
+\end{lemma}
+\begin{proof}
+\bi{Right multiply by the inverse transfer without fields, whose operator norm is at most $e^{Ch(m+1)}$ by the product bound. In the field expansion $\cosh\kappa_i(1+u_i\tanh\kappa_i X_1)$ the change from sign words to subsets is a Walsh transform and diagonal rescaling, with inverse norm at most $e^{C(m+1)}$. Index the middle columns from the output end. The subset operators are ordered products $Y_{i_1}\cdots Y_{i_r}$ with increasing indices. Here $Y_i$ is $X_1$ conjugated by $2i-1$ alternating layers ending at the output.}
+{右乘无场转移的逆，其算符范数由逐因子估计至多为 $e^{Ch(m+1)}$。将各磁场展开为 $\cosh\kappa_i(1+u_i\tanh\kappa_i X_1)$，从符号串到子集只需 Walsh 变换和对角缩放，逆范数至多为 $e^{C(m+1)}$。从输出端起编号中间列。子集算符为下标递增的有序积 $Y_{i_1}\cdots Y_{i_r}$。这里 $Y_i$ 是 $X_1$ 经 $2i-1$ 个交替层向输出端共轭的结果。}
+
+\bi{Since $X_1=a_1$, $Y_i$ is linear in generators of labels at most $2i$, with coefficient of label $2i$ at least $e^{-Ci}$ in absolute value by the unique path moving at every step. Also $\|Y_i\|_{\rm op}\le e^{Ci}$ by the one-generator block bounds and summing absolute coefficients. For any subset expansion write $Y=U+VY_m$, where $U,V$ use earlier indices. Project onto ordered monomials containing label $2m$. Only the last coefficient of $Y_m$ contributes, multiplying $V$ by a generator which preserves its norm. Consequently}
+{由于 $X_1=a_1$，$Y_i$ 是标号至多 $2i$ 的生成元线性组合。唯一逐步前进的路径表明标号 $2i$ 的系数绝对值至少 $e^{-Ci}$。由单生成元块的界对系数绝对值求和还得 $\|Y_i\|_{\rm op}\le e^{Ci}$。对子集展开写 $Y=U+VY_m$，其中 $U,V$ 只用较早下标。投影到含标号 $2m$ 的有序单项式，只有 $Y_m$ 最后一项贡献，右乘对应生成元保持 $V$ 的范数。于是}
+\[
+ \hs V\le e^{Cm}\hs Y,\qquad
+ \hs U\le \hs Y+\hs V\|Y_m\|_{\rm op}.
+\]
+\bi{Iteration costs at most $e^{C(m+1)^2}$ in recovering the coefficient vector. This also covers $m=0$ by the empty product convention.}
+{迭代恢复系数向量至多损失因子 $e^{C(m+1)^2}$。空积约定也包括 $m=0$。}
+\end{proof}
+
+
+\subsection{\bi{Two chains and the observed rows}{两条外链与测量行}}
+\begin{proof}[\bi{Proof of \eqref{eq:peri}}{式 \eqref{eq:peri} 的证明}]
+\bi{Work with the operators restricted to $I$. Every individual layer there, and its inverse, has operator norm at most $e^{CR}$. Remove the common invertible factors before and after the window in $F_f$ and the factor $F^{-1}$, always cancelling the part before the deepest observed column first. In detail, write the uninserted product as $F=U H V$ with $H$ the transfer inside the window columns. Then $A_f=U H_f H^{-1}U^{-1}$. Thus passing from $A_f$ to $H_f$ in normalized Hilbert--Schmidt norm costs at most $e^{CR^2}$, since $U,H$ involve only $O(N)$ layers.}
+{在 $I$ 上计算算符。这里每个单层及其逆的算符范数均至多为 $e^{CR}$。从 $F_f$ 中剥去窗口前后的公共可逆因子，同时处理 $F^{-1}$，先消去最深测量列之前的部分。具体说，将无插入乘积写成 $F=U H V$，$H$ 为窗口各列内部的转移。于是 $A_f=U H_f H^{-1}U^{-1}$。由于 $U,H$ 只含 $O(N)$ 层，从 $A_f$ 到 $H_f$ 的归一化 Hilbert--Schmidt 范数代价至多为 $e^{CR^2}$。}
+
+\bi{For $b=1$ only orthogonal diagonal spin projections on the observed rows are needed, of normalized norm $2^{-a/2}$ after removing the vertical factor. For $b\ge2$, commute the first and last vertical layers past the spin projections there and remove them at the same allowed cost. Fix a full spin configuration on $Q$. At the first and last columns let the observed strings be $x,y$. Denote the top and bottom strings in the $m=b-2$ intervening columns by $u,v$. The resulting operator has the form}
+{当 $b=1$ 时，去掉竖向因子后只剩测量行上彼此正交的对角自旋投影，归一化范数为 $2^{-a/2}$。当 $b\ge2$ 时，将首末列的竖向层与该列自旋投影交换后剥去，仍在上述代价内。固定 $Q$ 的一个完整构型。首末列的测量串分别记为 $x,y$，中间 $m=b-2$ 列的顶行、底行串记为 $u,v$。所得算符为}
+\begin{equation}\label{eq:units}
+  w(\sigma_Q)\, B^{\rm top}_u\otimes |y\rangle\langle x|\otimes B^{\rm bottom}_v,
+ \qquad w(\sigma_Q)\ge e^{-CR^2}.
+\end{equation}
+\bi{Indeed horizontal transfers on the observed rows between fixed configurations have single-site entries $(1\pm\tanh K^h)/2$. The internal vertical weights in the middle columns are also positive scalar factors. Each remaining bond crossing to an exterior row supplies precisely the end field in Lemma~\ref{lem:end}. Both exterior chains have length at least $N$ by construction of $I$.}
+{确实，测量行上给定构型之间的横向转移逐点为 $(1\pm\tanh K^h)/2$。中间列内部的竖边权重也给出正标量。每一条通向外行的剩余跨界键正好给出引理~\ref{lem:end} 的端场。由 $I$ 的构造，两侧外链长度均至少为 $N$。}
+
+\bi{For a perimeter indicator, sum $w$ over completions with identical boundary labels. This preserves its lower bound. Matrix units are orthogonal with normalized norm $2^{-a/2}$. For the tensor product the least singular values of the two coefficient maps multiply, by singular value decomposition. When $a=1$, the coincident top and bottom strings just restrict the columns of this tensor product to $u=v$. Thus for $f=\sum_p z_p\ind_{\sigma_P=p}$ we get $\hs{A_f}\ge e^{-CR^2}\|z\|_2$. Proposition~\ref{prop:slit} proves the lower bound.}
+{对周界指示函数，将同一周界的所有填充对应的 $w$ 求和，其下界保留。矩阵单位彼此正交，归一化范数为 $2^{-a/2}$。由奇异值分解，张量积的最小奇异值是两个系数映射最小奇异值的乘积。当 $a=1$ 时，顶行与底行重合，只需将张量积的列限制在 $u=v$。故对 $f=\sum_p z_p\ind_{\sigma_P=p}$ 得 $\hs{A_f}\ge e^{-CR^2}\|z\|_2$。再用命题~\ref{prop:slit} 即得下界。}
+
+\bi{Given the perimeter, the strict interior is independent of all outside spins. Conditional averaging on both sides therefore reduces the entire form on $Q$ to the positive definite form on $P$. This proves the kernel and rank formulas. Subtracting means restricts the latter to a codimension-one space. Finally each fixed spin monomial has a free limit by ferromagnetic monotonicity \cite{Griffiths}. Alternatively, the uniform bounds hold in any subsequential limit. The conditional law of the strict interior given the perimeter is fixed already in finite volume. This completes Theorem~\ref{th:inside}.}
+{给定周界后，严格内部与全部外部自旋独立。因此左右分别作条件平均，就将 $Q$ 上的整个型化为 $P$ 上的正定型。这证明核与秩公式。减去均值后，后者限制在余维一的子空间。最后，由铁磁单调性 \cite{Griffiths}，每个固定自旋单项式都有自由极限。也可直接在任意子列极限中保留一致下界。给定周界后严格内部的条件律在有限体积中已经固定。定理~\ref{th:inside} 证毕。}
+\end{proof}
+
+\section{\bi{Pulling spins toward a free side}{将自旋拉回自由外边}}
+\begin{proof}[\bi{Proof of Theorem~\ref{th:outer}}{定理~\ref{th:outer} 的证明}]
+\bi{Equation \eqref{eq:Gram} and invertibility of $F,W$ reduce the rank to that of $F^{-1}F_{\sigma_{jc}}\vac$. Multiply these vectors by a common auxiliary $D_0^{-1/2}$ with $D_0\vac=\vac$ of the same horizontal form. Cancelling the suffix, each vector is the inverse conjugation of $X_j$ applied to $\vac$, with $2c-1$ layers acting successively in the order}
+{由式 \eqref{eq:Gram} 和 $F,W$ 的可逆性，只须求 $F^{-1}F_{\sigma_{jc}}\vac$ 的秩。给全部向量左乘同一辅助因子 $D_0^{-1/2}$，其中 $D_0$ 取同形式的横向转移，$D_0\vac=\vac$。消去后段后，每个向量均为 $X_j$ 逐层逆共轭后作用于 $\vac$，共 $2c-1$ 层，顺序为}
+\[
+ D_{c-1}^{-1}, V_{c-1}^{-1},\ldots,D_1^{-1},V_1^{-1},D_0^{-1/2}
+ \quad\bi{\text{(last layer only if $c=1$)}}{\text{（$c=1$ 时只有末层）}}.
+\]
+\bi{In the inverse sign convention a singly occupied site flips its Walsh bit, and the two choices of generator there act identically on an initially empty bit. Indeed $ZX$ and $X$ act oppositely before the extra sign. All higher sites act first, leaving that bit empty. Double occupancy does not flip. Hence for fixed singly and doubly occupied sites, all contributions have the same sign.}
+{在逆向换号约定下，单占站点翻转其 Walsh 位，该处两种生成元对初始空位的作用相同。因为在额外换号前 $ZX$ 与 $X$ 对空位作用相反。较大编号的站点先作用，保留该位为空。双占不翻转。因此固定单占和双占站点后，所有贡献同号。}
+
+\bi{First take $j\le\lceil k/2\rceil$, so $j+c-1\le k$. From prefix $q=2j-1$, the label initially at $q-i$ cannot move right before step $i+1$, because all positions to its right through $q$ start filled. Its rightmost possible position is $q-i+(2c-1-i)_+$. These bounds are achieved together by moving right as soon as possible, since the right edge is not exceeded.}
+{先取 $j\le\lceil k/2\rceil$，故 $j+c-1\le k$。从前缀 $q=2j-1$ 出发，初始在 $q-i$ 的标号因右面直至 $q$ 全满，最早在第 $i+1$ 步才能右移。最右位置为 $q-i+(2c-1-i)_+$。因没有越过右端，各标号尽早右移可同时达到这些界。}
+
+\bi{Set $d=\min(j,c)-1$. For $j\ge c$, the first $2(j-c)$ positions are frozen. All flips lie in $[j-c+1,j+c-1]$. The fastest history has one label at each even position of this interval, giving the unique top Walsh term of degree $2d+1$ with nonzero coefficient. For $j<c$, the maximum possible degree is $2j-1$. If $j\ge2$, keep the first label fixed and move all others as fast as possible. This realizes a top term meeting both $1$ and $j+c-1$, whose span is strictly larger than $2d+1$ sites. No term of that degree can have double occupations, so there is no cancellation. All these vectors are supported in $[1,j+c-1]$, missing site $k$ when $j<c$. For $j=1$ the single label reaches site $c$ with nonzero coefficient.}
+{置 $d=\min(j,c)-1$。当 $j\ge c$ 时，前 $2(j-c)$ 个位置冻结。全部翻转落在 $[j-c+1,j+c-1]$ 中。最快历史在区间各站点的偶标号处各占一位，给出唯一的 $2d+1$ 次最高 Walsh 项，系数非零。当 $j<c$ 时最高可能次数为 $2j-1$。若 $j\ge2$，令第一个标号不动，其余全部尽早右移。这给出同时碰到 $1$ 和 $j+c-1$ 的最高项，跨度严格超过 $2d+1$ 个站点。该次数不可能有双占，故无抵消。这些向量的支撑在 $[1,j+c-1]$ 中，$j<c$ 时不碰 $k$。当 $j=1$ 时单标号以非零系数到达站点 $c$。}
+
+\bi{For lower rows reflect the calculation, reversing the list of couplings as well. At fixed $d\ge1$ all interval terms above and below have distinct centers. Among upper noninterval terms with nonzero coefficients in a putative relation choose largest $c$. Its two extreme sites cannot both occur in any other contributing term, since lower noninterval terms miss site $1$. The lower terms are removed in the same way. Distinct intervals then give independence. Descending by degree separates all sites off $B$ from one another and from the degree-one space.}
+{下半行把计算上下翻转，同时反转耦合列表。固定 $d\ge1$ 后，上下的区间项中心各异。若有线性关系，在系数非零的上侧非区间型中选 $c$ 最大者，其两个端点不可能同时出现在其他贡献项中，因为下侧非区间型不碰站点 $1$。同理消去下侧各项。随后由区间各异得独立。按次数从高到低处理，即可将 $B$ 外各点彼此分开并与一次空间分开。}
+
+\bi{The first column gives all $k$ singleton vectors up to scale. The top and bottom rows separately have rank $L$ by their advancing endpoints. All remaining single rows combine an outer singleton with independent inner terms. For any selected outer sites, order them along the outer arc and the mirrored sites in reverse. Lis's criterion \cite[Corollary 2.2 and its proof]{Lis} applied to all minors gives the stated path count.}
+{首列给出全部 $k$ 个单点基向量的非零倍数。顶行和底行各自由逐列推进的端点得到秩 $L$。其余单行由一个外边单点和独立内点组成。任取外边点，按外弧次序排列，其镜像按相反次序排列。对全部子式应用 Lis 判据 \cite[Corollary 2.2 and its proof]{Lis} 即得所述路径数。}
+\end{proof}
+
+
+\section{\bi{Spin products and planar separators}{多自旋乘积和平面分隔}}\label{sec:sep}
+\bi{We now vary the graph. Consider a finite free zero-field ferromagnet split into two parts sharing only $k\ge1$ ordered vertices $S=(s_1,\ldots,s_k)$, with edges assigned to one part each. A left observable is a product of $p\ge1$ distinct spins off $S$. For each product separately suppose that deleting at most $d$ left edges disjoint from $S$ makes the left part embeddable in a disk with the following boundary order. First come the $s_i$ in order, then all insertion vertices and deleted edge endpoints, repeated marks counted once. Other boundary vertices are immaterial.}
+{本节允许图变化。有限自由边界零场铁磁模型分为左右两部，仅共享有序顶点 $S=(s_1,\ldots,s_k)$，$k\ge1$，每条边分配给其中一部。左侧每个观测量为 $S$ 外 $p\ge1$ 个不同自旋的乘积。对每个乘积分别假设，删除至多 $d$ 条不接触 $S$ 的左边后，左图可嵌入圆盘，边界上先依序出现 $s_i$，再出现全部插入点和删边端点，重复标记只数一次。其他边界点不影响此条件。}
+
+\begin{theorem}\label{th:sep}
+\bi{Against any list of right observables, the matrix of mixed expectations has rank at most}
+{对任意右侧观测量列表，混合期望矩阵的秩至多为}
+\[
+ D(k,p,d)=\sum_{\substack{0\le r\le\min(k,p+2d)\\r\equiv p\pmod2}}\binom kr .
+\]
+\bi{For covariances the bound decreases by one if $p$ is even. Both bounds are attained for every $K>0$ by a single fixed decorated rectangle and list of products depending only on $k,p,d$. All bonds are present, horizontal bonds have strength $K$, and each vertical bond has strength $K$ or $2K$ according to a fixed pattern. Alternatively one may use a subgraph with missing vertical bonds and equal strength $K$ on all remaining bonds.}
+{协方差在 $p$ 偶时上界减一。对每个 $k,p,d$，可固定一个矩形、键强配置和乘积列表，使两个上界对所有 $K>0$ 同时达到。所有键均保留，横键强度为 $K$，竖键按固定图案取 $K$ 或 $2K$。也可改用缺少部分竖键、其余所有键强度均为 $K$ 的子图。}
+\end{theorem}
+
+\subsection{\bi{A common change of coordinates}{共用一组坐标}}
+\begin{proof}[\bi{Proof of the bounds}{上界证明}]
+\bi{For fixed separator spins let $N_f$ be the left weight summed with insertion $f$, and $N_1$ its uninserted version. Conditional factorization shows that it suffices to bound the dimension of the span of $N_f$. Use the exterior algebra on $e_1,\ldots,e_k$ and put}
+{固定分隔自旋，将左侧权重带插入 $f$ 求和记为 $N_f$，无插入记为 $N_1$。由条件分解，只需控制 $N_f$ 张成空间的维数。用生成元 $e_1,\ldots,e_k$ 的外代数，置}
+\[
+ F_f=\sum_{I\subseteq[k]} e_I \sum_{\tau\in\{\pm1\}^k}
+ N_f(\tau)\prod_{i\in I}\tau_i .
+\]
+\bi{The even element $F_1$ has positive constant term and is invertible. For a particular deletion write $H$ for the remaining graph and $B$ for the marked vertices after $S$. Define}
+{偶元素 $F_1$ 常数项为正，因而可逆。对某一次删边，记剩余图为 $H$，记 $S$ 后面的标记点集为 $B$。令}
+\[
+ \Omega=\sum_{i<j}\E_H[\sigma_{s_i}\sigma_{s_j}]e_i e_j,\qquad
+ U=\Sp\Big\{\sum_i\E_H[\sigma_{s_i}\sigma_b]e_i:b\in B\Big\}.
+\]
+\bi{The same exponential expansion as in Lemma~\ref{lem:compound} puts the transform for any subset of $B$ on $H$ in $e^\Omega\wedge U$, where $\wedge U$ denotes the entire exterior algebra generated by $U$. Restore each deleted edge by multiplying by $\cosh K_e(1+\tanh K_e\,\sigma_x\sigma_y)$ and cancel repeated spins. Thus $F_f=e^\Omega P$, $F_1=e^\Omega Q$ with $P,Q\in\wedge U$ and $Q$ invertible there. Even when deletions differ, the common invertible map $F_f\mapsto F_1^{-1}F_f$ gives degree at most $\dim U\le p+2d$ and parity $p$. Counting yields the bound.}
+{用引理~\ref{lem:compound} 的指数展开，$H$ 上 $B$ 任一子集的变换均落在 $e^\Omega\wedge U$，其中 $\wedge U$ 表示由 $U$ 生成的整个外代数。逐条恢复删边，乘以 $\cosh K_e(1+\tanh K_e\,\sigma_x\sigma_y)$，消去重复自旋。故 $F_f=e^\Omega P$、$F_1=e^\Omega Q$，其中 $P,Q\in\wedge U$ 且 $Q$ 在其中可逆。即使各组删边不同，共用的可逆映射 $F_f\mapsto F_1^{-1}F_f$ 仍给出至多 $\dim U\le p+2d$ 次且奇偶性为 $p$ 的元素。计数得界。}
+
+\bi{For even products the transformed space includes the constant direction. Pairing with the right weight without insertions is nonzero there and annihilates all centered vectors. For odd products the means vanish.}
+{偶乘积对应的允许空间包括常数方向。与右侧无插入权重配对在该方向非零，而消去全部居中向量。奇乘积均值为零。}
+\end{proof}
+
+\subsection{\bi{Attainment with all bonds present}{满格上的可达性}}
+\begin{proof}[\bi{Proof of attainment}{可达性证明}]
+\bi{Take height $k$. For this proof write $D$ for the horizontal transfer at strength $K$, $B_i=X_i X_{i+1}$ and $V=\exp(K\sum_i B_i)$. A new column appends one matrix on the left, selected from}
+{取高度 $k$。本证明中用 $D$ 表示强度 $K$ 的横向转移，写 $B_i=X_i X_{i+1}$、$V=\exp(K\sum_i B_i)$。每加一列就在左边乘以下矩阵之一}
+\[
+ VD,\qquad V e^{K B_i}D\quad(1\le i<k).
+\]
+\bi{The first $D$ acts trivially on $\vac$. For products $P$ of these matrices including the identity, set $\mathcal V_j=\Sp\{P^{-1}X_jP\}$. Right concatenation shows invariance under inverse conjugation by each allowed matrix, hence also forward conjugation by finite dimension. Taking ratios gives the individual $e^{K B_i}$ and then $V,D$ as conjugating matrices. The same conclusion holds for the alternative alphabet $D,e^{K B_i}D$ with omitted vertical bonds.}
+{最初的 $D$ 对 $\vac$ 作用平凡。令 $P$ 跑遍这些矩阵的乘积，包含恒等元，设 $\mathcal V_j=\Sp\{P^{-1}X_jP\}$。右接一个因子可见该空间在每种矩阵的逆共轭下不变，由有限维性也在正共轭下不变。取比得到各 $e^{K B_i}$，再得到 $V,D$ 的共轭。若允许缺少竖键，可改用 $D,e^{K B_i}D$，结论相同。}
+
+\bi{For real symmetric $H$, the map $\ad_H=[H,\cdot]$ has real spectrum and is diagonalizable. It is a polynomial in $\exp(t\ad_H)$ for $t\ne0$ by interpolation. We obtain invariance under $\ad_{B_i}$ and $\ad_{\sum Z_i}$. For $k\ge3$ use Jacobi and}
+{对实对称 $H$，$\ad_H=[H,\cdot]$ 可对角化且谱实。由插值，当 $t\ne0$ 时它是 $\exp(t\ad_H)$ 的多项式。于是得到在 $\ad_{B_i}$ 和 $\ad_{\sum Z_i}$ 下的不变性。对 $k\ge3$，利用 Jacobi 恒等式和}
+\[
+ [B_i,[B_i,\sum_j Z_j]]=4(Z_i+Z_{i+1}),\qquad
+ [B_{i+1},[B_{i+1},Z_i+Z_{i+1}]]=4Z_{i+1}
+\]
+\bi{to isolate every $\ad_{Z_i}$. These commutators with adjacent Clifford pairs move a label to its neighbour when just one is present. Such moves connect all subsets of fixed size. Thus $\mathcal V_j$ is the whole degree $2j-1$ space. When $k=2$ we need only $j=1$, and successive commutators with $\sum Z_i,B_1,\sum Z_i$ take $a_1$ to nonzero multiples of $b_1,a_2,b_2$. For $k=1$ the first step suffices.}
+{可逐个分离出 $\ad_{Z_i}$。这些相邻 Clifford 对的交换子在恰有一个标号占据时将它移到相邻位置。相邻移动连通所有等大子集。故 $\mathcal V_j$ 为整个 $2j-1$ 次空间。当 $k=2$ 时只需 $j=1$，依次与 $\sum Z_i,B_1,\sum Z_i$ 取交换子，就将 $a_1$ 变到 $b_1,a_2,b_2$ 的非零倍数。$k=1$ 时只需第一步。}
+
+\bi{Insert $p$ spins in strictly increasing columns. Given any preceding product $P_0$, nonempty continuations $Q$ give $(QP_0)^{-1}X_j QP_0$ spanning the same $\mathcal V_j$. Indeed fix the first appended factor and allow an arbitrary further word, then use invariance. Pulling back by the full inverse product therefore permits arbitrary choices from these spaces, in reverse chronological product order acting on $\vac$. More explicitly, fix all earlier insertions and take the span over the last continuation first. This permits each last operator independently of that prefix. Repeat for the preceding insertions by linearity.}
+{在严格递增的列中插入 $p$ 个自旋。给定任何前段 $P_0$，非空续段 $Q$ 的 $(QP_0)^{-1}X_j QP_0$ 仍张成同一 $\mathcal V_j$。只需固定新添的第一个因子并允许其后任意延伸，再用不变性。因此用总乘积的逆拉回后，可从这些空间任取算符，按时间倒序相乘后作用于 $\vac$。具体地，先固定前面所有插入，最后续段取线性张成，便可独立于前段选取任意末算符。再依线性逐次向前处理。}
+
+\bi{For each degree $r$ counted in the theorem take the first $p-1$ insertions at the top and the last at row $j=1+\max(0,r-p)/2$. If $r\ge p$, pick a monomial of $r-p+1$ labels for the last operator and one label for each earlier operator, using $a_i$ on any $r$ distinct requested sites. If $r<p$, use $r$ requested labels and fill the remaining even number by identical pairs. The resulting Walsh vectors realize every allowed subset up to sign in the span. The marks satisfy the disk condition. Reserve at least one further column before $S$, and cut the $j-1$ horizontal bonds immediately to the right of the last insertion column from the top down. The two sides of this slit expose all endpoints and the insertion at its tip while earlier top marks remain on the boundary.}
+{对定理中每个次数 $r$，前 $p-1$ 次插在顶行，末次插在第 $j=1+\max(0,r-p)/2$ 行。若 $r\ge p$，末算符取 $r-p+1$ 个标号的单项式，前面各取一个标号，共用任意指定的 $r$ 个不同站点上的 $a_i$。若 $r<p$，用指定的 $r$ 个标号，其余偶数个位置用相同标号成对填补。由此在张成空间内得到全部允许的 Walsh 向量，至多差一个符号。标记满足圆盘条件。在 $S$ 前至少留一列，沿末插入列紧右侧从上往下切开 $j-1$ 条横键。缝的两侧暴露全部端点及缝尖处的插入点，而早先的顶行标记仍在边界上。}
+
+\bi{For a fixed $K$, whenever the rank is too small, append a continuation with one new independent product, possible by the preceding span argument for arbitrary prefixes. Old pulled-back vectors do not change. First do this at $\tanh K=1/2$. After harmless scalar normalizations the column matrices and their inverses are rational in $t=\tanh K$, using $\tanh(2K)=2t/(1+t^2)$. A successful minor has finitely many exceptional zeros in $(0,1)$. Append continuations at these values one by one. This makes the word and list independent of $K$. Finish with a horizontal transfer to $S$, reflect and include the central vertical weights. The positive definite weight on $S$ gives a Gram matrix, preserving the rank. For even $p$ the attained span contains the empty Walsh vector after pullback, so centering removes precisely one direction.}
+{固定 $K$ 后，只要秩不足，就续接一段并加入一个新的独立乘积，这由任意前段的张成论证保证。旧的拉回向量不变。先在 $\tanh K=1/2$ 时补满。略去公共标量后，列矩阵及其逆均为 $t=\tanh K$ 的有理函数，其中 $\tanh(2K)=2t/(1+t^2)$。一个成功的子式在 $(0,1)$ 内仅有有限个例外零点。逐个对这些值再作续接，就能使列序列和测量列表与 $K$ 无关。最后横向推进到 $S$，镜像并加入中列竖边权重。$S$ 上正定权重给出 Gram 矩阵，保持秩。偶数 $p$ 时，满秩张成空间在拉回后包含空集 Walsh 向量，故居中恰好去掉一个方向。}
+\end{proof}
+
+\bi{This construction does not establish saturation on long uniform complete strips. Nor do the bulk lower bounds determine the sharp asymptotic scale of the smallest eigenvalue.}
+{该构造未证明长而均匀的完整条带一定饱和。体内下界也未确定最小特征值的最优渐近尺度。}
+
+
+\input{contributions}
+\begin{thebibliography}{99}
+\bibitem{GBK} J. Groeneveld, R. J. Boel and P. W. Kasteleyn,
+Correlation-function identities for general planar Ising systems,
+\emph{Physica A} \textbf{93} (1978), 138--154.
+\href{https://www.lorentz.leidenuniv.nl/IL-publications/dissertations/sources/Boel_1978.pdf\#page=21}{Boel, thesis, Chapter I, Theorem A}.
+\bibitem{ADTW} M. Aizenman, H. Duminil-Copin, V. Tassion and S. Warzel,
+Emergent planarity in two-dimensional Ising models with finite-range interactions,
+\href{https://arxiv.org/abs/1801.04960}{arXiv:1801.04960}.
+\bibitem{Lis} M. Lis, The planar Ising model and total positivity,
+\href{https://arxiv.org/abs/1606.06068}{arXiv:1606.06068}.
+\bibitem{GP} P. Galashin and P. Pylyavskyy, Ising model and the positive orthogonal Grassmannian,
+\href{https://arxiv.org/abs/1807.03282}{arXiv:1807.03282}, Theorem 2.3.
+\bibitem{Xia} M. Xia, Base collapse of holographic algorithms,
+\href{https://arxiv.org/abs/1511.01230}{arXiv:1511.01230}.
+\bibitem{Chen} S. Chen, Basis collapse for holographic algorithms over all domain sizes,
+\href{https://arxiv.org/abs/1511.00778}{arXiv:1511.00778}.
+\bibitem{Sul} S. Sullivant, Phylogenetic network models as graphical models,
+\href{https://arxiv.org/abs/2507.23056}{arXiv:2507.23056}, Corollary 7.7.
+\bibitem{SFB} J. Snyman, C. Fox and D. Bryant, Parsimony and the rank of a flattening matrix,
+\href{https://arxiv.org/abs/2111.14961}{arXiv:2111.14961}, Theorem 1.
+\bibitem{Cui} S. X. Cui, M. H. Freedman, O. Sattath, R. Stong and G. Minton,
+Quantum max-flow/min-cut, \href{https://arxiv.org/abs/1508.04644}{arXiv:1508.04644}, Theorem 3.8.
+\bibitem{PEPS} D. P\'erez-Garc\'ia, F. Verstraete, J. I. Cirac and M. M. Wolf,
+PEPS as unique ground states of local Hamiltonians,
+\href{https://arxiv.org/abs/0707.2260}{arXiv:0707.2260}, p.~5.
+\bibitem{Helsen} J. Helsen, S. Nezami, M. Reagor and M. Walter,
+Matchgate benchmarking: Scalable benchmarking of a continuous family of many-qubit gates,
+\href{https://arxiv.org/abs/2011.13048}{arXiv:2011.13048}, p.~2.
+\bibitem{Griffiths} R. B. Griffiths, Correlations in Ising ferromagnets. \href{https://doi.org/10.1063/1.1705219}{I}, \href{https://doi.org/10.1063/1.1705220}{II},
+\emph{J. Math. Phys.} \textbf{8} (1967), 478--489.
+\end{thebibliography}
+\end{document}

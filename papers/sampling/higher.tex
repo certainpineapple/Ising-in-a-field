@@ -1,0 +1,189 @@
+\section{\bi{Higher cumulants and the first zero}{高阶累积量与首个零点}}\label{sec:higher}
+
+\bi{The threshold $1/6$ belongs to the fourth cumulant. Each higher even cumulant has its own threshold. They decrease to $1/8$, above which finitely many subtractions give a convergent entire function without altering the zeros.}
+{分界 $1/6$ 对应四阶累积量。更高的每个偶数阶各有自己的分界，它们递减到 $1/8$。高于 $1/8$ 时，只需减去有限项就能得到收敛的整函数，并保留零点。}
+
+\bi{Let $U_{n,a}(x_1,\ldots,x_n)$ denote the joint cumulant of the spins $a^{-p/2}\sigma_{\pi_a x_i}$. At distinct points the full-plane spin limits \cite[Theorem 4]{Dub} give its limit $U_n$ by the moment--cumulant formula. Write $\kappa_n$ for a one-variable cumulant.}
+{以 $U_{n,a}(x_1,\ldots,x_n)$ 表示 $a^{-p/2}\sigma_{\pi_a x_i}$ 的联合累积量。在互异点处，由全平面自旋极限 \cite[定理 4]{Dub} 及矩与累积量的关系可得其极限 $U_n$。用 $\kappa_n$ 表示单变量累积量。}
+
+\begin{theorem}\label{th:allhigher}
+\bi{For each fixed $n=2m\ge4$ let $s_n=np/(2(n-1))$ and $b_n=(n-1)(s-s_n)$. Then}
+{对每个固定的 $n=2m\ge4$，令 $s_n=np/(2(n-1))$、$b_n=(n-1)(s-s_n)$。则}
+\begin{equation}\label{eq:allhigher}
+ (-1)^{m-1}\kappa_n(X_a(1))\asymp
+ \begin{cases}
+ a^{b_n}&s<s_n,\\
+ \Lp&s=s_n,\\
+ 1&s>s_n .
+ \end{cases}
+\end{equation}
+\bi{For $s>s_n$ we have $U_{n,a}\to U_n$ in $L^1(\mu^{\otimes n})$ and}
+{当 $s>s_n$ 时，$U_{n,a}\to U_n$ 在 $L^1(\mu^{\otimes n})$ 中成立，且}
+\[
+ \kappa_n(X_a(1))\longrightarrow c_n=\int U_n\dd\mu^{\otimes n},
+ \qquad 0<(-1)^{m-1}c_n<\infty .
+\]
+\end{theorem}
+
+\subsection{\bi{Pairings across nested sets}{跨越嵌套点集的配对}}
+\bi{Starting with singletons of $n$ labels, join two current sets at a time until only one set remains. Call the initial and newly formed sets clusters. A pairing crosses a proper cluster if it pairs some label inside with one outside.}
+{从 $n$ 个标号的单点集出发，每次合并当前两个集合，直到只剩一个集合。称初始和新形成的集合为簇。若配对把某个簇内标号与簇外标号配在一起，就说该配对跨越这个真子簇。}
+
+\begin{lemma}\label{le:avoidpairs}
+\bi{For any such merger order, with $n=2m\ge4$,}
+{对 $n=2m\ge4$ 的任一上述合并次序，}
+\begin{equation}\label{eq:avoidpairs}
+ 0\le(-1)^{m-1}U_{n,a}\le C_n
+ \sum_{\pi}^{*}\prod_{\{i,j\}\in\pi} K_a(x_i,x_j),
+\end{equation}
+\bi{where the sum is over pairings that cross every proper cluster.}
+{其中只对跨越每个真子簇的配对求和。}
+\end{lemma}
+\begin{proof}
+\bi{We use the splitting estimate of Borgnia, Chung and Shapiro \cite[(A.5)--(A.6)]{BCSpair}. Their argument was conditional on monotonicity. The proof below uses the corrected monotonicity theorem \cite[Theorem 1]{CJNErr}. We choose the splitting pair according to a fixed merger order to control coincident-point singularities, in place of the maximum-correlation tree estimate in \cite[(A.7)]{BCSpair}. First use unscaled spins on a finite graph at zero field, with cumulants denoted by $u$. Take two labels $i,j$ and the remaining nonempty label set $B$. Add an interaction $J\sigma_i\sigma_j$, including when the original sites are not neighbors. Differentiating the logarithm of the partition function with sources gives, at $J=0$,}
+{我们采用 Borgnia、Chung 和 Shapiro 的分拆估计 \cite[式 (A.5)--(A.6)]{BCSpair}。他们当时的推导以单调性为条件。这里采用后经修正证明的单调性定理 \cite[定理 1]{CJNErr}。递归时根据固定合并次序选择分拆点对，以控制近重合奇性，这一步与文献 \cite[式 (A.7)]{BCSpair} 的最大关联树估计不同。先用有限图上零场下未经缩放的自旋，以 $u$ 表示累积量。取两个标号 $i,j$，记非空的其余标号集为 $B$。增加相互作用 $J\sigma_i\sigma_j$，两点原先不相邻也允许。对带源配分函数的对数求导，在 $J=0$ 得到}
+\[
+ \partial_J u(B)=u(i,j,B)+
+  \sum_{A\subseteq B}u(i,A)u(j,B\setminus A).
+\]
+\bi{Indeed the bond derivative of the log partition function is its mixed field derivative plus the product of its two first field derivatives. If $i,j$ occupy the same site, use separate sources and the left side is zero. By Camia, Jiang and Newman \cite{CJNmono}, with the proof and repeated-site convention in \cite[Theorem 1 and Remark 1]{CJNErr}, $(-1)^{m-2}\partial_J u(B)\ge0$ and $(-1)^{m-1}u(i,j,B)\ge0$, also with repeated sites. Hence}
+{这是因为对键求导给出的两点期望等于对数的混合场导数加上两个一阶场导数的乘积。若 $i,j$ 落在同一格点，则分别加源，左端为零。由 Camia、Jiang 与 Newman \cite{CJNmono} 及其勘误中的证明和重复点约定 \cite[定理 1 和注 1]{CJNErr}，$(-1)^{m-2}\partial_J u(B)\ge0$ 且 $(-1)^{m-1}u(i,j,B)\ge0$，其中容许重复格点。故}
+\[
+ |u(i,j,B)|\le\sum_{A\subseteq B}|u(i,A)u(j,B\setminus A)|.
+\]
+
+\bi{Within each factor with more than two labels, choose $i,j$ whose first merger in the original order is earliest among all pairs in that factor. Each nonzero term splits the labels into two even children, one containing $i$ and the other $j$. Continue down to pairs. Fix any proper cluster $C$. Call a factor mixed if it meets both $C$ and its complement. The initial factor is mixed. Whenever a mixed factor splits, it has a mixed child. Indeed, if it contains a single label from $C$, the child retaining that label has size at least two. If it contains at least two, the chosen pair cannot straddle $C$, since two labels in $C$ meet earlier than any pair straddling $C$. Both children then meet one side and at least one child also meets the other. Following mixed children yields a final pair crossing $C$. This holds simultaneously for all proper clusters. The expansion has bounded size for fixed $n$. Rescale and take the free limit.}
+{在每个超过两个标号的因子内，选取按原次序首次相遇最早的两个标号 $i,j$。每个非零项把标号分成两个偶数大小的子因子，其中一个含 $i$，另一个含 $j$。递归到点对。固定任一真子簇 $C$，称同时碰到 $C$ 及其补集的因子为混合因子。初始因子混合。混合因子每次分裂后至少有一个混合子因子。若仅一个标号来自 $C$，保留该标号的子因子大小至少为二。若至少两个标号来自 $C$，则所选点对不能跨越 $C$，因为簇内两标号比任何跨簇点对更早相遇。于是两个子因子都碰到同一侧，其中至少一个还碰到另一侧。沿混合子因子追踪到底就得到跨越 $C$ 的终配对。这对所有真子簇同时成立。固定 $n$ 时展开项数有界。再作缩放并取自由极限。}
+\end{proof}
+
+\subsection{\bi{Upper bounds at each order}{逐阶上界}}
+\begin{proof}[\bi{Upper bounds and convergence in Theorem~\ref{th:allhigher}}{定理~\ref{th:allhigher} 的上界与收敛}]
+\bi{At distinct points merge the components joined by a shortest available edge, breaking ties deterministically. For each pairing in \eqref{eq:avoidpairs} let $N_i$ count the pairs whose endpoints first belong to the same component at step $i$. Write $q=n-1$. Each proper component of size $k$ contains at most $(k-1)/2$ whole pairs, since at least one label is paired outside. Summing after step $j$ gives}
+{对互异点，每次以连接不同分量的最短边合并，平局按固定规则处理。对式 \eqref{eq:avoidpairs} 中的配对，令 $N_i$ 为两端首次同属一个分量的时刻为第 $i$ 步的点对数。写 $q=n-1$。每个大小为 $k$ 的真子分量至少有一个标号配向外部，故内部完整点对至多 $(k-1)/2$ 个。在第 $j$ 步后求和得到}
+\[
+ \sum_{i\le j} N_i\le j/2\quad (j<q),\qquad
+ \sum_{i\le q} N_i=n/2 .
+\]
+\bi{Add $a$ to the edge lengths and bin them at nondecreasing dyadic scales $r_1,\ldots,r_q$ up to a constant. Each pair counted at step $i$ has distance plus $a$ at least $r_i/2$. For a fixed ordered tree and scales, integrating leaves successively gives mass at most $C_n\prod_i r_i^s$. Thus the integrated bound is a finite sum of dyadic sums of $\prod_i r_i^{\alpha_i}$, where}
+{各边长度加 $a$ 后按不减的二进尺度 $r_1,\ldots,r_q$ 分组，尺度上界为常数。第 $i$ 步计入的每对距离加 $a$ 至少为 $r_i/2$。固定有序树与尺度，逐次积分叶点，质量至多 $C_n\prod_i r_i^s$。于是积分上界化为有限多个 $\prod_i r_i^{\alpha_i}$ 的二进求和，其中}
+\[
+ \alpha_i=s-pN_i,\qquad A_j=\sum_{i\le j}\alpha_i,\quad
+ A_j\ge j(s-p/2)\ (j<q),\qquad A_q=b_n.
+\]
+\bi{If $b_n\ge0$, every proper prefix has positive exponent. Sum from the smallest scale upward to obtain $O(\sum_{r_q\gtrsim a}r_q^{b_n})$. For $b_n>0$ one may take unregularized distances down to zero in the majorant, giving $L^1$ convergence by dominated convergence. If $b_n<0$ then $A_j>b_n$ for all $j<q$, since $j(s-p/2)>q(s-p/2)-p/2$ when $s\le p/2$ and $A_j>0$ otherwise for $j\ge1$. Thus summing from the largest scale downward, every suffix exponent is negative and the result is $O(a^{b_n})$. The integrated quantity is the signed cumulant by multilinearity.}
+{若 $b_n\ge0$，所有非空真前缀的指数为正。从最小尺度向上求和得到 $O(\sum_{r_q\gtrsim a}r_q^{b_n})$。当 $b_n>0$ 时可用未经截断的距离，将控制函数的尺度求和延至零，故由控制收敛得到 $L^1$ 收敛。若 $b_n<0$，则对 $j<q$ 有 $A_j>b_n$。因为当 $s\le p/2$ 时 $j(s-p/2)>q(s-p/2)-p/2$，其余情形下 $j\ge1$ 时 $A_j>0$。因此从最大尺度向下求和，各非空后缀指数均为负，得到 $O(a^{b_n})$。由多线性，积分正是带符号的累积量。}
+\end{proof}
+
+\subsection{\bi{Strict signs and lower bounds on all scales}{严格符号与各尺度的下界}}
+\begin{proof}[\bi{Lower bounds in Theorem~\ref{th:allhigher}}{定理~\ref{th:allhigher} 的下界}]
+\bi{We prove strictness on the support. Write $g(C)$ for the limiting moment on a finite set of distinct points, with $g(\varnothing)=1$ and odd moments zero. Fix $x$ outside a finite set $C$ of even cardinality and put $r=|x-y|$. As $y\to x$,}
+{现证明在支撑上的严格性。以 $g(C)$ 表示有限互异点集上的极限矩，约定 $g(\varnothing)=1$ 且奇数阶矩为零。给定偶数个点的集合 $C$，固定 $x\notin C$，令 $r=|x-y|$。当 $y\to x$ 时，}
+\begin{equation}\label{eq:spinfusion}
+ g(x,y,C)=g(x,y)g(C)+O_C(r^{3/4}).
+\end{equation}
+\bi{All moments here are taken in the continuum first. In the formula of \cite[Theorem 4]{Dub} for the squared moment, the sum runs over neutral signs $\epsilon_i=\pm1$ with factors $|x_i-x_j|^{\epsilon_i\epsilon_j/2}$ for unordered pairs. Opposite signs at $x,y$ give $r^{-1/2}$ times a positive constant plus an error $O_C(r^{1/2})$, and equal signs give $O_C(r^{1/2})$. To fix the leading constant use Griffiths' inequality and the first step of the pairing argument for \eqref{eq:wick}, with $x$ as first point. They bound the moment between $g(x,y)g(C)$ and}
+{这里先取连续极限。文献 \cite[定理 4]{Dub} 的矩平方公式对总和为零的符号 $\epsilon_i=\pm1$ 求和，每一无序点对给出因子 $|x_i-x_j|^{\epsilon_i\epsilon_j/2}$。在 $x,y$ 异号时得到 $r^{-1/2}$ 乘一正常数再加 $O_C(r^{1/2})$，同号时得到 $O_C(r^{1/2})$。为确定首项常数，应用 Griffiths 不等式及式 \eqref{eq:wick} 的配对论证的第一步，从 $x$ 开始配对。所得矩的下界为 $g(x,y)g(C)$，上界为}
+\[
+ g(x,y)g(C)+\sum_{z\in C}g(x,z)g(y,C\setminus\{z\}).
+\]
+\bi{The sum stays bounded. This identifies the leading term, and the square root expansion gives \eqref{eq:spinfusion}.}
+{求和项有界，因而首项已定，再展开平方根即得 \eqref{eq:spinfusion}。}
+
+\bi{For the remaining set $B$ of $n-2$ points let $M=\sum_{C\subseteq B}g(C)\prod_{z\in C}t_z$, and define $M_x,M_y,M_{xy}$ by inserting the indicated points into each moment. The coefficient of $\prod_{z\in B}t_z$ in $M_{xy}/M-M_xM_y/M^2$ is $U_n(x,y,B)$ by logarithmic differentiation. By \eqref{eq:spinfusion}, $M_{xy}-g(x,y)M$ tends coefficientwise to zero. Since $B$ is nonempty,}
+{对其余 $n-2$ 个点组成的集合 $B$，令 $M=\sum_{C\subseteq B}g(C)\prod_{z\in C}t_z$，在每个矩中增加下标所示的点定义 $M_x,M_y,M_{xy}$。取对数再求导可知，$M_{xy}/M-M_xM_y/M^2$ 中 $\prod_{z\in B}t_z$ 的系数为 $U_n(x,y,B)$。由 \eqref{eq:spinfusion}，$M_{xy}-g(x,y)M$ 的各系数均趋于零。因 $B$ 非空，}
+\[
+ \lim_{y\to x} U_n(x,y,B)=
+ -\sum_{\substack{A\subset B\\ |A|\ {\rm odd}}}
+       U_{|A|+1}(x,A)\, U_{n-1-|A|}(x,B\setminus A).
+\]
+\bi{Every summand with the minus sign has the sign $(-1)^{m-1}$ or vanishes. Starting with $U_2=g$, choose $x$ and $n-3$ other distinct support points making $U_{n-2}$ nonzero by induction. Add a new support point as a singleton $A$ to form $B$. This gives one nonzero term. The support has no isolated points, so $y$ can approach $x$ within it. Continuity off the diagonals then gives strict sign on a set of positive measure.}
+{计入负号后各项符号均为 $(-1)^{m-1}$ 或该项为零。从 $U_2=g$ 开始，归纳选取 $x$ 和支撑上其余 $n-3$ 个互异点使 $U_{n-2}$ 非零。再加支撑上一个新点作为单点集 $A$ 构成 $B$。这样至少有一项非零。因支撑没有孤立点，可在支撑内令 $y$ 趋于 $x$。由对角集外的连续性，在正测度点组上有严格符号。}
+
+\bi{The preceding strictness argument works on the support of any nonatomic compactly supported probability. To use it uniformly, let $\mu_{x,r}$ be the probability obtained by restricting to $B(x,r)$, normalizing and mapping $y$ to $(y-x)/r$, for $x\in S$ and $0<r\le1$. All weak limits are nonatomic because masses of balls of radius $t\le1$ are bounded by $C t^s$ uniformly. We claim that some $\delta,c>0$ and $M<\infty$ give}
+{上述严格性论证对任意紧支无原子概率测度的支撑成立。为得到一致估计，对 $x\in S$ 和 $0<r\le1$，将 $\mu$ 限制在 $B(x,r)$ 内，归一化后作映射 $y\mapsto (y-x)/r$，记所得概率测度为 $\mu_{x,r}$。任意半径 $t\le1$ 的球质量一致地至多为 $Ct^s$，因而所有弱极限都无原子。我们断言存在 $\delta,c>0$ 和 $M<\infty$，使得}
+\[
+ \int_{\substack{y_1,\ldots,y_n\in B(x,r)\\ \min_{i<j}|y_i-y_j|>\delta r}}
+ |U_{n,a}(y_1,\ldots,y_n)|\,\dd\mu^{\otimes n}
+ \ \ge\ c r^{ns-np/2}\qquad (Ma\le r\le1).
+\]
+\bi{Otherwise take a violating sequence with $\delta,c\downarrow0$, $M\uparrow\infty$ and a weak limit of the rescaled probabilities. There is an open product neighborhood of positive limiting mass on whose closure all distances and $|U_n|$ are bounded away from zero. On this closure in the rescaled coordinates, $r^{np/2}U_{n,a}$ tends uniformly to $U_n$ by the comparable-distance limits, since $a/r\to0$. Translations before rounding move the rescaled coordinates by at most $O(a/r)$ relative to the intended sites. Weak convergence on open sets and $\mu(B(x,r))\ge cr^s$ give a contradiction.}
+{否则取违反断言的序列，令 $\delta,c\downarrow0$、$M\uparrow\infty$，并取缩放后概率测度的弱极限。存在极限乘积测度下正质量的开乘积邻域，在其闭包上所有距离和 $|U_n|$ 均有正下界。在缩放坐标下的这个闭包上，因 $a/r\to0$，相当距离的极限给出 $r^{np/2}U_{n,a}$ 一致趋于 $U_n$。任意平移下取整导致的缩放坐标误差至多为 $O(a/r)$。开集上的弱收敛下界和 $\mu(B(x,r))\ge cr^s$ 给出矛盾。}
+
+\bi{At each such radius pack at least $c r^{-s}$ disjoint balls centered on $S$ by maximal packing and the mass upper bound. This yields $c r^{b_n}$ per scale. Taking radii with fixed ratio greater than $2/\delta$ prevents any tuple from being counted twice. The sign in \eqref{eq:avoidpairs} allows addition, giving all three lower bounds, including a logarithm at equality.}
+{每个这样的半径下，以极大填充和球质量上界可在 $S$ 上选至少 $c r^{-s}$ 个球心，使各球互不相交。每个尺度贡献至少 $c r^{b_n}$。半径按大于 $2/\delta$ 的固定倍率选取，同一组点不会重复计数。由式 \eqref{eq:avoidpairs} 的符号可直接相加，得到全部三种下界，包括等号处的对数。}
+\end{proof}
+
+\subsection{\bi{Removing divergent cumulants and locating the first zero}{消去发散累积量与定位首个零点}}
+\bi{Write $X=X_a(1)$ and denote by $\rho_a$ the smallest positive zero of $\E e^{\ii tX}$. By Newman's product \cite[Proposition 2]{New}, as in Lemma~\ref{le:cf},}
+{记 $X=X_a(1)$，$\rho_a$ 为 $\E e^{\ii tX}$ 的最小正零点。与引理~\ref{le:cf} 一样，由 Newman 乘积 \cite[命题 2]{New}，}
+\begin{equation}\label{eq:sampNewton}
+ \E e^{zX}=e^{b z^2}\prod_j(1+\beta_j z^2),\qquad
+ S_m(a)=\sum_j\beta_j^m=\frac{(-1)^{m-1}m}{(2m)!}\kappa_{2m}(X)
+ \quad(m\ge2),
+\end{equation}
+\bi{where $b\ge0$, $\beta_j>0$, $\sum_j\beta_j<\infty$, with mesh dependence suppressed. The product is nonempty for small meshes by \eqref{eq:allhigher}. Thus}
+{其中 $b\ge0$、$\beta_j>0$、$\sum_j\beta_j<\infty$，省略了对网格的依赖。由式 \eqref{eq:allhigher}，网格充分细时乘积非空。故}
+\begin{equation}\label{eq:sampMax}
+ \frac{S_{m+1}(a)}{S_m(a)}\le \rho_a^{-2}=\max_j\beta_j
+ =\lim_{l\to\infty} S_l(a)^{1/l}\le S_m(a)^{1/m}.
+\end{equation}
+
+\begin{corollary}\label{cor:samplezero}
+\bi{If $s>1/8$, let $h\ge2$ be the least integer with $s>s_{2h}$. Then locally uniformly in $z\in\C$,}
+{若 $s>1/8$，取使 $s>s_{2h}$ 的最小整数 $h\ge2$。则在 $z\in\C$ 上局部一致地有}
+\begin{equation}\label{eq:modG}
+\begin{aligned}
+ \Psi_a(z)&:=\exp\left(-\sum_{m=1}^{h-1}
+ \frac{\kappa_{2m}(X)}{(2m)!}z^{2m}\right)\E e^{zX}
+ \longrightarrow\Psi(z),\\
+ \log\Psi(z)&=\sum_{m\ge h}\frac{c_{2m}}{(2m)!}z^{2m}
+ \quad\text{\bi{near $0$}{在 $0$ 附近}}.
+\end{aligned}
+\end{equation}
+\bi{The limit is entire. With $S_m=(-1)^{m-1}m c_{2m}/(2m)!$ for $m\ge h$, $\rho_a$ converges to the smallest positive zero $\rho$ of $\Psi(\ii t)$ and}
+{极限为整函数。对 $m\ge h$ 写 $S_m=(-1)^{m-1}m c_{2m}/(2m)!$，则 $\rho_a$ 收敛到 $\Psi(\ii t)$ 的最小正零点 $\rho$，且}
+\[
+ S_h^{-1/(2h)}\le\rho\le (S_h/S_{h+1})^{1/2}.
+\]
+\end{corollary}
+\begin{proof}
+\bi{The product for $\Psi_a$ has factors}
+{$\Psi_a$ 的乘积表示由以下因子组成}
+\[
+ E_h(\beta_j z^2),\qquad E_h(w)=(1+w)\exp\Big(\sum_{l=1}^{h-1}(-1)^l w^l/l\Big).
+\]
+\bi{One has $|E_h(w)|\le\exp(C_h|w|^h)$ by expansion for $|w|\le1/2$ and direct bounds elsewhere. Thus $S_h(a)\to S_h$ gives local boundedness. The Taylor coefficients converge by Theorem~\ref{th:allhigher} applied to the formal logarithm. Montel's theorem and uniqueness give the asserted entire limit with $\Psi(0)=1$. By \eqref{eq:sampMax} every limit point of $\rho_a$ lies in the stated compact interval and is a zero. Hurwitz's theorem excludes a smaller positive zero since all zeros of $\Psi_a(\ii t)$ are real.}
+{在 $|w|\le1/2$ 时展开，其余地方直接估计，得到 $|E_h(w)|\le\exp(C_h|w|^h)$。故 $S_h(a)\to S_h$ 保证局部有界。对形式对数应用定理~\ref{th:allhigher} 可得 Taylor 系数收敛。由 Montel 定理和唯一性得到所述整函数极限，且 $\Psi(0)=1$。据式 \eqref{eq:sampMax}，$\rho_a$ 的每个聚点都落在所给紧区间中且为零点。由于 $\Psi_a(\ii t)$ 的零点全实，Hurwitz 定理排除了更小的正零点。}
+\end{proof}
+
+\bi{For $1/6<s\le p$ only the variance is subtracted. This is mod-Gaussian convergence on the imaginary axis \cite[Definition 2.1]{JKNmod}, with additive convergence on complex compact sets allowing zeros. For complex versions and one-dimensional Ising applications see \cite[Definition 2 and Theorem 4]{MNmod}. For $1/8<s\le1/6$ one also subtracts the fourth cumulant and possibly more. At $s\le1/8$ every fixed even cumulant diverges in magnitude.}
+{当 $1/6<s\le p$ 时只需减去方差项。这在虚轴上是模高斯收敛 \cite[定义 2.1]{JKNmod}，在复平面紧集上采用加性收敛，容许零点。复变量版本和一维 Ising 应用见文献 \cite[定义 2 与定理 4]{MNmod}。当 $1/8<s\le1/6$ 时还需减去四阶项，可能还有更高阶项。当 $s\le1/8$ 时，每个固定偶数阶累积量的绝对值都发散。}
+
+\begin{proposition}\label{pr:sampSmall}
+\bi{For $0<s<1/8$ one has $\rho_a\asymp a^{1/8-s}$. At $s=1/8$ we have $c/\sqrt{\Lp}\le\rho_a\le C$.}
+{当 $0<s<1/8$ 时，$\rho_a\asymp a^{1/8-s}$。当 $s=1/8$ 时有 $c/\sqrt{\Lp}\le\rho_a\le C$。}
+\end{proposition}
+\begin{proof}
+\bi{For $s\le p/2$ the ratio $S_3(a)/S_2(a)$ is comparable to $a^{2s-p}$ by \eqref{eq:allhigher}. This gives the upper bound on $\rho_a$. For the lower bound we need control uniform in order. We refine the tree argument of \cite[(A.7)]{BCSpair} by keeping its terminal pairs. For each configuration split as in Lemma~\ref{le:avoidpairs}, now choosing $i,j$ of maximal $K_a(x_i,x_j)$ within each factor, with deterministic tie breaking. Join the two child trees by an edge $\{i,j\}$. Terminal pairs give the leaves of the recursion, each represented by its single matching edge.}
+{当 $s\le p/2$ 时，由式 \eqref{eq:allhigher}，$S_3(a)/S_2(a)$ 与 $a^{2s-p}$ 同阶。这给出 $\rho_a$ 的上界。下界需要对阶数一致的控制。我们保留终配对来细化 \cite[式 (A.7)]{BCSpair} 的树论证。给定点组后按引理~\ref{le:avoidpairs} 的分拆方式递归，但在每个因子内改选使 $K_a(x_i,x_j)$ 最大的一对 $i,j$，平局按固定规则处理。以连接边 $\{i,j\}$ 把两子树连起来。递归的叶子是终配对，每个用一条匹配边表示。}
+
+\bi{For fixed input the resulting labeled tree determines the splitting history. Cutting the first chosen edge recovers both children, and one repeats inside each. A tree has at most one perfect matching since two would give an alternating cycle. Thus the weight is the product of $K_a$ over its unique matching $M$. A joining edge $e$ had both endpoints of each incident matching edge $f$ available at its selection, so $K_a(e)\ge K_a(f)$. Number the $n=2m$ labels and sum over all trees admitting a perfect matching and these inequalities. This bounds $|U_{n,a}|$ without additional multiplicities.}
+{对固定输入，所得标号树能确定分拆历史。切开首次选取的连接边即可恢复两子集，再在各自内部重复。树至多有一个完美匹配，否则有交错圈。因此权重就是唯一完美匹配 $M$ 上的 $K_a$ 乘积。选择连接边 $e$ 时，与它相邻的每条匹配边 $f$ 的两端点都还在当时的因子中，所以 $K_a(e)\ge K_a(f)$。把 $n=2m$ 个标号上具有完美匹配且满足这些比较的树全部求和即可控制 $|U_{n,a}|$，不需要额外重数。}
+
+\bi{For a fixed tree use dyadic scales $r_e$ of the distances plus $a$ on all edges. Its integrated bound at those scales is at most}
+{对固定的树，给全部边的距离加 $a$ 后按二进尺度 $r_e$ 分组。在这些尺度上的积分上界至多为}
+\[
+ C^n\prod_{e\notin M}r_e^s\prod_{f\in M}r_f^{s-p},
+\]
+\bi{by successive leaf integration. Contract the matching and root the resulting $m$-vertex tree arbitrarily. For each nonroot matching edge $f$ its parent joining edge $e$ satisfies $r_f\ge c r_e$ by the kernel comparison. Summing over $r_f$ costs at most $C r_e^{s-p}$, and the root costs $C a^{s-p}$. Each joining edge is used once, leaving a dyadic sum of $r^{2s-p}$. Thus Cayley's count gives}
+{这里依次对叶点积分。收缩全部匹配边，所得 $m$ 点树任取一根。每条非根匹配边 $f$ 对应一条通向父点的连接边 $e$，由核的双边估计有 $r_f\ge c r_e$。因此对 $r_f$ 求和至多给出 $C r_e^{s-p}$，根处至多给出 $C a^{s-p}$。每条连接边恰用一次，留下 $r^{2s-p}$ 的二进求和。由 Cayley 计数得到}
+\[
+ S_m(a)\le\frac{m\,n^{n-2}}{n!}\, C^n a^{s-p}
+ \left(\sum_{a\lesssim r\lesssim1} r^{2s-p}\right)^{m-1}.
+\]
+\bi{Fix $a$ and take $m$th roots and then $m\to\infty$ in \eqref{eq:sampMax}. Stirling's formula bounds $\rho_a^{-2}$ by a constant times the dyadic sum. This proves the claim, leaving a square root of a logarithm unresolved at $s=1/8$.}
+{固定 $a$ 先取 $m$ 次根，再在式 \eqref{eq:sampMax} 中令 $m\to\infty$。由 Stirling 公式，$\rho_a^{-2}$ 至多为该二进和的常数倍。这证明了命题，$s=1/8$ 时仍差一个对数的平方根。}
+\end{proof}
+
+\bi{The source here is supported on the sampled sites, with weights $a^{-p/2}\mu_j$. This limit concerns a weighted perturbation of the full-plane measure. The thermodynamic limit for the first zero in a uniform field on growing free boxes is treated in \cite[Theorem 1]{JNfirst}.}
+{这里的源只作用在取样点，权重为 $a^{-p/2}\mu_j$。所得极限描述全平面测度的加权扰动。自由边界方盒增大时均匀外场下首个零点的热力学极限见文献 \cite[定理 1]{JNfirst}。}

@@ -1,0 +1,85 @@
+\section{\bi{The transfer spectrum seen from the edge}{从边界观测的转移谱}}\label{sec:strip}
+
+\bi{Take $k>J$ rows. In the space of real functions on one column, with uniform probability inner product, let $X_j$ multiply by the $j$th spin and $Z_j$ flip that spin. The constant unit vector is $\vac$. Put}
+{取 $k>J$ 层。在单列构型的实函数空间中使用均匀概率内积。$X_j$ 乘以第 $j$ 个自旋，$Z_j$ 翻转这个自旋。常数单位向量为 $\vac$。置}
+\[
+ D=\exp\{K\textstyle\sum_j(Z_j-I)\},\qquad
+ V=\exp\{K\textstyle\sum_{j<k}X_j X_{j+1}\},\qquad
+ H=V^{1/2}D V^{1/2}.
+\]
+\bi{Since $t=\tanh K=e^{-2K}$, $D$ is the horizontal transition kernel up to normalization. The free end vector is $V^{1/2}\vac$. The positive definite matrix $H$ has strictly positive entries in the configuration basis. Write $\Om$ for its positive unit eigenvector at the top eigenvalue $\Lambda$. The infinite-strip correlation at horizontal distance $r$ is $\langle X_i\Om,(H/\Lambda)^r X_j\Om\rangle$. This follows by sending the distances of both ends to infinity.}
+{因 $t=\tanh K=e^{-2K}$，$D$ 就是去掉公共因子后的水平转移核。自由端向量为 $V^{1/2}\vac$。正定矩阵 $H$ 在构型基中的各项严格为正。最高本征值 $\Lambda$ 对应的正单位本征向量记为 $\Om$。将两端送到无穷远，水平距离 $r$ 时的无限长条带关联为 $\langle X_i\Om,(H/\Lambda)^r X_j\Om\rangle$。}
+
+\subsection{\bi{Real fermions}{实费米子}}
+\bi{Define $a_j=Z_1\cdots Z_{j-1}X_j$, $b'_j=Z_1\cdots Z_jX_j$. Here the prime distinguishes the generator from a layer amplitude. These generators anticommute at different labels, including the two at one site. The $a$'s are symmetric and square to $I$, the $b'$'s skew and square to $-I$. We have}
+{定义 $a_j=Z_1\cdots Z_{j-1}X_j$、$b'_j=Z_1\cdots Z_jX_j$。撇号用于区分生成元与层振幅。不同标号的生成元反对易，包括同一位置上的两个生成元。$a$ 对称且平方为 $I$，$b'$ 反对称且平方为 $-I$。有}
+\[
+ Z_j=-a_j b'_j,\qquad X_jX_{j+1}=-b'_j a_{j+1},\qquad
+ X_j=(-1)^{j-1} a_1 b'_1\cdots a_{j-1} b'_{j-1}a_j .
+\]
+\bi{Use column vectors of coefficients, with $a(v)=\sum v_i a_i$ and similarly for $b'$. Write $c=\cosh K$, $s=\sinh K$, and let $P_{i+1,i}=1$ with other entries zero. Conjugation $\ad_H(T)=HTH^{-1}$ on the generators is represented by}
+{使用列系数向量，$a(v)=\sum v_i a_i$，$b'$ 同理。记 $c=\cosh K$、$s=\sinh K$，令 $P_{i+1,i}=1$，其余为零。生成元上共轭 $\ad_H(T)=HTH^{-1}$ 的矩阵为}
+\[
+ \begin{pmatrix}C&R\\ R^\top&\widetilde C\end{pmatrix}
+ =U\begin{pmatrix}\sqrt2 I&I\\ I&\sqrt2 I\end{pmatrix}U,
+ \quad
+ U=\begin{pmatrix}\diag(1,c,\ldots,c)&-sP\\
+                 -sP^\top&\diag(c,\ldots,c,1)\end{pmatrix}.
+\]
+\bi{Indeed, conjugating by each exponential acts in disjoint pairs, by the identities above. The two diagonal blocks are reversals of each other. The matrix $C$ has diagonal $\sqrt2,2,\ldots,2$ and off-diagonal $-s,-1/2,\ldots,-1/2$. The first row of $R$ is $c e_1^\top$. Preservation of the anticommutators gives $C^2-RR^\top=I$ and $CR=R\widetilde C$.}
+{由上述恒等式，每个指数因子的共轭分解成互不相交的二元作用。两个对角块互为倒序。矩阵 $C$ 的对角为 $\sqrt2,2,\ldots,2$，次对角为 $-s,-1/2,\ldots,-1/2$。$R$ 的第一行为 $c e_1^\top$。保持反对易关系给出 $C^2-RR^\top=I$ 与 $CR=R\widetilde C$。}
+
+\bi{Let $u_\alpha$ be orthonormal eigenvectors of $C$ with eigenvalues $\lambda_\alpha=\cosh\gamma_\alpha>1$ as verified below. Put $v_\alpha=-R^\top u_\alpha/\sinh\gamma_\alpha$. These form an orthonormal eigenbasis of $\widetilde C$ with the same eigenvalues. Thus}
+{令 $u_\alpha$ 为 $C$ 的标准正交本征向量，本征值为 $\lambda_\alpha=\cosh\gamma_\alpha>1$，下文将验证此范围。置 $v_\alpha=-R^\top u_\alpha/\sinh\gamma_\alpha$，它们构成 $\widetilde C$ 的标准正交本征基，本征值相同。因此}
+\[
+ d_\alpha^\dagger=(a(u_\alpha)+b'(v_\alpha))/2,\quad
+ d_\alpha=(d_\alpha^\dagger)^\top,\qquad
+ \ad_H(d_\alpha^\dagger)=e^{-\gamma_\alpha} d_\alpha^\dagger,\quad
+ \ad_H(d_\alpha)=e^{\gamma_\alpha}d_\alpha .
+\]
+\bi{These satisfy the fermion relations $\{d_\alpha,d_\beta^\dagger\}=\delta_{\alpha\beta}I$ and zero anticommutators among creators or among annihilators. Hence $d_\alpha\Om=0$ by maximality of $\Lambda$. Applying products of distinct creators to $\Om$ in increasing order gives $2^k$ orthonormal states by the same relations.}
+{这些算子满足费米关系 $\{d_\alpha,d_\beta^\dagger\}=\delta_{\alpha\beta}I$，两个创建或两个湮灭算子间的反对易子为零。由 $\Lambda$ 最大知 $d_\alpha\Om=0$。按标号递增顺序以不同创建算子的乘积作用于 $\Om$，由上述关系得 $2^k$ 个标准正交态。}
+
+\subsection{\bi{A quadrature formula}{求积公式}}
+\bi{Set $\lambda=2-\cos\theta$, $\delta(\theta)=\arctan(\sqrt2\tan(\theta/2))$ for $0<\theta<\pi$. With first component one, the recurrence for $C$ gives components}
+{对 $0<\theta<\pi$ 置 $\lambda=2-\cos\theta$，$\delta(\theta)=\arctan(\sqrt2\tan(\theta/2))$。将首分量取为一，$C$ 的递推给出各分量}
+\[
+ P_0=1,\qquad P_{j-1}(\lambda)=
+ 2s\frac{\cos((j-1)\theta+\delta)}{\cos\delta},\quad 2\le j\le k.
+\]
+\bi{Indeed $P_1=(\sqrt2-\lambda)/s$, $P_2=2(2-\lambda)P_1-2s$, and the subsequent recurrence has coefficients $2(2-\lambda),-1$. The vanishing of the next component gives}
+{事实上 $P_1=(\sqrt2-\lambda)/s$，$P_2=2(2-\lambda)P_1-2s$，后续递推系数为 $2(2-\lambda),-1$。令下一分量为零得}
+\[
+ k\theta_\alpha+\delta(\theta_\alpha)=(\alpha-\tfrac12)\pi,\qquad
+ 1\le\alpha\le k,\qquad
+ \gamma_\alpha=2\arsinh(\sin(\theta_\alpha/2)).
+\]
+\bi{The $k$ roots in $(0,\pi)$ are distinct, proving the spectral assertion. Write $A_\alpha=u_\alpha(1)>0$ by choice of signs. For $j\le J<k$, the first row of $R$ and the recurrence of $\widetilde C$ give}
+{在 $(0,\pi)$ 内有 $k$ 个互异根，故本征值所述范围成立。选择符号使 $A_\alpha=u_\alpha(1)>0$。当 $j\le J<k$，由 $R$ 的第一行和 $\widetilde C$ 的递推得}
+\begin{equation}\label{eq:forms}
+ u_\alpha(j)=A_\alpha P_{j-1}(\lambda_\alpha),\qquad
+ v_\alpha(j)=-A_\alpha\frac{\sinh\gamma_\alpha}{c}Q_{j-1}(\lambda_\alpha),
+\end{equation}
+\bi{where $Q_{-1}=0,Q_0=1,Q_{j+1}=2(2-\lambda)Q_j-Q_{j-1}$.}
+{其中 $Q_{-1}=0,Q_0=1,Q_{j+1}=2(2-\lambda)Q_j-Q_{j-1}$。}
+
+\bi{Write $\mu_k=\sum_\alpha A_\alpha^2\delta_{\gamma_\alpha}$. Uniformly in $\alpha$,}
+{记 $\mu_k=\sum_\alpha A_\alpha^2\delta_{\gamma_\alpha}$。对所有 $\alpha$ 一致地有}
+\[
+ A_\alpha^2=\frac{\cos^2\delta(\theta_\alpha)}{2s^2 k}
+                   (1+O(k^{-1})).
+\]
+\bi{Indeed $\sum_{l=1}^{k-1}\cos^2(l\theta+\delta)=(k-1)/2-\sin\delta\cos(\theta+\delta)/(2\sin\theta)$ at a root. The correction is bounded at both endpoints. Thus integration against $\mu_k$ has error $O((\|f\|_\infty+\operatorname{Var}_{\rm tot} f)/k)$ for functions $f$ of bounded variation compared with the measure}
+{事实上在根处有 $\sum_{l=1}^{k-1}\cos^2(l\theta+\delta)=(k-1)/2-\sin\delta\cos(\theta+\delta)/(2\sin\theta)$，修正项在两端均有界。因此对有界变差函数 $f$，用 $\mu_k$ 积分与用下式积分相比，误差为 $O((\|f\|_\infty+\operatorname{Var}_{\rm tot} f)/k)$}
+\begin{equation}\label{eq:density}
+ \dd\mu=C_0\cos^2\delta(\theta)\dd\theta
+ =C_0\frac{\sqrt{1-\sinh^2(\gamma/2)}}{\cosh(\gamma/2)}\dd\gamma,\qquad
+ 0\le\gamma\le 2\arsinh 1 .
+\end{equation}
+\bi{Here $1/(2s^2)=1+\sqrt2$ and each $\theta_\alpha$ lies in its own interval of length $\pi/k$. Moreover $\gamma_\alpha\ge c_1\alpha/k$, so for each fixed integer $d\ge0$ and $r\ge0$,}
+{这里 $1/(2s^2)=1+\sqrt2$，每个 $\theta_\alpha$ 都落在对应的长 $\pi/k$ 的分区内。又因 $\gamma_\alpha\ge c_1\alpha/k$，对任意固定整数 $d\ge0$ 及 $r\ge0$ 有}
+\begin{equation}\label{eq:laplace}
+ \int \gamma^d e^{-r\gamma}\dd\mu_k\le C_d(1+r)^{-1-d}.
+\end{equation}
+\bi{For $r\ge1$ bound $\gamma^d e^{-r\gamma/2}$ by $C_d r^{-d}$ and sum the remaining geometric series. The same estimate holds for $\mu$.}
+{当 $r\ge1$ 时，用 $C_d r^{-d}$ 控制 $\gamma^d e^{-r\gamma/2}$ 并对其余几何级数求和。$\mu$ 也满足该估计。}

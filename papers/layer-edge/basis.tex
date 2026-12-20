@@ -1,0 +1,51 @@
+\section{\bi{An orthogonal basis and deleted edges}{正交基和删边图}}\label{sec:basis}
+
+\bi{Allow any subset $G$ of the horizontal edges, the same in every row. In \eqref{eq:T} count only those edges in $e(A)$, leaving $Y^{a}$ unchanged. Thus the minus gas has activity $X Y^2$ per site and factor $1+w$ for each occupied bond, including vertical bonds. We also use paths and disjoint unions obtained this way. Write $t=\sqrt X$. All transposes in analytic formulas are ordinary transposes. Norm estimates use absolute values.}
+{允许只保留水平边的任意子集 $G$，每行保留相同的边。式 \eqref{eq:T} 中 $e(A)$ 只计保留的边，$Y^{a}$ 不变。这样负点气体的单点活度为 $X Y^2$，每条双端负的键另乘 $1+w$，竖直键也如此。下文也使用由此得到的路径和不交并。写 $t=\sqrt X$。解析公式中的转置均为普通转置，范数估计使用绝对值。}
+
+\subsection{\bi{Uniform conditional expansions}{一致的条件展开}}
+\bi{Use the infinite vertical cylinder. Let $n_i$ indicate a minus spin. Even after arbitrarily pinning other sites, the probability of $n_i=1$ is $X f_i(X)$, where $f_i$ is analytic and uniformly bounded in a fixed complex disc about zero. Its value at zero is $Y^2(1+w)^s$, with $s$ the number of pinned minus neighbours. Joint occupation of $m$ specified distinct sites therefore has probability bounded in modulus by $(C|X|)^m$.}
+{使用竖直无限的圆柱。令 $n_i$ 为负自旋示性函数。即使任意固定其余部分格点，$n_i=1$ 的概率也可写成 $X f_i(X)$，其中 $f_i$ 在零点附近固定的复圆盘内解析且一致有界。其零点值为 $Y^2(1+w)^s$，$s$ 是已固定的负邻居数。因此指定 $m$ 个不同点同时为负的概率模至多为 $(C|X|)^m$。}
+\bi{Indeed in finite volume the remaining activities are $X Y^2(1+w)^{s_i}$, $s_i\le4$. By the multivariate Lee--Yang theorem \cite[Thm.~8.1]{LY} there are no partition zeros if each activity has modulus less than $Y^2$. This follows by passing to spin fugacities, multiplying the activity at a site of remaining degree $d$ by $Y^{-d/2}$. In $A+z_i B$ as a function of that activity we thus have $|B/A|\le Y^{-2}$, which bounds the occupation $z_i B/(A+z_i B)$ in a smaller disc. The joint bound follows by conditioning in sequence. Infinite-length limits follow by the positive transfer matrix on the real axis and normal families. The same local expansions give the plane limit: a coefficient of degree $r$ in a single-site probability depends only on sites within distance $r$ and their boundary data. To see this, take the log partition function with independent activities. Setting all variables outside a disconnected support to zero gives a product, so only connected supports occur in its logarithm. Apply the logarithmic derivative at the chosen site. This argument also proves uniqueness of local limits at sufficiently small positive $X$ for arbitrary boundary spins.}
+{事实上有限体积中剩余活度为 $X Y^2(1+w)^{s_i}$，$s_i\le4$。由多变量 Lee--Yang 定理 \cite[定理~8.1]{LY}，只要各活度模小于 $Y^2$，配分函数无零点。这里转换到自旋逸度时，剩余度为 $d$ 的格点上活度乘以 $Y^{-d/2}$。故以该活度为变量的配分函数 $A+z_i B$ 满足 $|B/A|\le Y^{-2}$，在较小圆盘内即可控制占据概率 $z_i B/(A+z_i B)$。逐点条件化给出联合界。由实轴上的正转移矩阵和正规族得到无限长度极限。同样的局部展开给出平面极限。单点概率的 $r$ 次系数只依赖距离 $r$ 内的点及其边界数据。事实上给每点引入独立活度，将不连通支撑以外的变量置零后配分函数分解为乘积，故其对数只含连通支撑。再对指定点取对数导数即可。此论证也证明了充分小正 $X$ 时任意边界自旋下局部极限的唯一性。}
+
+\subsection{\bi{Two bases}{两套基}}
+\bi{Order the sites in one row arbitrarily. Let $p_i=X f_i$ be the probability of occupation conditioned on the preceding sites in that row, as a function of their values. With row law $\pi$ define}
+{将一行各点任意排序。令 $p_i=X f_i$ 是给定同行排在前面的各点后的占据概率，视为前面各点取值的函数。以 $\pi$ 表示行分布，定义}
+\[
+ \chi_A=\prod_{i\in A}\frac{n_i-p_i}{t\sqrt{f_i(1-X f_i)}} .
+\]
+\bi{Square roots start positive and are analytic in a uniform disc by the bounds at zero. The $\chi_A$ are orthonormal in $L^2(\pi)$ for real $t>0$: integrate the last site first, using conditional mean zero and variance one. If $\psi$ is the positive unit Perron vector, $\pi(S)=\psi_S^2$. In this basis the normalized transfer has matrix}
+{由零点处的界，平方根可从正值出发在一致圆盘中解析选取。实 $t>0$ 时 $\chi_A$ 在 $L^2(\pi)$ 中正交归一。从末点起积分，依次使用条件均值零和方差一即可。正单位主向量为 $\psi$ 时 $\pi(S)=\psi_S^2$。在此基中归一化转移的矩阵为}
+\[
+ M_{AB}=\E[\chi_A(\text{row }0)\chi_B(\text{row }1)]
+       =(U\trp T U)_{AB}/\lambda_0,\qquad U_{S,A}=\psi_S\chi_A(S).
+\]
+\bi{The identity follows from the joint row law $\psi_S T_{ST}\psi_T/\lambda_0$ (using $T$ also as a row index here). For two orders $o,o'$ write}
+{此式来自相邻行的联合分布 $\psi_S T_{ST}\psi_T/\lambda_0$（此处 $T$ 兼作行指标）。对两个排序 $o,o'$ 写}
+\[
+ W^{oo'}=U_o\trp U_{o'},\qquad
+ W^{oo'}_{A,B}=\E[\chi_A^{o}\chi_B^{o'}].
+\]
+\bi{All these matrices factor on disconnected graphs, using the induced orders on the components. Every $\chi_A$ with $A\ne\varnothing$ has mean zero.}
+{这些矩阵均在不连通的图上按分支分解，各分支取诱导排序。每个 $A\ne\varnothing$ 的 $\chi_A$ 均有零均值。}
+
+\begin{lemma}\label{lem:degree}
+\bi{There are expansions $M_{AB}=t^{a+b}B_{AB}(X)$ with $B$ analytic entrywise. For some constant $C=C(K)$ and $r\ge0$,}
+{有展开 $M_{AB}=t^{a+b}B_{AB}(X)$，其中 $B$ 逐项解析。存在常数 $C=C(K)$ 使对 $r\ge0$ 有}
+\begin{equation}\label{eq:bdb}
+ \sum_{|B|=b}|[X^r]B_{AB}|\le C^{r+a+b+1}.
+\end{equation}
+\bi{The same bound holds with rows and columns exchanged. As functions of the horizontal edge indicators, these coefficients have multilinear degree at most $C(r+a+b+1)$. For $W=W^{oo'}$, $W(0)=I$, and $[t^m]W_{A,B}$ vanishes for $m<|A\triangle B|$, has edge degree $\le C(m+a+b+1)$ and satisfies \eqref{eq:bdb} with $r$ replaced by $m$ and $B_{AB}$ by $W_{A,B}$, using $[t^m]$.}
+{行列交换后同样成立。这些系数作为水平边示性变量的函数，多线性次数至多为 $C(r+a+b+1)$。对 $W=W^{oo'}$，有 $W(0)=I$，且 $[t^m]W_{A,B}$ 在 $m<|A\triangle B|$ 时消失，边次数至多 $C(m+a+b+1)$，满足式 \eqref{eq:bdb} 中以 $m$ 代 $r$、以 $[t^m]W_{A,B}$ 代 $[X^r]B_{AB}$ 的界。}
+\end{lemma}
+\begin{proof}
+\bi{Expand $t\chi_{\{i\}}=n_i g_i+X h_i$. The coefficients at order $r$ of $g_i,h_i$ have sup norm at most $C^{r+1}$ and depend only on the past occupations and horizontal edges within horizontal distance $r+2$. This follows from the connected supports for $f_i$ above and composition of power series. There are at most $2r+5$ such horizontal positions, since the same bonds are deleted in every row.}
+{展开 $t\chi_{\{i\}}=n_i g_i+X h_i$。$g_i,h_i$ 的 $r$ 次系数上确界范数至多 $C^{r+1}$，仅依赖水平距离 $r+2$ 内的在先占据和水平边。这由上文 $f_i$ 的连通支撑和幂级数复合得到。由于每行删边相同，这样的水平位置至多 $2r+5$ 个。}
+\bi{In a product of $l=a+b$ such factors choose $m$ explicit occupations and coefficients of total order $s$ in $g,h$. The remaining bounded function of at most $C(l+s)$ bits is a multilinear polynomial in those occupations with coefficient sum at most $C_1^{l+s}$, by Boolean inversion. Each term still requires the $m$ explicit sites, all distinct on the two rows. Its expectation has a factor $X^m$ by the joint bound. Together with $X^{l-m+s}$ and division by $t^l$ this gives $t^l X^s$. Summing the exponentially bounded choices gives the entry bound $C^{l+r+1}$ at order $r$ in $B$. A joint probability coefficient of order $v$ has edge degree at most $2v$: expand the finite partition quotient in occupied sets whose total size is at most $v$. The bound passes to the infinite cylinder. Thus the edge degrees, including those of the local coefficients, are $O(l+r+1)$.}
+{在 $l=a+b$ 个这样的因子中选出 $m$ 个显式占据，并在 $g,h$ 中选总阶数 $s$ 的系数。剩余有界函数依赖至多 $C(l+s)$ 个比特，由布尔反演可写为这些占据的多线性多项式，系数绝对值之和至多 $C_1^{l+s}$。每项仍要求 $m$ 个显式格点被占据，这些点在两行中互异。由联合界，其期望含因子 $X^m$。合并 $X^{l-m+s}$ 并除以 $t^l$ 即得 $t^l X^s$。对至多指数多个选择求和，得到 $B$ 的 $r$ 次系数逐项界 $C^{l+r+1}$。联合概率的 $v$ 次系数边次数至多为 $2v$，因为将有限配分函数之商按占据集展开时总点数至多为 $v$。此界可传至无限圆柱。因此计入局部系数后的边次数为 $O(l+r+1)$。}
+\bi{For $W$ the same expansion requires at least $m-|B\cap A|$ distinct sites because the factors live on a single row. Hence the first possible power of $t$ is $|B\triangle A|$. The same exponential and degree bounds apply with this loss. At fixed width the probability of exactly $S$ has leading term $X^{|S|}d_S^2$, by the connected expansion or \eqref{eq:T}. On that event the product of the conditional square roots in $\chi_S$ after removing $t^{|S|}$ starts at $d_S$, since each internal edge is counted once. Thus $U_{S,A}=O(t^{|S\triangle A|})$, $U(0)=I$ and $W(0)=I$.}
+{对 $W$，两因子位于同一行，同样的展开保证至少有 $m-|B\cap A|$ 个不同点。因此 $t$ 最低可能次数为 $|B\triangle A|$。计入该损失后同样得到指数界和次数界。固定宽度时，由连通展开或式 \eqref{eq:T}，恰占据 $S$ 的概率首项是 $X^{|S|}d_S^2$。在此事件上，$\chi_S$ 的条件平方根之积除去 $t^{|S|}$ 后首项为 $d_S$，因为每条内边恰计一次。故 $U_{S,A}=O(t^{|S\triangle A|})$，$U(0)=I$ 且 $W(0)=I$。}
+\bi{Finally, a nonzero coefficient of edge degree $\le D$ is nonzero on some graph with at most $D$ edges, by multilinear inversion. Every component there meeting $A$ or $B$ meets both, by factorization and centering. Thus $B$ lies in intervals around the $a$ points of $A$ with total left and right extensions at most $2D$ (choose one centre per component). There are at most $2^{2D+2a}$ ways to distribute the extensions and at most $2^{a+2D}$ subsets in each union. The empty indices follow directly by centering. Reversing roles gives column bounds as well. This proves \eqref{eq:bdb} and the claimed norm bounds by the row and column sum test.}
+{最后，边次数 $\le D$ 的非零系数由多线性反演可知在某个至多含 $D$ 条边的图上非零。由分解性和中心化，其中遇到 $A$ 或 $B$ 的每个分支均同时遇到两者。于是 $B$ 位于以 $A$ 中 $a$ 点为中心的区间并内，左右总延伸长度至多 $2D$（每个分支选一个中心）。分配延伸长度的方法至多 $2^{2D+2a}$ 种，每个区间并内至多有 $2^{a+2D}$ 个子集。空指标直接由中心化处理。互换角色给出列界。由行列和检验即得式 \eqref{eq:bdb} 和所述范数界。}
+\end{proof}

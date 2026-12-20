@@ -1,0 +1,25 @@
+专题	稿号	中文短题	英文短题	导读	英文导读
+A	interval	由单个系数多项式估计临界点	Bracketing the transition from one coefficient	各维数下，阶数增加能把区间缩短多少？	How quickly does a certified temperature interval shrink with the order?
+A	algebra	混合偏导与微分超越性	Mixed derivatives and differential transcendence	Luo 与 Tian 的液滴方法如何用于三维固定场？	How does the droplet method of Luo and Tian apply at fixed field in three dimensions?
+A	covers	绕行秩与多素数覆盖	Winding rank and cyclic covers	组合小覆盖怎样消掉越过周期边界的图？	How many series coefficients can a family of small covers recover?
+A	rings	拆点环接后的逐点系数	Rooted coefficients on rings of split graphs	增加一份图，哪个格点在哪一阶最先改变？	At which order can a marked site detect a longer ring?
+A	chain-width	正链混合中的有限信息	Finite information in positive chain mixtures	给定有限个强场系数后，磁化还可变化多少？	How much uncertainty remains after matching the first coefficients?
+A	recurrence	割边数与代数递推	Can the coefficients obey an algebraic recurrence?	从单棵树到两棵树的乘积，为什么可递推性会消失？	Two trees have algebraic magnetizations. What changes on their product?
+B	profiles	等周下界能否保证渗流？	Isoperimetry and the onset of percolation	等周条件在固定维数的格点子图中有多强？	Does restricting to induced lattice subgraphs improve the criterion?
+B	critical	增长指数一的临界地毯	Critical correlations on carpets of growth exponent one	相同的体积增长指数能容纳哪些临界衰减？	Identical volume exponents allow different critical decay laws.
+B	jump	变倍率外框上的磁化跳跃	The magnetization jump on variable frames	稀薄图上哪种长程作用会固定跳跃振幅？	Which long-range interaction fixes the amplitude at the jump?
+B	cohesion	加权割与一致有序	Weighted cuts and uniform order	什么条件能让各起点的渗流概率有共同的正下界？	When is the probability of reaching infinity uniform in the root?
+B	balls	双曲球边缘的相变	Ordering near the boundary of hyperbolic balls	从球的外层看，临界值为何与完整格的唯一性有关？	Why does the bulk uniqueness threshold appear near the boundary?
+C	agler	有外场时远点的总响应	The total response beyond a graph distance	如何直接控制所有远点的响应之和？	What bounds the summed effect of all distant spins?
+C	trees	最短网络和三点关联	The shortest network for spin cumulants	两点关联的方向衰减率怎样约束多点关联？	Does the two-point decay norm control every branch?
+C	slopes	质量的场导数随方向如何改变？	Field derivatives of the directional mass	轴向和对角都超过二时，中间方向可以低于二。	An intermediate direction can lie below both symmetry directions.
+C	layer-edge	整数质量阈值的转移谱	Transfer spectra at integer mass thresholds	连续谱底附近哪些束缚对会改变首项计数？	Which bound pairs change the leading count at the continuum edge?
+C	shear	剪切环面上的双向交叉	Competing windings on sheared tori	两个方向相差几个格点，交叉中心能移动多远？	How far do integer offsets move a crossover?
+D	edge	从磁场边缘到复温度零点	From the field edge to Fisher zeros	高温一侧的边缘能约束哪些复温度区域？	What does the high-temperature field edge force in complex temperature?
+D	droplet	Wulff 过渡处的零点	Zeros at the Wulff transition	离整条实轴最近和离原点最近，是两个问题。	Distance to the real axis and distance to the origin probe different scales.
+D	sampling	在分形上取样临界自旋	Fractal samples of critical planar spins	分布趋于高斯时，高阶累积量和首零还留下什么？	Which features survive Gaussian normalization?
+E	grid	镜像窗口的精确秩	Exact ranks of reflected spin windows	单自旋和整块联合分布各传递多少独立信息？	How many independent observables cross a reflection line?
+E	layer-spectrum	自由边界附近的层组合	Spin combinations near a free boundary	消去最慢的模式后，跨切口的谱还剩多少？	What remains after the slowest layer combination is removed?
+E	power-rank	逼近临界关联需要多少条链？	Approximating a critical correlation by chains	相对误差怎样随矩阵秩和观测长度改变？	How does relative error depend on rank and observation length?
+E	critical-matrix	临界压强的双矩阵误差	Two-matrix error at criticality	有限矩阵维数对变分压强造成多大限制？	How costly is finite bond dimension at the critical point?
+E	renewal	边界连续段与更新方程	Boundary runs and renewal equations	从一条连续正自旋段能读出哪些体相信号？	How much bulk information is encoded in a boundary run?

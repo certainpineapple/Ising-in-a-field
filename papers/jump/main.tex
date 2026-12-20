@@ -1,0 +1,41 @@
+\newcommand{\shortTitle}{\bi{Critical magnetization on square frames}{方形外框上的临界磁化}}
+\input{preamble}
+\usepackage{tikz}
+\title{\bi{The critical magnetization jump on square frames\\with a long-range Ising interaction}
+{变倍率方形外框上长程 Ising 模型的\\临界磁化跳跃}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\conn}{\leftrightarrow}
+\newcommand{\mc}{M_{\mathrm c}}
+\newcommand{\bc}{\beta_{\mathrm c}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Vol}{\mathcal V}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Bhattacharya established the critical jump identity for translation-invariant inverse-square chains. We study a related question on a family of nonuniform graphs. At each step retain one row of blocks around a square of side ratio $b_r\ge3$. We consider the Ising ferromagnet on the resulting infinite graph with pair interaction $K/F(d)^2$, where $F$ interpolates the volume linearly between successive frame sizes with a prescribed jump at each endpoint. If $\sum_r2^{-r}\log b_r=\infty$, the right field derivative $M$ of the pressure per site jumps at a finite positive inverse temperature and $2\bc K M(\bc)^2=1$. An arbitrary uniform nearest-neighbor ferromagnetic coupling is allowed. The lower bound comes from crossings of single rows next to holes. For the reverse bound, joining two free strips at a cut gains at least the contributions from two disjoint cuts at the preceding scale. Summing these gains selects strips with controlled boundary costs even when no single layer dominates its predecessors. A finite random-cluster argument transfers the resulting strip order to the graph. We also identify a class of anisotropic tails with the same critical product.}
+{Bhattacharya 已对平移不变的反平方链证明了临界跳跃等式。本文考察一类非均匀图上的相应问题。每一步在边长倍率为 $b_r\ge3$ 的方阵上保留一圈子块。考虑所得无限图上作用为 $K/F(d)^2$ 的铁磁 Ising 模型，其中体积标尺 $F$ 在相邻两级边长之间正比于距离，在层端点取规定的跳跃值。若 $\sum_r2^{-r}\log b_r=\infty$，单位点压强的零场右导数 $M$ 在有限正逆温处跳跃，且 $2\bc K M(\bc)^2=1$。允许叠加任意统一的最近邻铁磁耦合。下界来自孔边单排通道的横穿概率。反向估计利用自由条带拼合时的配分函数增益，每层切口至少容纳前一层两个不交切口的贡献。跨层累加可选出边界代价增量受控的条带，即使没有任何大层能压过此前各层的累积代价。再用有限随机簇论证将条带内的有序传回原图。我们还给出一类满足相同临界乘积公式的各向异性尾。}
+\end{abstract}
+
+\input{setup}
+\input{lower}
+\input{cut}
+\input{profile}
+\input{holes}
+\input{seed}
+\input{end}
+\input{addresses}
+\clearpage
+
+\bi{This manuscript uses the geometry of \cite{frames} and adapts methods from \cite{DGT,Wang,Bhat}.}
+{本文沿用文献 \cite{frames} 的几何，改写文献 \cite{DGT,Wang,Bhat} 的方法。}
+
+\input{contributions}
+\input{sources}
+\end{document}

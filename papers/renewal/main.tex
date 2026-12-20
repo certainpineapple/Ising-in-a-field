@@ -1,0 +1,348 @@
+\newcommand{\shortTitle}{\bi{Boundary runs and the Ising pressure}{边界连续段与伊辛压强}}
+\input{preamble}
+\title{\bi{The leading mass of Ising boundary runs and a filtered renewal equation}{伊辛边界连续段的主原子质量与滤波更新方程}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{In the square-lattice ferromagnet, fix a row of plus spins and observe the probability of a consecutive plus run next to it. We prove that the moment measure of these probabilities has mass at least one quarter at its right endpoint, uniformly down to zero field. Using the pressure representation of Gamarnik and Katz, we obtain an estimate from runs of length at most $2k+1$ with error at most $3/(2k+1)^2$. In a positive field we compare two orders of pinning to control a singular integral at the edge of the remaining spectrum. A polynomial filter then makes the convergence factor of a positive renewal scheme equal to the bulk axial correlation factor. Its extra run length is $O(h^{-1/2}\log(1/h))$ at small field. All bounds concern exact half-plane data.}
+{在正方晶格铁磁模型中固定一行正自旋，观察邻行上连续一段自旋全正的概率。我们证明这些概率的矩测度在右端点至少有四分之一的质量，此界在零场仍成立。利用 Gamarnik 和 Katz 的压强表示，由长度至多 $2k+1$ 的连续段得到压强估计，误差至多 $3/(2k+1)^2$。正场下，比较两种固定自旋的顺序可以控制剩余谱边缘上的奇异积分。再用多项式滤波使正系数更新方程的收敛因子等于体内轴向关联因子。弱场时额外段长为 $O(h^{-1/2}\log(1/h))$。这些界以精确的半平面概率为输入。}
+\end{abstract}
+
+\section{\bi{What information is in a boundary run?}{边界连续段包含哪些信息？}}
+\bi{Give square-lattice spin configurations $\sigma_x=\pm1$ weights proportional to}
+{正方晶格自旋 $\sigma_x=\pm1$ 的权重正比于}
+\[
+ \exp\Big\{K\sum_{x\sim y}\sigma_x\sigma_y+h\sum_x\sigma_x\Big\},
+ \qquad K>0,\quad h\ge0 ,
+\]
+\bi{counting each bond once. Write $p$ for the infinite-volume limit of log partition function per site. Take plus boundary conditions throughout. In the half-plane with row zero fixed plus, let $I_i$ denote the indicator of a plus spin at $(i,1)$ and put}
+{每条键只计一次。记单位格点对数配分函数的热力学极限为 $p$。全篇用正边界。在第零行固定为正的半平面上，记 $I_i$ 为 $(i,1)$ 处自旋为正的示性函数，置}
+\[
+ u_n=\Pr(I_1=\cdots=I_n=1),\quad u_0=1,\quad
+ r_n=u_{n+1}/u_n,\quad b=e^{2K+h-p},\quad X=e^{-2h}.
+\]
+\bi{Write $M$ for full-plane plus-state magnetization. For $h>0$ denote by $\zeta$ the $n$th-root limit of the full-plane covariance of two spins at displacement $(n,0)$. Thus $-1/\log\zeta$ is the axial correlation length.}
+{记 $M$ 为全平面正边界极限中的磁化强度。$h>0$ 时，记全平面上位移 $(n,0)$ 的自旋协方差的 $n$ 次方根极限为 $\zeta$，轴向关联长度即 $-1/\log\zeta$。}
+
+\begin{theorem}\label{thm:mass}
+\bi{There is a probability measure $\mu$ on $[0,b]$ with}
+{存在 $[0,b]$ 上的概率测度 $\mu$ 满足}
+\begin{equation}\label{eq:mass}
+ u_n=\int t^n\,d\mu(t),\qquad
+ \alpha:=\mu\{b\}\ \ge\ \frac{(1+M)^2}{4b}\ \ge\ \frac14 .
+\end{equation}
+\bi{For integer $k\ge0$, form the largest Rayleigh quotient over real polynomials with positive denominator, using only $u_0,\ldots,u_{2k+1}$,}
+{给定非负整数 $k$，仅用 $u_0,\ldots,u_{2k+1}$，在分母为正的实多项式上取最大瑞利商，}
+\[
+ s_k=\max_{\deg Q\le k}\frac{\int t Q(t)^2\,d\mu(t)}{\int Q(t)^2\,d\mu(t)} .
+\]
+\bi{With $T_k(\cos\theta)=\cos(k\theta)$ one has}
+{用 $T_k(\cos\theta)=\cos(k\theta)$ 表示切比雪夫多项式，则}
+\begin{equation}\label{eq:ritz}
+ 0\le 2K+h-\log s_k-p=\log(b/s_k)
+ \le\log\left(1+3\min\{(2k+1)^{-2},T_k(2/X-1)^{-2}\}\right).
+\end{equation}
+\end{theorem}
+
+\bi{A separate question is how to recover both $p$ and the physical decay rate from the same sequence. Given $v_0=1$ and moments $v_j$ specified below, use the renewal recursion}
+{还有一个问题是能否从同一数列同时恢复 $p$ 与物理衰减率。给定 $v_0=1$ 和下文指定的各阶矩 $v_j$，用更新递推}
+\begin{equation}\label{eq:renew}
+ g_n=v_n-\sum_{i=1}^{n-1}g_i v_{n-i},\qquad
+ P_N(z)=\sum_{n=1}^N g_n z^n,\qquad F(z)=\sum_{n\ge1}g_n z^n.
+\end{equation}
+\bi{Let $J_N$ be the positive root of $P_N(z)=1$. A zero in the denominator of the renewal transform can give a convergence factor larger than $\zeta$. The following choices exclude that possibility.}
+{令 $J_N$ 为 $P_N(z)=1$ 的正根。更新变换的分母若有零点，收敛因子就可能大于 $\zeta$。以下选择排除了这种情况。}
+
+\begin{theorem}\label{thm:renew}
+\bi{Suppose $h>0$. Set}
+{设 $h>0$，令}
+\[
+ E=e^{2(h+K)},\qquad c=1+\frac{2(E-1)}{1+e^{-2K}},\qquad
+ v_j=\frac{\int t^j W(t)\,d\mu(t)}{\int W(t)\,d\mu(t)} .
+\]
+\bi{Either choice of weight works.}{以下两种权重均可使用。}
+\begin{enumerate}
+\item \bi{A shift $W(t)=t^\ell$, where $\ell\ge0$ is an integer such that $X^\ell\le c(1-X)$.}{平移 $W(t)=t^\ell$，其中非负整数 $\ell$ 满足 $X^\ell\le c(1-X)$。}
+\item \bi{A polynomial filter with}{多项式滤波，取}
+\begin{align}
+ k&=\left\lceil\frac{\operatorname{arcosh}\sqrt{8/(1-X)}}
+             {\operatorname{arcosh}((3-X)/(1+X))}\right\rceil,\nonumber\\
+ B&=X s_k\left(1+\frac{3}{T_k(2/X-1)^2}\right),\qquad
+ W(t)=T_k(2t/B-1)^2. \label{eq:filter}
+\end{align}
+\end{enumerate}
+\bi{In both cases $g_n>0$, $J_N\downarrow J=1/b$, and}
+{两种选择下均有 $g_n>0$，$J_N\downarrow J=1/b$，且}
+\begin{align}
+ \operatorname{rad} F=J/\zeta,\qquad F(J/\zeta)&<\infty,\qquad
+ g_{n+1}/g_n\uparrow b\zeta\quad(n\ge1),\label{eq:rad}\\
+ e_N=2K+h+\log J_N-p&=o(\zeta^N),\qquad e_{N+1}/e_N\longrightarrow\zeta .
+ \label{eq:err}
+\end{align}
+\bi{The filter uses run lengths at most $N+2k$ for $N\ge1$, with $2k=O(h^{-1/2}\log(1/h))$ as $h\downarrow0$.}
+{滤波方案在 $N\ge1$ 时所需最大段长为 $N+2k$，其中 $h\downarrow0$ 时 $2k=O(h^{-1/2}\log(1/h))$。}
+\end{theorem}
+
+\paragraph{\bi{Scope and earlier work.}{范围和前作。}}
+\bi{The cavity formula for pressure belongs to the framework of Gamarnik and Katz \cite[Thm.~1]{GK}. For this particular boundary, the source manuscript \cite{corners} already derives the moment law, the identification of its two rightmost spectral scales, integrability at the second edge, and the conclusions in \eqref{eq:rad}--\eqref{eq:err} (ratios from $n=2$) after a sufficiently long shift. Its explicit test in \texttt{radius.tex} uses $4X^\ell/[\epsilon^4(1-X)]\le\alpha_0/2$, where $\epsilon$ bounds a nearest-neighbour covariance from below and $\alpha_0=\exp(-2qX^2-2q^2X^5/(1-X))$ with $q=e^{-2K}$. At fixed $K$ this test requires order $h^{-2}$ extra spins. Our test for the ordinary shift needs at most order $h^{-1}\log(1/h)$, and allows zero shift whenever $c(1-X)\ge1$. For example $h\ge(\log 2)/2$ suffices since $c\ge E\ge 1/X$.}
+{压强的空腔公式属于 Gamarnik 和 Katz 的方法 \cite[定理~1]{GK}。关于这里的边界，原稿 \cite{corners} 已导出矩表示、主原子和剩余谱右端点的物理意义、剩余谱边缘的可积性，并对充分长的平移证明了式 \eqref{eq:rad}--\eqref{eq:err}（比值从 $n=2$ 开始）。原稿 \texttt{radius.tex} 的显式检验为 $4X^\ell/[\epsilon^4(1-X)]\le\alpha_0/2$，其中 $\epsilon$ 是最近邻协方差下界，$\alpha_0=\exp(-2qX^2-2q^2X^5/(1-X))$，$q=e^{-2K}$。固定 $K$ 时这个检验要求额外段长达到 $h^{-2}$ 量级。本文普通平移的检验至多需要 $h^{-1}\log(1/h)$ 量级，且 $c(1-X)\ge1$ 时可以不平移。例如 $h\ge(\log 2)/2$ 时已经足够，因为 $c\ge E\ge 1/X$。}
+
+\bi{Our inputs are the uniform bound \eqref{eq:mass} and a comparison of two orders of fixing spins, which controls the singular integral with a field-dependent constant. The Rayleigh quotient is a classical moment bound \cite[Thms.~3.3, 3.5]{Lass}. Its Chebyshev estimate uses the same argument as the Kaniel--Paige--Saad bound, used for transfer matrices e.g.\ in \cite[Eq.~(9)]{Wag}. We use that estimate a second time to design a renewal equation without knowing $b$ or $\zeta$. The results do not estimate the cost of measuring or computing the $u_n$, or the effect of noise on the moment matrices.}
+{本文用到的新估计是统一下界 \eqref{eq:mass}，以及通过比较两种固定自旋的次序给奇异积分建立的显式场依赖界。瑞利商本身是经典的矩界 \cite[定理~3.3、3.5]{Lass}。其切比雪夫估计沿用 Kaniel--Paige--Saad 界的论证，转移矩阵应用见 \cite[式~(9)]{Wag}。我们再次利用这个估计，在未知 $b,\zeta$ 时设计更新方程。这里没有估计观测或计算 $u_n$ 的代价，也没有控制噪声对矩矩阵的影响。}
+
+\section{\bi{Pressure and the atom}{压强和主原子}}
+\subsection{\bi{Local estimates}{局部估计}}
+\bi{Use FKG association \cite[Prop.~1]{FKG}, including after conditioning on spins. In particular, probabilities of increasing events rise when extra sites are pinned plus. Expanding a region with plus boundary releases pins, so all required local limits exist by monotonicity. Let $h>0$ for now. For any set of plus pins, distinct free sites $i,y$ satisfy}
+{使用 FKG 正关联 \cite[命题~1]{FKG}，包括在给定部分自旋的系统中。特别地，增添正固定点时递增事件的概率上升。扩大正边界区域相当于释放固定点，所以所需的局部极限由单调性存在。先令 $h>0$。对于任意正固定点集和两个互异的未固定点 $i,y$，有}
+\begin{equation}\label{eq:ly}
+ 0\le \Pr(I_i=1\mid I_y=1)-\Pr(I_i=1)
+ \le \frac{2 X^{1+|i-y|_1}}{(1-X)^2},
+\end{equation}
+\bi{where we also write $I_i$ for the plus indicator at a general site. To see this in a finite region, divide out the all-plus weight and use separate activities $z_x$ for minus spins. The resulting partition polynomial is nonvanishing in the unit polydisk by Lee--Yang \cite[Thm.~8.1]{LY}. Pins correspond to zero activities. Writing the polynomial as $A+z_i B$ gives $A\ne0$, $|B/A|\le1$. Thus on setting all free activities equal to $z$, the plus probability has the form $1/(1+z C_i(z))$ with $|C_i|\le1$.}
+{此处也用 $I_i$ 表示一般格点的正自旋示性函数。证明时先在有限区域除去全正权重，给每个负自旋引入独立活度 $z_x$。由 Lee--Yang 定理 \cite[定理~8.1]{LY}，所得配分多项式在单位多圆盘内非零。正固定点对应活度零。将多项式写作 $A+z_i B$，则 $A\ne0$，$|B/A|\le1$。令未固定点的活度均为 $z$，正自旋概率具有形式 $1/(1+z C_i(z))$，其中 $|C_i|\le1$。}
+
+\bi{The log of the polynomial only has monomials of connected support. Indeed, after zeroing variables outside a disconnected support, the polynomial factors over its components. In the log of the plus probability the surviving terms must contain $i$, and terms changed by pinning $y$ must also contain $y$. Their degree is at least $1+|i-y|_1$. The change of $C_i$ therefore vanishes to order at least $|i-y|_1$. Schwarz's lemma bounds its size at $X$ by $2X^{|i-y|_1}$, giving \eqref{eq:ly}. The estimate passes to infinite regions.}
+{配分多项式的对数只含支撑连通的单项式，因为将不连通支撑之外的变量置零后，配分多项式可按连通分量分解。取正自旋概率的对数，留下的项必须含 $i$，再固定 $y$ 时改变的项还必须含 $y$，次数至少为 $1+|i-y|_1$。于是 $C_i$ 的变化至少有 $|i-y|_1$ 阶零点。由 Schwarz 引理，其在 $X$ 处的模至多为 $2X^{|i-y|_1}$，给出式 \eqref{eq:ly}。此界可传至无穷区域。}
+
+\bi{By translation $r_n$ is the plus probability after pinning the $n$ preceding sites. It increases to the corresponding half-line conditional probability. This limit is $b$. Indeed in a large square multiply the successive conditional probabilities of a plus spin in row order, starting at the bottom left. At a site far from the four sides, all earlier rows are fixed and the preceding part of its row is fixed. The error in replacing this conditional probability by the half-line limit vanishes uniformly with distance to the sides, by summing \eqref{eq:ly} over the other boundary pins. All probabilities are at least $1/2$. Taking logs per site, the all-plus probability gives $2K+h-p$ on one side and $\log\lim r_n$ on the other. This also proves existence of the pressure along squares.}
+{由平移，$r_n$ 是固定前 $n$ 点之后的正自旋概率，随 $n$ 上升至固定左半行时的条件概率。此极限等于 $b$。事实上，在大正方形中从左下角起逐行扫描，把各点正自旋的条件概率依次相乘。对远离四边的点，此前各行及本行前段已经固定。对其余边界固定点求和式 \eqref{eq:ly}，用固定左半行的极限替代该条件概率所生的误差随到边界的距离一致趋零。所有概率均至少为 $1/2$。全正概率取对数后按格点数平均，一边给出 $2K+h-p$，另一边给出 $\log\lim r_n$。这也证明了沿正方形取极限时压强的存在。}
+
+\subsection{\bi{A one-row displacement}{移动一行边界}}
+\bi{Use the infinite strip of $m$ free rows with both outside rows fixed plus. For column states $\sigma\in\{\pm1\}^m$ let $D$ be diagonal with entries}
+{考虑含 $m$ 行未固定自旋的无穷条带，上下两侧均固定为正。以 $\sigma\in\{\pm1\}^m$ 为列状态，设对角矩阵 $D$ 的元素为}
+\[
+ D_{\sigma\sigma}=\exp\Big\{h\sum_{j=1}^m\sigma_j+
+ K\sum_{j=0}^m\sigma_j\sigma_{j+1}\Big\},\qquad \sigma_0=\sigma_{m+1}=1 .
+\]
+\bi{Normalize $D^{1/2}(e^{Kss'})_{s,s'=\pm1}^{\otimes m}D^{1/2}$ by its largest eigenvalue to get $T$, a positive definite contraction with positive unit top eigenvector $\psi$. Let $P$ project onto states with $\sigma_1=1$. Multiplying column weights and taking long strips gives the column law $\psi^2$ and the strip run probabilities}
+{将 $D^{1/2}(e^{Kss'})_{s,s'=\pm1}^{\otimes m}D^{1/2}$ 除以最大特征值，得到正定压缩算子 $T$，其最大特征值对应正单位向量 $\psi$。令 $P$ 投影到 $\sigma_1=1$ 的列状态上。将各列权重相乘并取长条带极限，得到列分布 $\psi^2$ 及条带连续段概率}
+\[
+ u_n^{(m)}=\langle P\psi,(PTP)^{n-1}P\psi\rangle
+ =\langle\psi,(T^{1/2}PT^{1/2})^n\psi\rangle\quad(n\ge1).
+\]
+\bi{This follows since $T^L\to\psi\psi^{\mathsf T}$. In particular these are moments of a probability on $[0,1]$ \cite[\texttt{runs.tex}]{corners}. The largest eigenvalue $b_m$ of $PTP$ is simple on the range of $P$, with normalized nonnegative eigenvector $\phi$. Its contribution in the moment representation has mass}
+{这是因为 $T^L\to\psi\psi^{\mathsf T}$。特别地，这些数是 $[0,1]$ 上概率测度的矩 \cite[\texttt{runs.tex}]{corners}。在 $P$ 的像上，$PTP$ 的最大特征值 $b_m$ 单重，取对应归一化非负向量 $\phi$。矩表示中这一特征值的质量是}
+\[
+ \alpha_m=\langle\psi,\phi\rangle^2/b_m .
+\]
+\bi{Indeed the term is $b_m^{n-1}\langle\psi,\phi\rangle^2$. Ratios of successive strip moments tend to $b_m$. The tail error for a preceding run of length $n$ is bounded by the sum of \eqref{eq:ly} over earlier sites, uniformly in $m$. Taking first $m\to\infty$ at fixed $n$ and then $n\to\infty$ gives $b_m\to b$.}
+{事实上相应项为 $b_m^{n-1}\langle\psi,\phi\rangle^2$。相邻条带矩之比趋于 $b_m$。仅固定前 $n$ 点的尾部误差可用式 \eqref{eq:ly} 对更早各点求和来界定，对 $m$ 一致成立。先固定 $n$ 令 $m\to\infty$，再令 $n\to\infty$，得 $b_m\to b$。}
+
+\bi{To bound the overlap, observe that $\phi^2$ is the column law after fixing the entire first row plus, since its transfer matrix is proportional to the restriction of $PTP$. Couple the two columns in increasing order. Such a coupling follows, for example, from common uniform random numbers in heat-bath updates in finite boxes and taking limits. Let $a_j^{(m)}$ denote the original plus probability in row $j$, with $a_0^{(m)}=1$. The expected number of unequal sites is}
+{为控制重叠，注意 $\phi^2$ 正是第一行全部固定为正后的列分布，因为其转移矩阵正比于 $PTP$ 在相应子空间的限制。对两列作单调耦合，例如在有限矩形用相同均匀随机数作热浴更新再取极限。记原条带第 $j$ 行的正自旋概率为 $a_j^{(m)}$，约定 $a_0^{(m)}=1$。两列取值不同的点数期望为}
+\[
+ \sum_{j=1}^m \big(a_{j-1}^{(m-1)}-a_j^{(m)}\big).
+\]
+\bi{For fixed $j$ the summand tends to $a_{j-1}-a_j$ for half-plane probabilities $a_j$. For $j\ge2$ the summand is the response to fixing row one, at most $C_h X^{j-1}$ by summing \eqref{eq:ly} horizontally. Hence the sum converges by domination to $1-\lim_{j\to\infty}a_j=(1-M)/2$, using \eqref{eq:ly} once more for the bottom wall. This takes the strip limit before telescoping.}
+{固定 $j$ 时，求和项趋于半平面概率差 $a_{j-1}-a_j$。$j\ge2$ 时，此项是固定第一行的响应，将式 \eqref{eq:ly} 沿水平方向求和可得上界 $C_h X^{j-1}$。因此由控制收敛，整个和趋于 $1-\lim_{j\to\infty}a_j=(1-M)/2$，最后一步对下边界再次使用式 \eqref{eq:ly}。这里是在取条带极限后才进行望远镜求和。}
+
+\bi{The overlap $\sum_\sigma\sqrt{\psi_\sigma^2\phi_\sigma^2}$ dominates the sum of pointwise minima, hence the probability that the columns agree in this coupling. Thus $\liminf_m\langle\psi,\phi\rangle\ge(1+M)/2$. Compactness and convergence of all moments give weak convergence of the strip measures to $\mu$. The bounds on $b_m$ and $\alpha_m$ give \eqref{eq:mass} by taking closed neighbourhoods of $b$ and shrinking them.}
+{重叠 $\sum_\sigma\sqrt{\psi_\sigma^2\phi_\sigma^2}$ 至少是两分布逐项最小值的和，故至少是上述耦合下两列一致的概率。因此 $\liminf_m\langle\psi,\phi\rangle\ge(1+M)/2$。紧性和各阶矩的收敛给出条带测度到 $\mu$ 的弱收敛。对 $b$ 取闭邻域再将其缩小，由 $b_m$ 的极限和 $\alpha_m$ 的下界即得式 \eqref{eq:mass}。}
+
+\bi{At $h=0$ the same conclusion follows by taking $h\downarrow0$. In the plus state the infinite-volume increasing-event probabilities are infima of the finite-volume ones. Their right limits at zero agree with their values there by monotonicity and finite-volume continuity. The pressure is continuous by the uniform Lipschitz bound one in $h$. The closed-neighbourhood argument therefore applies again.}
+{在 $h=0$ 时，令 $h\downarrow0$ 即可。对正边界极限，递增事件的无穷体积概率是各有限体积概率的下确界。由单调性与有限体积连续性，在零点的右极限等于该点的值。压强对 $h$ 的一致 Lipschitz 常数为一，故连续。再用上述闭邻域论证即得。}
+
+\section{\bi{The second edge and a pressure estimate}{剩余谱边缘与压强估计}}
+\bi{Take $h>0$. Use $C_{ij}=\Cov(I_i,I_j)$ for indicators in any of the systems above, $U_n$ for the full-plane axial value and $H_n$ for the half-plane first-row value at separation $n$. We recall the comparisons from \cite[\texttt{bulk.tex}]{corners}, with indicator normalization.}
+{令 $h>0$。用 $C_{ij}=\Cov(I_i,I_j)$ 表示上述任一系统中的示性函数协方差，$U_n$ 表示全平面轴向间距 $n$ 的值，$H_n$ 表示半平面第一行相同间距的值。这里按示性函数的归一化重述 \cite[\texttt{bulk.tex}]{corners} 的比较。}
+
+\begin{lemma}\label{lem:compare}
+\bi{The limit $\zeta=\lim U_n^{1/n}$ exists and belongs to $(0,X]$. One has}
+{极限 $\zeta=\lim U_n^{1/n}$ 存在且属于 $(0,X]$，并且}
+\begin{equation}\label{eq:comp}
+ H_n^{1/n}\longrightarrow\zeta,\qquad
+ \eta^2 H_n\le r_n-r_{n-1}\le 2H_n\quad(n\ge1)
+\end{equation}
+\bi{for some $\eta=\eta(K,h)>0$.}{其中 $\eta=\eta(K,h)>0$。}
+\end{lemma}
+\begin{proof}
+\bi{For three distinct free sites, conditioning on the middle one and using FKG gives $C_{ij}\ge C_{ik}C_{kj}/\Var I_k\ge C_{ik}C_{kj}$. Adjacent free sites have covariance at least a constant $\eta>0$. Indeed after conditioning on all other sites their two-spin probability table has determinant $(e^{2K}-e^{-2K})/Z_2^2$ with $Z_2$ the two-spin partition function and fields bounded in absolute value by $h+3K$. The covariance of the two conditional means is nonnegative by monotonicity and FKG. Thus $U_n$ is positive and supermultiplicative. Its root limit equals its supremal root and is at most $X$ by \eqref{eq:ly}. A factor four between indicator and spin covariances does not affect this limit.}
+{对三个互异的未固定点，以中间点为条件，使用 FKG 得 $C_{ij}\ge C_{ik}C_{kj}/\Var I_k\ge C_{ik}C_{kj}$。相邻未固定点的协方差至少为常数 $\eta>0$。事实上给定其余自旋后，两自旋的概率表行列式为 $(e^{2K}-e^{-2K})/Z_2^2$，其中 $Z_2$ 是两自旋配分函数，场的绝对值至多为 $h+3K$。两条件均值的协方差由单调性和 FKG 知非负。因此 $U_n$ 为正且超乘，方根极限等于各阶方根的上确界，由式 \eqref{eq:ly} 至多为 $X$。示性函数与自旋协方差间的因子四不影响此极限。}
+
+\bi{By GHS \cite{GHS,Leb}, pinning additional sites plus reduces covariances at nonnegative fields. Thus $H_n\le U_n$. For the reverse root bound, go $d$ steps into the half-plane, repeat a horizontal block of length $j$ as often as possible, and complete the path with fewer than $j$ horizontal steps and $d$ vertical steps. The three-site bound gives}
+{由 GHS \cite{GHS,Leb}，非负场下额外固定正自旋会降低协方差。因此 $H_n\le U_n$。为得反向方根界，先向半平面内部走 $d$ 步，尽量重复长度 $j$ 的水平段，再走不足 $j$ 步的水平余段和 $d$ 步竖直段。由三点界得}
+\[
+ H_n\ge\eta^{2d+j}\,C_{(0,d+1),(j,d+1)}^{\lfloor n/j\rfloor}.
+\]
+\bi{Take roots and successively let $n,d,j\to\infty$. At fixed $j$ the block covariance tends to $U_j$ as $d\to\infty$. This follows by \eqref{eq:ly}, also applied after pinning one endpoint to compute the joint probability.}
+{取方根并依次令 $n,d,j\to\infty$。固定 $j$ 时，段端协方差随 $d\to\infty$ 趋于 $U_j$。这是式 \eqref{eq:ly} 的推论，计算联合概率时还可先固定一个端点再使用该式。}
+
+\bi{Pin sites $1,\ldots,n-1$ in the first row and denote the new covariance by $C^*$. Then $r_n-r_{n-1}=C^*_{0n}/r_{n-1}$, and $C^*_{0n}\le H_n$. Moving both endpoints one step inward costs at most two factors $\eta$ in the lower bound. Pinning the entire first row thereafter can only reduce the inner covariance and makes it equal to $H_n$. This proves \eqref{eq:comp}.}
+{固定第一行的 $1,\ldots,n-1$ 点，记新协方差为 $C^*$。则 $r_n-r_{n-1}=C^*_{0n}/r_{n-1}$，且 $C^*_{0n}\le H_n$。将两端各向内移动一步作下界，至多付出两个因子 $\eta$。随后再固定整个第一行只会降低内部协方差，并使其等于 $H_n$。这就证明了式 \eqref{eq:comp}。}
+\end{proof}
+
+\bi{Write}
+{记}
+\begin{equation}\label{eq:m}
+ m_j=u_j/b^j,\qquad d_n=1-r_{n-1}/b,\qquad
+ m_j=\alpha+\int s^j\,d\nu(s)
+\end{equation}
+\bi{where $\nu$ is the image under $s=t/b$ of $\mu$ with its top atom removed. By \eqref{eq:comp}, $d_n^{1/n}\to\zeta$ since $bd_n$ is the tail sum of the increments from $n$ onwards. Now $m_j-m_{j+1}=m_jd_{j+1}$ and $\alpha\le m_j\le1$. Taking roots of the moments of $(1-s)\,d\nu$ gives the supremum of its support, since every left neighbourhood of that endpoint has positive mass. Consequently $\sup\supp\nu=\zeta$.}
+{其中 $\nu$ 为去掉主原子后的 $\mu$ 在 $s=t/b$ 下的像。由式 \eqref{eq:comp}，$d_n^{1/n}\to\zeta$，因为 $bd_n$ 为从第 $n$ 项起的增量尾和。又 $m_j-m_{j+1}=m_jd_{j+1}$ 且 $\alpha\le m_j\le1$。对 $(1-s)\,d\nu$ 的矩取方根，极限即支撑上确界，因为该端点的每个左邻域均有正质量。于是 $\sup\supp\nu=\zeta$。}
+
+\begin{proof}[\bi{Completion of Theorem~\ref{thm:mass}}{定理~\ref{thm:mass} 的证明续}]
+\bi{The maximum exists after quotienting out polynomials of zero norm. For any polynomial $Q$ of degree at most $k$ with $Q(b)=1$,}
+{对零范数多项式取商后，最大值存在。任意次数至多为 $k$ 且 $Q(b)=1$ 的多项式均满足}
+\[
+ \frac b{s_k}-1\le
+ \frac{\int (b-t)Q^2\,d\mu}{\int tQ^2\,d\mu}
+ \le\frac{1-\alpha}{\alpha}\max_{0\le x\le X}(1-x)Q(bx)^2 .
+\]
+\bi{At $h=0$ use only support in $[0,b]$. Take first $Q(bx)=U_{2k}^{\rm Ch}(\sqrt x)/(2k+1)$, with $U_n^{\rm Ch}(\cos\theta)=\sin((n+1)\theta)/\sin\theta$. This is a polynomial in $x$ of degree $k$ by parity and bounds the maximum by $(2k+1)^{-2}$. Next take $Q(bx)=T_k(2x/X-1)/T_k(2/X-1)$. This gives the second bound in \eqref{eq:ritz} and completes the proof.}
+{在 $h=0$ 时只用支撑属于 $[0,b]$。先取 $Q(bx)=U_{2k}^{\rm Ch}(\sqrt x)/(2k+1)$，其中 $U_n^{\rm Ch}(\cos\theta)=\sin((n+1)\theta)/\sin\theta$。由奇偶性知这是关于 $x$ 的 $k$ 次多项式，最大值至多为 $(2k+1)^{-2}$。再取 $Q(bx)=T_k(2x/X-1)/T_k(2/X-1)$，得到式 \eqref{eq:ritz} 的第二个界，证毕。}
+\end{proof}
+
+\section{\bi{Two orders of pinning}{两种固定次序}}
+\begin{proposition}\label{prop:sum}
+\bi{For $h>0$ let $R=1/\zeta$. Then}{设 $h>0$，令 $R=1/\zeta$。则}
+\begin{equation}\label{eq:sum}
+ \sum_{n\ge1}d_nR^n<\frac1{c(1-\zeta)},\qquad
+ \int\frac{1-s}{\zeta-s}\,d\nu(s)<\frac1{c(1-\zeta)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\bi{All half-line conditioning below means the limit of pinning finite intervals plus. Let $A_n$ be the covariance of $I_0,I_n$ with sites $i<0$ fixed. Let $y_n$ be the increase of $\E I_n$ from fixing sites $i\le0$ in the original system. Pinning from far left up to zero, each step increases the mean by the corresponding covariance divided by the probability of the pinned value. For the step at $-j$ the increase tends to $A_{n+j}/b$, dominated by $2H_{n+j}$ by GHS. Thus for $1<w<R$ and $A(w)=\sum_{n\ge1}A_n w^n$,}
+{以下固定半行均指固定有限区间为正后取极限。令 $A_n$ 为固定 $i<0$ 的各点后 $I_0,I_n$ 的协方差。令 $y_n$ 为在原系统中固定 $i\le0$ 的各点后 $\E I_n$ 的增量。从左侧远处依次固定到零，每一步都使均值增加相应协方差除以固定值的概率。在 $-j$ 步增量趋于 $A_{n+j}/b$，由 GHS 可用 $2H_{n+j}$ 控制。因此对 $1<w<R$，记 $A(w)=\sum_{n\ge1}A_n w^n$，有}
+\begin{equation}\label{eq:response}
+ y_n=b^{-1}\sum_{j\ge0}A_{n+j},\qquad
+ \sum_{n\ge1}y_n w^n=\frac{A(w)-A(1)}{b(1-1/w)} .
+\end{equation}
+
+\bi{Now compare the original system to the one with $i\le0$ fixed. In both, pin $1,\ldots,n-1$ successively. Just before the step at $k$ let $p_0=r_{k-1}$ and $p_1=b$ be the two probabilities at $k$, and $C_0,C_1$ the two covariances between $k$ and $n$. Here $C_0\ge C_1=A_{n-k}$ by GHS. The decrease of the difference in means at $n$ in this step is}
+{再比较原系统与固定了 $i\le0$ 的系统。在两者中依次固定 $1,\ldots,n-1$。处理 $k$ 之前，记两者在 $k$ 的正自旋概率为 $p_0=r_{k-1}$ 和 $p_1=b$，在 $k,n$ 之间的协方差为 $C_0,C_1$。由 GHS，$C_0\ge C_1=A_{n-k}$。此步使两系统在 $n$ 处的均值差减少}
+\[
+ L_k=C_0/p_0-C_1/p_1 .
+\]
+\bi{Remove the common field $h+K$ at $k$ alone, leaving contributions of all other pins in place. All fields remain nonnegative since the first row touches the fixed wall. The plus weights at $k$ are divided by $E$. The determinant formula for a binary probability table gives the changed covariances $E C_i/D_i^2$ with $D_i=p_i+E(1-p_i)$. GHS in these changed systems gives $C_1\le C_0(D_1/D_0)^2$. With $\delta=p_1-p_0$ this yields}
+{只在 $k$ 处去掉共同场 $h+K$，保留所有其他固定点的贡献。由于第一行紧邻固定边界，所有场仍非负。此操作将 $k$ 处正自旋权重除以 $E$。由二元概率表行列式公式，变更后的协方差为 $E C_i/D_i^2$，其中 $D_i=p_i+E(1-p_i)$。在变更后的系统中使用 GHS 得 $C_1\le C_0(D_1/D_0)^2$。记 $\delta=p_1-p_0$，则}
+\begin{align*}
+ L_k&\ge\frac{C_1\delta}{p_0p_1}
+ \left[1+\frac{p_1(E-1)}{D_1}
+ \frac{D_0+D_1}{D_1}\right]
+ \ge\frac{c}{b^2}\delta A_{n-k}.
+\end{align*}
+\bi{Indeed $D_0\ge D_1$ and $p_1/D_1$ is the plus probability after the field change in the second system. The left neighbour is pinned there, contributing $K$. Setting all other fields to zero only decreases this probability by FKG, so $p_1/D_1\ge1/(1+e^{-2K})$ by spin reversal at zero field. At the end of the sweep the remaining difference is $bd_n$, so}
+{这里 $D_0\ge D_1$，且 $p_1/D_1$ 是第二个系统降场后的正自旋概率。该系统中左邻点已固定为正，贡献场 $K$。由 FKG，令其余场均为零只会使此概率下降，再由零场自旋反演得 $p_1/D_1\ge1/(1+e^{-2K})$。全部操作之后的剩余均值差为 $bd_n$，故}
+\[
+ y_n=bd_n+\sum_{k=1}^{n-1}L_k\ \ge\
+ bd_n+\frac cb\sum_{k=1}^{n-1}d_k A_{n-k}.
+\]
+\bi{Sum and use \eqref{eq:response} to find}
+{求和并用式 \eqref{eq:response} 得}
+\begin{equation}\label{eq:convol}
+ \sum_{n\ge1} d_nw^n\le
+ \frac{A(w)-A(1)}{(1-1/w)(b^2+cA(w))}
+ <\frac1{c(1-1/w)}.
+\end{equation}
+\bi{First take $w\uparrow R$ for a finite non-strict bound. Since $A_n\le H_n\le bd_n/\eta^2$ by \eqref{eq:comp}, this gives $A(R)<\infty$. The middle expression in \eqref{eq:convol} therefore gives strict inequality at $R$. Finally,}
+{先令 $w\uparrow R$ 得有限的非严格上界。由式 \eqref{eq:comp}，$A_n\le H_n\le bd_n/\eta^2$，所以 $A(R)<\infty$。因此式 \eqref{eq:convol} 的中间表达式在 $R$ 处仍给出严格界。最后，}
+\[
+ \int\frac{1-s}{\zeta-s}\,d\nu(s)
+ =\sum_{j\ge0}(m_j-m_{j+1})R^{j+1}
+ =\sum_{j\ge0}m_j d_{j+1}R^{j+1}\le \sum_{n\ge1}d_n R^n .
+\]
+\end{proof}
+\bi{In particular $\nu$ has no atom at $\zeta$, so its support accumulates there. The proof has not used an Ornstein--Zernike asymptotic for a boundary state. The bulk result of Ott \cite[Thm.~1.3]{Ott} concerns the full-plane correlation.}
+{特别地，$\nu$ 在 $\zeta$ 无原子，其支撑必在此聚集。这里没有使用边界态的 Ornstein--Zernike 渐近公式。Ott 的体内结果 \cite[定理~1.3]{Ott} 针对全平面关联。}
+
+\section{\bi{Filtering before renewal}{更新前的滤波}}
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:renew}}{定理~\ref{thm:renew} 的证明}]
+\bi{For either choice let $Z_W=\int W\,d\mu$ and $\alpha_W=\alpha W(b)/Z_W$. The following transform is analytic for $|w|<R$,}
+{两种选择下都令 $Z_W=\int W\,d\mu$，$\alpha_W=\alpha W(b)/Z_W$。下述变换在 $|w|<R$ 解析，}
+\[
+ D_W(w)=\frac1{Z_W}\int\frac{w(1-s)W(bs)}{1-ws}\,d\nu(s)
+ =\sum_{j\ge0}\big(v_j/b^j-v_{j+1}/b^{j+1}\big)w^{j+1}.
+\]
+\bi{For the shift, positivity and $m_{\ell+j}\le m_\ell$ give}
+{对于平移，由正性及 $m_{\ell+j}\le m_\ell$ 得}
+\[
+ D_W(R)=\sum_{j\ge0}\frac{m_{\ell+j}}{m_\ell}d_{\ell+j+1}R^{j+1}
+ \le \zeta^\ell\sum_{n\ge1}d_nR^n
+ <\frac{\zeta^\ell}{c(1-\zeta)}\le1.
+\]
+\bi{For the filter \eqref{eq:filter}, $T_k(x)=\cosh(k\operatorname{arcosh}x)$ on $[1,\infty)$. Hence}
+{对于式 \eqref{eq:filter} 的滤波，在 $[1,\infty)$ 上有 $T_k(x)=\cosh(k\operatorname{arcosh}x)$，故}
+\[
+ T_k(2/X-1)^2\ge T_k((3-X)/(1+X))^2\ge 8/(1-X).
+\]
+\bi{Using \eqref{eq:ritz} we get $b X\le B\le b X(1+3(1-X)/8)\le b(1+X)/2$. Thus $W(bs)\le1$ on $[0,\zeta]$ but $W(b)\ge 8/(1-X)$. By \eqref{eq:sum},}
+{用式 \eqref{eq:ritz} 得 $b X\le B\le b X(1+3(1-X)/8)\le b(1+X)/2$。因此在 $[0,\zeta]$ 上 $W(bs)\le1$，而 $W(b)\ge 8/(1-X)$。由式 \eqref{eq:sum}，}
+\[
+ D_W(R)<\frac1{\alpha W(b)c(1-\zeta)}\le\frac12 .
+\]
+\bi{This choice uses $s_k$ but no unknown endpoint. The length estimate follows from $\operatorname{arcosh}(1+x)\sim\sqrt{2x}$ at zero and logarithmic growth at infinity.}
+{这一选择使用 $s_k$，无须知道端点。所需段长估计来自 $\operatorname{arcosh}(1+x)$ 在零点的渐近式 $\sqrt{2x}$ 及在无穷远的对数增长。}
+
+\bi{We include the renewal argument from \cite[\texttt{runs.tex}, \texttt{radius.tex}]{corners} to detail the effect of the changed weight. By differencing moments and using the recursion, near zero}
+{为交代权重变化的影响，下面给出 \cite[\texttt{runs.tex}、\texttt{radius.tex}]{corners} 的更新论证。对矩作差并用递推，在零点附近有}
+\begin{equation}\label{eq:F}
+ (1-w)\sum_{j\ge0}v_j(Jw)^j=1-D_W(w),\qquad
+ F(Jw)=1+\frac{w-1}{1-D_W(w)}.
+\end{equation}
+\bi{Nonnegativity of the $g_n$ already follows from the classical Kaluza theorem for log-convex sequences \cite[p.~5743]{Kaluza}. In fact $(g_{j+1})_{j\ge0}$ is a Hausdorff moment sequence. This also follows from \cite[Thm.~1]{LP} since $G(z)=\sum v_jz^j$ is a Pick function positive on $(-\infty,1)$ and $1-1/G$ is Pick and vanishes at zero. Here is a direct representation.}
+{由对数凸序列的经典 Kaluza 定理 \cite[第 5743 页]{Kaluza} 已知 $g_n$ 非负。实际上 $(g_{j+1})_{j\ge0}$ 是 Hausdorff 矩序列。这也可以由 \cite[定理~1]{LP} 得到，因为 $G(z)=\sum v_jz^j$ 是在 $(-\infty,1)$ 取正值的 Pick 函数，$1-1/G$ 也是 Pick 函数且在零点为零。下面给出直接表示。}
+\bi{In $L^2(W\,d\mu/Z_W)$ let $A$ be multiplication by $\sqrt t$, $e=1$, and $C=A(I-ee^*)A$. Then $0\le C\le I$. Decomposing $A^2=C+(Ae)(Ae)^*$ and using the rank-one resolvent identity gives}
+{在 $L^2(W\,d\mu/Z_W)$ 中记 $A$ 为乘以 $\sqrt t$ 的算子，令 $e=1$，$C=A(I-ee^*)A$。则 $0\le C\le I$。分解 $A^2=C+(Ae)(Ae)^*$，用秩一预解式恒等式得}
+\[
+ G(z)=1+z\langle Ae,(I-zA^2)^{-1}Ae\rangle
+ =\frac1{1-z\langle Ae,(I-zC)^{-1}Ae\rangle},
+ \quad g_n=\langle Ae,C^{n-1}Ae\rangle\quad(n\ge1).
+\]
+
+\bi{Since $W$ has finitely many roots, the remaining spectral support still accumulates at $\zeta$ after scaling. Thus $D_W$ has radius $R$ by its moment coefficients. It is singular at $R$ by nonnegativity. Indeed, analyticity there would allow summation of the Taylor series about $R$ at $R+\delta$ for small $\delta>0$. By monotone convergence its derivatives there from the left are the nonnegative termwise derivatives at $R$, giving convergence of the original series at $R+\delta$. As $D_W(R)<1$, \eqref{eq:F} is analytic for $|w|<R$ and continuous on the closed disk. Its value at $R$ exceeds one, so analyticity there would also continue $D_W$ by inversion. Hence $F$ has radius $JR$ and finite boundary sum by monotone convergence. This excludes a polynomial $F$, so the moment representation of $g_n$ has positive mass off zero. This proves positivity and, by log convexity and the root limit, the ratio claim in \eqref{eq:rad}.}
+{由于 $W$ 只有有限多个根，缩放后的剩余谱支撑仍在 $\zeta$ 聚集。因此由矩系数可知 $D_W$ 的半径为 $R$，由非负性知 $R$ 是奇点。事实上，若在那里解析，可将以 $R$ 为中心的 Taylor 级数在充分小的 $\delta>0$ 下于 $R+\delta$ 求和。由单调收敛，左侧趋近时的各阶导数极限均等于逐项求导后在 $R$ 处的非负级数，因而原级数也在 $R+\delta$ 收敛。由于 $D_W(R)<1$，式 \eqref{eq:F} 的第二个右端在 $|w|<R$ 解析，在闭圆盘上连续。它在 $R$ 处的值大于一，若在那里解析便能反解并延拓 $D_W$。故 $F$ 的半径为 $JR$，由单调收敛知边界和有限。这排除了 $F$ 为多项式的可能性，故 $g_n$ 的矩表示在零以外有正质量。这给出正性，再由对数凸性和方根极限得式 \eqref{eq:rad} 的比值断言。}
+
+\bi{Since $1-D_W(1)=\alpha_W$, \eqref{eq:F} gives $F(J)=1$ and $JF'(J)=1/\alpha_W$. Positivity gives $J_N\downarrow J$ by $g_1(J_N-J)\le 1-P_N(J)$. Geometric domination of the tail, followed by the mean value theorem in $\log z$ and local uniform convergence of derivatives, gives}
+{由 $1-D_W(1)=\alpha_W$，式 \eqref{eq:F} 给出 $F(J)=1$ 和 $JF'(J)=1/\alpha_W$。由正性和 $g_1(J_N-J)\le 1-P_N(J)$ 知 $J_N\downarrow J$。先用几何级数控制尾和，再用关于 $\log z$ 的中值定理和导数局部一致收敛，得到}
+\[
+ e_N\sim\alpha_W(1-P_N(J))\sim
+ \frac{\alpha_W}{1-\zeta}\,g_{N+1}J^{N+1}.
+\]
+\bi{Equation \eqref{eq:err} now follows from \eqref{eq:rad}.}
+{式 \eqref{eq:err} 随即由式 \eqref{eq:rad} 得到。}
+\end{proof}
+
+\begin{remark}
+\bi{For an explicit lower pressure estimate use $2K+h+\log J_N^-$ for $N\ge1$, solving}
+{若还需要显式的压强下界，对 $N\ge1$ 可用 $2K+h+\log J_N^-$，其中}
+\[
+ P_N(J_N^-)+\frac{X}{1-X}g_N(J_N^-)^N=1 .
+\]
+\bi{By \eqref{eq:rad} the added term at $J$ bounds the tail and tends to zero. On $[0,J]$ the change in this polynomial from $N$ to $N+1$ is $z^N(zg_{N+1}-Xg_N)/(1-X)\le0$, so $J_N^-\uparrow J$. Thus the same finite list of run probabilities gives two-sided pressure bounds and, asymptotically, the correlation length via $J_Ng_{N+1}/g_N$. Whether the unmodified weights $W=1$ work for every positive field remains open here.}
+{由式 \eqref{eq:rad}，附加项在 $J$ 处控制尾和并趋于零。在 $[0,J]$ 上，多项式从 $N$ 到 $N+1$ 的变化为 $z^N(zg_{N+1}-Xg_N)/(1-X)\le0$，故 $J_N^-\uparrow J$。由此，同一系列的有限段概率给出压强双侧界，并由 $J_Ng_{N+1}/g_N$ 的极限渐近恢复关联长度。本文尚未解决能否在所有正场下均取原始权重 $W=1$。}
+\end{remark}
+
+\input{contributions}
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{GK} D. Gamarnik and D. Katz.
+\href{https://arxiv.org/abs/0807.1551}{Sequential cavity method for computing free energy and surface pressure}.
+\bibitem{corners} \emph{Ising-in-a-field}.
+\href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/corners}{\texttt{paper/corners}, revision \texttt{c03c196}}.
+\texttt{runs.tex}, \texttt{bulk.tex}, \texttt{radius.tex}.
+\bibitem{Lass} J. B. Lasserre.
+\href{https://arxiv.org/abs/1011.0138}{Bounding the support of a measure from its marginal moments}.
+\bibitem{Wag} M. L. Wagman.
+\href{https://arxiv.org/abs/2406.20009}{Lanczos, the transfer matrix, and the signal-to-noise problem}.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre.
+\href{https://doi.org/10.1007/BF01608928}{Correlation inequalities on some partially ordered sets}.
+\emph{Commun. Math. Phys.} 22 (1971), 89--103.
+\bibitem{LY} J. Borcea and P. Brändén.
+\href{https://arxiv.org/abs/0809.3087}{The Lee--Yang and Pólya--Schur programs II. Theory of stable polynomials and applications}.
+\bibitem{GHS} R. B. Griffiths, C. A. Hurst and S. Sherman.
+\href{https://doi.org/10.1063/1.1665211}{Concavity of magnetization of an Ising ferromagnet in a positive external field}.
+\emph{J. Math. Phys.} 11 (1970), 790--795.
+\bibitem{Leb} J. L. Lebowitz.
+\href{https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll.pub_101.pdf}{GHS and other inequalities}.
+\emph{Commun. Math. Phys.} 35 (1974), 87--92, Eq.~(1.8).
+\bibitem{Ott} S. Ott.
+\href{https://arxiv.org/abs/1810.06869}{Sharp asymptotics for the truncated two-point function of the Ising model with a positive field}.
+\bibitem{Kaluza} J.-J. Duchamps, J. Pitman and W. Tang.
+\href{https://www.columbia.edu/~wt2319/Renewalseq.pdf}{Renewal sequences and record chains related to multiple zeta sums}.
+\emph{Trans. Amer. Math. Soc.} 371 (2019), Sec.~4.
+\bibitem{LP} J.-G. Liu and R. L. Pego.
+\href{https://arxiv.org/abs/1401.8052}{On generating functions of Hausdorff moment sequences}.
+\end{thebibliography}
+\end{document}

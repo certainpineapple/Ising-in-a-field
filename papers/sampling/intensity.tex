@@ -1,0 +1,42 @@
+\section{\bi{Which white noise?}{白噪声的强度}}\label{sec:weight}
+\bi{Assume $0<s\le p$. Define the probability $\nu_a$ and its first marginal $\eta_a$ by}
+{设 $0<s\le p$。定义概率测度 $\nu_a$ 及其第一边缘 $\eta_a$ 为}
+\[
+ \dd\nu_a(x,y)=Q(x,y)\dd\mu(x)\dd\mu(y),\qquad
+ \dd\eta_a(x)=\left(\int Q(x,y)\dd\mu(y)\right)\dd\mu(x).
+\]
+\begin{theorem}\label{th:white}
+\bi{Along any sequence, $Y_a$ converges in law exactly when $\eta_a$ converges weakly. If its limit is $\eta$, then the limiting field is centered Gaussian white noise with covariance $\int fg\dd\eta$. There are unique positive cell weights $v_a$, on cells of positive mass, satisfying}
+{沿任一序列，$Y_a$ 依分布收敛当且仅当 $\eta_a$ 弱收敛。若边缘极限为 $\eta$，所得场是协方差为 $\int fg\dd\eta$ 的中心高斯白噪声。在正质量格子上，存在唯一正的分片常数权 $v_a$ 满足}
+\begin{equation}\label{eq:balance}
+ v_a(x)\int Q(x,y)v_a(y)\dd\mu(y)=1.
+\end{equation}
+\bi{They are bounded above and away from zero uniformly in the mesh. The weighted fields $f\mapsto Y_a(v_a f)$ converge along the full limit to white noise of intensity $\mu$. The statements hold jointly for continuous tests, and in $H^{-t}$ on a containing two-torus for each $t>1$. In both cases the limiting noise is independent of the bulk critical magnetization field.}
+{这些权重有与网格无关的正下界及有限上界。加权场 $f\mapsto Y_a(v_a f)$ 沿全极限收敛到强度为 $\mu$ 的白噪声。结论对连续测试函数的联合分布成立，在包含支撑的二维环面上也以 $H^{-t}$ 拓扑成立，其中 $t>1$。两种情形下极限噪声均与体相临界磁化场独立。}
+\end{theorem}
+
+\begin{proof}
+\bi{The mass of $\nu_a$ outside any neighborhood of the diagonal tends to zero since $V_a\to\infty$. Its marginal density lies between fixed positive constants. When $\eta_a\to\eta$, testing on $f(x)g(y)$ gives the stated covariance. By \eqref{eq:mixed} and the cycle estimate all joint moments have the Gaussian limit, which determines the law. Conversely uniform fourth moment bounds give convergence of the covariance against the constant one for any converging family. Smooth tests suffice for weak convergence on the compact support.}
+{由于 $V_a\to\infty$，$\nu_a$ 在任意对角线邻域之外的质量趋于零。边缘密度处于两个固定正常数之间。若 $\eta_a\to\eta$，用 $f(x)g(y)$ 测试即得所述协方差。由式 \eqref{eq:mixed} 及环估计，所有联合矩都趋于高斯矩，它们确定分布。反过来，由一致四阶矩界，收敛场与常函数一的协方差收敛。在紧支撑上光滑函数足以确定弱收敛。}
+
+\bi{Existence and uniqueness in \eqref{eq:balance} are a symmetric matrix scaling problem \cite{Sink}. With $v_i=e^{u_i}$ minimize}
+{式 \eqref{eq:balance} 中的存在唯一性属于对称矩阵配平问题 \cite{Sink}。令 $v_i=e^{u_i}$ 并极小化}
+\[
+ \tfrac12\sum_{ij}\mu_i\mu_j Q_{ij}e^{u_i+u_j}-\sum_i\mu_i u_i .
+\]
+\bi{The diagonal terms give strict convexity and, with the linear terms, coercivity. The Euler equations give the claim. To prove the uniform bounds put $m(B)=\int_B v_a\dd\mu$. For a ball of radius $a\le r\le1$,}
+{对角项给出严格凸性，并与线性项一起保证强制性。驻点方程即所求。为证一致界置 $m(B)=\int_B v_a\dd\mu$。对于半径 $a\le r\le1$ 的球有}
+\[
+ \iint_{B^2}Q(x,y)v_a(x)v_a(y)\dd\mu(x)\dd\mu(y)\le C r^s .
+\]
+\bi{For $s<p$ take $r=a$. Then $Q\ge ca^{-s}$ within the ball, so $m(B)\le Ca^s$. Covering by $O((r/a)^s)$ such balls gives $m(B)\le Cr^s$ at every larger scale. At $s=p$ partition the ball into $O((r/l)^s)$ sets of diameter at most $l$ for each dyadic scale $a\le l\le r$. The bound on their number follows by packing disjoint balls and applying both regularity estimates. The sum of their squared weighted masses is at least $c(l/r)^s m(B)^2$. Multiply by $l^{-s}$ and sum. For a fixed pair the total multiplier is at most $C(|x-y|+a)^{-s}$. Including a scale comparable to $r$ gives}
+{当 $s<p$ 时先取 $r=a$。球内 $Q\ge ca^{-s}$，故 $m(B)\le Ca^s$。用 $O((r/a)^s)$ 个这样的球覆盖，即得较大尺度 $m(B)\le Cr^s$。在 $s=p$ 时，对每个二进尺度 $a\le l\le r$，将球分成 $O((r/l)^s)$ 个直径至多为 $l$ 的集合。数量界由互不相交的小球堆积与正则性两侧界得出。各块加权质量的平方和至少为 $c(l/r)^s m(B)^2$。乘 $l^{-s}$ 后求和。对每对固定点，总乘数至多为 $C(|x-y|+a)^{-s}$。计入与 $r$ 相当的尺度得到}
+\[
+ m(B)\le Cr^s\sqrt{\frac{\Lp}{1+\log(r/a)}} .
+\]
+\bi{Dyadic integration gives $\int Q(x,y)v_a(y)\dd\mu(y)\le C$. For $s<p$ use the geometric sum, while at equality the bound is $C N^{-1/2}\sum_{j=1}^N j^{-1/2}$ with $N\asymp\Lp$. For radii larger than one use a fixed finite cover. Thus $v_a\ge c$ by \eqref{eq:balance}. The row lower bound on $Q$ then gives $v_a\le C$. Now the weighted pair measure has marginal $\mu$ exactly and the same concentration argument applies. The Fourier modes in either case have bounded second moments, so for $1<t'<t$ the expected squared $H^{-t'}$ norms are bounded. Compact embedding gives tightness in $H^{-t}$.}
+{按二进尺度积分得 $\int Q(x,y)v_a(y)\dd\mu(y)\le C$。$s<p$ 时用几何和，相等时上界为 $C N^{-1/2}\sum_{j=1}^N j^{-1/2}$，其中 $N\asymp\Lp$。超过一的半径用固定有限覆盖。故由式 \eqref{eq:balance} 得 $v_a\ge c$，再用 $Q$ 的行积分下界得 $v_a\le C$。此时加权点对测度的边缘恰为 $\mu$，同样的集中论证适用。两种情形下 Fourier 模都有有界二阶矩，故对 $1<t'<t$，$H^{-t'}$ 范数平方的期望有界。由紧嵌入即得 $H^{-t}$ 中的紧性。}
+
+\bi{For independence take a compactly supported continuous bulk test $g$, integrated against area with the same $a^{-p/2}$ normalization as $X_a$. Its covariance with a bounded nonnegative normalized sample test is $O(V_a^{-1/2})$ because the integral of $K_a(x,y)$ in area is uniformly bounded on compact sets. Area averages converge to the usual bulk field by \cite{CGN1}, or directly by the integrable pairing argument above. For real linear combinations $U,W$ of sample and bulk tests respectively, let $U_+,W_+$ be the same spin sums with absolute values of the coefficients. Each of $U_+\pm\cos U$ and $U_+\pm\sin U$ is increasing in the spins, and likewise for $W$. Apply positive association with both choices of signs and add opposite choices. The absolute covariance of any two such trigonometric functions is bounded by $\Cov(U_+,W_+)=O(V_a^{-1/2})$. This factors the limiting joint characteristic functions.}
+{为证独立性，取紧支连续体相测试函数 $g$，按面积积分并使用与 $X_a$ 相同的 $a^{-p/2}$ 归一化。它和有界非负测试函数对应的归一化取样的协方差为 $O(V_a^{-1/2})$，因为 $K_a(x,y)$ 的面积积分在紧集上一致有界。面积平均由文献 \cite{CGN1} 或上述可积配对论证收敛到通常的体相场。对取样与体相测试的实线性组合 $U,W$，记 $U_+,W_+$ 为自旋系数换成绝对值后的和。$U_+\pm\cos U$ 与 $U_+\pm\sin U$ 均对自旋递增，$W$ 同理。对两种符号施用正关联并将相反选取所得不等式相加。两组三角函数间协方差的绝对值至多为 $\Cov(U_+,W_+)=O(V_a^{-1/2})$。这使联合特征函数在极限中分解。}
+\end{proof}

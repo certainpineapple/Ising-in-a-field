@@ -1,0 +1,59 @@
+\subsection{\bi{Temperature paths at fixed physical fields}{固定物理磁场下的温度路径}}
+
+\bi{Positive interaction energies $J_i$ and a physical field $h$ give $\kv=\beta J$ and $H=\beta h$ at inverse temperature $\beta$. In the zero-field simple cubic model Tu \cite[Theorem 2.4]{Tu} proved generic non-D-finiteness of high-temperature germs in $\tanh(\beta J_1)$. The simultaneous fields of \cite[Section 16]{Resp} are formal curves in a separate variable with two independent lattice couplings. Here a nonzero field allows us to separate the two sets of low-temperature exponents even when all the parameters vary with a single temperature.}
+{相互作用能 $J_i$ 为正，物理磁场为 $h$，在逆温度 $\beta$ 下有 $\kv=\beta J$ 和 $H=\beta h$。零场简单立方格模型中，Tu \cite[定理 2.4]{Tu} 证明了对一般位置的参数，高温解析芽关于 $\tanh(\beta J_1)$ 非 D 有限。文献 \cite[第 16 节]{Resp} 中同时考察的多组外场是关于单独变量的形式曲线，两个格点耦合独立。这里所有参数随同一个温度变化，利用非零外场仍可分离两组低温指数。}
+
+\begin{corollary}\label{physical}
+\bi{For $l=1,\ldots,L$ take a model as in Theorem~\ref{joint}, with dimension $d_l$, pressure $p_l$, matrix $A_l$, interaction energies $J_l=A_l\lambda_l^0>0$ and physical field $h_l$. Put $V=\operatorname{span}_{\QQ}\{J_{li}:l,i\}$. Assume}
+{对 $l=1,\ldots,L$，分别取定理 \ref{joint} 中的模型，记维数为 $d_l$、压强为 $p_l$、矩阵为 $A_l$、相互作用能为 $J_l=A_l\lambda_l^0>0$、物理磁场为 $h_l$。令 $V=\operatorname{span}_{\QQ}\{J_{li}:l,i\}$，假设}
+\begin{align}
+ &m\in\Z^{d_l},\quad m\cdot J_l=0\ \Longrightarrow\ A_l^\top m=0
+ \quad (1\le l\le L),\label{pathcond}\\
+ &a\in\QQ^L,\quad \sum_{l=1}^L a_lh_l\in V\ \Longrightarrow\ a=0 .\label{fieldcond}
+\end{align}
+\bi{On every open interval of $\beta>0$ the entire family}
+{在任意 $\beta>0$ 的开区间上，整个函数族}
+\[
+ \left.
+ \partial_\lambda^\gamma\partial_H^j p_l(A_l\lambda,H)
+ \right|_{(\lambda,H)=(\beta\lambda_l^0,\beta h_l)},
+ \qquad 1\le l\le L,\quad |\gamma|,j\ge0 ,
+\]
+\bi{is algebraically independent over the field}
+{在以下域上代数独立}
+\[
+ \mathcal K=\C\big(\beta,e^{-4\beta J_{li}},e^{-2\beta h_l}:l,i\big).
+\]
+\bi{In particular, for arbitrary positive $J_l$ under \eqref{fieldcond} alone the functions $\beta\mapsto p_l(\beta J_l,\beta h_l)$ are differentially algebraically independent over $\mathcal K$, meaning that all their ordinary derivatives, including order zero, are algebraically independent together.}
+{特别地，对任意正的 $J_l$，只要满足 \eqref{fieldcond}，各函数 $\beta\mapsto p_l(\beta J_l,\beta h_l)$ 在 $\mathcal K$ 上微分代数独立，即它们的全部常导数，包括零阶，联合代数独立。}
+\end{corollary}
+
+\begin{proof}
+\bi{Use spin reversal to take every $h_l>0$. Use the normalized derivatives $F_{l,\gamma j}$ of $\Phi_l$ from the proof of Theorem~\ref{joint}, an invertible affine change over $\mathcal K$. Start with separate formal field variables $X_l$. Write $\Gamma=\sum_{l,i}\Z_{\ge0}J_{li}$ and use symbols $T^u$, $u\in\Gamma$, multiplied by adding exponents. The ring $\C[\Gamma]$ of finite sums is a domain by the least exponent rule. For each $l$ the map}
+{由自旋反演可设所有 $h_l>0$。改用定理 \ref{joint} 证明中 $\Phi_l$ 的归一化导数 $F_{l,\gamma j}$，这在 $\mathcal K$ 上是可逆仿射变换。先将各外场变量 $X_l$ 看成独立形式变量。记 $\Gamma=\sum_{l,i}\Z_{\ge0}J_{li}$，用符号 $T^u$，$u\in\Gamma$，以指数相加定义乘法。按最小指数可知有限和组成的环 $\C[\Gamma]$ 是整环。对每个 $l$，映射}
+\[
+ E_{A_l^\top m}\ \longmapsto\ T^{m\cdot J_l},\qquad m\in\Z_{\ge0}^{d_l}
+\]
+\bi{is well-defined since $J_l=A_l\lambda_l^0$ and injective by \eqref{pathcond}. This is a separate embedding for each model. Energies of different models may agree.}
+{由 $J_l=A_l\lambda_l^0$ 知良定义，由 \eqref{pathcond} 知为单射。这只是每个模型各自的嵌入，不同模型的能量可以相同。}
+
+\bi{For fixed $l$, take finitely many distinct formal monomials in $X_l$ and the symbols for its normalized derivatives. Substitute the derivatives and tabulate the coefficients of powers of $X_l$ as columns, one per monomial. Each entry is a polynomial in the $E$ symbols by Lemma~\ref{series}. The formal independence in Theorem~\ref{joint} makes the columns independent over the fraction field of this polynomial ring with the indicated multiplication rule. Some finite set of rows thus gives a nonzero square minor of full column size. It stays nonzero under the embedding.}
+{固定 $l$，取 $X_l$ 及其模型归一化导数符号的有限多个不同单项式。代入导数后，按 $X_l$ 次数列出系数，每个单项式为一列。由引理 \ref{series}，各项都是 $E$ 符号的多项式。定理 \ref{joint} 证明中的形式独立性说明各列在按上述乘法规则所得环的分式域上线性无关。因此某组有限行给出非零满列子式，且嵌入后保持非零。}
+
+\bi{For products across models the coefficient matrix on the cartesian product of these row sets is the Kronecker product of the selected matrices, since each factor uses just its own $X_l$. It is invertible over the fraction field of $\C[\Gamma]$. Every finite list of distinct joint monomials fits in such a product list. This proves their formal linear independence over that field.}
+{对于各模型单项式的乘积，在上述各组行的笛卡尔积上，系数矩阵恰为各选定矩阵的 Kronecker 积，因为每个因子只含自己的 $X_l$。此矩阵在 $\C[\Gamma]$ 的分式域上可逆。任意有限多个不同的联合单项式均包含在某个这样的乘积列表中。这证明了它们在该域上的形式线性无关性。}
+
+\bi{A polynomial identity along the paths, after clearing denominators, would extend to all $\beta>0$ by analyticity. Substitute $T^u=e^{-4\beta u}$, $X_l=e^{-2\beta h_l}$. The frequency}
+{沿路径的多项式关系清分母后，由解析性延伸至全部 $\beta>0$。代入 $T^u=e^{-4\beta u}$、$X_l=e^{-2\beta h_l}$。频率}
+\[
+ \omega=u+\tfrac12\sum_l j_lh_l,\qquad u\in\Gamma,\quad j_l\in\Z_{\ge0}
+\]
+\bi{determines $(u,j_1,\ldots,j_L)$ by \eqref{fieldcond}, and only finitely many frequencies lie below any bound. By Lemma~\ref{series} the joint Taylor series converge absolutely at sufficiently large $\beta_0$. We therefore have a vanishing sum of $e^{-4\beta\omega}$ times polynomials in $\beta$ of uniformly bounded degree, with coefficients absolutely summable at each degree against $e^{-4\beta_0\omega}$. If any polynomial survived, division by the exponential of least surviving frequency would force that polynomial to tend to zero. Indeed the gap to the next frequency gives exponential decay of the remaining sum even after the polynomial factors. Hence every polynomial vanishes. At each power of $\beta$ this contradicts formal independence unless every coefficient of the starting relation was zero in $\mathcal K$.}
+{由 \eqref{fieldcond} 唯一确定 $(u,j_1,\ldots,j_L)$，任意上界以下只有有限个频率。由引理 \ref{series}，联合 Taylor 级数在充分大的 $\beta_0$ 绝对收敛。因此得到总和为零的指数级数，各项为 $e^{-4\beta\omega}$ 乘次数一致有界的 $\beta$ 的多项式，每个幂次的系数乘 $e^{-4\beta_0\omega}$ 后绝对可和。若有非零多项式，除以对应最小频率的指数项，就会迫使该多项式趋于零。事实上，由下一频率与它的正间隔，即使带有多项式因子，余和仍指数衰减。故各多项式全为零。再按 $\beta$ 的各幂比较，由形式独立性可知起始关系的每个系数在 $\mathcal K$ 中均为零。}
+
+\bi{For the last assertion take a single column $A_l=J_l$ and $\lambda_l^0=1$ for each model, so \eqref{pathcond} is automatic. The ordinary derivatives of order $r$ use $(\partial_\lambda+h_l\partial_H)^r$. These are nonzero linear combinations of disjoint groups of derivative symbols and thus remain algebraically independent.}
+{最后一项对每个模型取单列 $A_l=J_l$ 和 $\lambda_l^0=1$，则 \eqref{pathcond} 自动成立。沿路径的第 $r$ 阶导数使用 $(\partial_\lambda+h_l\partial_H)^r$。它们是互不重叠的导数符号组的非零线性组合，故仍代数独立。}
+\end{proof}
+
+\bi{For example, two isotropic models in dimensions two and three may share unit interaction energy and have physical fields $\sqrt2$ and $\sqrt3$. Their pressure curves and all inverse-temperature derivatives are jointly algebraically independent over the displayed field. For fixed interactions, \eqref{fieldcond} excludes only countably many proper hyperplanes of field vectors, hence only countably many values for one field. This argument gives no conclusion on the excluded sets, including zero field.}
+{例如二维和三维各向同性模型可共用单位相互作用能，物理磁场分别为 $\sqrt2$ 和 $\sqrt3$。两条压强曲线及全部逆温度导数在上述域上联合代数独立。对固定的相互作用能，\eqref{fieldcond} 仅排除磁场向量空间中的可数多个真超平面，故单个磁场时仅排除可数多个值。该论证对包括零场在内的例外集不作推断。}

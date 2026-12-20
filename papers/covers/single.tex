@@ -1,0 +1,84 @@
+\section{\bi{One prime and a fixed rank cutoff}{单个素数和固定秩截断}}
+\subsection{\bi{A uniqueness statement before summing the graphs}{图求和前的唯一性}}
+\bi{Fix $1\le r<d$ and use all subspaces $W$ of codimension at most $r$. Ask for real weights $w_W$ satisfying}
+{固定 $1\le r<d$，使用余维至多为 $r$ 的全部子空间 $W$。求满足下式的实权 $w_W$}
+\begin{equation}\label{eq:inc}
+ \sum_{W\supseteq S} w_W=\ind_{\{S=0\}}\qquad(\dim S\le r).
+\end{equation}
+\bi{This requires cancellation separately on each possible subspace of small rank. It is stronger than equality after summing over orientations or at special couplings. Write $\Q_{p,r}=\sum_W w_W P[W;p]$.}
+{这要求每个可能的低秩子空间各自抵消，比对方向求和后或在特殊耦合下相等更强。记 $\Q_{p,r}=\sum_W w_W P[W;p]$。}
+
+\begin{proposition}\label{pr:unique}
+\bi{There is exactly one solution of \eqref{eq:inc}. Its multiplier on a term of reduced rank $s$ is}
+{式 \eqref{eq:inc} 恰有一解。对约化秩为 $s$ 的项，其乘数为}
+\[
+ f_r(p^{-s}),\qquad f_r(t)=\prod_{i=1}^r\frac{t-p^{-i}}{1-p^{-i}} .
+\]
+\bi{The weights satisfy $\sum_W|w_W|\le\prod_{i=1}^r(1+p^{-i})/(1-p^{-i})\le e^{8/3}$.}
+{权重满足 $\sum_W|w_W|\le\prod_{i=1}^r(1+p^{-i})/(1-p^{-i})\le e^{8/3}$。}
+\end{proposition}
+\begin{proof}
+\bi{For the coefficient of $t^j$ use the mean pressure associated with the common kernel of $j$ independent uniform forms, allowing zero and linear dependence. Its multiplier is $p^{-js}$. This gives the solution and the first norm bound by summing the absolute values of the coefficients of $f_r$. For $0\le u\le1/2$, $\log((1+u)/(1-u))\le8u/3$, and $\sum_{i\ge1}p^{-i}\le1$.}
+{对 $t^j$ 的系数，取 $j$ 个独立均匀线性形式的公共核所给压强的平均，容许零形式和线性相关。对应乘数为 $p^{-js}$。由此得到解，取 $f_r$ 各系数的绝对值之和即得第一个范数界。在 $0\le u\le1/2$ 时，$\log((1+u)/(1-u))\le8u/3$，且 $\sum_{i\ge1}p^{-i}\le1$。}
+
+\bi{Apply \eqref{eq:inc} to the column space of any $d\times r$ matrix $X$ over $\F_p$. Multiply by $\exp(2\pi\ii\,\mathrm{tr}(Y^{\mathsf T}X)/p)$ and sum over $X$. Character orthogonality gives}
+{对 $\F_p$ 上任意 $d\times r$ 矩阵 $X$ 的列空间使用式 \eqref{eq:inc}。乘以 $\exp(2\pi\ii\,\mathrm{tr}(Y^{\mathsf T}X)/p)$ 并对 $X$ 求和。由特征正交性得}
+\[
+ \sum_{W^\perp\supseteq\im Y}p^{r\dim W}w_W=1.
+\]
+\bi{Starting at $\dim\im Y=r$ and descending gives each weight separately. This proof does not require any symmetry assumption on the unknown weights.}
+{从 $\dim\im Y=r$ 开始降维，即可逐一确定权重。此证明无须假定未知权重具有任何对称性。}
+\end{proof}
+
+\bi{For implementation, let $\GB{n}{k}$ count the $k$-subspaces of $\F_p^n$. Inverting the previous triangular sum for $j=\codim W$ yields}
+{实现时，以 $\GB{n}{k}$ 表示 $\F_p^n$ 中 $k$ 维子空间数。对上式作三角反演，令 $j=\codim W$，得}
+\begin{equation}\label{eq:weights}
+ p^{r(d-j)}w_W=\sum_{i=0}^{r-j}(-1)^ip^{\binom i2}\GB{d-j}{i}
+ =(-1)^{r-j}p^{\binom{r-j+1}{2}}\GB{d-j-1}{r-j}.
+\end{equation}
+\bi{Indeed the second equality telescopes by $\GB{n}{i}=p^i\GB{n-1}{i}+\GB{n-1}{i-1}$, obtained by sorting subspaces according to whether they contain a fixed line. At the full upper index the sum vanishes for $n>0$, so these alternating coefficients perform the inversion on every subspace interval. In particular all weights are nonzero.}
+{按是否包含一条给定直线将子空间分类得到 $\GB{n}{i}=p^i\GB{n-1}{i}+\GB{n-1}{i-1}$，代入相消即得第二个等号。求和到最高指标时，对 $n>0$ 结果为零，因此这些交错系数在每个子空间区间上都给出反演。特别地，所有权重均非零。}
+
+\subsection{\bi{The first discrepancy}{首个偏差}}
+\bi{Put $k=r+1$, $m_*=\min m_i$, $v_I=1+\sum_{i\in I}(m_i-1)$, $v=\min_{|I|=k}v_I$ and $b=pm_*$.}
+{记 $k=r+1$、$m_*=\min m_i$、$v_I=1+\sum_{i\in I}(m_i-1)$、$v=\min_{|I|=k}v_I$ 和 $b=pm_*$。}
+\begin{theorem}\label{th:first}
+\bi{Let $n_0=\min(v,b)$. The difference $\Q_{p,r}-P_0$ vanishes below order $n_0$ and}
+{令 $n_0=\min(v,b)$。差 $\Q_{p,r}-P_0$ 在 $n_0$ 以下各阶均为零，且}
+\begin{align}
+ [a^{n_0}](\Q_{p,r}-P_0)
+ &=\frac{\ind_{\{b=n_0\}}}{b}\sum_{i:m_i=m_*}u_i^b\notag\\
+ &\quad+\ind_{\{v=n_0\}}
+ \frac{(-1)^r v^{k-2}}{p^{r(r+1)/2}}
+ \sum_{\substack{|I|=k\\v_I=v}}\prod_{i\in I}u_i^{m_i}.
+ \label{eq:main}
+\end{align}
+\bi{The order is sharp unless the two terms cancel at a tie.}
+{除非两项在同阶时相消，否则阶数精确。}
+\end{theorem}
+\begin{proof}
+\bi{The rank-zero terms modulo $p$ sum to $P_{p\Z^d}$. Their first error is the ordinary straight $pm_*$-cycle along a shortest direction. Its count divided by the number of sites is $1/b$ per such direction. This gives the first line. Ranks one through $r$ have zero weight.}
+{模 $p$ 的零秩项之和是 $P_{p\Z^d}$。它们的首个误差来自最短方向上的普通 $pm_*$ 步直圈。每个这样的方向，直圈数除以格点数为 $1/b$，给出第一行。秩一至 $r$ 的权均为零。}
+
+\bi{For rank at least $k$, the integral winding has nonzero projection on at least $k$ coordinates. For each such $i$, some fundamental cycle of every spanning tree has nonzero displacement in coordinate $i$. At least $m_i-1$ edges of the tree must run in that direction. Hence $n\ge v$. At equality there are exactly $k$ directions and every spanning tree spends its entire budget in these directions. Every graph edge can be placed in a spanning tree, so there are no zero steps.}
+{对秩至少为 $k$ 的项，整数绕行在至少 $k$ 个坐标上投影非零。每个这样的 $i$，任一生成树都有一条基本圈在该坐标的位移非零。树中至少要有 $m_i-1$ 条边沿该方向。因此 $n\ge v$。取等时恰有 $k$ 个方向，每棵生成树全部边数恰好分给这些方向。每条图边都可进入某棵生成树，故没有零步。}
+
+\bi{A simple cycle cannot mix directions. Extend the cycle minus one edge to a tree, restore that edge and exchange it for an edge of another direction to contradict equality. For each $i$ a winding simple cycle now consists of exactly $m_i$ parallel steps of the same sign. Removing one edge and extending the rest to a tree accounts for every tree edge of direction $i$. In particular two such cycles of distinct directions cannot meet in two labels, which would create a mixed cycle.}
+{简单圈不能混合方向。否则将圈去掉一条边后扩成树，再恢复该边并换出另一个方向的边，即与取等矛盾。对每个 $i$，绕行简单圈恰好由 $m_i$ 个同号平行步组成。去掉一条边后扩成树，其余圈边就占满该方向的树边。特别地，不同方向的两个这样的圈不能相交于两个标号，否则会形成混合圈。}
+
+\bi{Select one such cycle for each $i$ and delete one edge of each. The remaining paths form a forest, since any cycle would mix directions. Their edge count $v-1$ makes this a spanning tree. No further edge is possible. Its tree path would have to lie in a single selected path, whose vertices give the consecutive distinct residues in that coordinate. The only additional adjacency along that path is the removed closing edge. Also no two labels have the same position. Along a tree path, each direction occurs on at most one contiguous segment of length less than its period and with constant sign. Thus any nonempty path changes some coordinate modulo the period.}
+{各方向选一条这样的直圈，各删一条边。剩余路径构成森林，因为若有圈就会混合方向。边数为 $v-1$，所以这是一棵生成树。不能再有其他边，因为其树上路径只能处在一条选定路径中，该路径上的顶点在相应坐标上形成连续互异的剩余类，唯一额外邻接就是被删的闭合边。不同标号也不会同点。沿树上路径，每个方向至多出现一个连续段，其长度小于周期且符号不变，故任一非空路径都改变某个坐标的剩余类。}
+
+\bi{It remains to count these trees of cycles with the coordinate directions distinguished. For related labeled block counts see \cite[Proposition 3.2]{Ler} and \cite[Theorems 1.1--1.2]{Bacher}. Root the family at the cycle of a fixed direction $i_0$. Every other cycle meets its parent at one site, and children at the same site are siblings. The incidence graph between cycles and their shared sites is a tree, since a cycle there would give a mixed cycle. Conversely a rooted tree on the directions and attachment sites determines the embedding uniquely. Any nonroot cycle attaches its children away from the site where it met its parent. Adding a cycle introduces a fresh coordinate direction, so it meets the previously placed cycles only at its chosen attachment site.}
+{还须计数这种带方向标号的圈树。相关带标号块的计数见文献 \cite[命题 3.2]{Ler} 和 \cite[定理 1.1--1.2]{Bacher}。选定一个方向 $i_0$ 的圈为根。其余每个圈与父圈交于一点，在同一点接出的子圈互为兄弟。圈与各共享点的关联图为树，因为若有圈就会产生混合方向的圈。反之，方向集合上的有根树和接点唯一决定嵌入。非根圈须在遇到父圈的位置以外接出子圈。新添的圈引入新坐标方向，故与此前放置的所有圈仅在选定接点相交。}
+
+\bi{The root cycle has one placement per $m_{i_0}$ sites. Its children have $m_{i_0}$ choices each. At every other $i$ there are $m_i-1$ choices per child. Summing over trees by the Prüfer code gives per site}
+{每 $m_{i_0}$ 个格点对应一种根圈放置，其每个子圈各有 $m_{i_0}$ 种选择。其余方向 $i$ 的每个子圈有 $m_i-1$ 种选择。以 Prüfer 编码对树求和，得到每格点数目}
+\[
+ \frac{m_{i_0}}{m_{i_0}}
+ \left(m_{i_0}+\sum_{i\in I\setminus\{i_0\}}(m_i-1)\right)^{k-2}
+ =v^{k-2}.
+\]
+\bi{Indeed the root has one more child than the number of its occurrences in the code, and all other vertices have exactly their occurrence counts. The $v!$ labelings cancel the factorial. The reduced rank is $k$ for every prime and $f_r(p^{-k})=(-1)^rp^{-r(r+1)/2}$. Multiplication by the bond weights proves \eqref{eq:main}.}
+{根的子圈数比其编码中出现次数多一，其他点的子圈数恰为其出现次数。$v!$ 种标号消去阶乘。任意素数下约化秩均为 $k$，且 $f_r(p^{-k})=(-1)^rp^{-r(r+1)/2}$。乘上各键权即得式 \eqref{eq:main}。}
+\end{proof}

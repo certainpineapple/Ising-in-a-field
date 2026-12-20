@@ -1,0 +1,317 @@
+\newcommand{\shortTitle}{\bi{Matrix dimension and the critical Ising pressure}{矩阵维数与临界 Ising 压强}}
+\input{preamble}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{\bi{Polynomial bounds on a matrix variational error for the critical square-lattice Ising pressure}{正方晶格临界 Ising 压强的矩阵变分误差的双侧幂律界}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We consider the best lower bound on the zero-field critical Ising pressure obtained from a local quotient of two operator norms at matrix size $D$. Its additive error lies between $D^{-24-o(1)}$ and $D^{-12/(1+2\sqrt6)+o(1)}$. To obtain the lower bound we use powers of the periodic transfer matrix to force overlap with its leading vector, then test many separated cuts at once. For the upper bound we fold two end blocks of an open matrix product approximation on a periodic row. We derive the required R\'enyi estimates from the lattice fermion symbol. These bounds leave the decay exponent of this variational error undetermined.}
+{考察零场临界 Ising 压强的一种变分下界。它在一对 $D$ 阶矩阵上优化两个算子范数之商。所得加性误差介于 $D^{-24-o(1)}$ 与 $D^{-12/(1+2\sqrt6)+o(1)}$ 之间。误差下界利用周期转移矩阵的幂迫使试探向量与主向量有足够重叠，再同时检验多处相隔的切口。上界把周期行上的开链矩阵乘积近似的两个端块分别折叠。所需的 R\'enyi 熵估计直接从晶格费米子符号导出。这一变分误差的确切衰减指数仍待确定。}
+\end{abstract}
+
+\section{\bi{The error being bounded}{所估计的误差}}
+\bi{On the $L$ by $n$ square torus take spins $\sigma_x=\pm1$, nearest-neighbour edges counted once in each positive coordinate direction and partition function}
+{在 $L\times n$ 正方晶格环面上取自旋 $\sigma_x=\pm1$，按两个坐标的正方向各计一次近邻边。记}
+\[
+ Z_{L,n}=\sum_\sigma \exp\Big(K\sum_{xy}\sigma_x\sigma_y\Big),\qquad
+ K=\tfrac12\log(1+\sqrt2),\qquad q=e^{-2K}=\tanh K .
+\]
+\bi{Write $p=\lim_{L\to\infty}L^{-2}\log Z_{L,L}$ and $g=p-2K$. Deleting the seams changes the logarithm by at most $2KL$, so this pressure is also the free-boundary limit. We use natural logarithms throughout. For the two-matrix formula of \cite[files \texttt{local.tex}, \texttt{fold.tex}]{base}, at field zero, set}
+{令 $p=\lim_{L\to\infty}L^{-2}\log Z_{L,L}$，$g=p-2K$。删除环面的两条缝后配分函数的对数至多改变 $2KL$，故自由边界下的压强极限相同。全文用自然对数。取文献 \cite[文件 \texttt{local.tex} 及 \texttt{fold.tex}]{base} 双矩阵公式的零场情形，记}
+\[
+ v_0=(1,0)^\top,\quad v_1=(q,\sqrt{1-q^2})^\top,\quad
+ V=[v_0\ v_1],\quad\Pi_s=v_sv_s^\top .
+\]
+\bi{For a nonzero pair $A=(A_0,A_1)$ of complex $D$ by $D$ matrices put $A(z)=z_0A_0+z_1A_1$, and use entrywise conjugation in}
+{对不全为零的一对 $D$ 阶复矩阵 $A=(A_0,A_1)$，令 $A(z)=z_0A_0+z_1A_1$。下式横线表示逐元共轭，}
+\[
+ E_A=\sum_a A_a\otimes\overline{A_a},\qquad
+ B_A=\sum_s\Pi_s\otimes A(v_s)\otimes\overline{A(v_s)} .
+\]
+\begin{equation}\label{def}
+ F_D=\max_A \frac{\norm{B_A}}{\norm{E_A}},\qquad
+ \delta_D=p-(2K+\log F_D).
+\end{equation}
+\bi{Both norms are largest singular values in the Euclidean metric. Rescale to $\sum_a\norm{A_a}_F^2=1$ with $\norm{\cdot}_F$ the Frobenius norm. Identifying $u\otimes\bar v$ with $uv^*$, we have $\Tr E_A(I)=1$, so $\norm{E_A}\ge1/D$ and compactness gives the maximum. Zero padding admits rectangular pairs of either dimension at most $D$.}
+{两个范数都是欧氏度量下的最大奇异值。将矩阵对按 Frobenius 范数缩放至 $\sum_a\norm{A_a}_F^2=1$。把 $u\otimes\bar v$ 对应到 $uv^*$，则 $\Tr E_A(I)=1$，故 $\norm{E_A}\ge1/D$，由紧性知最大值存在。行列数均至多为 $D$ 的矩形矩阵对也可补零后使用。}
+\begin{theorem}\label{main}
+\bi{For every finite $D$, $\delta_D>0$. Moreover}
+{对每个有限的 $D$ 有 $\delta_D>0$，且}
+\[
+ \frac{12}{1+2\sqrt6}
+ \ \le\ \liminf_{D\to\infty}\frac{-\log\delta_D}{\log D}
+ \ \le\ \limsup_{D\to\infty}\frac{-\log\delta_D}{\log D}
+ \ \le\ 24 .
+\]
+\end{theorem}
+\bi{For example, an additive tolerance $\epsilon$ in this family eventually requires $D\ge\epsilon^{-1/25}$ and can be attained with $D=\lceil\epsilon^{-1/2}\rceil$. This concerns an optimum, without a runtime bound for finding it. Strictness alone and the alternating matrix product test below have antecedents in \cite{base}. Here we quantify strictness and convergence simultaneously at the critical point.}
+{例如，在这一族下界中要达到充分小的加性容差 $\epsilon$，必须有 $D\ge\epsilon^{-1/25}$，而 $D=\lceil\epsilon^{-1/2}\rceil$ 已足够。定理讨论最优值，未估计求解最优矩阵的运行时间。有限维严格性和下文的交替矩阵乘积试探已有文献 \cite{base} 的工作。这里在临界点同时量化严格性和收敛速度。}
+
+\bi{Finite-entanglement scaling for critical quantum chains predicts a correlation length exponent $\kappa=6/[c(1+\sqrt{12/c})]$ \cite{poll}. At central charge $c=1/2$ this equals our lower bound on the pressure-error exponent. The two quantities differ. Even the usual estimate based on an inverse square of the length would give $2\kappa$. We use neither scaling ansatz. Numerical errors in critical Ising free energy from tensor network renormalization \cite[Fig.~14]{tnr}, \cite[Fig.~S1]{loop} concern a bond cutoff applied repeatedly to coarse tensors. Relative free energy error differs from additive pressure error by a fixed factor here, but that cutoff does not impose the single-row constraint \eqref{def}. Our lower bound places no restriction on such multiscale algorithms.}
+{临界量子链的有限纠缠标度理论预言关联长度指数为 $\kappa=6/[c(1+\sqrt{12/c})]$ \cite{poll}。中心荷 $c=1/2$ 时该数恰等于本定理中压强误差指数的下界。二者描述的物理量不同。即便沿用长度平方倒数的误差估算，也会得到 $2\kappa$。证明不采用这两个标度假设。张量网络重整化计算临界 Ising 自由能的数值误差 \cite[图~14]{tnr}、\cite[图~S1]{loop} 对应于在各层粗粒化张量上反复实施的键维截断。此处相对自由能误差与加性压强误差只差固定因子，但这种截断没有施加式 \eqref{def} 的单行约束。我们的误差下界不限制这类多尺度算法。}
+
+\section{\bi{Periodic transfer and its leading vector}{周期转移矩阵及主向量}}
+\bi{Write $s_{L+1}=s_1$ and introduce the positive definite matrix}
+{设 $s_{L+1}=s_1$，引入正定矩阵}
+\[
+ T_L=V^{\otimes L}\diag_s(q^{\sum_j|s_j-s_{j+1}|})(V^\top)^{\otimes L},
+ \qquad W_{ab}=\sum_s (v_s)_a(v_s)_b\Pi_s .
+\]
+\bi{Thus $(T_L)_{ab}=\Tr\prod_j W_{a_j b_j}$ for words $a,b$, since $v_s^\top v_t=q^{|s-t|}$. Contracting vertical bonds in the same way gives $\Tr T_L^n=e^{-2KLn}Z_{L,n}$. Write $\lambda_L$ for the largest eigenvalue, $w_L$ for a unit top vector and $\Delta_L$ for the logarithm of the ratio of the top two eigenvalues.}
+{对位串 $a,b$ 有 $(T_L)_{ab}=\Tr\prod_j W_{a_j b_j}$，因为 $v_s^\top v_t=q^{|s-t|}$。竖直键同样收缩给出 $\Tr T_L^n=e^{-2KLn}Z_{L,n}$。记最大本征值为 $\lambda_L$，单位主向量为 $w_L$，前两大本征值之比的对数为 $\Delta_L$。}
+\begin{lemma}\label{spec}
+\bi{For even $L$ tending to infinity,}
+{偶数 $L$ 趋向无穷时，}
+\begin{equation}\label{gap}
+ f_L:=\log\lambda_L-Lg=\frac{\pi}{12L}+O(L^{-3}),
+ \qquad \Delta_L=\frac{\pi}{4L}+O(L^{-3}).
+\end{equation}
+\bi{In a product of local orthonormal bases with Pauli matrices $X,Y,Z$, define}
+{在一组逐点选取的正交归一基中，取 Pauli 矩阵 $X,Y,Z$，定义}
+\[
+ a_j^{\rm f}=Z_1\cdots Z_{j-1}X_j,\qquad
+ b_j^{\rm f}=Z_1\cdots Z_{j-1}Y_j .
+\]
+\bi{Dropping the superscript on these Majoranas, the projector onto $w_L$ is $2^{-L}\prod_j(1-\ii a_j(Ob)_j)$ for all sufficiently large even $L$. The real orthogonal matrix $O$ acts on the modes $(e^{\ii j\theta})_j$, $e^{\ii L\theta}=-1$, by the multiplier}
+{以下省略 Majorana 算符的上标。充分大的偶数 $L$ 下，$w_L$ 的投影为 $2^{-L}\prod_j(1-\ii a_j(Ob)_j)$。实正交矩阵 $O$ 在模 $(e^{\ii j\theta})_j$、$e^{\ii L\theta}=-1$ 上的乘子为}
+\begin{equation}\label{symbol}
+ u(\theta)=\frac{\sqrt2\sin(\theta/2)+\ii\cos(\theta/2)}{\sqrt{1+\sin^2(\theta/2)}},
+ \qquad 0<\theta<2\pi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{The cylinder expansions are classical \cite[Eqs.~(9)--(10)]{ihu}. We derive them together with the projector to fix conventions. Since $V^\top V=I+qX=e^{KX}/\cosh K$, polar decomposition and a Hadamard rotation give $T_L$ in the form}
+{圆柱展开是经典结果 \cite[式~(9)--(10)]{ihu}。为固定约定，这里连同投影一起推导。由 $V^\top V=I+qX=e^{KX}/\cosh K$，作极分解和 Hadamard 旋转即把 $T_L$ 化为}
+\[
+ (e^{-K}/\cosh K)^L
+ \exp\big(\tfrac K2\sum Z_j\big)
+ \exp\big(K\sum X_j X_{j+1}\big)
+ \exp\big(\tfrac K2\sum Z_j\big).
+\]
+\bi{In the sector $P=\prod Z_j=\eta=\pm1$ write $H(M)=-\ii\sum_{jk}a_j M_{jk} b_k$. The two sums in the exponents are $H(I)$ and $H(-S)$, with $S_{j+1,j}=1$ and $S_{1,L}=-\eta$ as its only nonzero entries. Indeed $X_j X_{j+1}=-\ii b_j a_{j+1}$ in the interior and $X_L X_1=\ii P b_La_1$. After this replacement analyze the exponentials on the full space before restricting to parity $\eta$.}
+{在 $P=\prod Z_j=\eta=\pm1$ 的扇区写 $H(M)=-\ii\sum_{jk}a_j M_{jk} b_k$。指数中的两个和分别为 $H(I)$ 及 $H(-S)$，其中 $S$ 只有 $S_{j+1,j}=1$ 和 $S_{1,L}=-\eta$ 非零。这是因为内部有 $X_j X_{j+1}=-\ii b_j a_{j+1}$，而 $X_L X_1=\ii P b_La_1$。替换后先在整个空间分析这些指数，再限制到宇称 $\eta$。}
+
+\bi{For orthogonal $M$, conjugation by $e^{tH(M)}$ sends $a$ to $\cosh(2t)a+\ii\sinh(2t)Mb$ and $b$ to $\cosh(2t)b-\ii\sinh(2t)M^\top a$ by the Majorana anticommutators. The three successive transformations on $e^{\ii L\theta}=-\eta$ multiply to}
+{由 Majorana 反对易关系，正交 $M$ 时 $e^{tH(M)}$ 的共轭作用把 $a$ 变为 $\cosh(2t)a+\ii\sinh(2t)Mb$，把 $b$ 变为 $\cosh(2t)b-\ii\sinh(2t)M^\top a$。在 $e^{\ii L\theta}=-\eta$ 的模上，三个变换相乘为}
+\[
+ \begin{pmatrix}2-\cos\theta&\ii[\sqrt2(1-\cos\theta)+\ii\sin\theta]\\
+ *&2-\cos\theta\end{pmatrix}
+ =
+ \begin{pmatrix}\cosh\gamma&\ii u\sinh\gamma\\
+ -\ii\bar u\sinh\gamma&\cosh\gamma\end{pmatrix},
+ \,\gamma=2\operatorname{arsinh}\sin(\theta/2).
+\]
+\bi{Here $*$ denotes the conjugate entry and $u(0)=1$. For either grid let $O$ be the multiplier $u$. Conjugate modes pair up and $u(\pi)=1$, so $\det O=1$. Let $G$ be the real symmetric multiplier $\gamma$, with real diagonalization $G=R\diag(\gamma_j)R^\top$. The same transformation is implemented by $\exp(H(GO)/2)$, as is seen in the variables $a'=R^\top a$, $b'=R^\top Ob$. Equality of conjugations gives equality of the operators up to a scalar because the Majoranas generate all matrices. The products are positive definite of determinant one, fixing the scalar.}
+{这里 $*$ 表示共轭元，取 $u(0)=1$。任一动量网格上的乘子 $u$ 都给出矩阵 $O$。共轭模配对且 $u(\pi)=1$，故 $\det O=1$。记乘子 $\gamma$ 所给的实对称矩阵为 $G$，作实分解 $G=R\diag(\gamma_j)R^\top$。在 $a'=R^\top a$ 和 $b'=R^\top Ob$ 下可见 $\exp(H(GO)/2)$ 给出同样的变换。Majorana 算符生成全矩阵代数，故两算子只差标量。两者正定且行列式为一，标量因而为一。}
+
+\bi{The commuting signs $-\ii a'_j b'_j$ have product $P$ by the determinant rule for products of orthogonal Majoranas. Every joint eigenspace has dimension one, by expanding its projector and using zero trace for every nonempty monomial in distinct Majoranas (conjugate by a suitable Majorana). On the antiperiodic grid all plus signs are allowed and a change costs at least $2\gamma(\pi/L)$ in log eigenvalue. The projector with all signs plus is unchanged on rotating $a',b'$ back simultaneously, since it maximizes $H(O)$ uniquely. On the periodic grid a zero mode accommodates odd parity at no cost. Each sector's top log eigenvalue, apart from the common scalar, is therefore $\frac12\sum_\theta\gamma(\theta)$.}
+{对易的符号算符 $-\ii a'_j b'_j$ 的乘积是 $P$，这来自正交 Majorana 乘积的行列式变换律。展开联合投影，利用非空且指标互异的 Majorana 单项式迹为零（可任选一个与之反对易的 Majorana 作共轭），即得每个联合本征空间都是一维。反周期网格允许全正符号，改动后本征值对数至少损失 $2\gamma(\pi/L)$。全正投影对应于 $H(O)$ 的唯一最高态，故可同时旋回 $a',b'$ 两组指标。周期网格有零模，可无损地满足奇宇称。于是两扇区的最高本征值对数除去公共标量贡献后均为 $\frac12\sum_\theta\gamma(\theta)$。}
+
+\bi{Integration by parts gives the nonzero Fourier coefficients of $\gamma$ as $-1/(\pi r^2)+O(r^{-4})$ since the derivative jumps by two. In the half-sum over either grid only frequencies $r=tL$ survive, weighted by $(-\eta)^t$. Beyond the common extensive term, this gives $\pi/(12L)$ and $-\pi/(6L)$ respectively, up to $O(L^{-3})$. Their difference is smaller than the cost within the first sector. Finally $\lambda_L^L\le\Tr T_L^L\le2^L\lambda_L^L$ identifies the extensive coefficient including the scalar with $g$.}
+{导数跳跃为二，分部积分给出 $\gamma$ 的非零频 Fourier 系数 $-1/(\pi r^2)+O(r^{-4})$。在两个网格上取和的一半时仅保留 $r=tL$，权重为 $(-\eta)^t$。公共的广延项以外，分别得到 $\pi/(12L)$ 和 $-\pi/(6L)$，误差为 $O(L^{-3})$。二者之差小于第一扇区内的激发代价。最后由 $\lambda_L^L\le\Tr T_L^L\le2^L\lambda_L^L$ 知含标量在内的广延项系数恰为 $g$。}
+\end{proof}
+
+\section{\bi{One interval and many cuts}{单区间与多切口}}
+\bi{For a subset $I$ of sites, move its fermionic modes to the front in their original order, preserving the complementary order too. This unitary reordering permutes occupation bits and multiplies by $-1$ per inverted pair of occupied bits, as follows by commuting the creation operators $(a_j-\ii b_j)/2$ on the all-up vacuum. For a prefix no sign occurs. For $m$ alternating intervals and $m$ gaps the sign depends only on the $2m$ individual parities. Hence a spin vector of Schmidt rank $r$ across this division has rank at most $2^{2m}r$ after reordering, by splitting into these parity sectors. This distinction matters for disjoint spin intervals \cite{fc}.}
+{给定格点集 $I$，把其中的费米模按原序移到最前，其余模也保持原序。此酉变换排列占据位，每对同时占据且次序逆转的位产生一个负号，可由全上真空上的产生算符 $(a_j-\ii b_j)/2$ 交换得出。前缀没有符号。交替排列的 $m$ 个区间和 $m$ 个间隙下，符号仅依赖这 $2m$ 段各自的宇称。逐个投影到这些宇称组合可见，原自旋向量对此二分的 Schmidt 秩若为 $r$，重排后至多为 $2^{2m}r$。对分离的自旋区间，此处的区别很重要 \cite{fc}。}
+
+\bi{Let $S_\alpha(I)=(1-\alpha)^{-1}\log\sum_j p_j^\alpha$ for the squared Schmidt coefficients $p_j$ of the reordered $w_L$, with fixed $\alpha>0$, $\alpha\ne1$.}
+{记重排后 $w_L$ 的 Schmidt 系数平方为 $p_j$，令 $S_\alpha(I)=(1-\alpha)^{-1}\log\sum_j p_j^\alpha$，固定 $\alpha>0$，$\alpha\ne1$。}
+\begin{proposition}\label{entropy}
+\bi{Uniformly over prefixes, $S_\alpha(I)\le(c_\alpha+o(1))\log L$, where $c_\alpha=(1+1/\alpha)/12$. When $2m$ divides $L$ and $I$ consists of every other one of $2m$ consecutive arcs of equal length, for fixed $m$,}
+{对所有前缀一致有 $S_\alpha(I)\le(c_\alpha+o(1))\log L$，其中 $c_\alpha=(1+1/\alpha)/12$。固定 $m$，若 $2m$ 整除 $L$，把圆周均分为 $2m$ 段，每隔一段取一段组成 $I$，则}
+\[
+ S_\alpha(I)=(mc_\alpha+o(1))\log L .
+\]
+\end{proposition}
+
+\begin{proof}
+\bi{\emph{Reduction to a cross matrix.} Expand the projector of Lemma~\ref{spec}. After extracting $2^{-L}$, the coefficient of a product of $k$ distinct $a$'s on $U$ followed by $k$ distinct $b$'s on $J$, each in increasing order, is $(-\ii)^k(-1)^{k(k-1)/2}\det O_{U,J}$. Orthogonality eliminates contractions between distinct rows. In the reordered basis, the partial trace deletes every monomial containing an outside mode. Indeed its outside factor is a nonidentity Majorana monomial up to a phase, while strings on preceding sites stay inside. The coefficients left are thus the minors of $O_{I,I}$ with normalization $2^{-|I|}$. An orthogonal singular value decomposition of this submatrix reverses the expansion in rotated Majoranas, giving eigenvalues}
+{\emph{约化至交叉矩阵。} 展开引理 \ref{spec} 的投影，提取 $2^{-L}$ 后，依次取 $U$ 上的 $k$ 个不同 $a$ 和 $J$ 上的 $k$ 个不同 $b$，各按升序排列，系数为 $(-\ii)^k(-1)^{k(k-1)/2}\det O_{U,J}$。正交性消掉不同行间的收缩。在重排后的基中，偏迹删去含外部模的所有单项式，因为它的外部因子除相位外是非恒等的 Majorana 单项式，前置的内部字符串仍在内部。因此剩余系数由 $O_{I,I}$ 的各阶子式给出，归一化为 $2^{-|I|}$。对此子矩阵作正交奇异值分解，在旋转后的 Majorana 算符中反向合并展开式，得本征值}
+\[
+ \prod_{j=1}^{|I|}\frac{1\pm\nu_j}2,\qquad
+ \{\nu_j\}=\{\text{\bi{singular values of}{奇异值，取自} }O_{I,I}\}.
+\]
+\bi{All signs occur independently by the trace argument above. By orthogonality $s_j=\sqrt{1-\nu_j^2}$ are the singular values of $C=O_{I,I^c}$, including zeros. Consequently}
+{上面的迹论证表明所有符号可独立选择。由正交性，$s_j=\sqrt{1-\nu_j^2}$ 是 $C=O_{I,I^c}$ 的奇异值，含补零。于是}
+\[
+ S_\alpha(I)=\sum_j h_\alpha(s_j),\qquad
+ h_\alpha(\sech x)=
+ \frac{\log(1+e^{-2\alpha x})-\alpha\log(1+e^{-2x})}{1-\alpha},
+ \qquad x\ge0 .
+\]
+\bi{In particular $h_\alpha$ is continuous and $h_\alpha(s)=O_\alpha(s^{2\min(1,\alpha)})$ at zero.}
+{特别地 $h_\alpha$ 连续且在零点附近为 $O_\alpha(s^{2\min(1,\alpha)})$。}
+
+\bi{\emph{A single corner.} We give the Hilbert matrix density argument (compare \cite[Sec.~1]{fedele}) and the small-singular-value control needed here. For $H_n=(1/[\pi(i+j-1)])_{1\le i,j\le n}$ we have}
+{\emph{单个角。} 这里给出 Hilbert 矩阵谱密度的推导（参见 \cite[第~1~节]{fedele}），并控制所需的小奇异值。对 $H_n=(1/[\pi(i+j-1)])_{1\le i,j\le n}$ 有}
+\begin{align}
+ \lim_{n\to\infty}\frac{\Tr H_n^\ell}{\log n}
+ &=\frac1{\pi^2}\int_0^\infty\sech^\ell x\dd x\qquad(\ell=1,2,\ldots),
+ \label{moments}\\
+ s_{r+1}(H_n)&\le C_0\exp[-c_0 r/\log(2n)] .\label{tail}
+\end{align}
+\bi{Here singular values are in decreasing order and $c_0,C_0>0$ are absolute. The matrix is positive by integrating $t^{i+j-2}$ from zero to one. The first moment is immediate. Regard the matrix as a step kernel on unit squares in $[1,n+1]^2$. It differs from $1/[\pi(x+y)]$ by $O((i+j)^{-2})$ on each square, hence by a uniformly bounded Hilbert--Schmidt norm. Under the unitary change $f(x)\mapsto e^{u/2}f(e^u)$ the latter kernel becomes the restriction of convolution by $k(u)=1/(2\pi\cosh(u/2))$ to length $\log(n+1)$. Its Fourier multiplier is $\sech(\pi\xi)$ by the beta integral. Both operators therefore have bounded norms and Hilbert--Schmidt norms $O(\sqrt{\log(2n)})$. For $\ell\ge2$ telescoping the powers bounds their trace difference by $O_\ell(\sqrt{\log(2n)})$ using two Hilbert--Schmidt factors. The normalized convolution trace tends to $k^{*\ell}(0)$. Indeed in the cyclic integral fix all successive differences except the last, and divide the available length for the first variable by the total length. This ratio is bounded by one and tends to one, so dominated convergence and Fourier inversion give \eqref{moments}.}
+{奇异值按降序排列，$c_0,C_0>0$ 为绝对常数。把 $t^{i+j-2}$ 从零积到一可见矩阵半正定。一阶矩由对角直接求得。把矩阵视为 $[1,n+1]^2$ 上逐单位方块常值的核，每块与 $1/[\pi(x+y)]$ 相差 $O((i+j)^{-2})$，故差的 Hilbert--Schmidt 范数一致有界。酉变换 $f(x)\mapsto e^{u/2}f(e^u)$ 把后者化为卷积核 $k(u)=1/(2\pi\cosh(u/2))$ 在长度 $\log(n+1)$ 上的限制。由 beta 积分，其 Fourier 乘子为 $\sech(\pi\xi)$。所以两个算子范数均有界，Hilbert--Schmidt 范数为 $O(\sqrt{\log(2n)})$。当 $\ell\ge2$ 时把幂差逐项拆开，每项取两个 Hilbert--Schmidt 因子，即得迹差为 $O_\ell(\sqrt{\log(2n)})$。卷积幂的迹除以长度后趋于 $k^{*\ell}(0)$。事实上，在循环积分中固定除最后一个以外的各相邻差，把首变量可用长度除以总长，该比值至多为一且趋于一。支配收敛和 Fourier 反演即给出式 \eqref{moments}。}
+
+\bi{On rows $a\le i<2a$ for dyadic $a$, expand the kernel at $i=3a/2$ in $d$ geometric series terms. The error is bounded entrywise by $2^{-d}H_n$ and the rank is at most $d$ per block. Entrywise domination by a nonnegative kernel bounds the operator norm as well, proving \eqref{tail}. By polynomial approximation of $f(s)/s$ on a common bounded spectral interval, \eqref{moments} holds with $s^\ell$ replaced on both sides by any continuous $f$ vanishing near zero. In particular the corresponding normalized counts above every positive threshold converge, since the limiting measure has no atoms there.}
+{对二进尺度 $a$ 的行块 $a\le i<2a$，以 $i=3a/2$ 为中心取几何级数前 $d$ 项。误差逐元受 $2^{-d}H_n$ 控制，每块秩至多 $d$。非负核的逐元控制也给出算子范数控制，即得式 \eqref{tail}。在共同的有界谱区间上用多项式逼近 $f(s)/s$，可将式 \eqref{moments} 两侧的 $s^\ell$ 换成任意零点附近消失的连续函数 $f$。特别地，任意正阈值以上的归一化计数都收敛，因为极限测度在正半轴没有原子。}
+
+\bi{\emph{Separating the corners.} For a prefix write $n$ for the length of the shorter arc, using the complement if needed (the pure-state entropies agree). Empty cuts are trivial. For alternating arcs write $n=L/(2m)$. Up to separate row and column permutations and signs, $C$ is a direct sum of two, respectively $2m$, copies of $H_{\lfloor n/2\rfloor}$ padded with zeros, plus a remainder $R$ satisfying for every positive integer $N$}
+{\emph{分离各角。} 前缀情形取较短弧长为 $n$，必要时换成补集（纯态两侧熵相同），空切口无需考虑。交替弧情形取 $n=L/(2m)$。在行列分别置换及调整符号后，$C$ 是两份或 $2m$ 份 $H_{\lfloor n/2\rfloor}$ 的直和补零，再加余项 $R$。对任意正整数 $N$ 有}
+\begin{equation}\label{rem}
+ s_j(R)\le C_{N,m} j^{-N}.
+\end{equation}
+\bi{We justify the uniformity in both lengths. Split $u(\theta)=\ii(1-\theta/\pi)+v(\theta)$ on $(0,2\pi)$. For row minus column $r\ne0$, the first term on the antiperiodic grid gives $-1/[L\sin(\pi r/L)]$ by summing a differentiated geometric progression. On each pair of arcs the sign is constant. With $d=|r|$ we use}
+{下面说明估计对两种长度的一致性。在 $(0,2\pi)$ 写 $u(\theta)=\ii(1-\theta/\pi)+v(\theta)$。行列号之差 $r\ne0$ 时，对几何级数求导并求和知首项在反周期网格上贡献 $-1/[L\sin(\pi r/L)]$。每对弧上符号固定。令 $d=|r|$，写为}
+\[
+ \frac1{L\sin(\pi d/L)}
+ =\frac1{\pi d}+\frac1{\pi(L-d)}+\frac1L A(d/L).
+\]
+\bi{Here $A$ is analytic near $[0,1]$, so degree $k$ polynomials give uniform error $O(e^{-c k})$, for example by the Taylor series at $1/2$. Their matrices have rank at most $k+1$ and the scaled error has Hilbert--Schmidt norm $O(e^{-c k})$. For nonadjacent equal arcs both denominators are at least $L/(2m)$ and the same argument on the smaller interval applies.}
+{这里 $A$ 在 $[0,1]$ 邻域解析，例如在 $1/2$ 处作 Taylor 展开即可用 $k$ 次多项式达到一致误差 $O(e^{-c k})$。这些多项式对应的矩阵秩至多为 $k+1$，含缩放因子的误差的 Hilbert--Schmidt 范数为 $O(e^{-c k})$。不相邻的等长弧上两个分母中的距离都至少为 $L/(2m)$，在较小区间上作相同处理。}
+
+\bi{At an interface the singular term is $1/[\pi(i+j-1)]$ in distances indexed from one into the two arcs. Keep its corner of side $\lfloor n/2\rfloor$. These corners use disjoint rows and columns. In the remaining rectangle $n/2<i\le n$ expand about $3n/4$, and in $i\le n/2$, $j>n/2$ about $n/4$, placing the shorter side in the rows. For $n\ge4$ the geometric ratios are bounded away from one, and the Hilbert--Schmidt norm of either rectangle is bounded by summing squares even if the column length is arbitrarily large. The small $n$ cases have bounded rank and norm. This treats both interfaces when two arcs share both ends. For adjacent equal arcs with $m>1$ the other denominator is separated from zero after scaling.}
+{每处界面的奇异项为 $1/[\pi(i+j-1)]$，两侧按离界面从一开始的距离编号。保留边长 $\lfloor n/2\rfloor$ 的角，各角的行列互不相交。令短边对应行，在剩余矩形 $n/2<i\le n$ 上以 $3n/4$ 为中心展开；在 $i\le n/2$、$j>n/2$ 上以 $n/4$ 为中心展开。对 $n\ge4$，几何级数的公比一致小于一，且即使列数任意大，两矩形的 Hilbert--Schmidt 范数由平方求和仍有界。更小的 $n$ 给出有界秩和有界范数。两弧共用两端点时这就处理了双侧界面。若 $m>1$，相邻等长弧的另一分母缩放后远离零。}
+
+\bi{The continuous periodic remainder $v$ is analytic up to each endpoint from within the interval. Repeated integration by parts gives, for signed $k\ne0$,}
+{连续周期余项 $v$ 在区间内向两端均可解析延拓。反复分部积分，对带符号的 $k\ne0$ 得}
+\[
+ d_k=\frac1{2\pi}\int_0^{2\pi}v(\theta)e^{\ii k\theta}\dd\theta
+ =\sum_{p=2}^P c_p k^{-p}+O_P(|k|^{-P-1}).
+\]
+\bi{Absolute convergence gives the sampled entry $\sum_{t\in\Z}(-1)^t d_{r+tL}$. For each power retain the two nearest terms, with distances $d,L-d$. All others give $L^{-p}$ times an analytic function of $d/L$ on a neighborhood of $[0,1]$, by local uniform convergence there. For the nearest terms each arc block, after reversals, is a submatrix of $((i+j-1)^{-p})_{i,j\ge1}$. On rows $2^a\le i<2^{a+1}$ its Hilbert--Schmidt norm is $O_p(2^{-a(p-1)})$. Keep $a<k$ and use $k$ Taylor terms per block as above, with geometric remainder times a polynomial in $k$ by the binomial series. The rank is $O(k^2)$ and the total error $O_p(e^{-c k})$. Finally the sum of remainders is $O_P(d^{-P-1}+(L-d)^{-P-1})$ entrywise. Removing $j$ rows at each end of each row arc leaves Hilbert--Schmidt norm $O_{P,m}(j^{-P})$, since at most $O_m(t)$ entries have circular distance $t$. The removed rank is at most $2mj$. Taking $P$ arbitrarily large and adding the finite number of approximants proves \eqref{rem}.}
+{绝对收敛给出离散采样元 $\sum_{t\in\Z}(-1)^t d_{r+tL}$。每个幂次保留最近两项，对应距离 $d,L-d$。其余项由局部一致收敛给出 $L^{-p}$ 乘以 $d/L$ 在 $[0,1]$ 邻域的解析函数。最近两项的各弧块适当倒序后均为 $((i+j-1)^{-p})_{i,j\ge1}$ 的子矩阵。行块 $2^a\le i<2^{a+1}$ 的 Hilbert--Schmidt 范数为 $O_p(2^{-a(p-1)})$。保留 $a<k$，每块如上取 $k$ 项 Taylor 展开。由二项级数，余项是几何界再乘 $k$ 的多项式。总秩 $O(k^2)$，总误差 $O_p(e^{-c k})$。最后，余项之和逐元为 $O_P(d^{-P-1}+(L-d)^{-P-1})$。各行弧两端各去掉 $j$ 行后，剩余 Hilbert--Schmidt 范数为 $O_{P,m}(j^{-P})$，因为圆周距离为 $t$ 的元至多有 $O_m(t)$ 个。去掉的秩至多 $2mj$。令 $P$ 任意大，合并有限个近似即得式 \eqref{rem}。}
+
+\bi{\emph{Summing the spectrum.} For $n\to\infty$, \eqref{rem} leaves the limiting counts divided by $\log n$ unchanged. Indeed for fixed $t>\epsilon>0$ the counts at $t$ lie between the direct-sum counts at $t+\epsilon$ and $t-\epsilon$ up to $O_{\epsilon,m}(1)$ by the singular value sum inequality. Send $\epsilon$ to zero. Uniformly for $0<t<1$ we have}
+{\emph{谱求和。} 当 $n\to\infty$ 时，式 \eqref{rem} 不改变计数除以 $\log n$ 的极限。固定 $t>\epsilon>0$，由奇异值和不等式，阈值 $t$ 的计数夹在直和矩阵阈值 $t+\epsilon$ 和 $t-\epsilon$ 的计数之间，容许误差 $O_{\epsilon,m}(1)$。再令 $\epsilon$ 下降到零。对 $0<t<1$ 一致有}
+\[
+ \#\{j:s_j(C)>t\}\le C_m\log(2n)\log(C_m/t)+C_{N,m}t^{-1/N}
+\]
+\bi{by \eqref{tail} and \eqref{rem}. Taking $1/N<2\min(1,\alpha)$ and summing dyadic bins controls the tail at zero uniformly after division by $\log(2n)$. Each corner therefore contributes per $\log n$}
+{这是式 \eqref{tail} 和 \eqref{rem} 的推论。取 $1/N<2\min(1,\alpha)$，对二进区间求和，在除以 $\log(2n)$ 后一致控制零点尾部。故每个角按 $\log n$ 归一化的贡献为}
+\[
+ \frac1{\pi^2}\int_0^\infty h_\alpha(\sech x)\dd x
+ =\frac{1+1/\alpha}{24},
+\]
+\bi{using $\int_0^\infty\log(1+e^{-x})\dd x=\pi^2/12$. For bounded $n$ the entropy stays bounded. Since $\log n\le\log L$ and for equal arcs $\log n=\log L+O_m(1)$, the claims follow.}
+{其中用了 $\int_0^\infty\log(1+e^{-x})\dd x=\pi^2/12$。若 $n$ 有界则熵有界。由 $\log n\le\log L$ 以及等长弧时 $\log n=\log L+O_m(1)$，即得结论。}
+\end{proof}
+
+\section{\bi{The obstruction at small dimension}{低维矩阵的限制}}
+\bi{Choose an optimizing pair in \eqref{def} with $\norm{E_A}=1$. On an even row use the periodic vector of \cite{base}}
+{在式 \eqref{def} 中选取达到最优且 $\norm{E_A}=1$ 的矩阵对。对偶数行长采用文献 \cite{base} 的周期向量}
+\[
+ \psi(a)=\Tr(A_{a_1}A_{a_2}^*\cdots A_{a_{L-1}}A_{a_L}^*) .
+\]
+\bi{For $j$ rows define a single column}
+{将 $j$ 行叠起来定义单列矩阵}
+\[
+ C_j=\sum_{b_0,\dots,b_j}
+ W_{b_1b_0}\otimes\cdots\otimes W_{b_jb_{j-1}}\otimes A_{b_0}\otimes\overline{A_{b_j}},
+ \qquad C_0=E_A,\quad C_1=B_A .
+\]
+\bi{The even columns use the adjoint because each $W_{ab}$ is real symmetric. Hence}
+{每个 $W_{ab}$ 实对称，故偶数列恰用伴随，得到}
+\[
+ \langle\psi,T_L^j\psi\rangle=\Tr[(C_j C_j^*)^{L/2}],
+ \qquad 1\le\norm\psi^2\le D^2.
+\]
+\bi{For fixed $j$ the $L$th root tends to $\norm{C_j}$. Positivity of $T_L$ makes the moments log convex in $j$ by Cauchy--Schwarz. This property survives the root and the limit, giving $\norm{C_j}\ge F_D^j$. The $j=1$ Rayleigh bound gives $F_D\le e^g$ on letting $L\to\infty$. For finite large even $L$ divide the moment bound by $\lambda_L^j$ and separate the leading vector to get}
+{固定 $j$ 时开 $L$ 次根趋于 $\norm{C_j}$。由 $T_L$ 正定及 Cauchy--Schwarz 不等式，各矩对 $j$ 对数凸。开根取极限保留此性质，故 $\norm{C_j}\ge F_D^j$。在 $j=1$ 的 Rayleigh 界中令 $L\to\infty$ 得 $F_D\le e^g$。对充分大的有限偶数 $L$，把矩下界除以 $\lambda_L^j$ 并分离主向量，得到}
+\begin{equation}\label{overlap}
+ |\langle w_L,\psi\rangle|^2\ge
+ e^{-j(L\delta_D+f_L)}-D^2 e^{-j\Delta_L}.
+\end{equation}
+
+\bi{Fix $b>12$. Choose $\alpha>1$ sufficiently close to one that $bc_\alpha>2$. For a fixed integer $m$ to be chosen, take $L$ the least multiple of $2m$ at least $D^b$. Suppose $\delta_D\le\pi/(48L^2)$. Then for large $D$, \eqref{gap} gives $L\delta_D+f_L\le\pi/(8L)$ and $\Delta_L\ge\pi/(5L)$. Taking $j=\lceil24L\log D\rceil$ in \eqref{overlap} gives a lower bound $D^{-11}$, since $3\pi<11<24\pi/5-2$.}
+{固定 $b>12$。取充分接近一的 $\alpha>1$，使得 $bc_\alpha>2$。对待选的固定整数 $m$，取不小于 $D^b$ 的最小 $2m$ 倍数为 $L$。设 $\delta_D\le\pi/(48L^2)$。当 $D$ 足够大，由式 \eqref{gap} 有 $L\delta_D+f_L\le\pi/(8L)$ 和 $\Delta_L\ge\pi/(5L)$。在式 \eqref{overlap} 中取 $j=\lceil24L\log D\rceil$ 即得下界 $D^{-11}$，因为 $3\pi<11<24\pi/5-2$。}
+
+\bi{Across the alternating partition of Proposition~\ref{entropy}, cutting the trace of $\psi$ costs $2m$ indices of dimension $D$. Local rotations preserve this rank bound, and fermionic reordering gives rank at most $(2D)^{2m}$. Reorder both vectors so the overlap is unchanged. For any rank $r$ vector of norm at most $D$, the squared overlap is at most $D^2\sum_{j\le r}p_j$ for the decreasing squared Schmidt coefficients of the target, by projection onto the left Schmidt space of the trial. H\"older's inequality thus gives}
+{在命题 \ref{entropy} 的交替分割下，切断 $\psi$ 的迹需要固定 $2m$ 个 $D$ 维指标。逐点旋转保留秩界，费米重排后的秩至多 $(2D)^{2m}$。同时重排两个向量不改变重叠。对任意范数至多为 $D$、秩为 $r$ 的向量，投影到试探向量左侧 Schmidt 空间可知，重叠平方至多为 $D^2\sum_{j\le r}p_j$，其中目标态的 Schmidt 系数平方按降序排列。故由 H\"older 不等式得}
+\[
+ |\langle w_L,\psi\rangle|^2
+ \le D^2\exp\left(\frac{\alpha-1}{\alpha}
+   [2m\log(2D)-S_\alpha(I)]\right)
+ = D^{2-m(\alpha-1)(bc_\alpha-2)/\alpha+o(1)}.
+\]
+\bi{Choose $m$ so the limiting exponent is less than $-11$. This contradiction gives $\delta_D>\pi/(48L^2)$ eventually. Sending $b$ down to $12$ gives the upper limit in Theorem~\ref{main}. Monotonicity by zero padding gives strict positivity for every $D$.}
+{取 $m$ 使极限指数小于 $-11$，即得矛盾。因此最终有 $\delta_D>\pi/(48L^2)$。令 $b$ 下降到 $12$ 即得定理 \ref{main} 中的上极限界。由补零的单调性知每个有限 $D$ 上误差均严格为正。}
+
+\section{\bi{Folding both ends of a periodic row}{周期行的双端折叠}}
+\begin{lemma}\label{fold}
+\bi{Let $L=2m+k$ with $m,k\ge1$. If a unit vector $\phi$ has Schmidt rank at most $D$ at every prefix cut, then}
+{令 $L=2m+k$，$m,k\ge1$。若单位向量 $\phi$ 在各前缀切口的 Schmidt 秩均至多为 $D$，则}
+\[
+ \langle\phi,T_L\phi\rangle\le F_D^k\lambda_{2m}.
+\]
+\end{lemma}
+\begin{proof}
+\bi{Write $\phi$ as an open matrix product with minimal bond dimensions $d_i\le D$ and $d_0=d_L=1$, using successive Schmidt decompositions. Balance each bond as in \cite{base} so the Gram matrices of both adjacent half chains are the same positive diagonal $S_i$ of Schmidt coefficients, $\norm{S_i}_F=1$. Indeed the two independent families at a cut can be changed to the Schmidt families each carrying the square roots of the coefficients. This is a basis change on the bond and its inverse on the other side, which does not affect other cuts' half-chain products.}
+{逐次 Schmidt 分解将 $\phi$ 写成最小键维 $d_i\le D$ 的开链矩阵乘积，其中 $d_0=d_L=1$。按文献 \cite{base} 配平各键，使两侧半链的 Gram 矩阵都等于由正 Schmidt 系数组成的对角矩阵 $S_i$，$\norm{S_i}_F=1$。事实上切口两侧各自线性独立的向量族可改为各携带系数平方根的 Schmidt 向量族。这等于在该键上插入基变换和逆变换，不影响其他切口相应的半链乘积。}
+
+\bi{At site $i$ write $A_a$ for the local matrices. Then $E_A(S_i)=S_{i-1}$ and $E_A^*(S_{i-1})=S_i$. The positive map $E_A^*E_A$ fixes a positive definite matrix. For every Hermitian $X$ there is $t$ with $-tS_i\le X\le tS_i$, so its iterates on $X$ stay bounded. Splitting general matrices into Hermitian parts shows that the spectral radius is one. Thus $\norm{E_A}=1$ and $\norm{B_A}\le F_D$.}
+{在第 $i$ 点把局部矩阵记为 $A_a$，则 $E_A(S_i)=S_{i-1}$，$E_A^*(S_{i-1})=S_i$。正映射 $E_A^*E_A$ 有正定不动点。对任意 Hermitian 矩阵 $X$ 都有 $t$ 使 $-tS_i\le X\le tS_i$，故迭代始终有界。把一般矩阵分解为两个 Hermitian 部分，知谱半径为一。于是 $\norm{E_A}=1$，$\norm{B_A}\le F_D$。}
+
+\bi{For the first $m$ sites let $U_{a\mu}$ be the product at word $a$ with outgoing index $\mu$, and put $W(a,b)=\prod_{\ell=1}^m W_{a_\ell b_\ell}$. Its end contraction has entries}
+{对最初 $m$ 点，记位串 $a$ 下留出指标 $\mu$ 的乘积为 $U_{a\mu}$，写 $W(a,b)=\prod_{\ell=1}^m W_{a_\ell b_\ell}$。该端收缩为}
+\[
+ Y_{i,j\mu\nu}=\sum_{a,b} U_{a\mu}\overline{U_{b\nu}}\,[W(a,b)]_{ij}.
+\]
+\bi{Both horizontal indices $i,j$ remain open. In $\norm Y_F^2$ they give $\Tr[W(a,b) W(c,d)^\top]$ for the two word pairs $(a,b),(c,d)$. Transposition reverses the second word because each factor is symmetric. Summing $\mu,\nu$ yields}
+{保留水平指标 $i,j$。在 $\norm Y_F^2$ 中，两对位串 $(a,b),(c,d)$ 贡献 $\Tr[W(a,b) W(c,d)^\top]$。每个因子对称，故转置使第二组次序反转。再求和 $\mu,\nu$ 得}
+\[
+ z(a,\operatorname{rev}c)=(UU^*)_{ac},\qquad
+ \norm Y_F^2=\langle z,T_{2m}z\rangle\le\lambda_{2m}\norm{U^*U}_F^2
+ =\lambda_{2m}.
+\]
+\bi{The right end gives a matrix of the same Frobenius bound by reflection. In the full expectation these two matrices are joined through the $k$ middle $B_A$'s, with the remaining horizontal seam traced. Frobenius Cauchy--Schwarz on the ends and the operator norms in the middle give the result.}
+{反射后右端矩阵具有同样的 Frobenius 界。在完整期望中，两矩阵通过中间 $k$ 个 $B_A$ 相接，剩余水平缝作迹。两端用 Frobenius 内积的 Cauchy--Schwarz 不等式，中间用算子范数，即得结论。}
+\end{proof}
+
+\begin{proof}[\bi{Completion of Theorem~\ref{main}}{定理 \ref{main} 的证明续}]
+\bi{Write $\tau_D$ for the maximum over prefix cuts of the discarded sum $\sum_{j>D}p_j$ of $w_L$. If $L\tau_D<1$, successive truncations give a unit $\phi$ as in Lemma~\ref{fold} with $|\langle w_L,\phi\rangle|^2\ge1-L\tau_D$ (compare \cite[Lemmas 1--2]{vc}). Indeed, start from the left and at each step project onto the leading $D$ left Schmidt vectors of the current unnormalized state, retaining fewer if necessary. These projections on the whole chain are nested. Each squared loss is at most the original tail for that cut, since applying the previous projection to an original best rank $D$ approximation preserves the rank bound there and contracts distances. Orthogonality adds the losses and normalizing gives the claim.}
+{令 $\tau_D$ 为 $w_L$ 各前缀切口中舍弃和 $\sum_{j>D}p_j$ 的最大值。若 $L\tau_D<1$，逐次截断给出满足引理 \ref{fold} 条件且 $|\langle w_L,\phi\rangle|^2\ge1-L\tau_D$ 的单位向量 $\phi$（参见 \cite[引理~1--2]{vc}）。从左开始，每步把当前未归一化的态投影到其左侧前 $D$ 个 Schmidt 向量上，必要时保留更少。延拓到全链的这些投影相互嵌套。每步平方损失至多为原态相应切口的尾和，因为对原态最优的秩 $D$ 近似施加上一步投影，在该切口仍保留秩界且不增大距离。由正交性损失可相加，最后归一化即得所述重叠。}
+
+\bi{For $0<\alpha<1$ use $p_{D+1}^\alpha\le D^{-1}\sum_j p_j^\alpha$ to bound the tail by $p_{D+1}^{1-\alpha}\sum_j p_j^\alpha$. Proposition~\ref{entropy} yields}
+{当 $0<\alpha<1$ 时，由 $p_{D+1}^\alpha\le D^{-1}\sum_j p_j^\alpha$，用 $p_{D+1}^{1-\alpha}\sum_j p_j^\alpha$ 控制尾和。命题 \ref{entropy} 给出}
+\[
+ \tau_D\le \exp\left[\frac{1-\alpha}{\alpha}
+ \big((c_\alpha+o(1))\log L-\log D\big)\right].
+\]
+\bi{Choose $L$ a multiple of four asymptotic to $D^b$, where $0<b<(2\alpha/(1-\alpha)+c_\alpha)^{-1}$. Then $\tau_D=o(L^{-2})$. Take $k=2m=L/2$ in Lemma~\ref{fold}. Positivity gives}
+{取 $L$ 为与 $D^b$ 渐近等价的四的倍数，其中 $0<b<(2\alpha/(1-\alpha)+c_\alpha)^{-1}$。于是 $\tau_D=o(L^{-2})$。在引理 \ref{fold} 中取 $k=2m=L/2$，由正定性有}
+\[
+ (1-L\tau_D)\lambda_L\le\langle\phi,T_L\phi\rangle
+ \le F_D^{L/2}\lambda_{L/2},
+ \quad
+ \delta_D\le\frac2L\big[f_{L/2}-f_L-\log(1-L\tau_D)\big]=O(L^{-2}).
+\]
+\bi{In particular no free end surface term occurs. Minimizing $2\alpha/(1-\alpha)+c_\alpha$ gives $\alpha=1/(1+\sqrt{24})$ and permits $2b$ arbitrarily close to $12/(1+2\sqrt6)$ from below.}
+{这里没有自由端的表面项。最小化 $2\alpha/(1-\alpha)+c_\alpha$ 得 $\alpha=1/(1+\sqrt{24})$，因此 $2b$ 可从下方任意接近 $12/(1+2\sqrt6)$。}
+\end{proof}
+
+\bi{The obstruction uses many intervals with two virtual indices per interval. The construction instead compresses each prefix to a single virtual index and pays for small discarded weight at every cut. Closing this gap would require sharper information on how the transfer expectation responds to the choice of retained subspaces, or a different construction.}
+{误差下界同时考察许多区间，每段有两个虚指标。构造上界时则把每个前缀压缩到一个虚指标，并要求每个切口的舍弃权重足够小。要缩小指数差距，尚需更精细地掌握保留子空间的选择对转移矩阵期望的影响，或另行构造试探。}
+
+\input{contributions}
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{base} \emph{Ising-in-a-field}, \href{https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/matrices}{\texttt{paper/matrices}, revision \texttt{c03c196}}, \bi{two-matrix variational formula and central folding}{双矩阵变分公式及中心折叠}.
+\bibitem{poll} F. Pollmann, S. Mukerjee, A. Turner and J. E. Moore,
+\href{https://arxiv.org/abs/0812.2903}{Theory of finite-entanglement scaling at one-dimensional quantum critical points}, Phys. Rev. Lett. \textbf{102}, 255701 (2009).
+\bibitem{tnr} G. Evenbly and G. Vidal, \href{https://arxiv.org/abs/1412.0732}{Tensor Network Renormalization}, Phys. Rev. Lett. \textbf{115}, 180405 (2015), \bi{arXiv version}{arXiv 版}.
+\bibitem{loop} K. Homma, T. Okubo and N. Kawashima, \href{https://arxiv.org/abs/2306.17479}{Nuclear norm regularized loop optimization for tensor network}, arXiv:2306.17479.
+\bibitem{ihu} N. Sh. Izmailian and C.-K. Hu,
+\href{https://arxiv.org/abs/cond-mat/0009102}{Exact Universal Amplitude Ratios for Two-Dimensional Ising Models and a Quantum Spin Chain}, Phys. Rev. Lett. \textbf{86}, 5160 (2001).
+\bibitem{fc} M. Fagotti and P. Calabrese,
+\href{https://arxiv.org/abs/1003.1110}{Entanglement entropy of two disjoint blocks in XY chains}, J. Stat. Mech. (2010) P04016.
+\bibitem{fedele} E. Fedele, \href{https://arxiv.org/abs/1903.11572}{The spectral density of Hankel operators with piecewise continuous symbols}, arXiv:1903.11572.
+\bibitem{vc} F. Verstraete and J. I. Cirac, \href{https://arxiv.org/abs/cond-mat/0505140}{Matrix product states represent ground states faithfully}, Phys. Rev. B \textbf{73}, 094423 (2006).
+\end{thebibliography}
+\end{document}

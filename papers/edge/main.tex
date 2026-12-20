@@ -1,0 +1,399 @@
+\newcommand{\shortTitle}{\bi{The Lee--Yang edge and Fisher zeros}{Lee--Yang 边缘与 Fisher 零点}}
+\input{preamble}
+\newcommand{\Tc}{K_{\rm c}}
+\newcommand{\rs}{r_*}
+\newcommand{\Rs}{R_*}
+\newcommand{\es}{\varepsilon}
+\title{\bi{From the Lee--Yang edge to counts of Fisher zeros\\ on the square Ising torus}{由 Lee--Yang 边缘推导方格 Ising 环面上的 Fisher 零点计数}}
+\author{}
+\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Using results of Borgnia, Chung and Shapiro and of Zhang and Cui on the high-temperature Lee--Yang edge, we bound the distance from the critical coupling to the nearest Fisher zero in a small real field. In magnetic units every fixed open neighbourhood of either predicted radial segment carries a positive lower density of zeros, as does every fixed neighbourhood of a semicircle outside the predicted radius. The proof uses the real high-temperature pressure, a complex modulus bound after a quadratic subtraction and a trace argument for logarithmic potentials. We do not assume a limiting curve of zeros. Whether the first distance attains the bound remains open.}
+{利用 Borgnia、Chung 和 Shapiro 以及 Zhang 和 Cui 关于高温 Lee--Yang 边缘的结果，我们给出小实场下临界耦合到最近 Fisher 零点的距离上界。在磁标度下，从原点到两个预测端点中任一点的线段，其任意固定开邻域均有正的归一化零点数下极限。半径大于预测值、直径在实轴上的半圆也有此性质。证明用到实高温压强、扣除二次项后的复模界和对数势的迹，无须预设极限零点曲线。最近距离是否达到该上界仍待解决。}
+\end{abstract}
+
+\section{\bi{Two complex variables and one real field}{两个复变量与一个实场}}
+\bi{On the square torus of side $n\ge3$, with nearest-neighbour bonds $e=ij$, put}
+{取边长 $n\ge3$ 的方格环面。对最近邻键 $e=ij$ 定义}
+\[
+ Z_n(K,H)=\sum_{\sigma\in\{\pm1\}^{n^2}}
+  \exp\left\{K\sum_{e=ij}\sigma_i\sigma_j+H\sum_i\sigma_i\right\},
+ \qquad \Tc=\tfrac12\log(1+\sqrt2).
+\]
+\bi{Write $p_n=n^{-2}\log Z_n$ on the real axis and $p=\lim_n p_n$. For $0<K<\Tc$ let $L_K$ be the infimum, over the free squares $[-j,j]^2\cap\Z^2$, of the first positive $t$ at which their partition function vanishes at $H=\ii Kt$. Define}
+{实轴上记 $p_n=n^{-2}\log Z_n$，$p=\lim_n p_n$。对 $0<K<\Tc$，在自由方块 $[-j,j]^2\cap\Z^2$ 上取使配分函数在 $H=\ii Kt$ 为零的最小正数 $t$，再对所有整数 $j\ge0$ 取下确界 $L_K$。令}
+\begin{equation}\label{norm}
+ m=-2K-\log\tanh K,\qquad
+ \rs=\lim_{K\uparrow\Tc}\frac{L_K}{m^{15/8}},\quad
+ d=\Tc 4^{15/8},\quad \Rs=(d\rs)^{-8/15}.
+\end{equation}
+\bi{The comparison of Borgnia, Chung and Shapiro \cite{BCS} and the convergence theorem of Zhang and Cui \cite{ZC} give $0<\rs<\infty$. The factor $\Tc$ converts their physical field to $H$ and $4$ is the limiting ratio $m/(\Tc-K)$.}
+{Borgnia、Chung、Shapiro 的比较定理 \cite{BCS} 和 Zhang、Cui 的收敛定理 \cite{ZC} 给出 $0<\rs<\infty$。因子 $\Tc$ 用于从他们的物理场换到 $H$，而 $4$ 是 $m/(\Tc-K)$ 的极限。}
+
+\bi{Now fix real $H>0$ and vary complex $K$. Use $s=H^{8/15}$ and form the locally finite counting measure, including multiplicities,}
+{下面固定实场 $H>0$ 而改变复数 $K$。写 $s=H^{8/15}$，定义含重数的局部有限计数测度}
+\[
+ \nu_{n,s}=\frac1{(ns)^2}\sum_{K:\,Z_n(K,H)=0}\delta_{(K-\Tc)/s},
+ \qquad z_\pm=-\Rs\exp(\pm4\pi\ii/15).
+\]
+\bi{Throughout, limits refer to arbitrary sequences $s\downarrow0$, $ns\to\infty$. Let $\rho_n(H)$ be the smallest distance of a zero from $\Tc$.}
+{下文的极限均沿任意满足 $s\downarrow0$、$ns\to\infty$ 的序列取。记零点至 $\Tc$ 的最近距离为 $\rho_n(H)$。}
+\begin{theorem}\label{main}
+\bi{The measures $\nu_{n,s}$ are uniformly bounded on each compact set in this limit. For every open set $O$ containing either segment $[0,z_\pm]$,}
+{在上述极限中，$\nu_{n,s}$ 在每个紧集上一致有界。对包含线段 $[0,z_+]$ 或 $[0,z_-]$ 的任意开集 $O$，有}
+\begin{equation}\label{mass}
+ \liminf \nu_{n,s}(O)>0 .
+\end{equation}
+\bi{The same conclusion holds if $O$ contains either the upper or lower semicircle of radius $a>\Rs$ centred at zero, endpoints included. In particular}
+{若 $O$ 包含以零为圆心、半径 $a>\Rs$ 的上半圆或下半圆（含两端点），则结论相同。特别地，}
+\[
+ \limsup\frac{\rho_n(H)}{H^{8/15}}\le \Rs .
+\]
+\bi{Along any sequence with $\rho_n(H)/s\to\Rs$, \eqref{mass} holds separately for every open neighbourhood of each $z_\pm$.}
+{沿满足 $\rho_n(H)/s\to\Rs$ 的序列，每个 $z_\pm$ 的任意开邻域分别满足 \eqref{mass}。}
+\end{theorem}
+\bi{The last assertion is conditional. A singularity of the continued pressure constrains every route to it. The zeros may already obstruct a route earlier. Neither their limiting support nor equality in the radius bound follows.}
+{最后一条有前提。延拓压强的奇点对抵达它的每条路线都有约束，但零点可以提前截断一条路线。因此尚不能确定极限支撑或断言半径取等。}
+
+\subsection{\bi{Prior work and proof strategy}{前作与论证思路}}
+\bi{Itzykson, Pearson and Zuber \cite{IPZ} studied the motion of zeros with field. Matveev and Shrock \cite[Sec.~4.1]{MS} give the angle $4\pi/15$ in the high-temperature direction, in a variable proportional to $\Tc-K$ to first order after centring. Fonseca and Zamolodchikov \cite[(3.26)--(3.27)]{FZ} give the high-temperature wedge and its two Yang--Lee images in field theory. We use this change of variable and make no claim of a new angle, new scaling ansatz, or proof of their extended analyticity conjecture.}
+{Itzykson、Pearson、Zuber \cite{IPZ} 研究了零点随场的移动。Matveev、Shrock \cite[第 4.1 节]{MS} 在中心化后一阶正比于 $\Tc-K$ 的变量下写出了从高温方向量起的角度 $4\pi/15$。Fonseca、Zamolodchikov \cite[式 (3.26)--(3.27)]{FZ} 在场论中给出了高温扇形与两个 Yang--Lee 映像。本文采用此变量变换。角度和标度形式均有前作，本文也没有证明其扩展解析性猜想。}
+
+\bi{The earlier lattice manuscripts \cite{Edge,Screen,Heat,Crossover,Disk,Fisher} develop a periodic Lee--Yang comparison, thermal response bounds and disk counts above an unspecified multiple of the magnetic scale. Here the new step is to obtain positive normalized counts in prescribed open sets from the high-temperature germ. We use the free-square coefficients of \cite{ZC}, without the periodic edge estimate of \cite{Edge}. Sections~\ref{real}--\ref{proof} give the argument using one modulus estimate. Sections~\ref{torus}--\ref{bound} prove the needed lattice estimates, including the critical special case of the subtraction in \cite{Disk,Fisher}. No positive-field block mixing or complex-temperature zero-free region is required.}
+{本项目早先的格点稿 \cite{Edge,Screen,Heat,Crossover,Disk,Fisher} 研究了周期 Lee--Yang 比较、热响应界以及半径超过磁标度某个未定倍数的圆盘计数。本文新增的步骤是由高温解析芽推得指定开集中的正归一化计数。我们使用 \cite{ZC} 的自由方块系数，不需要 \cite{Edge} 的周期边缘估计。第 \ref{real} 至 \ref{proof} 节在一个模界下给出论证，第 \ref{torus} 至 \ref{bound} 节证明所需格点估计，包括 \cite{Disk,Fisher} 的临界减除特例。论证不要求正场块混合或复温无零区。}
+\section{\bi{The real high-temperature trace}{高温实轴上的迹}}\label{real}
+\bi{Put $p_0(K)=p(K,0)$ and}
+{记 $p_0(K)=p(K,0)$，令}
+\[
+ F_K(w)=m^{-2}\{p(K,Km^{15/8}w)-p_0(K)\}.
+\]
+\begin{lemma}\label{edge}
+\bi{For real $w\ge0$, $F_K(w)$ converges locally uniformly as $K\uparrow\Tc$ to a function $F$ holomorphic on}
+{当 $K\uparrow\Tc$ 时，在实轴 $w\ge0$ 上 $F_K(w)$ 局部一致收敛至函数 $F$。它在下列区域全纯}
+\[
+ \mathcal D=\C\setminus\{\ii t:t\in\R,\ |t|\ge\rs\}.
+\]
+\bi{Each $\pm\ii\rs$ is a nonremovable singularity of the germ from inside the disk.}
+{从圆盘内出发的解析芽在 $\pm\ii\rs$ 均有不可去奇点。}
+\end{lemma}
+\begin{proof}
+\bi{We spell out the input from \cite[Secs.~1--6]{ZC} and its use. For a free square $\Lambda$ write $\ii t_\ell$ for the positive imaginary zeros in the physical field, repeated periodically and with multiplicity. With $a_\ell=m^{15/4}/t_\ell^2$ set}
+{先说明 \cite[第 1--6 节]{ZC} 的输入和用法。记自由方块 $\Lambda$ 在物理场上正虚半轴的零点为 $\ii t_\ell$，包括周期平移和重数。写 $a_\ell=m^{15/4}/t_\ell^2$，令}
+\[
+ \mu_{K,\Lambda}=\frac1{m^2|\Lambda|}\sum_\ell a_\ell\delta_{a_\ell},
+ \qquad A_K=\frac{m^{15/4}}{L_K^2}.
+\]
+\bi{The even entire partition function has exponential type and imaginary zeros by Lee--Yang. In its Hadamard product, pairing opposite zeros leaves a constant prefactor by evenness. Thus the free-square analogue of $F_K$ is $\int a^{-1}\log(1+aw^2)\dd\mu_{K,\Lambda}(a)$, with value $w^2$ for the kernel at zero. The support lies in $[0,A_K]$, uniformly bounded by \cite[Theorem 1.1]{BCS}. By \cite[(1),(2),(7),(9)]{ZC},}
+{由 Lee--Yang 定理，指数型偶整配分函数的零点在虚轴。Hadamard 乘积中对称零点配对后由偶性只剩常数前因子。因此 $F_K$ 的自由方块版本等于 $\int a^{-1}\log(1+aw^2)\dd\mu_{K,\Lambda}(a)$，核在零处取 $w^2$。支撑落在 $[0,A_K]$，由 \cite[定理 1.1]{BCS} 一致有界。由 \cite[式 (1)、(2)、(7)、(9)]{ZC}，}
+\begin{align}
+ \lim_{\Lambda\uparrow\Z^2}\int a^{j-1}\dd\mu_{K,\Lambda}&=B_j(K)
+ \longrightarrow b_j\quad (K\uparrow\Tc),\qquad j\ge1,\label{mom}\\
+ c j^{-2} A_K^j&\le B_j(K)\le C A_K^j \qquad (j\ge j_0).\label{order}
+\end{align}
+\bi{Here \eqref{order} is uniform near $\Tc$. The sign and monotonicity step for joint cumulants uses the corrected proof \cite[Theorem 1 and Remark 1]{Err}; see also \cite[Propositions 1--2]{JN}. Fixed-order convergence in \cite{ZC} uses the full-plane free line of \cite[Theorem 1]{Park}. The uniform lower estimate in \eqref{order} is essential to identify the radius from fixed orders.}
+{这里 \eqref{order} 在 $\Tc$ 附近一致。联合累积量的符号与单调性步骤使用修正证明 \cite[定理 1 及注 1]{Err}，另见 \cite[命题 1--2]{JN}。\cite{ZC} 的逐阶收敛用到 \cite[定理 1]{Park} 中全平面自由态的那一行。要由逐阶极限确定半径，\eqref{order} 的一致下界至关重要。}
+
+\bi{By polynomial approximation the measures have weak limits in the indicated order, with final support in $[0,\rs^{-2}]$. For real $w$ the pressures have the same thermodynamic limit with free and periodic boundaries by the boundary bond cost. The integral formula therefore gives the asserted convergence and holomorphic continuation, using the logarithm real on the positive axis. Moreover}
+{由多项式逼近，测度按所示次序有弱极限，最后的支撑包含于 $[0,\rs^{-2}]$。对实数 $w$，由边界键代价可知自由和周期压强的热力学极限相同。取在正轴上实值的对数，积分表示即给出所述收敛与全纯延拓。又有}
+\[
+ -F(\ii t)=\sum_{j\ge1} b_j t^{2j}/j,\qquad |t|<\rs .
+\]
+\bi{At $t\uparrow\rs$ the second derivative diverges by \eqref{order} and the harmonic series. Evenness gives the other sign.}
+{当 $t\uparrow\rs$ 时，由 \eqref{order} 和调和级数可知二阶导数发散。另一端由偶性得到。}
+\end{proof}
+
+\bi{For the rest of the proof use the subharmonic function}
+{下文使用次调和函数}
+\begin{equation}\label{defU}
+ U_{n,s}(z)=\frac1{(ns)^2}\log\left|\frac{Z_n(\Tc+sz,s^{15/8})}{Z_n(\Tc,0)}\right|
+  -\Re\left(\frac{\sqrt2 z}{s}+\frac4\pi z^2\log(1/s)\right).
+\end{equation}
+\begin{lemma}\label{trace}
+\bi{Locally uniformly on $x<0$,}
+{在 $x<0$ 上局部一致地有}
+\begin{equation}\label{Psi}
+ U_{n,s}(x)\longrightarrow
+ \Psi(x)=x^2\left\{c_\square-\frac4\pi\log(-x)
+             +16F\left(\frac{(-x)^{-15/8}}d\right)\right\}
+\end{equation}
+\bi{for a real constant $c_\square$.}
+{其中 $c_\square$ 为实常数。}
+\end{lemma}
+\begin{proof}
+\bi{For $K\le\Tc$ positive and $h\ge0$, let $M_n=\partial_h p_n(K,h)$. In a square of radius $\lfloor n/4\rfloor$ around one site, the central free and plus magnetizations bracket $M_n$ and $M_N$ for all $N\ge n$. Indeed, delete the exterior bonds for the lower bound by Griffiths' inequalities and fix the exterior to plus for the upper bound by stochastic order. Their difference is largest at $h=0$. To see this, write the plus boundary as additional nonnegative site fields and integrate the corresponding covariances, each nonincreasing in $h$ by GHS \cite{GHS}. At zero field the free magnetization vanishes and the plus one is bounded by its critical value, $O(n^{-1/8})$ by \cite[Theorem 1.2]{CHI}. Integrating before sending $N$ to infinity gives}
+{取 $0<K\le\Tc$、$h\ge0$，记 $M_n=\partial_h p_n(K,h)$。在一点周围半径 $\lfloor n/4\rfloor$ 的方块中，中心的自由和加边界磁化夹住 $M_n$ 以及任意 $N\ge n$ 的 $M_N$。由 Griffiths 不等式删去外部键给出下界，由随机序把外部固定为正给出上界。两界之差在 $h=0$ 最大，因为加边界可写成额外的非负位点场，对它积分得到协方差，而每项由 GHS \cite{GHS} 随 $h$ 不增。零场自由磁化为零，加边界磁化以临界值为上界，由 \cite[定理 1.2]{CHI} 为 $O(n^{-1/8})$。先积分再令 $N$ 趋于无穷，得}
+\[
+ s^{-2}|p_n(K,H)-p_n(K,0)-p(K,H)+p_0(K)|
+ \le C(ns)^{-1/8}.
+\]
+\bi{At $K=\Tc+sx$, $m/s\to-4x$ and $H/(Km^{15/8})\to(-x)^{-15/8}/d$. Lemma~\ref{edge} gives the field term. For the zero-field part apply Lemma~\ref{zero} below; its finite-size error costs $O((ns)^{-2})$.}
+{代入 $K=\Tc+sx$，有 $m/s\to-4x$、$H/(Km^{15/8})\to(-x)^{-15/8}/d$。引理 \ref{edge} 给出场项。零场部分用下文引理 \ref{zero}，有限尺寸误差只贡献 $O((ns)^{-2})$。}
+\end{proof}
+\section{\bi{Continuation along a path without limiting mass}{沿极限质量为零的路径延拓}}\label{proof}
+\begin{proposition}\label{mod}
+\bi{For each $M\ge1$ there is $C_M<\infty$ such that for sufficiently small $s$ and $ns\ge1$,}
+{对每个 $M\ge1$，存在 $C_M<\infty$，使得 $s$ 足够小且 $ns\ge1$ 时}
+\[
+ 0\le U_{n,s}(0),\qquad \sup_{|z|\le M}U_{n,s}(z)\le C_M .
+\]
+\end{proposition}
+\bi{Section~\ref{bound} proves the upper bound, which retains the sign of the imaginary part squared after subtraction. The lower bound follows by spin reversal and Jensen's inequality.}
+{第 \ref{bound} 节证明上界，其中减除项保留了虚部平方的符号。下界来自自旋反演和 Jensen 不等式。}
+
+\begin{lemma}\label{route}
+\bi{Let $O$ be a bounded connected open set meeting the negative real axis. If along a subsequence $\nu_{n,s}(O)\to0$, there is a real harmonic $u$ on $O$ with $u_y=0$ on its real intervals and $u=\Psi$ on its negative real intervals. In particular $u_x-\ii u_y$ continues $\Psi'$ throughout $O$. Here $z=x+\ii y$.}
+{设 $O$ 是与负实轴相交的有界连通开集。若沿某个子列 $\nu_{n,s}(O)\to0$，则 $O$ 上存在实调和函数 $u$，在其中的实区间上 $u_y=0$，在负实区间上 $u=\Psi$。从而 $u_x-\ii u_y$ 在整个 $O$ 上延拓 $\Psi'$。此处 $z=x+\ii y$。}
+\end{lemma}
+\begin{proof}
+\bi{Use $M\ge1$ with $O\subset\{|z|<M\}$. Jensen's formula on $|z|<4M$ with Proposition~\ref{mod} gives $\nu_{n,s}(\overline D_{2M})\le C_{4M}/\log2$; a zero on the outer circle is handled by a limit. This proves the local mass bound of Theorem~\ref{main}. For $\nu=\nu_{n,s}|_{\overline D_{2M}}$ write}
+{取 $M\ge1$ 使 $O\subset\{|z|<M\}$。由命题 \ref{mod} 和 $|z|<4M$ 上的 Jensen 公式得 $\nu_{n,s}(\overline D_{2M})\le C_{4M}/\log2$，外圆有零点时取极限。这也证明了定理 \ref{main} 的局部质量界。记 $\nu=\nu_{n,s}|_{\overline D_{2M}}$，写成}
+\[
+ U_{n,s}(z)=h_{n,s}(z)+
+   \int\log\frac{|z-w|}{4M}\dd\nu(w),\qquad |z|<2M.
+\]
+\bi{The remainder $h_{n,s}$ is harmonic by cancellation of the zeros. It is bounded above on $D_{3M/2}$ by averaging on disks of radius $M/4$ and using the uniform local integral bound for $|\log|z-w||$. Since $h_{n,s}(0)\ge0$, Harnack's inequality applied to an upper bound minus $h_{n,s}$ gives local two-sided bounds. Pass to a further subsequence with locally uniform harmonic convergence and weak convergence of $\nu$ on the closed disk. The limit measure is zero in $O$. Its potential plus the harmonic limit defines $u$ there. Both terms respect conjugation near every real interval by the symmetry of the original zeros and functions, so $u_y=0$.}
+{消去零点后 $h_{n,s}$ 调和。在半径 $M/4$ 的小圆盘上取平均，用 $|\log|z-w||$ 局部积分的一致上界，得 $h_{n,s}$ 在 $D_{3M/2}$ 上一致有上界。因 $h_{n,s}(0)\ge0$，对上界减去 $h_{n,s}$ 应用 Harnack 不等式，得局部双侧界。再抽子列使调和函数局部一致收敛且 $\nu$ 在闭盘上弱收敛。极限测度在 $O$ 内为零。其势与调和极限之和在此定义了 $u$。原零点和函数有共轭对称性，故两项在每个实区间附近均保持此对称性，从而 $u_y=0$。}
+
+\bi{To identify the trace, take a compact negative real interval $I$ in $O$. Multiply the kernel by a continuous cutoff in $w$ vanishing near $I$ and equal to one off a compact subset of $O$. Those integrals converge uniformly on $I$. The discarded contribution tends to zero in $L^1(I)$, since its mass tends to zero and $\sup_{|w|\le2M}\int_I |\log(|t-w|/(4M))|\dd t<\infty$ by one-dimensional integrability at $\Re w$. Lemma~\ref{trace} gives $u=\Psi$ there. The derivative statement follows by the identity theorem.}
+{为确定实轴迹，在 $O$ 中取负实紧区间 $I$。对核乘上关于 $w$ 的连续截断函数，使之在 $I$ 附近为零、在 $O$ 的某个紧子集外为一。保留的积分在 $I$ 上一致收敛。舍去部分的质量趋零，且由 $\Re w$ 处的一维可积性，$\sup_{|w|\le2M}\int_I |\log(|t-w|/(4M))|\dd t<\infty$，故此部分在 $L^1(I)$ 中趋零。由引理 \ref{trace} 得 $u=\Psi$。导数的结论来自恒等定理。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{main}}{定理 \ref{main} 的证明}]
+\bi{From \eqref{Psi}, using the branch real on $x<0$, $\Psi$ is holomorphic in $|\arg(-z)|<4\pi/15$. At either $z_\pm$ the argument of $F$ tends to $\mp\ii\rs$ and the change of variable is locally invertible. Continuation through that point would continue $F$ through the corresponding edge, contradicting Lemma~\ref{edge}. Indeed the half-plane image and the interior of the edge disk overlap near the point. The derivative is also singular, since a local primitive would continue $\Psi$.}
+{在 \eqref{Psi} 取负实轴上实值的分支，$\Psi$ 在 $|\arg(-z)|<4\pi/15$ 内全纯。到达 $z_\pm$ 时 $F$ 的自变量趋于 $\mp\ii\rs$，变量变换局部可逆。若能穿过此点延拓，则 $F$ 能穿过相应边缘，与引理 \ref{edge} 矛盾。事实上半平面像与边缘圆盘内部在该点附近重叠。导数也有奇点，否则局部原函数将延拓 $\Psi$。}
+
+\bi{In any neighbourhood of $[0,z_\pm]$ one can start at a small negative real number, turn on a small circle into the wedge, follow a radius just inside its boundary, and finish at $z_\pm$ within a small disk, staying in the wedge until the last point. Apply Lemma~\ref{route} to a bounded connected open neighbourhood of the path within the given set. If \eqref{mass} failed, analytic continuation along this path would reach the singular point holomorphically. This proves the segment claim and hence the radius bound by taking disks of radius $\Rs+\es$. If $\rho_n(H)/s\to\Rs$, the open disk of radius $\Rs-\es$ eventually contains no zeros. Adjoining it to any given neighbourhood of $z_\pm$ covers the whole segment for small enough $\es$, proving the conditional assertion.}
+{在 $[0,z_\pm]$ 的任意邻域中，可从近零负实数出发，沿小圆转到扇形内，再沿紧贴边界内侧的半径前行，最后在小圆盘中抵达 $z_\pm$，除终点外始终处于扇形内。在给定集合内取这条路径的有界连通开邻域，应用引理 \ref{route}。若 \eqref{mass} 不成立，则沿此路径能全纯延拓到奇点，矛盾。这证明了线段结论，取半径为 $\Rs+\es$ 的圆盘即得半径上界。若 $\rho_n(H)/s\to\Rs$，半径 $\Rs-\es$ 的圆盘最终无零点。只要 $\es$ 充分小，把此盘与给定的端点邻域并起来就覆盖整条线段，条件性结论随之成立。}
+
+\bi{Along either semicircle, $|(-z)^{-15/8}/d|<\rs$. Thus \eqref{Psi} continues by the convergent series for $F$ and a continuous logarithm. Near the positive endpoint $\arg(-z)$ on the real axis equals $\pm\pi$. If \eqref{mass} failed, Lemma~\ref{route} would force the continued derivative to be real on an interval there, hence by real analyticity along the entire ray $x>\Rs$. But as $x\to\infty$ its imaginary part is $\mp8x+O(x^{-11/4})$, since $F(w)=O(w^2)$. This proves the remaining assertion.}
+{沿任一个半圆都有 $|(-z)^{-15/8}/d|<\rs$。因此可用 $F$ 的收敛级数和连续选取的对数延拓 \eqref{Psi}。临近正实端点时，实轴上的 $\arg(-z)$ 等于 $\pm\pi$。若 \eqref{mass} 失效，引理 \ref{route} 将迫使延拓导数在该处一个区间上为实，进而由实解析性在整条 $x>\Rs$ 射线上为实。但因 $F(w)=O(w^2)$，当 $x\to\infty$ 时导数虚部为 $\mp8x+O(x^{-11/4})$。这就证明了余下结论。}
+\end{proof}
+\section{\bi{Zero-field normalization}{零场归一化}}\label{torus}
+\begin{lemma}\label{zero}
+\bi{Uniformly for real $K$ near $\Tc$, and with $t\to0$ real,}
+{在 $\Tc$ 附近对实数 $K$ 一致地，且当实数 $t\to0$ 时，}
+\begin{align}
+ |p_n(K,0)-p_0(K)|&\le Cn^{-2},\qquad
+ \partial_K^2 p_n(\Tc,0)=\tfrac8\pi\log n+O(1),\label{tor}\\
+ p_0(\Tc+t)-p_0(\Tc)&=\sqrt2 t+\tfrac4\pi t^2\log(1/|t|)+c_\square t^2+o(t^2).\label{ons}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{We give the details used from \cite{Heat,Crossover,Fisher}. Set $\mu=\tfrac12\log\sinh(2K)$, $v=2\sinh^2\mu$. For $a,b\in\{0,1/2\}$ let $D_{jk}^{ab}=\sin^2(\pi(j+a)/n)+\sin^2(\pi(k+b)/n)$. The exact products \cite[(3)--(5)]{IIH} give}
+{这里给出 \cite{Heat,Crossover,Fisher} 中用到的细节。写 $\mu=\tfrac12\log\sinh(2K)$、$v=2\sinh^2\mu$。对 $a,b\in\{0,1/2\}$ 记 $D_{jk}^{ab}=\sin^2(\pi(j+a)/n)+\sin^2(\pi(k+b)/n)$。精确乘积 \cite[式 (3)--(5)]{IIH} 给出}
+\[
+ Z_n(K,0)=\tfrac12(\sqrt2 e^\mu)^{n^2}\sum_{a,b} P_{ab},
+ \qquad P_{ab}^2=\prod_{0\le j,k<n}4(D_{jk}^{ab}+v).
+\]
+\bi{Take the positive roots for $\mu>0$ and continue analytically; the sole zero mode in $P_{00}$ contributes $2\sqrt2\sinh\mu$. Thus for $\mu<0$ only $P_{00}$ is negative. With $t_j=\pi(j+a)/n$ and $\omega(t)=\operatorname{arsinh}\sqrt{\sin^2t+v}$,}
+{当 $\mu>0$ 时取正根，再解析延拓。$P_{00}$ 中唯一零模贡献 $2\sqrt2\sinh\mu$，故 $\mu<0$ 时仅 $P_{00}$ 为负。写 $t_j=\pi(j+a)/n$、$\omega(t)=\operatorname{arsinh}\sqrt{\sin^2t+v}$，有}
+\[
+ |P_{ab}|=\exp\left(n\sum_j\omega(t_j)\right)
+ \prod_j |1-e^{-2n\omega(t_j)+2\pi\ii b}|.
+\]
+\bi{In particular $|P_{00}|\le P_{0,1/2}$. The last product is uniformly bounded above by $\omega(t)\ge c\min(t,\pi-t)$ on $[0,\pi]$, and at least one for $b=1/2$. The derivative of the $\pi$-periodic $\omega$ has uniformly bounded variation. On $(0,\pi/2)$ it is the product of $\cos t$, $\sin t/\sqrt{\sin^2t+v}$ and $(1+\sin^2t+v)^{-1/2}$, all monotone and bounded by one. Reflect and include the endpoint jumps. Fourier coefficients are therefore $O(j^{-2})$ off zero. The shifted grid average keeps only multiples of $n$, giving}
+{特别有 $|P_{00}|\le P_{0,1/2}$。由 $[0,\pi]$ 上 $\omega(t)\ge c\min(t,\pi-t)$，末项乘积一致有上界，且 $b=1/2$ 时不小于一。$\pi$ 周期函数 $\omega$ 的导数有一致有界变差。在 $(0,\pi/2)$ 上它是 $\cos t$、$\sin t/\sqrt{\sin^2t+v}$ 和 $(1+\sin^2t+v)^{-1/2}$ 的积，三者均单调且不超过一。反射后再计入端点跳跃即可。因此非零 Fourier 系数为 $O(j^{-2})$。平移网格的平均仅留下频率为 $n$ 的倍数的项，故}
+\[
+ n\sum_j\omega(t_j)=\frac{n^2}{\pi}\int_0^\pi\omega(t)\dd t+O(1).
+\]
+\bi{The sum of the four products lies between positive constants times the common exponential, proving the pressure error. The limit is $\log\sqrt2+\mu$ plus the average of $\omega$. Differentiating that average in $v>0$ gives}
+{四个乘积之和与公共指数项之比有正的上下界，故压强误差成立。极限等于 $\log\sqrt2+\mu$ 加上 $\omega$ 的平均值。对平均值关于 $v>0$ 求导，得}
+\[
+ \frac1\pi\int_0^{\pi/2}
+ \frac{\dd t}{\sqrt{\sin^2t+v}\sqrt{1+\sin^2t+v}}
+ =\frac1{2\pi}\log(1/v)+c_0+o(1).
+\]
+\bi{Subtract $(t^2+v)^{-1/2}$ under the integral; the difference is bounded by $C\sqrt{t^2+v}$ and the subtracted integral is elementary. Integrating back with $v=4t^2+O(t^3)$ at $K=\Tc+t$ proves \eqref{ons}.}
+{在积分号下减去 $(t^2+v)^{-1/2}$，差以 $C\sqrt{t^2+v}$ 为界，减去的那一项可直接积分。积回并用 $K=\Tc+t$ 时 $v=4t^2+O(t^3)$，即得 \eqref{ons}。}
+
+\bi{For the second derivative, on each shifted grid}
+{为计算二阶导数，在各平移网格上有}
+\[
+ \sum_{D>0}D^{-1}=(2n^2/\pi)\log n+O(n^2).
+\]
+\bi{Indeed in centred coordinates $w$ the summand differs from $n^2/(\pi^2|w|^2)$ by $O(1)$, and the unit-cell quadrature error for $|w|^{-2}$ away from zero is $O(|w|^{-3})$. At $\Tc$, each nonzero sector therefore has logarithmic first derivative zero and second derivative $(8n^2/\pi)\log n+O(n^2)$ since $v''=8$. In $P_{00}$ remove the signed zero factor. The remaining product at $\Tc$ is at most $CnP_{0,1/2}(\Tc)$ by the one-dimensional product above, taking the limit in the $j=0$ factor. Its first derivative vanishes. Thus $P_{00}'$ and $P_{00}''$ at $\Tc$ are both $O(nP_{0,1/2})$. Taking the log of the sum and including the smooth prefactor proves \eqref{tor}.}
+{事实上在居中坐标 $w$ 中，每项与 $n^2/(\pi^2|w|^2)$ 之差为 $O(1)$，远离零点时 $|w|^{-2}$ 的单位格求积误差为 $O(|w|^{-3})$。由于 $v''(\Tc)=8$，非零扇区在 $\Tc$ 的对数一阶导数为零，二阶导数为 $(8n^2/\pi)\log n+O(n^2)$。对 $P_{00}$ 去掉带符号零因子。在一维乘积的 $j=0$ 因子中取极限可知，剩余乘积在 $\Tc$ 至多为 $CnP_{0,1/2}(\Tc)$，且一阶导数为零。因此 $P_{00}'$ 和 $P_{00}''$ 在 $\Tc$ 均为 $O(nP_{0,1/2})$。对总和取对数，再计入光滑前因子即得 \eqref{tor}。}
+\end{proof}
+\section{\bi{Critical estimates with arbitrary exterior spins}{任意外部自旋下的临界估计}}\label{local}
+\bi{Write $Q_r$ for the lattice square in sup distance of radius $r$ about a specified site. We use only $K=\Tc,H=0$ in this section. The conditional laws have the usual nearest-neighbour weights in a complete square. Allow exterior inputs $\tau$ in $[-1,1]$ in the boundary fields, with zero for free boundary. The estimates hold for each assignment and hence for mixtures.}
+{记 $Q_r$ 为以指定格点为中心、上确界距离半径 $r$ 的格点方块。本节只用 $K=\Tc,H=0$，条件分布在完整方块内有通常的最近邻权重。边界场中的外部输入 $\tau$ 可在 $[-1,1]$ 取值，零对应自由边界。各估计对每种外部赋值均成立，因而也适用于混合。}
+
+\begin{lemma}\label{locallemma}
+\bi{The laws on $Q_a$, $1\le a\le r/4$, under any two such exterior conditions outside $Q_r$ have pointwise density ratios bounded by $1+C(a/r)^\alpha$ for some $\alpha>0$. For the central spin and an incident bond $X_e=\sigma_i\sigma_j$,}
+{对 $1\le a\le r/4$，在 $Q_r$ 外任意两种条件下，$Q_a$ 上分布的逐点密度比以 $1+C(a/r)^\alpha$ 为上界，其中 $\alpha>0$。中心自旋和相邻键 $X_e=\sigma_i\sigma_j$ 满足}
+\begin{equation}\label{pin}
+ |\E\sigma_i|\le Cr^{-1/8},\qquad
+ |\E X_e-1/\sqrt2|\le C/r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{For the first assertion fix the inner assignment and vary the exterior from $\tau$ to $\tau'\ge\tau$. The ratio of the new inner marginal to the old one is increasing in the inner assignment. Indeed before normalization the ratio is the expectation under the old conditional law of an increasing boundary weight, and ordered inner pins order this law by FKG. Thus the ratio for arbitrary $\tau$ relative to the minus exterior lies between its values at the two constant inner assignments. Their quotient increases on changing $\tau$ to plus, by the same property.}
+{先固定内层赋值，把外层条件从 $\tau$ 增至 $\tau'\ge\tau$。内层新边缘分布对旧分布的比值随内层赋值递增。因为归一化前此比值等于旧条件分布下一个递增边界权重的期望，而由 FKG，内层固定值的序传到该条件分布。因此一般 $\tau$ 对全负外部的比值夹在两种常值内层赋值对应的比值之间。由同一性质，把 $\tau$ 升至全正时，这两极值之商增大。}
+
+\bi{For constant signs on the two boundaries that last quotient is $Z_{++}Z_{--}/(Z_{+-}Z_{-+})$. In the Edwards--Sokal representation, wire each boundary to one terminal and prescribe the two terminal signs. With equal signs let $q$ be the probability of an actual open path joining the boundaries. Opposite signs simply prohibit this path, since each cluster touching a prescribed spin has one allowed sign. The quotient is $(1-q)^{-2}$. In each of a logarithmic number of disjoint annuli between $a$ and $r$, a closed-dual blocking circuit has conditional probability bounded below by critical crossing estimates \cite[Theorem 2.1]{DCM}. Use four overlapping rectangles with fixed relative buffers and dual FKG; the statement is uniform in the outside wiring. Thus $q\le C(a/r)^\alpha$ and $1-q\ge c$ even for bounded aspect ratio, using one buffered annulus or finite energy at bounded scales. Since the normalized ratios average to one, comparison of both laws with minus proves the assertion. The spin bound follows by plus and minus comparison and \cite[Theorem 1.2]{CHI}.}
+{当两个边界均取常值时，上述极值之商为 $Z_{++}Z_{--}/(Z_{+-}Z_{-+})$。在 Edwards--Sokal 表示中将每个边界各并为一个端点，并指定两端符号。符号相同时，设 $q$ 是存在实际开放路径连通两边界的概率。符号相反只会禁止这条连接，因为碰到指定自旋的每个簇只有一种符号可选。因此该商等于 $(1-q)^{-2}$。在 $a$ 到 $r$ 之间取对数多个互不相交的环域。由临界穿越估计 \cite[定理 2.1]{DCM}，每个环域出现由闭边组成的对偶阻断回路的条件概率有正下界。取四个带固定比例缓冲的交叠矩形，使用对偶 FKG，所得界对外部接线一致。因此 $q\le C(a/r)^\alpha$，且即使尺度比有界，取一个带缓冲环域或在有界尺度用有限能量，也有 $1-q\ge c$。归一化比值平均为一，把两个分布分别与全负外部比较即可。自旋界由正负边界比较和 \cite[定理 1.2]{CHI} 得到。}
+
+\bi{For the bond we give the adaptation in \cite{Screen} of Feng's partition argument \cite[Lemmas 5.5--5.6]{Feng}. Take the free reference square $Q_{4b}$, $b=\lfloor r/5\rfloor$ large. For $|f|\le1$ depending on spins on $\partial Q_b$, let $F(\omega)=\E[f\mid\omega]$ in the free FK coupling, whose opening parameter is $p_{\rm FK}=1-e^{-2\Tc}$. Then}
+{对键采用 \cite{Screen} 中对 Feng 的划分论证 \cite[引理 5.5--5.6]{Feng} 的改写。取自由参考方块 $Q_{4b}$，其中 $b=\lfloor r/5\rfloor$ 充分大。对只依赖 $\partial Q_b$ 上自旋且 $|f|\le1$ 的函数，在开边参数为 $p_{\rm FK}=1-e^{-2\Tc}$ 的自由 FK 耦合中令 $F(\omega)=\E[f\mid\omega]$。于是}
+\[
+ \Cov(X_e,f)=\frac2{p_{\rm FK}}\Cov(\omega_e,F).
+\]
+\bi{Indeed the conditional opening probability given spins is $p_{\rm FK}(1+X_e)/2$. The function $F$ depends only on the partition of the ring by clusters in the entire reference square. Reveal all edges except those internal to $Q_t$, with information $\mathcal G_t$, and put $F_t=\E[F\mid\mathcal G_t]$. By free/wired comparison the conditional expectation of $\omega_e$ differs from its mean by at most $C/t$ \cite[Theorem 1.13, (1.31)]{DCM}.}
+{这是因为给定自旋后的开边概率为 $p_{\rm FK}(1+X_e)/2$。$F$ 只依赖整个参考方块中的簇在该圈上诱导的划分。揭示除 $Q_t$ 内部边以外的全部边，记所得信息为 $\mathcal G_t$，令 $F_t=\E[F\mid\mathcal G_t]$。由自由与并接边界比较，$\omega_e$ 的条件期望与均值之差至多为 $C/t$ \cite[定理 1.13、式 (1.31)]{DCM}。}
+
+\bi{If the partition is still undetermined at $\mathcal G_{2t}$, opening versus closing all remaining edges changes it. Thus two distinct revealed clusters connect $\partial Q_{2t}$ to $\partial Q_b$. They have two separating dual crossings in the annulus, giving four alternating arms, up to fixed changes of radii. Indeed each of the two corridors between disjoint open crossings must contain a dual crossing, since a transverse open connection would merge the clusters. The probability is at most $C(t/b)^{1+\eta}$ for some $\eta>0$ \cite[Theorem 5.1 and proof of Lemma 5.6]{Feng}. This last bound also follows directly from \cite[Theorem 1.6(ii),(iv), Proposition 2.3 and (1.31)]{DCM}, since $\pi_4(t,b)\lesssim (t/b)^\eta \Delta(t,b)$ and $\Delta(t,b)\asymp t/b$ for cluster weight two. For the finite free box one may shrink the outer radius by a fixed factor and condition the plane on closed boundary edges, using ratio mixing \cite[Theorem 1.6(v)]{DCM}. When $t$ is comparable to $b$ use the trivial bound.}
+{若到 $\mathcal G_{2t}$ 时划分仍未确定，把余边全开与全闭将给出不同划分。因此有两个不同的已揭示簇从 $\partial Q_{2t}$ 接到 $\partial Q_b$。在环域中将它们分开的两条对偶穿越给出交替四臂，容许半径改变固定倍数。事实上两条不交开放穿越之间的两个通道必须各有一条对偶穿越，否则横向开放连接会把两簇并在一起。此事件的概率至多为 $C(t/b)^{1+\eta}$，其中 $\eta>0$ \cite[定理 5.1 及引理 5.6 的证明]{Feng}。最后一界还可由文献 \cite[定理 1.6(ii)、(iv)，命题 2.3 和式 (1.31)]{DCM} 直接推出，因为簇权为二时 $\pi_4(t,b)\lesssim (t/b)^\eta \Delta(t,b)$，且 $\Delta(t,b)\asymp t/b$。对有限自由方块，可把外半径缩小固定倍数，再用比值混合 \cite[定理 1.6(v)]{DCM} 对平面施加边界边全闭的条件。$t$ 与 $b$ 同阶时取平凡界。}
+
+\bi{Consequently the increment $F_t-F_{2t}$, measurable in $\mathcal G_t$, contributes at most $Ct^{-1}(t/b)^{1+\eta}$ in covariance. Sum over powers of two from one to order $b/8$. The coarsest conditional mean contributes $O(1/b)$ and full revelation at the last bounded scale costs $O(b^{-1-\eta})$. This proves $|\Cov(X_e,f)|\le C/b$ without monotonicity of $f$. By the first assertion the ring laws under the given exterior and in the infinite plane have bounded densities relative to the free reference, conditioning first near $\partial Q_{4b}$ as needed. The inner conditional laws given the ring agree. Use the difference of these densities divided by a fixed bound as $f$. The plane mean equals $1/\sqrt2$ by \eqref{ons}, convexity and lattice symmetry. This proves \eqref{pin}, enlarging constants for bounded $r$.}
+{因此 $\mathcal G_t$ 可测的增量 $F_t-F_{2t}$ 在协方差中的贡献至多为 $Ct^{-1}(t/b)^{1+\eta}$。对从一到约 $b/8$ 的二次幂求和。最粗尺度的条件均值贡献 $O(1/b)$，最后有界尺度完全揭示贡献 $O(b^{-1-\eta})$。由此得到 $|\Cov(X_e,f)|\le C/b$，无须 $f$ 单调。由第一部分，给定外部条件和无限平面下的圈分布相对自由参考分布的密度均有界，必要时先在 $\partial Q_{4b}$ 附近条件化。给定圈后的内部条件分布相同。取两密度之差除以固定上界作为 $f$。由 \eqref{ons}、凸性与格点对称性，平面均值等于 $1/\sqrt2$。对有界的 $r$ 放大常数，即得 \eqref{pin}。}
+\end{proof}
+\section{\bi{A modulus bound in the full complex disk}{全复盘上的模界}}\label{bound}
+\bi{We prove Proposition~\ref{mod} by a critical zero-field version of the argument in \cite[Secs.~1--4]{Disk} and \cite[Sec.~2]{Fisher}. Taking absolute values at the outset would lose a factor $\log(1/s)$ in the exponent.}
+{本节用 \cite[第 1--4 节]{Disk} 和 \cite[第 2 节]{Fisher} 的临界零场版本证明命题 \ref{mod}。若一开始就取绝对值，指数中会多出因子 $\log(1/s)$。}
+
+\subsection{\bi{Local cancellations}{局部抵消}}
+\bi{Use a critical zero-field torus of side $n\ge10R$ for an integer $R\ge2$. At a site one can insert its spin or the rightward or upward bond. For a list of $k$ labelled insertions, repeated sites and types allowed, write $x_i$ for their bases. Put}
+{取临界零场环面，边长 $n\ge10R$，整数 $R\ge2$。在一个格点可插入自旋、向右的键或向上的键。给定 $k$ 个带标号的插入，允许位置和类型重复，记基点为 $x_i$。令}
+\[
+ V_i=R^{1/8}\sigma_{x_i}\ \text{\bi{or}{或}}\ R(X_{e_i}-1/\sqrt2),
+ \qquad w_{ij}=1+\|x_i-x_j\|_\infty
+\]
+\bi{with periodic distances. If $i,j$ are bonds with $w_{ij}\le R$, define $C_{ij}=R^2\Cov_{16R}(X_{e_i},X_{e_j})$ on a critical zero-field reference torus of side $16R$, keeping the shortest displacement and orientations. In all other cases set $C_{ij}=0$. Conditioning outside disjoint boxes of radii $\lfloor w_{ij}/8\rfloor$ about separated bonds and applying \eqref{pin} gives}
+{距离取周期距离。若 $i,j$ 为键且 $w_{ij}\le R$，则保持最短位移和取向，在边长 $16R$ 的临界零场参考环面上定义 $C_{ij}=R^2\Cov_{16R}(X_{e_i},X_{e_j})$。其他情形取 $C_{ij}=0$。对相距足够远的两个键，在分别以它们为中心、半径 $\lfloor w_{ij}/8\rfloor$ 的不交方块外条件化，由 \eqref{pin} 得}
+\begin{equation}\label{cov}
+ |C_{ij}|\le C(R/w_{ij})^2 .
+\end{equation}
+\bi{For bounded $w_{ij}$ use bounded spins. The same argument on the reference torus bounds each omitted unscaled bond covariance by $C/R^2$ at distances at least $R$.}
+{对有界的 $w_{ij}$ 用自旋有界性。同一论证在参考环面上将距离至少 $R$ 的每个被略去的未缩放键协方差控制在 $C/R^2$ 以内。}
+
+\bi{With empty minima infinite set}
+{取空集的最小值为无穷大，令}
+\[
+ a_i=\min(R,\min_{j\ne i} w_{ij}),\quad
+ D_{ij}=\min(R,\min_{u\in\{i,j\},\,v\notin\{i,j\}}w_{uv}),\quad
+ \eta_{ij}=\min(1,w_{ij}/D_{ij}).
+\]
+\bi{Pairs with $\eta_{ij}<1$ are disjoint. Call a pair isolated if $\eta_{ij}<2^{-16}$. Enclose each isolated pair in a square of radius $\lfloor D_{ij}/16\rfloor$ about one base, and every remaining label with $a_i\ge32$ in a square of radius $\lfloor a_i/16\rfloor$. Distances between centres plus one dominate both corresponding scales, so the squares are nonadjacent and no other insertion or bond end lies in them. Condition on the exterior. A single label costs $CR/a_i$ by \eqref{pin}, including unboxed labels by boundedness. One surviving label in a pair square costs $CR/D_{ij}$. For both members of an isolated pair we claim, with $w=w_{ij}$, $D=D_{ij}$ and some $0<\theta\le1/2$,}
+{满足 $\eta_{ij}<1$ 的对彼此不交。若 $\eta_{ij}<2^{-16}$ 则称该对孤立。对每个孤立对，以其中一个基点为中心取半径 $\lfloor D_{ij}/16\rfloor$ 的方块，对其余满足 $a_i\ge32$ 的标号各取半径 $\lfloor a_i/16\rfloor$ 的方块。中心间距离加一不小于相应的两个尺度，故这些方块不相邻，且无其他插入或键端落在其中。在外部条件化。由 \eqref{pin}，单个标号代价至多 $CR/a_i$，未装入方块者由有界性也满足此界。孤立对中仅剩一个标号时代价至多 $CR/D_{ij}$。若两个都保留，记 $w=w_{ij}$、$D=D_{ij}$，则对某个 $0<\theta\le1/2$ 有}
+\begin{equation}\label{pair}
+ |\E[V_iV_j\mid\mathrm{ext}]-C_{ij}|\le C(R/w)^2(w/D)^\theta .
+\end{equation}
+\bi{For $w\ge32$ condition again outside the two small squares of radii $\lfloor w/8\rfloor$. If a spin occurs, the product of conditional means is at most $C(R/w)^{1+1/8}$ by \eqref{pin}, sufficient since $D\le R$. For two bonds the product is a function of the two exterior rings of norm at most $C(R/w)^2$, supported within radius $3w$. For $w<32$ use the original product with the same bounds up to constants. By Lemma~\ref{locallemma}, the law in that radius differs in total variation from the reference torus law by at most $C(w/D)^\alpha$. On the latter the product of the two scaled means is $O(1)$ by \eqref{pin}. This proves \eqref{pair} with $\theta=\min(\alpha,1/2)$.}
+{当 $w\ge32$ 时再在两个半径 $\lfloor w/8\rfloor$ 的小方块外条件化。若有自旋，由 \eqref{pin}，条件均值的乘积至多 $C(R/w)^{1+1/8}$，因 $D\le R$ 已足够。若均为键，乘积为两个外圈的函数，范数至多 $C(R/w)^2$，支撑在半径 $3w$ 内。当 $w<32$ 时直接用原乘积，调整常数后满足相同上界。由引理 \ref{locallemma}，在此半径内与参考环面分布的全变差至多 $C(w/D)^\alpha$。在后者下两个缩放均值之积由 \eqref{pin} 为 $O(1)$。故取 $\theta=\min(\alpha,1/2)$ 即得 \eqref{pair}。}
+
+\bi{For partial matchings $P$ of labels define}
+{对标号的部分匹配 $P$ 定义}
+\[
+ \mathcal W=\sum_P\prod_{\{i,j\}\in P}(-C_{ij})
+            \prod_{i\notin V(P)}V_i,\qquad
+ W=\prod_i(R/a_i)\prod_{i<j}\eta_{ij}^{\theta},
+\]
+\bi{where $V(P)$ denotes matched labels. Group terms by the matching left after deleting edges internal to isolated pairs. For each group sum those internal options first. Each untouched isolated pair gives $V_iV_j-C_{ij}$. Conditional independence allows simultaneous use of \eqref{pair}. On each retained edge use}
+{其中 $V(P)$ 表示已匹配的标号。删去孤立对内部的边，按剩余匹配分组。每组先对这些内部选择求和。每个未被剩余匹配触及的孤立对给出 $V_iV_j-C_{ij}$，由条件独立性可同时使用 \eqref{pair}。对每条保留边用}
+\[
+ |C_{iv}|\le C(R/a_i)(R/a_v)(a_i/w_{iv})(a_v/w_{iv}).
+\]
+\bi{The last two factors are at most one. If $i$ belongs to an isolated pair $\{i,j\}$ then $v\ne j$ and $a_i/w_{iv}\le w_{ij}/D_{ij}$, supplying its gain. Nonisolated pairs with $\eta_{ij}<1$ cost at most a constant per pair. Thus the expectation of each group is bounded in modulus by $C^kW$.}
+{末两因子至多为一。若 $i$ 属于孤立对 $\{i,j\}$，则 $v\ne j$ 且 $a_i/w_{iv}\le w_{ij}/D_{ij}$，正好提供所需的增益。非孤立而 $\eta_{ij}<1$ 的对每对至多损失一个固定因子。故各组期望的模至多为 $C^kW$。}
+\subsection{\bi{Summation by block occupancies}{按块内标号数求和}}
+\bi{Divide each axis into intervals of integer lengths between $R$ and $2R$. Assign $n_B$ labels to each product block $B$, $\sum n_B=k$, and let $m_B$ count labels in $B$ and its eight neighbours. The number of relevant partial matchings is at most $2^k\prod_B m_B^{n_B/2}$, omitting empty blocks. Indeed orient edges from the smaller $m_B$, resolving ties by label, and choose a start set. Each start $i$ has at most $m_{B_i}$ possible partners. For any feasible choice of starts one realizing matching bounds the product of these numbers by the product of the geometric means over its edges.}
+{把两轴分别分为整数长度在 $R$ 与 $2R$ 之间的区间。每个直积块 $B$ 分配 $n_B$ 个标号，$\sum n_B=k$。记 $m_B$ 为 $B$ 及其八邻块中的标号总数。相关部分匹配数至多为 $2^k\prod_B m_B^{n_B/2}$，略去空块。事实上把边从 $m_B$ 较小的一端定向出去，相等时按标号决定，再选定起点集。每个起点 $i$ 至多有 $m_{B_i}$ 个候选伙伴。对任意可行起点集，取一个实现它的匹配，所有起点的候选数之积以各边两端 $m_B$ 几何平均的乘积为界。}
+
+\bi{We now prove the position bound}
+{下面证明位置求和界}
+\begin{equation}\label{pos}
+ R^{-2k}\sum_{x_i\in B_i} W\le C^k\prod_B m_B^{n_B/2}.
+\end{equation}
+\bi{Order labels by a uniform permutation $\pi$. Let $b_i$ be the smallest $w$ to a predecessor capped at $R$, $\rho_i=R/\sqrt{m_{B_i}}$, $p_*=2-\theta$. Then}
+{以均匀随机排列 $\pi$ 排序。设 $b_i$ 是到在先标号的最小 $w$，上限取 $R$，并令 $\rho_i=R/\sqrt{m_{B_i}}$、$p_*=2-\theta$。有}
+\[
+ \sum_i\log^+(\rho_i/a_i)-\theta\sum_{i<j}\log(1/\eta_{ij})
+ \le p_*\,\E_\pi\sum_i\log^+(2\rho_i/b_i).
+\]
+\bi{Indeed integrate over $1\le t<R$ against $\dd t/t$, joining labels at $w\le t$. Count a label with neighbours if $t\le\rho_i$. Each pair component contributes a subtraction $\theta$ for its entire duration. Allocate half to each counted member, leaving at most $1-\theta/2=p_*/2$, while its partner precedes it with probability $1/2$. In larger components two other labels are within two steps, so $\Pr(b_i\le2t)\ge2/3$ and $2p_*/3\ge1$. This proves the inequality including coincidences. Jensen now bounds $W$ by}
+{事实上在 $1\le t<R$ 上以 $\dd t/t$ 积分，连接 $w\le t$ 的标号。若 $t\le\rho_i$ 且标号有邻点就计入。每个双点分量在其存在的全部尺度上贡献减项 $\theta$。给其中每个计入的标号分配一半，剩余至多 $1-\theta/2=p_*/2$，而伙伴在先的概率为 $1/2$。更大分量中有两个其他标号在两步以内，故 $\Pr(b_i\le2t)\ge2/3$，且 $2p_*/3\ge1$。这也包括位置重合情形。由 Jensen 不等式，$W$ 的上界为}
+\[
+ \prod_B m_B^{n_B/2}\ \E_\pi\prod_i\max(1,2\rho_i/b_i)^{p_*}.
+\]
+\bi{For fixed predecessors each factor sums over $x_i$ to at most $CR^2$. The case $b_i=R$ is immediate. Otherwise there are at most $m_{B_i}$ relevant predecessors and each costs at most $C\sum_{1\le j\le2\rho_i}j(2\rho_i/j)^{p_*}\le C'\rho_i^2$ above the constant bound since $p_*<2$. Sum in reverse order to prove \eqref{pos}.}
+{固定在先标号的位置后，每项因子对 $x_i$ 求和至多 $CR^2$。$b_i=R$ 时显然成立。否则相关的在先标号至多 $m_{B_i}$ 个，在常数界以外，每个代价至多 $C\sum_{1\le j\le2\rho_i}j(2\rho_i/j)^{p_*}\le C'\rho_i^2$，使用了 $p_*<2$。按逆序求和即得 \eqref{pos}。}
+
+\subsection{\bi{The exponential series}{指数级数}}
+\begin{proof}[\bi{Proof of Proposition~\ref{mod}}{命题 \ref{mod} 的证明}]
+\bi{For all physical insertions $\lambda$ use weights $z_\lambda$ of modulus at most $\delta/R^2$. Expand}
+{对所有实际插入 $\lambda$ 取模至多 $\delta/R^2$ 的权重 $z_\lambda$，展开}
+\[
+ \mathcal A=\E\exp\left\{\sum_\lambda z_\lambda V_\lambda
+      -\frac12\sum_{\lambda,\lambda'}z_\lambda z_{\lambda'}C_{\lambda\lambda'}\right\}.
+\]
+\bi{The ordered double sum includes identical insertions. At fixed occupancies the contribution equals the sum over all positions and types of $(\prod_i z_{\lambda_i})\E\mathcal W/\prod_B n_B!$, by expanding the two exponentials or marking each block with a variable. The factor $1/2$ cancels the two orders in each pair. By the matching and position bounds and the three type choices, its modulus is at most}
+{有序二重和包括相同插入。展开两个指数或给每个块标记一个变量可知，固定各块标号数时，贡献等于 $(\prod_i z_{\lambda_i})\E\mathcal W/\prod_B n_B!$ 对位置与类型的总和。因子 $1/2$ 抵消每对的两种次序。由匹配和位置界以及三种类型选择，其模至多为}
+\[
+ (C\delta)^k\prod_{B:n_B>0}\frac{m_B^{n_B}}{n_B!}
+ \le(C\delta)^k e^{9k}.
+\]
+\bi{Choose $\delta$ small enough that the last bound is at most $2^{-k}$. Summing geometric series over the blocks gives $|\mathcal A|\le\exp(Cn^2/R^2)$.}
+{取充分小的 $\delta$ 使末项不超过 $2^{-k}$。对各块分别求几何级数得 $|\mathcal A|\le\exp(Cn^2/R^2)$。}
+
+\bi{Take $R=\lfloor c_M/s\rfloor$ with $c_M>0$ so small that $n\ge10R$ and the weights $sz/R$ for bonds and $s^{15/8}/R^{1/8}$ for spins meet the preceding condition for $|z|\le M$. By \eqref{tor}, summing all unscaled covariances on the reference torus per site gives $(8/\pi)\log(16R)+O(1)$. The omitted tail is $O(1)$ by \eqref{cov} and the observation following it. The retained displacements occur with the same multiplicity per site on the two tori. Hence}
+{取 $R=\lfloor c_M/s\rfloor$，使 $c_M>0$ 充分小，保证 $n\ge10R$ 且键权重 $sz/R$ 和自旋权重 $s^{15/8}/R^{1/8}$ 在 $|z|\le M$ 满足上述条件。由 \eqref{tor}，参考环面上未缩放协方差总和除以点数为 $(8/\pi)\log(16R)+O(1)$。由 \eqref{cov} 及其后的说明，略去的尾项为 $O(1)$。保留位移在两环面上的每点重数相同。因此}
+\[
+ \log\left|\frac{Z_n(\Tc+sz,s^{15/8})}{Z_n(\Tc,0)}\right|
+ \le n^2\Re\left\{\sqrt2\,sz+\frac4\pi s^2 z^2\log R\right\}
+    +O_M(n^2s^2).
+\]
+\bi{Here the linear coefficient uses two bonds per site. Since $\log R=\log(1/s)+O_M(1)$ this proves the proposition.}
+{一次项使用每点两条键。因 $\log R=\log(1/s)+O_M(1)$，命题得证。}
+\end{proof}
+
+\input{contributions}
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{BCS} N. Borgnia, J.-H. Chung and J. Shapiro,
+Comparing the Lee--Yang gap with the mass gap in the sub-critical planar Ising model.
+\href{https://arxiv.org/abs/2609.25348v1}{arXiv:2609.25348v1}.
+\bibitem{ZC} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90110/blob/61ae587be64d9b4979a72c506d858be47df405fb/proof.md}{Convergence of the normalized Lee--Yang edge in the planar Ising model}.
+Physics Commons PC-90110, proof manuscript, revision 61ae587 (2026).
+\bibitem{IPZ} C. Itzykson, R. B. Pearson and J.-B. Zuber,
+\href{https://doi.org/10.1016/0550-3213(83)90499-6}{Distribution of zeros in Ising and gauge models}.
+Nucl. Phys. B \textbf{220} (1983), 415--433.
+\bibitem{MS} V. Matveev and R. Shrock,
+Complex-temperature properties of the two-dimensional Ising model for nonzero magnetic field.
+Phys. Rev. E \textbf{53} (1996), 254. \href{https://arxiv.org/abs/cond-mat/9507120}{cond-mat/9507120}.
+\bibitem{FZ} P. Fonseca and A. Zamolodchikov,
+Ising field theory in a magnetic field: analytic properties of the free energy.
+\href{https://arxiv.org/abs/hep-th/0112167}{hep-th/0112167}.
+\bibitem{Edge} \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/edge-en.pdf}{The first Lee--Yang zero on a square torus near criticality}. \bi{Companion manuscript}{同项目稿件}.
+\bibitem{Screen} \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/screen-en.pdf}{Block boundary comparison and complex bond perturbations near the planar Ising critical point}. \bi{Companion manuscript}{同项目稿件}.
+\bibitem{Heat} \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/heat-en.pdf}{Magnetic cutoff of the square-lattice Ising specific heat and mixed response on the critical isotherm}. \bi{Companion manuscript}{同项目稿件}.
+\bibitem{Crossover} \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/crossover-en.pdf}{Higher thermal responses and the two-variable scaling limit of the square-lattice Ising pressure}. \bi{Companion manuscript}{同项目稿件}.
+\bibitem{Disk} \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/disk-en.pdf}{Quadratic subtraction and a zero-free temperature disk at the magnetic scale for the planar Ising model}. \bi{Companion manuscript}{同项目稿件}.
+\bibitem{Fisher} \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/fisher-en.pdf}{Fisher zeros and finite-size errors in the square-lattice Ising model in a field}. \bi{Companion manuscript}{同项目稿件}.
+\bibitem{Err} F. Camia, J. Jiang and C. M. Newman,
+Erratum to: Monotonicity of Ursell functions in the Ising model.
+\href{https://arxiv.org/abs/2611.09151}{arXiv:2611.09151}.
+\bibitem{JN} J. Jiang and C. M. Newman,
+Thermodynamic limit of the first Lee--Yang zero.
+\href{https://arxiv.org/abs/2210.03602}{arXiv:2210.03602}.
+\bibitem{Park} S. C. Park,
+On isomonodromic deformation of massive Ising spinors.
+\href{https://arxiv.org/abs/2211.13468}{arXiv:2211.13468}.
+\bibitem{GHS} J. L. Lebowitz, GHS and other inequalities.
+Commun. Math. Phys. \textbf{35} (1974), 87--92. \href{https://doi.org/10.1007/BF01646608}{DOI}.
+\bibitem{CHI} D. Chelkak, C. Hongler and K. Izyurov,
+Conformal invariance of spin correlations in the planar Ising model.
+\href{https://arxiv.org/abs/1202.2838v3}{arXiv:1202.2838v3}.
+\bibitem{IIH} E. V. Ivashkevich, N. Sh. Izmailian and C.-K. Hu,
+Kronecker's double series and exact asymptotic expansion for free models of statistical mechanics on torus.
+\href{https://arxiv.org/abs/cond-mat/0102470}{cond-mat/0102470}.
+\bibitem{DCM} H. Duminil-Copin and I. Manolescu,
+\href{https://doi.org/10.1017/fmp.2022.16}{Planar random-cluster model: scaling relations}.
+Forum Math. Pi \textbf{10} (2022).
+\bibitem{Feng} Y. Feng,
+Near-critical Ising interfaces in the thermal direction: Absolute continuity with respect to SLE$_3$.
+\href{https://arxiv.org/abs/2610.32860}{arXiv:2610.32860}.
+\end{thebibliography}
+\end{document}
