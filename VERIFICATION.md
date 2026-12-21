@@ -4,6 +4,10 @@ The release contains 25 pairs of papers, two collected editions and two short gu
 
 本版含 25 篇论文的中英文稿、两本合订本及两份导读。程序检查部分有限计算、引文对应和文档装配。证明的正确性、结果的原创性和文献覆盖程度仍需读者独立判断。
 
+E23 also has a [Lean 4 proof and axiom audit](lean/). The [correspondence table](lean/COVERAGE.md) links the manuscript statements to the formal declarations.
+
+E23 另附 [Lean 4 证明和公理审计](lean/)。[对应表](lean/COVERAGE.md)可从原稿中的各个命题和公式跳转到相应的形式化声明。
+
 ## Inspect a checkout · 核查已发布的文件
 
 Run from the repository root using Python 3.12 in a virtual environment. Install dependencies once. The verification and calculation commands then run offline. Keep Python assertions enabled.

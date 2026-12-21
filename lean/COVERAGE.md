@@ -1,0 +1,58 @@
+# E23 correspondence · 原稿与 Lean 对应表
+
+[Manuscript · 原稿](../papers/critical-matrix/main.tex) · [Build and audit · 编译与审计](README.md)
+
+The 36 entries cover one theorem, two lemmas, one proposition and 32 displayed formulas. They include definitions and formulas that repeat part of a result. Each link opens the relevant source line. The two Hilbert matrix estimates share one display.
+
+共 36 项，包括 1 个定理、2 个引理、1 个命题和 32 条公式。公式中包含定义和已在命题中出现的结论。点击行号或声明名可查看原文或证明。Hilbert 矩阵的两个估计在原稿中共用一个公式组。
+
+| TeX | Statement · 内容 | Lean |
+| ---: | --- | --- |
+| [18](../papers/critical-matrix/main.tex#L18) | Torus partition function and coupling · 环面配分函数与耦合 | [`windingTorusPartition`](IsingInAField/WindingAxialSeamGeometry.lean#L193)<br>[`criticalSquareCoupling`](IsingInAField/CriticalPeriodicTransfer.lean#L12)<br>[`criticalSquare_q_eq`](IsingInAField/CriticalPeriodicTransfer.lean#L20)<br>[`criticalSquare_q_eq_tanh`](IsingInAField/CriticalPeriodicTransfer.lean#L28) |
+| [24](../papers/critical-matrix/main.tex#L24) | Local vectors and projectors · 局域向量与投影 | [`criticalLocalColumn`](IsingInAField/CriticalPeriodicLocalTrace.lean#L10)<br>[`criticalLocalSlice`](IsingInAField/CriticalPeriodicLocalTrace.lean#L14)<br>[`cornerBasisMatrix`](IsingInAField/CornerBasisMatrix.lean#L13) |
+| [30](../papers/critical-matrix/main.tex#L30) | Trial matrices · 试探矩阵 | [`criticalTrialE`](IsingInAField/CriticalAlternatingColumn.lean#L21)<br>[`criticalTrialB`](IsingInAField/CriticalAlternatingColumn.lean#L26) |
+| [34](../papers/critical-matrix/main.tex#L34) | Attained maximum and pressure · 最大值与压强 | [`criticalTrial_manuscript_definition`](IsingInAField/CriticalTrialManuscriptDefinition.lean#L11) |
+| [40](../papers/critical-matrix/main.tex#L40) | **Main theorem · 主定理** | [`criticalFolding_manuscript_main`](IsingInAField/CriticalFoldingManuscriptMain.lean#L43)<br>[`criticalTrialDelta_eq_pressure`](IsingInAField/CriticalTrialStrictness.lean#L15) |
+| [43](../papers/critical-matrix/main.tex#L43) | Exponent bounds · 指数界 | [`criticalFolding_manuscript_limit_chain`](IsingInAField/CriticalFoldingManuscriptMain.lean#L34) |
+| [59](../papers/critical-matrix/main.tex#L59) | Transfer matrix and trace · 转移矩阵与迹 | [`criticalPeriodicTransfer`](IsingInAField/CriticalPeriodicTransfer.lean#L58)<br>[`criticalLocalSlice`](IsingInAField/CriticalPeriodicLocalTrace.lean#L14)<br>[`criticalPeriodicTransfer_posDef`](IsingInAField/CriticalPeriodicTransfer.lean#L141)<br>[`criticalPeriodicTransfer_apply_eq_localTrace`](IsingInAField/CriticalPeriodicLocalTrace.lean#L100)<br>[`criticalPeriodicTransfer_trace_eq_torus`](IsingInAField/CriticalPeriodicTransfer.lean#L107) |
+| [65](../papers/critical-matrix/main.tex#L65) | Spectral lemma · 谱引理 | [`criticalPeriodic_top_two_and_projector`](IsingInAField/CriticalPhysicalTopLevels.lean#L58)<br>[`criticalPeriodic_spec_gap`](IsingInAField/CriticalPhysicalGap.lean#L48)<br>[`criticalBulkSpectralPressure_eq_physical`](IsingInAField/CriticalPhysicalGap.lean#L79)<br>[`criticalPeriodic_topVector_outer`](IsingInAField/CriticalPhysicalTopProjector.lean#L53) |
+| [68](../papers/critical-matrix/main.tex#L68) | Leading term and gap · 主项与谱隙 | [`criticalPeriodic_spec_gap`](IsingInAField/CriticalPhysicalGap.lean#L48)<br>[`criticalPeriodic_top_two_and_projector`](IsingInAField/CriticalPhysicalTopLevels.lean#L58)<br>[`criticalBulkSpectralPressure_eq_physical`](IsingInAField/CriticalPhysicalGap.lean#L79) |
+| [74](../papers/critical-matrix/main.tex#L74) | Majorana operators · Majorana 算符 | [`criticalMajorana`](IsingInAField/CriticalMajorana.lean#L77)<br>[`criticalMajorana_anticommutator`](IsingInAField/CriticalMajorana.lean#L115) |
+| [80](../papers/critical-matrix/main.tex#L80) | Phase and top projector · 相位与最高态投影 | [`criticalPhaseMatrix`](IsingInAField/CriticalMomentumMultipliers.lean#L103)<br>[`criticalPeriodic_topVector_outer`](IsingInAField/CriticalPhysicalTopProjector.lean#L53) |
+| [89](../papers/critical-matrix/main.tex#L89) | Pauli representation · Pauli 表示 | [`criticalPeriodicTransfer_eq_pauli`](IsingInAField/CriticalPeriodicPauli.lean#L127) |
+| [100](../papers/critical-matrix/main.tex#L100) | Mode product and dispersion · 模乘积与色散 | [`criticalMode_product`](IsingInAField/CriticalModeProduct.lean#L31)<br>[`criticalModeDispersion_cosh`](IsingInAField/CriticalModeDispersion.lean#L19)<br>[`criticalModeMultiplier_sinh`](IsingInAField/CriticalModeDispersion.lean#L35) |
+| [121](../papers/critical-matrix/main.tex#L121) | Fermionic reordering · 费米重排符号 | [`criticalStableCut_manuscript_sign`](IsingInAField/CriticalStableCutManuscriptSign.lean#L18)<br>[`criticalStableCutBinaryMatrix`](IsingInAField/CriticalStableCutManuscriptSign.lean#L10) |
+| [133](../papers/critical-matrix/main.tex#L133) | **Rényi entropy proposition · Rényi 熵命题** | [`criticalPeriodicPrefix_renyi_uniform`](IsingInAField/CriticalPrefixPhysicalRenyiUpper.lean#L73)<br>[`criticalEqualArcTranslated_renyi_limit`](IsingInAField/CriticalEqualArcTranslatedRenyiLimit.lean#L29) |
+| [136](../papers/critical-matrix/main.tex#L136) | Translated equal arcs · 任意起点的交替等弧 | [`criticalEqualArcTranslated_renyi_limit`](IsingInAField/CriticalEqualArcTranslatedRenyiLimit.lean#L29) |
+| [144](../papers/critical-matrix/main.tex#L144) | Reduced spectrum · 约化谱 | [`criticalPeriodicCut_internal_and_cross_spectrum`](IsingInAField/CriticalPhysicalCutInternalSpectrum.lean#L11)<br>[`criticalReducedDensity_empty`](IsingInAField/CriticalPhysicalCutEmpty.lean#L22) |
+| [150](../papers/critical-matrix/main.tex#L150) | Finite Rényi sum · 有限系统的熵求和式 | [`criticalPeriodicCut_finite_renyi`](IsingInAField/CriticalPhysicalCutRenyi.lean#L44)<br>[`criticalCrossRenyi_sech`](IsingInAField/CriticalPhysicalCutRenyi.lean#L21)<br>[`criticalCrossRenyi_zero`](IsingInAField/CriticalPhysicalCutRenyi.lean#L15)<br>[`criticalPhysicalCutRenyi_empty`](IsingInAField/CriticalPhysicalCutEmpty.lean#L45) |
+| [161](../papers/critical-matrix/main.tex#L161) | Hilbert matrix moments · Hilbert 矩阵矩极限 | [`criticalHilbertCorner_moments`](IsingInAField/CriticalHilbertMoments.lean#L12)<br>[`criticalHilbertEigenvalue_moments`](IsingInAField/CriticalHilbertSpectralMoments.lean#L60) |
+| [165](../papers/critical-matrix/main.tex#L165) | Exponential tail · 指数尾界 | [`criticalHilbertCorner_sorted_tail`](IsingInAField/CriticalHilbertSortedTail.lean#L10)<br>[`criticalHilbertApproximation_schur`](IsingInAField/CriticalHilbertOperatorTail.lean#L58)<br>[`criticalHilbertCorner_exponential_count`](IsingInAField/CriticalHilbertExponentialCount.lean#L10) |
+| [178](../papers/critical-matrix/main.tex#L178) | Singular values of the remainder · 余项奇异值 | [`criticalPrefixRemainder_sorted`](IsingInAField/CriticalPrefixRemainderSorted.lean#L107)<br>[`criticalEqualArcRemainder_sorted`](IsingInAField/CriticalEqualArcRemainderSorted.lean#L85)<br>[`criticalPrefixCross_swap`](IsingInAField/CriticalPrefixComplement.lean#L24)<br>[`criticalSingularHigh_transpose`](IsingInAField/CriticalSingularTranspose.lean#L19) |
+| [183](../papers/critical-matrix/main.tex#L183) | Kernel decomposition · 核分解 | [`criticalCosecant_distance_split`](IsingInAField/CriticalPhasePolynomialRemainder.lean#L34)<br>[`critical_polynomial_sample_rank`](IsingInAField/CriticalPhasePolynomialRemainder.lean#L13) |
+| [195](../papers/critical-matrix/main.tex#L195) | Fourier remainder · 傅里叶余项 | [`criticalPhase_fourierCoeff_oscillatoryIntegral`](IsingInAField/CriticalPhaseIntegrationParts.lean#L65)<br>[`criticalPhase_fourierCoeff_remainder_bound`](IsingInAField/CriticalPhaseAsymptoticCoefficients.lean#L52)<br>[`criticalPhaseBoundaryDifference_zero`](IsingInAField/CriticalPhaseIntegrationParts.lean#L60) |
+| [204](../papers/critical-matrix/main.tex#L204) | Singular value count · 奇异值计数 | [`criticalPrefixCross_manuscript_count_both_sides`](IsingInAField/CriticalPrefixBothSidesManuscriptCount.lean#L9)<br>[`criticalEqualArcTranslated_manuscript_count`](IsingInAField/CriticalEqualArcTranslatedManuscriptCount.lean#L24) |
+| [209](../papers/critical-matrix/main.tex#L209) | Single corner contribution · 单角贡献 | [`criticalRenyi_single_corner_constant`](IsingInAField/CriticalRenyiCornerConstant.lean#L28) |
+| [220](../papers/critical-matrix/main.tex#L220) | Alternating trial state · 交替试探态 | [`criticalAlternatingTrial`](IsingInAField/CriticalAlternatingColumn.lean#L11) |
+| [225](../papers/critical-matrix/main.tex#L225) | Stacked columns · 叠层列矩阵 | [`criticalTrialColumn`](IsingInAField/CriticalAlternatingColumn.lean#L35)<br>[`criticalTrialColumn_zero`](IsingInAField/CriticalAlternatingColumn.lean#L43)<br>[`criticalTrialColumn_one`](IsingInAField/CriticalAlternatingColumn.lean#L65) |
+| [232](../papers/critical-matrix/main.tex#L232) | Moment identity · 矩恒等式 | [`criticalAlternatingTrial_manuscript_moment`](IsingInAField/CriticalTrialMomentManuscript.lean#L13) |
+| [238](../papers/critical-matrix/main.tex#L238) | Lower overlap bound · 重叠下界 | [`criticalTrial_manuscript_overlap_anyLeading`](IsingInAField/CriticalPhysicalTopOverlapInvariant.lean#L53) |
+| [248](../papers/critical-matrix/main.tex#L248) | Upper overlap bound · 重叠上界 | [`criticalAlternatingTrial_equalArc_overlap_le`](IsingInAField/CriticalAlternatingTrialSchmidtBound.lean#L39)<br>[`criticalManuscript_overlap_upper_eventually`](IsingInAField/CriticalManuscriptOverlapUpper.lean#L11) |
+| [258](../papers/critical-matrix/main.tex#L258) | **Folding lemma · 折叠引理** | [`criticalFolding_allPrefix_bound`](IsingInAField/CriticalFoldingAllPrefixFold.lean#L12) |
+| [261](../papers/critical-matrix/main.tex#L261) | Rayleigh bound · Rayleigh 商上界 | [`criticalFolding_allPrefix_bound`](IsingInAField/CriticalFoldingAllPrefixFold.lean#L12)<br>[`criticalTrialFD`](IsingInAField/CriticalTrialOptimizer.lean#L16) |
+| [274](../papers/critical-matrix/main.tex#L274) | End tensor · 端点张量 | [`criticalFolding_manuscript_end_entries`](IsingInAField/CriticalFoldingManuscriptEnd.lean#L11) |
+| [279](../papers/critical-matrix/main.tex#L279) | Boundary contraction · 边界收缩 | [`criticalFolding_manuscript_end_rayleigh`](IsingInAField/CriticalFoldingManuscriptEnd.lean#L35) |
+| [294](../papers/critical-matrix/main.tex#L294) | Prefix tail · 前缀截断尾重 | [`criticalFolding_manuscript_maxTail`](IsingInAField/CriticalFoldingManuscriptPhysicalTail.lean#L12)<br>[`criticalFoldingMaxPrefixTail`](IsingInAField/CriticalFoldingManuscriptTail.lean#L46)<br>[`criticalFolding_rotation_renyi`](IsingInAField/CriticalFoldingRotationRenyi.lean#L50) |
+| [300](../papers/critical-matrix/main.tex#L300) | Pressure comparison · 压强夹逼 | [`criticalFolding_manuscript_pressure_admissible`](IsingInAField/CriticalFoldingManuscriptSandwich.lean#L238) |
+
+## Cyclic cuts · 循环切口
+
+These additional links cover the discussion following the sign formula. The rank bound holds for every choice of origin. These entries are outside the count of 36.
+
+下列链接对应符号公式之后的正文，覆盖任意起点的秩界，单独列出，不计入上面的 36 项。
+
+| TeX | Statement · 内容 | Lean |
+| ---: | --- | --- |
+| [125](../papers/critical-matrix/main.tex#L125) | Split arc example · 跨起点反例 | [`criticalCyclicArcParity_seam_counterexample`](IsingInAField/CriticalAlternatingSeamCounterexample.lean#L20) |
+| [128](../papers/critical-matrix/main.tex#L128) | Binary and real ranks · 二元矩阵秩与实秩 | [`criticalStableCyclicCut_binaryRank_le`](IsingInAField/CriticalStableCutSignRank.lean#L128)<br>[`criticalBinarySign_rank`](IsingInAField/CriticalStableCutSignRank.lean#L46) |
+| [128](../papers/critical-matrix/main.tex#L128) | Schmidt rank bounds · Schmidt 秩界 | [`criticalStableCut_schmidtRank_binary`](IsingInAField/CriticalStableCutSignRank.lean#L84)<br>[`criticalStableCyclicCut_schmidtRank_le`](IsingInAField/CriticalCyclicCutSchmidtRank.lean#L101)<br>[`criticalStableCyclicCut_reducedDensity_rank_le`](IsingInAField/CriticalCyclicReducedDensityRank.lean#L11) |

@@ -61,7 +61,7 @@ These are working papers with proposed proofs for review. AI systems contributed
 | [E20](CITATIONS.md#e20) | [Exact ranks of reflected spin windows](output/pdf/grid-en.pdf) | [镜像窗口的精确秩](output/pdf/grid-zh.pdf) | [TeX](papers/grid/main.tex) · [Checks](checks/grid/) |
 | [E21](CITATIONS.md#e21) | [Spin combinations near a free boundary](output/pdf/layer-spectrum-en.pdf) | [自由边界附近的层组合](output/pdf/layer-spectrum-zh.pdf) | [TeX](papers/layer-spectrum/main.tex) · [Checks](checks/layer-spectrum/) |
 | [E22](CITATIONS.md#e22) | [Approximating a critical correlation by chains](output/pdf/power-rank-en.pdf) | [逼近临界关联需要多少条链？](output/pdf/power-rank-zh.pdf) | [TeX](papers/power-rank/main.tex) |
-| [E23](CITATIONS.md#e23) | [Two-matrix error at criticality](output/pdf/critical-matrix-en.pdf) | [临界压强的双矩阵误差](output/pdf/critical-matrix-zh.pdf) | [TeX](papers/critical-matrix/main.tex) · [Checks](checks/critical-matrix/) |
+| [E23](CITATIONS.md#e23) | [Two-matrix error at criticality](output/pdf/critical-matrix-en.pdf) | [临界压强的双矩阵误差](output/pdf/critical-matrix-zh.pdf) | [TeX](papers/critical-matrix/main.tex) · [Lean 4](lean/) · [Checks](checks/critical-matrix/) |
 | [E24](CITATIONS.md#e24) | [Boundary runs and renewal equations](output/pdf/renewal-en.pdf) | [边界连续段与更新方程](output/pdf/renewal-zh.pdf) | [TeX](papers/renewal/main.tex) |
 
 ## References and versions · 引文与版本
