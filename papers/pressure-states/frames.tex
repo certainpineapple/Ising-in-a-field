@@ -1,0 +1,55 @@
+\section{\bi{Frames and cuts in the upper half-plane}{上半平面中的外框和割}}\label{sec:frames}
+\bi{For $i,j\ge1$, put}
+{对于 $i,j\ge1$，置}
+\[
+ b_i=2^{2+\lceil i^{s-1}\rceil},\quad
+ L_j=\prod_{i\le j} b_i,\quad V_j=\prod_{i\le j}4(b_i-1),
+ \quad L_0=V_0=1 .
+\]
+\bi{Starting from one vertex $C_0$, put identical translates of $C_{i-1}$ on the outer ring of a $b_i$ by $b_i$ array to obtain $C_i$. Keep all edges at unit distance. This frame has side $L_i$ in lattice sites, $V_i$ vertices and complete outer sides. With $a=(\log2)/s$ we have}
+{从一个顶点 $C_0$ 出发，在 $b_i\times b_i$ 阵列最外圈平移放置 $C_{i-1}$ 得到 $C_i$，保留全部单位距离边。外框边长为 $L_i$ 个格点，共有 $V_i$ 个点，最外四条边完整。记 $a=(\log2)/s$，则}
+\begin{equation}\label{eq:sizes}
+ \log L_j\sim a j^s,\qquad V_j\asymp L_j4^j,\qquad
+ \log b_j=O(j^{s-1}).
+\end{equation}
+\bi{The middle estimate follows from $\sum b_i^{-1}<\infty$. Place the frames from $j=1$ onwards in order from left to right starting at the origin, with bottom sides on $y=0$ and all unit bonds across successive seams. Call the $j$th frame a segment. This is the base of $\Gp$. In the other bases only the even segments are modified.}
+{中间的估计来自 $\sum b_i^{-1}<\infty$。从原点起将 $j=1$ 以后的外框依次向右紧靠排列，底边在 $y=0$，相邻框之间保留全部单位边。称第 $j$ 个框为第 $j$ 段。这构成 $\Gp$ 的底图。另外两张底图只改变偶数段。}
+
+\subsection{\bi{Two changes of geometry}{两种几何改动}}
+\bi{In segment $j$ keep the finest $p=p_j$ levels intact, where $1\le p_j\le j$ increases weakly to infinity and $2^{p_j}=o(\log\log j)$. For example, take the integer part of $\frac12\log_2\log\log(j+e^e)$ clipped to $[1,j]$. Group the remaining levels successively with endpoints $p+n_i$, truncating at $j$, where}
+{在第 $j$ 段保留最细的 $p=p_j$ 级不变。取 $1\le p_j\le j$ 单调不减地趋于无穷，且 $2^{p_j}=o(\log\log j)$，例如取 $\frac12\log_2\log\log(j+e^e)$ 的整数部分再限制到 $[1,j]$。其后各级按 $p+n_i$ 为终点依次分组，最后在 $j$ 处截断，其中}
+\[
+ n_0=0,\qquad n_i=i+\lceil(2^i/i)^{1/s}\rceil\quad(i\ge1).
+\]
+\bi{A group from levels $d+1$ through $e$ is viewed as a single level with multiplier $B=L_e/L_d$. The occupied positions of the $L_d$ blocks are just a frame built with the original multipliers $b_{d+1},\ldots,b_e$. Apply the following rules recursively, from the bottom up.}
+{将第 $d+1$ 至第 $e$ 级视为倍率 $B=L_e/L_d$ 的一级。边长 $L_d$ 的子块占据的位置正好组成由倍率 $b_{d+1},\ldots,b_e$ 生成的外框。按下列规则自下而上递归。}
+
+\bi{For $\Gs$ keep only the outer ring of this array. All its positions were occupied, since one coordinate has all digits at the same end. For $\Gb$ keep every occupied position. Keep all seams within the ring and within its interior, but only one seam between them. When the group contains at least two levels, the retained seam joins $(b_{d+1}-1,0)$ to $(b_{d+1}-1,1)$ in zero-based block coordinates. Each retained seam consists of all unit bonds between the adjacent sides. A single-level group has empty interior.}
+{对 $\Gs$，阵列中只留下最外圈。由于至少一个坐标的各位数字均为同侧端点，原阵列包含全部这些位置。对 $\Gb$，保留全部占据位置，外圈内部以及内区内部的接缝全留，内外区之间只留一处接缝。组内至少有两级时，所留接缝在零起算的子块坐标中连接 $(b_{d+1}-1,0)$ 与 $(b_{d+1}-1,1)$。保留接缝意味着两条相邻边之间所有单位键都保留。组内只有一级时内区为空。}
+
+\bi{The two specified positions exist by the digit rule. In an original frame of positive depth, deleting one side or two adjacent sides leaves it connected. At depth one a path remains. At higher depth, use induction in each outer child, observing that the middle of each seam is intact. Removing all four outer sides in a frame of depth at least two removes at most two adjacent sides in each outer child. This proves interior connectivity in block coordinates. Each modified block still has four full sides. Thus all bases are connected, $\Gs\subset\Gb\subset\Gp$ there, and no base has a bridge. Indeed a seam contains parallel edges on squares and the finest frames are cycles.}
+{上述两个位置由数位规则确实存在。原始正级外框删去一条外边或两条相邻外边后仍连通。一级时剩下一条路径。较高级时对各子块归纳，接缝中段仍在。对于至少两级的框，去掉整圈只使每个最外层子块至多损失两条相邻外边。这就在子块坐标中证明了内区连通性。改造后各块仍有完整的四条外边。因此三张底图连通，且有 $\Gs\subset\Gb\subset\Gp$ 的包含关系。底图无桥，因为接缝上的平行边位于小方环中，最细层外框本身是圈。}
+
+\bi{A left-to-right crossing inside a group must pass through the top or bottom row of blocks. Take the portion between the last visit to the left column before the first visit to the right column and that first visit. Any excursion to the interior returns to the same block of the ring. In each intermediate column except the column with the gate, taking the last entry from the preceding column before the first exit to the next produces an internal left-to-right crossing of one block on the chosen row. Thus each of the two rows has at least $B-3$ specified, disjoint blocks available to block a crossing.}
+{组内的左右横穿必经过顶排或底排。取首次到达右列前最后一次离开左列到首次到达右列之间的路段。任何内区绕行都返回同一个外圈子块。在出入口所在列以外的每一中间列，取首次走向下一列前最后一次从上一列进入之后的片段，便在所选排的该子块内得到左右横穿。因此顶底两排各有至少 $B-3$ 个预先指定、彼此不交的子块可用于阻断。}
+
+\subsection{\bi{The size enclosed by a cut}{割能包围的体积}}
+\begin{lemma}\label{lem:cut}
+\bi{For any finite set in any base with boundary size at most $k\ge2$, its size is at most $\exp(Ck/\log(k+1))$. In the base of $\Gp$ it is at most $\exp(C\log^s(k+1))$.}
+{在任一底图上，若有限集的边界至多为 $k\ge2$，则体积至多为 $\exp(Ck/\log(k+1))$。在 $\Gp$ 的底图上，体积至多为 $\exp(C\log^s(k+1))$。}
+\end{lemma}
+\begin{proof}
+\bi{Colour each segment according to membership. Suppose $d\ge1$ internal edges change colour, and let $r=r(d)=1+\lfloor\log_2 d\rfloor$. Count a group as one level. Partition into $r$-level blocks if possible. Each has $2^r$ disjoint full columns obtained by taking either extreme digit at each level. The bonds are intact at every crossing of a seam along such a line. There are also $2^r$ full rows. At least one row and one column are monochromatic. All monochromatic full lines have the same colour by intersection. Along any retained seam at least one of the $2^r$ lines extending across both blocks is monochromatic. The common colour therefore agrees throughout the segment.}
+{用两色表示是否在集合中。若段内有 $d\ge1$ 条异色边，令 $r=r(d)=1+\lfloor\log_2 d\rfloor$，一组合并算一级。若层数足够，分成 $r$ 级块。各级任选两端数字之一，得到每块 $2^r$ 条互不相交的完整列，这些线经过接缝时键都保留。同样有 $2^r$ 条完整行。至少有一行一列是单色的。由相交性，所有单色完整线同色。对每条保留的接缝，在同时贯穿两块的 $2^r$ 条线中至少有一条是单色的。因此整段各块的公共色相同。}
+
+\bi{A component of the opposite colour cannot span three block columns. A path doing so would have to cross the intervening column inside a vertical string of blocks joined along retained seams. One of the $2^r$ vertical lines running through the entire string has no change of colour and separates its two sides. The vertical case is identical. Thus such a component meets at most four blocks, and there are at most $d$ components. If the segment is shallower use its full volume as a bound.}
+{另一色的分量不能跨越三列子块。否则一条路必须在中列中横过一串由保留接缝连接的子块。贯穿整串的 $2^r$ 条竖线中至少一条没有异色边，且隔开左右两侧。竖向同理。因此这样的分量至多遇到四块，共至多 $d$ 个分量。若全段层数不足，直接用全段体积作界。}
+
+\bi{Let $l$ be the block side, or the segment side if shallower. For ordinary levels $\log l=O(r^s)$. If $r>p$ in a modified segment,}
+{记块边长为 $l$，深度不足则取段边长。普通分级时 $\log l=O(r^s)$。改造段中 $r>p$ 时，}
+\[
+ \log l\le C(p+n_{r-p})^s\le C'\big(r^s+2^{r-p}/(r-p)\big)\le C''2^r/r.
+\]
+\bi{Hence the smaller colour class has at most $4dl^2$ vertices. Write $H(k)$ for the maximum of these bounds for $d\le k$, counting zero in a monochromatic segment. In the last segment with at least half its sites in the finite set, the seam with its right neighbour has at most $2H(k)$ edges that do not change colour. Its length is therefore at most $k+2H(k)$. All segments up to and including this one have total area at most a constant times this squared length. Among the later segments at most $k$ meet the set, contributing at most $kH(k)$ sites. If there is no majority segment use only the latter estimate. This gives the two claimed bounds.}
+{因此小色类的点数至多为 $4dl^2$。记 $H(k)$ 为 $d\le k$ 时这些上界的最大值，单色段计零。在最后一个至少一半点属于有限集的段上，与右邻段的接缝至多有 $2H(k)$ 条同色边，故该段边长至多为 $k+2H(k)$。截至该段的各段面积总和至多为此边长平方的常数倍。后续与集合相交的段至多有 $k$ 个，共至多 $kH(k)$ 点。若无多数段则只用后一估计。由此得到所述两个界。}
+\end{proof}

@@ -1,0 +1,49 @@
+\subsection{\bi{From a block to a torus}{从方块到环面}}
+
+\begin{lemma}\label{tiles}
+\bi{For each fixed $D\ge4$, uniformly on $|x|\le X$, $0\le y\le Y$,}
+{固定任意 $D\ge4$，对 $|x|\le X$、$0\le y\le Y$ 一致有}
+\begin{equation}\label{tilebound}
+ |P_{L,n}(x,y)-W_{n,D}(x,y)|\le C_{X,Y}/D+o_D(1)
+\end{equation}
+\bi{as $n,L/n\to\infty$.}
+{其中 $n,L/n\to\infty$。}
+\end{lemma}
+
+\begin{proof}
+\bi{Along each axis use $k=\lfloor L/(Dn)\rfloor$ intervals with lengths differing by at most one. The $k^2$ rectangles have side lengths $(D+o_D(1))n$. In each rectangle $Q$ take an interior $I$ by removing a strip of width $\lfloor n\rfloor$ on each side. We claim that for every nonnegative increasing function of the spins in $I$ the zero-field expectations in $Q$ with plus and minus exterior satisfy}
+{在每条轴上分出 $k=\lfloor L/(Dn)\rfloor$ 段，段长相差至多一。所得 $k^2$ 个矩形的边长均为 $(D+o_D(1))n$。在每个矩形 $Q$ 的四侧各去掉宽 $\lfloor n\rfloor$ 的边条，留下内部 $I$。对依赖 $I$ 中自旋的非负递增函数，矩形 $Q$ 在正负外部条件下的零场期望满足}
+\begin{equation}\label{RN}
+ \langle g\rangle_Q^+\le e^{C_X D}\langle g\rangle_Q^- .
+\end{equation}
+
+\bi{For the two marginals on $I$, the density of plus relative to minus is increasing. Indeed the conditional odds for a spin to be positive, given the other spins of $I$, increase when the exterior changes from minus to plus by FKG. Its maximum is therefore the ratio of the plus-exterior probabilities of all plus and all minus on $I$, by spin flip. Expand each bond as $e^{-K}[1+(e^{2K}-1)\ind_{\{\sigma_i=\sigma_j\}}]$. With both $I$ and the exterior fixed plus, every component missing both has weight two, the others weight one. Changing $I$ to minus excludes precisely the configurations with an open path from $I$ to the exterior. Hence the reciprocal of the maximum is the probability of no such path under this FK law. The path uses actual edges before identifying the fixed vertices.}
+{在 $I$ 上，正外部边缘分布相对于负外部边缘分布的密度递增。事实上，给定 $I$ 内其余自旋，由 FKG，外部从负变正使单点取正的条件赔率增大。因此密度在全正处最大。由自旋翻转，最大值为正外部下 $I$ 全正与全负两事件概率之比。将每条键展开为 $e^{-K}[1+(e^{2K}-1)\ind_{\{\sigma_i=\sigma_j\}}]$。当 $I$ 和外部均固定为正时，不接触二者的每个分量权重为二，其他分量权重为一。把 $I$ 改成负，恰好排除了从 $I$ 开放连到外部的配置。因此最大值的倒数等于此 FK 分布下无上述路径的概率。这里的路径只走实际边，在识别固定顶点之前判定。}
+
+\bi{In the strip a dual circuit suffices. Its probability is at least $\exp(-C_X D)$ by the uniform near-critical rectangle crossings of Duminil-Copin, Garban and Pete \cite[Theorem 1.3]{DGP}. For clarity, take a rectangular contour halfway across the strip. Along each side cover the contour by rectangles of width $b=\lfloor n/10\rfloor$ and length between $3b$ and $5b$, with overlaps containing a full width-$b$ square. Require a long dual crossing of each rectangle and a transverse dual crossing of a common square at each straight join. At a corner extend both rectangles over the same end square, where the perpendicular long crossings meet. Integer rounding on the dual lattice is immaterial as all aspect ratios stay bounded. The $O(D)$ events give a closed walk around $I$. Each has probability bounded below uniformly, since $p=1-e^{-2K}$ differs from $p_c$ by $O_X(1/n)$, and conditioning off a rectangle gives boundary wiring covered by the theorem. Equivalently one can use the upper bound on a perpendicular primal crossing in the duality rectangle. All events are decreasing in primal edges, so FK association gives the product lower bound. This proves \eqref{RN}.}
+{边条中出现一条对偶回路就够了。由 Duminil-Copin、Garban 和 Pete 的近临界矩形穿越定理 \cite[定理 1.3]{DGP}，该概率至少为 $\exp(-C_X D)$。具体地，沿边条中线取矩形轮廓。用宽 $b=\lfloor n/10\rfloor$、长在 $3b$ 和 $5b$ 之间的矩形覆盖每条边，使相邻重叠区包含一个完整的边长 $b$ 方块。要求每个矩形有沿长向的对偶穿越，每处直线接头的公共方块有横向对偶穿越。拐角处让两矩形延伸至共用同一个端部方块，两条垂直的长向穿越在其中相交。对偶格点上的取整保持长宽比有界。这 $O(D)$ 个事件给出围绕 $I$ 的闭合走道。因 $p=1-e^{-2K}$ 与 $p_c$ 相差 $O_X(1/n)$，对矩形外部条件化所得的边界连线又在该定理范围内，每个事件概率有一致正下界。等价地，可在对应的对偶关系中使用原格垂直方向穿越概率的上界。各事件都随原格开边递减，故由 FK 正关联得到乘积下界。这就证明了式 \eqref{RN}。}
+
+\bi{Starting at zero field, apply field $yv$ to the $k^2$ interiors in any order. At each step the increment of the log partition function is the log expectation of $g=\exp(yv\sum_I\sigma_i)$ before that step. The whole current rectangle is still at zero field. Conditioning on its exterior brackets this expectation between the two extremes in \eqref{RN}, as it also does for $\rho_K(g)$. The two logs differ by $O_X(D)$. Fill all removed strips at the end. By \eqref{envelope} this costs at most $C_{X,Y}Dn^2 vn^{-1/8}=C_{X,Y}D$ per rectangle. On the plane the same estimate allows enlargement from $I$ to $Q$. Replacing $Q$ there by the square $B$ costs $o_D(1)$, since the symmetric difference after aligning a corner has $o_D(n^2)$ sites. Finally $n^2 k^2/L^2\to D^{-2}$ and the block log moment is bounded at fixed $D$. This yields \eqref{tilebound} without a divisibility restriction.}
+{从零场出发，依任意顺序在 $k^2$ 个内部加场 $yv$。每一步对数配分函数的增量是加场前 $g=\exp(yv\sum_I\sigma_i)$ 的期望取对数。当前整个矩形还处于零场。对其外部条件化，此期望被式 \eqref{RN} 中的两个极端夹住，$\rho_K(g)$ 也被同样夹住，故两对数之差为 $O_X(D)$。最后补齐所有边条。由式 \eqref{envelope}，每个矩形代价至多为 $C_{X,Y}Dn^2 vn^{-1/8}=C_{X,Y}D$。平面上从 $I$ 扩大到 $Q$ 也用同一估计。再把 $Q$ 换成方块 $B$，对齐一角后两者对称差只有 $o_D(n^2)$ 点，故代价为 $o_D(1)$。最后 $n^2 k^2/L^2\to D^{-2}$，固定 $D$ 时方块的对数矩有界。由此得到式 \eqref{tilebound}，无须整除条件。}
+\end{proof}
+
+\subsection{\bi{Field derivatives and strict positivity}{场导数和严格正性}}
+
+\begin{proof}[\bi{Completion of Theorem~\ref{loss}}{定理 \ref{loss} 的证明续}]
+\bi{Lemmas~\ref{blocks} and \ref{tiles} give the uniform Cauchy criterion for \eqref{pres} on every compact rectangle, by choosing $D$ large first. Denote the continuous limit by $P$. To pass to derivatives put}
+{先选充分大的 $D$，由引理 \ref{blocks}、\ref{tiles} 得式 \eqref{pres} 在每个紧矩形上满足一致 Cauchy 准则。记连续极限为 $P$。为处理导数，令}
+\[
+ G_{L,n}(x,y)=\partial_y P_{L,n}(x,y)=n^{1/8}\partial_Hp_L(K,yv).
+\]
+\bi{For real $x$ these functions are holomorphic with positive real part on $\Re y>0$ by Lee--Yang \cite[Sec.~IV]{LY}. Indeed if $\zeta_j$ are the unit-modulus fugacity roots, $\partial_Hp_L$ is the average of $(\zeta_j+z)/(\zeta_j-z)$ with $z=e^{-2yv}$. At $y=1$ the functions are uniformly bounded by \eqref{envelope}. Applying Schwarz's lemma to $(G-G(1))/(G+G(1))$ after a half-plane map gives local boundedness. For every sequence $x\to x_0$ in the limit \eqref{window}, every subsequential holomorphic limit integrates on a real interval $[a,b]\subset(0,\infty)$ to $P(x_0,b)-P(x_0,a)$. This identifies the limit uniquely as $\mf=P_y$ on the positive axis. Normal convergence and Cauchy's formula give joint continuity and locally uniform convergence for every fixed $y$ derivative.}
+{实 $x$ 下，由 Lee--Yang 定理 \cite[第 IV 节]{LY}，这些函数在 $\Re y>0$ 全纯且实部为正。事实上，若 $\zeta_j$ 为单位圆上的逸度零点，$\partial_Hp_L$ 就是 $(\zeta_j+z)/(\zeta_j-z)$ 关于零点的平均，其中 $z=e^{-2yv}$。由式 \eqref{envelope}，在 $y=1$ 一致有界。作半平面映射后，对 $(G-G(1))/(G+G(1))$ 用 Schwarz 引理得到局部有界。在式 \eqref{window} 的极限中沿任一 $x\to x_0$ 的序列，每个全纯子列极限在实区间 $[a,b]\subset(0,\infty)$ 上的积分为 $P(x_0,b)-P(x_0,a)$。这就唯一确定了它在正实轴上为 $\mf=P_y$。正规收敛与 Cauchy 公式给出每一固定阶 $y$ 导数的联合连续性及局部一致收敛。}
+
+\bi{At $x=0$, the torus and plane uniform means differ by $O(L^{-1/8})$ for all positive fields. Indeed, both lie between the central means in a square of radius $\lfloor L/4\rfloor$ with free and plus exterior, by deleting bonds and by conditioning. Their gap is at most its zero-field value by integrating boundary fields and using GHS. Apply \eqref{arm} at criticality with this radius. Thus \cite[Theorem 4]{CJN} gives $\mf(0,y)=B_* y^{1/15}$ with $B_*>0$. Replacing $v$ by $yv$ in \eqref{purelimit} yields}
+{在 $x=0$，环面与平面的均匀场磁化对所有正场相差 $O(L^{-1/8})$。事实上，由删键和条件化，二者都介于半径 $\lfloor L/4\rfloor$ 的自由和正边界方块的中心磁化之间。通过对边界场积分并用 GHS，此间距不超过零场值。在临界点以该半径使用式 \eqref{arm} 即可。故由 \cite[定理 4]{CJN} 得 $\mf(0,y)=B_* y^{1/15}$，其中 $B_*>0$。在式 \eqref{purelimit} 中将 $v$ 换为 $yv$ 可得}
+\[
+ \mf(x,y)=y^{1/15}\mf(xy^{-8/15},1)
+ \sim B_*y^{1/15}\qquad (y\to\infty,\ x\ \text{\bi{fixed}{固定}}).
+\]
+\bi{For fixed $x$, the function of $y$ is nonnegative, nondecreasing and concave by GKS and GHS. Its unbounded growth forces a strictly positive derivative at every finite $y>0$, and hence a strictly positive value. This also bounds both coefficients in \eqref{floss}--\eqref{mloss} away from zero on the stated compact windows.}
+{固定 $x$ 时，由 GKS、GHS，该函数关于 $y$ 非负、非降且凹。由于它无界增长，在每个有限的 $y>0$ 处导数都严格为正，因而函数值也严格为正。由此式 \eqref{floss}--\eqref{mloss} 的两个系数在所述紧窗口内均有正下界。}
+\end{proof}

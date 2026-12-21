@@ -1,0 +1,57 @@
+\section{\bi{Construction}{图的构造}}\label{sec:graph}
+\subsection{\bi{Frames and groups}{外框和组}}
+\bi{Let $C_0$ be a point. In a $b_i$ by $b_i$ array of copies of $C_{i-1}$ retain just the outer ring, with all unit bonds, to form $C_i$. The side length in sites and the cardinality are}
+{令 $C_0$ 为一点。在由 $C_{i-1}$ 的平移副本排成的 $b_i\times b_i$ 阵列中只留最外圈，保留全部单位键，构成 $C_i$。按格点计的边长和点数为}
+\[
+ b_i=2^{2+\lceil i^{s-1}\rceil},\qquad
+ L_m=\prod_{i=1}^m b_i,\qquad V_m=\prod_{i=1}^m4(b_i-1).
+\]
+\bi{Since $\sum_i b_i^{-1}<\infty$, we have $V_m\asymp L_m4^m$ and $\log L_m=a m^s+O(m)$. In coordinates starting at zero, a position is retained when at every digit at least one coordinate has digit zero or $b_i-1$ in this mixed radix system. A coordinate using only these digits will be called an endpoint coordinate. It gives a complete row or column.}
+{由 $\sum_i b_i^{-1}<\infty$ 得 $V_m\asymp L_m4^m$，且 $\log L_m=a m^s+O(m)$。坐标从零起算。按上述混合进制，一个位置被保留当且仅当每一位上至少一个坐标为零或 $b_i-1$。每一位都只用这两种数字的坐标称为端点坐标，所对应的行或列是完整的。}
+
+\bi{Group $k\ge2$ consists of $h_{m_k}$ identical segments placed side by side from left to right. Write $m=m_k$, $L=L_m$. The upper part of a segment has three adjacent frames $C_m$ side by side on $y=0$, with all $L$ bonds at each interface. The outer two frames are called buffers. The middle frame may be modified only in the central segment of a group. Join a segment to its successor by just $k$ horizontal bonds at heights $\lfloor iL/k\rfloor$, $0\le i<k$, including the join to the next group. The lower left corner of the first upper part is $o$. Each segment also has a U-shaped branch below the horizontal axis. Only the specified bonds are present.}
+{第 $k\ge2$ 组由 $h_{m_k}$ 个相同的段从左向右紧排而成。记 $m=m_k$、$L=L_m$。一段的上部由三个 $C_m$ 沿 $y=0$ 横排，接缝各有完整的 $L$ 条键。两侧称为缓冲框。只有每组正中的一段可改变中框。每段到下一段只留高度为 $\lfloor iL/k\rfloor$、$0\le i<k$ 的 $k$ 条水平键，跨组接缝也如此。首段上部左下角取作根 $o$。每段另在横轴下方设置一条 U 形支路。只放指定的键。}
+
+\subsection{\bi{The middle frame}{中框}}
+\bi{When $k\in I$, in its central segment set}
+{若 $k\in I$，则在中央段取}
+\[
+ p=\max\{1,\lfloor \tfrac12\log_2\log\log(m+e^e)\rfloor\},\quad
+ u=\lfloor\sqrt m\rfloor,\quad n_0=0,\quad
+ n_i=i+\lceil(2^i/i)^{1/s}\rceil .
+\]
+\bi{Keep the finest $p$ levels intact. Merge subsequent levels up to $u$ into groups ending at $\min(u,p+n_i)$, $1\le i\le r=\min\{i:p+n_i\ge u\}$. The remaining $m-u$ levels are ordinary. We apply the following rule from small scales upwards. For one merged level from $d+1$ to $e$, look at the array of side $B=L_e/L_d$ of occupied subframes of level $d$. Keep every seam on the outer ring and every seam internal to the remaining array. When the remaining array is nonempty, retain only one seam between these two parts, from $(b_{d+1}-1,0)$ to $(b_{d+1}-1,1)$ in subframe coordinates. A retained seam contains all its unit bonds.}
+{最细的 $p$ 级不变。把其后直至 $u$ 的各级依次合并，以 $\min(u,p+n_i)$ 为终点，$1\le i\le r=\min\{i:p+n_i\ge u\}$。最后 $m-u$ 级按原层次保留。由小到大执行下述规则。合并第 $d+1$ 至第 $e$ 级时，在边长 $B=L_e/L_d$ 的子框阵列上处理实际占据的 $d$ 级子框。在最外圈内和余下的内区内，各自保留全部原接缝。若内区非空，内外只保留一处接缝，在子框坐标中从 $(b_{d+1}-1,0)$ 到 $(b_{d+1}-1,1)$。每道保留的接缝包含其所有单位键。}
+
+\bi{The prescribed seam exists by the digit rule whenever at least two levels merge. The interior is connected. Indeed a positive-level frame stays connected on removing one outer side or two adjacent sides, by induction from the one-level cycle. Apply this to the coarsest subframes in array coordinates, whose mutual seams retain interior points. With only one level there is no interior. The four outer sides are complete even after the changes. Any left-to-right crossing must follow the top or bottom row between its last exit from the left column and its first arrival at the right column, apart from excursions returning to the same subframe. In each row we can select $B-3$ intermediate subframes, omitting the attachment column. Following that row requires internal crossings of each selected subframe, by taking the last entrance from its left before first going on to its right.}
+{至少合并两级时，数位规则保证指定接缝存在，内区连通。事实上，从一级的圈开始归纳，正级外框去掉一条外侧边或两条相邻外侧边后仍连通。将此应用到阵列坐标下最粗层的各子框，它们之间接缝的中间点仍在。若只有一级则无内区。改动后四条外侧边仍完整。一次左右横穿在首次到达右列前最后一次离开左列之后，必走顶排或底排，至多绕行后回到同一子框。每排可以选出 $B-3$ 个中间子框，避开连接内区的列。沿该排通过时，每个选中的子框都要内部横穿，取首次向右走出以前最后一次从左进入后的部分即可。}
+
+\bi{For large $k$ define, whether altered or not,}
+{对大 $k$，无论是否实际改动，定义}
+\begin{equation}\label{eq:width}
+ w_k=2^{p+r+m-u},\qquad
+ r\asymp\log m,\quad
+ \log w_k=(\log2)m+o(m),\quad w_k=o(2^m).
+\end{equation}
+\bi{A merged level counts as one effective level. Taking just the two extreme digits at each effective level produces $w_k$ complete horizontal lines in the altered frame. These digits are endpoint digits at all ordinary levels as well. Enlarging $k_0$ as needed, take $w_k=64k$ below it.}
+{一次合并算一个有效层。每个有效层只取两端的数字，就得到改动中框的 $w_k$ 条完整横线。这些数字还原到各普通层也都是端点。适当增大 $k_0$，在它以下取 $w_k=64k$。}
+
+\subsection{\bi{A branch with one exit bond}{单键出口的支路}}
+\bi{Let $q=\lceil\log_2(2k)\rceil$, $W=2^q$, $l=L_q$ and $\tau=\max(\{1\}\cup\{i:L_i\le W\})$. Take $D_0$ so large that $m>q+1$ throughout. A branch tile uses the vertices of $C_q$. Up to level $\tau$ all seams remain intact. On each seam of level $i>\tau$ keep just the $2^{i-1}$ bonds at endpoint coordinates along it.}
+{置 $q=\lceil\log_2(2k)\rceil$、$W=2^q$、$l=L_q$ 和 $\tau=\max(\{1\}\cup\{i:L_i\le W\})$。取充分大的 $D_0$，使始终有 $m>q+1$。每个支路方块使用 $C_q$ 的点集。直到 $\tau$ 级为止保留完整接缝。在每个 $i>\tau$ 级接缝上只保留沿缝端点坐标处的 $2^{i-1}$ 条键。}
+
+\bi{Using tile coordinates with lower left corners at $(lx,ly)$ relative to the segment, start at $(0,-1)$, place $t$ tiles downwards including the first, go right $b=3L/l-1$ steps and up $t-1$ steps. Consecutive tiles share $W$ bonds at endpoint coordinates. The first tile attaches to the left buffer by $W$ such bonds above it. The upper right corner of the last tile attaches by a single bond to the lower right corner of the right buffer. Choose the smallest odd $t\ge3$ with branch volume $S_k=(2t-1+b)V_q\ge3V_m$. Then $S_k=O(V_m)$ since $bV_q=O(L4^q)$. Let $\fp_k$ be the prefix through group $k$. Its size $N_k$ satisfies}
+{以段内左下角为坐标原点，方块坐标 $(x,y)$ 的左下角在 $(lx,ly)$。自 $(0,-1)$ 起连同首块向下放 $t$ 块，向右走 $b=3L/l-1$ 步，再向上走 $t-1$ 步。相继方块间有 $W$ 条位于端点坐标的键。首块以同样的 $W$ 条键向上接左缓冲框。末块右上角仅以一条键向上接右缓冲框右下角。取使支路体积 $S_k=(2t-1+b)V_q\ge3V_m$ 的最小奇数 $t\ge3$。由 $bV_q=O(L4^q)$ 得 $S_k=O(V_m)$。记截至第 $k$ 组的前缀为 $\fp_k$，其点数 $N_k$ 满足}
+\begin{equation}\label{eq:volume}
+ \log Y=U_k+O(m_k+\log k),\qquad
+ Y\in\{L_{m_{k-1}},L_{m_k},V_{m_k},N_k\}\qquad(k\to\infty).
+\end{equation}
+\bi{Indeed $m_k-m_{k-1}=O(1)$ and the prefix contains at most $kh_{m_k}$ segments. This also gives the asserted asymptotic for $w_k$ in terms of $n$.}
+{这是因为 $m_k-m_{k-1}=O(1)$ 且前缀至多含 $kh_{m_k}$ 段。由此也得到 $w_k$ 用 $n$ 表示的渐近式。}
+
+\subsection{\bi{Growth and pressure}{增长与压强}}
+\bi{For $L_i\le R<L_{i+1}$ a coordinate square of radius $R$ in a large frame meets at most nine boxes of side $L_{i+1}$, each with only $O(1+R/L_i)$ level-$i$ subframes in range, along its outer ring. This bounds the count by $CR4^i$. In smaller frames use the entire volume. The same bound holds along each of the three arms of a branch. When $R<l$ only boundedly many tiles occur on an arm, and for $R\ge l$ use $O(1+R/l)$ whole tiles. The horizontal interval of the square partially overlaps at most two segments. The widths of fully included segment projections sum to at most $2R+1$, and each segment has size $O(L_m4^m)$. Thus the intrinsic ball lies between $R+1$ and $CR\exp(C(\log(R+2))^{1/s})$ in size for integer $R\ge1$, using connectivity for the lower bound.}
+{设 $L_i\le R<L_{i+1}$。在大框内，坐标半径 $R$ 的方盒至多碰九个边长 $L_{i+1}$ 的方盒，每个外圈范围内只碰 $O(1+R/L_i)$ 个 $i$ 级子框。点数因而至多为 $CR4^i$。小框直接用总体积。支路的三条直臂各有同样的界。$R<l$ 时每臂只遇到常数个方块，$R\ge l$ 时计 $O(1+R/l)$ 个完整方块。方盒水平区间至多与两个段的投影部分重叠。投影全在区间内的各段宽度之和至多为 $2R+1$，每段大小为 $O(L_m4^m)$。因此整数半径 $R\ge1$ 的内禀球点数在 $R+1$ 和 $CR\exp(C(\log(R+2))^{1/s})$ 之间，下界用连通性。}
+
+\bi{Consider $|F|\to\infty$ with $|\bnd F|/|F|\to0$. For fixed $i$ all but finitely many segments decompose into intact $C_i$ by $p,\tau\to\infty$. Partial frames cost at most $V_i|\bnd F|$ vertices. Each full frame has at most $4L_i$ exterior bonds. Deleting a bond costs at most $K$ in $\log Z$ and deleting a vertex at most $\log2+|h|+4K$. Consequently the normalized log partition function differs in limsup from that of $C_i$ by at most $4KL_i/V_i$. Letting $i\to\infty$ proves existence and equality. The prefixes themselves have $k$ boundary edges, so such sequences exist. The same estimates show that the endpoints of missing bonds have density zero and that the graphs have the same \fol\ sequences.}
+{考虑 $|F|\to\infty$ 且 $|\bnd F|/|F|\to0$。固定 $i$，由 $p,\tau\to\infty$，除有限个段外均可分解成完整的 $C_i$。部分占据的框至多花费 $V_i|\bnd F|$ 个点。每个全占框至多有 $4L_i$ 条外接边。删键改变 $\log Z$ 至多 $K$，删点至多 $\log2+|h|+4K$。故归一化对数配分函数与 $C_i$ 对应值之差的绝对值上极限至多为 $4KL_i/V_i$。令 $i\to\infty$ 即证极限存在且相同。前缀本身只有 $k$ 条边界边，故这种序列确实存在。同样的估计表明删键端点密度为零，各图的 \fol\ 序列也相同。}

@@ -1,0 +1,112 @@
+\section{\bi{Passages across scales}{各层通道}}
+\subsection{\bi{A criterion for disorder}{无序判据}}
+\bi{At a fixed level $i$ (at most $N$ in the periodic case), keep the grid of all possible $C_i$ blocks, including empty positions. At each grid vertex group the $w\times w$ corner arrays of children meeting there. Between these junctions the middle $Q$ columns are empty or form a passage of thickness $w$ or $H=2w$, measured in $C_{i-1}$ blocks. The same description applies vertically. Such passages have no lateral exits. For variable scales use $Q_i=b_i-2$.}
+{固定层次 $i$，周期图要求 $i\le N$。在所有可能放置 $C_i$ 的位置上画网格，空位也保留。在每个网格顶点，将相遇的各角 $w\times w$ 个子块并成交叉区。两个交叉区之间的中间 $Q$ 列或为空，或形成厚 $w$ 或 $H=2w$ 的通道，单位为 $C_{i-1}$。竖向同理。这些通道没有侧向出口。变倍率时取 $Q_i=b_i-2$。}
+
+\begin{lemma}\label{le:disorder}
+\bi{If at one such level every present passage has probability at most $1/64$ of an actual longitudinal crossing under any exterior wiring, then all three order parameters vanish. The size of the open cluster of any site has a uniform exponential tail and mean at most $C L_i^2$, with $C$ absolute.}
+{若在某一层，任一实际通道在任意外部接线下沿长向穿越的概率至多为 $1/64$，则三种序参量均为零。任一点所在开簇的大小有一致指数尾，均值至多为 $C L_i^2$，其中 $C$ 为绝对常数。}
+\end{lemma}
+\begin{proof}
+\bi{Declare a coarse edge open upon such a crossing. If the starting site is in a passage, grant both endpoints and the first edge for free. Reaching $k$ junctions requires a rooted tree of $k-1$ edges. There are at most $C4^{2(k-1)}$ choices by depth-first walks, each costing at most $64^{2-k}$ by successive conditioning on disjoint passages. Each visited junction, even counting all incident passages, accounts for at most $C L_i^2$ sites. This also bounds the probability to reach a distant wired boundary, by stopping at the first $k$ junctions with $k$ fixed and then taking the boundary to infinity. Thus the plus magnetization vanishes. Free finite subgraphs are dominated by the wired limit, so the zero-field susceptibility per site is at most $CL_i^2$ by Edwards--Sokal. GHS \cite{LE} and two integrations give $0\le p(K,h)-p(K,0)\le CL_i^2 h^2/2$. The same tree estimate implies exponential decay in graph distance.}
+{以通道穿越定义粗网格开边。若起点在通道内，免费计入两端和第一条边。到达 $k$ 个交叉区需要一棵含根的 $k-1$ 边树。由深度优先遍历至多有 $C4^{2(k-1)}$ 种选择，依次条件化互不相交的通道，每一种的概率至多为 $64^{2-k}$。每个走到的交叉区即使计入所有邻接通道也只占至多 $C L_i^2$ 个点。固定 $k$，先在达到 $k$ 个交叉区时停下，再让接线边界退至无穷，这也控制了接到远边界的概率。因此正边界磁化为零。自由有限子图受接线极限支配，故由 Edwards--Sokal 耦合，零场每点磁化率至多为 $CL_i^2$。由 GHS \cite{LE} 积分两次得 $0\le p(K,h)-p(K,0)\le CL_i^2 h^2/2$。同一树估计还给出按图距离的指数衰减。}
+\end{proof}
+
+\subsection{\bi{The lower bound on critical coupling}{临界耦合下界}}
+\bi{Let $w\ge2$. It suffices to prove disorder for $K>\Ks$ satisfying}
+{令 $w\ge2$。只需对满足下式的 $K>\Ks$ 证明无序，}
+\begin{equation}\label{eq:small}
+ H\tau\le R_N-C\log H
+\end{equation}
+\bi{with $C$ sufficiently large. This implies $b\ge 4w$ and $Q\ge b/2$. When $Q<2^{2m+6}$, $R_N-\log b\le\log b/(m-1)$ is bounded by an absolute constant. Thus $Q H^{-3}e^{-H\tau}$ is arbitrarily large by increasing $C$. Apply \eqref{eq:barrier} and Lemma~\ref{le:disorder} at level one, for both thicknesses. This argument applies for $N=1$ regardless of $Q$ in \eqref{eq:small}.}
+{其中 $C$ 足够大。这蕴含 $b\ge4w$ 及 $Q\ge b/2$。当 $Q<2^{2m+6}$，$R_N-\log b\le\log b/(m-1)$ 受绝对常数控制。于是增大 $C$ 可使 $QH^{-3}e^{-H\tau}$ 任意大。对两种厚度在第一层使用式 \eqref{eq:barrier} 及引理 \ref{le:disorder}。当 $N=1$ 时，在式 \eqref{eq:small} 下此论证适用于所有 $Q$。}
+
+\bi{Now $Q\ge2^{2m+6}$ and $N\ge2$. Let $a_i,d_i$ be the minimum horizontal failure probabilities for a column of $w,H$ stacked copies of $C_i$, respectively, with all seams and arbitrary external wiring. Let $F(x)=1-(1-x)^Q$. Then}
+{以下设 $Q\ge2^{2m+6}$ 且 $N\ge2$。将 $w$ 或 $H$ 个 $C_i$ 竖叠成一列，含全部接缝。分别以 $a_i,d_i$ 记任意外部接线下水平穿越失败概率的最小值。令 $F(x)=1-(1-x)^Q$，则}
+\begin{equation}\label{eq:lowerrec}
+ a_i\ge F(a_{i-1})^2 F(d_{i-1})^{w-1},\qquad
+ d_i\ge F(a_{i-1})^2 F(d_{i-1})^m .
+\end{equation}
+\bi{Indeed between its last visit to the left end region and first subsequent visit to the right region, a crossing must stay in one band. There are two outer bands of $w$ rows and one band of $H$ rows per inner seam. Each must traverse $Q$ columns in series. Condition successively on the columns, and then on disjoint bands to bound simultaneous failures. For the first step only, use the auxiliary values}
+{一条横穿路径在最后离开左端区与随后首次到达右端区之间必须留在同一条带内。外部有两条厚 $w$ 的带，每条内接缝各有一条厚 $H$ 的带。每条带都需串行通过 $Q$ 列。先在各列上依次条件化，再对互不相交的条带条件化，控制同时失败的概率。仅在第一步使用辅助值}
+\[
+ a_0=cH^{-3}e^{-w\tau},\qquad d_0=cH^{-3}e^{-H\tau}.
+\]
+\bi{These give \eqref{eq:lowerrec} by \eqref{eq:barrier} with sufficiently small $c$, since $(1-x)^Q\ge e^{-2Qx}$ for $x\le1/2$. They are not one-site crossing probabilities.}
+{取 $c$ 足够小，由式 \eqref{eq:barrier} 和 $x\le1/2$ 时的 $(1-x)^Q\ge e^{-2Qx}$ 即得式 \eqref{eq:lowerrec}。这两个辅助值不表示单点的穿越概率。}
+
+\bi{Put $D_i=-\log d_i$ and $T_j=\sum_{k=0}^{j-1}m^{-k}$, including $j=\infty$. By \eqref{eq:small}, increasing $C$ gives $Qa_0\ge1$ and $D_0\le T_N(\log Q-2)-10$, since $T_N\le3/2$. While $Qa_i\ge1$ and $Qd_i<1$, use $F(x)\ge\frac12\min(Qx,1)$ in \eqref{eq:lowerrec}. Then}
+{令 $D_i=-\log d_i$，$T_j=\sum_{k=0}^{j-1}m^{-k}$，包括 $j=\infty$。因 $T_N\le3/2$，由式 \eqref{eq:small} 增大 $C$ 可使 $Qa_0\ge1$ 且 $D_0\le T_N(\log Q-2)-10$。只要 $Qa_i\ge1$ 且 $Qd_i<1$，在式 \eqref{eq:lowerrec} 中用 $F(x)\ge\frac12\min(Qx,1)$，便有}
+\[
+ D_{i+1}\le m(D_i-\log Q+2),\qquad
+ D_i\le T_{N-i}(\log Q-2)-10m^i .
+\]
+\bi{The second estimate follows by induction. It implies $Qd_i\ge Q^{-1/(m-1)}$, so the other condition persists,}
+{第二个估计由归纳得到。它蕴含 $Qd_i\ge Q^{-1/(m-1)}$，从而另一个条件得以保持，}
+\[
+ Qa_{i+1}\ge2^{-w-1}Q(Qd_i)^{w-1}\ge2^{-w-1}\sqrt Q\ge1 .
+\]
+\bi{Consequently the first $i$ with $Qd_i\ge1$ exists and satisfies $i\le N-1$. If $i=N-1$ is finite, the bound on $D_i$ already gives $Qd_i\ge e^{12}$. Otherwise at the next step both entries are at least $2^{-m-2}$, so their products with $Q$ are at least $16$, and this persists. On the periodic graph at level $N$ every passage has thickness $H$, with crossing probability at most $(1-d_{N-1})^Q$. On the nested graph take a later level where both entries suffice. This proves disorder by Lemma~\ref{le:disorder}.}
+{故存在首个 $Qd_i\ge1$ 的 $i$，且 $i\le N-1$。若 $i=N-1$ 有限，对 $D_i$ 的界已给出 $Qd_i\ge e^{12}$。否则下一步两项均至少为 $2^{-m-2}$，乘以 $Q$ 后均至少为 $16$，以后保持。周期图第 $N$ 层的每个通道都厚 $H$，穿越概率至多 $(1-d_{N-1})^Q$。嵌套图则取更高一层，使两项都足够大。由引理 \ref{le:disorder} 得无序。}
+
+\subsection{\bi{The upper bound on critical coupling}{临界耦合上界}}
+\bi{For $i\ge1$ let $z_i$ be the maximum free horizontal failure probability over rectangular arrays of $\ell$ columns and $H$ rows of $C_{i-1}$ with $1\le\ell\le b+H$. All copies in these arrays are present, each carrying its own holes. For length at most $kb$ the failure probability is at most $2kz_i$. Indeed if the length exceeds $b+H$, divide it into $\lceil\ell/b\rceil$ nearly equal pieces, each of length between $w$ and $b$. Extend each by $w$ on each available side. Request horizontal crossings of the extended pieces and vertical crossings of the $H$ by $H$ overlaps. Their intersections follow by planarity.}
+{对 $i\ge1$，用 $z_i$ 记由 $C_{i-1}$ 排成的 $\ell$ 列、$H$ 行矩形阵在自由边界下水平穿越失败概率的最大值，其中 $1\le\ell\le b+H$。阵内每个副本都存在，各自保留内部孔洞。对长度至多为 $kb$ 的阵，失败概率至多 $2kz_i$。事实上，长度若超过 $b+H$，就分成 $\lceil\ell/b\rceil$ 段近乎等长的区间，每段长度在 $w$ 与 $b$ 之间。各段在可延长的一侧各延长 $w$。要求延长段横穿，且在 $H\times H$ 的重叠区竖穿。由平面性，路径相交。}
+
+\begin{lemma}\label{le:upperrec}
+\bi{For $i\ge2$, $w\ge2$ and $D=4H(2H)^m$,}
+{对 $i\ge2$，$w\ge2$，令 $D=4H(2H)^m$，有}
+\[
+ z_i\le Db\, z_{i-1}^{m}.
+\]
+\end{lemma}
+\begin{proof}
+\bi{Along each internal vertical seam in the array defining $z_i$ take the $w$ outer columns from each side, in units of $C_{i-2}$. This gives a strip of width $H$ through the full height $Hb$, with vertical crossing failure at most $2H z_{i-1}$. Different seams use disjoint strips since $b>H$. Count the two actual ends as successful marks. Unless $m$ consecutive vertical seams fail, successive successful marks have distance at most $m$, measured in $C_{i-1}$ columns.}
+{对定义 $z_i$ 的阵中每条内部竖接缝，从两侧各取最外 $w$ 列，单位为 $C_{i-2}$。由此得到宽 $H$、贯穿全高 $Hb$ 的条带，竖穿失败概率至多 $2H z_{i-1}$。因 $b>H$，不同接缝使用的条带互不相交。把两个真实端点也算作成功标记。若无连续 $m$ 条竖接缝失败，相邻成功标记相距至多 $m$ 个 $C_{i-1}$ 列。}
+
+\bi{For each possible pair at distance at most $m$, try the $m$ internal horizontal seams. Extend the test across both vertical strips to their outside edges, clipping at the actual ends. Its length is at most $mb+H\le Hb$. One horizontal success meets both vertical crossings, or reaches the true ends as required. For this fixed pair the $m$ horizontal tests have disjoint supports and hence simultaneous failure costs at most $(2H z_{i-1})^m$. The same bound holds for a fixed run of $m$ failed vertical seams. Take a union bound over at most $2b$ runs and $(2b+1)m$ pairs, without conditioning on the vertical successes.}
+{对距离至多为 $m$ 的每一可能标记对，试验 $m$ 条内部横接缝。横向试验覆盖两条竖带直至各自的外边，遇真实端点则截断。长度至多 $mb+H\le Hb$。一条横穿成功就与两条竖穿相交，或按需要到达真实端点。固定这对标记，$m$ 次水平试验使用互不相交的边集，故同时失败概率至多 $(2H z_{i-1})^m$。固定连续 $m$ 条竖接缝的失败概率也有同一上界。对至多 $2b$ 段连续接缝和 $(2b+1)m$ 对标记取并界，不以竖穿成功为条件。}
+\end{proof}
+
+\begin{lemma}\label{le:order}
+\bi{For $w\ge2$ there is an absolute $\rho\in(0,1)$ such that all three order parameters are positive if}
+{设 $w\ge2$。存在绝对常数 $\rho\in(0,1)$，使得以下条件保证三种序参量均为正，}
+\begin{equation}\label{eq:init}
+ z_1\le \rho (Db)^{-s_N},\qquad
+ s_N=\sum_{k=1}^{N-1}m^{-k}.
+\end{equation}
+\bi{For $N=1$ this suffices also when $w=1$, with $s_1=0$.}
+{当 $N=1$ 时，此判据也适用于 $w=1$，取 $s_1=0$。}
+\end{lemma}
+\begin{proof}
+\bi{The recursion gives $z_i\le \rho^{m^{i-1}}(Db)^{-s_{N-i+1}}$ through level $N$. For the periodic graph, on each vertex of the $C_N$ grid request a horizontal crossing of the seam strip centred there, of width $H$ and length $2b+H$ in $C_{N-1}$ units, and its vertical counterpart. Each costs at most $6z_N$ in failure. At adjacent good vertices the crossings join, since each long crossing traverses the entire intersection square at the next vertex. Bad vertices at mutual sup distance at least four use disjoint supports. Out of $j$ prescribed vertices at least $j/49$ can be so selected, giving joint bad probability at most $(12\rho)^{j/49}$. A finite nearest-neighbour good component at the origin has an enclosing circuit of bad sites with diagonal steps allowed. There are at most $Cj^2 8^j$ such simple circuits of length $j$, by choosing a starting site within distance $j$ and recording the steps. Choose $\rho$ small. With positive probability the origin lies on an infinite good path. Opening the finite edges of the initial junction and a route to any prescribed site costs a positive factor by positive association and finite energy. Periodicity gives uniformity.}
+{递推给出直至第 $N$ 层的 $z_i\le \rho^{m^{i-1}}(Db)^{-s_{N-i+1}}$。对周期图，在 $C_N$ 网格每个顶点，要求以此为中心、宽 $H$ 长 $2b+H$ 的水平接缝条带有横穿，竖直方向也作同一要求，单位均为 $C_{N-1}$。每项的失败概率至多 $6z_N$。相邻好顶点的穿越相连，因为每一长穿越都走过下一顶点的整个交叉方块。彼此最大范数距离至少四的坏顶点使用互不相交的边集。指定 $j$ 个顶点可选出至少 $j/49$ 个如此分离的点，故全坏概率至多 $(12\rho)^{j/49}$。若原点属于有限最近邻好分支，必有允许对角步的坏点圈围住它。选取距离至多 $j$ 的起点并记录步向，长为 $j$ 的此种简单圈至多 $Cj^2 8^j$ 个。取 $\rho$ 充分小，原点以正概率属于一条无穷好路径。由正关联与有限能量，打开起始交叉区及通往指定点的一条有限路径上的边只损失一个正因子。周期性给出一致性。}
+
+\bi{On $G_\infty$ follow the ancestors of any site. In a block $C_i$, $i\ge2$, select a seam between two adjacent child rows in the bottom $w$ rows, and one in the top $w$ rows. Select two vertical seams in the same way. Use the $H$ rows or columns of $C_{i-2}$ along each seam. Four crossings of length $b^2$ form a connected set and cost at most $8b z_{i-1}$ in failure. When the chosen child $C_{i-1}$ is in the bottom band, choose the bottom seam incident to its row. Extend one vertical strip of the child through the neighbouring child across that seam, at the same horizontal position. For $i\ge3$ this strip has width $H$ and length $2b^2$ in $C_{i-3}$ units. Its crossing meets a horizontal crossing of the child and the selected one of the parent. Its failure costs at most $4b z_{i-2}$. Rotate for a child on another side. These choices are compatible since either transverse strip in the child can be extended, and $w\ge2$ supplies a neighbour.}
+{在 $G_\infty$ 上沿任一点的祖先块向上走。在 $C_i$ 内，$i\ge2$，于底部 $w$ 个子块行中选一条相邻行之间的接缝，在顶部 $w$ 行中也选一条。竖向同样选两条接缝。在每条缝两侧合取 $H$ 行或列的 $C_{i-2}$。四条长度为 $b^2$ 的穿越组成连通集，总失败概率至多 $8b z_{i-1}$。若指定的子块 $C_{i-1}$ 在底带，就选与其所在行邻接的底部接缝。把该子块的一条竖带原位延长到跨过这条缝的相邻子块。对 $i\ge3$，以 $C_{i-3}$ 为单位，这条带宽 $H$、长 $2b^2$。其竖穿与子块的一条横穿和母块所选的横穿均相交，失败概率至多 $4b z_{i-2}$。子块在其他侧时旋转即可。因子块中两条横截方向的带均可延长，且 $w\ge2$ 保证有相邻子块，这些选择彼此相容。}
+
+\bi{Start at a sufficiently high level $j$, independent of the site. The sum of all indicated failure costs above it, including its own four crossings, is below $1/2$ by the doubly exponential decay. Opening every edge of the initial block has probability bounded below uniformly over its copies. Positive association therefore gives a uniform positive probability of an infinite connection.}
+{从足够高且与起点无关的层次 $j$ 开始。由双指数衰减，包括初始四条穿越在内，上述所有失败概率之和小于 $1/2$。初始块全部边开通的概率对各副本有一致正下界。由正关联，接到无穷远的概率也有一致正下界。}
+\end{proof}
+
+\bi{Finally suppose $H\tau\ge R_N+C\log H$. Since $D^{1/(m-1)}\le C' H$ and $R_N=(1+s_N)\log b$, the first terms of \eqref{eq:cold} and \eqref{eq:hot} for lengths up to $2b$ satisfy \eqref{eq:init} with a spare factor two for sufficiently large $C$. In \eqref{eq:hot}, $\log b\le3H\log H$, hence $b^{s_N}\le H^6$ for $H\ge4$. The end error is then absorbed as $H$ grows. Bounded $H$ and sufficiently large $b$ require only \eqref{eq:cold}. This proves \eqref{eq:main}. For $w=1$, $N=1$, the first-level arguments \eqref{eq:barrier}, \eqref{eq:cold} with $H=2$ and Lemmas~\ref{le:disorder}, \ref{le:order} yield $2\tau(K_1^\diamond)=\log b+O(1)$.}
+{最后设 $H\tau\ge R_N+C\log H$。因 $D^{1/(m-1)}\le C'H$ 且 $R_N=(1+s_N)\log b$，取 $C$ 足够大，长度至多 $2b$ 时，式 \eqref{eq:cold} 与式 \eqref{eq:hot} 的首项均不超过式 \eqref{eq:init} 右侧的一半。在式 \eqref{eq:hot} 的范围内，$\log b\le3H\log H$，故 $H\ge4$ 时 $b^{s_N}\le H^6$。于是 $H$ 增长时端点误差也可吸收。$H$ 有界而 $b$ 充分大只需用式 \eqref{eq:cold}。式 \eqref{eq:main} 得证。对 $w=1$、$N=1$，在第一层取 $H=2$，由式 \eqref{eq:barrier}、\eqref{eq:cold} 及引理 \ref{le:disorder}、\ref{le:order} 得 $2\tau(K_1^\diamond)=\log b+O(1)$。}
+\subsection{\bi{An explicit interval at finite scale ratio}{有限倍率下的显式区间}}
+\bi{For the nested graph one can also give bounds without unspecified constants. For $w\ge2$ and $Q\ge2^{2m+6}$,}
+{对于嵌套图，还可给出不含未定常数的估计。若 $w\ge2$ 且 $Q\ge2^{2m+6}$，则}
+\begin{equation}\label{eq:explicit}
+\begin{aligned}
+ \frac{\frac{m}{m-1}\log Q-\log16}{H}
+ &\le 2K_\infty^\diamond\\
+ &\le\log2+\max\left\{\log6,\ \log3+
+ \frac{\log(4b)+\log(Db)/(m-1)}H\right\}.
+\end{aligned}
+\end{equation}
+\bi{The upper bound holds for any $Q\ge1$. To see the lower bound, use independent edges of density $1-e^{-2K}$ to dominate the random-cluster measure. At the first level take the bonds from the left junction into the first column and the $Q-1$ sets between successive columns. Closing the horizontal bonds at a section cuts the passage, so \eqref{eq:lowerrec} holds with $a_0=e^{-2Kw}$ and $d_0=a_0^2$. Below the proposed bound $d_0\ge16Q^{-m/(m-1)}$, hence $Qa_0\ge1$. While $Qa_i\ge1$ and $Qd_i<1$,}
+{上界对任意 $Q\ge1$ 成立。为证下界，用开率 $1-e^{-2K}$ 的独立边支配随机簇模型。第一层取左端交叉区到首列的边集和相邻列之间的 $Q-1$ 个边集作为截面。关闭一个截面的横边即可切断通道，因此式 \eqref{eq:lowerrec} 就可取 $a_0=e^{-2Kw}$、$d_0=a_0^2$。低于所给下界时 $d_0\ge16Q^{-m/(m-1)}$，故 $Qa_0\ge1$。只要 $Qa_i\ge1$ 且 $Qd_i<1$，就有}
+\[
+ d_{i+1}\ge2^{-m-2}(Qd_i)^m\ge2d_i,\qquad
+ Qa_{i+1}\ge2^{-w-1}\sqrt Q\ge1
+\]
+\bi{by induction. After reaching $Qd_i\ge1$ use the next step as in Section~3.2. For the other side, the random-cluster measure dominates independent edges of density $\tanh K=1-e^{-\lambda}$, with $\lambda\ge2K-\log2$. For $\lambda\ge\log6$ a dual path starting with a prescribed top leaf has at most three choices per subsequent step, so $z_1\le4b(3e^{-\lambda})^H$. On the nested graph the proof of Lemma~\ref{le:order} needs only $z_1<(Db)^{-1/(m-1)}$, since any fixed ratio below one gives a summable tail. This proves \eqref{eq:explicit}.}
+{这里用了归纳法。达到 $Qd_i\ge1$ 后，如第 3.2 节取下一步即可。反向，随机簇模型支配开率为 $\tanh K=1-e^{-\lambda}$ 的独立边，且 $\lambda\ge2K-\log2$。当 $\lambda\ge\log6$ 时，从给定顶叶出发的对偶路每一续步至多有三种选择，故 $z_1\le4b(3e^{-\lambda})^H$。在嵌套图上，引理 \ref{le:order} 的证明只需 $z_1<(Db)^{-1/(m-1)}$，因为任意严格小于一的固定比值都给出可和尾项。式 \eqref{eq:explicit} 得证。}

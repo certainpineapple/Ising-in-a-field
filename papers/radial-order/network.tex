@@ -1,0 +1,86 @@
+\section{\bi{Connectivity estimates for finite graphs}{有限图连通估计}}
+\subsection{\bi{From two vertices to a large component}{从两点到大簇}}
+\bi{On a finite independent bond network let $c(U)$ denote the sum of intensities across a nontrivial cut, and $s(U)=\min(|U|,N-|U|)$. If a positive nondecreasing $P$ satisfies}
+{在有限独立边网络上，记非平凡割的总强度为 $c(U)$，记 $s(U)=\min(|U|,N-|U|)$。若正值非减函数 $P$ 满足}
+\begin{equation}\label{eq:hst}
+ c(U)\ge P(s(U)),\qquad
+ \sum_{j\ge0,\ 2^j\le N/2}\frac1{P(2^j)}\le10^{-4},
+\end{equation}
+\bi{then the probability that two specified vertices are disconnected is at most $e^{-3\chi/4}$, where $\chi$ is their minimum cut intensity. This follows from Hartarsky, Severo and Teixeira \cite[Theorem~1.1(i), (1)--(3)]{HST}, since their error is bounded by $25\sqrt{10^{-4}}$. The same $P$ works upon contracting disjoint groups of vertices. A quotient cut lifts without changing intensity and neither side loses vertices upon lifting. Loops are discarded and parallel intensities added.}
+{则任意两指定点断开概率至多为 $e^{-3\chi/4}$，其中 $\chi$ 为两点间最小割强度。这由 Hartarsky、Severo 和 Teixeira \cite[定理 1.1(i)，式 (1)--(3)]{HST} 给出，因其误差至多为 $25\sqrt{10^{-4}}$。将若干组互不相交的点分别缩点后仍可用同一 $P$。商图割还原后强度不变，两侧点数都不会减少。自环去除，平行边强度相加。}
+
+\bi{We adapt the endpoint sampling argument of \cite[Supplement IV.B--C]{Wang} to the ordering of a spanning tree.}
+{我们将文献 \cite[补充材料 IV.B--C]{Wang} 的端点抽样方法改写到生成树的排序上。}
+
+\begin{lemma}\label{le:terminal}
+\bi{Suppose \eqref{eq:hst} holds, there is a spanning tree whose edges have intensity at least $b>0$, and $c(U)\ge Ls(U)/N$. For $0<\delta\le1/8$, put $k=\defn{\delta L/(8b)}$. If}
+{假设式 \eqref{eq:hst} 成立，存在各边强度至少为 $b>0$ 的生成树，且 $c(U)\ge Ls(U)/N$。取 $0<\delta\le1/8$，置 $k=\defn{\delta L/(8b)}$。若}
+\[
+ \delta N\ge16k,\qquad \min(b,\delta L)\ge10^5\log(2e/\delta),
+\]
+\bi{the probability of having no component of size at least $(1-\delta)N$ is at most $e^{-\delta L/32}$.}
+{则不存在大小至少为 $(1-\delta)N$ 的开簇的概率至多为 $e^{-\delta L/32}$。}
+\end{lemma}
+\begin{proof}
+\bi{Order vertices by first visit on a depth-first traversal of the tree. If a cut crosses fewer than $k$ tree edges, the sequence changes sides fewer than $2k$ times. The traversal uses each edge twice, and deleting entries cannot increase the number of changes.}
+{按生成树深度优先遍历中的首次出现给顶点排序。若一割穿过少于 $k$ 条树边，则序列中换边次数少于 $2k$。因为往返遍历各树边两次，删去重复项不会增加换边次数。}
+
+\bi{Independently sample two batches of $8k$ uniform vertices with replacement, independently of edges. Call them admissible if disjoint and if every cut separating them crosses at least $k$ tree edges or has both sides of size at least $\delta N/4$. For fixed admissible samples, contract each batch to a vertex. The minimum cut between the two vertices is at least $\min(bk,\delta L/4)\ge\delta L/8$. Thus the probability of disconnection is at most $e^{-3\delta L/32}$.}
+{独立于边配置，均匀有放回独立抽取两批各 $8k$ 个点。称样本合格，若两批不交，且每个将两批分居两侧的割都至少穿过 $k$ 条树边或在两侧各有至少 $\delta N/4$ 个点。固定合格样本后，把每批缩为一个点。两点间最小割至少为 $\min(bk,\delta L/4)\ge\delta L/8$。因此断开概率至多为 $e^{-3\delta L/32}$。}
+
+\bi{Now fix the edges. If no large component exists, choose a union $U$ of open components with both sides of size at least $\delta N$. Take one component in the required range if possible, otherwise accumulate smaller components until first reaching $\delta N$. Split each of the two subsequences on $U$ and $U^c$ into $8k$ consecutive groups of nearly equal sizes differing by at most one. Each group contains at least $1/(16k)$ of its side. The probability that a batch hits every group on its assigned side once is at least}
+{反过来固定边配置。若大簇不存在，选出开簇的并 $U$，使两侧各有至少 $\delta N$ 个点。若存在大小合适的单簇就取它，否则累加小簇直到首次达到 $\delta N$。按上述次序在 $U$ 和 $U^c$ 两侧各自的子序列中，各分成 $8k$ 个大小相差至多一的连续组。每组至少占本侧的 $1/(16k)$。每批在指定侧每组各落一点的概率至少为}
+\[
+ (8k)!\left(\frac{\delta}{16k}\right)^{8k}\ge\left(\frac{\delta}{2e}\right)^{8k}.
+\]
+\bi{On simultaneous success consider a separating cut crossing fewer than $k$ tree edges. At most $2k$ groups per subsequence are mixed. At least $6k$ groups per side lie entirely with their assigned samples, so each side of the cut contains at least $\delta N/4$ vertices. The samples are admissible and still disconnected after contraction since $U$ is a union of components. Estimating the same joint event in the two orders gives the bound}
+{两批同时成功时，考察分开两批而穿过少于 $k$ 条树边的割。每个子序列至多有 $2k$ 个组含两色，各侧至少 $6k$ 组全在本批样本一侧，故割的两侧各有至少 $\delta N/4$ 个点。样本合格，且因 $U$ 为开簇的并，缩点后两批仍然断开。依两种顺序估计同一联合事件，大簇失败率至多为}
+\[
+ \exp\{-3\delta L/32+16k\log(2e/\delta)\}\le e^{-\delta L/32},
+\]
+\bi{using $k\le1+\delta L/(8b)$ and the hypotheses.}
+{最后一步用了 $k\le1+\delta L/(8b)$ 和假设。}
+\end{proof}
+
+\subsection{\bi{Costs for a round}{每轮的割强度}}
+\bi{On $\Gamma_u(\Omega)$ give each adjacency intensity $b$. For a round $u$ to $t$ add the intensities in \eqref{eq:macro} for $u<i\le t$ times a common factor $\lambda>0$, unrelated to Section~\ref{sec:cost}. By \eqref{eq:macro} with $\delta=s(U)/N$ and \eqref{eq:round}, we can use $L=c_1\lambda a_* Z_t$ in Lemma~\ref{le:terminal}, with absolute $c_1>0$. By \eqref{eq:profile} take}
+{在 $\Gamma_u(\Omega)$ 上给每对相邻点强度 $b$。从 $u$ 到 $t$ 的一轮再加上各步 $u<i\le t$ 的式 \eqref{eq:macro} 中强度，统一乘以系数 $\lambda>0$，此系数与第 \ref{sec:cost} 节无关。在式 \eqref{eq:macro} 取 $\delta=s(U)/N$，结合式 \eqref{eq:round}，在引理 \ref{le:terminal} 中可用 $L=c_1\lambda a_* Z_t$，其中 $c_1>0$ 是绝对常数。由式 \eqref{eq:profile} 可取}
+\[
+ P(s)=c b\max_{u\le i\le t}\frac{\tau_i}{\tau_u}\min(1,s n_u/n_i).
+\]
+\bi{Group the terms in \eqref{eq:hst} according to the largest $i$ with $n_i/n_u\le 2^j$. Each group has bounded size since successive volume ratios are at most eight and $N\le8 n_t/n_u$. Hence}
+{按满足 $n_i/n_u\le 2^j$ 的最大 $i$ 对式 \eqref{eq:hst} 中各项分组。因相邻步体积比至多为八且 $N\le8 n_t/n_u$，每组项数有界。因此}
+\begin{equation}\label{eq:budget}
+ \sum_{2^j\le N/2}\frac1{P(2^j)}
+ \le\frac Cb\sum_{i=u}^t \tau_u/\tau_i
+ \le\frac{C(1+H Z_u)}b .
+\end{equation}
+\bi{The first inequality applies also to arbitrary $u,t$ with only the adjacency bonds.}
+{其中第一式对任意 $u,t$ 且只用相邻边时仍成立。}
+
+\subsection{\bi{Dependence and deletion of vertices}{依赖与删点}}
+\bi{We give the finite comparisons needed below. For product domination in greater generality see \cite{LSS,Temmel}. The deletion estimate follows \cite[Supplement V, (S20)]{Wang}.}
+{下面给出所需的有限图比较。更一般的乘积测度支配见文献 \cite{LSS,Temmel}。删点估计沿用文献 \cite[补充材料 V，式 (S20)]{Wang}。}
+
+\begin{lemma}\label{le:dom}
+\bi{Suppose each good event has failure probability at most $p$ and is jointly independent of the family outside its closed neighborhood in a graph of maximum degree $d$. For small enough $p$, the good set dominates independent retention of probability $1-3p^{1/(d+1)}$.}
+{假设每个好事件的失败率至多为 $p$，并与最大度为 $d$ 的图上自身闭邻域以外的其余事件联合独立。则对充分小的 $p$，好点集随机支配保留率 $1-3p^{1/(d+1)}$ 的独立点集。}
+\end{lemma}
+\begin{proof}
+\bi{Delete each vertex independently with probability $\eta=p^{1/(d+1)}$. We show that after deletion the conditional failure probability given any statuses at other vertices is at most $3\eta$. Induct on the number of statuses. Given only nonneighbors, the original failure probability remains at most $p$. If neighbors are also specified, first condition only on nonneighbors. The neighbors required to remain good do so jointly with probability at least $1-3d\eta$ by induction on shorter histories. Force independent deletions at the neighbors required to fail, costing a further factor at least $\eta^d$. Thus the probability of all specified neighbor statuses is at least $(1-3d\eta)\eta^d$. Dividing $p$ by this and adding $\eta$ gives at most $3\eta$. Sequential uniform coupling proves the claim.}
+{以概率 $\eta=p^{1/(d+1)}$ 独立加删各点。对给定的其他点删后状态数作归纳，证明本点删后条件坏率至多 $3\eta$。若只给定非邻居，原坏率仍至多 $p$。若还指定邻居，先只给定非邻居状态。对必须保留的邻居用较短历史的归纳假设，全部保留概率至少为 $1-3d\eta$。令要求失败的邻居各自的独立硬币执行删除，再付出至少 $\eta^d$ 的因子。故给定的邻居状态联合概率至少为 $(1-3d\eta)\eta^d$。以此除入 $p$，再加本点的 $\eta$，至多得 $3\eta$。逐点用独立均匀变量耦合即可。}
+\end{proof}
+
+\begin{lemma}\label{le:thin}
+\bi{Let vertices be independently bad with probabilities at most $e^{-Y}$. Independent candidate edges of intensities $\ell_e$, independent of the vertices, have total intensity incident to each vertex at most $Y/4$. Delete edges touching bad vertices. For large $Y$ the remaining edges dominate independent bonds of intensities $\ell_e/2$.}
+{各点独立为坏，坏率至多 $e^{-Y}$。另取与点独立的候选独立边，强度为 $\ell_e$，每点关联总强度至多为 $Y/4$。删去触及坏点的边。充分大 $Y$ 时，余边随机支配强度 $\ell_e/2$ 的独立边。}
+\end{lemma}
+\begin{proof}
+\bi{Expose the resulting edges successively. A vertex touching a known open edge must be good. Otherwise fix all other vertices. Observations on nonincident edges have the same likelihood for either status of this vertex. All observed incident edges are closed, with likelihood given a good vertex at least $e^{-Y/4}$ times that given a bad one. Integrating over other vertices bounds the posterior bad probability by $2e^{-3Y/4}$. The next edge thus opens with probability at least}
+{逐条观察删点后的边。触及已见开边的点必好。否则先固定其余各点，已见非关联边在本点好坏两种状态下的似然相同。所有已见关联边均关闭，若本点好，其似然至少为本点坏时的 $e^{-Y/4}$ 倍。对其他点积分后，条件坏率至多为 $2e^{-3Y/4}$。所以下一条边的开率至少为}
+\[
+ (1-4e^{-3Y/4})(1-e^{-\ell_e})\ge1-e^{-\ell_e/2},
+\]
+\bi{using $\ell_e\le Y/4$ and factoring $1-e^{-\ell_e}$. Couple successively.}
+{这里用到 $\ell_e\le Y/4$ 并对 $1-e^{-\ell_e}$ 分解因式。逐边耦合即得。}
+\end{proof}

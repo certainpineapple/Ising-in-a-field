@@ -1,0 +1,66 @@
+\section{\bi{Placing the modifications}{如何选择改动的位置}}\label{sec:tune}
+\subsection{\bi{Weights at a given temperature}{指定温度下的权重}}
+\bi{Fix $K_*>\KL$, write $\lambda_*=\lambda(K_*)$, $\delta=\lambda(K)-\lambda_*$ and $J_m=\{k:m_k=m\}$ with $T_m=|J_m|$. Inverting $D_0^s k/\log(k+1)=m^s$ gives $k\sim s m^s\log m/D_0^s$. Differentiating the inverse and accounting for the two integer endpoints gives}
+{固定 $K_*>\KL$，写 $\lambda_*=\lambda(K_*)$、$\delta=\lambda(K)-\lambda_*$ 以及 $J_m=\{k:m_k=m\}$、$T_m=|J_m|$。反解 $D_0^s k/\log(k+1)=m^s$ 得 $k\sim s m^s\log m/D_0^s$。对逆函数求导并计入整数端点，得到}
+\[
+ T_m\sim s^2m^{s-1}\log m/D_0^s.
+\]
+\bi{For positive $\wt_m$ with $\log\wt_m=o(m^s)$ and $\log(\wt_{m+1}/\wt_m)=o(m^{s-1})$, put}
+{给定正数 $\wt_m$，满足 $\log\wt_m=o(m^s)$ 且 $\log(\wt_{m+1}/\wt_m)=o(m^{s-1})$，置}
+\[
+ H_m=\left\lfloor\frac{\log(T_m h_m V_m)-\log\wt_m}{\lambda_*}\right\rfloor,\quad
+ H_m\sim\frac a{\lambda_*}m^s,\qquad
+ H_{m+1}-H_m\sim \frac{\log 2}{\lambda_*}m^{s-1}.
+\]
+\bi{For the difference use $\log(V_{m+1}/V_m)=(\log2)m^{s-1}+O(1)$ and $\log(h_{m+1}/h_m)=O(1)$. Starting at a sufficiently large $m_0$, change the central segment only in the last $H_{m+1}-H_m$ groups in $J_m$. At least half the groups remain unchanged there. Thus the minimum count on $J_m$ is $H_m-H_{m_0}$ and is attained by at least half. All these choices have $F_I(k)\sim(A_0/\lambda_*)k/\log k$. Comparing contributions to \eqref{eq:chi} on this half and on the full set gives, uniformly near $K_*$,}
+{差分式使用 $\log(V_{m+1}/V_m)=(\log2)m^{s-1}+O(1)$ 和 $\log(h_{m+1}/h_m)=O(1)$。从充分大的 $m_0$ 开始，在 $J_m$ 中只对最后 $H_{m+1}-H_m$ 个组改动中央段，至少前一半组维持原状。故 $J_m$ 内累计改动数的最小值为 $H_m-H_{m_0}$，至少一半组取到。各选择都有 $F_I(k)\sim(A_0/\lambda_*)k/\log k$。用这一半和全部组分别控制式 \eqref{eq:chi} 的贡献，在 $K_*$ 附近一致地有}
+\begin{equation}\label{eq:series}
+ \chi_v(K)\asymp 1+\sum_{m\ge m_0}\wt_m e^{-\delta H_m}.
+\end{equation}
+\bi{The floor changes the weight by a factor in $[1,e^{\lambda_*})$. In particular $\Kx=K_*$ and convergence at equality is precisely summability of $\wt_m$. Taking $m^{-2}$, $m^{-1}$ and $m^{s\eta-1}$ gives respectively the three rows of Theorem~\ref{th:tune} for $\chi_v$, by comparison with integrals and $\delta\sim-\lambda'(K_*)\Delta$. Convergence from the left to the value at equality follows by monotonicity and continuity of each finite-volume susceptibility.}
+{取整改变权重的因子在 $[1,e^{\lambda_*})$ 内。特别地 $\Kx=K_*$，等号处收敛等价于 $\wt_m$ 可和。分别取 $m^{-2}$、$m^{-1}$ 和 $m^{s\eta-1}$，通过积分比较和 $\delta\sim-\lambda'(K_*)\Delta$，就得到定理 \ref{th:tune} 中 $\chi_v$ 的三种行为。由单调性和有限体积磁化率的连续性，从左逼近时收敛到等号处的值。}
+
+\subsection{\bi{Field and distance}{外场与距离}}
+\bi{By GHS \cite{GHS,Leb} the free finite-volume magnetization is concave for $h>0$. The difference between positive and free boundary magnetizations is largest at zero nonnegative field, by integrating the nonpositive mixed third derivatives of $\log Z$ along the added boundary fields. Therefore}
+{由 GHS 不等式 \cite{GHS,Leb}，在 $h>0$ 时有限自由体积的磁化为凹函数。正边界与自由边界磁化之差在非负场中以零场处最大，这是沿增加的边界场对 $\log Z$ 的非正混合三阶导数积分得到的。因此}
+\[
+ \lim_{h\downarrow0}\frac{\mm(h)}h
+ =\sup_{h>0}\sup_{F\ni v}\frac{m_{v,F}(h)}h
+ =\sup_{F\ni v}m'_{v,F}(0)=\chi_v ,
+\]
+\bi{including infinite values, by the finite fluctuation formula and monotone convergence. At $K_*$ let $\chi_{v,k}$ be the free susceptibility in $\fp_k$. For $h>0$,}
+{由有限体积涨落公式和单调收敛，此式允许取无穷值。在 $K_*$ 处令 $\chi_{v,k}$ 为 $\fp_k$ 的自由磁化率。对 $h>0$，}
+\begin{equation}\label{eq:field}
+ \frac{h\chi_{v,k}}{\cosh(hN_k)}
+     \le\mm(h)\le h\chi_{v,k}+C e^{-\lambda_* F_I(k)} .
+\end{equation}
+\bi{For the lower bound take the finite free response, expand $\av{\sigma_v\sinh(hS)}_0$ for total spin $S$ and keep the linear term by GKS. For the upper bound apply concavity and \eqref{eq:plus}. Take $X=\log(1/h)$ and cut after the last group in $J_{\lfloor c_\pm X^{1/s}\rfloor}$, where $0<c_-<a^{-1/s}<c_+$. At the smaller cutoff $hN_k\to0$, and at the larger $e^{-\lambda_*F_I(k)}/h\to0$. Hence}
+{下界用有限自由响应，把总自旋记为 $S$，展开 $\av{\sigma_v\sinh(hS)}_0$，由 GKS 只留线性项。上界用凹性和式 \eqref{eq:plus}。取 $X=\log(1/h)$，在 $J_{\lfloor c_\pm X^{1/s}\rfloor}$ 的末组之后截断，其中 $0<c_-<a^{-1/s}<c_+$。较小截断处 $hN_k\to0$，较大截断处 $e^{-\lambda_*F_I(k)}/h\to0$。故}
+\[
+ c\left(1+\sum_{m_0\le m\le c_- X^{1/s}}\wt_m\right)
+ \le \frac{\mm(h)}h
+ \le C\left(1+\sum_{m_0\le m\le c_+ X^{1/s}}\wt_m\right).
+\]
+\bi{With $X=\log R$ the same bounds hold for $\XI_v(R)$. The shorter prefix is contained in the ball by its total volume. Any later site beyond the longer prefix is separated by at least one whole segment wider than $R$. This gives the last column of Theorem~\ref{th:tune}. On the regular sites the correlation at $K_*$ is $d(v,u)^{-1+o(1)}$ in all three rows, since the distance lies between $L_{m_{k-1}}$ and $N_k$ for large $k$.}
+{将 $X$ 换成 $\log R$，同样的上下界适用于 $\XI_v(R)$。较短前缀由总体积知包含在球内。越过较长前缀的任一点至少隔着一个宽于 $R$ 的完整段。这就给出定理 \ref{th:tune} 的最后一列。对常规点，三种情形在 $K_*$ 的关联均为 $d(v,u)^{-1+o(1)}$，因为大 $k$ 时距离介于 $L_{m_{k-1}}$ 和 $N_k$ 之间。}
+
+\bi{A faster family is $\wt_m=\exp(Bm^\xi)$, $B>0$, $0<\xi<s$. In this case}
+{另一个增长更快的族为 $\wt_m=\exp(Bm^\xi)$，其中 $B>0$、$0<\xi<s$。此时}
+\begin{align}
+ \lim_{K\uparrow K_*}\delta^{\xi/(s-\xi)}\log\chi_v(K)
+   &=\max_{x\ge0}\{Bx^\xi-(a/\lambda_*)x^s\},\label{eq:fast}\\
+ \lim_{R\to\infty}\frac{\log\XI_v(R)}{(\log R)^{\xi/s}}
+    &=\lim_{R\to\infty}\frac{\log(R\mm(1/R))}{(\log R)^{\xi/s}}=Ba^{-\xi/s}.\nonumber
+\end{align}
+\bi{For \eqref{eq:fast} put $d=\delta^{-1/(s-\xi)}$. In \eqref{eq:series} use the nearest integer to $d$ times the maximizer for a lower bound. For the upper bound decrease $a/\lambda_*$ by $2\eps$ in the maximum and retain a factor $\exp(-\eps\delta m^s)$ for summation, using $H_m\sim(a/\lambda_*)m^s$. Its sum costs $O_\eps(\log(1/\delta))$ on the log scale. Let $\eps\downarrow0$. For the second line use the two partial sums above, whose logarithms up to $m=M$ equal $BM^\xi+O(\log M)$, then send $c_\pm$ to $a^{-1/s}$.}
+{对式 \eqref{eq:fast} 置 $d=\delta^{-1/(s-\xi)}$。在式 \eqref{eq:series} 中取最接近极大点乘 $d$ 的整数得下界。上界借助 $H_m\sim(a/\lambda_*)m^s$，在最大值中将 $a/\lambda_*$ 减小 $2\eps$，另留 $\exp(-\eps\delta m^s)$ 求和。其和在对数尺度上只增加 $O_\eps(\log(1/\delta))$。令 $\eps\downarrow0$。第二行用上述两个部分和，截至 $m=M$ 的部分和对数为 $BM^\xi+O(\log M)$，再令 $c_\pm$ 趋于 $a^{-1/s}$。}
+
+\subsection{\bi{Other decay rates}{其他衰减速度}}
+\bi{For $\gamma\ge0$ one may take $I=\{\lceil l(\log(l+2))^\gamma\rceil:l\ge l_0\}$. Then $F_I(k)\sim k/(\log k)^\gamma$, so for regular sites at fixed $K>\KL$,}
+{对 $\gamma\ge0$ 可取 $I=\{\lceil l(\log(l+2))^\gamma\rceil:l\ge l_0\}$。于是 $F_I(k)\sim k/(\log k)^\gamma$，故固定 $K>\KL$ 时，对常规点有}
+\[
+ -\log C(v,u)\sim \frac{\lambda(K)}{A_0}\log R\,(\log\log R)^{1-\gamma},
+ \qquad R=d(v,u)\to\infty .
+\]
+\bi{In particular $\chi_v$ is infinite for $\gamma>1$ and finite for $\gamma<1$. In the latter case $\mm$ is smooth. Indeed successive free prefix differences have real-axis norm at most $C e^{-\lambda F_I(k)}$ by GHS and \eqref{eq:plus}. The derivative bound \eqref{eq:strip} below is summable at every fixed order in this case.}
+{特别地，$\gamma>1$ 时 $\chi_v$ 无穷，$\gamma<1$ 时有限。在后一情况下 $\mm$ 光滑。事实上由 GHS 和式 \eqref{eq:plus}，相继自由前缀差的实轴范数至多为 $C e^{-\lambda F_I(k)}$。此时下文的导数界 \eqref{eq:strip} 在任一固定阶上都可和。}

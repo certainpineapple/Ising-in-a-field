@@ -1,0 +1,55 @@
+\section{\bi{Single rows and variable scales}{单排外框与变倍率}}
+\bi{Return to $w=1$ and $b_i\ge4$. The qualitative summability criterion and the contour argument below come from \cite{Frames}. A higher-dimensional version of the criterion is in \cite{Profiles}. We include the estimates needed to locate the temperature and the scale at which boundary influence disappears.}
+{以下取 $w=1$、$b_i\ge4$。定性的可和性判据及下述围道论证来自 \cite{Frames}，高维判据见 \cite{Profiles}。为定位温度以及边界影响消失的尺度，这里写出所需估计。}
+
+\begin{theorem}\label{th:one}
+\bi{Let $S_n=\sum_{i=1}^n2^{1-i}\log b_i$, $S=\lim_n S_n$ and $c_0=-\log(1-e^{-1})$. On the nested graph, for every choice of $\diamond$,}
+{令 $S_n=\sum_{i=1}^n2^{1-i}\log b_i$，$S=\lim_n S_n$，$c_0=-\log(1-e^{-1})$。在嵌套图上，对每一种 $\diamond$ 均有}
+\begin{equation}\label{eq:one}
+ S-2(\log2+c_0)\le 2K_\infty^\diamond\le S+\log4.
+\end{equation}
+\bi{Strictly below the lower bound on $2K$, including every finite $K$ when $S=\infty$, the conclusion of Lemma~\ref{le:disorder} holds.}
+{当 $2K$ 严格低于左界时，引理 \ref{le:disorder} 的结论成立。这包括 $S=\infty$ 时的所有有限 $K$。}
+\end{theorem}
+\begin{proof}
+\bi{Use independent edges of density $1-e^{-\lambda}$ with $\lambda=2K$ to dominate the random-cluster measure. Write $A_i,B_i$ for horizontal failure probabilities in one copy of $C_i$ and in two vertically adjoining copies. Let $Q_i=b_i-2$, $F_i(x)=1-(1-x)^{Q_i}$. As in \eqref{eq:lowerrec},}
+{取开率为 $1-e^{-\lambda}$ 的独立边，其中 $\lambda=2K$，以支配随机簇模型。记 $A_i,B_i$ 为一个 $C_i$ 和上下相邻的两个 $C_i$ 中的水平穿越失败概率。令 $Q_i=b_i-2$，$F_i(x)=1-(1-x)^{Q_i}$。与式 \eqref{eq:lowerrec} 一样，}
+\begin{equation}\label{eq:double}
+ A_i\ge F_i(A_{i-1})^2,\qquad B_i\ge F_i(A_{i-1})^2 F_i(B_{i-1}) .
+\end{equation}
+\bi{Use $A_0=e^{-\lambda}$ and $B_0=e^{-2\lambda}$ for the first step only, closing one or two horizontal bonds at a time at $Q_1$ disjoint cross sections. Take the entrance from the left junction and the $Q_1-1$ sections between consecutive columns. The double passage includes its entire seam. If $Q_i A_{i-1}<1$ up to step $r$, then $F_i(A_{i-1})\ge e^{-c_0}Q_i A_{i-1}$ and}
+{第一步用 $A_0=e^{-\lambda}$、$B_0=e^{-2\lambda}$，在 $Q_1$ 个互不相交的截面各关一条或两条横边。截面取左端交叉区到首列的边集和相邻列之间的 $Q_1-1$ 个边集。双排通道包含整条接缝。若直至第 $r$ 步均有 $Q_iA_{i-1}<1$，则 $F_i(A_{i-1})\ge e^{-c_0}Q_iA_{i-1}$，并有}
+\[
+ 0\le -2^{-r}\log A_r\le
+ \lambda-\sum_{i=1}^r 2^{1-i}(\log Q_i-c_0)
+ \le\lambda-S_r+2(\log2+c_0).
+\]
+\bi{Thus when $S_r>\lambda+2(\log2+c_0)$, some step by $r$ has $Q_iA_{i-1}\ge1$, hence $A_i\ge a_*=(1-e^{-1})^2>(3-\sqrt5)/2$. The map $x\mapsto(2x-x^2)^2$ strictly increases $x$ between this last fixed point and one. Since $Q_i\ge2$, $A_i\to1$, and the deficits are summable by $1-A_{i+1}\le2(1-A_i)^2$. The tail product of the first factors $F_i(A_{i-1})^2$ in the second inequality of \eqref{eq:double} is positive. Since $F_i(x)\ge x$, $\ell=\liminf B_i>0$. Also $\ell\ge2\ell-\ell^2$, so $B_i\to1$. Every passage must cross its first column. This proves disorder.}
+{故当 $S_r>\lambda+2(\log2+c_0)$ 时，最迟在第 $r$ 步有一次 $Q_iA_{i-1}\ge1$，从而 $A_i\ge a_*=(1-e^{-1})^2>(3-\sqrt5)/2$。映射 $x\mapsto(2x-x^2)^2$ 在末一不动点与一之间严格增大输入值。因 $Q_i\ge2$，有 $A_i\to1$，且由 $1-A_{i+1}\le2(1-A_i)^2$ 知亏量可和。式 \eqref{eq:double} 第二式中首因子 $F_i(A_{i-1})^2$ 的尾乘积为正。因 $F_i(x)\ge x$，故 $\ell=\liminf B_i>0$。又 $\ell\ge2\ell-\ell^2$，所以 $B_i\to1$。每条通道必须穿越第一列，故得无序。}
+
+\bi{For the other direction, pin the outermost sites of $C_n$ positive. In the planar dual contract each square hole, including its corner grid points, to one vertex. Keep parallel edges. With constant outer spins the dual edges of disagreements form an even graph avoiding the exterior face. They split into simple circuits, including possible circuits of two edges. A minus site lies inside one of them, by parity along a path to the pinned boundary. A connected minus set lies inside the same circuit.}
+{反向证明中，把 $C_n$ 最外圈自旋钉正。在平面对偶中，将每个方孔连同其角部网格点收缩成一个顶点，保留平行边。外圈自旋相同时，异号键的对偶边构成避开外面的偶图，可分解为简单回路，允许两边成环。沿通往钉扎边界的路径看奇偶性可知，负自旋必在某条回路之内。与它相连的整个负自旋集也在同一回路之内。}
+
+\bi{On a circuit of length $k$ let $N_i$ count holes of levels at least $i$. Any two of them are separated in some coordinate by a full aligned band of width $L_{i-1}$ as each has a ring of subblocks. In that band the $2^{i-1}$ lines with the lowest $i-1$ mixed-radix digits all at endpoints miss all smaller holes. Between consecutive large holes the dual must cross each such line by an ordinary edge. Hence $N_i2^{i-1}\le k$ if $N_i\ge2$. Remove one highest hole from the count. All remaining levels are at most $j=1+\lfloor\log_2 k\rfloor$, and the sum of $\log L_{\mathrm{level}}$ over them is at most $k S_n$, by summing $\log b_i$ with these multiplicities. Realize each visit by a chord in the hole. The span of the chord in the highest hole is bounded by the span of the rest of the circuit. Thus both coordinate spans are at most}
+{设回路长为 $k$，其中等级至少为 $i$ 的孔有 $N_i$ 个。任意两个此类孔在某坐标方向至少相隔一条宽为 $L_{i-1}$ 的对齐带，因为各孔外都有一圈子块。在该带内，最低 $i-1$ 位混合进制数字均取端点的 $2^{i-1}$ 条格心线避开所有更小的孔。相继两个大孔之间的对偶路必须以普通边逐一跨过这些线。故当 $N_i\ge2$ 时，$N_i2^{i-1}\le k$。从计数中去掉一个最高孔。其余孔等级至多 $j=1+\lfloor\log_2 k\rfloor$，按上述重数累加 $\log b_i$ 得其余孔的 $\log L_{\text{等级}}$ 之和至多 $k S_n$。在孔内用弦连接进出口。最高孔中弦的跨度受回路其余部分控制。故两个坐标跨度均至多为}
+\begin{equation}\label{eq:diam}
+ D_k=2k(1+L_{1+\lfloor\log_2 k\rfloor}).
+\end{equation}
+
+\bi{Start with a fixed directed edge leaving a highest hole, or any edge if no hole is visited. At each subsequent step choose uniformly among incident edges. Ordinary degrees are at most four and a level $i$ hole has degree at most $4L_i$. Each prescribed circuit has probability at least $(4e^{S_n})^{-k}$. The number enclosing one site is therefore at most}
+{从最高孔的一条指定有向出边开始，无孔时任取首边，此后每步在关联边中等概率选择。普通点度数至多四，第 $i$ 级孔度数至多 $4L_i$。每条指定回路的概率至少为 $(4e^{S_n})^{-k}$。由首边位置的限制，围住一点的回路数至多为}
+\begin{equation}\label{eq:contours}
+ C(D_k+2)^2(4e^{S_n})^k .
+\end{equation}
+\bi{For $S<\infty$, $2^{-j}\log L_j\to0$ by summability, so $\log D_k=o(k)$. If $2K>S+\log4$, the tail from $k_0$ of \eqref{eq:contours} times $e^{-2Kk}$ is below $1/2$ for sufficiently large $k_0$, uniformly in $n$. Choose $l$ with $L_l-1>\max_{k<k_0}D_k$. If a copy $B$ of $C_l$ is entirely minus, an enclosing circuit has length at least $k_0$. Flipping the interior of each specified circuit injects the corresponding event into the event $B+$ with weight ratio $e^{-2Kk}$. Thus $\Prb^+(B-)\le\Prb^+(B+)/2$. Monotone coupling of plus and minus states and spin inversion give}
+{若 $S<\infty$，由可和性有 $2^{-j}\log L_j\to0$，故 $\log D_k=o(k)$。当 $2K>S+\log4$ 时，取 $k_0$ 足够大，式 \eqref{eq:contours} 乘 $e^{-2Kk}$ 后从 $k_0$ 开始的尾和对 $n$ 一致地小于 $1/2$。取 $l$ 使 $L_l-1>\max_{k<k_0}D_k$。若一个 $C_l$ 副本 $B$ 全负，围住它的回路长至少 $k_0$。对每条指定回路翻转内部，将相应事件单射到 $B+$ 事件，权重比为 $e^{-2Kk}$。故 $\Prb^+(B-)\le\Prb^+(B+)/2$。正负边界的单调耦合与自旋反演给出}
+\[
+ \sum_{v\in B}m_v^+\ \ge\ \Prb^+(B+)-\Prb^+(B-)
+ \ \ge\ 2^{-V_l-1}
+\]
+\bi{in the limit, using positive association for the last inequality. $m_v^+\ge(\tanh K)^{d(u,v)}m_u^+$ by ferromagnetic comparison along a shortest path. The fixed finite copies cover all sites, giving uniform positivity.}
+{这里已取极限，最后一个不等式用了正关联。沿最短路径由铁磁比较有 $m_v^+\ge(\tanh K)^{d(u,v)}m_u^+$。这些固定大小的有限副本覆盖全图，故得一致正下界。}
+\end{proof}
+
+\bi{For constant $b$, $S=2\log b$. To finish Theorem~\ref{th:main}, $G_\infty$ is a subgraph of a translate of each $\GN$. Positivity at a site persists under addition of edges by the plus boundary connection comparison, and on a periodic connected graph implies uniform positivity. Conversely take $\lambda=(2-\varepsilon)\log b$ for fixed $0<\varepsilon<1$. In \eqref{eq:double} a fixed $j=j(\varepsilon)$ suffices for $A_j\ge a_*$ when $b$ is large, since $S_j=2(1-2^{-j})\log b$. Cut the horizontal bonds immediately right of the column with all $j$ digits equal to one, numbering from zero. Only the $2^j$ rows with all digits at endpoints meet it in each copy. Thus $B_j\ge e^{-\lambda 2^{j+1}}$. From then on $B_{i+1}\ge(a_*^2/2)\min(Q B_i,1)$, so within a bounded number of further steps depending only on $\varepsilon$, $B_i$ is bounded below by a positive constant and stays so. At level $N$ the crossing probability is at most $(1-B_{N-1})^Q$ and tends to zero as $b,N\to\infty$. This proves the stated joint limit.}
+{常倍率时 $S=2\log b$。为完成定理 \ref{th:main}，注意 $G_\infty$ 是每个 $\GN$ 的某一平移的子图。由正边界连通比较，加边保持一点的正磁化，而在连通周期图上这就蕴含一致正磁化。反向取 $\lambda=(2-\varepsilon)\log b$，固定 $0<\varepsilon<1$。因 $S_j=2(1-2^{-j})\log b$，当 $b$ 充分大时，在式 \eqref{eq:double} 中取只依赖 $\varepsilon$ 的固定 $j$ 即可使 $A_j\ge a_*$。从零编号，在 $j$ 位数字全为一的列右侧截断横边。每个副本中仅有各位都取端点的 $2^j$ 行经过此列。故 $B_j\ge e^{-\lambda 2^{j+1}}$。此后 $B_{i+1}\ge(a_*^2/2)\min(Q B_i,1)$，再过仅依赖 $\varepsilon$ 的有界步数，$B_i$ 就达到并保持一个正的常数下界。第 $N$ 层穿越概率至多 $(1-B_{N-1})^Q$，在 $b,N\to\infty$ 时趋于零。这证明所述联合极限。}

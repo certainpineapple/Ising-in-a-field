@@ -1,0 +1,44 @@
+\section{\bi{Fixed vertices and high derivatives}{固定点及高阶导数}}\label{sec:smooth}
+\bi{Work on either modified graph. If $u$ belongs to segment $j$ or its attachment, for large $j$ a connection from fixed $v$ must cross the last even segment before $j$. By the free FK comparison,}
+{本节取任一改图。若 $u$ 在第 $j$ 段或其附加区域内，对大 $j$，从固定点 $v$ 到它的连线必横穿 $j$ 以前的最后一个偶数段。由自由 FK 比较，}
+\[
+ C(v,u)\le \exp\{-L_{j-2} e^{-o(j)}\},\qquad d(v,u)\le |F_j|\le C V_j .
+\]
+\bi{Since $\log L_{j-2}\sim\log V_j$, these imply the stated stretched exponential estimates and summability using \eqref{eq:growth}. For $\tanh K\ge p_*$ every pair in an intact $C_q$ has correlation at least $\delta_*$ by Section~\ref{sec:order}. For fixed $q$, outside a finite set each site is within two steps of such a block. Thus $\chi_v$ tends to infinity as $v$ escapes. A geodesic of length $d$ meets at most $C(1+d/L_q)$ such blocks by packing coordinate boxes along pieces of length $L_q$. Contract the visited blocks along the path and erase loops. The remaining transitions are at most twice the block count plus a constant depending on $q$, since contacts are separated. Multiplying the bounds $\delta_*$ inside blocks and $\tanh K$ across individual bonds using $C(x,z)\ge C(x,y)C(y,z)$ gives}
+{由于 $\log L_{j-2}\sim\log V_j$，得到所述拉伸指数界，再由式 \eqref{eq:growth} 得可和性。当 $\tanh K\ge p_*$ 时，第 \ref{sec:order} 节保证每个完整 $C_q$ 内任意两点的关联至少为 $\delta_*$。固定 $q$，除有限集外各点至多两步到达这种块。因此当 $v$ 趋向无穷远时，$\chi_v$ 趋于无穷。长 $d$ 的测地路至多遇到 $C(1+d/L_q)$ 个这种块，这由沿每段长 $L_q$ 的路所碰坐标盒计数得到。把路上同一块缩为一点并删去回路。由于接点相互分开，余下的过渡边数至多为块数的两倍加一个依赖 $q$ 的常数。利用 $C(x,z)\ge C(x,y)C(y,z)$，将块内的 $\delta_*$ 和单边的 $\tanh K$ 下界相乘得}
+\[
+ -\log C(v,u)\le C_K d(v,u)/L_q+C_{K,q}.
+\]
+\bi{Let $d(v,u)\to\infty$ first, then $q\to\infty$. This proves the assertion on the exponential rate.}
+{先令 $d(v,u)\to\infty$，再令 $q\to\infty$，得到指数率结论。}
+
+\subsection{\bi{An upper bound on the real line}{实轴上的上界}}
+\bi{Let $m_j=m_{v,F_j}$. For $h\ge0$, $0\le m_{j+1}(h)-m_j(h)\le m_{v,F_j}^+(h)-m_j(h)$. The last difference is maximal at zero by GHS, integrating the response to adding positive boundary fields. Spin reversal gives the same bound on the absolute difference for $h<0$. Thus by \eqref{eq:prefix}, for a sequence $e_j\ge0$ with $e_j=o(j)$,}
+{记 $m_j=m_{v,F_j}$。在 $h\ge0$ 时，$0\le m_{j+1}(h)-m_j(h)\le m_{v,F_j}^+(h)-m_j(h)$。增添正边界场时对响应积分，GHS 保证最后一个差在零场最大。由自旋反演，$h<0$ 时绝对差也满足同一界。故由式 \eqref{eq:prefix}，存在 $e_j\ge0$、$e_j=o(j)$ 使}
+\[
+ \sup_{h\in\R}|m_{j+1}(h)-m_j(h)|\le e^{-x_j},
+ \qquad x_j=L_{j-1}e^{-e_j}.
+\]
+\bi{Put $N_j=|F_{j+1}|$. On $|\Im h|\le 1/(2N_j)$ the real part of each partition function is at least $\cos(1/2)$ times its value at $\Re h$. Each magnetization is bounded by $1/\cos(1/2)$. Applying the three-lines theorem separately above and below the real line and then the Cauchy estimate gives}
+{置 $N_j=|F_{j+1}|$。在 $|\Im h|\le1/(2N_j)$ 内，两个配分函数的实部均至少为实场 $\Re h$ 处值的 $\cos(1/2)$ 倍，每个磁化绝对值至多为 $1/\cos(1/2)$。分别在实轴上下用三线定理，再用柯西估计得}
+\begin{equation}\label{eq:three}
+ \sup_{h\in\R}|m_{j+1}^{(l)}(h)-m_j^{(l)}(h)|
+   \le C l! (4N_j)^l e^{-x_j/2}.
+\end{equation}
+\bi{For each fixed order the series is summable as $\log x_j\sim\log N_j\sim a j^s$ (the prefix contains a full odd segment). This proves smoothness. At order one the finite susceptibility identity passes to the limit by monotone convergence.}
+{对每个固定阶，上界可和，因为 $\log x_j\sim\log N_j\sim a j^s$，这里前缀包含完整奇数段。由此得光滑性。对一阶导数，有限图磁化率恒等式由单调收敛传到极限。}
+
+\bi{To keep the constant, note that}
+{为保留主常数，注意}
+\[
+ \log(N_j/x_j)\le j\log4+O(j^{s-1}+1)+e_j.
+\]
+\bi{For $1<s<2$ and any $\eps>0$ this is at most $(\amp+\eps)(\log x_j)^\ar$ eventually. For $s=2$ replace $\amp+\eps$ by a finite constant. Fix $\eta>0$. For $x_j>l^{1+\eta}$, $l\log(4N_j)\le x_j/4$ for all large $l$, so the tail after removing $C l!$ in \eqref{eq:three} is bounded by $\sum_j e^{-x_j/4}$. For the remaining large indices use}
+{当 $1<s<2$ 时，对任意 $\eps>0$，此式最终不超过 $(\amp+\eps)(\log x_j)^\ar$。当 $s=2$ 时以一个有限常数替代 $\amp+\eps$。固定 $\eta>0$。在 $x_j>l^{1+\eta}$ 的范围内，大 $l$ 时有 $l\log(4N_j)\le x_j/4$，故式 \eqref{eq:three} 除以 $C l!$ 后的尾和至多为 $\sum_j e^{-x_j/4}$。对余下的大指标用}
+\[
+ (4N_j)^l e^{-x_j/2}
+ \le 4^l e^{(\amp+\eps)(1+\eta)^\ar l(\log l)^\ar}
+                 e^{-x_j/4}\sup_{x>0}x^l e^{-x/4}.
+\]
+\bi{The supremum is $(4l/e)^l\le4^l l!$. Finite initial indices cost at most $C_1^l l!$ by the same strip estimate for a fixed volume. Summing, then sending $\eps,\eta$ to zero proves the required upper bound.}
+{上确界为 $(4l/e)^l\le4^l l!$。有限个初始项由固定体积的带状估计至多花费 $C_1^l l!$。求和再令 $\eps,\eta$ 趋零即得所需上界。}

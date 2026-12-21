@@ -8,23 +8,26 @@
 \newtheorem*{resultA}{\bi{Theorem A}{定理 A}}
 \newtheorem*{resultB}{\bi{Theorem B}{定理 B}}
 \newtheorem*{resultC}{\bi{Theorem C}{定理 C}}
-\title{\bi{Elementary integral representations of the Ising pressure and a low-temperature obstruction}{Ising 压强的初等积分表示与低温下的表示限制}}
+\newtheorem*{resultD}{\bi{Theorem D}{定理 D}}
+\newtheorem*{resultE}{\bi{Theorem E}{定理 E}}
+\title{\bi{Elementary integrals for the Ising pressure\\and limits on weak-field fits}{Ising 压强的初等积分表示与弱场拟合的限制}}
 \author{}
 \date{\bi{Candidate proof for review, 21 December 2026}{供复核的研究稿，2026年12月21日}}
 \begin{document}
 \maketitle
 \begin{abstract}
-\bi{For fixed dimension we represent the nearest-neighbour Ising pressure at all real couplings and fields by one integral of an elementary expression on $[0,1)$. Its extension by zero is smooth in the integration variable. For positive couplings and nonzero field another construction preserves local holomorphy in the physical parameters. Finite-set criteria give absolutely convergent improper integrals for the critical coupling, pressure at criticality and bond thresholds. These formulas encode large counting problems and give no efficient evaluation method. For equal positive couplings at sufficiently low temperature in $d\ge2$, we combine results of Isakov and Soufflet to show that no $\Ran$-definable function can agree with the pressure along a sequence of positive fields tending to zero.}
-{对每个固定维数，我们将最近邻 Ising 压强在全部实耦合、实外场下写成单位区间上的一次积分。被积函数由有限盒的整数编码经平滑化得到，在右端点以前是有限初等式，在端点补零后关于积分变量无限次可微。对严格正耦合及非零场，另一种构造保留了物理参数的局部全纯性。利用有限集判据还可将临界耦合、临界压强与渗流阈值写成绝对收敛的瑕积分。这些公式仍包含大规模计数，尚未给出高效的求值方法。对 $d\ge2$ 的各向同性铁磁模型，结合 Isakov 与 Soufflet 的结果可知，在充分低温下，没有 $\Ran$ 可定义函数能沿一列趋于零的正外场与压强重合。}
+\bi{For fixed dimension we represent the nearest-neighbour Ising pressure at all real couplings and fields by one elementary integral, smooth up to the endpoint in the integration variable. A second construction retains local holomorphy at positive couplings and nonzero field. Finite-set criteria yield improper integrals for critical quantities. These representations retain the cost of large counting problems. We then ask how well a formula can fit weak-field data if its $m$ parameters may be refitted to each set of observations. For the isotropic ferromagnet in $d\ge2$ at sufficiently low temperature, Isakov's estimates yield a power lower bound on the error at $m+1$ prescribed proportional fields for every fixed $\Ran$-definable family. For $d\ge3$ the same low-temperature pressure at fixed coupling is definable in the larger structure $\R_{\mathcal G,\exp}$. We also give a finite sampling criterion for approximation within constant factors in any o-minimal expansion of the real field. Assuming the critical estimates in B08, we construct frames where the second logarithmic slopes of magnetization and spherical correlation have any prescribed interval $[a,b]$, $0<a<b\le1$, as their common set of limit points.}
+{对每个固定维数，我们把全部实耦合、实外场下的最近邻 Ising 压强写成一重初等积分，核关于积分变量光滑至端点。另一种构造在正耦合、非零场处保留参数的局部全纯性。有限集判据给出临界量的瑕积分。这些表示仍需完成大规模计数。若公式的 $m$ 个参数可以随每组数据重新调整，能在多大程度上拟合弱场响应？对 $d\ge2$ 的各向同性铁磁模型，在充分低温下，我们从 Isakov 的估计推出，每个固定的 $\Ran$ 可定义族在 $m+1$ 个预先指定比例的外场处都有幂次误差下界。在 $d\ge3$ 时，固定上述低温耦合，压强在更大的结构 $\R_{\mathcal G,\exp}$ 中可定义。对于任意 o-极小实域扩张，我们还给出固定倍数逼近的有限取样判据。在 B08 的临界估计成立的前提下，对任意 $0<a<b\le1$ 构造外框地毯，使磁化和球面关联的二次对数斜率具有相同的聚点集 $[a,b]$。}
 \end{abstract}
 \begingroup
 \setlength{\parskip}{0pt}
-\linespread{1.01}\small
+\setcounter{tocdepth}{1}
+\linespread{1.01}\normalsize
 \tableofcontents
 \endgroup
 \newpage
 
-\section{\bi{The question and three results}{问题与三个结论}}
+\section{\bi{Integral representations and weak-field data}{积分表示与弱场数据}}
 \bi{Fix $d\ge1$, write $\theta=(K_1,\ldots,K_d,H)$, and put $\Lambda_L=\{0,\ldots,L-1\}^d$. With free boundary conditions the dimensionless pressure per site is}
 {固定 $d\ge1$，记 $\theta=(K_1,\ldots,K_d,H)$，$\Lambda_L=\{0,\ldots,L-1\}^d$。取自由边界条件，每格无量纲压强为}
 \begin{equation}\label{pressure}
@@ -56,6 +59,28 @@
 {取 $d\ge2$，固定充分大的各向同性耦合 $K$，记 $P(H)=p(K,\ldots,K,H)$，$H>0$。对任意固定 $l\in\N_0$ 和任意允许实参数的 $\Ran$ 可定义实值右侧芽 $g$，$P^{(l)}-g$ 在 $0^+$ 附近严格同号，且存在 $c>0$ 和 $j\in\N_0$ 使 $|P^{(l)}(H)-g(H)|\ge c H^j$。这里 $\Ran$ 是加入限制解析函数与全局指数函数的实数域结构。}
 \end{resultC}
 
+\bi{A fit to a single number can always use that number as a free constant. We therefore sample several fields at the same temperature. The parameters can be chosen after seeing all the data but must be shared within a sample. Real constants are allowed in all definability statements.}
+{单个读数总能用一个自由常数拟合。因此我们在同一个温度下取多个场值。可以看完全部数据再选参数，同一轮的各点共用这组参数。下文所有可定义性陈述都允许实常数。}
+
+\begin{resultD}
+\bi{Under the hypotheses of C put $F=P^{(\ell)}$ for a fixed $\ell\in\N_0$. For any $m\ge0$, any distinct $c_1,\ldots,c_{m+1}>0$ and any fixed jointly $\Ran$-definable family $G(H,v)$, $v\in\R^m$, there exist $b>0$, $N\in\N$ and $h_0>0$ such that}
+{在 C 的条件下，固定非负整数 $\ell$ 并取 $F=P^{(\ell)}$。任给 $m\ge0$、互异的 $c_1,\ldots,c_{m+1}>0$ 和固定的联合 $\Ran$ 可定义族 $G(H,v)$，$v\in\R^m$，存在 $b>0$、$N\in\N$ 和 $h_0>0$ 使}
+\begin{equation}\label{eq:fit}
+  \inf_v \max_{1\le i\le m+1}|F(c_i h)-G(c_i h,v)|\ge b h^N
+   \qquad(0<h<h_0).
+\end{equation}
+\bi{The infimum uses parameters for which all predictions exist, with $\inf\varnothing=+\infty$. Theorem~\ref{th:power} allows other field scales and a different derivative at each scale.}
+{下确界取遍全部预测值均有定义的参数，规定 $\inf\varnothing=+\infty$。定理~\ref{th:power} 还允许其他场尺度，并可在各尺度选取不同阶导数。}
+\end{resultD}
+
+\begin{resultE}
+\bi{Fix any o-minimal expansion of the real field. Suppose a positive continuous function $f$ near $0^+$ cannot be bounded between $g/C$ and $Cg$ for any positive definable $g$ and fixed $C\ge1$ on a right neighbourhood. Then for each jointly definable $m$-parameter family, each $C\ge1$ and each $\delta>0$ there are $m+1$ fields in $(0,\delta)$ at which no common parameter choice keeps every prediction between $f/C$ and $Cf$.}
+{固定任意 o-极小实域扩张。设 $f$ 在 $0^+$ 附近正且连续，任何正的可定义函数 $g$ 与常数 $C\ge1$ 都不能在某个右邻域上使 $g/C\le f\le Cg$ 处处成立。则对每个联合可定义的 $m$ 参数族、每个 $C\ge1$ 和每个 $\delta>0$，都能在 $(0,\delta)$ 中选出 $m+1$ 个外场，使任何一组共用参数都无法把全部预测值保持在 $f/C$ 与 $Cf$ 之间。}
+\end{resultE}
+
+\bi{D concerns prescribed scales. In E the fields may depend on the family and on $C$. We adapt the proof of E to simultaneous tests on carpets in Section~\ref{sec:carpet}, conditional on the critical estimates in \cite{Frame}. Proposition~\ref{prop:larger} explains why D is sensitive to the choice of structure. In the setting of D the magnetization has a positive limit, so a constant already gives relative error tending to zero.}
+{D 的场尺度可预先指定。E 中的场值可以依赖于公式族与 $C$。第~\ref{sec:carpet} 节在文献 \cite{Frame} 的临界估计成立的前提下，将 E 的证明用于地毯上的同步检验。命题~\ref{prop:larger} 说明 D 对所选结构的依赖。D 所考察的磁化有严格正的极限，用一个常数就能使相对误差趋于零。}
+
 \bi{Proposition~\ref{critical} below gives integrals for critical quantities that use no unknown critical constant. The integral in A covers the critical point. Its estimates do not justify field differentiation at phase coexistence. B avoids rounding the couplings by integrating a representation of the high-field coefficients. C distinguishes kernels whose integrals remain definable from those in A and B. In particular, a smooth extension in the integration variable does not force an analytic extension in the field.}
 {下文命题~\ref{critical} 给出不预置未知临界常数的临界量积分。A 的积分包含临界点。它的估计不足以保证在两相共存处可对外场求导。B 从强场系数入手，避开了耦合常数的舍入。C 区分了积分后仍可定义的一类核和 A、B 中的核。尤其是，积分变量的光滑延拓并不保证外场的解析延拓。}
 
@@ -72,6 +97,10 @@
 \input{contour}
 \input{critical}
 \input{obstruction}
+\input{sampling}
+\input{factors}
+\input{frames}
+\input{scope}
 \input{contributions}
 \input{sources}
 \end{document}

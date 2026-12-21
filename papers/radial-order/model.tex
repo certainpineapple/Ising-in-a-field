@@ -1,0 +1,67 @@
+\section{\bi{Which scales sustain order?}{哪些尺度能够维持有序？}}
+
+\bi{Start with a single unit cell $C_0$. At layer $r\ge1$ put translates of $C_{r-1}$ along the outer ring of a $b_r\times b_r$ array, with $b_r\ge3$ an integer, obtaining $C_r$. Embed each previous copy alternately in the lower left and upper right corners. Vertices of $\G$ are the retained centers in the increasing union. Unit horizontal and vertical edges form the skeleton. We keep the aligned partitions into copies of $C_r$. The side lengths and vertex counts are}
+{取一个单位格 $C_0$。在第 $r\ge1$ 层，把 $C_{r-1}$ 同向平移到 $b_r\times b_r$ 阵列最外一圈，得到 $C_r$，其中 $b_r\ge3$ 为整数。旧框交替放在左下角和右上角。在递增并图 $\G$ 上以保留的格心为点，水平、竖直单位边组成骨架。保留各级框的对齐分块。边长与点数为}
+\[
+ L_0=V_0=1,\qquad L_r=b_rL_{r-1},\qquad V_r=4(b_r-1)V_{r-1}.
+\]
+\bi{For $L_{r-1}\le x<L_r$ define}
+{在 $L_{r-1}\le x<L_r$ 上定义}
+\begin{equation}\label{eq:scale}
+ F(x)=x V_{r-1}/L_{r-1},\qquad w(x)=2^{-r},\qquad
+ S=\int_1^\infty w(x)\frac{\dd x}{x}=\sum_{r\ge1}2^{-r}\log b_r .
+\end{equation}
+\bi{Thus $F(L_r)=V_r$. Logarithms are natural. Spatial boxes and geometric estimates always use $d(x,y)=|x-y|_\infty$. In the interaction one can choose any fixed norm $N$ on $\R^2$. Let $e_1,e_2$ be the coordinate vectors. For nonzero displacements use}
+{特别地 $F(L_r)=V_r$。对数取自然底。空间方盒和几何估计均用 $d(x,y)=|x-y|_\infty$。作用中可选平面上任一固定范数 $N$。记 $e_1,e_2$ 为坐标单位向量。对非零位移取}
+\begin{equation}\label{eq:coupling}
+ J(z)=f(\defn{N(z)})+J_0(z),\quad
+ f:\NN_{\ge1}\longrightarrow [0,\infty),\quad
+ f\ \bi{\text{nonincreasing}}{\text{非增}},\quad \sup_{n\ge1}F(n)^2 f(n)<\infty .
+\end{equation}
+\bi{The correction $J_0$ is even and of finite support, with finite values of either sign subject to $J\ge0$. If $S<\infty$, assume in addition that $J(e_i)>0$ in both directions or that $f$ has infinite support. The usual radial case takes $N=|\cdot|_\infty$. With a dimensionless field $h$ the free weight on a finite set $\Lambda$ is}
+{其中 $J_0$ 为有限支撑、有限值的偶函数，可取任一符号，但须满足 $J\ge0$。当 $S<\infty$ 时另要求两个方向都有 $J(e_i)>0$，或者 $f$ 的支撑无穷。通常的径向情形取 $N=|\cdot|_\infty$。用无量纲场 $h$，有限集 $\Lambda$ 上的自由边界权重为}
+\[
+ \exp\left(\beta\sum_{\{x,y\}\subset\Lambda}J(y-x)\sigma_x\sigma_y+
+      h\sum_{x\in\Lambda}\sigma_x\right),\qquad \sigma_x\in\{-1,1\}.
+\]
+\bi{Pairs are unordered and distinct. Let $p=\lim_r V_r^{-1}\log Z_{C_r}$ be the pressure per vertex, $M(\beta)=\partial_{h+}p(\beta,0)$, and $m_v^+(\beta)$ the zero-field plus-state magnetization at a specified vertex. If $S=\infty$, set}
+{点对无序且两点不同。令 $p=\lim_r V_r^{-1}\log Z_{C_r}$ 为单位点压强，$M(\beta)=\partial_{h+}p(\beta,0)$，$m_v^+(\beta)$ 为指定点零场正边界磁化。若 $S=\infty$，置}
+\begin{equation}\label{eq:A}
+ D(R)=\int_1^R w(x)\frac{\dd x}{x},\qquad
+ A=\liminf_{R\to\infty}\frac{1}{D(R)}
+    \int_1^R w(x)F(x)^2 f(\defn{x})\frac{\dd x}{x}.
+\end{equation}
+\bi{Allow all real endpoints, including stops within a layer.}
+{取所有实数端点，允许在一层中途停止。}
+
+\begin{theorem}\label{th:order}
+\bi{Each of the following is equivalent to $S<\infty$ or $(S=\infty,\ A>0)$.}
+{下面每条都等价于 $S<\infty$ 或者 $(S=\infty,\ A>0)$。}
+\begin{enumerate}
+\item \bi{At some finite $\beta>0$, $M(\beta)>0$.}{存在有限 $\beta>0$，使 $M(\beta)>0$。}
+\item \bi{At some finite $\beta>0$ a vertex has $m_v^+(\beta)>0$.}{存在有限 $\beta>0$，使某点 $m_v^+(\beta)>0$。}
+\item \bi{At some finite $\beta>0$, $\inf_v m_v^+(\beta)>0$.}{存在有限 $\beta>0$，使 $\inf_v m_v^+(\beta)>0$。}
+\end{enumerate}
+\bi{When $S=\infty$, at every finite $\beta>0$ we have}
+{若 $S=\infty$，则每个有限 $\beta>0$ 都有}
+\begin{align}
+ M(\beta)=0 &\ \Longrightarrow\ m_v^+(\beta)=0\ \ (\forall v),\label{eq:zero}\\
+ M(\beta)>0 &\ \Longrightarrow\
+     2\beta A M(\beta)^2\ge\max_{i=1,2} N(e_i)^2.\label{eq:amp}
+\end{align}
+\bi{In particular if $S=\infty$ and $A>0$, the bulk threshold $\bc=\inf\{\beta:M(\beta)>0\}$ is positive and finite, and \eqref{eq:amp} holds at $\bc$ with $M(\bc)>0$.}
+{特别地，若 $S=\infty$ 且 $A>0$，则体相阈值 $\bc=\inf\{\beta:M(\beta)>0\}$ 为有限正数，$M(\bc)>0$ 且式 \eqref{eq:amp} 在 $\bc$ 处成立。}
+\end{theorem}
+
+\bi{These existence statements allow different temperatures. For $S=\infty$ and $A=0$ the zero-field Gibbs state is unique at every positive temperature, since the plus and minus states then agree by monotone coupling. Section~\ref{sec:examples} gives kernels with identical lower and upper pointwise limits of $F^2 f$ but opposite conclusions.}
+{各条存在性允许使用不同的温度。若 $S=\infty$ 且 $A=0$，则所有正温度下零场 Gibbs 态唯一，因为单调耦合使正负边界态相同。第 \ref{sec:examples} 节给出 $F^2 f$ 的逐点下极限与上极限都相同而结论相反的作用。}
+
+\subsection{\bi{Earlier work}{相关工作}}
+\bi{Shinoda studied Bernoulli percolation on carpet lattices \cite{Shinoda}. Vezzani gave a Peierls argument for nearest-neighbor Ising order on the standard carpet \cite[Secs.~2,7]{Vezzani}. Long-range interactions at self-similar scales on gaskets also have a history, including the recursion of {\LatinNames Jeżewski} \cite{Je}. The present geometry and the nearest-neighbor criterion come from \cite{frames}. In \cite[Secs.~1--2,6]{jump} the critical product for $J=K/F(d)^2$ with a nearest-neighbor term is one in the convention $2\bc KM(\bc)^2$. The more general existence bound there uses a positive lower limit of $F^2J$. It does not decide the examples here with lower limit zero.}
+{Shinoda 研究地毯格上的 Bernoulli 渗流 \cite{Shinoda}。Vezzani 用 Peierls 方法证明标准地毯的最近邻 Ising 有序 \cite[第 2、7 节]{Vezzani}。垫片上自相似尺度的长程作用已有 {\LatinNames Jeżewski} 的递推研究 \cite{Je}。本文几何及最近邻判据来自文献 \cite{frames}。文献 \cite[第 1、2、6 节]{jump} 对 $J=K/F(d)^2$ 加统一最近邻作用给出临界乘积 $2\bc KM(\bc)^2=1$。该稿对更一般作用的存在性界使用 $F^2J$ 的正下极限，尚不能判定本文下极限为零的例子。}
+
+\bi{On the line the jump bound for inverse-square interactions goes back to Aizenman, Chayes, Chayes and Newman \cite[(1.5)--(1.6)]{ACCN}. For strong short bonds see Imbrie and Newman \cite[Theorem~1.2]{IN} and Duminil-Copin, Garban and Tassion \cite[Theorem~1, Lemma~2]{DGT}. Bhattacharya proves a jump identity under $n^2J(n)\to K>0$ \cite[(1)--(3)]{Bhat}. Wang, Li, Chen and Yao \cite[Theorems~1,2]{Wang} characterize existence on the chain by the lower limit of the interval domain energy divided by the logarithm of its length, using Berbee's uniqueness criterion \cite[Theorem~1.1]{Berbee} in one direction. Their jump inequality uses the upper limit. Their dilation examples \cite[Supplement XV]{Wang} already separate domain energy and jump size. On ultrametric hierarchical lattices the relevant percolation scale includes a double logarithm \cite[Theorem~1.1]{BH}.}
+{整链反平方作用的跳跃界可追溯到 Aizenman、Chayes、Chayes 和 Newman \cite[式 (1.5)--(1.6)]{ACCN}。强短程键的结果见 Imbrie 和 Newman \cite[定理 1.2]{IN} 以及 Duminil-Copin、Garban 和 Tassion \cite[定理 1、引理 2]{DGT}。Bhattacharya 在 $n^2J(n)\to K>0$ 下证明了跳跃等式 \cite[式 (1)--(3)]{Bhat}。Wang、Li、Chen 和 Yao \cite[定理 1、2]{Wang} 用区间畴能除以长度对数的下极限刻画整链正温有序，其中一个方向使用 Berbee 的唯一性判据 \cite[定理 1.1]{Berbee}。其跳跃不等式使用上极限，支撑膨胀例 \cite[补充材料 XV]{Wang} 已区分畴能与跳跃大小。超度量层次格的相关渗流尺度带有双对数修正 \cite[定理 1.1]{BH}。}
+
+\bi{We adapt the single-row crossing argument in \cite[Sec.~2]{jump}, tracing the cost of each range of distances separately. To prove sufficiency we use the finite weighted percolation theorem of Hartarsky, Severo and Teixeira \cite[Theorem~1.1(i)]{HST} and the two density tests of \cite[Supplement IV--V]{Wang}. The frame calculation needs a nested subdivision and cut bounds for the resulting networks. A layer contributes its interaction on a logarithmic scale divided by the number of parallel channels it inherits.}
+{我们沿用文献 \cite[第 2 节]{jump} 的单排横穿论证，分别保留各距离段的代价。充分性证明使用 Hartarsky、Severo 和 Teixeira 的有限带权渗流定理 \cite[定理 1.1(i)]{HST} 及文献 \cite[补充材料 IV--V]{Wang} 的两种密度检验。处理外框需要嵌套细分和相应的网络割界。每层按对数距离积累的作用还须除以它所继承的并行通道数。}

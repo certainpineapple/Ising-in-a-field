@@ -1,0 +1,83 @@
+\newcommand{\shortTitle}{\bi{Ising critical temperatures on square carpets}{方形地毯上的 Ising 临界温度}}
+\input{preamble}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Ks}{K_{\square}}
+\newcommand{\GN}{G_N}
+\newcommand{\Kc}{K_N^\diamond}
+\begin{document}
+\title{\bi{Rim width and Ising critical temperatures\\on square carpets}{方形地毯的外框宽度与 Ising 临界温度}}
+\author{}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的候选稿，2026年12月21日}}
+\maketitle
+\begin{abstract}
+\bi{Start with a square array of side $b$ and keep its outer $w$ rows on each side at every step. We study nearest-neighbour Ising spins on the retained cells. For $w\ge2$ we bound the critical axial tension times $2w$ within $O(\log(2w))$ of a geometric sum times $\log b$. The error is uniform in the depth of periodic repetition and also applies to an infinite nested carpet. When $w$ grows as $a\log b$, the limiting tension is $1/(2a)$. For a single row a different recursion applies. On certain fixed carpets of growth exponent one this recursion gives a susceptibility law at low temperature. The estimates concern coexistence, uniform magnetization and the right slope of the pressure, without assuming equality of their thresholds.}
+{每步在边长为 $b$ 的方阵中保留四周各 $w$ 排，在所留格心上放置最近邻 Ising 自旋。对 $w\ge2$，我们证明临界点处的平面轴向张力乘 $2w$ 与一个几何和乘 $\log b$ 的差为 $O(\log(2w))$。误差对周期铺砌的迭代深度一致，也适用于无穷嵌套地毯。当 $w$ 与 $a\log b$ 渐近相等时，极限张力为 $1/(2a)$。单排外框服从另一递推，由此可求出一类增长指数为一的固定地毯的低温磁化率渐近律。估计分别适用于相共存、一致正磁化及压强右斜率，无须假设三个门槛相等。}
+\end{abstract}
+
+\section{\bi{The graph and the limits}{图与极限}}
+\bi{A site of $C_0$ is a single unit cell. Place copies of $C_{i-1}$ in a $b\times b$ array and remove the central square of side $Q=b-2w>0$, in units of copies. The integers $b,w$ satisfy $w\ge1$. In $C_i$ two retained cells are adjacent if they share a side, also across a seam. Its side length and number of sites are}
+{取 $C_0$ 为一个单位格。将 $C_{i-1}$ 的副本排成 $b\times b$ 方阵，以副本为单位，挖去边长为 $Q=b-2w>0$ 的中央正方形。$b,w$ 为整数，$w\ge1$。所得 $C_i$ 中，保留格心按共边相邻，接缝上也按此规则连边。边长和点数为}
+\[
+ L_i=b^i,\qquad V_i=[4w(b-w)]^i .
+\]
+\bi{For $1\le N<\infty$, $\GN$ is the infinite periodic tiling by $C_N$. Define $G_\infty$ by embedding each old block alternately in the lower left and upper right corner of its parent and taking the union. This choice makes the enclosing squares exhaust the plane. For a single row we also allow a different $b_i\ge4$ at step $i$, with $L_i,V_i$ given by products.}
+{对 $1\le N<\infty$，$\GN$ 是把 $C_N$ 周期铺满平面得到的无穷图。把旧块交替嵌入其母块的左下角和右上角，取并得到 $G_\infty$，此时外接正方形穷尽平面。单排时还允许第 $i$ 步采用不同的 $b_i\ge4$，$L_i,V_i$ 相应取逐层乘积。}
+
+\bi{The spin weight on a finite set is $\exp(K\sum_{u\sim v}\sigma_u\sigma_v+h\sum_v\sigma_v)$ with each edge counted once, $\sigma_v=\pm1$ and $K=J/(k_BT)\ge0$ for $J>0$, including $K=0$ by continuity. Let $p(K,h)$ be the limit of $\log Z$ per retained cell, along $C_i$ on the nested graph and growing square arrays of $C_N$ on the periodic graph. Let $m_v^+$ be the infinite-volume plus magnetization at zero field. Write $\Kc$ for the infimum of $K\ge0$ for each of the following three conditions, with the label $\diamond$ specifying the choice,}
+{有限集上自旋权重为 $\exp(K\sum_{u\sim v}\sigma_u\sigma_v+h\sum_v\sigma_v)$，每条边计一次，$\sigma_v=\pm1$，$J>0$，$K=J/(k_BT)\ge0$，其中 $K=0$ 按连续性定义。以保留格数归一化 $\log Z$，在嵌套图上沿 $C_i$、在周期图上沿日益扩大的 $C_N$ 正方阵取极限，记作 $p(K,h)$。以 $m_v^+$ 表示零场无穷体积正边界磁化。下列条件各自成立时 $K\ge0$ 的下确界均记作 $\Kc$，以 $\diamond$ 区分，}
+\[
+ \exists v\colon m_v^+>0,\qquad
+ \inf_v m_v^+>0,\qquad M=\partial_{h+}p(K,0)>0 .
+\]
+\bi{The first is phase coexistence by monotone coupling. The pressure exists, since removing all seams between level $i$ blocks changes it by at most $4K L_i/V_i$ per site. This tends to zero on the nested graph. On the periodic graph the same estimate applies to square arrays (the leftover strips have vanishing relative volume). Plus boundary terms have vanishing cost as well. Convexity with plus boundary gives $M\ge\inf_v m_v^+$. The square lattice threshold $\Ks=\frac12\log(1+\sqrt2)$ bounds all three from below. Indeed the plus state is dominated in magnetization by the plane, and the pressure increment for $h>0$ is at most the integral of the plane plus magnetization from $0$ to $h$, by ferromagnetic comparison \cite{BD,LE}.}
+{由单调耦合，第一项等价于相共存。删去第 $i$ 层块之间的全部接缝，每点压强变化至多 $4K L_i/V_i$，在嵌套图上趋于零，故极限存在。周期情形对越来越大的正方阵作同样分块即可，余条的相对体积趋于零。正边界的代价也趋于零。由正边界下的凸性，$M\ge\inf_v m_v^+$。三种门槛都不低于正方格的 $\Ks=\frac12\log(1+\sqrt2)$。铁磁比较给出各点正边界磁化的平面上界，$h>0$ 时的压强增量也至多为平面正边界磁化从 $0$ 到 $h$ 的积分 \cite{BD,LE}。}
+
+\bi{For $K\ge\Ks$ define the dual coupling $K^*$ and the axial tension $\tau$ in thermal units by}
+{对 $K\ge\Ks$，定义对偶耦合 $K^*$ 及无量纲轴向张力 $\tau$，}
+\[
+ e^{-2K^*}=\tanh K,\qquad \tau=\tau(K)=2(K-K^*)=2K+\log\tanh K.
+\]
+\begin{theorem}\label{th:main}
+\bi{For $2\le w<b/2$ put $H=2w$, $m=H-1$ and $R_N=\log b\sum_{k=0}^{N-1}m^{-k}$. There is an absolute $C$ such that for all sufficiently large $b$, all $w$ in this range, all $1\le N\le\infty$ and all three thresholds,}
+{对 $2\le w<b/2$，令 $H=2w$，$m=H-1$，$R_N=\log b\sum_{k=0}^{N-1}m^{-k}$。存在绝对常数 $C$，使得对所有充分大的 $b$、上述范围内所有 $w$、所有 $1\le N\le\infty$ 及三种门槛都有}
+\begin{equation}\label{eq:main}
+ \left|H\tau(\Kc)-R_N\right|\le C\log H .
+\end{equation}
+\bi{For $w=1$, $K_\infty^\diamond=\log b+O(1)$ and $K_1^\diamond=\frac14\log b+O(1)$. If $b,N\to\infty$ jointly, $\Kc/\log b\to1$ for $w=1$.}
+{对 $w=1$，有 $K_\infty^\diamond=\log b+O(1)$ 及 $K_1^\diamond=\frac14\log b+O(1)$。单排时若 $b,N$ 一同趋于无穷，则 $\Kc/\log b\to1$。}
+\end{theorem}
+
+\bi{In particular, when $2\le w=o(\log b)$, expansion at large $K$ gives}
+{特别地，当 $2\le w=o(\log b)$，在大 $K$ 处展开得到}
+\begin{equation}\label{eq:thin}
+ K_\infty^\diamond=\frac{2w-1}{4w(2w-2)}\log b+
+ O\!\left(\frac{\log H}{H}+e^{-R_\infty/H}\right).
+\end{equation}
+\bi{For $w/\log b\to a\in(0,\infty]$ the limit for every sequence of depths is $K_*(a)$, where}
+{当 $w/\log b\to a\in(0,\infty]$，任意深度序列的极限都是 $K_*(a)$，其中}
+\[
+ \tau(K_*)=\frac1{2a},\qquad
+ K_*=\frac12\log\frac{1+u+\sqrt{(1+u)^2+4u}}2,\qquad u=e^{1/(2a)} .
+\]
+\bi{For $w\gg\log b$, $\Kc-\Ks=O(\log b/w)$. Thus the similarity dimensions $\log(4w(b-w))/\log b$ can tend to one while the nested critical temperatures in units of $J/k_B$ tend to any value in $[0,1/\Ks]$. The endpoints follow from $w=1$ and $w=\lceil(\log b)^2\rceil$. These are limits over graphs. Each graph has already been taken to infinite volume. In particular \eqref{eq:main} does not establish convergence in $N$ to the nested threshold at a fixed $b$.}
+{当 $w\gg\log b$ 时，$\Kc-\Ks=O(\log b/w)$。因此相似维数 $\log(4w(b-w))/\log b$ 趋于一时，嵌套图的临界温度以 $J/k_B$ 为单位，可以趋于 $[0,1/\Ks]$ 中任一值。两个端点分别可取 $w=1$ 与 $w=\lceil(\log b)^2\rceil$。这些是图族的极限，每张图均已先取无穷体积。尤其是，式 \eqref{eq:main} 尚不能证明固定 $b$ 后周期图的门槛随 $N$ 收敛到嵌套图的门槛。}
+
+\bi{For arbitrary integer sequences of widths, the nested critical temperatures stay bounded away from zero precisely when $\liminf_{b\to\infty}w/\log b>0$. This follows by taking subsequences on which the width ratio converges in $[0,\infty]$. For example, at $w=2$ the reduced temperature times $\log b$ tends to $16/3$, while at $a=1/4$ and $a=1$ the reduced temperatures themselves tend to approximately $0.901541$ and $1.733985$.}
+{对任意整数宽度序列，嵌套图临界温度的下极限为正当且仅当 $\liminf_{b\to\infty}w/\log b>0$。取宽度比在 $[0,\infty]$ 内收敛的子列即可看出。例如 $w=2$ 时，无量纲临界温度乘 $\log b$ 趋于 $16/3$。当 $a=1/4$ 与 $a=1$ 时，无量纲临界温度本身分别趋于约 $0.901541$ 与 $1.733985$。}
+
+\subsection{\bi{Earlier work and scope}{相关工作与范围}}
+\bi{The existence of a transition on the standard carpet and the role of large holes in a Peierls argument have been studied by Vezzani \cite{VE}. Higuchi and Wu \cite{HW} treat independent percolation on a related vertex graph, following Shinoda \cite{Sh}. The unit cell convention matters for finite-width passages. Numerical studies by Codello, Drach and Hietanen \cite{GC}, Perreau \cite{GT,PE} and Ben Al\`i Zinati, Gori and Codello \cite{BZ} use periodically repeated finite steps. In particular \cite[Table II]{GT} includes varying the inner square at fixed rim width. The families at fixed $2w$ are explicitly discussed in \cite[Fig.~3]{BZ}, where the data already point to the limits of dimension alone. For periodic supercells see also \cite[Sec.~6]{UE}. Local and volume-averaged magnetizations on the standard carpet were compared numerically in \cite{LM}. The depth $N$ in \eqref{eq:main} permits a direct comparison of scales without an extrapolation in $N$.}
+{Vezzani \cite{VE} 已研究标准地毯上的相变存在性以及大孔在 Peierls 论证中的作用。Higuchi 与 Wu \cite{HW} 延续 Shinoda \cite{Sh} 的工作，讨论相关顶点图上的独立渗流。通道宽度有限时，格心与顶点的约定会影响结果。Codello、Drach 与 Hietanen \cite{GC}、Perreau \cite{GT,PE} 以及 Ben Al\`i Zinati、Gori 与 Codello \cite{BZ} 的数值工作均采用有限步的周期铺砌。\cite[表 II]{GT} 特别包含固定外框宽度、改变内方孔的情形。\cite[图 3]{BZ} 明确讨论固定 $2w$ 的族，数据已提示维数本身的局限。关于周期超胞另见 \cite[第 6 节]{UE}。标准地毯的局部磁化与体积平均磁化已有数值比较 \cite{LM}。式 \eqref{eq:main} 保留深度 $N$，可直接比较各尺度而无须先做关于 $N$ 的外推。}
+
+\bi{A competition between the length of a strip and the exponential of its width times tension appears in the long-channel networks of Abraham et al.\ \cite[eqs.~(30)--(32)]{AM}. Au-Yang and Perk \cite{AY} give critical equations for parallel strips joined by strings. Logarithmic widening has a long history on wedges, in both percolation \cite{Gr,DW} and the Ising model \cite{CC,PG}. Here the narrow strips recur at every scale. The $m$ internal seams of $H$ rows produce the geometric sum. Its control requires strip estimates whose losses stay polynomial in $H$, also when the plane approaches criticality. For a single row we use the contour and obstruction arguments of the earlier project manuscript \cite{Frames}, keeping constants to obtain low-temperature estimates.}
+{条带长度与宽度乘张力的指数之间的竞争，已见于 Abraham 等人的长通道网络 \cite[式 (30)--(32)]{AM}。Au-Yang 与 Perk \cite{AY} 对链连接的平行条带给出了临界方程。在楔形图上，对数展宽已有较长的研究历史，既涉及渗流 \cite{Gr,DW}，也涉及 Ising 模型 \cite{CC,PG}。这里窄条在每一尺度重复出现。$H$ 排中 $m$ 条内部接缝产生几何和。要控制该和，需要条带估计的损失至多为 $H$ 的多项式，平面接近临界时也须如此。对单排外框，我们沿用本项目早期文稿 \cite{Frames} 的围道与阻断论证，保留常数以估计低温行为。}
+
+\input{strips}
+\input{scales}
+\input{single}
+\input{response}
+\input{contributions}
+\input{references}
+\end{document}

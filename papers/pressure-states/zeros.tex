@@ -1,0 +1,120 @@
+\section{\bi{Local and empirical Lee--Yang weights}{局部与平均 Lee--Yang 权重}}\label{sec:zeros}
+\subsection{\bi{From a finite graph to one vertex}{从有限图到单点}}
+\bi{We recall a short form of the multivariate Lee--Yang argument \cite{LY,SS}. Remove zero couplings before taking connected components. At $K=0$ each vertex stands alone and $m_v(h)=\tanh h$. Write the partition polynomial with activities $z_i$ for negative spins and divide out the all-plus weight. With separate variables for half-edges each edge contributes $1+\rho(z_i+z_j)+z_i z_j$, $\rho=e^{-2K_{ij}}\in(0,1)$, which is nonzero in the open bidisk since $|1+\rho z|>|\rho+z|$ there. To identify two spin copies at a vertex replace $A+Bz_1+Cz_2+Dz_1z_2$ by $A+Dz$. For the other variables fixed in their open disks, setting $z_1=z_2$ and taking the product of the roots gives $|D|\le|A|$, $A\ne0$. Thus the contraction preserves nonvanishing. Isolated vertices have factor $1+z_i$. Spin reversal gives the circle theorem for common activity.}
+{先回顾多元 Lee--Yang 论证的一种短证 \cite{LY,SS}。先删去零耦合边，再取连通分量。$K=0$ 时各点孤立，$m_v(h)=\tanh h$。对负自旋取活度 $z_i$，将配分多项式除以全正态权重。各半边分别取变量，每条边贡献 $1+\rho(z_i+z_j)+z_i z_j$，其中 $\rho=e^{-2K_{ij}}\in(0,1)$。在开双圆盘内它不为零，因为 $|1+\rho z|>|\rho+z|$。在同一顶点合并两个自旋副本时，将 $A+Bz_1+Cz_2+Dz_1z_2$ 换成 $A+Dz$。固定其余变量于开圆盘内，令 $z_1=z_2$，由两根之积得 $|D|\le|A|$、$A\ne0$。故收缩保持非零。孤立点的因子为 $1+z_i$。再用自旋反演，得到共同活度的圆定理。}
+
+\bi{Write the polynomial as $A+z_v B$ with the other activities equal to $z$. For $|z|<1$ we have $|B/A|\le1$. Thus the local magnetization $(A-zB)/(A+zB)$ has positive real part and takes value one at zero. Its Herglotz probability measure is symmetric under conjugation and supported at the zeros. Indeed on every other arc the ratio is analytic with zero real part by spin reversal. Combining conjugate terms yields \eqref{eq:rep}. If the graph is connected, every vertex sees every zero. To see strict nonvanishing for $|z_i|\le1$ with one strict inequality, single out that vertex. In $A$ each neighbouring activity is multiplied by $e^{-2K_{iv}}$. Induction in each remaining component gives $A\ne0$ and continuity gives $|B|\le |A|$. The same argument gives $A\ne0$ even if the original activities are all on the unit circle. At a zero the numerator is $2A\ne0$.}
+{将多项式写为 $A+z_v B$，其余活度同取 $z$。在 $|z|<1$ 内有 $|B/A|\le1$。故单点磁化 $(A-zB)/(A+zB)$ 实部为正，在零点处取一。其 Herglotz 概率测度关于共轭对称，支撑于配分多项式的零点，因为在其余各弧上该比值解析，且由自旋反演知实部为零。合并共轭项得式 \eqref{eq:rep}。连通图中每个顶点都能见到全部零点。为证 $|z_i|\le1$ 且有一个严格不等式时多项式非零，取该顶点为 $v$。在 $A$ 中每个邻点的活度乘以 $e^{-2K_{iv}}$。对余下各分量归纳得 $A\ne0$，由连续性得 $|B|\le |A|$。即使原活度全在单位圆上，同一方法仍给出 $A\ne0$。在配分多项式的零点，分子为 $2A\ne0$。}
+
+\bi{Writing the common-activity polynomial as $P(z)$, the averaged response is $1-2zP'(z)/(|F|P(z))$. Hence the average of the local measures is exactly the empirical angular distribution. For the averaged Stieltjes representation see also Moussa \cite[eqs.~(34),(36)]{Mou}. Limits of these measures are determined by the responses for $h>0$, since dividing by $u$ in \eqref{eq:rep} and expanding in $1-u^2$ gives all moments of $\cos^2\theta$. Compactness yields the limits specified in Section~1.}
+{记共同活度多项式为 $P(z)$，平均响应为 $1-2zP'(z)/(|F|P(z))$。故单点测度的平均正是零点角经验分布。平均响应的 Stieltjes 表示亦见 Moussa \cite[式 (34)、(36)]{Mou}。这些测度的极限由 $h>0$ 时的响应确定，因为把式 \eqref{eq:rep} 除以 $u$ 再按 $1-u^2$ 展开即得 $\cos^2\theta$ 的全部矩。紧性遂给出第一节所述的测度极限。}
+
+\subsection{\bi{Coefficients and a radius criterion}{系数和半径判据}}
+\bi{For a finite graph write $b_{v,l}=[z^l]m_v(\ii z)/\ii$ for positive odd $l$. These coefficients are nonnegative and nondecreasing in every ferromagnetic bond by the corrected zero-field Ursell monotonicity theorem \cite[Theorem 1, eq.~(4)]{CJN}. Indeed they are $(-1)^{(l-1)/2}/l!$ times the sum of the order $l+1$ joint cumulants with one site fixed at $v$, repetitions allowed. From \eqref{eq:rep} the integrand for the imaginary argument after division by $\ii$ is}
+{对有限图和正奇数 $l$，记 $b_{v,l}=[z^l]m_v(\ii z)/\ii$。这些系数非负，随每条铁磁键增强而不减，依据是修正后的零场 Ursell 单调性定理 \cite[定理 1，式 (4)]{CJN}。事实上，它们等于将一个点固定在 $v$、其余点允许重复的 $l+1$ 阶联合累积量求和再乘 $(-1)^{(l-1)/2}/l!$。由式 \eqref{eq:rep}，在虚场除以 $\ii$ 后的被积函数为}
+\[
+ \frac{\sin z\cos z}{\sin^2\theta-\sin^2 z}
+    =\frac{\cot(\theta-z)-\cot(\theta+z)}{2}.
+\]
+\bi{The partial fractions of the cotangent give, with an absolute constant $C$,}
+{由余切的部分分式展开得到，其中 $C$ 为绝对常数，}
+\begin{equation}\label{eq:moment}
+ b_{v,l}=\int \sum_{k\in\Z}(\theta+k\pi)^{-l-1}\,\dd\nu_{v,F}(\theta),
+ \quad
+ \theta^{-l-1}\le\sum_{k\in\Z}(\theta+k\pi)^{-l-1}\le C\theta^{-l-1}.
+\end{equation}
+\bi{For the upper bound use $|\theta+k\pi|\ge(2|k|-1)\theta$ for $k\ne0$. On our modified graphs \eqref{eq:three} gives convergence of each derivative and a uniform bound two orders higher, so \eqref{eq:moment} passes to $\nu_v$ by uniform integrability. In infinite volume $b_{v,l}$ denotes the signed derivative divided by $l!$.}
+{上界用到 $k\ne0$ 时 $|\theta+k\pi|\ge(2|k|-1)\theta$。在两张改图上，式 \eqref{eq:three} 给出各阶导数的收敛以及高两阶的一致界，故式 \eqref{eq:moment} 可由一致可积性传给 $\nu_v$。在无限体积中 $b_{v,l}$ 表示相应带符号的导数除以 $l!$。}
+
+\begin{corollary}\label{cor:radius}
+\bi{On any connected locally finite graph with finite strictly positive bond couplings, let $\theta_*$ be the infimum of the first folded angles over finite connected subgraphs. For the free response defined by exhaustion and spin reversal, every vertex has Taylor radius $\theta_*$ if $\theta_*>0$. If $\theta_*=0$ no vertex has an analytic response at zero, and every smooth response there has Taylor radius zero.}
+{在任一连通局部有限图上，设各键耦合有限且严格为正。记有限连通子图的首个折叠角的下确界为 $\theta_*$。以自由耗尽和自旋反演定义响应。当 $\theta_*>0$ 时每个点的 Taylor 半径为 $\theta_*$。当 $\theta_*=0$ 时没有一个点在零场解析，任何在该处光滑的响应均有零 Taylor 半径。}
+\end{corollary}
+\begin{proof}
+\bi{In finite connected graphs every vertex sees the first pole. The first angle is nonincreasing under enlargements by coefficient comparison at a vertex of the smaller graph, also a consequence of \cite{CJN}. Thus along any connected exhaustion the radii decrease to $\theta_*$. For a positive gap the integral is analytic inside this disk and finite-volume Taylor coefficients converge by the uniform bound on smaller disks. They dominate those of every preceding volume, giving the reverse radius bound. This is the local version of a comparison used for lattice pressures in \cite{JN}.}
+{有限连通图中每个点都见到首极点。在小图中的点比较系数可知首角随扩图不增，这也是 \cite{CJN} 的推论。因此沿任意连通耗尽，半径降到 $\theta_*$。有正间隙时积分在此圆盘内解析，在小圆盘上一致有界，有限体积 Taylor 系数收敛。它们支配此前任一体积的系数，从而给出反向半径界。对格子压强的相关比较见 \cite{JN}。}
+
+\bi{Suppose now that $m_v$ is smooth at zero. With $w=\sin^2\theta$ and $t=\tanh^2 h$, $m_v(h)/\tanh h$ has a one-sided expansion to each order in $t$ by oddness. Its integral is $\int (w+t(1-w))^{-1}\dd\nu_v$. At $t\downarrow0$ monotone convergence gives $\int w^{-1}<\infty$. Subtract the terms through order $n-1$ and divide by $(-t)^n$. The geometric remainder has integrand $(1-w)^n w^{-n}/(w+t(1-w))$. Induction and monotone convergence give all inverse moments and identify each Taylor coefficient. Substituting formally gives \eqref{eq:moment} for the limit. To compare with the finite volumes when the gap is zero, use the $x=1-t$ expansion of this integral. Its coefficients are the moments of $1-w$.}
+{再设 $m_v$ 在零处光滑。置 $w=\sin^2\theta$、$t=\tanh^2 h$，由奇性 $m_v(h)/\tanh h$ 对 $t$ 有任意阶单侧展开。其积分为 $\int (w+t(1-w))^{-1}\dd\nu_v$。当 $t\downarrow0$ 时，单调收敛给出 $\int w^{-1}<\infty$。减去直到 $n-1$ 阶的项并除以 $(-t)^n$，几何余项的被积函数为 $(1-w)^n w^{-n}/(w+t(1-w))$。归纳和单调收敛给出全部逆矩并识别各阶系数。形式代换得到极限的式 \eqref{eq:moment}。在零间隙时为比较有限体积，考虑该积分关于 $x=1-t$ 的展开，系数为 $1-w$ 的矩。}
+
+\bi{These moments are nondecreasing under bond addition by the finite-volume coefficient comparison in \cite{Rep}. Hence the derivatives divided by factorials in $x$ at $x=1$, obtained as increasing limits from the left, dominate the finite-volume ones. Finally $\tan z$ and $x-1=\tan^2 z$ have nonnegative coefficients. This gives domination of each finite-volume $b_{v,l}$ and proves the zero-radius assertion.}
+{由 \cite{Rep} 的有限体积系数比较，这些矩在加键时不减。故在 $x=1$ 处由左侧递增极限得到的各阶 $x$ 导数除以阶乘均支配有限体积的相应值。最后 $\tan z$ 与 $x-1=\tan^2 z$ 的系数均非负。这就得到对每个有限体积 $b_{v,l}$ 的支配，证明了零半径结论。}
+\end{proof}
+
+\subsection{\bi{A finite-volume comparison used by the criterion}{半径判据用到的有限体积比较}}
+\bi{For completeness we supply the two-replica argument from \cite{Rep}. It is needed only for the general zero-gap assertion. Set $x=1-u^2$, $F_v=m_v/u$ for a finite graph, $P=Ze^{-\sum_e K_e}/(2\cosh h)^{|V|}$, $R_D=P_{G-D}/P_G$, $L_{ab}=1-\langle\sigma_a\sigma_b\rangle$, $B_{v;e}=\partial_{K_e}F_v$. The functions are rational in $x$ and regular at $x=0$. With independent spin copies let $s_i=(\sigma_i+\tau_i)/2$, $d_i=(\sigma_i-\tau_i)/2$. Then}
+{为叙述完整，补写 \cite{Rep} 的双副本论证。只有上面一般图零间隙的论断用到它。对有限图置 $x=1-u^2$、$F_v=m_v/u$、$P=Ze^{-\sum_e K_e}/(2\cosh h)^{|V|}$、$R_D=P_{G-D}/P_G$、$L_{ab}=1-\langle\sigma_a\sigma_b\rangle$、$B_{v;e}=\partial_{K_e}F_v$。它们是关于 $x$ 的有理函数且在 $x=0$ 正则。对于两个独立自旋副本令 $s_i=(\sigma_i+\tau_i)/2$、$d_i=(\sigma_i-\tau_i)/2$。则}
+\[
+ uB_{v;ab}=2\langle d_v(d_a s_b+s_a d_b)\rangle,\qquad
+ \sigma_i\sigma_j+\tau_i\tau_j=2(s_i s_j+d_i d_j).
+\]
+\bi{Expand the factors $\exp(2K_{ij}d_i d_j)$ as $1+(\exp(2K_{ij}d_i d_j)-1)$. In the first summand the selected component of $v$ must contain $a$ and omit $b$ by sign reversal on that component. Its vertices have $s_i=0$. The outside sum therefore gives the two-copy weight on $G-D$, times $m_b^{G-D}$ for the insertion. Including a singleton when $v=a$ yields}
+{逐边将 $\exp(2K_{ij}d_i d_j)$ 展成 $1+(\exp(2K_{ij}d_i d_j)-1)$。对第一项，由分量内反号对称，所选边中 $v$ 所在分量必须含 $a$，又因其每点都有 $s_i=0$，分量不得含 $b$。对外面求和就得到 $G-D$ 上的双副本权重以及插入量 $m_b^{G-D}$。当 $v=a$ 时计入单点分量，得到}
+\[
+ B_{v;ab}=\sum_{\substack{v,a\in D\\b\notin D}} W_D(v,a)F_b^{G-D}
+          +\sum_{\substack{v,b\in D\\a\notin D}} W_D(v,b)F_a^{G-D},
+\]\[
+ W_D(v,a)=2(x/2)^{|D|}R_D^2 e^{-2\sum_{e\cap D\ne\varnothing}K_e}T_D(v,a).
+\]
+\bi{Here $T_D(v,a)$ is the mean over independent symmetric signs $\epsilon_i$ of}
+{其中 $T_D(v,a)$ 为下式对独立对称符号 $\epsilon_i$ 的平均}
+\[
+ \epsilon_v\epsilon_a
+  \sum_{\substack{A\subseteq E(D)\\(D,A)\ \mathrm{connected}}}
+  \prod_{ij\in A}\big(\cosh(2K_{ij})-1+\epsilon_i\epsilon_j\sinh(2K_{ij})\big).
+\]
+\bi{All surviving terms are nonnegative. Differentiating $-2x\partial_x\log P=\sum_v(F_v-1)$ in a coupling and separately deleting a bond give}
+{未被抵消的项均非负。对 $-2x\partial_x\log P=\sum_v(F_v-1)$ 关于耦合求导，另行删除一条边，给出}
+\[
+ 2n[x^n]L_e=\sum_v[x^n]B_{v;e},\qquad
+ P_{G\setminus e}/P_G=1+(e^{2K_e}-1)L_e/2 .
+\]
+\bi{Induct on the degree simultaneously for all graphs. At degree zero $R_D=F_v=1$ and $L_e=B_{v;e}=0$. Since each $W_D$ starts at positive degree, the next coefficient of $B$ is nonnegative, hence so is that of $L$. Deleting all edges meeting $D$ one by one gives the claim for $R_D$ by multiplication. Integration in the couplings gives the claim for $F_v$ and its coefficientwise monotonicity.}
+{对全部图同时按次数归纳。零阶 $R_D=F_v=1$ 且 $L_e=B_{v;e}=0$。各 $W_D$ 从正次数开始，故 $B$ 的下一阶系数非负，$L$ 的也非负。依次删除碰到 $D$ 的各边，以乘积得到 $R_D$ 的相应断言。沿耦合积分即得 $F_v$ 的结论及其逐项单调性。}
+
+\subsection{\bi{A lower bound from ordered segments}{有序段给出的下界}}
+\bi{Return to $\Gb,\Gs$ and take $\tanh K\ge p_*$. Let $y$ be the lower left corner of an odd segment $C_j$. In the isolated segment, $\chi_y\ge\delta_* V_j$ by free FK comparison. Set $a'=4/(\delta_* V_j)<1$ for large $j$. In \eqref{eq:rep}, restricting to $\sin\theta\ge a'$ gives}
+{回到 $\Gb,\Gs$，取 $\tanh K\ge p_*$。令 $y$ 为奇数段 $C_j$ 的左下角。在该段独立成图时，由自由 FK 比较有 $\chi_y\ge\delta_* V_j$。对大 $j$ 置 $a'=4/(\delta_* V_j)<1$。在式 \eqref{eq:rep} 中限制到 $\sin\theta\ge a'$，有}
+\[
+ \int_{\sin\theta\ge a'}\frac{\dd\nu_{y,C_j}(\theta)}{\sin^2\theta}
+ \le \frac{2}{a'}m_{y,C_j}(\atanh a')\le\delta_* V_j/2.
+\]
+\bi{The integral over all angles is $\chi_y$. Thus the complementary range contributes at least half the lower bound. Using $\theta\le(\pi/2)\sin\theta$ in \eqref{eq:moment} yields $b_{y,l}\ge(cV_j)^l$ for some $c>0$ independent of $j,l$.}
+{全角域的积分等于 $\chi_y$，故互补区域至少贡献原下界的一半。在式 \eqref{eq:moment} 中用 $\theta\le(\pi/2)\sin\theta$，得 $b_{y,l}\ge(cV_j)^l$，某个 $c>0$ 与 $j,l$ 无关。}
+
+\bi{Keep the segment and a simple path from $y$ to fixed $v$, otherwise disjoint from the segment, of length $D_j\le C_v+2L_{j-1}$. Such a path follows the bottom sides and then a fixed route. Adding a leaf with field $\ii z$ to a vertex of response $\ii g$ changes the observed response, now at the leaf and divided by $\ii$, to}
+{保留该段和 $y$ 通往固定点 $v$ 的简单路径，路径除 $y$ 外不碰该段，长度 $D_j\le C_v+2L_{j-1}$。可沿底边再接固定路线。给响应为 $\ii g$ 的点接上场为 $\ii z$ 的叶子，改在叶子处观察，响应除以 $\ii$ 得}
+\[
+ \frac{\tan z+(\tanh K)g}{1-(\tanh K)g\tan z}.
+\]
+\bi{Each coefficient dominates the preceding coefficient of the same degree multiplied by $\tanh K$. Restoring all bonds by \cite{CJN} and passing to the limit via \eqref{eq:three} gives $b_{v,l}\ge(\tanh K)^{D_j}(cV_j)^l$. Choose odd $j$ by $L_{j-1}\le l<L_{j+1}$. Now $D_j=O_v(l)$, $j\sim(s/\log2)^{1/s}(\log l)^\ar$, and}
+{各阶系数至少为前一步同阶系数乘 $\tanh K$。借助 \cite{CJN} 恢复各键，再由式 \eqref{eq:three} 过渡到极限，得 $b_{v,l}\ge(\tanh K)^{D_j}(cV_j)^l$。由 $L_{j-1}\le l<L_{j+1}$ 确定奇数 $j$。此时 $D_j=O_v(l)$、$j\sim(s/\log2)^{1/s}(\log l)^\ar$，并且}
+\[
+ l^{-1}\log(b_{v,l}/l!)\ge\log(V_j/l)-O_v(1)
+       \ge j\log4-\log b_{j+1}-O_v(1).
+\]
+\bi{The cost $\log b_{j+1}$ is $o(j)$ for $s<2$ and $(j+3)\log2$ for $s=2$. Together with Section~\ref{sec:smooth} this proves the claims about $U_v(l)$.}
+{损失项 $\log b_{j+1}$ 在 $s<2$ 时是 $o(j)$，在 $s=2$ 时是 $(j+3)\log2$。结合第 \ref{sec:smooth} 节，即得关于 $U_v(l)$ 的各项结论。}
+
+\subsection{\bi{Two tails near zero}{零点附近的两种尾部}}
+\bi{For even $m=l+1$ put $I_m=\int\theta^{-m}\dd\nu_v$. By \eqref{eq:moment}, $(\log I_m^{1/m}-\log m)/(\log m)^\ar$ has the same liminf and limsup as $U_v$. Denote these by $d_-,d_+$. For $B>d_+$ choose even $m\sim R\exp(-B(\log R)^\ar)$. Markov's inequality at $\theta^{-1}\ge(\operatorname{arccot}R)^{-1}\sim R$ gives}
+{对偶数 $m=l+1$ 置 $I_m=\int\theta^{-m}\dd\nu_v$。由式 \eqref{eq:moment}，$(\log I_m^{1/m}-\log m)/(\log m)^\ar$ 与 $U_v$ 的下极限、上极限分别相同，记为 $d_-,d_+$。取 $B>d_+$，选偶数 $m\sim R\exp(-B(\log R)^\ar)$。用 Markov 不等式于 $\theta^{-1}\ge(\operatorname{arccot}R)^{-1}\sim R$，得}
+\[
+ -\log T_v(R)\ge c_B m(\log m)^\ar.
+\]
+\bi{For $0<b<d_-$ choose even $m\sim R\exp(-b(\log R)^\ar)$. Now the complementary range contributes $o(I_m)$. Cauchy--Schwarz gives $I_m^2/4\le T_v(R) I_{2m}$, so $-\log T_v(R)\le O(m\log m)$. Thus the lower and upper limits for $W_v$ lie in $[d_-,d_+]$.}
+{取 $0<b<d_-$，选偶数 $m\sim R\exp(-b(\log R)^\ar)$。这时互补区域贡献为 $o(I_m)$。Cauchy--Schwarz 不等式给出 $I_m^2/4\le T_v(R) I_{2m}$，故 $-\log T_v(R)\le O(m\log m)$。因此 $W_v$ 的下极限和上极限都在 $[d_-,d_+]$ 中。}
+
+\bi{For the common empirical law, \eqref{eq:rep} reads}
+{对于共同的经验分布，式 \eqref{eq:rep} 化为}
+\[
+ \partial_h p=u+(1-u^2)\int \frac{u}{u^2+\tan^2\theta}\,\dd\nu(\theta).
+\]
+\bi{Omit the endpoint $\pi/2$ in the integral and let $\rho_\eps$ be $1/\eps$ times the pushforward of the remaining measure by $y=\tan\theta/\eps$. Setting $u=b\eps$ gives}
+{在积分内略去端点 $\pi/2$，令 $\rho_\eps$ 为余下测度经 $y=\tan\theta/\eps$ 推前后乘 $1/\eps$ 的测度。令 $u=b\eps$ 得}
+\[
+ \int_0^\infty \frac{b}{b^2+y^2}\,\dd\rho_\eps(y)\longrightarrow M(K)
+ \qquad(b>0).
+\]
+\bi{Taking $b=R$ before the limit gives $\rho_\eps([0,R])\le CR$ if $R\eps<1/2$ by the bound $|\partial_h p|\le1$. Otherwise use the total mass bound $1/\eps$. Thus every sequence $\eps\downarrow0$ has a vaguely convergent subsequence, and dyadic summation bounds the tail above $R$ in the last integral by $O_b(1/R)$. Its limit determines the measure uniquely. Indeed after weighting by $w=(1+y^2)^{-1}$, a finite measure results and the kernels become $b/(1+(b^2-1)w)$. Expansion at $b=1$ determines all its moments in $w$. The solution is $(2M(K)/\pi)\dd y$. Evaluating on $[0,1]$ with $\eps=\tan\theta$ proves \eqref{eq:bulk} and completes Theorem~\ref{th:response}.}
+{极限前先取 $b=R$，当 $R\eps<1/2$ 时由 $|\partial_h p|\le1$ 可得 $\rho_\eps([0,R])\le CR$。否则用总质量界 $1/\eps$。故任意 $\eps\downarrow0$ 都有依稀收敛子列，且上式积分在 $R$ 以上的尾项由二进分段求和控制为 $O_b(1/R)$。所得积分极限唯一确定测度。事实上，以 $w=(1+y^2)^{-1}$ 加权得到有限测度，核变为 $b/(1+(b^2-1)w)$。在 $b=1$ 附近展开即可确定关于 $w$ 的所有矩。原极限测度为 $(2M(K)/\pi)\dd y$。令 $\eps=\tan\theta$ 后计算 $[0,1]$ 的测度，得到式 \eqref{eq:bulk}，定理 \ref{th:response} 得证。}

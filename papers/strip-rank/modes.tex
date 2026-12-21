@@ -1,0 +1,63 @@
+\section{\bi{Reflection and particle number}{反射与粒子数}}\label{sec:mode}
+\bi{On one column use the uniform probability inner product. Let $X_i$ multiply by spin $i$, $Z_i$ reverse it, and $\vac$ be the constant one. Put}
+{在单列上取均匀概率内积。令 $X_i$ 乘以第 $i$ 个自旋，$Z_i$ 翻转它，$\vac$ 为常数一。取}
+\[
+ t=\tanh K,\; w=\tanh H,\; h=-\tfrac12\log t,\quad
+ D=\exp(h\sum_i(Z_i-I)),\quad V=\exp(H\sum_{i<k} X_iX_{i+1}).
+\]
+\bi{Here $h$ is the dual coupling. Up to a common scalar the horizontal step is $D$, with eigenvalue $t^{|A|}$ on the spin monomial indexed by $A$. The symmetrized transfer and insertion are}
+{这里 $h$ 是对偶耦合。除去公共标量，横向转移为 $D$，在以 $A$ 标记的自旋单项式上的特征值为 $t^{|A|}$。对称转移和插入为}
+\[
+ S=D^{1/2}VD^{1/2},\qquad S_j=D^{1/2}VX_jD^{1/2}=S O_j,\quad
+ O_j=D^{-1/2}X_jD^{1/2}.
+\]
+\bi{Both $S$ and $S_j$ are symmetric, and $S$ is positive definite. Since $D\vac=\vac$, the unnormalized left vectors are $S^{L-n} S_jS^{n-1}\vac$. For $\delta=1$ insert the middle transfer in their inner product. Hence $M_{\JJ,L}$ is the Gram matrix of}
+{$S$ 与 $S_j$ 都对称，$S$ 正定。由 $D\vac=\vac$，左侧未归一化向量为 $S^{L-n} S_jS^{n-1}\vac$。当 $\delta=1$ 时在内积中插入中列转移。故 $M_{\JJ,L}$ 是下列向量的 Gram 矩阵，}
+\[
+ \frac{S^{L+\delta/2}v_{jn}}{\norm{S^{L+\delta/2}\vac}},\qquad
+ v_{jn}=S^{-(n-1)}O_jS^{n-1}\vac.
+\]
+\bi{The rank is the dimension of the span of the $v_{jn}$.}
+{秩就是 $v_{jn}$ 的张成空间维数。}
+
+\subsection{\bi{Folding the real generators}{实生成元的反射配对}}
+\bi{Use $a_i=(\prod_{\ell<i}Z_\ell)X_i$, $b_i=Z_i a_i$. Distinct generators anticommute, $a_i^2=1$, $b_i^2=-1$, $Z_i=-a_i b_i$, and $X_iX_{i+1}=-b_i a_{i+1}$. For $J$ reversing the $k$ coordinates and $a(v)=\sum v_i a_i$, define}
+{取 $a_i=(\prod_{\ell<i}Z_\ell)X_i$，$b_i=Z_i a_i$。不同生成元反对易，$a_i^2=1$，$b_i^2=-1$，$Z_i=-a_i b_i$，$X_iX_{i+1}=-b_i a_{i+1}$。以 $J$ 表示 $k$ 个坐标的逆序矩阵，记 $a(v)=\sum v_i a_i$，定义}
+\[
+ d^\dagger(v)=\tfrac12(a(v)-b(Jv)),\qquad d(v)=\tfrac12(a(v)+b(Jv)).
+\]
+\bi{They are transposes with $\{d(v),d^\dagger(u)\}=v^\top u$ and the other two anticommutators zero. Thus they act as exterior multiplication and contraction on $\bigwedge\R^k$. Indeed the commuting occupation projections give a common eigenvector, and emptying its occupied modes and then creating all subsets gives the $2^k$ orthonormal basis vectors. Since $(a_i+b_i)\vac=0$, the vector $\vac$ fills $W=\ker(J+I)$ and leaves $W^\perp$ empty. It is a unit volume form on $W$.}
+{二者互为转置，满足 $\{d(v),d^\dagger(u)\}=v^\top u$，其余两类反对易子为零。因此可在 $\bigwedge\R^k$ 上分别作为外乘和收缩。事实上，可交换的占据投影有共同本征向量，先清空其占有模式，再创建各子集，即得 $2^k$ 个标准正交基向量。由 $(a_i+b_i)\vac=0$，向量 $\vac$ 占满 $W=\ker(J+I)$ 而让 $W^\perp$ 全空，是 $W$ 上的单位体积元。}
+
+\bi{On generator coefficients in $(a,b)$ order, conjugation by $S$ acts by the following matrix. Write $c=\cosh h$, $s=\sinh h$, $Q=\cosh(2H)$, $u=\sinh(2H)$, $P_{i+1,i}=1$ with other entries zero, and $Q_a=\operatorname{diag}(1,Q,\ldots,Q)$.}
+{在 $(a,b)$ 顺序的生成元系数上，$S$ 的共轭作用如下。记 $c=\cosh h$，$s=\sinh h$，$Q=\cosh(2H)$，$u=\sinh(2H)$，令 $P_{i+1,i}=1$ 而其余元为零，$Q_a=\operatorname{diag}(1,Q,\ldots,Q)$。}
+\begin{align*}
+ T&=T_0\begin{pmatrix}Q_a&-uP\\-uP^\top&JQ_aJ\end{pmatrix}T_0
+   =\begin{pmatrix}C&BJ\\ JB&JCJ\end{pmatrix},
+ &T_0&=\begin{pmatrix}cI&sI\\sI&cI\end{pmatrix},\\
+ C&=\cosh(2h)Q I-\xi(P+P^\top)-\ell e_1e_1^\top-\ell' e_ke_k^\top,\\
+ \xi&=csu,\qquad \ell=c^2(Q-1),\qquad \ell'=s^2(Q-1).
+\end{align*}
+\bi{The first identity follows by conjugating each pair with its exponential. After reversing the second block of coordinates, $T$ has equal diagonal blocks $C$ and equal off-diagonal blocks $B$. Both are symmetric. Preservation of the anticommutators gives $CB=BC$ and $C^2-B^2=I$. Thus $A=C-B$ is positive definite by compression of $T$, with inverse $C+B$, and}
+{逐对用指数共轭即得第一式。将第二组坐标逆序后，$T$ 的两个对角块均为 $C$，非对角块均为 $B$，二者对称。保持反对易关系给出 $CB=BC$ 和 $C^2-B^2=I$。因此 $A=C-B$ 由 $T$ 的压缩可知正定，其逆为 $C+B$，并且}
+\[
+ S d^\dagger(v)S^{-1}=d^\dagger(Av),\qquad
+ S d(v)S^{-1}=d(A^{-1}v).
+\]
+\bi{Consequently $S$ preserves the number of particles. Up to one scalar it acts by $\bigwedge^N A$ in degree $N$, by applying the identities to the empty vacuum and its creations. The irreducible tridiagonal $C$ has simple eigenvalues and both ends of each eigenvector are nonzero, by its recurrence. In an orthonormal common eigenbasis $u_i$ write}
+{因此 $S$ 保持粒子数。将恒等式用于全空真空及各创建态，得除同一标量外，在 $N$ 次空间上 $S$ 作用为 $\bigwedge^N A$。由不可约三对角矩阵 $C$ 的递推关系，特征值均为单根，本征向量两端分量都非零。在共同标准正交本征基 $u_i$ 上记}
+\[
+ Au_i=z_i u_i,\qquad Cu_i=\lambda_i u_i,\qquad
+ \lambda_i=(z_i+z_i^{-1})/2,\quad \gamma_i=|\log z_i|.
+\]
+
+\subsection{\bi{The upper bound}{上界}}
+\bi{For $j\le\lceil k/2\rceil$, $O_j$ is up to sign the product of the first $j-1$ pairs $a_i,b_i$, followed by $c a_j-s b_j$. In the $d$ site basis, each summand flips $r=r_j$ different occupations. Indeed $a_i$ flips $i$ and $b_i$ flips $k+1-i$. Acting on any vector of degree $m$, the possible changes are $u_+-u_-$ with $u_++u_-=r$, $u_+\le p$, $u_-\le m$. Conjugation by powers of $S$ preserves this restriction. Also the conjugated product has only $r$ linear factors. In any orthonormal basis adapted to $W^\perp\oplus W$ it makes at most $r$ changes from $\vac$, of odd total parity. Thus}
+{当 $j\le\lceil k/2\rceil$，$O_j$ 至多差一符号为前 $j-1$ 对 $a_i,b_i$ 与末因子 $c a_j-s b_j$ 之积。在 $d$ 的站点基中，每一项翻转 $r=r_j$ 个不同位置，因为 $a_i$ 翻转 $i$，$b_i$ 翻转 $k+1-i$。作用于任一 $m$ 次向量时，粒子数变化为 $u_+-u_-$，其中 $u_++u_-=r$，$u_+\le p$，$u_-\le m$。用 $S$ 的幂共轭保持此限制。又因共轭后的乘积只有 $r$ 个线性因子，在适配 $W^\perp\oplus W$ 的任一标准正交基中，相对 $\vac$ 至多有 $r$ 个变化，总奇偶性为奇。故}
+\[
+ v_{jn}\in\bigoplus_{(a,b)\in\mathcal A_r}
+ \left(\bigwedge^{a} W^\perp\right)\wedge
+ \left(\bigwedge^{m-b}W\right).
+\]
+\bi{Here $a$ counts added particles and $b$ counts holes, so $a-b=u_+-u_-$. To include bottom rows let $\mathcal R$ reverse the spins in the column and $\Pi=\prod Z_i$. Directly $\mathcal R a_i\mathcal R=\Pi b_{k+1-i}$ and $\mathcal R b_i\mathcal R=\Pi a_{k+1-i}$. Thus $\mathcal R d^\dagger(v)\mathcal R=-\Pi d^\dagger(v)$ and $\mathcal R d(v)\mathcal R=\Pi d(v)$. Every individual occupation projection is preserved, so the reversed row lies in the same sector sum. Taking the union proves the bound.}
+{这里 $a$ 为新增粒子数，$b$ 为空穴数，故 $a-b=u_+-u_-$。为处理下半行，以 $\mathcal R$ 逆序排列整列自旋，$\Pi=\prod Z_i$。直接算得 $\mathcal R a_i\mathcal R=\Pi b_{k+1-i}$，$\mathcal R b_i\mathcal R=\Pi a_{k+1-i}$。故 $\mathcal R d^\dagger(v)\mathcal R=-\Pi d^\dagger(v)$，$\mathcal R d(v)\mathcal R=\Pi d(v)$。各个占据投影均保持不变，故镜像行仍在相同的扇区和内。取并集即得上界。}

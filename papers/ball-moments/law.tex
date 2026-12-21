@@ -1,0 +1,72 @@
+\section{\bi{Directions, distance differences and finite counts}{方向、距离差及有限计数}}\label{local}
+\paragraph{\bi{Sampling at the origin.}{将根移至原点。}}
+\bi{Choose uniformly among the orientation-preserving tiling symmetries that send $o$ into the ball. Stabilizers have equal finite size. Inversion preserves the sampling set, so after recentering a uniform root at $o$ the old center $w$ is uniform in the same ball. This applies to both metrics. We keep the embedding while sampling and then forget it.}
+{在将 $o$ 移进球内的保向镶嵌对称中等概率抽取一个。各点稳定子有限且同阶。取逆保持抽样集合，故将均匀根移回 $o$ 后，旧球心 $w$ 仍在同一球内均匀分布。两种距离均如此。抽样时保留嵌入，随后忘去。}
+
+\begin{lemma}\label{angle}
+\bi{For uniform $w\in S_N$, the direction from $o$ converges in distribution to a nonatomic law $\omega$. For almost every direction $\xi$ under that law, simultaneously for all $v\in G$, there exists an integer}
+{在 $S_N$ 中均匀取 $w$，从 $o$ 看到的方向依分布收敛到无原子分布 $\omega$。对该分布下几乎所有方向 $\xi$，同时对全部 $v\in G$，下述整数极限存在}
+\[
+ b_\xi(v)=\lim_{w\to\xi}\big(d(v,w)-d(o,w)\big),
+\]
+\bi{where convergence to $\xi$ is in the closed hyperbolic disk.}
+{其中 $w\to\xi$ 按双曲平面的闭盘紧化理解。}
+\end{lemma}
+\begin{proof}
+\bi{Each fixed-width hyperbolic tube around a ray from $o$ contains $O(1)$ points per sphere, uniformly in the direction. Indeed, by taking graph geodesics to vertices near the ray and extracting a subsequence, the Morse bound supplies a graph ray $\gamma$ at bounded Hausdorff distance. Tube points on $S_N$ are within bounded graph distance of $\gamma(N)$ by comparison of radii.}
+{从 $o$ 出发的双曲射线的固定宽邻域在每层只含 $O(1)$ 个点，常数对方向一致。事实上，取通往靠近该射线的远点的图测地线，再抽子列，由 Morse 界得到一条 Hausdorff 距离有界的图射线 $\gamma$。比较图半径可知，邻域中 $S_N$ 上的点距 $\gamma(N)$ 的图距离有界。}
+
+\bi{Restrict the counts of Section~\ref{shell} to points with directions in an arc $I$. In each identity \eqref{counts}, parent edges or opposite ends of a face or a pair of faces have uniformly bounded length or separation. Each omitted pairing must come within bounded distance of a bounding ray. The resulting errors are $O(1)$ per level, including endpoints and the initial terms. Thus the generating series of the restricted sphere counts has denominator $(1-u)P(u)$ and a numerator analytic for $|u|<1$, by matrix elimination. Extracting the possible simple pole at $t$ gives a limit for $|S_N\cap I|/|S_N|$.}
+{将第 \ref{shell} 节的计数限制到方向在某弧 $I$ 内的点。式 \eqref{counts} 各项的配对只跨一条父边、一个面或相邻的两个面，间距有界。失配必在两条边界射线的有界邻域内。含端点及初始项在内，每层误差均为 $O(1)$。故矩阵消元给出受限球面计数的生成函数，分母可取 $(1-u)P(u)$，分子在 $|u|<1$ 内解析。提取 $t$ 处可能的单极点，就得到 $|S_N\cap I|/|S_N|$ 的极限。}
+
+\bi{For a fixed $\xi$ and integer $a$, take an open arc sufficiently small about $\xi$. For all large $N$, geodesics to its sphere points pass within a uniform distance of $\gamma(a)$, by continuity of hyperbolic rays on bounded segments and the Morse bound. The fraction of such points is at most $C\lambda^{-a}$ by sphere growth, with $C$ independent of $a$. Each weak limit gives $\{\xi\}$ at most this mass. Letting $a\to\infty$ proves atomlessness. The arc limits therefore determine a single weak limit.}
+{固定方向 $\xi$ 和整数 $a$，取包含 $\xi$ 的充分小开弧。由双曲射线在有界段上的连续性及 Morse 界，对充分大的 $N$，通往弧中各球面点的图测地线都经过 $\gamma(a)$ 的一致有界邻域。由球面增长，相应点数占比至多 $C\lambda^{-a}$，其中 $C$ 与 $a$ 无关。每个弱极限在 $\{\xi\}$ 上的质量至多如此。令 $a\to\infty$ 即得无原子性，故各弧的极限唯一确定弱极限。}
+
+\bi{Fix $v$ and an integer $a$. Split vertices according as $d(v,w)-d(o,w)\le a$ or $>a$. Moving towards $v$ along a geodesic preserves the first class. Moving towards $o$ preserves the second. Each ideal accumulation point of a class is reached by a ray in that class, by subsequence extraction as above. There cannot be four distinct common accumulation points. Choose them alternately for the two classes in circular order. The two rays of each class start at the same point. Trimming up to their last intersection gives a simple proper crosscut. The two crosscuts have alternating endpoints and must intersect, contrary to planarity and disjointness. Outside the at most three common points the test is eventually constant in a neighborhood of the ideal point. The distance differences are bounded integers. Taking the countable union of exceptions proves the lemma.}
+{固定顶点 $v$ 和整数 $a$，按 $d(v,w)-d(o,w)\le a$ 或 $>a$ 将各点分成两类。第一类沿测地线走向 $v$ 时保持类别，第二类走向 $o$ 亦然。用上述抽取子列的办法，每类的每个理想聚点都有同类射线到达。若有四个不同的公共聚点，按圆周次序交替分给两类。每类的两条射线有共同起点，截去最后交点之前的部分得到简单横切线。两条横切线端点交替，必相交，这与平面性和两类不交矛盾。故除至多三个公共聚点外，每个理想点附近该检验最终恒定。距离差为有界整数，对例外取可数并即得结论。}
+\end{proof}
+
+\bi{It follows that the limiting graph ball is $G[b_\xi\le J]$, where $\xi\sim\omega$ and the independent depth satisfies $\Prob(J=j)=(1-t)t^j$ for $j\ge0$. Indeed the depth probabilities are $|S_{R-j}|/|X_R|$ with uniformly geometric tails. Conditional on fixed depth use Lemma~\ref{angle} for every finite list of tests. For arbitrary deterministic boundary limits first pass to a subsequence with constant depth and pointwise convergence of all differences. From each retained point the limit of paths towards the centers gives a ray increasing depth by one each step. Two such rays have tails at bounded distance by the Morse bound and their common ideal endpoint. Far enough along them, connecting paths of that bounded length stay inside by the Lipschitz bound on depth. Thus all retained points belong to the root component, also at exceptional directions.}
+{故图球极限为 $G[b_\xi\le J]$，其中 $\xi\sim\omega$，与之独立的深度满足 $\Prob(J=j)=(1-t)t^j$，$j\ge0$。事实上深度概率为 $|S_{R-j}|/|X_R|$，尾部一致几何衰减。固定深度后对任意有限组检验使用引理 \ref{angle}。任意指定根的边界极限可先取深度恒定、所有距离差逐点收敛的子列。每个保留点沿通往球心的路径取极限，得到逐步增深一的射线。由 Morse 界和理想端点相同，两射线的尾部相距有界。走到足够深处后，由深度的 Lipschitz 界，这样长的连接路全在保留图内。因此即使在例外方向，所有保留点也都属于根分量。}
+
+\paragraph{\bi{A recurrence in the radius.}{关于半径的递推。}}
+\bi{Rational counting of embedded finite graphs is established in \cite[Theorem 2.9]{CF} and \cite[Theorem A]{Ant}. Belk, Bleak and Matucci \cite[Definitions 3.1, 3.7 and Corollary 3.28]{BBM} give finitely many types of infinite distance-difference atoms, preserving relative levels. We include the short argument needed for all centers, with a uniform starting radius. It is important that the recurrence here shifts the radius, whereas Theorem~\ref{shift} shifts the moment index.}
+{有限子图嵌入计数的有理性已有文献 \cite[定理 2.9]{CF} 和 \cite[定理 A]{Ant}。Belk、Bleak 和 Matucci \cite[定义 3.1、3.7 及推论 3.28]{BBM} 证明了由距离差划分的无限原子只有有限多种类型，同类型之间保持相对层号。以下给出处理所有球心且起始半径有统一控制的短证。这里的递推移动半径，定理 \ref{shift} 移动的是矩的阶数。}
+
+\begin{proposition}\label{recover}
+\bi{Let $N_{\mathcal A}(R)$ count centers $w\in X_R$ for which the retention marks of $G[d(w,\cdot)\le R]$ on $X_r$ satisfy an event $\mathcal A$. Write $E$ for the forward shift in $R$. There are $c_0\ge1$ and a polynomial $\Pi\in F[T]$, independent of $r,\mathcal A$, such that, for $R\ge2r+c_0$,}
+{设 $N_{\mathcal A}(R)$ 计数使 $G[d(w,\cdot)\le R]$ 在 $X_r$ 上的保留标记满足事件 $\mathcal A$ 的球心 $w\in X_R$。用 $E$ 表示半径 $R$ 的向前移位。存在与 $r,\mathcal A$ 无关的 $c_0\ge1$ 和多项式 $\Pi\in F[T]$，使 $R\ge2r+c_0$ 时}
+\begin{equation}\label{filter}
+ \Prob_{\gr}(\mathcal A)=\lambda^{-R}c_V^{-1}(\Pi(E)N_{\mathcal A})(R).
+\end{equation}
+\bi{The error of $N_{\mathcal A}(R)/|X_R|$ as an approximation to this probability is at most $C e^{-c(R-2r)}$ uniformly in the event.}
+{以 $N_{\mathcal A}(R)/|X_R|$ 逼近该概率的误差对事件一致地至多为 $Ce^{-c(R-2r)}$。}
+\end{proposition}
+
+\begin{proof}
+\bi{Choose a symmetry $g_i$ sending $o$ to each neighbor, and order the alphabet of these moves. A word labels the successive products $g_{i_1}\cdots g_{i_a}o$ and codes a walk uniquely in its current frame. A finite automaton selects the lexicographically first shortest word to each vertex. Here are details. Two walks read synchronously with end padding can be compared by storing the relative frame $P^{-1}Q$. Each input pair updates it to $g_i^{-1}P^{-1}Qg_j$, using identity for padding. Impose a fixed distance cutoff and reject on exceeding it. This uses finitely many states by the finite stabilizer, and equality of endpoints is checked by fixing $o$.}
+{为每个邻点选一个把 $o$ 送到它的对称 $g_i$，并把这些动作排序。词的前缀依次给出 $g_{i_1}\cdots g_{i_a}o$，每步在当前标架中唯一编码行走。有限自动机可为每点选取字典序最小的最短词。具体地，同时读入两条行走，只在末尾补空步。记录相对标架 $P^{-1}Q$，每对输入使其变为 $g_i^{-1}P^{-1}Qg_j$，空步用恒等元。超过固定距离界即拒绝。由点稳定子有限，这只需有限状态，相对标架固定 $o$ 即表示终点相同。}
+
+\bi{Geodesics whose starting points and endpoints are respectively a bounded distance apart stay synchronously bounded by thin quadrilaterals and the triangle inequality on prefix lengths. The first nongeodesic prefix consists of a geodesic and one edge. A shortest route to its endpoint is shorter by one or two and stays synchronously close by the same argument. Thus existence of a bad prefix is recognized by guessing this shorter word. Take the complement, then exclude a lexicographically smaller word of the same length to the same endpoint by another synchronous test. Guessing and taking complements preserve regularity by the subset construction. For a geodesic word to $y$, the vector}
+{起点和终点分别相距有界的两条测地线，由薄四边形及前缀长度的三角不等式知，同步位置也相距有界。首个非测地前缀由一条测地线和一条边组成，到其终点的最短路短一或两步，同样保持同步接近。猜测这条较短路径即可识别坏前缀。取补后，再用同步检验排除同长同终点而字典序更小的词。子集构造保证猜测和取补保持正则性。对到达 $y$ 的测地词，向量}
+\[
+ \big(d(v,y)-d(o,y)\big)_{v\in X_b}
+\]
+\bi{for any fixed $b$ is also finite-state readable. For each threshold in $[-b,b]$ guess a word from $v$ to $y$ with length difference at most the threshold and at least $-b$. If true, a shortest witness stays synchronously bounded. Conversely any accepted witness proves the test. Padding the input at its end involves at most $b$ additional steps.}
+{在任一固定 $b$ 下也可用有限状态读出。对 $[-b,b]$ 中各整数阈值，猜测一条从 $v$ 到 $y$ 的路径，使长度差不超过该阈值且至少为 $-b$。若检验为真，最短见证必同步有界。反过来，任何被接受的见证都足以证实该检验。词尾至多需补 $b$ 步。}
+
+\bi{Take $c_0=b>\delta+2$. At depth $0\le j<r$ split the selected word to $w$ after $a=r+b$ moves, with prefix frame $P$ and suffix endpoint $y=P^{-1}w$. In the triangle $o,v,w$ with $v\in X_r$, the vertex $Po$ is too far from $[o,v]$ to be within $\delta$ of it. Hence $[v,w]$ meets $PX_b$. Exactly,}
+{取 $c_0=b>\delta+2$ 为整数。对深度 $0\le j<r$，将到 $w$ 的选定词在前 $a=r+b$ 步后分开，前缀标架记为 $P$，后缀终点为 $y=P^{-1}w$。在 $o,v,w$ 组成的三角形中，若 $v\in X_r$，则 $Po$ 到 $[o,v]$ 的距离超过 $\delta$，故 $[v,w]$ 必经过 $PX_b$。精确地有}
+\[
+ d(v,w)-d(o,w)=
+ \min_{u\in X_b}\{d(v,Pu)-a+d(u,y)-d(o,y)\}.
+\]
+\bi{The suffix is geodesic. Once the prefix is fixed, only its automaton state and the suffix distance vector on the fixed $X_b$ are needed for the count. Thus $N_{\mathcal A}(R)$ is a linear combination of finitely many fixed word-count sequences at $R-j-a$, with multiplicities depending on the prefixes, $j$ and $\mathcal A$. Depths $j\ge r$ add either $|X_{R-r}|$ or zero. Each word count is an entry or a sum of entries of a power of a fixed finite integer transition matrix. By Cayley--Hamilton and the rational growth formula, all counts satisfy one fixed rational linear recurrence for $R\ge2r+b$, increasing $c_0$ by a fixed amount for any initial terms.}
+{后缀是测地词。前缀固定后，计数只需其自动机状态以及后缀在固定 $X_b$ 上的距离差向量。因此 $N_{\mathcal A}(R)$ 是固定有限组词计数序列在 $R-j-a$ 处的线性组合，重数取决于前缀、$j$ 和 $\mathcal A$。深度 $j\ge r$ 另贡献 $|X_{R-r}|$ 或零。每个词计数都是固定整数转移矩阵幂的若干元素之和。由 Cayley--Hamilton 定理和有理增长公式，所有计数满足同一常系数有理线性递推，始于 $R\ge2r+b$，若有初始项例外可将 $c_0$ 增加固定量。}
+
+\bi{For clarity take the least common annihilator of the tails, including the volume sequence. Its roots have modulus at most $\lambda$ by bounded normalized counts. The only peripheral root is $\lambda$, simple, by the convergence just proved. Indeed a nonconstant polynomial growth factor or a nontrivial unit phase would violate convergence, as seen by averaging against the conjugate phase after division by the largest power of $R$. Write the annihilator as $(T-\lambda)Q_0(T)$ and take $\Pi=Q_0/Q_0(\lambda)$. This yields \eqref{filter}. Equivalently one can use the common matrix recurrence and the polynomial projector onto its whole generalized $\lambda$-space. The remaining roots have strictly smaller moduli. Normalize all tails starting at $R_0=2r+c_0$ by $\lambda^{R_0}$. Their first fixed number of entries are uniformly bounded by volume growth. The fixed recurrence, or its Jordan form, gives the asserted exponential error after division by volume.}
+{为说明起见，取所有尾序列连同体积序列的最小公共零化多项式。由归一化计数有界，其根的模至多为 $\lambda$。由上面已证的收敛性，等模根只有 $\lambda$ 且为单根。事实上，将归一化序列再除以最高次的 $R$ 幂，乘相应共轭相位后取算术平均，便可排除增长的多项式因子及非平凡单位相位。将零化多项式写成 $(T-\lambda)Q_0(T)$，取 $\Pi=Q_0/Q_0(\lambda)$，即得式 \eqref{filter}。也可直接在公共矩阵递推上使用投向整个 $\lambda$ 广义特征空间的多项式投影。其余根模长严格较小。将始于 $R_0=2r+c_0$ 的尾序列同除以 $\lambda^{R_0}$，前固定项数的值由体积增长一致控制。使用固定递推或其 Jordan 形，除以体积后便得所述指数误差。}
+\end{proof}
+
+\bi{A rooted radius-$r$ event is determined by these marks, by exploring paths of length at most $r$. In \eqref{filter}, $\lambda$ is a unit and a fixed integer clears the denominators of $c_V^{-1}\Pi$. At $R=2r+c_0$ all counts used are at most exponential in $r$. Consequently every conjugate of every such probability is bounded by $C^{r+1}$. No efficient size bound on the transition matrix is asserted.}
+{根半径 $r$ 事件由这些标记决定，只需探索长度至多 $r$ 的路径。式 \eqref{filter} 中 $\lambda$ 是单位，用固定整数即可清去 $c_V^{-1}\Pi$ 的分母。取 $R=2r+c_0$ 时所用计数至多随 $r$ 指数增长。因此任一此类概率的全部共轭都受 $C^{r+1}$ 控制。本文没有给出转移矩阵的实用规模界。}

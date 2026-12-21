@@ -1,0 +1,62 @@
+\section{\bi{Matching each flip energy}{配平每个体积的翻转能}}\label{sec:matching}
+\bi{For an integer $D$ to be chosen, define}
+{取待定正整数 $D$，定义}
+\[
+ U(0)=U(1)=0,\quad
+ U(k)=\lfloor k/2\rfloor (L_{t(k)}-5),\quad t(k)=D n_{r(k)}\quad (k\ge2),
+\]\[
+ \kappa(n)=\min\{k:U(k)\ge n\}.
+\]
+\bi{The function $U$ is nondecreasing and superadditive, since $\lfloor k/2\rfloor$ is superadditive and the other factor increases weakly. For $k\ge2$, $\log U(k)\asymp D^s k/\log(k+1)$ uniformly for large $D$. Choose $D$ large enough that $U(d)$ dominates the bound in Lemma~\ref{lem:cut} with $k=2d$ for every $d\ge2$. We give further uniform requirements on $D$ below.}
+{$U$ 单调不减且超可加，因为 $\lfloor k/2\rfloor$ 超可加而另一因子单调不减。对大 $D$ 和 $k\ge2$ 一致有 $\log U(k)\asymp D^s k/\log(k+1)$。选取充分大的 $D$，使每个 $d\ge2$ 的 $U(d)$ 都控制引理 \ref{lem:cut} 在 $k=2d$ 时的界。下面再列出对 $D$ 的其他一致要求。}
+
+\subsection{\bi{Finite regions below the base}{底图下方的有限区域}}
+\bi{Add identical regions in $y<0$ to all three bases, using all unit bonds there and to the base. Each region sits under a separate odd segment, with local horizontal coordinate measured from its left edge. A contact is a vertex at height $-1$ with just one upper and one lower neighbour.}
+{在三张底图的 $y<0$ 处添加相同的区域，保留其中及连到底图的全部单位键。每个区域单独放在一个奇数段下方，横坐标从该段左端起算。接点指高度 $-1$、只有上下各一个邻点的顶点。}
+
+\bi{For the first $U(2)$ volumes use one path with contacts at abscissas $7$ and $L_{t(2)}-1$ and the horizontal interval between them at height $-2$, including both endpoints. Its size is $L_{t(2)}-5$. Any nonempty initial part has exactly two outgoing edges.}
+{最初的 $U(2)$ 个体积只用一条路径。接点横坐标为 $7$ 和 $L_{t(2)}-1$，在高度 $-2$ 用含两端的水平线段连接。总点数为 $L_{t(2)}-5$，任一非空初段恰有两条出边。}
+
+\bi{For every integer $n>U(2)$, put $k=\kappa(n)$, $N=n-k$, and choose $m$ by $V_{m+1}\le N<V_{m+2}$. Make a body of $N$ vertices with top at $y=-2$ by placing $t=\lfloor N/V_m\rfloor$ copies of $C_m$ in one horizontal row and inserting $N-tV_m$ extra sites. Leave the first copy unchanged. Take the largest $a'\le m$ with $V_{a'}\le t-1$. Since $t\ge4(b_{m+1}-1)$, $a'\to\infty$ as $n\to\infty$. There are $(t-1)V_m/V_{a'}\ge V_m$ blocks of depth $a'$ outside the first copy. Use distinct such blocks, placing each extra site in the upper left corner of a finest hole. Each joins its upper and left neighbours, completing a unit square. For each fixed $q$ all sufficiently large bodies have at most one extra site per $q$-block.}
+{每个整数 $n>U(2)$ 各用一个区域。令 $k=\kappa(n)$、$N=n-k$，按 $V_{m+1}\le N<V_{m+2}$ 选取 $m$。水平紧排 $t=\lfloor N/V_m\rfloor$ 份 $C_m$，顶行在 $y=-2$，再补 $N-tV_m$ 点，组成 $N$ 点的主体。保留最左一份原样。取使 $V_{a'}\le t-1$ 的最大 $a'\le m$。由于 $t\ge4(b_{m+1}-1)$，当 $n\to\infty$ 时 $a'\to\infty$。首份之外有 $(t-1)V_m/V_{a'}\ge V_m$ 个 $a'$ 级块。各补点使用不同的此级块，放在一个最细孔的左上角，与上、左邻点接通一个单位方环。对每个固定 $q$，所有充分大的主体中每个 $q$ 级块至多补一点。}
+
+\bi{Put $z=\lceil\log_2(3k)\rceil$. In the first copy use the first $3k$ complete columns with all digits at the ends and abscissas in $[0,L_z)$. Divide them in order into triples and place one contact over the middle column of each triple. These contacts are separated. The region now has $n$ sites and boundary $k$.}
+{置 $z=\lceil\log_2(3k)\rceil$。在最左一份中，取横坐标在 $[0,L_z)$、各位均为端点数字的前 $3k$ 条完整列。依次每三条为一组，在每组中列上方放置一个接点。接点互相隔开。区域共有 $n$ 点和 $k$ 条出边。}
+
+\bi{Here are the size checks. For an internal cut of a body using $d>0$ edges the smaller side has volume at most}
+{下面核对尺寸。主体内部使用 $d>0$ 条边的割，其较小侧体积至多为}
+\[
+ H_1(d)=12d V_{r(d)+1},\qquad H_1(0)=0.
+\]
+\bi{Indeed, for $r(d)\le m$ the line argument in Lemma~\ref{lem:cut} applies across the row, and a block of that depth has at most $3V_{r(d)}$ vertices even with insertions. For $r(d)>m$ use $N<V_{m+2}$. Since $\log(H_1(k)+L_z)=O(\log^s(k+1))$ and $\log U(k-1)\gtrsim D^s k/\log(k+1)$ for $k\ge3$, we can require simultaneously}
+{若 $r(d)\le m$，引理 \ref{lem:cut} 的完整线论证可沿整排使用，计入补点后每个该级块至多有 $3V_{r(d)}$ 个点。若 $r(d)>m$，则用 $N<V_{m+2}$。由 $\log(H_1(k)+L_z)=O(\log^s(k+1))$ 以及 $k\ge3$ 时 $\log U(k-1)\gtrsim D^s k/\log(k+1)$，可同时要求}
+\begin{equation}\label{eq:choose}
+ m\ge z,\qquad L_m>H_1(k),\qquad H_1(d)+d\le U(d)\quad(d\ge2).
+\end{equation}
+\bi{For the first two claims use $V_{m+2}\le V_m^3$ at large $m$, $V_m\le L_m^2$ and $N>U(k-1)-k$.}
+{前两项用到大 $m$ 时 $V_{m+2}\le V_m^3$、$V_m\le L_m^2$ 及 $N>U(k-1)-k$。}
+
+\subsection{\bi{Routing three paths from each attachment}{从每个接点上方引出三条路}}
+\bi{Allocate the regions in increasing order of size. Take a sufficiently late odd segment $j$ for each one, so it fits horizontally with at least two spare columns on the right and its size is at most $V_j$. The leftmost body site has local abscissa zero. From the upper neighbour of each contact in the base draw three paths to the right at infinity. One goes up the middle column of its triple. The others first go left and right along the bottom row and then up the corresponding outer columns. Turn each path to the right at a distinct positive height, never reusing a height.}
+{按体积递增安放区域。每个区域取足够靠后的奇数段 $j$，使其水平放得下且右边至少空两列，体积不超过 $V_j$。主体最左点的局部横坐标为零。从每个接点的底图上邻点向右方无穷远引出三条路。一条沿三列的中列向上，另两条先沿底行向左、右再沿相应外列向上。各路在互异的正高度转向右方，以后各次也不复用高度。}
+
+\bi{Choose $z'$ with $2^{z'}-1$ at least the cumulative number of paths. There are that many positive heights below $L_{z'}$ with each digit at an end. Require $p_i\ge\max(z,z')$ for $i\ge j$. These columns are complete in the starting segment, and the chosen horizontal rays survive in all subsequent segments, since higher digits are zero. For the initial path use triples}
+{取 $z'$ 使 $2^{z'}-1$ 不小于累计路径数。在 $L_{z'}$ 以内有这么多个各位均为端点数字的正高度。要求 $i\ge j$ 时 $p_i\ge\max(z,z')$。始段所选竖列完整，所用水平射线的高位数字都是零，因而在其后各段均保留。对最初路径取两组三列}
+\[
+ (0,7,120),\qquad (L_{t(2)}-8,\ L_{t(2)}-1,\ (b_{t(2)+1}-1)L_{t(2)}),
+\]
+\bi{requiring $z'\ge t(2)+1$ and $p_i\ge z'$. Here $b_1=8$ and $b_2=16$. All the paths are edge-disjoint, since horizontal and vertical pieces can cross only at vertices.}
+{并要求 $z'\ge t(2)+1$ 且 $p_i\ge z'$。这里 $b_1=8$、$b_2=16$。所有路径边不交，水平段与竖直段只能相交于点。}
+
+\begin{proof}[\bi{Proof of the exact cut formula}{精确割公式的证明}]
+\bi{For a finite set first count cuts separately in the added regions, pretending the base empty. Denote the resulting costs, including upward contact bonds, by $d_i$. A nonempty part costs at least two since body bonds are on cycles and there are at least two contacts. For the initial path the volume bound $U(d_i)$ follows. In a region with $k$ contacts it holds immediately if $d_i\ge k$. If $d_i<k$ and the body is at least half occupied, fewer than $L_m$ sites in it are empty by \eqref{eq:choose}. Each contact column contains an occupied site. Following these disjoint columns to the empty base costs $k$ edges, a contradiction. Otherwise there are at most $H_1(d_i)$ occupied body sites and at most $d_i$ occupied contacts, as required.}
+{对有限集先假设底图全空，在各附加区域分别计割。记含接点上行边的代价为 $d_i$。非空部分至少花费两条边，因为主体各键都在环上且接点至少两个。最初路径的体积界 $U(d_i)$ 随即成立。对有 $k$ 个接点的区域，若 $d_i\ge k$ 则体积界显然。若 $d_i<k$ 且主体至少占一半，由式 \eqref{eq:choose} 知主体空点少于 $L_m$。每条接点所在列都有占点，沿这些不同的列到空底图共需 $k$ 条割边，矛盾。其余情况至多占主体 $H_1(d_i)$ 点和 $d_i$ 个接点，体积界亦成立。}
+
+\bi{Now restore the portion in the base. Let its boundary within the base be $l$ and let $P$ be the number of occupied upper neighbours of contacts. The disjoint rays give $l\ge3P$. Put $d_0=l-P$. If the base portion is nonempty then $d_0\ge2$, and its size is at most $U(d_0)$ by $l\le2d_0$. At most $P$ contact edges can be saved. Superadditivity gives}
+{再放回底图中的部分。记其底图内部边界为 $l$，被占的接点上邻点数为 $P$。边不交射线给出 $l\ge3P$。置 $d_0=l-P$。若底图部分非空，则 $d_0\ge2$，且由 $l\le2d_0$ 其体积至多为 $U(d_0)$。接点边至多节省 $P$ 条。超可加性给出}
+\[
+ |A|\le \sum_{i\ge0} U(d_i)\le U(|\bnd A|).
+\]
+\bi{The initial path prefixes and whole regions attain the inverse bound, with both sides connected. Inverting $\log U(k)\asymp k/\log(k+1)$ proves part 2 of Theorem~\ref{th:graphs}.}
+{取最初路径的前缀或整个附加区域均达到反解后的界，且两侧各自连通。反解 $\log U(k)\asymp k/\log(k+1)$ 即得定理 \ref{th:graphs} 第二项。}
+\end{proof}

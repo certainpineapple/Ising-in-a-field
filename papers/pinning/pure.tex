@@ -1,0 +1,94 @@
+\section{\bi{The uniform-field limit on growing tori}{增长环面上的均匀场极限}}\label{pure}
+
+\bi{Here $n\to\infty$, $v=n^{-15/8}$, $L/n\to\infty$, $K=\Kc+x/n$. We prove convergence of}
+{本节令 $n\to\infty$、$v=n^{-15/8}$、$L/n\to\infty$、$K=\Kc+x/n$。先证明}
+\begin{equation}\label{pres}
+ P_{L,n}(x,y)=n^2[p_L(K,yv)-p_L(K,0)]
+\end{equation}
+\bi{locally uniformly for $x\in\R$, $y\ge0$. The proof uses finite rectangles, zero-field plane moments and Lee--Yang in the field variable.}
+{在 $x\in\R$、$y\ge0$ 上局部一致收敛。证明使用有限矩形、零场平面矩以及场变量的 Lee--Yang 定理。}
+
+\subsection{\bi{Local estimates}{局部估计}}
+
+\bi{We spell out the use of the mesh in Chelkak, Izyurov and Mahfouf \cite{CIM}. Their rhombus side $\delta$ gives square spin spacing $\sqrt2\delta$. For nome $q$ the half-angle in \cite[(2.3)--(2.4)]{CIM} is $\widehat\theta=\pi/4+2q+O(q^2)$, with $e^{-2K}=\tan(\widehat\theta/2)$. Hence $K-\Kc=-\sqrt2 q+O(q^2)$. We use exact values of $q$ with $\delta=2|q|$ for fixed mass $+1$ or $-1$.}
+{先说明 Chelkak、Izyurov 和 Mahfouf \cite{CIM} 的网格约定。菱形边长为 $\delta$ 时，方格自旋间距是 $\sqrt2\delta$。对椭圆参数 $q$，文献 \cite[式 (2.3)--(2.4)]{CIM} 中的半角为 $\widehat\theta=\pi/4+2q+O(q^2)$，且 $e^{-2K}=\tan(\widehat\theta/2)$。故 $K-\Kc=-\sqrt2 q+O(q^2)$。以下用精确的 $q$，取 $\delta=2|q|$，对应固定质量 $+1$ 或 $-1$。}
+
+\bi{For $1\le r\le n$, a square of radius $r$ with plus boundary at zero field satisfies}
+{对 $1\le r\le n$，半径 $r$ 的正边界方块在零场下满足}
+\begin{equation}\label{arm}
+ \langle\sigma_0\rangle^+_{[-r,r]^2}\le C_X r^{-1/8}.
+\end{equation}
+\bi{To see this, increase $K$ to the coupling for $q=-(X+1)/r$ for sufficiently large $r$. Use a disk of lattice radius $r/4$ with two sites at fixed distinct interior positions after rescaling, for instance the centre and halfway to the rim. The disk lies in the radius-$r$ square about either site. Fixing its exterior to plus raises each mean. Their product is bounded by the disk two-point function, $O_X(r^{-1/4})$ by \cite[Theorem 4.20(ii)]{CIM} at mass $-1$. Bounded $r$ cost a constant.}
+{对充分大的 $r$，把 $K$ 提高到 $q=-(X+1)/r$ 对应的值。取格点半径 $r/4$ 的圆盘，在重标度后固定两个不同内点，例如圆心与一条半径的中点。该盘包含于以任一点为中心的半径 $r$ 方块中。把盘外固定为正使两点均值都增大。两均值之积由盘内两点函数控制。由 \cite[定理 4.20(ii)]{CIM} 在质量 $-1$ 的结果，两点函数为 $O_X(r^{-1/4})$。有界的 $r$ 可调大常数处理。}
+
+\bi{For the zero-field torus with $L\ge4n$, and likewise for the plane, conditioning outside two disjoint squares gives}
+{在零场且 $L\ge4n$ 的环面上，或在零场平面上，对两个分离方块的外部条件化得}
+\begin{equation}\label{pair}
+ 0\le \langle\sigma_i\sigma_j\rangle_0
+ \le C_X(1+\min(d(i,j),n))^{-1/4}.
+\end{equation}
+\bi{Use radii $\lfloor\min(d(i,j),n)/5\rfloor$. The interiors are conditionally independent with means bounded in absolute value by \eqref{arm} using plus and minus boundaries. At bounded distances use one.}
+{取半径 $\lfloor\min(d(i,j),n)/5\rfloor$。两内部条件独立，条件均值的绝对值由正负边界比较及式 \eqref{arm} 控制。距离有界时用一作上界。}
+
+\bi{For fields individually in $[0,Yv]$, the mean at any site in the torus, or after such a finite tilt of a zero-field free or plus plane state, lies in}
+{当各点场均在 $[0,Yv]$ 内时，环面上各点均值以及对零场平面自由态或正相作这种有限支撑倾斜后的各点均值均落在}
+\begin{equation}\label{envelope}
+ [0,C_{X,Y}n^{-1/8}].
+\end{equation}
+\bi{The lower bound is GKS. For the upper bound take a square of radius $\lfloor n\rfloor$ with plus exterior and raise the internal field to $Yv$. By GHS the increase over the plus zero-field value is at most $Yv$ times the sum of zero-field covariances with free boundary, since the plus boundary acts as additional nonnegative fields. The latter correlations are bounded by the plane ones by adding ferromagnetic bonds. The cost is $O_{X,Y}(vn^{7/4})$ by \eqref{pair}. The argument passes through finite free and plus boxes and applies also to their symmetric mixtures after tilting, since the minus component has smaller mean and the initial symmetric state has nonnegative spin moments.}
+{下界由 GKS 给出。上界取半径 $\lfloor n\rfloor$ 的方块，固定外部为正，内部场升至 $Yv$。正边界相当于附加非负场。由 GHS，相对正边界零场值的增加至多是 $Yv$ 乘以自由边界的零场协方差和。给自由方块添加铁磁键，便可用平面关联控制该和。由式 \eqref{pair}，代价为 $O_{X,Y}(vn^{7/4})$。论证可先在大自由或正边界方块中进行。同样的界也适用于正负相等权混合后再倾斜的情形，因为负相均值较小，且初始对称态的自旋矩非负。}
+
+\subsection{\bi{One large block at zero field}{零场大方块}}
+
+\bi{Let $\rho_K$ be the plane zero-field free state for $K\le\Kc$, and the equal mixture of plus and minus states for $K>\Kc$. These are limits of finite zero-field systems with free or wired boundaries, respectively, the latter with the boundary spin given a fair sign. For fixed $D\ge4$ put}
+{令 $\rho_K$ 在 $K\le\Kc$ 时为平面零场自由态，在 $K>\Kc$ 时为正负相等权混合态。二者分别由有限零场系统的自由边界或连线边界取极限得到，后一种边界的共同自旋等概率取正负。固定 $D\ge4$，置}
+\[
+ B=[0,\lfloor Dn\rfloor)^2\cap\Z^2,\qquad S=n^{-15/8}\sum_{i\in B}\sigma_i,\qquad
+ W_{n,D}(x,y)=D^{-2}\log \rho_K(e^{yS}).
+\]
+\bi{By integrating \eqref{envelope} and using spin symmetry, $\rho_K(e^{Y|S|})$ is bounded uniformly in $n,|x|\le X$ for each fixed $Y,D$. The same holds for nonnegative bounded weights with support in $B$ in the sum.}
+{积分式 \eqref{envelope} 并用自旋翻转对称性，对每一固定 $Y,D$，$\rho_K(e^{Y|S|})$ 关于 $n,|x|\le X$ 一致有界。和式中加入支撑在 $B$ 内的非负有界权重也一样。}
+
+\begin{lemma}\label{blocks}
+\bi{For each fixed $D$, $W_{n,D}$ has a continuous limit, locally uniformly in real $x,y$.}
+{对每一固定 $D$，$W_{n,D}$ 在实 $x,y$ 上局部一致收敛到连续函数。}
+\end{lemma}
+
+\begin{proof}
+\bi{First fix $x\ne0$. For a smooth compactly supported nonnegative test function $u$ we use the integrated moment convergence of Palmer and Tracy \cite[pp.~373, 382, (5.16)]{PT}. Their pointwise statement in Theorem 4.2 requires distinct second coordinates. The integrated statement takes care of the exceptional set and coincident lattice sites. We need only even moments. In their notation, writing $s=\sinh(2K)$ and denoting their mesh by $\Delta$,}
+{先固定 $x\ne0$。对光滑紧支非负检验函数 $u$，使用 Palmer 和 Tracy \cite[第 373、382 页，式 (5.16)]{PT} 的积分矩收敛。他们的定理 4.2 在逐点陈述中要求第二坐标互异，积分陈述已处理例外集和格点重合。这里只需偶阶矩。令 $s=\sinh(2K)$，以 $\Delta$ 记其网格长度，则}
+\[
+ \begin{aligned}
+ \Delta^2&=2(s+s^{-1}-2), & n\Delta&\to 4|x|,\\
+ a_K&=\begin{cases}(1-s^{-4})^{1/8},&x>0,\\
+                    (1-s^4)^{1/8},&x<0,\end{cases}
+ & n^{1/8}a_K&\to(8\sqrt2|x|)^{1/8}.
+ \end{aligned}
+\]
+\bi{The moment limit there is for $\Delta^2 a_K^{-1}\sum_i u(\Delta i)\sigma_i$, using the ordered or dual normalization. To replace $u(\Delta i)$ by $u(i/n)$, use the fixed test function $u(\cdot/(4|x|))$ on their grid. The difference of the two weights tends uniformly to zero on a common compact support. After multiplication by $n^{-15/8}$ the sum of this difference times the spins tends to zero in every even $L^p$, by expanding and using nonnegative spin moments to dominate by a constant times the corresponding block moment times the $p$th power of the weight error. The conversion factor $n^{1/8}a_K/(n\Delta)^2$ has a finite positive limit. Thus the exponential bound gives convergence of the exponential moments by Taylor expansion. For the same full-plane scaling at separated points see also \cite[Theorem 1]{Park}.}
+{该处在有序相或对偶归一化下，给出 $\Delta^2 a_K^{-1}\sum_i u(\Delta i)\sigma_i$ 的矩极限。为改用 $u(i/n)$，在其网格上取固定函数 $u(\cdot/(4|x|))$。两种权重在共同紧支集上的差一致趋零。将权重差乘自旋求和再乘 $n^{-15/8}$，在每个偶数阶 $L^p$ 中都趋于零。事实上，展开偶次幂后用自旋矩的非负性，可将该矩控制在相应方块矩乘权重误差的 $p$ 次方以内。换算因子 $n^{1/8}a_K/(n\Delta)^2$ 有有限正极限。由指数矩界和 Taylor 展开得到指数矩收敛。分离点的全平面标度另见 \cite[定理 1]{Park}。}
+
+\bi{Approximate the square indicator from above and below by such weights differing only within a strip of scaled width $\eta$. The log moment difference is $O_{D,X,Y}(\eta+1/n)$ by \eqref{envelope}. This proves convergence of $W_{n,D}$ for each $x\ne0$.}
+{从上下两侧用上述权重逼近方块示性函数，使二者仅在标度宽度 $\eta$ 的边带内有差别。由式 \eqref{envelope}，对数矩之差为 $O_{D,X,Y}(\eta+1/n)$。这就证明了每个 $x\ne0$ 处的 $W_{n,D}$ 收敛。}
+
+\bi{To include $x=0$, first consider $V_n(x)=\rho_K(S^2)$. By \cite[Theorem 1.1]{CIM} its limit is the integral over $[0,D]^2\times[0,D]^2$ of a radial kernel $J_x(|u-w|)$. With their $C_\sigma,\Xi$, $a=2|x|$,}
+{为接入 $x=0$，先看 $V_n(x)=\rho_K(S^2)$。由 \cite[定理 1.1]{CIM}，极限为径向核 $J_x(|u-w|)$ 在 $[0,D]^2\times[0,D]^2$ 上的积分。用其 $C_\sigma,\Xi$，置 $a=2|x|$，有}
+\[
+ J_x(r)=2^{-1/8}C_\sigma^2
+ \begin{cases}
+ a^{1/4}\Xi(ar,-\sgn x),&x\ne0,\\
+ r^{-1/4},&x=0.
+ \end{cases}
+\]
+\bi{Indeed for $x\ne0$, $n\sqrt2\delta\to a$ at mass $-\sgn x$. One can integrate in the physical mesh cells of side $\sqrt2\delta$, whose union tends to $[0,aD]^2$, and then rescale. Bound \eqref{pair} makes the diagonal integrable, with total cost $O_D(\eta^{7/4})$ in the limit for scaled distances below $\eta<1$. The same bound works at zero mass. The short-distance law $\Xi(r,\pm1)\sim r^{-1/4}$ gives continuity of the limit $V$ at zero. Away from zero it follows by dilating the integration square for the fixed locally integrable kernel.}
+{事实上，$x\ne0$ 时，质量 $-\sgn x$ 下有 $n\sqrt2\delta\to a$。可先在边长 $\sqrt2\delta$ 的实际网格单元上积分，单元并趋于 $[0,aD]^2$，再作缩放。由界 \eqref{pair}，对角线附近可积，标度距离小于 $\eta<1$ 的部分在极限中的总代价为 $O_D(\eta^{7/4})$。质量为零时同一界适用。由短距律 $\Xi(r,\pm1)\sim r^{-1/4}$ 得极限 $V$ 在零点连续。在非零处只须对固定的局部可积核伸缩积分方块。}
+
+\bi{For $x_1\le x_2$ the two zero-field FK configurations can be coupled in increasing order in a common finite box. Both the edge parameter and the boundary wiring are ordered. Given the configurations, colour each smaller cluster independently by a fair sign. In each larger cluster use the sign of its largest constituent, measured by its number of sites in $B$, breaking ties deterministically. The larger-cluster signs are independent and fair, so this couples the two Ising block sums. If $b_j$ are the scaled constituent sizes in one larger cluster and $b'=\sum_j b_j$, its contribution to the expected product of the sums is $b'\max_j b_j\ge\sum_j b_j^2$. Passing to the plane,}
+{对 $x_1\le x_2$，在同一有限大盒中把两种零场 FK 配置按包含关系耦合，因为开边参数和边界连线条件都有序。给定配置，先让细划分下各簇独立等概率着正负号。粗划分的每个大簇选择其中与 $B$ 交集最大的子簇的符号，相等时按固定规则选择。不同大簇的符号依然独立且等概率，因而给出两个 Ising 方块自旋和的耦合。若一大簇内各子簇在 $B$ 中的标度大小为 $b_j$，且 $b'=\sum_j b_j$，则这簇对两个和的期望乘积贡献为 $b'\max_j b_j\ge\sum_j b_j^2$。取平面极限得}
+\begin{equation}\label{colour}
+ \E|S_2-S_1|^2\le V_n(x_2)-V_n(x_1).
+\end{equation}
+\bi{Here only the finite set $B$ needs a limiting coupling. Since $V_n$ is nondecreasing and $V$ continuous, the convergence is locally uniform by a finite grid argument. Cauchy--Schwarz, the exponential moment bounds and \eqref{colour} control the change in $W_{n,D}$ by $C_{D,X,Y}\sqrt{V_n(x_2)-V_n(x_1)}$. Dependence on $y$ is uniformly Lipschitz on compacts by \eqref{envelope}. A second finite grid argument using nonzero $x$ now proves the lemma.}
+{这里只需在有限集合 $B$ 上取耦合的极限。因 $V_n$ 非降且 $V$ 连续，取有限网格比较可得局部一致收敛。由 Cauchy--Schwarz 不等式、指数矩界及式 \eqref{colour}，$W_{n,D}$ 的变化至多为 $C_{D,X,Y}\sqrt{V_n(x_2)-V_n(x_1)}$。由式 \eqref{envelope}，在紧集上关于 $y$ 一致 Lipschitz。再用避开 $x=0$ 的有限网格即证。}
+\end{proof}
+\input{tiles}

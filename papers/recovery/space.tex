@@ -1,0 +1,49 @@
+\section{\bi{Where the accumulated response lies}{累计响应的空间分布}}\label{sec:sp}
+\begin{lemma}\label{le:taub}
+\bi{If $M$ is regularly varying at zero with index $0\le\gamma<1$, put $D_N=M(N^{-1/2})$, $q=(1-\gamma)/2$. Then}
+{若 $M$ 在零点正则变化，指数为 $0\le\gamma<1$，令 $D_N=M(N^{-1/2})$，$q=(1-\gamma)/2$，则}
+\[
+ X_N\sim\frac{\sqrt N D_N}{\Gamma(1+q)},\quad
+ a_N\sim\frac{D_N}{\sqrt N\Gamma(q)},\quad
+ \ell_N\sim\frac{\sqrt\pi D_N}{\Gamma(q)},\quad
+ H_N\sim\frac{D_N^2}{\Gamma(2q)}.
+\]
+\bi{For $\gamma>0$, $W_N\sim\gamma X_N$.}
+{当 $\gamma>0$ 时，$W_N\sim\gamma X_N$。}
+\end{lemma}
+\begin{proof}
+\bi{These are the power-series and monotone-density forms of Karamata's theorem \cite{BGT}. Indeed \[\sum a_k e^{-tk/N}/(\sqrt N D_N)\to t^{-q}\] by the field substitution. The corresponding measures on $k/N$ converge vaguely to $u^{q-1}\dd u/\Gamma(q)$, by tilting by $e^{-u}$ and using Laplace continuity. The interval $[0,1]$ gives $X_N$. Squaring the transform gives the same argument with $H_k$, scale $ND_N^2$ and exponent $2q$. For either decreasing sequence, averaging over the intervals from $(1-\epsilon)N$ to $N$ and from $N$ to $(1+\epsilon)N$ and then sending $\epsilon$ to zero yields the individual estimate. Stirling's formula and \eqref{eq:row} finish the proof.}
+{这是 Karamata 定理的幂级数形式与单调密度推论 \cite{BGT}。由外场代换，\[\sum a_k e^{-tk/N}/(\sqrt N D_N)\to t^{-q}\]。按 $e^{-u}$ 加权再用拉普拉斯连续性可知，$k/N$ 上相应测度依紧支撑连续测试函数收敛于 $u^{q-1}\dd u/\Gamma(q)$。取区间 $[0,1]$ 得 $X_N$。变换平方后对 $H_k$ 作同样论证，尺度为 $ND_N^2$，指数为 $2q$。两列均递减，分别在 $(1-\epsilon)N$ 至 $N$ 和 $N$ 至 $(1+\epsilon)N$ 的区间上取平均，再令 $\epsilon$ 趋于零，即得单项估计。最后用 Stirling 公式和 \eqref{eq:row}。}
+\end{proof}
+
+\begin{theorem}\label{th:space}
+\bi{Assume \eqref{eq:scal}--\eqref{eq:mag} and, uniformly for large $R$,}
+{除 \eqref{eq:scal}--\eqref{eq:mag} 外，设对充分大的 $R$ 一致有}
+\begin{equation}\label{eq:tail}
+ b_R^2 U_y(1/s_R)\le C_2 e^{-c_2 |y|/R}\quad(|y|\ge R).
+\end{equation}
+\bi{Choose $R$ by $s_R=\sqrt N$. Then $Y_N/R$ converges in law, with all positive radial moments and all fixed radial quantiles, to the density}
+{按 $s_R=\sqrt N$ 选取 $R$。则 $Y_N/R$ 依分布收敛，且所有正阶径向矩和固定径向分位数均收敛，极限密度为}
+\[
+ \frac{c_0}{Z}|z|^{-2\Delta}F(|z|^{-2Y}),\qquad
+ Z=\frac{\gamma B}{\Gamma(1+q)}
+   =\frac{c_0|\mathbb S^{d-1}|}{d-2\Delta}\E T^{-q}.
+\]
+\bi{Here $|\mathbb S^{d-1}|$ is the area of the unit sphere. Equivalently the limiting radius has law $(V/T_*)^a$, where $T_*$ has the law of $T$ weighted by $T^{-q}/\E T^{-q}$ and the independent $V$ has density $q v^{q-1}$ on $(0,1)$.}
+{这里 $|\mathbb S^{d-1}|$ 为单位球面面积。等价地，极限半径与 $(V/T_*)^a$ 同分布，其中 $T_*$ 的分布由 $T$ 的分布以 $T^{-q}/\E T^{-q}$ 加权，独立变量 $V$ 在 $(0,1)$ 上的密度为 $q v^{q-1}$。}
+\end{theorem}
+\begin{proof}
+\bi{The inverse scale in \eqref{eq:mag} makes $M$ regularly varying with index $\gamma$. Lemma~\ref{le:taub} gives $b_R^2 W_N/R^d\to Z$. On compact annuli Theorem~\ref{th:law} gives locally uniform convergence of $b_R^2 S_N(y)$ to the numerator of the density. For $|y|\ge R$ use $S_N(y)\le\cosh^{2N}(1/s_R)U_y(1/s_R)\le e U_y(1/s_R)$. Near the origin, \eqref{eq:scal} and the power comparison for regularly varying functions \cite{BGT} give, for any $\epsilon\in(0,d-2\Delta)$,}
+{由 \eqref{eq:mag} 的逆尺度，$M$ 正则变化，指数为 $\gamma$。引理~\ref{le:taub} 给出 $b_R^2 W_N/R^d\to Z$。在紧圆环上，定理~\ref{th:law} 给出 $b_R^2 S_N(y)$ 向密度分子的局部一致收敛。对 $|y|\ge R$ 用 $S_N(y)\le\cosh^{2N}(1/s_R)U_y(1/s_R)\le e U_y(1/s_R)$。在原点附近，由 \eqref{eq:scal} 和正则变化的幂次比较 \cite{BGT}，对任意 $\epsilon\in(0,d-2\Delta)$ 有}
+\[
+ b_R^2 S_N(y)\le b_R^2 G(y)\le C_\epsilon
+ (R/(1+|y|))^{2\Delta+\epsilon}\quad (|y|\le R).
+\]
+\bi{Riemann sums therefore converge even with a positive power of the radius. The density is positive off zero, giving the quantiles. In polar coordinates write $F(r^{-2Y})=\E\ind_{\{r\le T^{-a}\}}$ and integrate $r^{d-1-2\Delta}$ first. This gives both the second formula for $Z$ and the sampling description.}
+{因此黎曼和在乘上半径的任意正次幂后仍收敛。密度在原点外为正，故分位数收敛。用极坐标将 $F(r^{-2Y})$ 写成 $\E\ind_{\{r\le T^{-a}\}}$，先积分 $r^{d-1-2\Delta}$，便得到 $Z$ 的第二式和抽样表述。}
+\end{proof}
+
+\begin{remark}
+\bi{There is a weaker test requiring no scaling limit. If $M(h)\sim B h^\gamma$, $0<\gamma<1$, set $\zeta=(1+\gamma)/(2d)$, $\omega=\gamma/\zeta$. The ball average of $G$ is $O(R^{-\omega})$ by \eqref{eq:diag} with $N\sim R^{1/\zeta}$. It is comparable to $R^{-\omega}$ exactly when some fixed positive fraction of $W_N$ lies within $C N^\zeta$ for all large $N$ and some fixed $C$. Indeed the fraction implies the lower bound by $G\ge S_N$. Conversely, on radius $R=\lfloor C N^\zeta\rfloor$ the sum of $S_N$ is at least $cR^{d-\omega}-c'R^d N^{-\gamma}$, a positive multiple of $N^q$ for small fixed $C$.}
+{不假设标度极限也有较弱的检验。若 $M(h)\sim B h^\gamma$，$0<\gamma<1$，置 $\zeta=(1+\gamma)/(2d)$，$\omega=\gamma/\zeta$。在 \eqref{eq:diag} 取 $N\sim R^{1/\zeta}$，得 $G$ 的球平均为 $O(R^{-\omega})$。它与 $R^{-\omega}$ 同阶，当且仅当存在固定 $C$，使充分大 $N$ 时 $W_N$ 的一个固定正比例留在半径 $C N^\zeta$ 内。由 $G\ge S_N$，正比例条件给出下界。反过来，在半径 $R=\lfloor C N^\zeta\rfloor$ 内，$S_N$ 之和至少为 $cR^{d-\omega}-c'R^d N^{-\gamma}$，取固定且足够小的 $C$ 即得 $N^q$ 的正常数倍下界。}
+\end{remark}

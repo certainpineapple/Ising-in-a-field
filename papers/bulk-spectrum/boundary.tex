@@ -1,0 +1,69 @@
+\section{\bi{The boundary contribution for area sampling}{面积取样中的边界贡献}}
+\bi{We prove Theorem~\ref{th:area}. The plane claim follows from Proposition~\ref{prop:flat}. The cancellation in the difference leaves a coefficient that diverges at the two points where the cut meets the free boundary. We first give the local expansion with bounds on that divergence.}
+{本节证明定理 \ref{th:area}。平面情形已由命题 \ref{prop:flat} 给出。两核相减后留下的系数在切口遇到自由边界的两点处发散。先作局部展开，并控制这一发散。}
+
+\bi{Put $d(y)=1-y^2$ and $b(y)=\amp/(2R(\ii y))$. The disk map $f$ extends analytically across open sides with nonzero derivative. At a vertex it extends in the square of the local coordinate, by straightening the right angle before Schwarz reflection. In particular $R(\ii y)\asymp d(y)$, and $f$ and all its derivatives are bounded on the closed square.}
+{置 $d(y)=1-y^2$，$b(y)=\amp/(2R(\ii y))$。圆盘映射 $f$ 在各开边上可解析延拓且导数非零。在顶点，先将局部坐标平方展平直角，再用 Schwarz 反射，即得关于该平方坐标的解析延拓。因此 $R(\ii y)\asymp d(y)$，且 $f$ 及其各阶导数在闭正方形上有界。}
+
+\begin{lemma}\label{lem:fusion}
+\bi{Take a sufficiently small fixed $c_0>0$. On $r\le c_0 d(y)$ one has}
+{固定充分小的 $c_0>0$。当 $r\le c_0 d(y)$ 时，}
+\begin{equation}\label{fuse}
+ \Delta_2(z,w)=b(y)r^{1-p}+E(z,w),\qquad
+ |D^m E|\le C_m\, r^{2-p-m}d(y)^{-2}.
+\end{equation}
+\bi{Derivatives may act on either argument. On this region $|D^m\Delta_2|\le C_m r^{1-p-m}d(y)^{-1}$.}
+{导数可作用在任一变量上。在此区域还成立 $|D^m\Delta_2|\le C_m r^{1-p-m}d(y)^{-1}$。}
+\end{lemma}
+\begin{proof}
+\bi{Since $V^2-U^2=(1-|u|^2)(1-|v|^2)$, the ratio $K_2^\sq/K_2^\pl$ equals}
+{由 $V^2-U^2=(1-|u|^2)(1-|v|^2)$，比值 $K_2^\sq/K_2^\pl$ 等于}
+\begin{equation}\label{ratio}
+ \left(\frac{r\sqrt{|f'(z) f'(\theta w)|}}{U}\right)^p
+ (1-\rho^2)^{-1/8}\sqrt{1-\rho}.
+\end{equation}
+\bi{The divided difference $(f(z)-f(\theta w))/(z-\theta w)$ is analytic and bounded away from zero near the closed cut diagonal. Expanding about the midpoint, its linear term in the separation vanishes, as does that of the geometric mean of the derivative moduli. The first factor of \eqref{ratio} is $1+O(r^2)$. Also $U=r(|f'(\ii y)|+O(r))$ and $V=1-|f(\ii y)|^2+O(r)\asymp d(y)$. Thus $\rho=r/R(\ii y)+O(r^2/d(y)^2)$. The two last factors together are $1-\rho/2+O(\rho^2)$.}
+{差商 $(f(z)-f(\theta w))/(z-\theta w)$ 在闭切口对角集附近解析且模有正下界。关于中点展开，差商和导数模的几何平均都没有间距的一阶项。因此 \eqref{ratio} 中的第一个因子为 $1+O(r^2)$。又有 $U=r(|f'(\ii y)|+O(r))$，$V=1-|f(\ii y)|^2+O(r)\asymp d(y)$。故 $\rho=r/R(\ii y)+O(r^2/d(y)^2)$，后两个因子合起来为 $1-\rho/2+O(\rho^2)$。}
+
+\bi{These estimates hold with a factor $h^{-m}$ for order $m$ derivatives on each shell $r\asymp h$. Indeed, on a box of side comparable to $h$, in coordinates rescaled by $h$, the Taylor remainders of the smooth divided difference have the same bounds in every fixed $C^m$ norm by the integral remainder formula. The vector $1-u\bar v$ differs from $1-|f(\ii y)|^2$ by $O(h)$ in these norms. Dividing both by the local scale of $d(y)$ leaves the modulus bounded away from zero, so inversion preserves the stated remainder bounds. Multiplying by $\amp r^{-p}$ proves the lemma.}
+{在每个 $r\asymp h$ 的壳层上，以上余项的 $m$ 阶导数只需多乘 $h^{-m}$。事实上，在边长与 $h$ 可比的小方块上按 $h$ 重标度后，由 Taylor 积分余项公式，光滑差商的余项在每个固定的 $C^m$ 范数下仍满足同一估计。复数 $1-u\bar v$ 与 $1-|f(\ii y)|^2$ 之差在这些范数下为 $O(h)$。用该处 $d(y)$ 的尺度将两者同时除过，模仍有正下界，取倒数保留相应的余项估计。最后乘 $\amp r^{-p}$ 即得。}
+\end{proof}
+
+\subsection{\bi{The ends of the segment}{线段的两端}}
+\bi{First retain the part of $\Delta_2$ multiplied by $\chi(r/d(y))$, where $\chi$ is smooth, is one up to $c_0/2$ and vanishes from $c_0$ onwards. We show that the omitted part has rapidly decreasing singular values. Away from $r=0$ the free kernel is smooth after extracting two bounded one-variable factors. Indeed, set}
+{先保留 $\Delta_2$ 乘以 $\chi(r/d(y))$ 的部分，其中光滑函数 $\chi$ 在 $c_0/2$ 之前等于一，从 $c_0$ 起等于零。下面证明舍去部分的奇异值快速下降。远离 $r=0$ 后，自由核提出两个有界单变量因子就光滑了。具体地，令}
+\[
+ B(z)=|f'(z)|^{1/8}(1-|f(z)|^2)^{3/8}.
+\]
+\bi{Then \eqref{kernels} gives}
+{则由 \eqref{kernels} 有}
+\begin{equation}\label{edgefact}
+ K_2^\sq(z,w)=
+ \amp B(z)B(w) U^{-p} V^{p-1}(1+\rho)^{-1/2}.
+\end{equation}
+\bi{For $r$ bounded below, $U,V$ have positive lower bounds by injectivity on the closure. For small $r\asymp h$ on the omitted support, $d(y)\le Ch$. Both points are within $Ch$ of the same cut endpoint. There $U\asymp h$ by local invertibility and $U\le V\le Ch$. Each $B$ is $O(h^{3/8})$. After leaving these factors intact, derivatives of order $m$ of the remaining kernel including the cutoff are $O_m(h^{-1-m})$. For the cutoff, derivatives occur only where $d(y)\asymp h$. Hence the final bound per shell in Lemma~\ref{lem:blocks} applies with size $h^{-1+3/4}=h^{-p}$, by absorbing each $B$ divided by $C h^{3/8}$ as a bounded multiplier on the corresponding endpoint box. The plane term has the same estimate directly.}
+{对有正下界的 $r$，由闭域上单射性，$U,V$ 都有正下界。在舍去部分的支撑上，若 $r\asymp h$ 很小，则 $d(y)\le Ch$。两点与同一切口端点的距离均至多为 $Ch$。这里由局部可逆性得 $U\asymp h$，且 $U\le V\le Ch$。两个 $B$ 均为 $O(h^{3/8})$。保留这两个因子，其余部分连同截断函数的 $m$ 阶导数为 $O_m(h^{-1-m})$，其中截断函数的导数仅在 $d(y)\asymp h$ 处出现。在相应的端点方块上，把各个 $B$ 除以 $Ch^{3/8}$ 作为有界乘子，即可对每层用引理 \ref{lem:blocks} 的最后一条估计，大小为 $h^{-1+3/4}=h^{-p}$。平面项直接有同一估计。}
+
+\bi{On the retained support insert a smooth partition with $d(y)\asymp d_j=2^{-j}$, $j\ge0$. Its $m$th derivatives cost $O_m(d_j^{-m})$. By Lemmas~\ref{lem:blocks} and \ref{lem:fusion}, the $j$th piece satisfies, uniformly,}
+{在保留部分插入 $d(y)\asymp d_j=2^{-j}$ 的光滑分割，$j\ge0$，其 $m$ 阶导数为 $O_m(d_j^{-m})$。由引理 \ref{lem:blocks}、\ref{lem:fusion}，第 $j$ 块一致满足}
+\[
+ s_n\le C d_j^{-1} d_j^{3-p} n^{-(3-p)}.
+\]
+\bi{Thus for $P_\eps$ restricting $y$ to $I_\eps=(-1+\eps,1-\eps)$, the discarded rows of this part have $s_n\le C\eps^{2-p} n^{-(3-p)}$. The discarded columns of the full difference are adjoints of discarded rows. Using \eqref{fan} and the rapidly decreasing remainder gives}
+{因此，若 $P_\eps$ 将 $y$ 限在 $I_\eps=(-1+\eps,1-\eps)$，则这一部分被删各行组成的算子满足 $s_n\le C\eps^{2-p}n^{-(3-p)}$。整个差算子中被删各列组成的算子是被删各行的伴随。用 \eqref{fan} 并计入快速下降的余项，得到}
+\begin{equation}\label{end}
+ \limsup_{n\to\infty}n^{3-p}s_n(\Delta_2-P_\eps\Delta_2P_\eps)
+ \le C\eps^{2-p}.
+\end{equation}
+
+\subsection{\bi{Integration along the cut}{沿切口积分}}
+\bi{For fixed $\eps>0$, symmetry and \eqref{fuse} replace the compressed kernel by}
+{固定 $\eps>0$。利用对称性与 \eqref{fuse}，可将压缩核换成}
+\[
+ \tfrac12\big(b(y)+b(y')\big)r^{1-p}.
+\]
+\bi{The error is $O_\eps(n^{-(4-p)})$ in singular values by \eqref{local} near $r=0$, and is rapidly decreasing elsewhere by \eqref{edgefact}. Approximate $b$ uniformly by step functions. A uniform error $\eta$ gives singular values $O_\eps(\eta n^{-(3-p)})$ for the error operator, by multiplication on either side of $P_{p-1}$ and Proposition~\ref{prop:flat}. For a fixed partition, terms between distinct steps decrease rapidly in singular values. Adjacent intervals touch at only one tangential coordinate, so Lemma~\ref{lem:blocks} applies as for the end images in the periodic calculation.}
+{在 $r=0$ 附近由 \eqref{local} 知误差的奇异值为 $O_\eps(n^{-(4-p)})$，其余部分由 \eqref{edgefact} 知奇异值快速下降。再用阶梯函数一致逼近 $b$。若一致误差为 $\eta$，由命题 \ref{prop:flat}，在 $P_{p-1}$ 左右分别乘上误差函数得到的算子奇异值为 $O_\eps(\eta n^{-(3-p)})$。对固定分割，不同区间之间的项具有快速下降的奇异值。相邻区间只在一个切向坐标相接，像处理周期化计算中的端点像一样用引理 \ref{lem:blocks} 即可。}
+
+\bi{The diagonal blocks now give Riemann sums by Proposition~\ref{prop:flat}. Let the mesh go to zero and then $\eps\downarrow0$ in \eqref{end}. As $b^{4/11}$ is integrable, this proves \eqref{corr}. Finally $\Delta_2$ has singular values of smaller order than those in \eqref{area}. Equation \eqref{fan} proves the square case of \eqref{area} as well.}
+{对角块由命题 \ref{prop:flat} 给出 Riemann 和。先令分割网格趋于零，再在 \eqref{end} 中令 $\eps\downarrow0$。因 $b^{4/11}$ 可积，即得 \eqref{corr}。最后，$\Delta_2$ 奇异值的阶比 \eqref{area} 中的小，用 \eqref{fan} 即得 \eqref{area} 的方格情形。}

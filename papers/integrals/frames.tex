@@ -1,0 +1,210 @@
+\section{\bi{Critical scales on variable frames}{变倍率外框的临界标度}}\label{sec:carpet}
+\subsection{\bi{Inputs and observables}{所用估计与观测量}}
+\bi{We ask whether the response to a uniform field and the decay in graph distance can exhibit the same range of exponents on a single graph. Our critical statements here assume the estimates of B08 \cite[Theorem 1.1]{Frame}. The integral representations below use only the geometry. For context, Barlow and Hambly \cite[Sec.~6]{BH} relate oscillations in scale data to heat kernels. Aperiodic Ising couplings lead to nonclassical surface behaviour \cite{IT} and log-periodic amplitudes \cite{KT}. For a fixed Sierpi\'nski carpet, local and global magnetizations were compared numerically in \cite{GGN}. Here the bonds have a common strength and the observable will oscillate on the scale of a second logarithm.}
+{在一张固定的图上，均匀外场响应与随图距离衰减的关联能否呈现相同的一段标度指数？本节的临界结论以 B08 \cite[定理 1.1]{Frame} 的估计为前提。后文的积分表示只用到几何构造。Barlow 与 Hambly \cite[第 6 节]{BH} 研究了尺度数据的起伏如何反映在热核中。非周期 Ising 耦合可产生特殊的表面临界行为 \cite{IT} 和对数周期振幅 \cite{KT}。文献 \cite{GGN} 对固定的 Sierpi\'nski 地毯数值比较了局部和整体磁化。这里各边强度相同，发生起伏的是取两次对数后的斜率。}
+
+\bi{Start with one cell $C_0$. For integers $b_i\ge3$, place $4(b_i-1)$ copies of $C_{i-1}$ on the outer frame of a $b_i$ by $b_i$ array to obtain $C_i$. Join retained cell centres at unit distance, including across seams. The side, number of sites and relevant level are}
+{初始 $C_0$ 为一格。取整数 $b_i\ge3$，把 $4(b_i-1)$ 个 $C_{i-1}$ 副本沿 $b_i$ 行 $b_i$ 列阵列的最外圈放置，得到 $C_i$。保留格心之间相距一即连边，包括接缝两侧。记边长、格点数及对应层号为}
+\[
+ L_N=\prod_{i=1}^N b_i,\qquad V_N=\prod_{i=1}^N4(b_i-1),\qquad
+ n(R)=\min\{i:L_i\ge20R\}.
+\]
+\bi{Take the pressure limit $p(K,h)$ per retained site with free boundary and common coupling $K$. Write $K_c$ for the infimum of $K>0$ with positive zero-field right derivative. At $K=K_c$ put}
+{取统一耦合 $K$、自由边界，按保留格点数归一化，记压强极限为 $p(K,h)$。记使零场右导数为正的 $K>0$ 的下确界为 $K_c$。在 $K=K_c$ 处置}
+\[
+ p_*(h)=p(K_c,h),\qquad M_*(h)=\partial_{h+}p_*(h),\qquad
+ u(h)=\frac{p_*(h)-p_*(0)}h .
+\]
+\bi{For each fixed positive integer $R$, average the zero-field critical correlation first over the graph sphere $\Sigma_R(x)$ in $C_N$ and then uniformly over $x$, using free boundary. Thus}
+{固定正整数 $R$。在自由边界的 $C_N$ 内，对零场临界关联先在图距离球面 $\Sigma_R(x)$ 上平均，再对中心 $x$ 等权平均。即}
+\[
+ g(R)=\lim_{N\to\infty}\frac1{V_N}\sum_{x\in C_N}
+  \frac{1}{|\Sigma_R(x)|}\sum_{y\in\Sigma_R(x)}
+  \langle\sigma_x\sigma_y\rangle_{C_N,K_c,0}.
+\]
+\bi{One can also build a random rooted graph by placing the old block independently and uniformly among the retained copies at each step, starting with the root $o$. Write $M_o(h)$ for its free-state magnetization at $K_c$. For ratios at least nine our inputs from B08 are existence of $g$, $0<K_c<\infty$, zero critical spontaneous magnetization and}
+{也可从根 $o$ 出发，每一步独立地在所有保留位置中等概率选择旧块的位置，得到随机带根图。记 $M_o(h)$ 为其在 $K_c$ 处自由态的根磁化。对倍率均至少为九的情形，我们从 B08 取用 $g$ 的存在性、$0<K_c<\infty$、临界自发磁化为零以及}
+\begin{equation}\label{eq:b08}
+ -\log g(R)\asymp n(R),\qquad
+ -\log M_*(h)\asymp n(1/h),\qquad
+ -\log M_o(h)\asymp n(1/h)
+\end{equation}
+\bi{as $R\to\infty$ and $h\downarrow0$, the last estimate almost surely, provided that for some $0<\gamma\le1$ and $\epsilon>0$}
+{其中 $R\to\infty$、$h\downarrow0$，末式几乎必然成立。还要求存在 $0<\gamma\le1$ 与 $\epsilon>0$ 使}
+\begin{equation}\label{eq:hypcar}
+ \sum_{i\le N}(\log b_i)^\gamma=O(N),\qquad
+ V_{\lfloor\epsilon n(R)\rfloor}\le R^{1/2}\quad(R\ \bi{\text{large}}{\text{充分大}}).
+\end{equation}
+
+\bi{For clarity, $u\le M_*\le2u$ without interchanging derivatives and limits. For each free finite graph the magnetization $m_N$ is concave by GHS \cite[Theorem 3.6]{GHS} and $m_N(0)=0$. Thus $m_N(h)/h$ decreases, as does}
+{无须交换求导与极限即可验证 $u\le M_*\le2u$。由 GHS 不等式 \cite[定理 3.6]{GHS}，各有限自由图的磁化 $m_N$ 为凹函数且 $m_N(0)=0$，故 $m_N(h)/h$ 非增，从而}
+\[
+ \frac{p_N(h)-p_N(0)}{h^2}
+       =\int_0^1 t\,\frac{m_N(th)}{th}\dd t .
+\]
+\bi{Here $p_N$ denotes the normalized finite pressure at $K_c$. Monotonicity passes to the limit, and the right derivative gives $M_*\le2u$. Convexity gives the other inequality.}
+{也非增。这里 $p_N$ 为 $K_c$ 处的有限图每点压强。单调性传至极限，取右导数即得 $M_*\le2u$，另一侧由凸性得到。}
+
+\subsection{\bi{Prescribing the interval of limit points}{指定聚点区间}}
+\bi{Fix $0<a<b\le1$, let $\lambda=1/b$, $\mu=1/a$, and choose an integer $D\ge2$ with $\lambda D>\mu$. Let $E$ on $[1,\infty)$ interpolate linearly between consecutive vertices}
+{给定 $0<a<b\le1$，记 $\lambda=1/b$、$\mu=1/a$，取整数 $D\ge2$ 使 $\lambda D>\mu$。在 $[1,\infty)$ 上逐段线性连接下列相邻折点得到 $E$}
+\[
+   (D^{2j},\lambda D^{2j}),\quad
+   (D^{2j+1},\mu D^{2j+1}),\quad
+   (D^{2j+2},\lambda D^{2j+2})\qquad(j\ge0).
+\]
+\bi{Put $e_k=\lceil E(k)\rceil$ for $k\ge1$ and set}
+{对 $k\ge1$ 置 $e_k=\lceil E(k)\rceil$，取}
+\begin{equation}\label{eq:ratios}
+ b_i=9^{w_i},\qquad
+ w_i=\begin{cases}k\,2^{e_k}&i=2^k,\quad k\ge1,\\
+             1&\bi{\text{otherwise}}{\text{其余情形}}.\end{cases}
+\end{equation}
+
+\begin{proposition}\label{prop:osc}
+\bi{These frames have uniform graph-volume growth exponent one and satisfy \eqref{eq:hypcar}. Assuming \eqref{eq:b08}, each of the quotients}
+{这些外框的图球体积增长指数一致为一，并满足 \eqref{eq:hypcar}。假设 \eqref{eq:b08} 成立，则下列各商}
+\[
+ \frac{\log(-\log f(h))}{\log\log(1/h)}
+ \quad (f=M_*,u,M_o),\qquad
+ \frac{\log(-\log g(R))}{\log\log R}
+\]
+\bi{has precisely $[a,b]$ as its set of limit points. The assertion for $M_o$ is almost sure. In contrast the first logarithmic slopes $\log f(h)/\log h$ and $-\log g(R)/\log R$ tend to zero. For any integers $P,Q>0$ with $2^a<P/Q<2^b$, the three field responses satisfy}
+{的全部聚点恰为 $[a,b]$。对 $M_o$ 的断言几乎必然成立。一次对数斜率 $\log f(h)/\log h$ 和 $-\log g(R)/\log R$ 都趋于零。对满足 $2^a<P/Q<2^b$ 的任意正整数 $P,Q$，三种场响应均有}
+\begin{equation}\label{eq:osc}
+ \liminf_{h\downarrow0}\frac{f(h^2)^Q}{f(h)^P}=0,\qquad
+ \limsup_{h\downarrow0}\frac{f(h^2)^Q}{f(h)^P}=+\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\bi{The slopes range from $s_-=(\lambda D-\mu)/(D-1)>0$ to $s_+=(\mu D-\lambda)/(D-1)$. Thus $\lambda k\le e_k<\mu k+1$ and $s_-j-1\le e_k-e_{k-j}\le s_+j+1$ for $1\le j<k$. For $2^k\le N<2^{k+1}$ the geometric sum gives}
+{两种斜率为 $s_-=(\lambda D-\mu)/(D-1)>0$ 和 $s_+=(\mu D-\lambda)/(D-1)$。故 $\lambda k\le e_k<\mu k+1$，且当 $1\le j<k$ 时有 $s_-j-1\le e_k-e_{k-j}\le s_+j+1$。对 $2^k\le N<2^{k+1}$，几何求和得到}
+\[
+ \log_9 L_N=N+\sum_{j=1}^k(j2^{e_j}-1)\asymp k2^{e_k},
+ \qquad L_N\le V_N\le4^N L_N .
+\]
+\bi{The factor $k$ ensures $\log L_N/N\to\infty$ even for $b=1$. With $0<\gamma<a$ the extra contribution to the first sum of \eqref{eq:hypcar} is $O(k^\gamma 2^{\mu\gamma k})=o(N)$. For $N=n(R)$ we have $L_{N-1}<20R\le L_N$, hence $\log R\asymp k2^{e_k}$. At $N=2^k$ use the preceding enlarged level and $e_k-e_{k-1}\le s_++1$ for the lower estimate. For $1\le J<k$ this yields}
+{前因子 $k$ 保证即使 $b=1$ 也有 $\log L_N/N\to\infty$。取 $0<\gamma<a$，则 \eqref{eq:hypcar} 第一式中放大层的额外贡献为 $O(k^\gamma 2^{\mu\gamma k})=o(N)$。取 $N=n(R)$，由 $L_{N-1}<20R\le L_N$ 得 $\log R\asymp k2^{e_k}$。当 $N=2^k$ 时，下界取前一个放大层并利用 $e_k-e_{k-1}\le s_++1$。对 $1\le J<k$，由此得}
+\[
+ \frac{\log V_{\lfloor 2^{-J}N\rfloor}}{\log R}\le C2^{-s_-J}.
+\]
+\bi{The constant is independent of $J$. Choose $J$ to make the right side below $1/2$. Also $n(R)=o(\log R)$, so the graph ball bounds for integers $R\ge1$, $R+1\le |B(x,R)|\le C R4^{n(R)}$ of \cite[Section 1]{Frame} give volume growth exponent one uniformly in the centre.}
+{常数与 $J$ 无关，选取 $J$ 使右侧小于 $1/2$ 即可。另有 $n(R)=o(\log R)$，故由 \cite[第 1 节]{Frame} 对整数 $R\ge1$ 的图球界 $R+1\le |B(x,R)|\le C R4^{n(R)}$ 得到关于中心一致的体积增长指数一。}
+
+\bi{By convexity $M_*(h/2)/2\le u(h)\le M_*(h)$ and $n(2R)\le n(R)+1$, so $-\log u(h)\asymp n(1/h)$. With $N=n(1/h)$ or $n(R)$, the first logarithmic slopes tend to zero and all the displayed second slopes equal}
+{由凸性有 $M_*(h/2)/2\le u(h)\le M_*(h)$。又有 $n(2R)\le n(R)+1$，故 $-\log u(h)\asymp n(1/h)$。取 $N=n(1/h)$ 或 $n(R)$，则一次对数斜率趋于零，命题中的二次对数斜率均为}
+\[
+ \frac{k\log 2+O(1)}{e_k\log 2+\log k+O(1)}=\frac{k}{E(k)}+o(1).
+\]
+\bi{Every large $k$ occurs even with $h=1/R$ and $R=\lfloor L_{2^k}/20\rfloor$, since then $N=2^k$. Between consecutive vertices $x/E(x)$ traverses $[a,b]$, with absolute derivative $O(1/x)$. Rounding $x$ to an integer therefore loses no limit point. The four quotients with $h=1/R$ have the diagonal of $[a,b]^4$ as their joint limit set, almost surely.}
+{即使要求 $h=1/R$，也可取 $R=\lfloor L_{2^k}/20\rfloor$，此时 $N=2^k$，所以每个充分大的 $k$ 都能取到。在相邻折点间，$x/E(x)$ 扫过 $[a,b]$，导数绝对值为 $O(1/x)$。把 $x$ 取整不会丢失聚点。四个商在 $h=1/R$ 时的联合聚点集几乎必然恰为 $[a,b]^4$ 的对角线。}
+
+\bi{Put $F(t)=-\log f(e^{-t})$, $\rho=P/Q$ and $c=\log C/(P-Q)$. An eventual upper bound $C\ge1$ on the ratio in \eqref{eq:osc} gives $F(2t)-c\ge\rho(F(t)-c)$. Start on a large interval $[T,2T]$ on which $F-c\ge1$. Iteration forces $\liminf\log F(t)/\log t\ge\log_2\rho>a$. An eventual lower bound $1/C$ gives $F(2t)+c\le\rho(F(t)+c)$, hence $\limsup\log F(t)/\log t\le\log_2\rho<b$. Here $F$ is bounded on the starting interval by positivity and monotonicity of the responses. Both bounds contradict the limit set.}
+{置 $F(t)=-\log f(e^{-t})$、$\rho=P/Q$、$c=\log C/(P-Q)$。若 \eqref{eq:osc} 的比值最终有上界 $C\ge1$，则 $F(2t)-c\ge\rho(F(t)-c)$。从满足 $F-c\ge1$ 的充分远区间 $[T,2T]$ 起迭代，得 $\liminf\log F(t)/\log t\ge\log_2\rho>a$。若最终有下界 $1/C$，则 $F(2t)+c\le\rho(F(t)+c)$，故 $\limsup\log F(t)/\log t\le\log_2\rho<b$。各响应正且单调，因而 $F$ 在起始区间有界。两种界均与聚点集矛盾。}
+\end{proof}
+
+\bi{For instance, $a=2/5$, $b=1/2$, $D=2$ allow $P=4,Q=3$. Whenever the response is continuous the equation $f(h^2)^3=f(h)^4$ then has positive roots tending to zero.}
+{例如 $a=2/5$、$b=1/2$、$D=2$ 时可取 $P=4,Q=3$。此时只要响应连续，方程 $f(h^2)^3=f(h)^4$ 就有趋于零的正根。}
+
+\subsection{\bi{Common tests at integer distances}{在同一组整数距离上检验}}
+\begin{corollary}\label{cor:carfit}
+\bi{Under the hypotheses of Proposition~\ref{prop:osc}, fix an o-minimal expansion of the reals and any finite list of prediction families as in Theorem~\ref{th:factor}, with a common tuple length $L$. Assign each family one target from}
+{在命题 \ref{prop:osc} 的条件下，固定一个 o-极小实域扩张，取有限多个满足定理 \ref{th:factor} 条件的预测族，取样数同为 $L$。为每个族从下列观测量中指定一个目标}
+\[
+ g(R),\quad M_*(1/R),\quad u(1/R),\quad M_o(1/R),\quad p_*(1/R)-p_*(0).
+\]
+\bi{For every $C\ge1$ there are arbitrarily large integers $R_1<\cdots<R_L$ for which each family fails its factor-$C$ test on its assigned target, even if all $L$ inputs are used in each prediction. The claim including $M_o$ holds almost surely. In particular $L=m+1$ suffices for families with $m$ adjustable parameters.}
+{对每个 $C\ge1$，存在任意大的整数 $R_1<\cdots<R_L$，使每个族都无法在指定目标上通过 $C$ 倍检验，即使每个预测值都能读取全部 $L$ 个输入。含 $M_o$ 的断言几乎必然成立。特别地，若各族均有 $m$ 个可调参数，$L=m+1$ 即足够。}
+\end{corollary}
+\begin{proof}
+\bi{We use $h=1/R$ as input, which is interdefinable with $R$. Divide predictions for the pressure increment by $h$ to reduce to $u$. First note that any positive definable $v(h)$ tending to zero has an extended limit of $\log(-\log v(h))/\log\log(1/h)$. Indeed, for each rational $\rho=P/Q>1$ the sign of $v(h^2)^Q-v(h)^P$ is eventually constant. The two iterations just proved with $C=1$ put both limiting slopes on one side of $\log_2\rho$. The slopes are eventually nonnegative and these thresholds are dense in the positive half-line. No logarithm need be definable.}
+{以 $h=1/R$ 为输入，它与 $R$ 可相互定义。把针对压强增量的预测除以 $h$ 即化为对 $u$ 的预测。先说明，对任一趋于零的正可定义函数 $v(h)$，商 $\log(-\log v(h))/\log\log(1/h)$ 存在广义极限。对每个有理数 $\rho=P/Q>1$，$v(h^2)^Q-v(h)^P$ 的符号最终固定。用刚才的两种迭代，取 $C=1$，上下极限必同处于 $\log_2\rho$ 的一侧，允许等号。商最终非负，且这些阈值在正半轴稠密。此处无须对数可定义。}
+
+\bi{Given any finite list of scalar definable candidates, discard those not eventually positive and tending to zero, since by o-minimality they miss each target eventually. Choose a common slope in $(a,b)$ different from every remaining limit. On an integer subsequence realizing that slope all candidates miss all four targets by any prescribed factor, since bounded factors leave the slope unchanged. This gives the finite intersection property used in the proof of Theorem~\ref{th:factor}, now with one ultrafilter on the reciprocals of the integers for all four targets.}
+{任给有限多个标量可定义候选，由 o-极小性，无须考虑不能最终为正或不趋于零者，它们最终与各目标均不匹配。在 $(a,b)$ 中选一个不同于其余所有极限的共同斜率。沿实现该斜率的整数子列，相差固定倍数不改变斜率，故各候选最终都无法按指定倍数逼近这四个目标中的任何一个。这样就有定理 \ref{th:factor} 证明中所需的有限交性质，可在正整数的倒数上为四个目标共用同一个超滤。}
+
+\bi{Apply the type and box-counting argument there to each target. It uses continuity only to obtain the finite intersection property, already proved here. For each family the set of tuples on which a fit exists cannot belong to the iterated ultrafilter, since the independent rescalings would then force more than $O(n^{L-1})$ boxes to be met. The finitely many complements therefore have a common tuple in every tail.}
+{对每个目标分别应用该定理证明中的型与盒子计数论证。连续性只在建立有限交性质时用到，这一步刚已证明。对每个族，能够拟合的元组集不属于迭代超滤，否则各坐标独立缩放将迫使纤维碰到超过 $O(n^{L-1})$ 上界的盒子。故有限多个补集在每个尾部都有共同元组。}
+\end{proof}
+
+\bi{For the full pressure the natural error scale in this test is the increment. For each fixed definable $m$-parameter family and $0<\eta<1$ there are $m+1$ arbitrarily small positive fields such that every fit has}
+{对完整压强，检验所用的误差尺度是压强增量。每给定一个可定义的 $m$ 参数族和 $0<\eta<1$，都能选出 $m+1$ 个任意小的正场，使每组参数至少在一点满足}
+\[
+ |G(h_i,v)-p_*(h_i)|>\eta\,[p_*(h_i)-p_*(0)]\bi{}{.}
+\]
+\bi{at some point. Otherwise subtracting the real constant $p_*(0)$ would give a fit to the increment within factor $(1-\eta)^{-1}$. A constant already approximates the full pressure to vanishing relative error. Neither the field estimate nor the fit obstruction here is asserted for the critical cubic lattice.}
+{否则减去实常数 $p_*(0)$ 便能在 $(1-\eta)^{-1}$ 倍内拟合增量。若按完整压强计算相对误差，仅用常数就能使之趋于零。这里没有将地毯的外场估计或拟合限制推广到临界立方格。}
+
+\subsection{\bi{When the frame rule is arithmetic}{倍率规则的算术条件}}
+\begin{proposition}\label{prop:frameint}
+\bi{Consider any frame sequence with $b_i\ge3$ for which $L_r$ is given by a fixed integer term in $r$. This includes \eqref{eq:ratios} for rational $a,b$. For all real $K,h$ the pressure has an integral of type A. For $K>0$, $h\ne0$ it also admits the representations of B and Proposition~\ref{singleB}, with the stated local holomorphy. Neither assertion requires a critical estimate.}
+{对任一倍率均至少为三的外框序列，若 $L_r$ 可由 $r$ 的固定整数项给出，则对所有实 $K,h$，压强都有 A 型的积分。对 $K>0$、$h\ne0$，另有 B 和命题 \ref{singleB} 的表示，并保留其中的局部全纯性。式 \eqref{eq:ratios} 在 $a,b$ 有理时符合要求。这两条断言均不依赖临界估计。}
+\end{proposition}
+\begin{proof}
+\bi{Let $\eta_r=L_r/V_r$. The $4(b_r-1)$ adjacent pairs around the ring each contribute $L_{r-1}$ seam edges. Removing them changes the pressure per site by at most $|K|\eta_{r-1}$. Since $\eta_0=1$ and $\eta_r/\eta_{r-1}=b_r/[4(b_r-1)]\le3/8$, the pressure exists, with $|p-p_r|\le(8/5)|K|(3/8)^r$. With denominator $D_r=2^r$ approximate $e^{2K},e^{2h}$ by positive rationals with numerator errors at most two in the scaled variables. At most two bonds per site give an additional error $O(2^{-r})$ on real compact sets.}
+{记 $\eta_r=L_r/V_r$。环上的 $4(b_r-1)$ 对相邻副本各贡献 $L_{r-1}$ 条接缝边，删去它们使每点压强改变至多 $|K|\eta_{r-1}$。由 $\eta_0=1$ 及 $\eta_r/\eta_{r-1}=b_r/[4(b_r-1)]\le3/8$，压强存在且 $|p-p_r|\le(8/5)|K|(3/8)^r$。以 $D_r=2^r$ 为分母，用正有理数代替 $e^{2K},e^{2h}$，要求分子与相应量乘 $D_r$ 的差至多为二。平均每点至多对应两条边，实参数紧集上的新增误差为 $O(2^{-r})$。}
+
+\bi{For rational endpoints in \eqref{eq:ratios} test $i=2^k$ with $1\le k\le i$, and find the unique $j\le k$ with $D^j\le k<D^{j+1}$ by bounded sums. Interpolation between the endpoints, followed by a ceiling, uses only arithmetic with a fixed common denominator and division by a positive integer. Thus $L_r=9^{\sum_{i\le r} w_i}$ is an integer term by Lemma~\ref{sum}. In general recover $b_i=L_i/L_{i-1}$. For $0\le X,Y<L_r$ use the digits}
+{若式 \eqref{eq:ratios} 的端点有理，在 $1\le k\le i$ 内检验 $i=2^k$，用有界和确定满足 $D^j\le k<D^{j+1}$ 的唯一 $j\le k$。相邻折点间的插值与上取整可用固定公分母和正整数除法完成。由引理 \ref{sum}，$L_r=9^{\sum_{i\le r} w_i}$ 是整数项。一般情形由 $b_i=L_i/L_{i-1}$ 恢复倍率。对 $0\le X,Y<L_r$ 取数字}
+\[
+ d_i(X)=\lfloor X/L_{i-1}\rfloor\bmod b_i,\qquad
+ d_i(Y)=\lfloor Y/L_{i-1}\rfloor\bmod b_i .
+\]
+\bi{At each level at least one must belong to $\{0,b_i-1\}$ for a site to be retained. Count retained sites and adjacent pairs by Lemma~\ref{sum}. In the sum over $L_r^2$ bits require zero on holes. Use \eqref{boxvalue} with two counts, agreeing edges and up spins, the two totals being the actual number of edges and $V_r$. Use $D_r$ in place of the denominator $L$ and divide the logarithm with its correction by $V_r$.}
+{每层至少有一个数字属于 $\{0,b_i-1\}$ 才保留该点。由引理~\ref{sum} 计数保留点与相邻点对。对 $L_r^2$ 位串求和时要求孔洞上的位为零。在 \eqref{boxvalue} 中使用同号边数和正自旋数，两项对应的总数为实际边数和 $V_r$。分母 $L$ 换为 $D_r$，对数及其修正项除以 $V_r$。}
+
+\bi{Guard positive divisors, including $V_r$, and arguments of logarithms as in Section 2. In \eqref{blend} feed $r_i=R_\delta(s+i/2)$ to this smoothed term and use $2^{r_i}$ for the two rounding grids of the physical parameters. The side $L_r$ is never an external input. Thus the inputs are still $O(2^s)$ on compact parameter sets. Choose the tower height in \eqref{eps} for the new finite expression. The good branches have integer level $r=s+O(1)$ and error $O(2^{-s})$. The bad branches have the same suppressing weight \eqref{weights}, so Lemma~\ref{height} and the argument for \eqref{rateA} give the same estimates at every fixed derivative order in $s$. Formula \eqref{oneint} now gives a kernel $\mathcal K(t,K,h)$ for this pressure. Where $0<K_c<\infty$, for $h>0$ we have}
+{按第 2 节的规则保护所有正除数（包括 $V_r$）与对数真数。在 \eqref{blend} 中将 $r_i=R_\delta(s+i/2)$ 输入这个平滑后的项，用 $2^{r_i}$ 作为两个物理参数的舍入网格分母。边长 $L_r$ 始终在内部计算，故紧参数集上的输入仍为 $O(2^s)$。按新的有限表达式选择 \eqref{eps} 的塔高。可靠分支的整数层号为 $r=s+O(1)$，误差为 $O(2^{-s})$。其余分支仍受权重 \eqref{weights} 压制，由引理~\ref{height} 与 \eqref{rateA} 的论证，对每个固定阶 $s$ 导数都有同样的估计。用 \eqref{oneint} 即得此压强的核 $\mathcal K(t,K,h)$。当 $0<K_c<\infty$ 时，对 $h>0$ 有}
+\[
+ u(h)=\int_0^1
+ \frac{\mathcal K(t,K_c,h)-\mathcal K(t,K_c,0)}{h}\dd t .
+\]
+\bi{This kernel remains flat at $t=1$ for each fixed $h>0$. Here $K_c$ is supplied as an input. No differentiation in $h$ under the integral is needed.}
+{对每个固定 $h>0$，此核在 $t=1$ 处仍然平坦，其中 $K_c$ 作为输入给定。这里没有把外场求导移入积分。}
+
+\bi{To keep parameter derivatives, compare successive layers at nonzero field. Set $h_*=\sqrt{h^2}$, $X=e^{-2h_*}$ and $Y=e^{-2K}$. There is no even-cut restriction on this graph. Define}
+{为保留参数导数，在非零场下比较相邻层。取 $h_*=\sqrt{h^2}$、$X=e^{-2h_*}$、$Y=e^{-2K}$。此图的割边数无须为偶数。定义}
+\[
+ Q_r=\sum_{S\subseteq C_r}X^{|S|}Y^{|\partial S|},\qquad
+ c_{r,n}=V_r^{-1}[X^n]\log Q_r,\qquad
+ d_{r,n}=c_{r,n}-c_{r-1,n}.
+\]
+\bi{These coefficients have degree at most $4n$ in $Y$. We claim, for $r,n\ge1$,}
+{这些系数对 $Y$ 的次数至多为 $4n$。对 $r,n\ge1$，有}
+\begin{equation}\label{eq:seambound}
+ \sup_{0\le Y\le1}|d_{r,n}(Y)|
+ \le\frac{2}{n}\min\{1,\,2(2n+1)^2\eta_{r-1}\}.
+\end{equation}
+\bi{Give sites separate activities. For the exterior form of the multivariate Lee--Yang theorem see \cite[Theorem~2.2]{SS}. We prove the open unit polydisc version needed here, including zero activities and the endpoint edge weights. The edge polynomial $1+Y(z+w)+zw$ is nonzero there since $|Y+z|\le |1+Yz|$. Combining half-edges by the Asano--Ruelle contraction \cite[Lemma~2.4]{LRS} replaces $A+Bz+Cw+Dzw$ by $A+Dz$. Setting $z=w$ before contraction gives a quadratic with no roots in the disc, so $|D|\le|A|$. This proves the required special case, with $1+z$ for an isolated vertex.}
+{给各点独立的活度。多元 Lee--Yang 定理的外域形式见 \cite[定理 2.2]{SS}。下面证明所需的开单位多圆盘版本，包括零活度和边权端点。边多项式 $1+Y(z+w)+zw$ 在其中非零，因为 $|Y+z|\le |1+Yz|$。用 Asano--Ruelle 收缩 \cite[引理 2.4]{LRS} 合并半边，即把 $A+Bz+Cw+Dzw$ 换成 $A+Dz$。收缩前令 $z=w$，所得二次式在单位圆盘内无根，故 $|D|\le|A|$。对孤立点乘上 $1+z$，即证所需特例。}
+
+\bi{Write $Q=A+z_v B$ with other activities equal to $X$. Then $|B/A|\le1$, so $(A-XB)/(A+XB)$ has positive real part and constant term one. On any circle of radius less than one, every Fourier coefficient of its real part is bounded by the mean one. Letting the radius tend to one bounds each positive-degree coefficient of $XB/(A+XB)$ by one in modulus. Summing these rooted series yields $X\partial_X\log Q$.}
+{写 $Q=A+z_v B$，其余活度均取 $X$。于是 $|B/A|\le1$，故 $(A-XB)/(A+XB)$ 实部为正，常数项为一。在任意半径小于一的同心圆上，实部的各 Fourier 系数模均不超过其均值一。令半径趋于一，得 $XB/(A+XB)$ 的各正次系数模至多为一。这些带根级数之和为 $X\partial_X\log Q$。}
+
+\bi{The logarithm has only connected supports, by factorization after setting the other variables to zero. A rooted coefficient of order $n$ thus changes on deleting the seams only within distance $n$ of an endpoint. By the square lattice embedding these roots occupy at most $2(2n+1)^2\eta_{r-1}$ of the volume. The disjoint copies give $c_{r-1,n}$ exactly, proving \eqref{eq:seambound}. Telescoping now gives}
+{将其余活度置零后按分量分解，故对数中只出现连通支撑。删缝只可能改变离接缝端点至多 $n$ 步的第 $n$ 阶根系数。由正方格嵌入，这些根所占比例至多为 $2(2n+1)^2\eta_{r-1}$。互不相连的副本恰给出 $c_{r-1,n}$，故有 \eqref{eq:seambound}。逐层相减得到}
+\[
+ p=h_*+\log(1+X)+K\sum_{r\ge1}\eta_{r-1}
+   +\sum_{r,n\ge1}d_{r,n}(Y)X^n.
+\]
+
+\bi{Write $Y=(1+\cos\phi)/2$ as in \eqref{cosine}. In each $d_{r,n}$ the frequencies are at most $4n$ and the cosine coefficients are bounded by twice \eqref{eq:seambound}. Choose local branches with $2\Re h_*-4|\Im\phi|>c>0$. Each summand after cosine expansion is then bounded by $C(n+1)^2(3/8)^{r-1}e^{-cn}$. This proves local holomorphy even without an arithmetic rule.}
+{按 \eqref{cosine} 写 $Y=(1+\cos\phi)/2$。每个 $d_{r,n}$ 的频率至多为 $4n$，余弦系数模至多为 \eqref{eq:seambound} 右端的两倍。选择局部分支使 $2\Re h_*-4|\Im\phi|>c>0$。余弦展开后每项的模至多为 $C(n+1)^2(3/8)^{r-1}e^{-cn}$。即使没有算术规则，也得到局部全纯性。}
+
+\bi{For an arithmetic rule use the ordered subset lists of \eqref{cosine}, now encoded by blocks of $L_r^2$ bits with holes excluded. Count the full boundary degree and use the two volumes $V_r,V_{r-1}$ for the difference. Thus the rational cosine coefficients are quotients of differences of integer terms by positive integer terms. List the frequencies $0,\ldots,4n$ by increasing $r+n$ and then $r$, including the edge density term $K\eta_{r-1}$ at $n=0$. The first $s$ groups have $O(s^3)$ entries and bounded sums recover each index. Thus \eqref{decay} holds with exponent $1/3$.}
+{有算术规则时，沿用 \eqref{cosine} 中的有序子集列表，每个子集用 $L_r^2$ 位编码并排除孔洞。按完整割边数计次，作差时分别用 $V_r,V_{r-1}$ 归一化。故有理余弦系数可写成两个整数项之差除以正整数项。依次按 $r+n$ 和 $r$ 递增列出频率 $0,\ldots,4n$，另在 $n=0$ 列入边密度项 $K\eta_{r-1}$。前 $s$ 组共 $O(s^3)$ 项，每个下标都能用有界和恢复。因此 \eqref{decay} 中的衰减指数可取 $1/3$。}
+
+\bi{Equivalently treat the edge density list separately with zero frequencies and multiply its kernel by $K$. In both lists the smoothed arithmetic precedes insertion of the parameters, exactly as in \eqref{list}. Applying \eqref{twoint} and \eqref{singlehol} to the lists and including the elementary first two terms as in those formulas proves the claim. Shrinking the complex neighbourhood permits fixed-order derivatives such as magnetization. Its size need not be uniform as $h\to0$.}
+{也可单独处理边密度列表，取零频率并把所得核乘以 $K$。两份列表均先平滑算术表达式，再引入物理参数，与 \eqref{list} 相同。对列表使用 \eqref{twoint} 与 \eqref{singlehol}，按原公式并入开头两个初等项，即证所述结论。缩小复邻域后可取任意固定阶导数，包括磁化。邻域大小无须在 $h\to0$ 时一致。}
+\end{proof}
+
+\begin{remark}
+\bi{A countable language with only rational constants cannot produce the pressures of all sequences. Keep the enlarged layers of \eqref{eq:ratios} and independently choose 9 or 27 elsewhere. The same estimates for the limit set apply. But $\lim_{h\to\infty}(p(K,h)-h)=K\sum_{r\ge0}\eta_r$ at $K>0$, since the remaining term lies between zero and $\log(1+e^{-2h})$. Every normalized tail sum starting with one lies in $[4/3,32/23]$. At the first difference the next contributions are separated since}
+{只用有理常数的可数符号表无法以有限式表示所有倍率序列的压强。保留 \eqref{eq:ratios} 的放大层，其他各层独立选九或二十七，聚点集的估计不变。但 $K>0$ 时 $\lim_{h\to\infty}(p(K,h)-h)=K\sum_{r\ge0}\eta_r$，因为余项在零与 $\log(1+e^{-2h})$ 之间。以一开始的各归一化尾和均在 $[4/3,32/23]$ 内。在首次不同处，两种后续贡献分离，因为}
+\[
+  (27/104)(32/23)<(9/32)(4/3).
+\]
+\bi{This yields uncountably many distinct pressures. It says nothing about encodings using unrestricted real constants.}
+{故得到不可数多个不同压强。这个计数论证不涉及允许任意实常数的编码。}
+\end{remark}

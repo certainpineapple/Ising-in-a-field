@@ -77,36 +77,88 @@ A06	recurrence	LiField	papers/recurrence/sources.tex:5	https://github.com/Daveth
 A06	recurrence	Mou	papers/recurrence/sources.tex:4	https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf	papers/recurrence/main.tex:23 papers/recurrence/main.tex:24
 A06	recurrence	Sch	papers/recurrence/sources.tex:12	https://arxiv.org/abs/0808.2596	papers/recurrence/products.tex:2 papers/recurrence/products.tex:3
 A25	integrals	ADS	papers/integrals/sources.tex:23	https://arxiv.org/abs/1311.1937v3	papers/integrals/critical.tex:82 papers/integrals/critical.tex:83
+A25	integrals	AG	papers/integrals/sources.tex:53	https://arxiv.org/abs/2111.03802	papers/integrals/factors.tex:51 papers/integrals/factors.tex:52
 A25	integrals	BGP	papers/integrals/sources.tex:11	https://arxiv.org/abs/1602.00546v3	papers/integrals/arithmetic.tex:38 papers/integrals/arithmetic.tex:39
 A25	integrals	BGP2	papers/integrals/sources.tex:12	https://arxiv.org/abs/1609.08059v3	papers/integrals/box.tex:25 papers/integrals/box.tex:26
-A25	integrals	CCRS	papers/integrals/sources.tex:29	https://arxiv.org/abs/2304.04538v3	papers/integrals/obstruction.tex:31 papers/integrals/obstruction.tex:32
-A25	integrals	CCS	papers/integrals/sources.tex:32	https://arxiv.org/abs/2308.15958	papers/integrals/obstruction.tex:37 papers/integrals/obstruction.tex:38
-A25	integrals	CM	papers/integrals/sources.tex:30	https://arxiv.org/abs/0911.4373	papers/integrals/obstruction.tex:31 papers/integrals/obstruction.tex:32
+A25	integrals	BH	papers/integrals/sources.tex:55	https://www.numdam.org/item/AIHPB_1997__33_5_531_0.pdf	papers/integrals/frames.tex:3 papers/integrals/frames.tex:4
+A25	integrals	BM	papers/integrals/sources.tex:38	https://arxiv.org/abs/1503.00315v3	papers/integrals/sampling.tex:50 papers/integrals/sampling.tex:51
+A25	integrals	Bender	papers/integrals/sources.tex:40	https://doi.org/10.1112/jlms/s2-9.3.451	papers/integrals/sampling.tex:63 papers/integrals/sampling.tex:64
+A25	integrals	Bor	papers/integrals/sources.tex:39	https://arxiv.org/abs/1603.01236v4	papers/integrals/sampling.tex:63 papers/integrals/sampling.tex:64
+A25	integrals	CCRS	papers/integrals/sources.tex:30	https://arxiv.org/abs/2304.04538v3	papers/integrals/obstruction.tex:31 papers/integrals/obstruction.tex:32
+A25	integrals	CCS	papers/integrals/sources.tex:33	https://arxiv.org/abs/2308.15958	papers/integrals/obstruction.tex:37 papers/integrals/obstruction.tex:38
+A25	integrals	CM	papers/integrals/sources.tex:31	https://arxiv.org/abs/0911.4373	papers/integrals/obstruction.tex:31 papers/integrals/obstruction.tex:32
 A25	integrals	CMC	papers/integrals/sources.tex:16	https://doi.org/10.1006/jcom.2002.0655 https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/42/8e/428ea7dd-dbde-4ce2-8309-7b84eef59067/00-01-005.pdf	papers/integrals/series.tex:48 papers/integrals/series.tex:49
-A25	integrals	CMS	papers/integrals/sources.tex:31	https://arxiv.org/abs/2507.06142v1	papers/integrals/obstruction.tex:37 papers/integrals/obstruction.tex:38
+A25	integrals	CMS	papers/integrals/sources.tex:32	https://arxiv.org/abs/2507.06142v1	papers/integrals/obstruction.tex:37 papers/integrals/obstruction.tex:38
 A25	integrals	CO	papers/integrals/sources.tex:13	https://doi.org/10.1007/s00153-007-0059-x https://fsw01.bcc.cuny.edu/kerry.ojakian/ResearchPages/Papers/campOjak2007.pdf	papers/integrals/box.tex:62 papers/integrals/box.tex:63 papers/integrals/series.tex:48 papers/integrals/series.tex:49
 A25	integrals	COa	papers/integrals/sources.tex:14	https://fsw01.bcc.cuny.edu/kerry.ojakian/ResearchPages/Papers/campOjakMCU2007.pdf	papers/integrals/box.tex:62 papers/integrals/box.tex:63
 A25	integrals	DCT	papers/integrals/sources.tex:20	https://arxiv.org/abs/1502.03050v3 https://doi.org/10.1007/s00220-018-3118-8	papers/integrals/critical.tex:26 papers/integrals/critical.tex:27 papers/integrals/critical.tex:82 papers/integrals/critical.tex:83
+A25	integrals	DE	papers/integrals/sources.tex:37	https://www.impan.pl/shop/en/publication/transaction/download/product/89226#page=5	papers/integrals/sampling.tex:50 papers/integrals/sampling.tex:51
 A25	integrals	DHN	papers/integrals/sources.tex:22	https://arxiv.org/abs/0912.4253v1	papers/integrals/critical.tex:82 papers/integrals/critical.tex:83
-A25	integrals	DMM	papers/integrals/sources.tex:27	https://www.math.ens.psl.eu/~zchatzid/papiers/o-min-21/DMM.pdf	papers/integrals/obstruction.tex:18 papers/integrals/obstruction.tex:19
-A25	integrals	Diego	papers/integrals/sources.tex:3	https://arxiv.org/abs/hep-th/0510143	papers/integrals/main.tex:63 papers/integrals/main.tex:64
+A25	integrals	DMM	papers/integrals/sources.tex:28	https://www.math.ens.psl.eu/~zchatzid/papiers/o-min-21/DMM.pdf	papers/integrals/obstruction.tex:18 papers/integrals/obstruction.tex:19 papers/integrals/sampling.tex:102 papers/integrals/sampling.tex:103
+A25	integrals	DS	papers/integrals/sources.tex:45	https://doi.org/10.1112/S0024611500012648	papers/integrals/sampling.tex:171 papers/integrals/sampling.tex:172 papers/integrals/sampling.tex:198 papers/integrals/sampling.tex:199
+A25	integrals	Diego	papers/integrals/sources.tex:3	https://arxiv.org/abs/hep-th/0510143	papers/integrals/main.tex:88 papers/integrals/main.tex:89
 A25	integrals	ES	papers/integrals/sources.tex:19	https://doi.org/10.1103/PhysRevD.38.2009	papers/integrals/critical.tex:6 papers/integrals/critical.tex:7
-A25	integrals	FP	papers/integrals/sources.tex:26	https://arxiv.org/abs/cond-mat/0212015	papers/integrals/obstruction.tex:10 papers/integrals/obstruction.tex:9
+A25	integrals	FP	papers/integrals/sources.tex:27	https://arxiv.org/abs/cond-mat/0212015	papers/integrals/obstruction.tex:10 papers/integrals/obstruction.tex:9
 A25	integrals	FV	papers/integrals/sources.tex:18	https://unige.ch/math/folks/velenik/smbook/Ising_Model.pdf	papers/integrals/critical.tex:43 papers/integrals/critical.tex:44 papers/integrals/critical.tex:6 papers/integrals/critical.tex:7
-A25	integrals	GHS	papers/integrals/sources.tex:24	https://arxiv.org/abs/1205.6610v5	papers/integrals/critical.tex:82 papers/integrals/critical.tex:83
+A25	integrals	Frame	papers/integrals/sources.tex:54	https://github.com/certainpineapple/Ising-in-a-field/blob/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/critical/main.tex#L57-L93	papers/integrals/frames.tex:3 papers/integrals/frames.tex:4 papers/integrals/frames.tex:92 papers/integrals/frames.tex:93 papers/integrals/main.tex:81 papers/integrals/main.tex:82
+A25	integrals	Friedli	papers/integrals/sources.tex:26	https://doi.org/10.5075/epfl-thesis-2784 https://botafogo.saitis.net/pdfs/these_2784_friedli.pdf#page=30 https://botafogo.saitis.net/pdfs/these_2784_friedli.pdf#page=123	papers/integrals/obstruction.tex:10 papers/integrals/obstruction.tex:9 papers/integrals/sampling.tex:171 papers/integrals/sampling.tex:172
+A25	integrals	GGN	papers/integrals/sources.tex:58	https://arxiv.org/abs/1904.10645v3	papers/integrals/frames.tex:3 papers/integrals/frames.tex:4
+A25	integrals	GHS	papers/integrals/sources.tex:24	https://arxiv.org/abs/1205.6610v5	papers/integrals/critical.tex:82 papers/integrals/critical.tex:83 papers/integrals/frames.tex:39 papers/integrals/frames.tex:40
+A25	integrals	GRV	papers/integrals/sources.tex:46	https://arxiv.org/pdf/2407.08815#page=9 https://doi.org/10.1007/JHEP02(2025)009	papers/integrals/sampling.tex:171 papers/integrals/sampling.tex:172
+A25	integrals	Get	papers/integrals/sources.tex:42	https://arxiv.org/abs/1304.6621	papers/integrals/sampling.tex:73 papers/integrals/sampling.tex:74
+A25	integrals	Hoeven	papers/integrals/sources.tex:43	https://www.texmacs.org/joris/ln/ln-corrected.pdf#page=28	papers/integrals/sampling.tex:96 papers/integrals/sampling.tex:97
+A25	integrals	IT	papers/integrals/sources.tex:57	https://arxiv.org/abs/cond-mat/9406035	papers/integrals/frames.tex:3 papers/integrals/frames.tex:4
 A25	integrals	Interval	papers/integrals/sources.tex:21	https://github.com/certainpineapple/Ising-in-a-field/blob/febd19ae78613629fc95e17f7da5b0cddd42c5e2/papers/interval/main.tex	papers/integrals/critical.tex:61 papers/integrals/critical.tex:62
-A25	integrals	Isakov	papers/integrals/sources.tex:25	https://doi.org/10.1007/BF01210832 https://elar.urfu.ru/bitstream/10995/111746/1/2-s2.0-0000941643.pdf#page=12	papers/integrals/obstruction.tex:10 papers/integrals/obstruction.tex:3 papers/integrals/obstruction.tex:4 papers/integrals/obstruction.tex:9
-A25	integrals	LT	papers/integrals/sources.tex:6	https://arxiv.org/abs/2611.08033v1	papers/integrals/main.tex:66 papers/integrals/main.tex:67
+A25	integrals	Isakov	papers/integrals/sources.tex:25	https://doi.org/10.1007/BF01210832 https://elar.urfu.ru/bitstream/10995/111746/1/2-s2.0-0000941643.pdf#page=12	papers/integrals/obstruction.tex:10 papers/integrals/obstruction.tex:3 papers/integrals/obstruction.tex:4 papers/integrals/obstruction.tex:9 papers/integrals/sampling.tex:180 papers/integrals/sampling.tex:181 papers/integrals/sampling.tex:188 papers/integrals/sampling.tex:189
+A25	integrals	JL	papers/integrals/sources.tex:51	https://doi.org/10.1007/s00454-009-9201-3	papers/integrals/factors.tex:38 papers/integrals/factors.tex:39
+A25	integrals	KT	papers/integrals/sources.tex:56	https://arxiv.org/abs/cond-mat/9604038 https://doi.org/10.1088/0305-4470/29/13/017	papers/integrals/frames.tex:3 papers/integrals/frames.tex:4
+A25	integrals	LMS	papers/integrals/sources.tex:36	https://doi.org/10.4171/RMI/1311 https://ems.press/content/serial-article-files/39070#page=22	papers/integrals/sampling.tex:46 papers/integrals/sampling.tex:47
+A25	integrals	LRS	papers/integrals/sources.tex:60	https://arxiv.org/abs/1204.0558v2	papers/integrals/frames.tex:179 papers/integrals/frames.tex:180
+A25	integrals	LSS	papers/integrals/sources.tex:35	https://arxiv.org/abs/1310.2225v2	papers/integrals/sampling.tex:46 papers/integrals/sampling.tex:47
+A25	integrals	LT	papers/integrals/sources.tex:6	https://arxiv.org/abs/2611.08033v1	papers/integrals/main.tex:91 papers/integrals/main.tex:92
 A25	integrals	LY	papers/integrals/sources.tex:15	https://doi.org/10.1103/PhysRev.87.410	papers/integrals/series.tex:12 papers/integrals/series.tex:13
-A25	integrals	Li0	papers/integrals/sources.tex:4	https://arxiv.org/abs/2612.02396	papers/integrals/main.tex:66 papers/integrals/main.tex:67
-A25	integrals	LiH	papers/integrals/sources.tex:5	https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf	papers/integrals/critical.tex:61 papers/integrals/critical.tex:62 papers/integrals/critical.tex:89 papers/integrals/critical.tex:90 papers/integrals/main.tex:66 papers/integrals/main.tex:67
+A25	integrals	Li0	papers/integrals/sources.tex:4	https://arxiv.org/abs/2612.02396	papers/integrals/main.tex:91 papers/integrals/main.tex:92
+A25	integrals	LiH	papers/integrals/sources.tex:5	https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf	papers/integrals/critical.tex:61 papers/integrals/critical.tex:62 papers/integrals/critical.tex:89 papers/integrals/critical.tex:90 papers/integrals/main.tex:91 papers/integrals/main.tex:92
+A25	integrals	MSprod	papers/integrals/sources.tex:47	https://doi.org/10.4153/S0008439519000572 https://arxiv.org/pdf/1812.05547#page=10	papers/integrals/sampling.tex:198 papers/integrals/sampling.tex:199
 A25	integrals	March	papers/integrals/sources.tex:9	https://www.mathnet.ru/eng/da10 https://doi.org/10.1134/S1990478907030106	papers/integrals/arithmetic.tex:11 papers/integrals/arithmetic.tex:12 papers/integrals/arithmetic.tex:3 papers/integrals/arithmetic.tex:4
+A25	integrals	Marker	papers/integrals/sources.tex:48	https://doi.org/10.2307/2275260	papers/integrals/factors.tex:35 papers/integrals/factors.tex:36
+A25	integrals	Mat	papers/integrals/sources.tex:52	https://doi.org/10.1007/s00454-003-2859-z	papers/integrals/factors.tex:51 papers/integrals/factors.tex:52
 A25	integrals	Mazzanti	papers/integrals/sources.tex:8	https://arxiv.org/pdf/2407.12928v1#page=2	papers/integrals/arithmetic.tex:3 papers/integrals/arithmetic.tex:4
-A25	integrals	Mixed	papers/integrals/sources.tex:7	https://github.com/certainpineapple/Ising-in-a-field/blob/febd19ae78613629fc95e17f7da5b0cddd42c5e2/papers/algebra/main.tex	papers/integrals/main.tex:66 papers/integrals/main.tex:67
-A25	integrals	Moussa	papers/integrals/sources.tex:2	https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf	papers/integrals/main.tex:63 papers/integrals/main.tex:64
+A25	integrals	Mixed	papers/integrals/sources.tex:7	https://github.com/certainpineapple/Ising-in-a-field/blob/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/algebra/main.tex	papers/integrals/main.tex:91 papers/integrals/main.tex:92 papers/integrals/sampling.tex:28 papers/integrals/sampling.tex:29
+A25	integrals	Moussa	papers/integrals/sources.tex:2	https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf	papers/integrals/main.tex:88 papers/integrals/main.tex:89
 A25	integrals	PS	papers/integrals/sources.tex:10	https://arxiv.org/abs/2407.12928v1	papers/integrals/arithmetic.tex:11 papers/integrals/arithmetic.tex:12 papers/integrals/arithmetic.tex:3 papers/integrals/arithmetic.tex:4
+A25	integrals	RSS	papers/integrals/sources.tex:34	https://doi.org/10.1112/plms/pdm016 https://arxiv.org/pdf/math/0505073v2#page=7	papers/integrals/sampling.tex:46 papers/integrals/sampling.tex:47
 A25	integrals	SR	papers/integrals/sources.tex:17	https://doi.org/10.1090/S0002-9939-97-03822-7	papers/integrals/contour.tex:7 papers/integrals/contour.tex:8
-A25	integrals	Soufflet	papers/integrals/sources.tex:28	https://doi.org/10.1007/s005740200005 https://www.maths.tcd.ie/EMIS/journals/em/docs/boletim/vol331/v33-1-a6-2002.pdf#page=7	papers/integrals/obstruction.tex:18 papers/integrals/obstruction.tex:19
+A25	integrals	SS	papers/integrals/sources.tex:59	https://arxiv.org/abs/1211.2376	papers/integrals/frames.tex:179 papers/integrals/frames.tex:180
+A25	integrals	Soufflet	papers/integrals/sources.tex:29	https://doi.org/10.1007/s005740200005 https://www.maths.tcd.ie/EMIS/journals/em/docs/boletim/vol331/v33-1-a6-2002.pdf#page=7	papers/integrals/obstruction.tex:18 papers/integrals/obstruction.tex:19
+A25	integrals	Tame	papers/integrals/sources.tex:44	https://doi.org/10.1017/CBO9780511525919	papers/integrals/sampling.tex:138 papers/integrals/sampling.tex:139
+A25	integrals	Trans	papers/integrals/sources.tex:41	https://arxiv.org/abs/2402.12073v2	papers/integrals/sampling.tex:63 papers/integrals/sampling.tex:64
+A25	integrals	VC	papers/integrals/sources.tex:50	https://arxiv.org/pdf/1109.5438#page=4 https://doi.org/10.1090/tran/6659	papers/integrals/factors.tex:38 papers/integrals/factors.tex:39 papers/integrals/factors.tex:51 papers/integrals/factors.tex:52
+A25	integrals	Walsberg	papers/integrals/sources.tex:49	https://arxiv.org/abs/1309.5968	papers/integrals/factors.tex:35 papers/integrals/factors.tex:36
+A30	recovery	AD	papers/recovery/literature.tex:14	https://arxiv.org/abs/1912.07973	papers/recovery/bubble.tex:51 papers/recovery/bubble.tex:52 papers/recovery/series.tex:61 papers/recovery/series.tex:62
+A30	recovery	BDM	papers/recovery/literature.tex:4	https://doi.org/10.1088/0305-4470/9/12/015	papers/recovery/series.tex:2 papers/recovery/series.tex:3
+A30	recovery	BGT	papers/recovery/literature.tex:15	https://www.cambridge.org/core/books/regular-variation/A71D6C4A65CFC1806E1DB7109128A358	papers/recovery/pressure.tex:38 papers/recovery/pressure.tex:39 papers/recovery/space.tex:15 papers/recovery/space.tex:16 papers/recovery/space.tex:36 papers/recovery/space.tex:37
+A30	recovery	CGN1	papers/recovery/literature.tex:17	https://arxiv.org/abs/1205.6610	papers/recovery/uniform.tex:3 papers/recovery/uniform.tex:4 papers/recovery/uniform.tex:6 papers/recovery/uniform.tex:7
+A30	recovery	CGN2	papers/recovery/literature.tex:18	https://arxiv.org/abs/1307.3926	papers/recovery/inputs.tex:29 papers/recovery/inputs.tex:30 papers/recovery/uniform.tex:10 papers/recovery/uniform.tex:3 papers/recovery/uniform.tex:4 papers/recovery/uniform.tex:9
+A30	recovery	CJN1	papers/recovery/literature.tex:19	https://arxiv.org/abs/1707.02668	papers/recovery/uniform.tex:10 papers/recovery/uniform.tex:3 papers/recovery/uniform.tex:31 papers/recovery/uniform.tex:32 papers/recovery/uniform.tex:4 papers/recovery/uniform.tex:9
+A30	recovery	CJN2	papers/recovery/literature.tex:20	https://arxiv.org/abs/1709.00582	papers/recovery/pressure.tex:53 papers/recovery/pressure.tex:54 papers/recovery/uniform.tex:10 papers/recovery/uniform.tex:31 papers/recovery/uniform.tex:32 papers/recovery/uniform.tex:9
+A30	recovery	CJN3	papers/recovery/literature.tex:21	https://arxiv.org/abs/1910.12742	papers/recovery/uniform.tex:10 papers/recovery/uniform.tex:3 papers/recovery/uniform.tex:4 papers/recovery/uniform.tex:9
+A30	recovery	DP	papers/recovery/literature.tex:22	https://arxiv.org/abs/2404.05700	papers/recovery/bubble.tex:51 papers/recovery/bubble.tex:52 papers/recovery/inputs.tex:35 papers/recovery/inputs.tex:36
+A30	recovery	ES	papers/recovery/literature.tex:11	https://doi.org/10.1103/PhysRevD.38.2009	papers/recovery/uniform.tex:3 papers/recovery/uniform.tex:4
+A30	recovery	FSS	papers/recovery/literature.tex:13	https://math.caltech.edu/SimonPapers/65.pdf	papers/recovery/bubble.tex:51 papers/recovery/bubble.tex:52
+A30	recovery	GHS	papers/recovery/literature.tex:10	https://doi.org/10.1063/1.1665211	papers/recovery/inputs.tex:21 papers/recovery/inputs.tex:22
+A30	recovery	GKS	papers/recovery/literature.tex:8	https://doi.org/10.1063/1.1664600	papers/recovery/law.tex:40 papers/recovery/law.tex:41
+A30	recovery	Goel	papers/recovery/literature.tex:24	https://hexagonmath.org/2612.03270v2	papers/recovery/bubble.tex:18 papers/recovery/bubble.tex:19 papers/recovery/bubble.tex:22 papers/recovery/bubble.tex:23 papers/recovery/inputs.tex:29 papers/recovery/inputs.tex:30 papers/recovery/inputs.tex:35 papers/recovery/inputs.tex:36 papers/recovery/pressure.tex:49 papers/recovery/pressure.tex:50 papers/recovery/question.tex:28 papers/recovery/question.tex:29
+A30	recovery	Hua	papers/recovery/literature.tex:23	https://hexagonmath.org/2612.02399v2	papers/recovery/bubble.tex:6 papers/recovery/bubble.tex:7 papers/recovery/question.tex:28 papers/recovery/question.tex:29
+A30	recovery	LMX	papers/recovery/literature.tex:12	https://arxiv.org/abs/2612.27027v1	papers/recovery/bubble.tex:22 papers/recovery/bubble.tex:23 papers/recovery/bubble.tex:28 papers/recovery/bubble.tex:29 papers/recovery/bubble.tex:55 papers/recovery/bubble.tex:56 papers/recovery/bubble.tex:6 papers/recovery/bubble.tex:67 papers/recovery/bubble.tex:68 papers/recovery/bubble.tex:7
+A30	recovery	LY	papers/recovery/literature.tex:3	https://doi.org/10.1103/PhysRev.87.410	papers/recovery/series.tex:2 papers/recovery/series.tex:3
+A30	recovery	Li	papers/recovery/literature.tex:6	https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf	papers/recovery/series.tex:2 papers/recovery/series.tex:3
+A30	recovery	MMS	papers/recovery/literature.tex:9	https://doi.org/10.1007/BF01040105	papers/recovery/series.tex:61 papers/recovery/series.tex:62
+A30	recovery	Mou	papers/recovery/literature.tex:5	https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf	papers/recovery/series.tex:2 papers/recovery/series.tex:3
+A30	recovery	Voss	papers/recovery/literature.tex:16	https://tcms.org.ge/Journals/ASETMJ/Volume2/Xpapers/tmj2_3.nohyperref.pdf	papers/recovery/law.tex:52 papers/recovery/law.tex:53
+A30	recovery	Wat	papers/recovery/literature.tex:25	https://arxiv.org/abs/2612.02542v1	papers/recovery/series.tex:10 papers/recovery/series.tex:9
+A30	recovery	previous	papers/recovery/literature.tex:7	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/replicas.tex https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/lattices.tex	papers/recovery/series.tex:28 papers/recovery/series.tex:29
+A30	recovery	quad	papers/recovery/literature.tex:26	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/moments.tex	papers/recovery/pressure.tex:7 papers/recovery/pressure.tex:8
 B07	profiles	add	papers/profiles/main.tex:256	https://static1.squarespace.com/static/61b5e1b9ddf3e57d12157290/t/6a1869ce7b81f477514138d8/1779984846718/addbeterwak%2Bpdf.pdf	papers/profiles/main.tex:41 papers/profiles/main.tex:42
 B07	profiles	carpets	papers/profiles/main.tex:261	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets	papers/profiles/main.tex:57 papers/profiles/main.tex:58 papers/profiles/main.tex:79 papers/profiles/main.tex:80
 B07	profiles	dss	papers/profiles/main.tex:267	https://arxiv.org/abs/2107.09243	papers/profiles/main.tex:230 papers/profiles/main.tex:231
@@ -154,6 +206,124 @@ B11	balls	JDKP	papers/balls/main.tex:403	https://arxiv.org/abs/1805.00644	papers
 B11	balls	Jar	papers/balls/main.tex:409	https://arxiv.org/abs/2609.29323	papers/balls/main.tex:73 papers/balls/main.tex:74
 B11	balls	Mor	papers/balls/main.tex:421	https://arxiv.org/abs/1810.04579	papers/balls/main.tex:220 papers/balls/main.tex:221
 B11	balls	WNO	papers/balls/main.tex:406	https://arxiv.org/abs/2507.21044	papers/balls/main.tex:73 papers/balls/main.tex:74
+B26	radial-order	ACCN	papers/radial-order/sources.tex:4	https://doi.org/10.1007/BF01022985	papers/radial-order/model.tex:63 papers/radial-order/model.tex:64
+B26	radial-order	BH	papers/radial-order/sources.tex:18	https://arxiv.org/pdf/2512.12124	papers/radial-order/model.tex:63 papers/radial-order/model.tex:64
+B26	radial-order	Berbee	papers/radial-order/sources.tex:28	https://ir.cwi.nl/pub/2380/2380D.pdf	papers/radial-order/model.tex:63 papers/radial-order/model.tex:64
+B26	radial-order	Bhat	papers/radial-order/sources.tex:16	https://arxiv.org/pdf/2610.36131v1	papers/radial-order/model.tex:63 papers/radial-order/model.tex:64
+B26	radial-order	DGT	papers/radial-order/sources.tex:10	https://arxiv.org/pdf/2011.04642v2	papers/radial-order/model.tex:63 papers/radial-order/model.tex:64
+B26	radial-order	GKS	papers/radial-order/sources.tex:20	https://doi.org/10.1063/1.1664600	papers/radial-order/cost.tex:26 papers/radial-order/cost.tex:27
+B26	radial-order	Grimmett	papers/radial-order/sources.tex:22	https://doi.org/10.1007/978-3-540-32891-9	papers/radial-order/cost.tex:26 papers/radial-order/cost.tex:27 papers/radial-order/examples.tex:8 papers/radial-order/examples.tex:9
+B26	radial-order	HST	papers/radial-order/sources.tex:25	https://arxiv.org/pdf/2609.07768v1	papers/radial-order/model.tex:66 papers/radial-order/model.tex:67 papers/radial-order/network.tex:10 papers/radial-order/network.tex:9
+B26	radial-order	Holley	papers/radial-order/sources.tex:21	https://doi.org/10.1007/BF01645980	papers/radial-order/cost.tex:26 papers/radial-order/cost.tex:27
+B26	radial-order	IN	papers/radial-order/sources.tex:7	https://uva.theopenscholar.com/files/john-imbrie/files/intermediatephase.pdf	papers/radial-order/model.tex:63 papers/radial-order/model.tex:64
+B26	radial-order	Je	papers/radial-order/sources.tex:36	https://doi.org/10.1016/0378-4371(94)00105-7	papers/radial-order/model.tex:60 papers/radial-order/model.tex:61
+B26	radial-order	LSS	papers/radial-order/sources.tex:39	https://doi.org/10.1214/aop/1024404279	papers/radial-order/network.tex:62 papers/radial-order/network.tex:63
+B26	radial-order	Shinoda	papers/radial-order/sources.tex:31	https://doi.org/10.1239/jap/1019737983	papers/radial-order/model.tex:60 papers/radial-order/model.tex:61
+B26	radial-order	Temmel	papers/radial-order/sources.tex:42	https://arxiv.org/pdf/1105.1683	papers/radial-order/network.tex:62 papers/radial-order/network.tex:63
+B26	radial-order	Vezzani	papers/radial-order/sources.tex:34	https://arxiv.org/pdf/cond-mat/0212497v2	papers/radial-order/model.tex:60 papers/radial-order/model.tex:61
+B26	radial-order	Wang	papers/radial-order/sources.tex:13	https://arxiv.org/pdf/2611.41391v1	papers/radial-order/cost.tex:45 papers/radial-order/cost.tex:46 papers/radial-order/examples.tex:51 papers/radial-order/examples.tex:52 papers/radial-order/growth.tex:6 papers/radial-order/growth.tex:7 papers/radial-order/model.tex:63 papers/radial-order/model.tex:64 papers/radial-order/model.tex:66 papers/radial-order/model.tex:67 papers/radial-order/network.tex:12 papers/radial-order/network.tex:13 papers/radial-order/network.tex:62 papers/radial-order/network.tex:63
+B26	radial-order	frames	papers/radial-order/sources.tex:3	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/carpets-en.pdf	papers/radial-order/model.tex:60 papers/radial-order/model.tex:61
+B26	radial-order	jump	papers/radial-order/sources.tex:23	https://github.com/certainpineapple/Ising-in-a-field/blob/45f736de7b42e15240a37036c8fe16dc5c562d6e/output/pdf/jump-en.pdf	papers/radial-order/cost.tex:17 papers/radial-order/cost.tex:18 papers/radial-order/cost.tex:45 papers/radial-order/cost.tex:46 papers/radial-order/examples.tex:51 papers/radial-order/examples.tex:52 papers/radial-order/examples.tex:74 papers/radial-order/examples.tex:75 papers/radial-order/examples.tex:84 papers/radial-order/examples.tex:85 papers/radial-order/examples.tex:94 papers/radial-order/examples.tex:95 papers/radial-order/model.tex:60 papers/radial-order/model.tex:61 papers/radial-order/model.tex:66 papers/radial-order/model.tex:67
+B27	rim-width	AM	papers/rim-width/references.tex:47	https://arxiv.org/abs/1707.00458v1	papers/rim-width/main.tex:74 papers/rim-width/main.tex:75
+B27	rim-width	AY	papers/rim-width/references.tex:51	https://arxiv.org/abs/1808.07525v1	papers/rim-width/main.tex:74 papers/rim-width/main.tex:75
+B27	rim-width	B08	papers/rim-width/references.tex:91	https://github.com/certainpineapple/Ising-in-a-field/blob/45f736de7b42e15240a37036c8fe16dc5c562d6e/output/pdf/critical-en.pdf	papers/rim-width/response.tex:23 papers/rim-width/response.tex:24
+B27	rim-width	BD	papers/rim-width/references.tex:3	https://arxiv.org/abs/1010.0526v3	papers/rim-width/main.tex:34 papers/rim-width/main.tex:35 papers/rim-width/strips.tex:2 papers/rim-width/strips.tex:25 papers/rim-width/strips.tex:26 papers/rim-width/strips.tex:3 papers/rim-width/strips.tex:5 papers/rim-width/strips.tex:6
+B27	rim-width	BZ	papers/rim-width/references.tex:35	https://arxiv.org/abs/2512.20295v3 https://doi.org/10.1140/epjb/s10051-026-01196-1	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	CC	papers/rim-width/references.tex:63	https://doi.org/10.1088/0305-4470/19/15/026	papers/rim-width/main.tex:74 papers/rim-width/main.tex:75
+B27	rim-width	DH	papers/rim-width/references.tex:87	https://arxiv.org/abs/0912.4253v1	papers/rim-width/strips.tex:52 papers/rim-width/strips.tex:53 papers/rim-width/strips.tex:58 papers/rim-width/strips.tex:59
+B27	rim-width	DM	papers/rim-width/references.tex:79	https://arxiv.org/abs/2011.15090v1	papers/rim-width/strips.tex:2 papers/rim-width/strips.tex:3 papers/rim-width/strips.tex:49 papers/rim-width/strips.tex:50
+B27	rim-width	DT	papers/rim-width/references.tex:83	https://arxiv.org/abs/1502.03050v3	papers/rim-width/strips.tex:28 papers/rim-width/strips.tex:29
+B27	rim-width	DW	papers/rim-width/references.tex:59	https://arxiv.org/abs/2502.18235v2	papers/rim-width/main.tex:74 papers/rim-width/main.tex:75
+B27	rim-width	ES	papers/rim-width/references.tex:75	https://doi.org/10.1103/PhysRevD.38.2009	papers/rim-width/strips.tex:2 papers/rim-width/strips.tex:3
+B27	rim-width	Frames	papers/rim-width/references.tex:71	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets	papers/rim-width/main.tex:74 papers/rim-width/main.tex:75 papers/rim-width/single.tex:2 papers/rim-width/single.tex:3
+B27	rim-width	GC	papers/rim-width/references.tex:23	https://arxiv.org/abs/1505.02699v2	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	GT	papers/rim-width/references.tex:27	https://arxiv.org/abs/1707.03245v1	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	Gr	papers/rim-width/references.tex:55	https://doi.org/10.1088/0305-4470/16/3/019	papers/rim-width/main.tex:74 papers/rim-width/main.tex:75
+B27	rim-width	HST	papers/rim-width/references.tex:98	https://arxiv.org/abs/2609.07768v1	papers/rim-width/response.tex:42 papers/rim-width/response.tex:43
+B27	rim-width	HW	papers/rim-width/references.tex:15	https://arxiv.org/abs/math/0610583v2	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	LE	papers/rim-width/references.tex:7	https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll.pub_101.pdf	papers/rim-width/main.tex:34 papers/rim-width/main.tex:35 papers/rim-width/scales.tex:11 papers/rim-width/scales.tex:12 papers/rim-width/strips.tex:73 papers/rim-width/strips.tex:74
+B27	rim-width	LM	papers/rim-width/references.tex:43	https://doi.org/10.1103/PhysRevE.107.044108	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	PE	papers/rim-width/references.tex:31	https://doi.org/10.1051/epjconf/202024401013	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	PG	papers/rim-width/references.tex:67	https://arxiv.org/abs/1002.1227v1	papers/rim-width/main.tex:74 papers/rim-width/main.tex:75
+B27	rim-width	Profiles	papers/rim-width/references.tex:94	https://github.com/certainpineapple/Ising-in-a-field/tree/eb61532bcdf5b2300a62928953d787f7e755a0e6/papers/profiles	papers/rim-width/single.tex:2 papers/rim-width/single.tex:3
+B27	rim-width	SG	papers/rim-width/references.tex:102	https://arxiv.org/abs/1311.1502v2	papers/rim-width/response.tex:46 papers/rim-width/response.tex:47
+B27	rim-width	Sh	papers/rim-width/references.tex:19	https://doi.org/10.1239/jap/1019737983	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	UE	papers/rim-width/references.tex:39	https://arxiv.org/abs/2607.05308v3	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B27	rim-width	VE	papers/rim-width/references.tex:11	https://arxiv.org/abs/cond-mat/0212497v2	papers/rim-width/main.tex:71 papers/rim-width/main.tex:72
+B28	pressure-states	ACCN	papers/pressure-states/sources.tex:6	https://www.math.ucla.edu/~lchayes/lchayes_website_folder/v_old_publications_folder/accn.pdf	papers/pressure-states/prior.tex:6 papers/pressure-states/prior.tex:7
+B28	pressure-states	CJN	papers/pressure-states/sources.tex:40	https://arxiv.org/pdf/2611.09151	papers/pressure-states/zeros.tex:13 papers/pressure-states/zeros.tex:14 papers/pressure-states/zeros.tex:34 papers/pressure-states/zeros.tex:35 papers/pressure-states/zeros.tex:90 papers/pressure-states/zeros.tex:91
+B28	pressure-states	ES	papers/pressure-states/sources.tex:31	https://doi.org/10.1103/PhysRevD.38.2009	papers/pressure-states/order.tex:12 papers/pressure-states/order.tex:13
+B28	pressure-states	EST	papers/pressure-states/sources.tex:14	https://arxiv.org/pdf/2412.04539	papers/pressure-states/prior.tex:10 papers/pressure-states/prior.tex:9
+B28	pressure-states	Frames	papers/pressure-states/sources.tex:18	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets https://github.com/certainpineapple/Ising-in-a-field/tree/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/profiles	papers/pressure-states/prior.tex:10 papers/pressure-states/prior.tex:9
+B28	pressure-states	GHS	papers/pressure-states/sources.tex:32	https://doi.org/10.1063/1.1665211	papers/pressure-states/order.tex:49 papers/pressure-states/order.tex:50
+B28	pressure-states	GKS	papers/pressure-states/sources.tex:35	https://doi.org/10.1063/1.1664600	papers/pressure-states/order.tex:49 papers/pressure-states/order.tex:50
+B28	pressure-states	Gr	papers/pressure-states/sources.tex:21	https://doi.org/10.1103/PhysRevLett.23.17	papers/pressure-states/prior.tex:12 papers/pressure-states/prior.tex:13
+B28	pressure-states	HST	papers/pressure-states/sources.tex:16	https://arxiv.org/pdf/2609.07768	papers/pressure-states/order.tex:10 papers/pressure-states/order.tex:9 papers/pressure-states/prior.tex:10 papers/pressure-states/prior.tex:9
+B28	pressure-states	Hag	papers/pressure-states/sources.tex:9	https://doi.org/10.1239/aap/1013540021	papers/pressure-states/prior.tex:3 papers/pressure-states/prior.tex:4
+B28	pressure-states	Harris	papers/pressure-states/sources.tex:23	https://doi.org/10.1103/PhysRevB.12.203	papers/pressure-states/prior.tex:12 papers/pressure-states/prior.tex:13
+B28	pressure-states	Hin	papers/pressure-states/sources.tex:27	https://arxiv.org/pdf/cond-mat/0701349	papers/pressure-states/prior.tex:12 papers/pressure-states/prior.tex:13
+B28	pressure-states	JN	papers/pressure-states/sources.tex:42	https://arxiv.org/pdf/2210.03602	papers/pressure-states/zeros.tex:34 papers/pressure-states/zeros.tex:35
+B28	pressure-states	KP	papers/pressure-states/sources.tex:25	https://www.numdam.org/article/AIHPA_1996__64_3_309_0.pdf	papers/pressure-states/prior.tex:12 papers/pressure-states/prior.tex:13
+B28	pressure-states	LY	papers/pressure-states/sources.tex:36	https://doi.org/10.1103/PhysRev.87.410	papers/pressure-states/zeros.tex:3 papers/pressure-states/zeros.tex:4
+B28	pressure-states	Leb	papers/pressure-states/sources.tex:33	https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll.pub_101.pdf	papers/pressure-states/order.tex:49 papers/pressure-states/order.tex:50
+B28	pressure-states	Mou	papers/pressure-states/sources.tex:38	https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf	papers/pressure-states/zeros.tex:10 papers/pressure-states/zeros.tex:9
+B28	pressure-states	Pog	papers/pressure-states/sources.tex:12	https://arxiv.org/pdf/1304.0945v3	papers/pressure-states/prior.tex:3 papers/pressure-states/prior.tex:4
+B28	pressure-states	Rep	papers/pressure-states/sources.tex:44	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/replicas.tex https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/replicas.tex	papers/pressure-states/zeros.tex:40 papers/pressure-states/zeros.tex:41 papers/pressure-states/zeros.tex:45 papers/pressure-states/zeros.tex:46
+B28	pressure-states	SS	papers/pressure-states/sources.tex:37	https://arxiv.org/pdf/1211.2376	papers/pressure-states/zeros.tex:3 papers/pressure-states/zeros.tex:4
+B28	pressure-states	Vez	papers/pressure-states/sources.tex:11	https://arxiv.org/pdf/cond-mat/0306167v2	papers/pressure-states/prior.tex:3 papers/pressure-states/prior.tex:4
+B28	pressure-states	Wat	papers/pressure-states/sources.tex:29	https://arxiv.org/pdf/2612.02542v1	papers/pressure-states/prior.tex:12 papers/pressure-states/prior.tex:13
+B28	pressure-states	Wedge	papers/pressure-states/sources.tex:3	https://doi.org/10.1088/0305-4470/19/15/026	papers/pressure-states/prior.tex:6 papers/pressure-states/prior.tex:7
+B29	ball-moments	A06	papers/ball-moments/sources.tex:7	https://github.com/certainpineapple/Ising-in-a-field/tree/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/recurrence	papers/ball-moments/main.tex:73 papers/ball-moments/main.tex:74 papers/ball-moments/poles.tex:30 papers/ball-moments/poles.tex:31 papers/ball-moments/poles.tex:53 papers/ball-moments/poles.tex:54
+B29	ball-moments	AL	papers/ball-moments/sources.tex:21	https://arxiv.org/abs/math/0603062	papers/ball-moments/poles.tex:22 papers/ball-moments/poles.tex:23
+B29	ball-moments	Ant	papers/ball-moments/sources.tex:14	https://arxiv.org/abs/1802.05213	papers/ball-moments/law.tex:33 papers/ball-moments/law.tex:34
+B29	ball-moments	B11	papers/ball-moments/sources.tex:8	https://github.com/certainpineapple/Ising-in-a-field/tree/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/balls	papers/ball-moments/main.tex:73 papers/ball-moments/main.tex:74 papers/ball-moments/moments.tex:37 papers/ball-moments/moments.tex:38 papers/ball-moments/moments.tex:44 papers/ball-moments/moments.tex:45 papers/ball-moments/moments.tex:47 papers/ball-moments/moments.tex:48
+B29	ball-moments	BBM	papers/ball-moments/sources.tex:15	https://arxiv.org/abs/1711.08369	papers/ball-moments/law.tex:33 papers/ball-moments/law.tex:34
+B29	ball-moments	BC	papers/ball-moments/sources.tex:10	https://arxiv.org/abs/math/9910067	papers/ball-moments/layers.tex:42 papers/ball-moments/layers.tex:43
+B29	ball-moments	BKMP	papers/ball-moments/sources.tex:5	https://arxiv.org/abs/math/0308284	papers/ball-moments/main.tex:41 papers/ball-moments/main.tex:42
+B29	ball-moments	Ben	papers/ball-moments/sources.tex:6	https://arxiv.org/abs/1707.08544	papers/ball-moments/main.tex:49 papers/ball-moments/main.tex:50
+B29	ball-moments	CF	papers/ball-moments/sources.tex:13	https://arxiv.org/abs/1311.4450	papers/ball-moments/law.tex:33 papers/ball-moments/law.tex:34
+B29	ball-moments	Cad	papers/ball-moments/sources.tex:23	https://doi.org/10.1007/s00224-021-10046-9	papers/ball-moments/poles.tex:67 papers/ball-moments/poles.tex:68
+B29	ball-moments	Cle	papers/ball-moments/sources.tex:24	https://doi.org/10.4230/LIPIcs.STACS.2023.24	papers/ball-moments/poles.tex:67 papers/ball-moments/poles.tex:68
+B29	ball-moments	DJR	papers/ball-moments/sources.tex:4	https://arxiv.org/abs/2504.14080	papers/ball-moments/main.tex:41 papers/ball-moments/main.tex:42
+B29	ball-moments	GS	papers/ball-moments/sources.tex:11	https://arxiv.org/abs/1810.04579	papers/ball-moments/cuts.tex:10 papers/ball-moments/cuts.tex:11
+B29	ball-moments	Gel	papers/ball-moments/sources.tex:17	https://www.mathnet.ru/eng/im4924	papers/ball-moments/disk.tex:28 papers/ball-moments/disk.tex:29
+B29	ball-moments	HJL	papers/ball-moments/sources.tex:3	https://arxiv.org/abs/math/0008191	papers/ball-moments/main.tex:41 papers/ball-moments/main.tex:42 papers/ball-moments/poles.tex:30 papers/ball-moments/poles.tex:31
+B29	ball-moments	Hab	papers/ball-moments/sources.tex:26	https://arxiv.org/abs/1608.04206	papers/ball-moments/height.tex:64 papers/ball-moments/height.tex:65
+B29	ball-moments	Hal	papers/ball-moments/sources.tex:27	https://arxiv.org/abs/nlin/0504027	papers/ball-moments/height.tex:64 papers/ball-moments/height.tex:65
+B29	ball-moments	LR	papers/ball-moments/sources.tex:25	https://people.math.harvard.edu/~knill/history/lanford/papers/LanfordRuelle.pdf	papers/ball-moments/height.tex:45 papers/ball-moments/height.tex:46
+B29	ball-moments	LRS	papers/ball-moments/sources.tex:20	https://preprints.ihes.fr/storage/Lebowitz_R_Speer.pdf	papers/ball-moments/moments.tex:11 papers/ball-moments/moments.tex:12
+B29	ball-moments	Lima	papers/ball-moments/sources.tex:18	https://arxiv.org/abs/1310.7289	papers/ball-moments/disk.tex:28 papers/ball-moments/disk.tex:29
+B29	ball-moments	Mou	papers/ball-moments/sources.tex:19	https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf	papers/ball-moments/moments.tex:2 papers/ball-moments/moments.tex:3
+B29	ball-moments	PP	papers/ball-moments/sources.tex:9	https://www.combinatorics.org/ojs/index.php/eljc/article/download/v18i1p87/pdf/ https://www.combinatorics.org/ojs/index.php/eljc/article/download/v18i1p87/ADDENDUM/	papers/ball-moments/layers.tex:2 papers/ball-moments/layers.tex:3 papers/ball-moments/layers.tex:42 papers/ball-moments/layers.tex:43
+B29	ball-moments	RT	papers/ball-moments/sources.tex:16	https://arxiv.org/abs/0803.1584	papers/ball-moments/disk.tex:2 papers/ball-moments/disk.tex:3
+B29	ball-moments	Sch	papers/ball-moments/sources.tex:22	https://arxiv.org/abs/0808.2596	papers/ball-moments/poles.tex:53 papers/ball-moments/poles.tex:54
+B29	ball-moments	Silva	papers/ball-moments/sources.tex:12	https://arxiv.org/abs/0906.4135	papers/ball-moments/cuts.tex:41 papers/ball-moments/cuts.tex:42
+B34	contour-response	ABF	papers/contour-response/sources.tex:3	https://doi.org/10.1007/BF01007515	papers/contour-response/prior.tex:3 papers/contour-response/prior.tex:4
+B34	contour-response	ACCN	papers/contour-response/sources.tex:25	https://www.math.ucla.edu/~lchayes/lchayes_website_folder/v_old_publications_folder/accn.pdf	papers/contour-response/prior.tex:6 papers/contour-response/prior.tex:7
+B34	contour-response	BDM	papers/contour-response/sources.tex:17	https://doi.org/10.1088/0305-4470/9/12/015	papers/contour-response/smooth.tex:48 papers/contour-response/smooth.tex:49
+B34	contour-response	BM	papers/contour-response/sources.tex:15	https://arxiv.org/pdf/cond-mat/9704154	papers/contour-response/prior.tex:15 papers/contour-response/prior.tex:16
+B34	contour-response	BPT	papers/contour-response/sources.tex:19	https://arxiv.org/pdf/1609.07043v3	papers/contour-response/prior.tex:10 papers/contour-response/prior.tex:9
+B34	contour-response	BZ	papers/contour-response/sources.tex:10	https://doi.org/10.1007/BF01225505	papers/contour-response/prior.tex:15 papers/contour-response/prior.tex:16
+B34	contour-response	CC	papers/contour-response/sources.tex:5	https://arxiv.org/pdf/1002.1227	papers/contour-response/prior.tex:12 papers/contour-response/prior.tex:13
+B34	contour-response	CHJR	papers/contour-response/sources.tex:13	https://arxiv.org/pdf/1806.00403	papers/contour-response/prior.tex:15 papers/contour-response/prior.tex:16
+B34	contour-response	DCT	papers/contour-response/sources.tex:4	https://arxiv.org/pdf/1502.03050	papers/contour-response/prior.tex:3 papers/contour-response/prior.tex:4
+B34	contour-response	ES	papers/contour-response/sources.tex:40	https://doi.org/10.1103/PhysRevD.38.2009	papers/contour-response/wide.tex:27 papers/contour-response/wide.tex:28
+B34	contour-response	EST	papers/contour-response/sources.tex:31	https://arxiv.org/pdf/2412.04539	papers/contour-response/prior.tex:12 papers/contour-response/prior.tex:13 papers/contour-response/transfer.tex:63 papers/contour-response/transfer.tex:64 papers/contour-response/wide.tex:21 papers/contour-response/wide.tex:22
+B34	contour-response	Frames	papers/contour-response/sources.tex:37	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets https://github.com/certainpineapple/Ising-in-a-field/tree/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/profiles	papers/contour-response/prior.tex:18 papers/contour-response/prior.tex:19
+B34	contour-response	GHS	papers/contour-response/sources.tex:41	https://doi.org/10.1063/1.1665211	papers/contour-response/tune.tex:24 papers/contour-response/tune.tex:25
+B34	contour-response	GJWE	papers/contour-response/sources.tex:6	https://arxiv.org/pdf/cond-mat/0003441	papers/contour-response/prior.tex:12 papers/contour-response/prior.tex:13
+B34	contour-response	GKS	papers/contour-response/sources.tex:44	https://doi.org/10.1063/1.1664600	papers/contour-response/transfer.tex:36 papers/contour-response/transfer.tex:37 papers/contour-response/transfer.tex:51 papers/contour-response/transfer.tex:52
+B34	contour-response	HST	papers/contour-response/sources.tex:33	https://arxiv.org/pdf/2609.07768	papers/contour-response/wide.tex:3 papers/contour-response/wide.tex:4
+B34	contour-response	Hag	papers/contour-response/sources.tex:28	https://doi.org/10.1239/aap/1013540021	papers/contour-response/prior.tex:3 papers/contour-response/prior.tex:4
+B34	contour-response	Hin	papers/contour-response/sources.tex:35	https://arxiv.org/pdf/cond-mat/0701349	papers/contour-response/prior.tex:15 papers/contour-response/prior.tex:16
+B34	contour-response	KG	papers/contour-response/sources.tex:8	https://doi.org/10.1088/0305-4470/15/5/005	papers/contour-response/prior.tex:15 papers/contour-response/prior.tex:16
+B34	contour-response	LY	papers/contour-response/sources.tex:45	https://doi.org/10.1103/PhysRev.87.410	papers/contour-response/smooth.tex:48 papers/contour-response/smooth.tex:49
+B34	contour-response	Leb	papers/contour-response/sources.tex:42	https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll.pub_101.pdf	papers/contour-response/tune.tex:24 papers/contour-response/tune.tex:25
+B34	contour-response	MZ	papers/contour-response/sources.tex:11	https://doi.org/10.1007/BF01325460	papers/contour-response/prior.tex:15 papers/contour-response/prior.tex:16
+B34	contour-response	Rep	papers/contour-response/sources.tex:46	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/replicas.tex https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/replicas.tex	papers/contour-response/smooth.tex:48 papers/contour-response/smooth.tex:49
+B34	contour-response	VM	papers/contour-response/sources.tex:7	https://pmc.ncbi.nlm.nih.gov/articles/PMC4103701/	papers/contour-response/prior.tex:12 papers/contour-response/prior.tex:13
+B34	contour-response	Vez	papers/contour-response/sources.tex:30	https://arxiv.org/pdf/cond-mat/0306167v2	papers/contour-response/prior.tex:3 papers/contour-response/prior.tex:4
+B34	contour-response	Wedge	papers/contour-response/sources.tex:22	https://doi.org/10.1088/0305-4470/19/15/026	papers/contour-response/prior.tex:6 papers/contour-response/prior.tex:7
 C12	agler	fr	papers/agler/main.tex:165	https://arxiv.org/abs/1512.05707	papers/agler/main.tex:43 papers/agler/main.tex:44
 C12	agler	kn	papers/agler/main.tex:166	https://arxiv.org/abs/1008.4560	papers/agler/main.tex:69 papers/agler/main.tex:70
 C12	agler	lp	papers/agler/main.tex:164	https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/55__Alayltic_clustering.pdf	papers/agler/main.tex:43 papers/agler/main.tex:44
@@ -236,6 +406,23 @@ D19	sampling	JNfirst	papers/sampling/extra-refs.tex:12	https://arxiv.org/abs/221
 D19	sampling	MNmod	papers/sampling/extra-refs.tex:9	https://arxiv.org/abs/1409.2849	papers/sampling/higher.tex:159 papers/sampling/higher.tex:160
 D19	sampling	New	papers/sampling/sources.tex:13	https://doi.org/10.1007/BF01608542	papers/sampling/distribution.tex:27 papers/sampling/distribution.tex:28 papers/sampling/higher.tex:117 papers/sampling/higher.tex:118 papers/sampling/signal.tex:55 papers/sampling/signal.tex:56
 D19	sampling	Sink	papers/sampling/sources.tex:20	https://doi.org/10.4153/CJM-1966-033-9	papers/sampling/intensity.tex:22 papers/sampling/intensity.tex:23
+D31	pinning	BKMM	papers/pinning/sources.tex:33	https://arxiv.org/abs/1805.10262	papers/pinning/loss.tex:44 papers/pinning/loss.tex:45
+D31	pinning	BS	papers/pinning/sources.tex:21	https://arxiv.org/abs/2008.12158v2	papers/pinning/statement.tex:65 papers/pinning/statement.tex:66
+D31	pinning	CIM	papers/pinning/sources.tex:36	https://arxiv.org/abs/2104.12858v1	papers/pinning/pure.tex:13 papers/pinning/pure.tex:14 papers/pinning/pure.tex:21 papers/pinning/pure.tex:22 papers/pinning/pure.tex:74 papers/pinning/pure.tex:75
+D31	pinning	CJN	papers/pinning/sources.tex:3	https://arxiv.org/abs/1709.00582v2	papers/pinning/statement.tex:57 papers/pinning/statement.tex:58 papers/pinning/tiles.tex:41 papers/pinning/tiles.tex:42
+D31	pinning	CSZ	papers/pinning/sources.tex:18	https://arxiv.org/abs/1312.3357v3	papers/pinning/statement.tex:65 papers/pinning/statement.tex:66
+D31	pinning	Ch	papers/pinning/sources.tex:15	https://arxiv.org/abs/1404.7178v2	papers/pinning/statement.tex:65 papers/pinning/statement.tex:66
+D31	pinning	DGP	papers/pinning/sources.tex:45	https://arxiv.org/abs/1111.0144v4	papers/pinning/tiles.tex:23 papers/pinning/tiles.tex:24
+D31	pinning	DHX	papers/pinning/sources.tex:24	https://arxiv.org/abs/2310.12141v3	papers/pinning/statement.tex:65 papers/pinning/statement.tex:66
+D31	pinning	FZ	papers/pinning/sources.tex:8	https://arxiv.org/abs/hep-th/0112167	papers/pinning/statement.tex:62 papers/pinning/statement.tex:63
+D31	pinning	LL	papers/pinning/sources.tex:30	https://arxiv.org/abs/1803.00110	papers/pinning/loss.tex:44 papers/pinning/loss.tex:45
+D31	pinning	LY	papers/pinning/sources.tex:48	https://doi.org/10.1103/PhysRev.87.410	papers/pinning/tiles.tex:38 papers/pinning/tiles.tex:39
+D31	pinning	Leb	papers/pinning/sources.tex:27	https://doi.org/10.1007/BF01646608	papers/pinning/loss.tex:3 papers/pinning/loss.tex:5
+D31	pinning	Old	papers/pinning/sources.tex:6	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/sampling-en.pdf	papers/pinning/loss.tex:50 papers/pinning/loss.tex:51 papers/pinning/statement.tex:62 papers/pinning/statement.tex:63
+D31	pinning	OldC	papers/pinning/sources.tex:11	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/crossover-en.pdf	papers/pinning/statement.tex:62 papers/pinning/statement.tex:63
+D31	pinning	OldF	papers/pinning/sources.tex:13	https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/fisher-en.pdf	papers/pinning/statement.tex:62 papers/pinning/statement.tex:63
+D31	pinning	PT	papers/pinning/sources.tex:39	https://www.math.ucdavis.edu/~tracy/selectedPapers/1980s/CV18.pdf	papers/pinning/pure.tex:58 papers/pinning/pure.tex:59
+D31	pinning	Park	papers/pinning/sources.tex:42	https://arxiv.org/abs/2211.13468v1	papers/pinning/pure.tex:68 papers/pinning/pure.tex:69
 E20	grid	ADTW	papers/grid/main.tex:361	https://arxiv.org/abs/1801.04960	papers/grid/main.tex:68 papers/grid/main.tex:69 papers/grid/main.tex:89 papers/grid/main.tex:90
 E20	grid	Chen	papers/grid/main.tex:370	https://arxiv.org/abs/1511.00778	papers/grid/main.tex:68 papers/grid/main.tex:69
 E20	grid	Cui	papers/grid/main.tex:376	https://arxiv.org/abs/1508.04644	papers/grid/main.tex:71 papers/grid/main.tex:72
@@ -258,14 +445,17 @@ E21	layer-spectrum	Gr	papers/layer-spectrum/sources.tex:2	https://doi.org/10.106
 E21	layer-spectrum	Hucht	papers/layer-spectrum/sources.tex:10	https://arxiv.org/abs/1609.01963	papers/layer-spectrum/statement.tex:59 papers/layer-spectrum/statement.tex:60
 E21	layer-spectrum	Kaufman	papers/layer-spectrum/sources.tex:8	https://doi.org/10.1103/PhysRev.76.1232	papers/layer-spectrum/statement.tex:59 papers/layer-spectrum/statement.tex:60
 E21	layer-spectrum	Wu	papers/layer-spectrum/sources.tex:16	https://doi.org/10.1103/PhysRev.149.380	papers/layer-spectrum/depth.tex:61 papers/layer-spectrum/depth.tex:62
-E22	power-rank	CHM	papers/power-rank/main.tex:272	https://arxiv.org/abs/1904.09168v4	papers/power-rank/main.tex:55 papers/power-rank/main.tex:56
-E22	power-rank	Koy	papers/power-rank/main.tex:265	https://arxiv.org/abs/2301.08931	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
-E22	power-rank	Lis	papers/power-rank/main.tex:279	https://arxiv.org/abs/1606.06068	papers/power-rank/main.tex:227 papers/power-rank/main.tex:228
-E22	power-rank	McL	papers/power-rank/main.tex:266	https://arxiv.org/abs/1606.00123	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
-E22	power-rank	Mou	papers/power-rank/main.tex:262	https://arxiv.org/abs/1909.06911	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
-E22	power-rank	Ost	papers/power-rank/main.tex:275	https://doi.org/10.1214/ECP.v18-2445 https://arxiv.org/abs/1305.4422	papers/power-rank/main.tex:93 papers/power-rank/main.tex:94
-E22	power-rank	Wu	papers/power-rank/main.tex:269	https://doi.org/10.1103/PhysRev.149.380	papers/power-rank/main.tex:55 papers/power-rank/main.tex:56
-E22	power-rank	base	papers/power-rank/main.tex:282	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets	papers/power-rank/main.tex:238 papers/power-rank/main.tex:239
+E22	power-rank	BH	papers/power-rank/main.tex:306	https://doi.org/10.1007/s00211-025-01523-1	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
+E22	power-rank	BM	papers/power-rank/main.tex:310	https://doi.org/10.1016/j.acha.2009.08.011	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
+E22	power-rank	BT	papers/power-rank/main.tex:307	https://arxiv.org/abs/1609.09494 https://doi.org/10.1137/16M1096426	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
+E22	power-rank	CHM	papers/power-rank/main.tex:320	https://arxiv.org/abs/1904.09168v4	papers/power-rank/main.tex:55 papers/power-rank/main.tex:56
+E22	power-rank	Koy	papers/power-rank/main.tex:313	https://arxiv.org/abs/2301.08931	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
+E22	power-rank	Lis	papers/power-rank/main.tex:327	https://arxiv.org/abs/1606.06068	papers/power-rank/main.tex:253 papers/power-rank/main.tex:254
+E22	power-rank	McL	papers/power-rank/main.tex:314	https://arxiv.org/abs/1606.00123	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
+E22	power-rank	Mou	papers/power-rank/main.tex:303	https://arxiv.org/abs/1909.06911	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
+E22	power-rank	Ost	papers/power-rank/main.tex:323	https://doi.org/10.1214/ECP.v18-2445 https://arxiv.org/abs/1305.4422	papers/power-rank/main.tex:93 papers/power-rank/main.tex:94
+E22	power-rank	Wu	papers/power-rank/main.tex:317	https://doi.org/10.1103/PhysRev.149.380	papers/power-rank/main.tex:55 papers/power-rank/main.tex:56
+E22	power-rank	base	papers/power-rank/main.tex:330	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/carpets	papers/power-rank/main.tex:264 papers/power-rank/main.tex:265
 E23	critical-matrix	base	papers/critical-matrix/main.tex:317	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/matrices	papers/critical-matrix/main.tex:218 papers/critical-matrix/main.tex:219 papers/critical-matrix/main.tex:22 papers/critical-matrix/main.tex:23 papers/critical-matrix/main.tex:266 papers/critical-matrix/main.tex:267 papers/critical-matrix/main.tex:50 papers/critical-matrix/main.tex:51
 E23	critical-matrix	cv	papers/critical-matrix/main.tex:324	https://arxiv.org/abs/0907.3184	papers/critical-matrix/main.tex:119 papers/critical-matrix/main.tex:120
 E23	critical-matrix	fc	papers/critical-matrix/main.tex:327	https://arxiv.org/abs/1003.1110	papers/critical-matrix/main.tex:119 papers/critical-matrix/main.tex:120
@@ -286,3 +476,22 @@ E24	renewal	Leb	papers/renewal/main.tex:337	https://cmsr.rutgers.edu/images/peop
 E24	renewal	Ott	papers/renewal/main.tex:340	https://arxiv.org/abs/1810.06869	papers/renewal/main.tex:247 papers/renewal/main.tex:248
 E24	renewal	Wag	papers/renewal/main.tex:327	https://arxiv.org/abs/2406.20009	papers/renewal/main.tex:92 papers/renewal/main.tex:93
 E24	renewal	corners	papers/renewal/main.tex:322	https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/corners	papers/renewal/main.tex:125 papers/renewal/main.tex:126 papers/renewal/main.tex:148 papers/renewal/main.tex:149 papers/renewal/main.tex:278 papers/renewal/main.tex:279 papers/renewal/main.tex:89 papers/renewal/main.tex:90
+E32	bulk-spectrum	CHI	papers/bulk-spectrum/sources.tex:17	https://arxiv.org/abs/1202.2838v3	papers/bulk-spectrum/limit.tex:14 papers/bulk-spectrum/limit.tex:15
+E32	bulk-spectrum	CHI2	papers/bulk-spectrum/sources.tex:9	https://arxiv.org/abs/2103.10263v2	papers/bulk-spectrum/limit.tex:14 papers/bulk-spectrum/limit.tex:15 papers/bulk-spectrum/results.tex:80 papers/bulk-spectrum/results.tex:81
+E32	bulk-spectrum	CIM	papers/bulk-spectrum/sources.tex:19	https://arxiv.org/abs/2104.12858v1	papers/bulk-spectrum/limit.tex:14 papers/bulk-spectrum/limit.tex:15
+E32	bulk-spectrum	Chains	papers/bulk-spectrum/sources.tex:15	https://github.com/certainpineapple/Ising-in-a-field/tree/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/power-rank	papers/bulk-spectrum/results.tex:83 papers/bulk-spectrum/results.tex:84
+E32	bulk-spectrum	Gr	papers/bulk-spectrum/sources.tex:21	https://doi.org/10.1063/1.1705219	papers/bulk-spectrum/limit.tex:18 papers/bulk-spectrum/limit.tex:19
+E32	bulk-spectrum	Grid	papers/bulk-spectrum/sources.tex:11	https://github.com/certainpineapple/Ising-in-a-field/tree/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/grid	papers/bulk-spectrum/results.tex:83 papers/bulk-spectrum/results.tex:84
+E32	bulk-spectrum	L74	papers/bulk-spectrum/sources.tex:3	https://doi.org/10.1007/BF01149794	papers/bulk-spectrum/results.tex:80 papers/bulk-spectrum/results.tex:81 papers/bulk-spectrum/row.tex:3 papers/bulk-spectrum/row.tex:39 papers/bulk-spectrum/row.tex:4 papers/bulk-spectrum/row.tex:40 papers/bulk-spectrum/rowising.tex:28 papers/bulk-spectrum/rowising.tex:29
+E32	bulk-spectrum	L77	papers/bulk-spectrum/sources.tex:5	https://www.mathnet.ru/eng/dan41254	papers/bulk-spectrum/plane.tex:2 papers/bulk-spectrum/plane.tex:3 papers/bulk-spectrum/results.tex:80 papers/bulk-spectrum/results.tex:81
+E32	bulk-spectrum	L81	papers/bulk-spectrum/sources.tex:7	https://www.mathnet.ru/eng/mmo411	papers/bulk-spectrum/plane.tex:2 papers/bulk-spectrum/plane.tex:3 papers/bulk-spectrum/results.tex:80 papers/bulk-spectrum/results.tex:81
+E32	bulk-spectrum	LN	papers/bulk-spectrum/sources.tex:23	https://arxiv.org/abs/0803.2227	papers/bulk-spectrum/row.tex:13 papers/bulk-spectrum/row.tex:14
+E32	bulk-spectrum	LV	papers/bulk-spectrum/sources.tex:25	https://arxiv.org/abs/1502.02217	papers/bulk-spectrum/row.tex:30 papers/bulk-spectrum/row.tex:31
+E32	bulk-spectrum	Layers	papers/bulk-spectrum/sources.tex:13	https://github.com/certainpineapple/Ising-in-a-field/tree/45f736de7b42e15240a37036c8fe16dc5c562d6e/papers/layer-spectrum	papers/bulk-spectrum/results.tex:83 papers/bulk-spectrum/results.tex:84
+E33	strip-rank	Bug	papers/strip-rank/sources.tex:6	https://arxiv.org/abs/0708.3643	papers/strip-rank/statement.tex:41 papers/strip-rank/statement.tex:42
+E33	strip-rank	Dutta	papers/strip-rank/sources.tex:8	https://arxiv.org/abs/2004.07981	papers/strip-rank/statement.tex:41 papers/strip-rank/statement.tex:42
+E33	strip-rank	Hucht	papers/strip-rank/sources.tex:4	https://arxiv.org/abs/1609.01963	papers/strip-rank/separation.tex:2 papers/strip-rank/separation.tex:3 papers/strip-rank/statement.tex:41 papers/strip-rank/statement.tex:42
+E33	strip-rank	Hucht3	papers/strip-rank/sources.tex:5	https://arxiv.org/abs/2103.10776	papers/strip-rank/statement.tex:41 papers/strip-rank/statement.tex:42
+E33	strip-rank	Ior	papers/strip-rank/sources.tex:7	https://arxiv.org/abs/1011.2603	papers/strip-rank/statement.tex:41 papers/strip-rank/statement.tex:42
+E33	strip-rank	Kaufman	papers/strip-rank/sources.tex:3	https://doi.org/10.1103/PhysRev.76.1232	papers/strip-rank/statement.tex:41 papers/strip-rank/statement.tex:42
+E33	strip-rank	MPV	papers/strip-rank/sources.tex:9	https://doi.org/10.1007/JHEP03(2025)062 https://arxiv.org/abs/2411.02546	papers/strip-rank/statement.tex:41 papers/strip-rank/statement.tex:42

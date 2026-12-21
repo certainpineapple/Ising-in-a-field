@@ -1,0 +1,32 @@
+\section{\bi{Distance and order}{距离与阶数}}
+\bi{Consider the ferromagnet on the full lattice $\Z^d$, with weight proportional to $\exp(K\sum_{i\sim j}\sigma_i\sigma_j+h\sum_i\sigma_i)$, spins $\pm1$, and each undirected nearest-neighbour edge counted once. Infinite-volume limits at $h>0$ precede $h\downarrow0$. Write $M(h)=\E_h\sigma_0$, $U_y(h)=\Cov_h(\sigma_0,\sigma_y)$ and $G(y)=U_y(0+)$. Use $r=\norm{y}_1$ for graph distance and $|y|$ for Euclidean distance. Set}
+{考虑整个 $\Z^d$ 上的铁磁模型，权重正比于 $\exp(K\sum_{i\sim j}\sigma_i\sigma_j+h\sum_i\sigma_i)$，自旋为 $\pm1$，每条无向近邻边只计一次。先取 $h>0$ 下的热力学极限，再令 $h\downarrow0$。记 $M(h)=\E_h\sigma_0$，$U_y(h)=\Cov_h(\sigma_0,\sigma_y)$，$G(y)=U_y(0+)$。图距离记为 $r=\norm{y}_1$，欧氏距离记为 $|y|$。令}
+\[
+ x=\sech^2 h,\qquad U_y(h)=\sum_{k\ge1}g_k(y)x^k,\qquad
+ S_N(y)=\sum_{k\le N}g_k(y),\qquad W_N=\sum_y S_N(y).
+\]
+\bi{For $K>0$, $g_k(y)\ge0$ and $G(y)>0$. We ask for the first order $n_\rho(y)$ with $S_N(y)\ge\rho G(y)$, where $0<\rho<1$. Equivalently this is the $\rho$-quantile of the integer $J_y$ with probabilities $g_k(y)/G(y)$. A different experiment samples a site $Y_N$ with probabilities $S_N(y)/W_N$.}
+{当 $K>0$ 时，$g_k(y)\ge0$ 且 $G(y)>0$。给定 $0<\rho<1$，我们考察首次满足 $S_N(y)\ge\rho G(y)$ 的阶数 $n_\rho(y)$。等价地，令随机整数 $J_y$ 以概率 $g_k(y)/G(y)$ 取值 $k$，所求即其 $\rho$ 分位数。另一个问题是以概率 $S_N(y)/W_N$ 抽取格点 $Y_N$，考察这些响应位于何处。}
+
+\begin{theorem}\label{th:plane}
+\bi{At $K_c$ on the square lattice, as $R=|y|\to\infty$ in any directions,}
+{在正方格临界点，沿任意方向令 $R=|y|\to\infty$，有}
+\[
+ J_y/R^{15/4}\ \Longrightarrow\ T,\qquad n_\rho(y)/R^{15/4}\longrightarrow F^{-1}(\rho),
+ \qquad \E e^{-tT}=t^{1/15} C(t^{4/15})/c_0\quad(t>0).
+\]
+\bi{Here $C$ is the radial continuum connected covariance at magnetic parameter one, $c_0 |z|^{-1/4}$ the zero-field kernel in the same normalization, and $F$ the distribution function of $T$. Its density is real analytic on $(0,\infty)$ and $F$ is strictly increasing there. For $\kappa=-\lim_{u\to\infty}u^{-1}\log C(u)>0$,}
+{这里 $C$ 是连续极限中磁场参数为一时的径向连通协方差，零场同一归一化下的核为 $c_0 |z|^{-1/4}$。$T$ 的分布函数 $F$ 在 $(0,\infty)$ 上严格递增，且有实解析密度。记 $\kappa=-\lim_{u\to\infty}u^{-1}\log C(u)>0$，则}
+\[
+ -\log F(v)\sim \tfrac{11}{15}\kappa
+                  \left(\tfrac{4\kappa}{15v}\right)^{4/11}\quad(v\downarrow0).
+\]
+\bi{The vector $Y_N/N^{4/15}$ converges in law to a vector with density proportional to $|z|^{-1/4}F(|z|^{-15/4})$. All positive radial moments and all fixed radial quantiles converge at that scale.}
+{向量 $Y_N/N^{4/15}$ 依分布收敛，极限密度正比于 $|z|^{-1/4}F(|z|^{-15/4})$。这一尺度下，所有正阶径向矩和所有固定径向分位数都收敛。}
+\end{theorem}
+
+\bi{The constants are characterized by the continuum covariance, for which we supply no numerical evaluation. The finite-distance bounds in Section~\ref{sec:uniform} also treat the hard cutoff $r=N$. Section~\ref{sec:in} gives the three-dimensional scale $s_R^2$, allowing a slowly varying factor. Its strongest conclusions rely explicitly on Huang and Goel \cite{Hua,Goel}. Section~\ref{sec:bubble} separates estimates using weaker inputs. Section~\ref{sec:press} treats pressure, for which changing the summation method changes the error exponent. None of the order bounds implies a lower bound on the cost of other ways of computing a correlation.}
+{常数由连续极限协方差刻画，本文没有算出其数值。第~\ref{sec:uniform} 节的有限距离界也处理 $r=N$ 的硬截断。第~\ref{sec:in} 节给出三维尺度 $s_R^2$，其中允许慢变因子。最强结论明确依赖 Huang 与 Goel 的预印本 \cite{Hua,Goel}。第~\ref{sec:bubble} 节另列较弱前提下的估计。第~\ref{sec:press} 节讨论压强，求和方式改变时，误差指数也会改变。这些阶数界都不构成其他算法计算关联的复杂度下界。}
+
+\bi{The distinction between the two samplings matters. A magnetization asymptotic determines $W_N$ through a Tauberian argument, but summing over space has removed the information needed to recover $F$. We use the spatial covariance before that summation. The magnetic scales and continuum fields are inputs from earlier work. Our question concerns the distribution on power-series orders that they determine.}
+{两种抽样的区别很重要。磁化渐近式通过陶伯论证就能决定 $W_N$，然而空间求和已丢掉恢复 $F$ 所需的信息。我们保留求和前的空间协方差。磁场尺度和连续极限场来自前人工作，本文研究由它们决定的幂级数阶数分布。}

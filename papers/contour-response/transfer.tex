@@ -1,0 +1,73 @@
+\section{\bi{Transmission through one modified segment}{穿过一个改动段的传递}}\label{sec:transfer}
+\subsection{\bi{Corner problems}{角点问题}}
+\bi{Remove the exit bond. Its endpoint on the last branch tile will be called $A$, that on the right buffer $B$. In each local frame take the corner as origin, the interior in the nonnegative quadrant. At level $j$ fix the two far sides $x=L_j-1$ or $y=L_j-1$ to plus. Let $M_{A,j}$ be the corner magnetization in one ordinary $C_j$. For $B$ use three copies $Q,R,S$ of $C_j$, pinning the far sides in each. Join the origins of $Q,R$ by one bond and join $R,S$ along $y=0$ at each endpoint coordinate $x$. Let $M_{B,j}$ be the magnetization at the origin of $Q$.}
+{移去出口键。末支路方块上的端点称为 $A$，右缓冲框上的端点称为 $B$。每个局部框以角为原点，内部放在非负象限。第 $j$ 级中，远侧两边 $x=L_j-1$ 或 $y=L_j-1$ 固定为正。令 $M_{A,j}$ 为单个普通 $C_j$ 的角点磁化。对 $B$ 用三份 $C_j$，记为 $Q,R,S$，每份都钉正远边。$Q,R$ 的原点以一键相连，$R,S$ 沿 $y=0$ 在每个端点坐标 $x$ 处相连。令 $M_{B,j}$ 为 $Q$ 原点的磁化。}
+
+\bi{For group $k$ take $j_k=\tau_k-1\asymp(\log k)^{1/s}$, for large $k$. These are the actual neighbourhoods up to rotation and reflection. Indeed $R$ comes from the next left buffer, $S$ from the next first branch tile, and the next segment belongs to the same group. The next horizontal joining bond has height much larger than $L_{j_k}$. All contacts with the remaining graph are on the far sides. Neighbourhoods of different modified exits are disjoint and nonadjacent.}
+{对于大 $k$，取 $j_k=\tau_k-1\asymp(\log k)^{1/s}$。经旋转和反射，这正是实际邻域。$R$ 来自下一段的左缓冲框，$S$ 来自下一段支路首块，下一段仍在同组。段间下一条水平键的高度远大于 $L_{j_k}$。与其余图的接触都在远边上。不同改动出口的邻域互不相交也不相邻。}
+
+\begin{lemma}\label{lem:screen}
+\bi{For $X=A,B$, $M_{X,j}$ decreases to $M_X>0$ as $j$ increases, with}
+{对 $X=A,B$，当 $j$ 增大时，$M_{X,j}$ 单调降至 $M_X>0$，且}
+\[
+ 0\le M_{X,j}-M_X\le C e^{-c2^j},\qquad K\ge\KL .
+\]
+\end{lemma}
+\begin{proof}
+\bi{Boundary monotonicity gives existence since enlarging the frames only releases constraints at the old far sides. A point-pair bound from \eqref{eq:HST} within one frame gives positivity. Enlarging $C$ covers $j=1$. To control the error for $j\ge2$, in the coarsest array of $C_j$ take the subframe at column $\lfloor b_j/2\rfloor$ of the bottom row and the one at the same row index of the left column. In the first use an internal vertical open crossing, in the second an internal horizontal one. They separate the origin from the far sides by planarity. Use both in each of the three frames of $B$. Between $Q,R$ a path can change frames only at the origins, and between $R,S$ only in the extreme columns along the bottom. Hence before reaching any far side it must traverse one selected subframe, where it cannot switch frames.}
+{边界单调性给出极限，因为放大外框只会松开旧远边上的约束。由式 \eqref{eq:HST} 在单框内的点对界得正性。$j=1$ 时放大常数 $C$ 即可。对 $j\ge2$，在 $C_j$ 的最粗阵列中，取底排第 $\lfloor b_j/2\rfloor$ 列的子框和左列同行号的子框。在前者取内部竖向开路，在后者取内部横向开路。平面性保证两者把原点和远边分开。对 $B$ 的三个框各用这两条路。路径在 $Q,R$ 间只能于原点切换，在 $R,S$ 间只能于底边最外两列切换。因此到达任一远边以前必贯穿一个选定子框，在那里无法换框。}
+
+\bi{Inside the selected subframe use the contact estimate of Section~\ref{sec:wide} on the two required sides with $2^{j-1}$ endpoint contacts each. In a larger frame $C_{j'}$, join the same small set on one side to $2^{j'}$ far-side contacts by the two-size comparison. The two large clusters meet on that side, so an internal crossing is joined to the pinned boundary, with total failure probability $O(e^{-c2^j})$. These increasing events transfer to wired FK. Every such crossing then has plus spins.}
+{在选定子框内部，对所需两侧各 $2^{j-1}$ 个端点接点用第 \ref{sec:wide} 节的接点估计。在更大的 $C_{j'}$ 中，以不同大小点组的比较，把其中一侧相同的小组接到远边的 $2^{j'}$ 个接点。两个大簇在该侧必相交，故子框内的一条横穿路与钉正边界相接，总失败概率为 $O(e^{-c2^j})$。这些递增事件可传给接线 FK，此时上述路径的自旋均为正。}
+
+\bi{To use the spin conditional law, reveal exterior and far-side spins first. More generally let $S_0$ be a sign fixed by the exterior. Starting from far-side spins opposite to $S_0$, reveal neighbours of each such spin encountered, until no further exploration is possible. If no opposite-spin path reaches the terminal, it has either been seen with sign $S_0$ or is in an unrevealed component whose exposed neighbours all have sign $S_0$. Conditional on the record the latter component has the Gibbs law with this boundary, since every choice used only already revealed spins. By monotonicity the conditional terminal mean times $S_0$ is at least $M_{X,j}$. For $S_0=+1$ the open crossings bound the failure probability, giving the stated error by letting $j'\to\infty$.}
+{要用自旋条件分布，先揭示外部和远边自旋。更一般地，令 $S_0$ 为由外部确定的符号。从远边上与 $S_0$ 反号的点开始，遇到这样的点就检查它的邻点，直到无法继续。若无反号路径到达终端，终端或已被看到且符号为 $S_0$，或位于一个未揭示分量中，其已揭示邻点的符号均为 $S_0$。给定记录，后者服从相应边界下的 Gibbs 分布，因为每次选择只用已揭示的自旋。由单调性，终端条件均值乘 $S_0$ 至少为 $M_{X,j}$。取 $S_0=+1$，用开路控制失败概率并令 $j'\to\infty$ 即得误差界。}
+\end{proof}
+
+\bi{We will also use two nonadjacent terminal neighbourhoods in a free finite graph. If for some common exterior sign the probability of an opposite-spin path in either is at most $\eps$, exploration in both gives}
+{还要在自由有限图上使用两个不相邻的终端邻域。若对某个共同外部符号，任一处出现反号路径的总概率至多为 $\eps$，则在两处探索得到}
+\begin{equation}\label{eq:screen}
+ \av{\sigma_X\sigma_Y}\ge M_{X,j}M_{Y,j'}-2\eps.
+\end{equation}
+\bi{The unrevealed components on the two sides are conditionally independent. The open crossings estimate the probability of success, without conditioning the Gibbs distribution on those crossings.}
+{两处未揭示分量条件独立。只用开路估计成功概率，计算 Gibbs 条件分布时只给定揭示的自旋记录。}
+
+\subsection{\bi{Multiplying the factors}{传递因子相乘}}
+\bi{For the upper bound take a finite prefix containing $v,u$. Keep the middle frame, its joining seams and the exit with its two local neighbourhoods in each sufficiently late modified segment strictly between them, omitting the end groups. Wire the remaining region between successive such segments to one spin per region, including the far sides facing that region. This can only increase the zero-field correlation by the Griffiths inequalities \cite{GKS}. In each modified segment the left buffer and branch up to the $A$ neighbourhood are wired to the left, the right buffer outside the $B$ neighbourhood to the right. There is no additional contact across this division.}
+{为证上界，取含 $v,u$ 的有限前缀。对严格夹在两点之间且足够靠后的改动段，略去两端点所在组，保留中框、相接的接缝、出口键与两端的局部邻域。把相继此类段间的剩余区域各自接为一个自旋，包括面向该区域的远边。由 Griffiths 不等式 \cite{GKS}，这只会增加零场关联。每个改动段内左缓冲框和直到 $A$ 邻域前的支路都收在左侧，$B$ 邻域外的右缓冲框收在右侧。除此以外没有跨越这一划分的接触。}
+
+\bi{A zero-field two-terminal network has weight proportional to $1+r\sigma\sigma'$ after summing interior spins, with $r$ its free terminal correlation. In series the factors multiply, and in parallel one obtains $(r_1+r_2)/(1+r_1r_2)$. For the exit route the factor in group $i$ is $t M_{A,j_i}M_{B,j_i}$ with $t=\tanh K$, since conditioning the corresponding wired spin to plus gives the pinned magnetization. For the middle route the factor is at most the independent crossing probability at $1-e^{-2K}$ by FK domination. Even with each end wired, the path after its last departure from the left end must cross internally. Thus each parallel factor is at most $\Theta$ plus a summable error, by Lemma~\ref{lem:screen} and Section~\ref{sec:wide}. Indeed $2^{j_i}/\log i\to\infty$. Since $\Theta$ is bounded below locally in the indicated temperature range, multiplication gives the upper bound in \eqref{eq:two}. The same argument with one wired plus spin at the right end yields}
+{零场两端网络对内部求和后，权重正比于 $1+r\sigma\sigma'$，其中 $r$ 是自由端点关联。串联时各因子相乘，并联得到 $(r_1+r_2)/(1+r_1r_2)$。第 $i$ 组出口路线的因子为 $t M_{A,j_i}M_{B,j_i}$，其中 $t=\tanh K$，这是因为给定对应接线自旋为正即得钉正磁化。中框路线的因子由 FK 支配至多为开率 $1-e^{-2K}$ 的独立横穿概率。即使两端各自接线，最后离开左端后仍须在内部横穿。故由引理 \ref{lem:screen} 和第 \ref{sec:wide} 节，每个并联因子至多为 $\Theta$ 加可和误差，这里 $2^{j_i}/\log i\to\infty$。因 $\Theta$ 在所述温区局部有正下界，相乘得到式 \eqref{eq:two} 的上界。把右端接为一个正自旋，同理得到}
+\begin{equation}\label{eq:plus}
+ m^+_{v,\fp_k}(0)\le C_{v,K}\Theta(K)^{F_I(k)} .
+\end{equation}
+
+\bi{For the lower bound remove all modified middle frames and their joining seams. Each modified exit is now a bridge and contributes exactly $t$. Between two consecutive such bridges of groups $i<j$ consider the portion between $B_i$ and $A_j$. It includes an intact segment just after the first modified one. Use as $S_0$ the majority sign on a designated contact set in that segment's middle frame, breaking ties arbitrarily. It lies outside both neighbourhoods.}
+{为证下界，删去所有改动中框及其接缝。每个改动出口现在都是桥，恰贡献 $t$。对第 $i<j$ 组的相继两座这样的桥，考虑 $B_i$ 到 $A_j$ 之间的部分。第一处改动段的下一段完整保留。取该段中框内一组指定接点的多数号作 $S_0$，平票任取。这组点在两个邻域以外。}
+
+\bi{The wide seams connect their large clusters throughout this portion, with failure probability at most $\sum_{k=i}^j Ce^{-ck}$. Join the separating paths of Lemma~\ref{lem:screen} to the respective large clusters, now using the wide contacts in the surrounding frames or tiles instead of a far boundary. This costs at most $C(e^{-c2^{j_i}}+e^{-c2^{j_j}})$ in failure probability. The total error $\eps_{ij}$ is summable over consecutive bridges since each group occurs in at most two of these intervals. In the free FK coupling all separating paths on success carry the exterior majority sign. By \eqref{eq:screen}, the free correlation across this portion is at least $M_B M_A-2\eps_{ij}$.}
+{宽接缝使该部分的大簇贯通，失败概率至多为 $\sum_{k=i}^j Ce^{-ck}$。将引理 \ref{lem:screen} 的分隔路接到相应大簇，此处以周围框或方块中的宽接口代替远边。新增失败概率至多为 $C(e^{-c2^{j_i}}+e^{-c2^{j_j}})$。每组至多出现于两个这样的区间中，故总误差 $\eps_{ij}$ 沿相继的桥可和。在自由 FK 耦合下，成功时全部分隔路都带外部多数号。由式 \eqref{eq:screen}，该部分的自由关联至少为 $M_B M_A-2\eps_{ij}$。}
+
+\bi{The initial and final portions require only a positive lower bound. In the late tail each regular endpoint joins its block's large cluster with failure probability below $1/8$ plus the block error, by the same contact estimate as before. The wide connections outside the deleted frames have total failure probability below $1/4$ sufficiently far out. This also treats a bridge at the last segment with only point-pair control at its endpoints. Finite initial portions contribute constants. For $v$ in a removed region first connect along a fixed original path to a later buffer and use $C(x,z)\ge C(x,y)C(y,z)$ by \cite{GKS}. These arguments work in every sufficiently large prefix containing the entire target group. Multiplying along the bridges, the product of the relative corrections is bounded below by a positive constant after a fixed initial portion. This proves \eqref{eq:two}. Counting all left buffers below and the entire group above gives \eqref{eq:chi}.}
+{首尾部分只需正下界。在足够远处，由同样的接点估计，常规端点未接入所在块大簇的概率小于 $1/8$ 加块内误差。被删框以外的宽接口总失败概率在充分靠后处小于 $1/4$。即使末段的桥只对两端用点对控制也成立。有限个初始部分只贡献常数。若 $v$ 位于被移除区域，先在原图沿固定路径接到后面的缓冲框，再由 \cite{GKS} 用 $C(x,z)\ge C(x,y)C(y,z)$。对包含目标整组的充分大前缀，这些论证同样成立。沿各桥相乘，去掉固定初始部分后相对修正因子的乘积有正下界。这就证明了式 \eqref{eq:two}。下界计入所有左缓冲框，上界计入整组，得到式 \eqref{eq:chi}。}
+
+\subsection{\bi{Temperature dependence}{温度依赖}}
+\bi{On a compact subinterval of $K>\KL$ each order-$r$ derivative in $K$ of the finite corner magnetization is bounded by $C_r V_j^r$, by differentiation inserting bond sums. For the difference $f_j$ of adjacent levels use a slightly larger compact interval and a forward difference with step $b$. Taylor's formula and Lemma~\ref{lem:screen} give}
+{在 $K>\KL$ 的紧子区间内，有限角点磁化对 $K$ 的各 $r$ 阶导数由逐次插入键和控制为 $C_r V_j^r$。对相邻两级的差 $f_j$，在稍大的紧区间上用步长 $b$ 的前向差分。由 Taylor 公式与引理 \ref{lem:screen} 得}
+\[
+ \|f_j^{(r)}\|_\infty\le C_r(b^{-r}e^{-c2^j}+bV_{j+1}^{r+1}).
+\]
+\bi{Taking $b=\exp(-c2^j/(2r+2))$ makes the bound summable since $\log V_{j+1}=O(j^s)$. Thus the limits are smooth. Both are nondecreasing in $K$ by GKS, so $\lambda'\le-(1-t^2)/t<0$.}
+{取 $b=\exp(-c2^j/(2r+2))$，因 $\log V_{j+1}=O(j^s)$ 而可和，故极限光滑。由 GKS 两者随 $K$ 不减，从而 $\lambda'\le-(1-t^2)/t<0$。}
+
+\bi{We give a uniform Peierls bound for the two corner problems. Take a copy of each finite problem and choose one point on the far sides of each constituent frame. Join the chosen points within a problem to each other and one to a distinct vertex of an infinite 3-regular tree. By \eqref{eq:HST}, the resulting locally finite graph percolates uniformly at some probability below one. Indeed any site can reach the designated point of its own frame with a uniform positive probability, then needs at most two more bonds to enter the tree. Thus by \cite[Theorem 1]{EST} the number of size-$d$ minimal cutsets around each terminal is at most $C^d$. If the terminal is negative, fill in the components of the complement of its negative cluster disjoint from the pinned sides. The resulting set is connected, its complement is connected in the enlarged graph since each far side pair is connected, and its boundary consists of opposite spins in the original problem. Flipping this fixed set costs a factor at most $z^d$ in probability, $z=e^{-2K}$. Hence sizes $d\ge3$ contribute $O(z^3)$ uniformly as $K\to\infty$.}
+{对两种角点问题给出一致的 Peierls 界。各取一份有限问题，在每个组成框的远边上选一点。在同一问题内将这些点两两相连，并由其中一点接到无限三正则树上互异的顶点。由式 \eqref{eq:HST}，所得局部有限图在某个小于一的开率下一致渗流，因为每点能以共同正概率到达本框指定点，再经过至多两条键即可进入树。故由 \cite[定理 1]{EST}，每个终端周围大小为 $d$ 的极小割集数至多为 $C^d$。若终端为负，在其负簇内填入补集中不碰钉正边的各分量。所得点集连通，每框的两条远边相连使其补集在扩大图中也连通，边界均为原问题的异色边。翻转这一固定点集给出概率上界 $z^d$，其中 $z=e^{-2K}$。故 $K\to\infty$ 时 $d\ge3$ 的贡献一致为 $O(z^3)$。}
+
+\bi{At $A$ the two coordinate paths to the far sides require at least two cuts. With exactly two, each must be after a coordinate from zero to six, since at coordinate seven a full line can bypass any later cut. The first hole is empty, giving $7^2=49$ choices. Pinning at level one gives $M_{A,1}=2t^7/(1+t^{14})$ by the two parallel paths, yielding the matching opposite bound by monotonicity. At $B$ the bond to the next origin gives a third edge-disjoint route. Hence}
+{在 $A$ 端，沿两轴到远边的路径要求至少两条割边。若恰为两条，各自必须在坐标零到六之一后切断，因为在坐标七处可沿完整线绕过更后的割。一级孔内无点，共有 $7^2=49$ 种切法。在一级钉正，由两条并联路径得 $M_{A,1}=2t^7/(1+t^{14})$，用单调性即得匹配的反向界。在 $B$ 端，通往下一原点的键提供第三条边不交路径。因此}
+\[
+ M_A=1-98z^2+O(z^3),\quad M_B=1-O(z^3),\quad
+ \lambda=2z+98z^2+O(z^3).
+\]
+\bi{For $F_I(k)\sim\rho k/\log k$ the summand of \eqref{eq:chi} has logarithm $(A_0-\rho\lambda+o(1))k/\log k$. Thus for $\rho$ large enough the unique solution above $\KL$ gives the threshold, by monotonicity of correlations also below $\KL$. Inverting the expansion gives Theorem~\ref{th:transmission}. The leading asymptotic of $F_I$ alone does not decide convergence at equality.}
+{当 $F_I(k)\sim\rho k/\log k$ 时，式 \eqref{eq:chi} 的求和项对数为 $(A_0-\rho\lambda+o(1))k/\log k$。故对充分大的 $\rho$，高于 $\KL$ 的唯一解给出阈值，低于 $\KL$ 的区域由关联单调性处理。反解展开式便得定理 \ref{th:transmission}。仅由 $F_I$ 的首项不能判定等号处收敛性。}

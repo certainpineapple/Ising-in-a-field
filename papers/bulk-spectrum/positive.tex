@@ -1,0 +1,53 @@
+\subsection{\bi{Positive directions near the outer side}{外边附近的正方向}}
+\bi{To prove the remaining lower bound in \eqref{row2} we need infinitely many positive directions. We finish the proof by using the other end of the row. At the outer side, the free kernel has a nonintegral power absent from the plane kernel. This lets us cancel a large part of the free form while retaining many directions for the plane form.}
+{为证 \eqref{row2} 中正支的下界，还需给出无穷多个正方向。最后看中心行的另一端。在外边处，自由核含有平面核中没有的非整数幂。借此可消去自由核二次型的许多项，同时让平面核保留许多独立方向。}
+
+\begin{proposition}\label{prop:positive}
+\bi{There exist $C,c>0$ such that $\lambda_n^+(\Delta_1)\ge c e^{-Cn}$ for all $n\ge1$.}
+{存在 $C,c>0$，使任意 $n\ge1$ 都有 $\lambda_n^+(\Delta_1)\ge c e^{-Cn}$。}
+\end{proposition}
+\begin{proof}
+\bi{Let $\kappa=3/8$. Since $f$ is analytic with $f(1)=1$ and $f'(1)>0$, \eqref{rowfree} gives}
+{记 $\kappa=3/8$。因 $f$ 解析，$f(1)=1$ 且 $f'(1)>0$，由 \eqref{rowfree} 得}
+\[
+ K_1^\sq(1-s,1-t)=(st)^\kappa\sum_{i,j\ge0}d_{ij}s^it^j,\qquad
+ |d_{ij}|\le C R_*^{-i-j}
+\]
+\bi{near $(0,0)$, for some $R_*>0$. Restrict to $x=1-\eps u$, $0<u<1$, with $0<\eps<\min(1/2,R_*/2)$. Under unitary dilation each kernel acquires a factor $\eps$. All constants below are independent of $\eps$ and $n$.}
+{其中展开在 $(0,0)$ 附近成立，$R_*>0$。限制在 $x=1-\eps u$，$0<u<1$，取 $0<\eps<\min(1/2,R_*/2)$。酉伸缩后两个核均多出因子 $\eps$。下文各估计中的常数与 $\eps,n$ 无关。}
+
+\bi{We use a bound on a moment matrix. If $0\le \nu_1<\cdots<\nu_N\le N$, with gaps at least $\kappa$, the Gram matrix $G_{ij}=(1+\nu_i+\nu_j)^{-1}$ of $u^{\nu_i}$ in $L^2(0,1)$ satisfies $\lambda_{\min}(G)\ge e^{-CN}$. Indeed, taking a diagonal cofactor in the Cauchy determinant gives}
+{先用一个矩阵估计。若 $0\le \nu_1<\cdots<\nu_N\le N$，间距至少为 $\kappa$，则 $L^2(0,1)$ 中各 $u^{\nu_i}$ 的 Gram 矩阵 $G_{ij}=(1+\nu_i+\nu_j)^{-1}$ 满足 $\lambda_{\min}(G)\ge e^{-CN}$。事实上，由 Cauchy 行列式的对角余子式得}
+\[
+ (G^{-1})_{ii}=(1+2\nu_i)
+ \prod_{j\ne i}\left(\frac{1+\nu_i+\nu_j}{\nu_i-\nu_j}\right)^2
+ \le (1+2N)\left(\frac{((1+2N)/\kappa)^{N-1}}{(i-1)!(N-i)!}\right)^2
+ \le e^{CN}.
+\]
+\bi{Bound the norm by the trace. Now take $m=2n$ and use the $2m$ exponents $j,j+\kappa$, $0\le j<m$. On their span impose on $\varphi$ the conditions}
+{以迹控制逆矩阵范数即可。取 $m=2n$，使用 $2m$ 个幂次 $j,j+\kappa$，$0\le j<m$。在这些幂函数的张成空间内对 $\varphi$ 施加条件}
+\[
+ \mu_s=\int_0^1 u^s\varphi(u)\dd u,\qquad
+ \mu_{j+\kappa}=0\quad(0\le j<m),\qquad
+ \mu_j=0\quad(n\le j<m).
+\]
+\bi{The moment map is invertible on this span. The remaining subspace has dimension $n$, and $\sum_{j<n}|\mu_j|^2\ge e^{-Cn}\norm{\varphi}_2^2$ there, by $G^2\ge\lambda_{\min}(G)G$. For a unit vector in it, the free quadratic form is bounded in absolute value by}
+{矩映射在这个张成空间内可逆，所留子空间维数为 $n$。由 $G^2\ge\lambda_{\min}(G)G$，其上 $\sum_{j<n}|\mu_j|^2\ge e^{-Cn}\norm{\varphi}_2^2$。对其中的单位向量，自由核二次型的绝对值至多为}
+\[
+ C\eps^{1+2\kappa}(\eps/R_*)^{2m}
+\]
+\bi{because both series indices must be at least $m$. On the same vector the plane form is}
+{因为级数的两个指标必须都至少为 $m$。同一向量上的平面二次型为}
+\[
+ \frac{\amp\eps}{\Gamma(p)}\int_0^\infty s^{p-1}e^{-2s}
+ \left|\int_0^1 e^{\eps s u}\varphi(u)\dd u\right|^2\dd s .
+\]
+\bi{Restrict to $s=nv$, $0<v<1$. The inner integral is}
+{限制到 $s=nv$，$0<v<1$。内层积分为}
+\[
+ \sum_{j<n}\frac{(\eps n)^j}{j!}\mu_j v^j+\mathcal R(v),\qquad
+ |\mathcal R(v)|\le e^{\eps n}(\eps n)^m/m!\le (C\eps)^{2n}.
+\]
+\bi{Apply the same Gram estimate to the integer powers of $v$. As $n^j/j!\ge1$ for $j<n$, the polynomial has $L^2(0,1)$ norm at least $e^{-Cn}\eps^n$. For sufficiently small fixed $\eps$ this dominates the remainder by a factor of two uniformly in $n$. Since $v^{p-1}\ge1$, the plane form is at least $\eps^{2n+1}e^{-C'n}$. Decreasing the fixed $\eps$ if necessary makes the free form at most half this lower bound for every $n$. Extend the test functions by zero. Min--max proves the assertion.}
+{对 $v$ 的整数幂再用一次 Gram 估计。因 $j<n$ 时 $n^j/j!\ge1$，多项式的 $L^2(0,1)$ 范数至少为 $e^{-Cn}\eps^n$。取固定的 $\eps$ 充分小，此下界对所有 $n$ 都至少是余项上界的两倍。由 $v^{p-1}\ge1$，平面二次型至少为 $\eps^{2n+1}e^{-C'n}$。必要时再将固定的 $\eps$ 取小，即可使自由二次型对所有 $n$ 都至多为该下界的一半。将试探函数补零延拓，利用极小极大原理即证。}
+\end{proof}

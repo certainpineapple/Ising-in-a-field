@@ -1,0 +1,202 @@
+\section{\bi{Several fields at one low temperature}{同一低温下的多个场值}}\label{sec:power}
+\subsection{\bi{A bound for a set of possible predictions}{预测值集合的距离下界}}
+\bi{Until Section~\ref{sec:gev} definability is in $\Ran$. For $h>0$ approaching zero let $\lambda_i(h)>0$ be definable and tend to zero, $1\le i\le L$. Assume $\lambda_j/\lambda_i$ does not tend to one for $j\ne i$. The limits of the ratios exist in the extended reals. Reorder the fields so that}
+{在第~\ref{sec:gev} 节之前，可定义性均指在 $\Ran$ 中可定义。令 $h$ 从右侧趋于零，取趋于零的正可定义函数 $\lambda_i(h)$，$1\le i\le L$。对所有 $j\ne i$，要求 $\lambda_j/\lambda_i$ 不趋于一。各比值均有广义极限，可将外场重新排序使}
+\begin{equation}\label{eq:scale}
+ a_{ji}=\lim_{h\downarrow0}\frac{\lambda_j(h)}{\lambda_i(h)}\in[0,1)
+ \quad(j<i),\qquad
+ Y_i(h)=P^{(\ell_i)}(\lambda_i(h)),\quad \ell_i\in\N_0 .
+\end{equation}
+\bi{For example, one may use distinct pairs $(r_i,c_i)$ with $\lambda_i(h)=c_i h^{r_i}$ and $c_i,r_i$ arbitrary positive reals. There is just one reading at each scale. The ratio hypothesis cannot simply be dropped. At $h$ and $h+e^{-1/h}$ two readings of $P$ differ by at most $e^{-1/h}$ since $|P^\prime|\le1$, so a diagonal prediction set defeats any power bound.}
+{例如可令 $\lambda_i(h)=c_i h^{r_i}$，取互异的有序对 $(r_i,c_i)$，其中两个分量均为任意正实数。每个尺度只取一个读数。比值条件不能直接去掉。由 $|P^\prime|\le1$，在 $h$ 与 $h+e^{-1/h}$ 两点的压强之差至多为 $e^{-1/h}$，取对角线为预测集合即可破坏任意幂次下界。}
+
+\begin{theorem}\label{th:power}
+\bi{Under the assumptions of C and \eqref{eq:scale}, for every definable set $A\subset\R^{1+L}$ the truth of $(h,Y(h))\in A$ is eventually constant. For a definable family $S_h\subset\R^L$ of dimension less than $L$ in each sufficiently small positive fibre, some integer $N\ge1$ satisfies}
+{在 C 与 \eqref{eq:scale} 的条件下，对每个可定义集 $A\subset\R^{1+L}$，命题 $(h,Y(h))\in A$ 的真值最终恒定。设 $S_h\subset\R^L$ 是可定义族，充分小的正 $h$ 对应的纤维维数都小于 $L$。则存在整数 $N\ge1$ 使}
+\begin{equation}\label{eq:dist}
+ \inf_{v\in S_h}\max_{1\le i\le L}
+   \frac{|Y_i(h)-v_i|}{\lambda_i(h)^N}\ge 1
+ \qquad\bi{\text{for all sufficiently small }h>0}{\text{对充分小的 }h>0}.
+\end{equation}
+\end{theorem}
+
+\bi{For D take $S_h$ to be the image of the common parameter vector. Its dimension is at most $m<L=m+1$, so one can take $b=\min_i c_i^N$. No boundedness, continuity or definability of the parameter choice as $h$ varies is required. The family itself must stay fixed. For example, with $M=P'$, taking the graph of $(y_1,y_2)\mapsto\Phi(h,y_1,y_2)$ gives}
+{对 D 取 $S_h$ 为共用参数向量的像。其维数至多为 $m<L=m+1$，故可取 $b=\min_i c_i^N$。不要求参数随 $h$ 的选取有界、连续或可定义，只要求公式族固定。例如令 $M=P'$，取 $(y_1,y_2)\mapsto\Phi(h,y_1,y_2)$ 的图像，就有}
+\[
+ |M(3h)-\Phi(h,M(h),M(2h))|\ge b h^N
+\]
+\bi{for any fixed definable $\Phi$ wherever the expression is defined near $0^+$. One may feed the predictor two exact readings. No exponent works for all predictors, since one may prescribe arbitrarily long Taylor polynomials. In contrast, the sample theorem of \cite{Mixed} works with different structures and generic field tuples. It does not by itself give an estimate on the prescribed curve $(h,2h,3h)$.}
+{对任意固定的可定义函数 $\Phi$，上式在 $0^+$ 附近有定义之处成立。即使输入两个精确读数，下界仍然适用。允许预置任意长的泰勒多项式，故不能对所有预测式给出统一指数。文献 \cite{Mixed} 的取样定理研究另一类结构及一般位置的场组，仅凭该定理无法对指定曲线 $(h,2h,3h)$ 作此估计。}
+
+\subsection{\bi{Distinguishing the coefficient growth rates}{区分系数增长速度}}
+\bi{For an ordinary formal series $A(X)=\sum a_nX^n$ and $s>0$ put}
+{对普通形式级数 $A(X)=\sum a_nX^n$ 及 $s>0$，定义}
+\[
+ \tau_s(A)=\limsup_{n\to\infty}
+       \left(\frac{|a_n|}{(n!)^s}\right)^{1/n}.
+\]
+\bi{Let $\widehat F_i$ denote the one-sided Taylor series of $P^{(\ell_i)}$ at zero. At $s=1/(d-1)$, \eqref{isakov} gives}
+{令 $\widehat F_i$ 表示 $P^{(\ell_i)}$ 在零点的单侧泰勒级数。当 $s=1/(d-1)$ 时，由 \eqref{isakov} 有}
+\begin{equation}\label{eq:tau}
+ 0<\tau=\tau_s(\widehat P)=\tau_s(\widehat F_i)<\infty.
+\end{equation}
+\bi{Indeed, differentiating $\ell_i$ times shifts the index by $\ell_i$ and introduces only polynomial factors after normalization. In particular the type of $\widehat F_i(cX)$ is $c\tau$ for $c>0$. The divergence used in C alone would not distinguish these scales.}
+{这是因为求 $\ell_i$ 阶导数将下标平移 $\ell_i$，归一化后只多出多项式量级的因子。特别地，对 $c>0$，$\widehat F_i(cX)$ 的型为 $c\tau$。若只用 C 中的发散性，就无法区分这些尺度。}
+
+\bi{There are precedents for comparing several substitutions of one divergent series. Rolin, Sanz and Sch\"afke \cite[Theorem 2.4$'$]{RSS} prove strong analytic transcendence under hypotheses on a singular differential system and its Stokes data. See also \cite[Definition 6 and Theorem 8]{LSS}. Le Gal, Matusinski and Sanz S\'anchez \cite[Proposition 5.5 and Example 5.9]{LMS} deduce subanalytic transcendence and treat $(x,E(x),E(2x))$ for the formal Euler series. Here we use only \eqref{eq:tau} and full one-sided expansions. We allow the unrestricted exponential in the comparison sets but require the separation of scales in \eqref{eq:scale}. Inequality \eqref{eq:dist} concerns distance to a lower-dimensional fibre. A nonzero definable expression evaluated on the curve can itself be flat, for instance $e^{-1/h}$.}
+{对同一发散级数作多种代入已有先例。Rolin、Sanz 和 Sch\"afke \cite[定理 2.4$'$]{RSS} 在奇异微分方程组及其 Stokes 数据满足一定条件时证明了强解析超越性，另见 \cite[定义 6 和定理 8]{LSS}。Le Gal、Matusinski 和 Sanz S\'anchez \cite[命题 5.5 与例 5.9]{LMS} 由此推出次解析超越性，并讨论了形式 Euler 级数给出的 $(x,E(x),E(2x))$。这里对读数本身只用 \eqref{eq:tau} 及完整单侧展开。比较集允许全局指数函数，场尺度则须满足 \eqref{eq:scale}。\eqref{eq:dist} 估计到低维纤维的距离。沿曲线取值的非零可定义表达式本身可以平坦，例如 $e^{-1/h}$。}
+
+\subsection{\bi{A bound for the ordinary powers in a formal evaluation}{形式求值中普通幂系数的上界}}
+\bi{We use the following facts about the surreal numbers $\mathbf{No}$. With restricted analytic functions evaluated by Taylor expansion at the real part inside their boxes and zero outside, and with exponential, this field is an elementary extension of $\Ran$ \cite[Theorem 2.1]{DE}. Thus first-order statements over the reals transfer to it. A normal form is a series of monomials with real coefficients and reverse well-ordered support. The largest monomial determines the sign through its coefficient. Exponentiation maps the purely infinite series (all monomials $>1$) onto the monomials. All finite iterated logarithms of $\omega$ are monomials. For infinitesimal $u$, $\exp u$ and $\log(1+u)$ have the usual series \cite[pp.~3, 13--14]{BM}. Write $x=\omega^{-1}$ and denote the coefficient of the exact monomial $x^n$ in $W$ by $[x^n]W$, taking zero for a missing term.}
+{我们使用超现实数域 $\mathbf{No}$ 的下列性质。限制解析函数在盒内按实数部分的泰勒展开求值，盒外取零。配上这些函数与指数后，此域是 $\Ran$ 的初等扩张 \cite[定理 2.1]{DE}，故实参数一阶陈述可转移到其中。正规形为实系数单项式级数，支集反向良序，最大单项式的系数决定符号。指数把纯无限级数（所有单项式均大于 $1$）映到全部单项式上。$\omega$ 的各有限次迭代对数都是单项式。对无穷小 $u$，$\exp u$ 和 $\log(1+u)$ 由通常的级数给出 \cite[第 3、13--14 页]{BM}。记 $x=\omega^{-1}$，以 $[x^n]W$ 表示 $W$ 中恰为 $x^n$ 的单项式的系数，缺项取零。}
+
+\begin{lemma}\label{lem:coef}
+\bi{Fix $s>0$. Suppose $\tau_s(A_j)\le\tau<\infty$ for finitely many ordinary real formal power series. Let $u_j(x)$ be positive infinitesimals definable from $x$ over $\R$ with $u_j(x)/x=a_j+o(1)$, $a_j\ge0$. For any real-parameter definable function $g$ at the indicated arguments,}
+{固定 $s>0$。设有限多个实系数普通形式幂级数满足 $\tau_s(A_j)\le\tau<\infty$。令 $u_j(x)$ 是由 $x$ 和实常数可定义的正无穷小，且 $u_j(x)/x=a_j+o(1)$，$a_j\ge0$。若实参数可定义函数 $g$ 在所示输入处有定义，则}
+\[
+ W=g^{\mathbf{No}}\bigl(x,(A_j(u_j(x)))_j\bigr)
+ \quad\Longrightarrow\quad
+ \tau_s\!\left(\sum_{n\ge0}[x^n]W\,X^n\right)
+       \le T:=\tau\max(\{0\}\cup\{a_j\}_j).
+\]
+\end{lemma}
+\bi{The lemma controls only the ordinary powers even if other monomials occur. For comparison, Borinsky \cite[Theorem 32]{Bor} studies analytic composition with factorially divergent series admitting coefficient asymptotics, following Bender \cite{Bender}. Rolin, Servi and Speissegger \cite[Proposition 4.5 and Lemma 5.2]{Trans} study terms and the intersection with ordinary series for quasianalytic Hardy fields. Here the inputs can be divergent series given just by a growth bound, and we need the projection even when the output has other terms.}
+{即使出现其他单项式，引理也只控制普通幂。作为比较，Borinsky \cite[定理 32]{Bor} 沿用 Bender \cite{Bender} 的方法，研究具有系数渐近展开的阶乘发散级数的解析复合。Rolin、Servi 和 Speissegger \cite[命题 4.5 和引理 5.2]{Trans} 在拟解析 Hardy 域中研究项运算以及与普通级数的交集。这里允许输入仅有增长界的发散级数，并且在输出含其他项时也要估计普通幂部分。}
+
+\begin{proof}
+\bi{First fix a bound $T\ge0$ and introduce finitely many auxiliary variables $U=(U_1,\ldots,U_k)$. Admit formal series $D(X,U)=\sum_{n,\nu}d_{n,\nu}X^n U^\nu$ if for every $B>T$ some $0<\rho<1$ gives}
+{先固定上限 $T\ge0$，并引入有限个辅助变量 $U=(U_1,\ldots,U_k)$。保留满足以下条件的形式级数 $D(X,U)=\sum_{n,\nu}d_{n,\nu}X^n U^\nu$。对每个 $B>T$，存在 $0<\rho<1$ 使}
+\begin{equation}\label{eq:l1}
+ \norm{D}_{B,\rho}=\sum_{n\ge0,\ \nu\in\N_0^k}
+       |d_{n,\nu}| B^{-n}(n!)^{-s}\rho^{|\nu|}<\infty .
+\end{equation}
+\bi{For related factorial weights see \cite[Proposition 3.1]{Get}. With $k=0$ this says $\tau_s(D)\le T$. At fixed $B,\rho$ the norm is submultiplicative since $i!j!\le(i+j)!$. We may merge finite lists of variables, decrease $\rho$, or retain arbitrary subsets of coefficients. We may also shift indices down by a fixed multi-index on a part supported above it. Indeed, first use $T<B'<B$. A fixed factorial ratio is bounded by a polynomial, absorbed by $(B'/B)^n$.}
+{类似的阶乘权重见 \cite[命题 3.1]{Get}。当 $k=0$ 时，这等价于 $\tau_s(D)\le T$。固定 $B,\rho$ 后，由 $i!j!\le(i+j)!$，该范数满足次乘性。可合并有限组变量、缩小 $\rho$ 或保留任意部分系数。还可对下标逐坐标不小于某个固定多重指标的部分减去该指标。事实上，先取 $T<B'<B$，就可用 $(B'/B)^n$ 吸收固定阶乘比带来的多项式增长。}
+
+\bi{For $D$ with zero constant term write $D=b(U)+X D_1$, $b(0)=0$. Given $\eta>0$ and $B>T$, shrink $\rho$ so that $\norm b<\eta/2$ and $\norm{D_1}<\infty$. Since $s>0$,}
+{若 $D$ 的常数项为零，写 $D=b(U)+X D_1$，$b(0)=0$。给定 $\eta>0$ 和 $B>T$，缩小 $\rho$ 使 $\norm b<\eta/2$ 且 $\norm{D_1}<\infty$。由 $s>0$ 有}
+\[
+ \norm{(XD_1)^n}\le B^{-n}(n!)^{-s}\norm{D_1}^n
+                    \le C_\eta(\eta/2)^n .
+\]
+\bi{Twice applying the binomial formula gives $\norm{D^n}\le C_\eta\eta^n$ and}
+{两次使用二项式公式得到 $\norm{D^n}\le C_\eta\eta^n$ 及}
+\begin{equation}\label{eq:small}
+ \norm{(a+D)^n}\le C_\eta(|a|+\eta)^n\qquad(a\in\R).
+\end{equation}
+\bi{Thus analytic composition at zero with a finite list of zero-constant inputs preserves \eqref{eq:l1}. Take $\eta$ inside a polydisc of absolute convergence and sum the norms of the substituted terms.}
+{故将有限个零常数项输入代入原点附近的解析函数仍保持 \eqref{eq:l1}。只需在绝对收敛的多圆盘内取 $\eta$，对代入后各项的范数求和。}
+
+\bi{For a group of monomials containing $x$, consider all representations}
+{给定含 $x$ 的单项式乘法群，考虑所有如下表示}
+\begin{equation}\label{eq:grid}
+  M D(x,\mu_1,\ldots,\mu_k),\qquad
+  M,\mu_j\ \bi{\text{in the group}}{\text{属于该群}},\quad \mu_j<1 ,
+\end{equation}
+\bi{with $D$ satisfying \eqref{eq:l1}. Increasing an index in the componentwise order strictly decreases $Mx^n\mu^\nu$. By Dickson's lemma \cite[Corollary 1.7]{Hoeven}, an infinite sequence of indices contains two in increasing weak order. Hence each monomial has finitely many preimages and there is no infinite increasing sequence of distinct monomials. The substitutions are summable in normal form. They commute with addition, multiplication and the analytic compositions just used, since at each multi-index only finitely many powers of zero-constant inputs contribute.}
+{其中 $D$ 满足 \eqref{eq:l1}。下标在逐坐标偏序中严格增大时，$Mx^n\mu^\nu$ 严格减小。由 Dickson 引理 \cite[推论 1.7]{Hoeven}，无限下标序列中必有前项逐坐标不大于后项的一对。故每个单项式只有有限个原像，且不存在单项式的无限严格递增列。代入在正规形中可求和，并与加乘及上述解析复合相容，因为对固定多重下标，零常数项输入只有有限个幂次会作贡献。}
+
+\bi{For sums factor out the larger prefactor and use the ratio of the smaller to the larger as a new variable if they differ. Products are immediate. Any subseries in normal form is obtained by keeping all indices over the desired monomials. In particular an infinitesimal has a representation with $M=1$ and zero formal constant term. To see this, discard all indices over monomials $\ge1$, whose coefficients cancel separately. The index set defined by $Mx^n\mu^\nu<1$ is upward closed with finitely many minimal elements. Assign each index to one such element $(n_0,\nu_0)$ below it. Shift that part down by $(n_0,\nu_0)$ and multiply back by a new variable representing $Mx^{n_0}\mu^{\nu_0}<1$.}
+{相加时提出较大的前因子，若两者不同，就把较小者与较大者之比作为新变量。乘法直接成立。保留指定单项式的全部原像即可截取任意正规形子级数。特别地，无穷小可写成 $M=1$ 且形式常数项为零的表示。先删去对应单项式 $\ge1$ 的全部下标，因为各单项式的系数分别相消。由 $Mx^n\mu^\nu<1$ 定义的下标集向上封闭且只有有限个极小元。把每个下标分给一个不超过它的极小元 $(n_0,\nu_0)$，将这一部分向下平移 $(n_0,\nu_0)$，再乘回一个代表 $Mx^{n_0}\mu^{\nu_0}<1$ 的新变量。}
+
+\bi{Factor a nonzero value as $a M_0(1+\varepsilon)$ using its leading coefficient and monomial. This gives reciprocals by analytic composition and reduces the logarithm of a positive value to $\log M_0$ and analytic terms. Start with the group generated by $\log_j\omega$ for $j\ge0$, including $\log_0\omega=\omega$. Logarithms of its generators are represented. At each stage adjoin to the group the exponentials of all purely infinite series represented at the preceding stage. These are monomials whose logarithms already have representations. Splitting into purely infinite, real and infinitesimal parts now handles exponentiation. For restricted analytic functions decide box membership and expand about the real parts inside the box. Thus the union over finite stages is closed under these operations. By \cite[Corollary 4.7]{DMM}, any definable function takes its value from a finite list of such terms, also in the elementary extension. Partial functions can first be extended by zero.}
+{非零值可按首项写为 $a M_0(1+\varepsilon)$。倒数由解析复合得到，正值的对数则归结为 $\log M_0$ 和解析项。初始群取由 $\log_j\omega$（$j\ge0$，$\log_0\omega=\omega$）生成的群。各生成元的对数已有表示。逐层把前一层能表示的所有纯无限级数的指数加入群中，它们都是单项式，其对数已有表示。将级数分为纯无限部、实数部及无穷小部，即可处理指数。对限制解析函数，先判定是否在盒内，在盒内则围绕实数部展开。于是各有限层的并对上述运算封闭。由 \cite[推论 4.7]{DMM}，任意可定义函数的值均取自有限多个这样的项，这一陈述也转移至初等扩张。部分函数可先在定义域外补零。}
+
+\bi{In particular $u_j(x)/x-a_j$ has a representation with zero constant term and prefactor one, even for bound zero. Call its representing series $D_j$. For $A_j(X)=\sum_n b_{jn}X^n$ use}
+{特别地，即使把上限取为零，$u_j(x)/x-a_j$ 也有常数项为零、前因子为一的表示，记其代表级数为 $D_j$。对 $A_j(X)=\sum_n b_{jn}X^n$，采用}
+\[
+ \sum_{n\ge0} b_{jn} X^n(a_j+D_j)^n .
+\]
+\bi{The factor $X^n$ leaves finitely many summands at each multi-index, so this evaluates to $A_j(u_j(x))$ in normal form. For each $B>T$ choose $\eta>0$ with $\tau(a_j+\eta)<B$ for all $j$. By \eqref{eq:small} the norm is bounded by $C_\eta\sum_n |b_{jn}|(a_j+\eta)^n B^{-n}(n!)^{-s}<\infty$. Thus all inputs and $W$ admit \eqref{eq:grid} at bound $T$.}
+{因有因子 $X^n$，每个多重下标只涉及有限多个加项，故在正规形下代入即得 $A_j(u_j(x))$。每给定 $B>T$，选取 $\eta>0$ 使对每个 $j$ 均有 $\tau(a_j+\eta)<B$。由 \eqref{eq:small}，范数至多为 $C_\eta\sum_n |b_{jn}|(a_j+\eta)^n B^{-n}(n!)^{-s}<\infty$。故所有输入及 $W$ 都有上限为 $T$ 的表示 \eqref{eq:grid}。}
+
+\bi{Finally discard the purely infinite and constant parts of $W$ and use the infinitesimal representation $D(x,\mu)$. Products of auxiliary monomials can themselves be integer powers of $x$. Put}
+{最后舍去 $W$ 的纯无限部与常数部，使用无穷小表示 $D(x,\mu)$。辅助单项式的乘积本身也可能成为 $x$ 的整数幂。令}
+\[
+ \Lambda=\{\nu\in\N_0^k:\ \mu^\nu=x^{q(\nu)}
+                  \text{ \bi{for some}{对某个} }q(\nu)\in\Z\}.
+\]
+\bi{Here $q(\nu)$ is unique and positive for $\nu\ne0$. The nonnegative difference of comparable elements of $\Lambda$ is in $\Lambda$. Thus its finitely many minimal nonzero elements generate it by addition, by repeated subtraction. In particular $|\nu|\le C_0 q(\nu)$. For \eqref{eq:l1} set $D_B=\rho^{-C_0}$. Grouping the contributing indices by $n$ gives, for $N\ge1$,}
+{这里 $q(\nu)$ 唯一，且在 $\nu\ne0$ 时为正。$\Lambda$ 中两个可比较元素的非负差仍属 $\Lambda$。逐次相减即知有限个非零极小元加法生成整个集合，特别有 $|\nu|\le C_0 q(\nu)$。在 \eqref{eq:l1} 中置 $D_B=\rho^{-C_0}$，对 $N\ge1$ 按 $n$ 分组即得}
+\begin{align*}
+ |[x^N]W|
+ &\le \norm{D}_{B,\rho}\sum_{n=0}^N B^n(n!)^s D_B^{N-n}\\
+ &\le \norm{D}_{B,\rho}\, B^N(N!)^s
+                   \sum_{q\ge0}\frac{(D_B/B)^q}{(q!)^s}.
+\end{align*}
+\bi{The sum is finite for every $B>T$, as required.}
+{末和对每个 $B>T$ 都有限，结论得证。}
+\end{proof}
+
+\subsection{\bi{From formal coefficients to real samples}{从形式系数到实数取样}}
+\begin{proof}[\bi{Proof of Theorem~\ref{th:power} and D}{定理~\ref{th:power} 与 D 的证明}]
+\bi{Let $J_{i,n}$ be the degree-$n$ truncation of $\widehat F_i$. Consider arbitrary real sequences $h_k\to0^+$ and $z_{i,k}$ satisfying, for every fixed $n\ge0$,}
+{以 $J_{i,n}$ 表示 $\widehat F_i$ 截到 $n$ 阶的多项式。考虑任意满足下式的实数列 $h_k\to0^+$ 与 $z_{i,k}$，其中 $n\ge0$ 任意固定，}
+\begin{equation}\label{eq:jets}
+ z_{i,k}=J_{i,n}(\lambda_i(h_k))+o(\lambda_i(h_k)^n).
+\end{equation}
+\bi{We prove by induction on $i$ that each fixed definable test on $(h_k,z_{1,k},\ldots,z_{i,k})$ has the same eventual truth value for all such sequences, and that the tuples eventually avoid every fixed definable set of dimension below $1+i$. The case $i=0$ follows from o-minimality. We use cylindrical cell decomposition and dimension of fibres as in \cite[Chapters 3--4]{Tame}.}
+{对 $i$ 归纳证明，每个固定的可定义条件在 $(h_k,z_{1,k},\ldots,z_{i,k})$ 上最终都有与所选序列无关的真值，且这些点最终避开每个固定的维数小于 $1+i$ 的可定义集。$i=0$ 由 o-极小性得到。下文使用柱状胞腔分解与纤维维数公式，见 \cite[第 3--4 章]{Tame}。}
+
+\bi{For a test on the first $i-1$ readings its eventual value already holds throughout some finite system of inequalities}
+{对前 $i-1$ 个读数的任一可定义条件，其最终真值已在某组有限不等式规定的整个区域上成立，具体为}
+\[
+ 0<h<\delta,\qquad
+ |z_j-J_{j,n}(\lambda_j(h))|<\lambda_j(h)^n
+       \quad(j<i,\ 0\le n\le N_0).
+\]
+\bi{Otherwise take counterexamples with $\delta=1/k$, $N_0=k$. The inequality at order $n+1$ gives \eqref{eq:jets} at order $n$, a contradiction. Thus every formal prefix with the full expansions at a positive infinitesimal parameter has the same truth value, by transfer of these finite conditions.}
+{否则逐个取 $\delta=1/k$、$N_0=k$ 的反例。第 $n+1$ 阶不等式蕴含第 $n$ 阶的 \eqref{eq:jets}，得到矛盾。因此在任一正无穷小参数处，只要前缀具有相应的完整展开，就能转移这些有限条件，得到相同真值。}
+
+\bi{At step $i$ set $h_*=\lambda_i^{-1}(x)$ with $x=\omega^{-1}$. The inverse germ exists by definable monotonicity and positivity. Take $u_j(x)=\lambda_j(h_*)$ and $z_j^*=\widehat F_j(u_j(x))$ for $j<i$. These series satisfy the requisite finite inequalities, since their formal tails after degree $n$ are infinitesimal relative to $u_j^n$. The parameter $h_*$ may change at the next step.}
+{第 $i$ 步取 $x=\omega^{-1}$、$h_*=\lambda_i^{-1}(x)$。由可定义函数的最终单调性及正性，逆函数芽存在。对 $j<i$ 置 $u_j(x)=\lambda_j(h_*)$、$z_j^*=\widehat F_j(u_j(x))$。这些级数满足所需的有限不等式，因为截到 $n$ 阶后的形式余项相对于 $u_j^n$ 为无穷小。下一步可重新选取 $h_*$。}
+
+\bi{For a cell boundary $g$ defined on the selected base cell consider $W=g^{\mathbf{No}}(h_*,z_1^*,\ldots,z_{i-1}^*)$. Since $h_*$ is definable from $x$, Lemma~\ref{lem:coef} bounds the type of its ordinary powers by $\tau\max(\{0\}\cup\{a_{ji}:j<i\})<\tau$. Some coefficient of $W$ at an ordinary power must therefore differ from the corresponding coefficient of $\widehat F_i(x)$. Its difference with $\widehat F_i(x)$ has a leading monomial at least as large as that power, so $|W-\widehat F_i(x)|>3x^n$ for some integer $n$.}
+{对在选中底胞腔上有定义的边界函数 $g$，考察 $W=g^{\mathbf{No}}(h_*,z_1^*,\ldots,z_{i-1}^*)$。因 $h_*$ 可由 $x$ 定义，由引理~\ref{lem:coef}，$W$ 的普通幂部分的型至多为 $\tau\max(\{0\}\cup\{a_{ji}:j<i\})<\tau$。于是至少一个普通幂的系数与 $\widehat F_i(x)$ 相应系数不同。差的首单项式不小于该幂，故对某个整数 $n$ 有 $|W-\widehat F_i(x)|>3x^n$。}
+
+\bi{If $W<\widehat F_i(x)$ then $W<J_{i,n}(x)-x^n$. This last test uses only the prefix, since $x=\lambda_i(h_*)$. By the preceding finite-condition argument the real sequences eventually satisfy}
+{若 $W<\widehat F_i(x)$，则 $W<J_{i,n}(x)-x^n$。因 $x=\lambda_i(h_*)$，后一个条件只涉及前缀。由前述有限条件论证，实数列最终满足}
+\[
+ g(h_k,z_{1,k},\ldots,z_{i-1,k})
+ <J_{i,n}(\lambda_i(h_k))-\lambda_i(h_k)^n<z_{i,k}.
+\]
+\bi{The final inequality follows from \eqref{eq:jets}. Reverse the inequalities in the other case. All boundary comparisons are thus fixed. In a cylindrical decomposition the prefix is in a full-dimensional base cell by induction and the new coordinate lies in an interval fibre, never on a graph. This proves the induction.}
+{最后一步用了 \eqref{eq:jets}。另一种情形反向比较即可。这样所有边界比较的结果都已确定。在柱状分解中，前缀由归纳假设落在满维底胞腔内，新增坐标落在区间纤维内并避开所有图像胞腔。归纳完成。}
+
+\bi{The true readings satisfy \eqref{eq:jets} by Taylor's theorem. If \eqref{eq:dist} failed, choose $0<h_k<1/k$ and $z_k\in S_{h_k}$ with all errors smaller than $\lambda_i(h_k)^k$. They too satisfy \eqref{eq:jets}, yet the total set of predictions near zero has dimension at most $L$. This contradicts the induction and proves the theorem, hence D.}
+{由泰勒定理，真实读数满足 \eqref{eq:jets}。若 \eqref{eq:dist} 失败，可选 $0<h_k<1/k$ 与 $z_k\in S_{h_k}$，使各点误差均小于 $\lambda_i(h_k)^k$。这些预测值仍满足 \eqref{eq:jets}，而零点附近预测值集合连同参数 $h$ 的总维数至多为 $L$，与归纳结论矛盾。定理及 D 得证。}
+\end{proof}
+
+\subsection{\bi{Definability in a larger structure in dimension at least three}{三维及以上在更大结构中的可定义性}}\label{sec:gev}
+\bi{The choice of structure in D matters. Friedli \cite[p.~115, (8.5)--(8.11)]{Friedli} discusses uniform derivative bounds and Borel reconstruction at coexistence. We record the consequence of a sector bound for definability. The structures $\R_{\mathcal G}$ and $\R_{\mathcal G,\exp}$ of van den Dries and Speissegger \cite{DS} are o-minimal. The former contains the restricted analytic functions and the restricted multisummable functions of their construction. The latter adds the global exponential. For applications of Gevrey bounds to other physical observables see \cite[Section 3.2]{GRV}.}
+{D 中所选的结构很重要。Friedli \cite[第 115 页，式 (8.5)--(8.11)]{Friedli} 已讨论共存处的一致导数界及 Borel 重构。这里说明扇形估计对可定义性的推论。van den Dries 和 Speissegger \cite{DS} 的两个结构 $\R_{\mathcal G}$ 与 $\R_{\mathcal G,\exp}$ 均为 o-极小结构。前者包含限制解析函数及其构造中的限制多重可和函数，后者再加入全局指数。Gevrey 界用于其他物理量的实例见 \cite[第 3.2 节]{GRV}。}
+
+\begin{proposition}\label{prop:larger}
+\bi{For $d\ge3$ and each fixed sufficiently large $K$, the right germ of $P$ at zero is definable in $\R_{\mathcal G}$. Its even extension $H\mapsto P(H)$ is definable in $\R_{\mathcal G,\exp}$.}
+{当 $d\ge3$ 时，对每个固定且充分大的 $K$，$P$ 在零点的右侧芽在 $\R_{\mathcal G}$ 中可定义，其在全实轴上的偶延拓 $H\mapsto P(H)$ 在 $\R_{\mathcal G,\exp}$ 中可定义。}
+\end{proposition}
+
+\begin{proof}
+\bi{Write $s=1/(d-1)$ and $E=2K$. We detail how to obtain the sector we need from \cite[pp.~431--433, 438--439]{Isakov}. In the variable $H$ the sector $D_1^+$ there has $|\arg H|<\pi/2-C_6/E$ because the original variable is $-2H$. In the logarithmic decomposition (2.4) each contour term $U$ of length $l$ enclosing volume $S$ satisfies, by (2.10) and the Cauchy estimate in the proof of Theorem 5,}
+{写 $s=1/(d-1)$、$E=2K$。下面从 \cite[第 431--433、438--439 页]{Isakov} 提取所需的扇形估计。原变量为 $-2H$，故其中的 $D_1^+$ 在变量 $H$ 下对应 $|\arg H|<\pi/2-C_6/E$。在对数分解 (2.4) 中，设某轮廓的长度为 $l$、包围体积为 $S$。由 (2.10) 及定理 5 证明中的 Cauchy 估计，其贡献 $U$ 满足}
+\[
+ \frac{|\partial_H^n U(-2H)|}{n!}
+ \le (2/\delta_U)^n e^{-lE/(2C_2)},\qquad
+ \delta_U=\frac{C_6 r_0}{3E},\qquad
+ r_0=\frac{2dE S^{-1/d}}{1+C_2^{-1}}.
+\]
+\bi{Here the sum of the $U$'s is the logarithm of the normalized partition function by telescoping the logarithms of successive ratios, as in (2.4). Since $l\ge2d S^{(d-1)/d}$, $\delta_U^{-1}\le C l^s$. The number of contour shapes is at most exponential in $l$, and each shape has at most one translate per choice of an anchor site. Take $E$ large enough to absorb this counting. Summation per site and the holomorphic limit in \cite[Corollary 1 and Theorem 5]{Isakov} give, on the sector truncated at $|H|<1$,}
+{这里按 (2.4) 将相邻比值的对数相加，所得 $\sum U$ 为归一化配分函数的对数。由 $l\ge2d S^{(d-1)/d}$ 得 $\delta_U^{-1}\le C l^s$。轮廓形状数至多按 $l$ 指数增长，每种形状的平移数至多为格点总数。取 $E$ 充分大即可吸收这一计数因子。按每点求和并使用 \cite[推论 1 与定理 5]{Isakov} 中的全纯极限，在 $|H|<1$ 截出的扇形上得到}
+\begin{equation}\label{eq:sector}
+ \frac{|P^{(n)}(H)|}{n!}
+ \le A B^n\left(1+\sum_{l\ge1} l^{sn}e^{-a l}\right)
+ \le A' (B')^n (n!)^s .
+\end{equation}
+\bi{The last step maximizes $t^{sn}e^{-at/2}$ and sums the remaining geometric series. The next derivative is bounded on a convex sector, so every derivative has a limit at its vertex.}
+{末步对 $t^{sn}e^{-at/2}$ 取最大值，再求剩余的几何级数。因下一阶导数在凸扇形内有界，各阶导数在顶点均有极限。}
+
+\bi{Take $\phi=3\pi/4$. For $s\le1/2$ and $K$ large, $s\phi<\pi/2-C_6/E$. On $|\arg H|<s\phi$ we have exactly the one-variable Gevrey bound of \cite[pp.~514--515]{DS}, with $\phi>\pi/2$. After shrinking the real interval by a constant rescaling this gives a basic restricted function of $\R_{\mathcal G}$, as in \cite[proof of Proposition 2.2]{MSprod}. Finally \eqref{field} gives $P(H)=dK+H+g(e^{-2H})$ with $g$ holomorphic on the unit disc. For $H\ge\epsilon>0$ we need only its analytic restriction to $[0,e^{-2\epsilon}]$. Use evenness for negative fields.}
+{取 $\phi=3\pi/4$。在 $s\le1/2$ 且 $K$ 足够大时，$s\phi<\pi/2-C_6/E$。于是 $|\arg H|<s\phi$ 内的估计恰好满足 \cite[第 514--515 页]{DS} 的一元 Gevrey 条件，且 $\phi>\pi/2$。对实区间作常数缩放即可得到 $\R_{\mathcal G}$ 的一个受限基本函数，参见 \cite[命题 2.2 的证明]{MSprod}。最后由 \eqref{field}，$P(H)=dK+H+g(e^{-2H})$，其中 $g$ 在单位圆盘上全纯。对 $H\ge\epsilon>0$ 只需其在 $[0,e^{-2\epsilon}]$ 上的解析限制。对负外场利用偶性即可。}
+\end{proof}
+\bi{This also gives definability of every fixed field derivative on $H>0$ in the larger structure. The proof fixes $K$ throughout. For $d=2$ one has $s=1$, and the available sector does not meet this criterion. Definability gives no elementary formula or cost bound.}
+{因而任一固定阶外场导数在 $H>0$ 上也在较大的结构中可定义。整个证明固定 $K$。在 $d=2$ 时 $s=1$，这里的扇形不满足上述判据。可定义性本身没有提供初等公式或计算代价界。}

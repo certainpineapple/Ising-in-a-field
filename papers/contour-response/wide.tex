@@ -1,0 +1,47 @@
+\section{\bi{Order and the upper contour count}{有序性与畴壁计数上界}}\label{sec:wide}
+\subsection{\bi{Wide sets of contacts}{宽接缝上的接点}}
+\bi{For an ordinary frame or a branch tile, let $\phi(n)$ be the minimum internal boundary of sets of size between $n$ and half the volume, with empty minimum infinite. Lemma~\ref{lem:colours} gives $\phi(2^i)<2^j\Rightarrow i\le C(j+1)^s$. Thus $\sum_i1/\phi(2^i)$ is uniformly bounded by $C'\sum_{j\ge1}2^{-j}(j+1)^s$. Choose a common large intensity $b_*>0$ so that the weighted sum with $\phi$ replaced by $b_*\phi$ is below $1/2500$. By Hartarsky, Severo and Teixeira \cite[Theorem 1.1(i), Remark 1.2]{HST}, for independent edges of probability $1-e^{-b_*}$,}
+{对普通框或支路方块，$\phi(n)$ 表示大小从 $n$ 到一半体积的点集的最小内部边界，空集族的最小值为无穷。由引理 \ref{lem:colours} 得 $\phi(2^i)<2^j\Rightarrow i\le C(j+1)^s$。因此 $\sum_i1/\phi(2^i)$ 一致地受 $C'\sum_{j\ge1}2^{-j}(j+1)^s$ 控制。取共同的大强度 $b_*>0$，使将 $\phi$ 换成 $b_*\phi$ 后的加权和小于 $1/2500$。由 Hartarsky、Severo 和 Teixeira \cite[定理 1.1(i)、注 1.2]{HST}，对开率 $1-e^{-b_*}$ 的独立边有}
+\begin{equation}\label{eq:HST}
+ \PP(U\not\leftrightarrow V)\le \exp(-b_* f(U,V)/2),
+\end{equation}
+\bi{where $f$ is the minimum number of edges separating the two nonempty sets. For disjoint sets add edges of diverging weight inside each set, which only increases the profile, then use the point-pair statement and take the limit. Internal wiring does not change existence of an open path between the sets.}
+{其中 $f$ 为分开两个非空点集所需的最少边数。两组不交时，分别在组内添加权重趋于无穷的边，只会增大剖面。使用点对结论再取极限。各组内部接线不改变组间是否存在开路。}
+
+\bi{At a full interface between main frames use only $k$ equally spaced contacts as at an intersegment join. At every other wide join use all its contacts. A frame or tile meets a bounded number of such sets, each of size between $k-1$ and $4k$. We also allow a small set of $n=2^j$ endpoint coordinates on one side of an embedded intact $C_j$. In either case, for a set of size $n$ and a cut of size $d<cn$, at most $d$ contacts depart from the common colour, for a fixed sufficiently small $c>0$. For endpoint contacts this follows from the $n$ complete normal lines in the subframe. The uncut lines meet uncut transverse lines in subframes at level $1+\lfloor\log_2 d\rfloor$. At a branch entrance these normal lines also run into an intact $C_q$ in the buffer. For spaced contacts use disjoint paths of length $\lceil H_0(d)\rceil+1$ along the side, since the spacing even at the preceding join is at least $\lfloor L_{m_{k-1}}/(k-1)\rfloor$ there. The case $d=0$ is immediate.}
+{在主框间的全接缝上只取 $k$ 个与段间接缝同样等距的接点。其余宽接缝用全部接点。任一框或方块只遇到有界多个这样的点组，每组大小在 $k-1$ 到 $4k$ 之间。也允许取嵌入的完整 $C_j$ 一侧的 $n=2^j$ 个端点坐标作小组。两种情形中，对大小为 $n$ 的组以及 $d<cn$ 的割，至多 $d$ 个接点偏离公共色，$c>0$ 为充分小的常数。对端点接缝，这是因为子框中有 $n$ 条完整法线。未切断的线与 $1+\lfloor\log_2 d\rfloor$ 级子框的未切断横向线相交。支路入口的法线也延入缓冲框内的完整 $C_q$。对等距接点取长 $\lceil H_0(d)\rceil+1$ 的沿边不交路径，即使在前一道段间接缝上，间距也至少为 $\lfloor L_{m_{k-1}}/(k-1)\rfloor$。$d=0$ 时直接成立。}
+
+\bi{Except with probability $O(e^{-c'n})$, one cluster contains more than nine tenths of such a set. Otherwise components can be grouped into two classes each holding at least a tenth, by accumulation if all are small. Their separation costs at least $cn$ edges, so use \eqref{eq:HST} for at most $2^n$ partitions, increasing $b_*$ once and for all. Two such sets of sizes $n\le N$ have their large clusters joined with the same error. Sample $n$ contacts without replacement from the larger set. Given its large cluster, at least six tenths of the sample belong to it with probability at least $3/4$ by Markov's inequality. For any fixed sample, separating any six tenths from six tenths of the smaller set costs at least $cn$ by the deviation bound for the whole larger set. Apply \eqref{eq:HST} to at most $4^n$ pairs of subsets, then average over the sample.}
+{除概率 $O(e^{-c'n})$ 外，有一个簇含这样一组的九成以上接点。否则可把各分量分成两类各含至少一成接点，若每个都很小就依次累加。分开两类至少花 $cn$ 条边，于是对至多 $2^n$ 个划分用式 \eqref{eq:HST}，一次性增大 $b_*$。对于大小 $n\le N$ 的两组，两个大簇相连也有同样的误差界。从大组无放回抽取 $n$ 个接点。给定其大簇，由 Markov 不等式，样本中至少六成属于该簇的概率至少为 $3/4$。对固定样本，由大组全体的偏差界，将样本的任意六成与小组的任意六成分开至少花 $cn$ 条边。对至多 $4^n$ 对子集用式 \eqref{eq:HST} 再对抽样平均即可。}
+
+\subsection{\bi{On the intact graph}{在保留图上}}
+\bi{In each unmodified segment omit the single exit bond. Require a cluster covering over nine tenths of every designated set in each block, and require over half the designated joining edges open on each wide seam. The two contact sets then have a common open index. The probability of any failure in group $k$ is $O(e^{-c k})$, since $h_{m_k}$ times the number of tiles per segment is $\exp(o(k))$. On a sufficiently late tail all the requirements hold at once with probability at least $3/4$. Each vertex joins the large cluster in its own block except with probability at most $2e^{-b_*/2}$ plus the block failure probability, by \eqref{eq:HST} and Markov applied to the fraction of missed contacts. Consequently the probability of reaching infinity is uniformly positive. Finitely many initial vertices can be joined by fixed paths, using positive association. Finitely many modified segments also leave this argument valid after passing to a later tail.}
+{在每个未改段先略去单键出口。要求各块中有同一簇覆盖每组指定接点的九成以上，且各宽接缝指定键打开过半。这样两侧覆盖的下标中必有共同开键。第 $k$ 组内任一要求失败的概率为 $O(e^{-c k})$，因为 $h_{m_k}$ 乘以每段方块数仍为 $\exp(o(k))$。从充分靠后的组开始，所有要求同时满足的概率至少为 $3/4$。由式 \eqref{eq:HST} 对每点未接入的接点比例用 Markov 不等式，则该点未接入本块大簇的概率至多为 $2e^{-b_*/2}$ 加上块内失败概率。故到无穷远的概率一致为正。有限个初始点可用固定路径及正关联接入。只有有限个改动段时，从更晚的尾部开始也成立。}
+
+\bi{In $\Gz$ the uniform percolation bound implies by Easo, Severo and Tassion \cite[Theorem 1]{EST} that at most $C_1^d$ minimal cutsets of size $d$ separate $o$ from infinity. Both sides of a contour are connected and the exterior is infinite, so restoring one cut edge suffices for connection to infinity. The finite component specifies $A$. Thus the estimate applies to \eqref{eq:count} for $k\notin I$, by the localization already proved. In particular the tail of $I$ can be read off by testing whether}
+{在 $\Gz$ 上，由一致渗流下界和 Easo、Severo、Tassion \cite[定理 1]{EST} 可知分开 $o$ 与无穷远的 $d$ 边极小割集至多有 $C_1^d$ 个。畴壁两侧连通，外部无限，恢复任一割边即可连至无穷远。有限分量确定 $A$。故由已证的定位，此估计适用于式 \eqref{eq:count} 中的 $k\notin I$。特别地，只需检验下式就能读出 $I$ 的尾部}
+\[
+ \frac{\log(1+|\CG_{\G}(n_k^*,d_k)|)}{d_k}>(\log\log k)^{1/4}.
+\]
+
+\bi{By Edwards--Sokal \cite{ES}, zero-field FK--Ising conditional opening probabilities lie between $\tanh K$ and $1-e^{-2K}$. We take $\KL$ so large that $\tanh\KL\ge1-e^{-b_*}$. Independent paths to infinity imply connection to the wired exterior of each finite set, so the plus magnetization on $\Gz$ is uniformly positive. The plus and minus states differ. Plus boundary conditions change $\log Z_F$ by at most $K|\bnd F|$. The supporting line at zero of the normalized plus-boundary log partition function has slope at least the uniform plus magnetization, by boundary monotonicity. Taking limits along the prefixes proves a cusp by spin symmetry.}
+{由 Edwards--Sokal 表示 \cite{ES}，零场 FK--Ising 条件开率介于 $\tanh K$ 和 $1-e^{-2K}$。取 $\KL$ 使 $\tanh\KL\ge1-e^{-b_*}$。独立开路通到无穷远必连到任一有限集的接线外部，故 $\Gz$ 上的正边界磁化一致为正，正、负态不同。正边界改变 $\log Z_F$ 至多 $K|\bnd F|$。由边界单调性，正边界归一化对数配分函数在零处的支撑线斜率至少为正边界磁化的一致下界。沿前缀取极限并用自旋对称性即得尖点。}
+
+\subsection{\bi{On a modified segment}{在改动段上}}
+\bi{Fix an independent opening probability $1-e^{-\beta}$ with $0<\beta<\infty$. Let $A_i^{\rm fail}$ denote the probability of no internal horizontal crossing after $i$ merged levels. Closing the initial $2^p$ bonds and then using the two rows with disjoint internal edge sets gives}
+{固定独立开率 $1-e^{-\beta}$，其中 $0<\beta<\infty$。记 $A_i^{\rm fail}$ 为合并 $i$ 级之后内部横穿失败的概率。关闭最初的 $2^p$ 条分界键，再用内部边集互不相交的两排得到}
+\[
+ A_0^{\rm fail}\ge e^{-\beta 2^p},\qquad
+ A_i^{\rm fail}\ge[1-(1-A_{i-1}^{\rm fail})^{Q_i}]^2,\qquad Q_i=B_i-3\ge5.
+\]
+\bi{Here we use the superscript to avoid confusion with the volume constant. If $Q_i A_{i-1}^{\rm fail}<1$ up to $l=\lceil\sqrt r\rceil$, the inequality $1-e^{-x}\ge(1-e^{-1})x$ on $[0,1]$ gives}
+{上标用于与体积常数区分。若直到 $l=\lceil\sqrt r\rceil$ 有 $Q_i A_{i-1}^{\rm fail}<1$，由 $[0,1]$ 上的 $1-e^{-x}\ge(1-e^{-1})x$ 得}
+\[
+ 0\le -2^{-l}\log A_l^{\rm fail}
+ \le\beta2^p-\sum_{i=1}^{l}2^{1-i}\log((1-e^{-1})Q_i).
+\]
+\bi{The sum grows at least as $c\log r-O(1)$, a contradiction. Hence $A_i^{\rm fail}\ge(1-e^{-1})^2$ at some $i\le l$. After one more level the negative log of success is at least one, and thereafter grows from $z'$ to at least $Qz'-\log 2\ge2z'$ at each step. This includes the last $m-u$ ordinary levels by the same two-row argument. The probabilities of success are summable over $k$, uniformly on compact intervals of $\beta$.}
+{和式至少按 $c\log r-O(1)$ 增长，矛盾。故某个 $i\le l$ 处有 $A_i^{\rm fail}\ge(1-e^{-1})^2$。再过一级，成功概率的负对数至少为一，之后每步由 $z'$ 增至至少 $Qz'-\log 2\ge2z'$。同样的双排论证包括最后 $m-u$ 个普通层。因此成功概率对 $k$ 可和，且在 $\beta$ 的紧区间上一致。}
+
+\bi{Failure together with closure of the exit blocks the whole segment, with probability at least $e^{-\beta}/2$ eventually. These events are independent across the modified segments. For infinite $I$ the wired FK comparison at $\beta=2K$ gives vanishing plus magnetization at each fixed site. By spin reversal and monotone coupling the extremal states coincide. This proves Theorem~\ref{th:contour}, with $K=0$ immediate.}
+{横穿失败且出口关闭就能阻断整段，最终概率至少为 $e^{-\beta}/2$。不同改动段的这些事件相互独立。若 $I$ 无限，取 $\beta=2K$ 用接线 FK 比较，固定点正边界磁化为零。由自旋反演和单调耦合知极端态相同。定理 \ref{th:contour} 得证，$K=0$ 时结论显然。}

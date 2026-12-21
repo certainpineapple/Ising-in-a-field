@@ -1,0 +1,53 @@
+\section{\bi{Approximation within a fixed factor}{固定倍数逼近}}\label{sec:factors}
+\bi{We now work in any fixed o-minimal expansion $\mathcal S$ of the real field. Let $f:(0,\delta_0)\to(0,\infty)$ be continuous. We do not assume that $f$ is definable. Write $v\sim_C y$ for $y/C\le v\le Cy$ with $y>0$, $C\ge1$. Say that $f$ admits a comparison if $g(h)\sim_C f(h)$ eventually for some definable $g$ and some $C$.}
+{以下固定任意 o-极小实域扩张 $\mathcal S$。令 $f:(0,\delta_0)\to(0,\infty)$ 连续，无须假设 $f$ 可定义。对 $y>0$、$C\ge1$，用 $v\sim_C y$ 表示 $y/C\le v\le Cy$。若存在可定义的 $g$ 及某个 $C$，使得 $g(h)\sim_C f(h)$ 最终成立，则称 $f$ 有固定倍数逼近。}
+
+\begin{theorem}\label{th:factor}
+\bi{The absence of a comparison is equivalent to the following property. For every $L\ge1$ and every definable family $S_{\mathbf h}\subset(0,\infty)^L$ with $\dim S_{\mathbf h}<L$ for all sufficiently small decreasing positive field tuples $\mathbf h$, for every $C\ge1$ and every $\delta>0$ there are $\min(\delta,\delta_0)>h_1>\cdots>h_L>0$ with}
+{不存在固定倍数逼近等价于以下性质。任取 $L\ge1$ 和一个可定义族 $S_{\mathbf h}\subset(0,\infty)^L$，假设对所有充分小的严格递减正外场组 $\mathbf h$ 均有 $\dim S_{\mathbf h}<L$。则对任意 $C\ge1$ 和任意 $\delta>0$，存在 $\min(\delta,\delta_0)>h_1>\cdots>h_L>0$ 使}
+\begin{equation}\label{eq:miss}
+ S_{\mathbf h}\cap\prod_{i=1}^L[f(h_i)/C,C f(h_i)]=\varnothing .
+\end{equation}
+\end{theorem}
+
+\bi{The predictions may use the full tuple $\mathbf h$ as input. Taking the positive part of the image of $m$ parameters with $L=m+1$ gives E. This sample size is sharp as a general guarantee. For $m\ge1$ a polynomial $Q$ of degree at most $m-1$ interpolates arbitrary data at $m$ distinct fields. Even if predictions must be strictly positive, use $Q+\sqrt{1+Q^2}$ and interpolate $(y_i-y_i^{-1})/2$ for positive targets $y_i$. The same interpolation argument proves sharpness for D.}
+{预测公式可读入整组场值 $\mathbf h$。取 $L=m+1$，对 $m$ 个参数的像取正坐标部分，就得到 E。作为普遍保证，这个点数是最优的。对 $m\ge1$，次数至多为 $m-1$ 的多项式 $Q$ 可在 $m$ 个不同外场处插值任意数据。即使要求预测值处处为正，也可对正目标值 $y_i$ 插值 $(y_i-y_i^{-1})/2$，再用 $Q+\sqrt{1+Q^2}$ 预测。同一插值论证也说明 D 的点数最优。}
+
+\begin{proof}
+\bi{The reverse implication follows by taking singleton fibres and $L=1$. Suppose now that $f$ has no comparison. Shrink $\delta$ below $\delta_0$ and restrict to decreasing positive tuples below $\delta$ on which the dimension hypothesis holds. We first show that for every finite list of definable functions $g_j$ and every $C$ there are arbitrarily small $h>0$ with $g_j(h)\not\sim_C f(h)$ for all $j$. By o-minimality we need only consider eventually positive continuous functions. Group together those whose ratios tend to a finite positive number. Enlarge $C$ to a common $C'$ so that the bands of one representative per class cover the original bands near zero. Distinct representative bands are eventually disjoint since the ratios tend to zero or infinity. If they covered $f$ throughout a right interval, the interval would be a disjoint union of finitely many relatively closed sets. Connectedness would put $f$ in one band throughout, a contradiction.}
+{取 $L=1$ 和单点纤维即得反向蕴含。现假设 $f$ 没有固定倍数逼近。将 $\delta$ 缩小到 $\delta_0$ 以下，只考虑满足维数条件、各点均小于 $\delta$ 的严格递减正场组。先证对任意有限列可定义函数 $g_j$ 和任意 $C$，都有任意小的 $h>0$ 使所有 $g_j(h)\not\sim_C f(h)$。由 o-极小性只需考虑最终为正且连续的函数。把比值趋于有限正数的函数归为一类，每类选一个代表。将 $C$ 统一放大到 $C'$，使各代表的带状区间在零点附近覆盖原来的全部区间。不同代表的比值趋于零或无穷，故这些放大后的区间最终两两不交。若它们在整个右邻域上覆盖 $f$，这个邻域就分解为有限个两两不交的相对闭集。由连通性，整个邻域上仅一个代表便能逼近 $f$，矛盾。}
+
+\bi{Consequently there is an ultrafilter $\mathcal U$ on $(0,\delta_0)$ containing every neighbourhood of $0^+$ and every avoidance set $\{h:g(h)\not\sim_C f(h)\}$, by the finite intersection property. Write $\mathcal U h\,B(h)$ when the set on which $B$ holds belongs to $\mathcal U$. For every fixed real $\lambda>0$ and every definable relation $B$ we have}
+{根据有限交性质，$(0,\delta_0)$ 上存在超滤 $\mathcal U$，包含零点的每个右邻域及每个避让集 $\{h:g(h)\not\sim_C f(h)\}$。用 $\mathcal U h\,B(h)$ 表示使 $B$ 成立的集合属于 $\mathcal U$。对每个固定实数 $\lambda>0$ 和每个可定义关系 $B$ 有}
+\begin{equation}\label{eq:inv}
+ \mathcal U h\,B(h,f(h))
+ \quad\Longleftrightarrow\quad
+ \mathcal U h\,B(h,\lambda f(h)).
+\end{equation}
+\bi{Indeed, in a cylindrical cell decomposition over $h$ the finitely many boundary functions can all be avoided with $C>\max(\lambda,\lambda^{-1})$. On a set in $\mathcal U$ no boundary lies between the two readings or at either one.}
+{事实上，在以 $h$ 为底的柱状胞腔分解中，取 $C>\max(\lambda,\lambda^{-1})$ 可以同时避开有限多个边界函数。因此在超滤中的一个集合上，两个读数之间和端点处均无边界。}
+
+\bi{For any definable relation $B(a,h,y)$ the set}
+{对任意可定义关系 $B(a,h,y)$，集合}
+\[
+  \{a:\mathcal U h\,B(a,h,f(h))\}
+\]
+\bi{is definable. Indeed the ultrafilter applied to $(h,f(h))$ determines a complete type over the reals. The Marker--Steinhorn theorem \cite{Marker}, in the real case stated in \cite[p.~2]{Walsberg}, makes this type definable. Thus in any definable relation on $L$ pairs under the iterated quantifier $\mathcal U h_1\cdots\mathcal U h_L$, replacing each $f(h_i)$ independently by $\lambda_i f(h_i)$ preserves truth. Start with the innermost variable and apply \eqref{eq:inv}. Each remaining relation is definable, so the argument repeats. The ordering $\delta>h_1>\cdots>h_L>0$ always holds under these quantifiers.}
+{可定义。因为超滤作用在 $(h,f(h))$ 上确定一个以实数为参数的完全型。由 Marker--Steinhorn 定理 \cite{Marker} 的实数域情形 \cite[第 2 页]{Walsberg}，这个型可定义。因此在迭代量词 $\mathcal U h_1\cdots\mathcal U h_L$ 下，对于 $L$ 对变量的任意可定义关系，将各 $f(h_i)$ 分别替换为 $\lambda_i f(h_i)$ 保持真值。由最内层起应用 \eqref{eq:inv}，每次剩余的关系仍可定义，故可重复。上述量词下总有 $\delta>h_1>\cdots>h_L>0$。}
+
+\bi{We recall the counting bound used to finish the argument. Given $n$ pairwise disjoint closed intervals in each coordinate, the fibre $S_{\mathbf h}$ meets at most $D n^{L-1}$ of the resulting boxes, uniformly in $\mathbf h$ and in the intervals. For $L=1$ this is uniform finiteness. In general decompose into cells over $\mathbf h$. Each fibre piece is parametrized by its free coordinates $w$, at most $L-1$ of them. For a piece written $G(\mathbf h,w)$ test whether its $i$th coordinate lies in $[a,b]$, including the domain condition. With $(\mathbf h,i,a,b)$ as data and $w$ as parameters there are $O((Ln)^{L-1})$ possible subsets of the $Ln$ tests that can hold, by the VC density bound \cite[Theorem 1.1]{VC}, also \cite[Corollary 4.6]{JL}. Distinct boxes require distinct subsets. Sum over the fixed finite list of cells.}
+{最后使用下述计数界。每个坐标轴上取 $n$ 个两两不交的闭区间，所得盒子中，纤维 $S_{\mathbf h}$ 至多碰到 $D n^{L-1}$ 个，其中常数与 $\mathbf h$ 及区间选取无关。$L=1$ 时这是一致有限性。一般情形以 $\mathbf h$ 为底作胞腔分解，各片纤维由其自由坐标 $w$ 参数化，坐标数至多为 $L-1$。若一片写成 $G(\mathbf h,w)$，就检验其第 $i$ 个坐标是否落在 $[a,b]$ 内，同时检验定义域条件。以 $(\mathbf h,i,a,b)$ 为数据，以 $w$ 为参数，由 VC 密度界 \cite[定理 1.1]{VC}，另见 \cite[推论 4.6]{JL}，这 $Ln$ 项检验中能同时成立的指标集至多有 $O((Ln)^{L-1})$ 种。不同盒子要求不同的指标集。对固定的有限多个胞腔相加即可。}
+
+\bi{If \eqref{eq:miss} failed for some $C,\delta$, the definable condition}
+{若 \eqref{eq:miss} 对某个 $C,\delta$ 失败，则可定义条件}
+\[
+  \exists v\in S_{\mathbf h}\quad\bigwedge_{i=1}^L v_i\sim_C y_i
+\]
+\bi{would hold under the iterated ultrafilter with $y_i=f(h_i)$ and hence with $y_i=\lambda_i f(h_i)$ for every fixed positive vector $\lambda$. Take $D_0>C^2$ and independently choose $\lambda_i$ from $D_0,D_0^2,\ldots,D_0^n$. By finite intersection a single real tuple $\mathbf h$ works for all $n^L$ choices. Its fibre meets all the boxes with coordinate intervals $[D_0^j f(h_i)/C,CD_0^j f(h_i)]$, $1\le j\le n$. These intervals are disjoint in each coordinate. Taking $n>D$ contradicts the counting bound.}
+{在 $y_i=f(h_i)$ 时对迭代超滤成立，故在 $y_i=\lambda_i f(h_i)$ 时对每个固定正向量 $\lambda$ 也成立。取 $D_0>C^2$，让各 $\lambda_i$ 独立取遍 $D_0,D_0^2,\ldots,D_0^n$。由有限交性质，存在同一组真实外场 $\mathbf h$ 适用于所有 $n^L$ 种选择。其纤维碰到了坐标区间为 $[D_0^j f(h_i)/C,CD_0^j f(h_i)]$、$1\le j\le n$ 的全部盒子。各轴上的这些区间两两不交，取 $n>D$ 即与计数界矛盾。}
+\end{proof}
+
+\begin{remark}
+\bi{For predictions $G(h,v)$ depending on one field at a time, E also follows from existing transversal results. If any $m+1$ distinct sufficiently small positive fields could be fitted, the sets $\{v:G(h,v)\sim_C f(h)\}$ would have the $(m+1,m+1)$ property. For $m\ge1$ their dual shatter function is $O(n^m)$ by \cite{VC}. Matou\v{s}ek's theorem \cite[Theorem 4]{Mat} then gives a uniformly bounded number of points meeting every member of any finite subfamily. Compactness gives finitely many such parameters in an elementary extension for all sufficiently small positive real fields. For each parameter the relation $G(h,v)\sim_C y$ on real $(h,y)$ is definable by Marker--Steinhorn. Definable choice of a positive $y$ where possible gives finitely many functions, at least one within factor $C^2$ at each sufficiently small $h>0$. This contradicts the first paragraph of the proof. See \cite[Theorem 3.5 and Corollary 3.14]{AG} for the relation between transversals and definable types. The family indexed by the graph of $f$ need not itself be definable. The proof above also allows joint dependence on all sampled fields.}
+{若 $G(h,v)$ 每次只读一个场值，E 还可由已有的刺穿定理推出。若任意 $m+1$ 个互异且充分小的正场都能拟合，则集合 $\{v:G(h,v)\sim_C f(h)\}$ 满足 $(m+1,m+1)$ 性质。当 $m\ge1$ 时，由 \cite{VC}，其对偶打散函数为 $O(n^m)$。由 Matou\v{s}ek 定理 \cite[定理 4]{Mat}，对每个有限子族都能用数目一致有界的点与其全部成员相交。由紧致性，在初等扩张中有有限个这样的参数适用于全部充分小的实正场。对每个参数，由 Marker--Steinhorn 定理，实数 $(h,y)$ 上的关系 $G(h,v)\sim_C y$ 可定义。在存在正 $y$ 时作可定义选择，得到有限个函数，在每个充分小的 $h>0$ 处至少有一个与 $f$ 相差不超过 $C^2$ 倍。这与证明首段矛盾。刺穿定理与可定义型的关系见 \cite[定理 3.5 与推论 3.14]{AG}。以 $f$ 的图像为指标的集合族本身未必可定义。上面的证明还容许预测值联合依赖全部取样场值。}
+\end{remark}

@@ -1,0 +1,42 @@
+\section{\bi{Observing selected rows}{选取若干观测行}}
+\bi{Take the $k$ by $2L+\delta$ rectangular grid with free boundary, $k\ge2$, $\delta=0$ or $1$. Horizontal and vertical couplings are $K,H>0$ respectively. The Gibbs weight is the exponential of the sum of nearest-neighbour spin products multiplied by the corresponding couplings, with no external field. For nonempty $\JJ\subseteq\{1,\ldots,k\}$ take $E=\JJ\times\{1,\ldots,L\}$. Write $\theta(j,n)=(j,2L+\delta+1-n)$ and}
+{取 $k\times(2L+\delta)$ 的自由边界矩形格，$k\ge2$，$\delta=0$ 或 $1$。水平和竖直耦合分别为 $K,H>0$，权重为各近邻自旋乘积乘相应耦合后求和的指数，外场为零。给定非空 $\JJ\subseteq\{1,\ldots,k\}$，取 $E=\JJ\times\{1,\ldots,L\}$。记 $\theta(j,n)=(j,2L+\delta+1-n)$，令}
+\[
+ M_{\JJ,L}=\big(\langle\sigma_x\sigma_{\theta y}\rangle\big)_{x,y\in E}.
+\]
+\bi{How much of the $2^{k-1}$-dimensional odd subspace of functions of one column does this measurement see? The answer for a single row need not increase with depth. Put}
+{这个测量能看到单列构型函数的 $2^{k-1}$ 维奇子空间中的多少维？单行答案未必随深度增加。置}
+\[
+ m=\lfloor k/2\rfloor,\qquad p=k-m,\qquad r_j=2\min(j-1,k-j)+1 .
+\]
+\bi{For odd $r\le k$ define a set of integer pairs}
+{对不超过 $k$ 的奇数 $r$ 定义整数对集合}
+\[
+ \mathcal A_r=\left\{(a,b):
+ \begin{array}{l}
+ 0\le a\le p,\quad 0\le b\le m,\quad a+b\le r,\quad a+b\ \bi{\text{odd}}{\text{为奇数}},\\
+ r+a-b\le2p,\quad r-a+b\le2m
+ \end{array}\right\}.
+\]
+\begin{theorem}\label{th:main}
+\bi{For all lengths and couplings,}
+{对任意长度和耦合，}
+\[
+ \rank M_{\JJ,L}\le D(\JJ):=
+ \sum_{(a,b)\in\bigcup_{j\in\JJ}\mathcal A_{r_j}}\binom pa\binom mb .
+\]
+\bi{Equality holds if $L\ge\max_{j\in\JJ}\binom{2k}{r_j}$ and the separation condition \eqref{eq:nr} below holds. For each fixed $k$ the condition fails at most finitely often on each of the following curves, separately,}
+{当 $L\ge\max_{j\in\JJ}\binom{2k}{r_j}$ 且下文的分离条件 \eqref{eq:nr} 成立时取等。对每个固定的 $k$，在下列每一条曲线上，该条件各自至多有有限个例外，}
+\[
+ H=\rho K\quad(\rho>0\ \bi{\text{fixed}}{\text{固定}}),\qquad
+ \sinh(2K)\sinh(2H)=1.
+\]
+\bi{At the isotropic critical point $\tanh K=\tanh H=\sqrt2-1$ it holds for $2\le k\le18$. At every coupling the same sufficient length guarantees stabilization, even in the presence of resonances.}
+{在各向同性临界点 $\tanh K=\tanh H=\sqrt2-1$，当 $2\le k\le18$ 时该条件成立。在任意耦合下，即使存在共振，同一充分长度也能保证秩稳定。}
+\end{theorem}
+
+\bi{For example at width five, the first three single rows see $5,15,10$ dimensions, respectively. For $k=2m+1$ the centre row has $D=\binom{2m+1}m$ and for $k=2m$ each middle row has $D=2\binom{2m}{m-1}$, by summing at fixed $a-b$. The first $j\le\lceil k/2\rceil$ rows together have $D=\sum_{\ell\le 2j-1,\ \ell\ {\rm odd}}\binom k\ell$, since each pair can use $r=a+b$. Adding their mirror images across the horizontal axis does not enlarge this eventual space under the theorem's hypotheses. The sufficient length can be very large.}
+{例如宽度为五时，前三个单行分别看到 $5,15,10$ 维。按 $a-b$ 分组求和，得 $k=2m+1$ 时中心行的 $D=\binom{2m+1}m$，$k=2m$ 时两条中行各有 $D=2\binom{2m}{m-1}$。联合前 $j\le\lceil k/2\rceil$ 行时，因每对可取 $r=a+b$，有 $D=\sum_{\ell\le 2j-1,\ \ell\ {\rm odd}}\binom k\ell$。在定理的取等条件下，加入关于水平轴的镜像行也不扩大最终空间。给出的充分长度可能很大。}
+
+\bi{We use Kaufman's spinor method \cite{Kaufman}. For free rectangles Hucht \cite[\S\S V--VII]{Hucht} obtains reciprocal spectral pairs, a tridiagonal characteristic polynomial and Vandermonde and Cauchy determinants for the partition function. See also \cite{Hucht3}. Spin form factors have been computed for cylinders and chains with periodic or antiperiodic boundaries \cite{Bug,Ior}. Related reflection charges for number-conserving hopping chains occur in \cite{Dutta}. In the open quantum chain, Murugan, Pandit and van Zyl \cite[(2.4)--(2.5), Sec.~4.2 and App.~A]{MPV} use the fixed Majorana degree to bound a Krylov space of operators. The dimension $\binom{2k}{r_j}$ here serves as an upper bound on the length needed for stabilization. Our rank problem retains the free end vector and asks which directions a specified set of rows spans after finitely many translations. The long-strip limit taken here increases the number of observed columns along with the length. Section~\ref{sec:ground} distinguishes keeping a fixed observation window inside an infinite strip.}
+{采用 Kaufman 的旋量方法 \cite{Kaufman}。对自由矩形，Hucht \cite[第 V--VII 节]{Hucht} 在配分函数问题中已得到互逆谱对、三对角特征多项式以及 Vandermonde 和 Cauchy 行列式，另见 \cite{Hucht3}。圆柱和周期或反周期链上的自旋形状因子已有计算 \cite{Bug,Ior}。守粒子数的跳跃链中也有相关的反射守恒量 \cite{Dutta}。对开边界量子链，Murugan、Pandit 和 van Zyl \cite[式 (2.4)--(2.5)、第 4.2 节和附录 A]{MPV} 用固定的 Majorana 次数控制算子 Krylov 空间的维数。这里的维数 $\binom{2k}{r_j}$ 给出达到稳定所需长度的上界。本文保留自由端向量，考察指定各行平移有限次后张成哪些方向。这里随条带变长，观测列数也一同增加。第~\ref{sec:ground} 节另述无限条带内固定观测窗的情形。}

@@ -1,0 +1,47 @@
+\section{\bi{Reaching every allowed direction}{取得所有允许方向}}
+\begin{lemma}\label{le:minor}
+\bi{In the $u_i$ basis any $m$ coordinates restrict to a basis of $W^*$. In the $2k$ eigenmodes of $T$ every order-$r_j$ exterior coefficient of $O_j$ is nonzero for $j\le\lceil k/2\rceil$.}
+{在 $u_i$ 基下，任意 $m$ 个坐标限制到 $W$ 后构成 $W^*$ 的基。在 $T$ 的 $2k$ 个本征模式中，$j\le\lceil k/2\rceil$ 时 $O_j$ 的每个 $r_j$ 次外积系数均非零。}
+\end{lemma}
+\begin{proof}
+\bi{The vectors $(u_i,-Ju_i)$ and $(u_i,Ju_i)$ have eigenvalues $z_i$ and $z_i^{-1}$. In $T_0^{-1}T$ the first row equals the first row of $T_0$. Applying that identity to the former vector gives}
+{向量 $(u_i,-Ju_i)$ 与 $(u_i,Ju_i)$ 的特征值分别为 $z_i$、$z_i^{-1}$。$T_0^{-1}T$ 的首行等于 $T_0$ 的首行，将此式作用于前一向量得}
+\[
+ \eta=c/s,\qquad y_i=-u_i(k)/u_i(1)=\eta\,\frac{z_i-1}{z_i+1},
+ \qquad\lambda_i=\frac{\eta^2+y_i^2}{\eta^2-y_i^2}.
+\]
+\bi{In particular $0<|y_i|<\eta$, $z_i\ne1$ and the absolute values are distinct. For $i\ne l$ the endpoint terms of $CJ-JC$ give}
+{因此 $0<|y_i|<\eta$，$z_i\ne1$，且各绝对值互异。对 $i\ne l$，由 $CJ-JC$ 的端点项得到}
+\[
+ (\lambda_i-\lambda_l)u_i^\top Ju_l
+  =(\ell-\ell')u_i(1)u_l(1)(y_l-y_i).
+\]
+\bi{On disjoint row and column sets, the matrix of $J$ is therefore a Cauchy matrix $1/(y_i+y_l)$ times invertible diagonal factors. All square minors there are nonzero. For any $m$ rows take $m$ disjoint columns in $(I-J)/2$ to prove the first assertion.}
+{所以在标号不交的行列集上，$J$ 的矩阵为 Cauchy 矩阵 $1/(y_i+y_l)$ 两侧乘可逆对角因子。此处任意方形子式均非零。给定 $m$ 行，在 $(I-J)/2$ 中取与之不交的 $m$ 列，即证第一项。}
+
+\bi{For the second assertion use both signed nodes $y_i,-y_i$. The tridiagonal recurrences for $C$ and $JCJ$ give polynomials $P_d,Q_d$ of degree $d$ and common leading coefficient $(-1/\xi)^d$, expressing entry $d+1$ relative to the first entry. Projecting the factors of $O_j$ on any $r_j$ modes and removing nonzero column factors gives the rows}
+{第二项用到两种带符号节点 $y_i,-y_i$。由 $C$ 和 $JCJ$ 的三对角递推，将第 $d+1$ 个分量相对首分量的比值表示为 $d$ 次多项式 $P_d,Q_d$，首项系数均为 $(-1/\xi)^d$。把 $O_j$ 的因子投影到任意 $r_j$ 个模式，除去非零列因子后，各行为}
+\[
+ P_d(\lambda),\quad y Q_d(\lambda)\quad(0\le d\le j-2),\qquad
+ cP_{j-1}(\lambda)-s y Q_{j-1}(\lambda).
+\]
+\bi{Multiply by $(\eta^2-y^2)^{j-1}$. For $j>1$ the paired rows span $(\eta^2-y^2)$ times all polynomials of degree at most $2j-3$, by separating even and odd powers. The last vanishes at $\eta$ but not at $-\eta$ and has degree at most $2j-1$. The full space is therefore $(\eta-y)$ times the polynomials of degree at most $2j-2$, also directly true for $j=1$. Evaluation is invertible by Vandermonde. The determinant gives the exterior coefficient since the original factors pairwise anticommute.}
+{乘以 $(\eta^2-y^2)^{j-1}$。当 $j>1$，按奇偶幂分开，成对各行张成 $(\eta^2-y^2)$ 乘所有次数至多 $2j-3$ 的多项式。末行在 $\eta$ 处消失，在 $-\eta$ 处非零，次数至多 $2j-1$。整个空间因此为 $(\eta-y)$ 乘次数至多 $2j-2$ 的多项式，$j=1$ 也直接成立。由 Vandermonde 行列式，取值映射可逆。原始因子两两反对易，故所求外积系数正由这个行列式给出。}
+\end{proof}
+
+\bi{The separation condition is}
+{所用分离条件为}
+\begin{equation}\label{eq:nr}
+ \sum_{i=1}^k d_i\gamma_i\ne0
+ \quad\left(d\in\{-2,-1,0,1,2\}^k\setminus\{0\}\right).
+\end{equation}
+\bi{An exterior monomial selecting $r=r_j$ distinct modes propagates with one geometric factor per column. Selecting both modes of a pair gives factor one for that pair. Group equal factors before applying the operator to $\vac$. Consecutive powers of these distinct positive numbers have full Vandermonde rank, so the span stabilizes after at most $\binom{2k}r$ columns, without \eqref{eq:nr}.}
+{选取 $r=r_j$ 个不同模式的外积项逐列乘同一几何因子。若选中一对中的两个模式，这一对的因子为一。在算子作用到 $\vac$ 前将相同因子的项合并。不同正数的连续幂具有满 Vandermonde 秩，所以至多 $\binom{2k}r$ 列后张成空间即稳定，此处不需要 \eqref{eq:nr}。}
+
+\bi{Now impose \eqref{eq:nr}. Fix allowed $u_+,u_-$ and disjoint index sets $I,H'$ of those sizes. The term $d_I^\dagger d_{H'}$ in the mode basis has no contraction and is nonzero by Lemma~\ref{le:minor}. Its geometric factor has $r$ nonzero signed exponents, so it cannot coincide with that of a paired term. Condition \eqref{eq:nr} excludes all remaining coincidences. Thus its vector on $\vac$ belongs to the observed span. For fixed $I$ the remaining coordinates number at least $m$ and span $W^*$. Varying $H'$ gives all contractions in $\bigwedge^{m-u_-}W$. Varying $I$ then gives}
+{现在假设 \eqref{eq:nr}。固定允许的 $u_+,u_-$ 和相应大小、互不相交的模式集 $I,H'$。模式基中的 $d_I^\dagger d_{H'}$ 没有内部收缩，且由引理~\ref{le:minor} 系数非零。其几何因子有 $r$ 个非零带符号指数，指数向量不可能与含配对项相同。条件 \eqref{eq:nr} 排除了其余数值重合。因此该项作用于 $\vac$ 的向量属于观测空间。固定 $I$ 后，其余坐标至少有 $m$ 个，限制后张成 $W^*$。改变 $H'$ 得到 $\bigwedge^{m-u_-}W$ 内所有收缩，再改变 $I$ 得到}
+\[
+ \left(\bigwedge^{u_+}\R^k\right)\wedge\left(\bigwedge^{m-u_-}W\right).
+\]
+\bi{At $a-b=u_+-u_-$ this contains precisely the sectors with $a\le u_+$, $b\le u_-$. Equivalently $a+b\le r$. All permitted sectors are obtained, and the row reflection in Section~\ref{sec:mode} transfers the result to the bottom half.}
+{在 $a-b=u_+-u_-$ 下，这恰好包含 $a\le u_+$、$b\le u_-$ 的扇区，等价于 $a+b\le r$。故所有允许扇区均可取得，再由第~\ref{sec:mode} 节的行反射传到下半部。}

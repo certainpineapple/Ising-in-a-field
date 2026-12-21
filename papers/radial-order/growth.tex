@@ -1,0 +1,90 @@
+\section{\bi{Passing to the infinite graph}{传递到无限图}}\label{sec:growth}
+\subsection{\bi{Two density estimates}{两种密度估计}}
+\bi{First suppose $S<\infty$. On a finite $C_r$ use only skeleton bonds of intensity $b$, with $u=0$ and $t$ at the end of layer $r$. The first bound in \eqref{eq:budget} gives $C(1+S)/b$ as an upper bound. A fixed sufficiently large $b$ gives a connection probability of at least $1-e^{-3b/4}$ for every pair, by \eqref{eq:hst} and connectivity. Given any root and finite box, choose a frame containing that root and a vertex outside the box. Exhaustion by boxes gives uniform percolation.}
+{先设 $S<\infty$。在有限 $C_r$ 上只用强度为 $b$ 的骨架边，取 $u=0$、$t$ 为第 $r$ 层末步。式 \eqref{eq:budget} 的第一界给出上界 $C(1+S)/b$。取固定且足够大的 $b$，由式 \eqref{eq:hst} 和连通性，每对点连通概率至少为 $1-e^{-3b/4}$。对任意根和有限方盒，选一个含根且含盒外点的外框。令方盒耗尽全图即得一致渗流。}
+
+\bi{For $S=\infty$, $A>0$ use successive rounds \eqref{eq:round} with endpoints $s_0<s_1<\cdots$. Write $u=s_j$, $t=s_{j+1}$ in round $j$. Following \cite[Supplement V]{Wang}, we use a fixed density to retain adjacent connections and a higher density to control cumulative losses. Set}
+{若 $S=\infty$、$A>0$，按式 \eqref{eq:round} 连续选取各轮端点 $s_0<s_1<\cdots$。第 $j$ 轮记 $u=s_j$、$t=s_{j+1}$。沿用文献 \cite[补充材料 V]{Wang} 的方法，用固定密度保留相邻连接，以更高密度控制累计损失。置}
+\[
+ \rho=2^{-11},\quad \delta_j=\rho/(j+1)^2,\quad
+ \theta_j=1-8\sum_{i<j}\delta_i>0.99,\qquad X_j=\Lambda Z_{s_j}.
+\]
+\bi{For every $s_j$-cell and every adjacent pair of them, let $F_j(\theta)$ be the event that no component occupies at least the fraction $\theta$ of its original vertices. Use only internal edges allocated by step $s_j$. We will inductively prove}
+{对每个 $s_j$ 步单元以及每对相邻此类单元的并，记 $F_j(\theta)$ 为没有簇占据其中至少 $\theta$ 比例原始点的事件。只使用截至 $s_j$ 步已分配的内部边。将归纳证明}
+\begin{equation}\label{eq:density}
+ \Prb(F_j(0.95))\le e^{-X_j},\qquad
+ \Prb(F_j(\theta_j))\le e^{-X_j/(j+1)^2}.
+\end{equation}
+
+\subsection{\bi{Independent comparison inside a round}{单轮内的独立比较}}
+\bi{In a test region $\Omega$ at step $t$, call its $u$-cells seeds. A seed is good if it and its union with each neighboring seed pass the first test in \eqref{eq:density}. The bad probability is at most $(1+\Delta)e^{-X_j}$, and the dependence graph has maximum degree at most $(1+\Delta)^2$ since only edges within the seed and its neighbors are used. By Lemma~\ref{le:dom} we can retain an independent subset of good seeds, with absence probabilities at most $e^{-c_0 X_j}$ for absolute $c_0>0$ and large $X_j$. The subset may depend on old edges.}
+{在第 $t$ 步测试区域 $\Omega$ 内，称各 $u$ 步单元为种子。若种子本身及其与每个相邻种子的并都通过式 \eqref{eq:density} 的第一种检验，就称它为好种子。其坏率至多为 $(1+\Delta)e^{-X_j}$，且只使用种子及邻居范围内的边，故依赖图最大度至多为 $(1+\Delta)^2$。由引理 \ref{le:dom}，当 $X_j$ 足够大，可耦合出好种子的一个独立子集，缺失率至多为 $e^{-c_0 X_j}$，其中 $c_0>0$ 为绝对常数。子集允许依赖旧边。}
+
+\bi{The largest component of a retained seed is its core. Adjacent retained cores are connected inside their union, since each seed has at least a fifth of the total volume and the large component on the union misses at most $5\%$. Assign an independent candidate bond of intensity $2b$, $b=c_2X_j$ with $2\Delta c_2<c_0/8$, to every adjacency. This only thins existing connectivity when both seeds are present.}
+{称保留种子中的最大簇为核心。相邻保留种子的核心已在两种子的并内连通，因为每个种子至少占总体积的五分之一，并内的大簇只遗漏至多 $5\%$。为每对相邻种子配一条强度 $2b$ 的独立候选边，取 $b=c_2X_j$，其中 $2\Delta c_2<c_0/8$。两端都存在时，这只稀释已有的连接。}
+
+\bi{For each $u<i\le t$ assign independent trials of intensity $16\lambda a_i/n_i^2$ to original pairs in the same or adjacent $i$-cells. For distinct retained seeds in this position, each core has at least $0.95 n_u/2$ vertices. Thus the intensity between their cores is at least $2\lambda a_i(n_u/n_i)^2$. Given the old information and retained seeds, thin the trial between the cores to this fixed intensity using independent uniforms. If a seed is missing, use a fresh trial of that intensity, to be deleted later. Different seed pairs and steps use disjoint trials. The conditional law of the entire candidate array is a fixed product law. Hence the candidates are independent of the retained subset.}
+{每个 $u<i\le t$ 对同一或相邻 $i$ 步单元中的原始点对赋予强度 $16\lambda a_i/n_i^2$ 的独立试验。满足该位置条件的两个不同保留种子，各核心至少有 $0.95 n_u/2$ 个点，故核心间强度至少为 $2\lambda a_i(n_u/n_i)^2$。给定旧信息及保留种子，用独立均匀变量将核心间试验稀释到此固定强度。若某端缺失，另配同强度的独立试验，稍后再删除。不同种子对和不同步用互不相交的试验。整个候选边阵列的条件分布是固定的乘积测度，因而与保留子集独立。}
+
+\bi{At step $i$ each seed faces at most $C n_i/n_u$ others. Thus the new incident candidate intensity, excluding adjacency trials, is at most}
+{第 $i$ 步每个种子涉及至多 $C n_i/n_u$ 个其他种子。除相邻试验外，各步新增候选边的总关联强度至多为}
+\[
+ C\lambda\sum_{i>u}a_i n_u/n_i\le C\lambda K'.
+\]
+\bi{Start late enough to put this below $c_0 X_j/8$. Together with adjacency trials, Lemma~\ref{le:thin} applies with $Y=c_0X_j$. After deletion we dominate the network of \eqref{eq:budget} with intensities $b$ and $\lambda a_i(n_u/n_i)^2$. Every open component of this comparison network with at least two vertices has all its seeds retained and their cores genuinely connected in $\Omega$.}
+{把起步放到足够晚，使此量低于 $c_0 X_j/8$。加上相邻试验后，取 $Y=c_0X_j$ 可用引理 \ref{le:thin}。删除后支配式 \eqref{eq:budget} 中强度为 $b$ 和 $\lambda a_i(n_u/n_i)^2$ 的网络。比较图中每个至少有两个点的开簇所含种子都已保留，且其核心在 $\Omega$ 内真实连通。}
+
+
+\subsection{\bi{Choice of constants and induction}{常数选择与归纳}}
+\bi{After $H,c_0,c_2$ fix $\Lambda$ large so that \eqref{eq:budget} implies \eqref{eq:hst} with $b=c_2 X_j$. Next fix $\lambda$ by $L=c_1\lambda a_* Z_t=C_3 X_{j+1}$ with $C_3\ge128/\rho$. Only now increase $s_0$. With $d=t-u$ and $N=|\Gamma_u(\Omega)|$,}
+{选完 $H,c_0,c_2$ 后，取足够大的 $\Lambda$，使 $b=c_2 X_j$ 时式 \eqref{eq:budget} 保证式 \eqref{eq:hst}。再按 $L=c_1\lambda a_* Z_t=C_3 X_{j+1}$ 固定 $\lambda$，其中 $C_3\ge128/\rho$。最后增大 $s_0$。记 $d=t-u$、$N=|\Gamma_u(\Omega)|$，则}
+\begin{align*}
+ d&\ge(H-1)Z_u,\qquad X_{j+1}\ge H X_j,\\
+ \frac{NX_j}{X_{j+1}}&\ge c\frac{n_t\tau_u D_u}{n_u\tau_t D_t}
+ \ge c_H 2^{d/2}.
+\end{align*}
+\bi{Indeed each increment of $D$ is at most $1/\tau_u$, and the last bound follows from \eqref{eq:growth} and \eqref{eq:round}. For $\delta=\rho$ or $\delta_j$, the integer in Lemma~\ref{le:terminal} satisfies $k\le1+C\delta X_{j+1}/X_j$. The displayed growth dominates every fixed power of $j+1$, so by increasing $s_0$ we can satisfy the lemma's two size conditions for all $j$, as well as}
+{因为 $D$ 每步增量至多为 $1/\tau_u$，最后一界则来自式 \eqref{eq:growth} 和 \eqref{eq:round}。取 $\delta=\rho$ 或 $\delta_j$，引理 \ref{le:terminal} 的整数满足 $k\le1+C\delta X_{j+1}/X_j$。上述增长快于 $j+1$ 的任意固定次幂，故增大 $s_0$ 可对全部 $j$ 同时满足该引理的两个大小条件和}
+\[
+ \frac{X_j}{(j+1)^2}\ge2\log(e/\delta_j),\qquad
+ \frac{\delta_j N X_j}{2(j+1)^2}\ge4X_{j+1}.
+\]
+
+\bi{By Lemma~\ref{le:terminal}, the comparison network has a component of size at least $(1-\delta)N$ except with probability at most $e^{-\delta L/32}$. The second tests in \eqref{eq:density} inside individual seeds are independent since they use internal edges. The number $Y$ of failures satisfies}
+{由引理 \ref{le:terminal}，比较图中至少有一个大小达到 $(1-\delta)N$ 的簇，例外概率至多为 $e^{-\delta L/32}$。各单个种子的式 \eqref{eq:density} 第二种检验只用内部边，故彼此独立。失败数 $Y$ 满足}
+\[
+ \Prb(Y>\delta N)\le
+ \exp\{-\delta N[X_j/(j+1)^2-\log(e/\delta)]\}\le e^{-4X_{j+1}}.
+\]
+\bi{This is the binomial tail bound. No independence from the comparison network is needed. On joint success, at least $(1-2\delta)N$ seeds have connected cores of density at least $\theta_j$, since both tests select the same unique largest component. The volume ratio is at most four, so the new density is at least $\theta_j(1-8\delta)$. For $\delta=\rho$ this exceeds $0.95$ with failure probability at most $2e^{-4X_{j+1}}\le e^{-X_{j+1}}$. For $\delta=\delta_j$ it is at least $\theta_{j+1}$ with failure probability at most $2e^{-4X_{j+1}/(j+1)^2}\le e^{-X_{j+1}/(j+2)^2}$. This closes \eqref{eq:density}.}
+{这里使用二项尾界，无需 $Y$ 与比较图独立。两项同时成功时，至少 $(1-2\delta)N$ 个种子的核心连通且自身密度达到 $\theta_j$，因为两种检验都选取同一唯一最大簇。种子体积比至多为四，故新簇密度至少为 $\theta_j(1-8\delta)$。取 $\delta=\rho$，密度超过 $0.95$，失败率至多为 $2e^{-4X_{j+1}}\le e^{-X_{j+1}}$。取 $\delta=\delta_j$，密度至少为 $\theta_{j+1}$，失败率至多为 $2e^{-4X_{j+1}/(j+1)^2}\le e^{-X_{j+1}/(j+2)^2}$。由此完成式 \eqref{eq:density} 的递推。}
+
+\bi{For the base case provide independent skeleton bonds of intensity $B$ throughout the graph. Every initial test region has at most $4n_{s_0}$ vertices. Require a spanning tree to be open, with failure probability at most $4n_{s_0}e^{-B}\le e^{-X_0}$ on choosing a finite $B$. Together the trials require at most}
+{为起步在全图另配强度 $B$ 的独立骨架边。每个初始测试区域至多有 $4n_{s_0}$ 个点。取有限 $B$ 使要求一棵生成树全开的失败率至多为 $4n_{s_0}e^{-B}\le e^{-X_0}$。全部试验所需的逐点对强度至多为}
+\begin{equation}\label{eq:alloc}
+ \ell_{xy}= B\ind_{\{\text{\bi{skeleton edge}{骨架边}}\}}+
+        16\lambda\widehat f(d(x,y)).
+\end{equation}
+
+
+\subsection{\bi{A specified root and missing short bonds}{指定根与缺失短键}}
+\bi{Fix a vertex $v$ and let $T_j$ be its $s_j$-cell. Use the comparison graph on $T_{j+1}$. By \eqref{eq:hst} each other seed fails to connect to the seed $T_j$ with probability at most $e^{-3c_2 X_j/4}$ since every cut crosses an adjacency. By expectation and Markov's inequality the chance of reaching fewer than $0.9N$ seeds is at most $10e^{-3c_2 X_j/4}$. On success the core of $T_j$ belongs to a connected union of cores occupying at least $0.95(1-4\cdot0.1)>1/2$ of the parent. Thus whenever the parent passes its first density test, this core is in its largest component. This implication gives a bound on an event of actual bonds, so different rounds need no common auxiliary coupling.}
+{固定顶点 $v$，以 $T_j$ 表示含它的 $s_j$ 步单元。在 $T_{j+1}$ 上用比较图。因每个割都穿过相邻边，由式 \eqref{eq:hst}，其他每个种子与指定种子 $T_j$ 断开的概率至多为 $e^{-3c_2 X_j/4}$。取期望并用 Markov 不等式，未能接到 $0.9N$ 个种子的概率至多为 $10e^{-3c_2 X_j/4}$。成功时，$T_j$ 的核心所在连通部分覆盖母块至少 $0.95(1-4\cdot0.1)>1/2$ 的体积。母块若通过第一种密度检验，该核心就必并入母块最大簇。这个推论约束的是真实边事件，各轮无需共用辅助耦合。}
+
+\bi{Require the initial tree in $T_0$ to be open and take a union bound over the successive connections. Since the reached components have unbounded size,}
+{要求 $T_0$ 中起步树全开，再对各轮连接的失败事件作并集界。因接入的各簇大小无界，有}
+\[
+ \inf_v\Prb(v\conn\infty)\ge1-e^{-X_0}
+ -\sum_{j\ge0}\left(10e^{-3c_2 X_j/4}+e^{-X_{j+1}}\right)>0
+\]
+\bi{for large enough $s_0$.}
+{只需取足够大的 $s_0$。}
+
+\bi{Finally implement the required bonds by intensities $\beta J$. For $S<\infty$ and positive skeleton couplings this is immediate. In all remaining sufficiency cases $f$ has infinite support, hence is strictly positive everywhere. Choose $R\ge1$ beyond the corrections in \eqref{eq:coupling}. For $d>R$ we have $J\ge\widehat f(d)$ and a fixed multiple of $J$ covers the direct long trials in \eqref{eq:alloc}. For every required pair at $d\le R$, choose an intermediate vertex $z$ with both distances greater than $R$ and bounded by a fixed $R'$. Indeed take the $n$-frame of the first endpoint with $V_n>2(2R+1)^2$ and choose $z$ outside both boxes, using $R'=L_n+R$.}
+{最后用强度 $\beta J$ 实现所需的边。当 $S<\infty$ 且骨架耦合为正时这直接成立。其余需要证明充分性的情形中，$f$ 有无穷支撑，故处处为正。取 $R\ge1$ 超过式 \eqref{eq:coupling} 中修正的范围。对 $d>R$ 有 $J\ge\widehat f(d)$，用固定倍数的 $J$ 即可覆盖式 \eqref{eq:alloc} 的直接长边试验。对每个所需的 $d\le R$ 的点对，取中间点 $z$，使两段距离均大于 $R$ 且不超过固定上界 $R'$。具体取第一端点所在的 $n$ 级框，令 $V_n>2(2R+1)^2$，避开两个方盒即可，可取 $R'=L_n+R$。}
+
+\bi{Every physical edge is used by at most $2(2R+1)^2$ such paths, since one endpoint must be an original short-pair endpoint. Split off independent bond trials of intensity $B'$ for every use. The minimum of $J$ over $R<d\le R'$ is positive. Hence for fixed $B'$ a finite increase in $\beta$ suffices uniformly. The paths succeed independently with probability $(1-e^{-B'})^2$, which for large finite $B'$ dominates the required short-bond probabilities, all uniformly below one. This implements the independent comparison even with all short bonds deleted.}
+{每条实体边至多被 $2(2R+1)^2$ 条此类路径使用，因为其一端必为原短点对的一端。每次使用分出强度 $B'$ 的独立试验。因 $R<d\le R'$ 上 $J$ 的最小值为正，对固定 $B'$ 只需一致增大有限逆温。各路径独立地以概率 $(1-e^{-B'})^2$ 成功。所需短边开率一致小于一，故足够大的有限 $B'$ 即可支配这些开率。这样即使短键全删，仍能实现独立边比较。}
+
+\bi{We have proved sufficiency in Theorem~\ref{th:order}. Necessity follows from \eqref{eq:zero} and \eqref{eq:amp}. For $S=\infty$ and $A>0$, \eqref{eq:amp} and $M\le1$ give $\bc>0$. Sufficiency gives $\bc<\infty$, and right continuity gives the stated jump.}
+{定理 \ref{th:order} 的充分性得证。必要性由式 \eqref{eq:zero} 和 \eqref{eq:amp} 给出。当 $S=\infty$ 且 $A>0$，由式 \eqref{eq:amp} 和 $M\le1$ 得 $\bc>0$。充分性给出 $\bc<\infty$，由右连续性即得所述跳跃。}

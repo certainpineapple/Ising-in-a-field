@@ -1,0 +1,95 @@
+\section{\bi{An endpoint at growth exponent one}{增长指数为一的端点}}
+\bi{Here each graph is fixed before varying $K$. Take a single row with}
+{本节先固定图，再改变 $K$。取单排外框，令}
+\begin{equation}\label{eq:family}
+ b_i=\max\{8,\lceil\exp(\gamma 2^i/i^\alpha)\rceil\},\qquad
+ \gamma>0,\quad 0\le\alpha\le2.
+\end{equation}
+\bi{Rounding changes each $\log b_i$ by at most $\log8$, so}
+{取整使每项 $\log b_i$ 的改变量至多为 $\log8$，从而}
+\[
+ S_n=2\gamma\sum_{i=1}^n i^{-\alpha}+O(1),\qquad
+ \log V_r\asymp_\gamma\log L_r\asymp_\gamma 2^r/r^\alpha .
+\]
+\bi{For the last estimate split the sum at $r/2$ and bound the later part geometrically. The constants are uniform for the displayed range of $\alpha$. By Theorem~\ref{th:one} and integral comparison, for $\alpha=1+\varepsilon$ as $\varepsilon\downarrow0$,}
+{末式可在 $r/2$ 处分开求和，后半按几何级数估计。常数对所示 $\alpha$ 范围一致。由定理 \ref{th:one} 与积分比较，当 $\alpha=1+\varepsilon$ 且 $\varepsilon\downarrow0$ 时，}
+\begin{equation}\label{eq:edge}
+ K_\infty^\diamond=\gamma/\varepsilon+O_\gamma(1),\qquad
+ k_BT_c^\diamond/J=\varepsilon/\gamma+O_\gamma(\varepsilon^2).
+\end{equation}
+\bi{For $\alpha\le1$ every positive temperature has exponential decay.}
+{当 $\alpha\le1$ 时，每个正温度均有指数衰减。}
+
+\bi{For every $\delta>0$ the averages of $(\log b_i)^\delta$ diverge, violating hypothesis (H1) of \cite{B08}. For $\alpha\le1$ the response studied below concerns $K\to\infty$. The estimates of \cite{B08} concern a critical point at positive temperature.}
+{对每个 $\delta>0$，$(\log b_i)^\delta$ 的平均值均趋于无穷，因此不满足文献 \cite{B08} 的条件 (H1)。下面在 $\alpha\le1$ 时研究 $K\to\infty$ 的响应。文献 \cite{B08} 的估计针对正温临界点。}
+
+
+\subsection{\bi{Volume and cuts}{体积与割边}}
+\bi{For $L_r\le R<L_{r+1}$ a coordinate box of radius $R$ meets at most nine aligned blocks of level $r+1$ and at most $C(1+R/L_r)$ retained children per such block, since they lie on its perimeter. A graph ball has between $R+1$ and $CR4^r$ vertices for integer $R$. Thus $\log |B(v,R)|/\log R\to1$ uniformly in $v$. Define}
+{当 $L_r\le R<L_{r+1}$ 时，坐标半径 $R$ 的方盒至多碰到九个对齐的第 $r+1$ 层块，每块至多碰到 $C(1+R/L_r)$ 个保留子块，因为这些子块位于外圈。对整数 $R$，图球点数介于 $R+1$ 与 $CR4^r$ 之间。故 $\log |B(v,R)|/\log R\to1$ 对 $v$ 一致。定义}
+\[
+ \Phi(n)=\min_{n\le |A|<\infty}|\partial_E A|,\qquad
+ f_\alpha(n)=\log(en)[1+\log\log(en)]^\alpha ,
+\]
+\bi{where $\partial_E A$ consists of the edges leaving $A$. Then}
+{其中 $\partial_E A$ 为离开 $A$ 的边集。则}
+\begin{equation}\label{eq:iso}
+ \Phi(n)\asymp_\gamma f_\alpha(n).
+\end{equation}
+\bi{Indeed, colour $A$ minus in a sufficiently large block. With $k=|\partial_E A|$, each component is surrounded by a circuit as above, and there are at most $k$ components. Thus $|A|\le k(D_k+2)^2$. For $2^{r-1}\le k<2^r$ this gives $f_\alpha(|A|)\le C_\gamma 2^r$. Conversely take a noncorner bottom child $C_{r+1}$ in $C_{r+2}$. Along its top row the noncorner $C_r$ blocks face holes above and below. Cut in the second and penultimate blocks immediately to the right of the all-ones digit column used in the preceding section. Each cut costs $2^r$ edges, and the intervening region contains a full $C_r$. Taking $V_{r-1}<n\le V_r$ gives the upper estimate since $f_\alpha(V_{r-1})\asymp_\gamma 2^r$ for $r\ge2$. Small sizes are absorbed in the constants.}
+{在足够大的块中把 $A$ 染成负号。令 $k=|\partial_E A|$。如前所述，每个分量都被回路围住，且分量数至多 $k$。故 $|A|\le k(D_k+2)^2$。当 $2^{r-1}\le k<2^r$ 时，这给出 $f_\alpha(|A|)\le C_\gamma 2^r$。反过来，在 $C_{r+2}$ 底排取一个非角子块 $C_{r+1}$。其顶排的非角 $C_r$ 块上下均临孔。在第二块与倒数第二块内，紧接上节所用各位为一的列右侧各切一刀。每刀切断 $2^r$ 条边，中间区域包含一个完整的 $C_r$。取 $V_{r-1}<n\le V_r$，因 $r\ge2$ 时 $f_\alpha(V_{r-1})\asymp_\gamma 2^r$，得上界。小尺寸并入常数。}
+
+\bi{A consequence uses weighted isoperimetry \cite[Thm.~1.1(ii), Remark 1.2]{HST}. Fix $\gamma=1$ and let $c_*>0$ be a common lower constant in \eqref{eq:iso}. Among infinite connected simple graphs of bounded degree with $\Phi(n)\ge c_* f_{1+\varepsilon}(n)$ at every $n$, the supremum of the uniform magnetization threshold is of order $1/\varepsilon$ as $\varepsilon\downarrow0$. Indeed, give every edge weight $\lambda>625\sum_{j\ge0}1/\Phi(2^j)$, chosen of order $1/\varepsilon$. Independent bonds of density $1-e^{-\lambda}$ then have uniformly positive probability of connection to infinity, since any cut separating a vertex from infinity has weight at least $\lambda$. For $2K\ge\lambda+\log2$, $\tanh K\ge1-e^{-\lambda}$, giving the upper estimate. Equation \eqref{eq:edge} supplies the lower estimate. Fixing the lower constant and requiring it at all scales is part of the assertion.}
+{加权等周定理 \cite[定理 1.1(ii) 与注 1.2]{HST} 给出一个推论。固定 $\gamma=1$，用 $c_*>0$ 表示式 \eqref{eq:iso} 中公共的下界常数。在每个 $n$ 均满足 $\Phi(n)\ge c_* f_{1+\varepsilon}(n)$ 的无限连通有界度简单图中，一致正磁化门槛的上确界在 $\varepsilon\downarrow0$ 时与 $1/\varepsilon$ 同阶。事实上，每条边赋权 $\lambda>625\sum_{j\ge0}1/\Phi(2^j)$，取为 $1/\varepsilon$ 量级即可。此时开率 $1-e^{-\lambda}$ 的独立键渗流从任一点接到无穷远的概率有一致正下界，因为把一点与无穷远隔开的割权至少为 $\lambda$。当 $2K\ge\lambda+\log2$，$\tanh K\ge1-e^{-\lambda}$，得上界。式 \eqref{eq:edge} 提供下界。固定下界常数并要求所有尺度满足约束，是这个断言的一部分。}
+
+\subsection{\bi{Low-temperature susceptibility}{低温磁化率}}
+\bi{A rapid growth of the correlation length was fitted on an anisotropic Sierpi\'nski gasket in \cite[eq.~(13)]{SG}. Here the quantity estimated is the response per retained site on the variable-scale carpet \eqref{eq:family}.}
+{各向异性的 Sierpi\'nski 垫片上已有对关联长度快速增长的拟合 \cite[式 (13)]{SG}。这里估计的是变尺度地毯 \eqref{eq:family} 上每个保留格的平均响应。}
+
+\begin{theorem}\label{th:chi}
+\bi{For \eqref{eq:family} with $0\le\alpha\le1$, the response to the dimensionless field,}
+{对式 \eqref{eq:family} 中 $0\le\alpha\le1$ 的图，无量纲外场响应}
+\[
+ \chi(K)=\lim_{h\downarrow0}\frac{2[p(K,h)-p(K,0)]}{h^2},
+\]
+\bi{exists and is finite for every finite $K$. As $K\to\infty$ with $\gamma,\alpha$ fixed,}
+{在每个有限 $K$ 存在且有限。固定 $\gamma,\alpha$，当 $K\to\infty$，}
+\begin{align}
+ \alpha=1:\qquad &\log\log\log\chi(K)=K/\gamma+O_\gamma(1),\label{eq:chi1}\\
+ 0\le\alpha<1:\qquad &\log\log\chi(K)\sim
+ (\log2)\left(\frac{(1-\alpha)K}{\gamma}\right)^{1/(1-\alpha)}.\label{eq:chi2}
+\end{align}
+\end{theorem}
+\begin{proof}
+\bi{Write $p_n$ for the free pressure per site on $C_n$. Set}
+{记 $p_n$ 为 $C_n$ 上自由边界的每点压强。令}
+\[
+ \chi_n(K)=\frac1{V_n}\sum_{u,v\in C_n}
+ \av{\sigma_u\sigma_v}_{C_n,0}^{\rm free}.
+\]
+\bi{Adding seams increases correlations and positive-field magnetizations, so $\chi_n$ increases, and its supremum is finite by Lemma~\ref{le:disorder} and Theorem~\ref{th:one}. GHS gives}
+{添加接缝增大关联及正场磁化，故 $\chi_n$ 递增。由引理 \ref{le:disorder} 与定理 \ref{th:one}，其上确界有限。GHS 给出}
+\[
+ p_n(K,h)-p_n(K,0)\le p(K,h)-p(K,0)
+ \le \tfrac12 h^2\sup_j\chi_j(K).
+\]
+\bi{Taking $h\downarrow0$ first in these inequalities, then $n\to\infty$, identifies $\chi=\sup_n\chi_n$. Convex difference quotients at $(1\pm\delta)h$ also imply $\partial_{h+}p(K,h)/h\to\chi$ by sending $\delta\downarrow0$.}
+{在上式中先令 $h\downarrow0$，再令 $n\to\infty$，得到 $\chi=\sup_n\chi_n$。在 $(1\pm\delta)h$ 处用凸函数差商夹逼，再令 $\delta\downarrow0$，也得 $\partial_{h+}p(K,h)/h\to\chi$。}
+
+\bi{For a lower bound, $\log L_j\le C_\gamma2^j$ implies $(D_k+2)^2\le e^{C'_\gamma k}$ in \eqref{eq:contours}. The probability of a negative spin with outer sites pinned positive is therefore at most $1/4$ at every site in $C_n$ if $2K\ge S_n+B_\gamma$, for a sufficiently large constant $B_\gamma$. This follows by summing \eqref{eq:contours} times $e^{-2Kk}$ from $k=1$. Take the largest such $n$. In each noncorner block of the bottom row of $C_n$ take all noncorner blocks of its own top row. They occupy at least $1/32$ of the sites since $b_i\ge8$, and have distance at least $L_{n-1}/2$ to the outermost sites. For any of their sites $v$ and integer $1\le t<L_{n-1}/2$, pin everything outside the ball of graph radius $t-1$ about $v$ positive. The centre magnetization remains at least $1/2$ by monotonicity. This pinning amounts to fields at most $4K$ on the outer shell of the ball. GHS bounds the increment by linear response at zero field, and enlarging the free ball to $C_n$ increases correlations. Thus}
+{为证下界，因 $\log L_j\le C_\gamma2^j$，式 \eqref{eq:contours} 中 $(D_k+2)^2\le e^{C'_\gamma k}$。取充分大的常数 $B_\gamma$，若 $2K\ge S_n+B_\gamma$，则 $C_n$ 外圈钉正时任一点为负的概率至多 $1/4$。这是把式 \eqref{eq:contours} 乘 $e^{-2Kk}$ 后从 $k=1$ 求和所得。取满足此条件的最大 $n$。在 $C_n$ 底排的每个非角块内，取其顶排的所有非角块。因 $b_i\ge8$，这些点至少占 $1/32$，距整块外圈至少 $L_{n-1}/2$。对其中一点 $v$ 以及整数 $1\le t<L_{n-1}/2$，把以 $v$ 为中心图半径为 $t-1$ 的球外全部钉正。由单调性，中心磁化仍至少为 $1/2$。这相当于在球的最外壳上施加至多 $4K$ 的场。GHS 以零场线性响应控制磁化增量，扩大自由球到 $C_n$ 则增大关联。于是}
+\[
+ \tfrac12\le4K\sum_{d(v,u)=t-1}\av{\sigma_v\sigma_u}_{C_n,0}^{\rm free}.
+\]
+\bi{Summing disjoint shells and averaging gives $\chi\ge cL_{n-1}/K$.}
+{对互不相交的壳求和再平均，得 $\chi\ge cL_{n-1}/K$。}
+
+\bi{For an upper bound let $r$ be the first index with $S_r>2K+2(\log2+c_0)$. By the proof of Theorem~\ref{th:one}, $A_i\ge a_*$ for $i\ge r$. Cutting the all-ones digit column on two stacked copies gives $B_r\ge\exp(-2K\,2^{r+1})$. Also $B_{i+1}\ge a_*^2 B_i$ thereafter. For $s=r+\lceil\sqrt r\rceil$,}
+{为证上界，令 $r$ 为首个满足 $S_r>2K+2(\log2+c_0)$ 的下标。由定理 \ref{th:one} 的证明，$i\ge r$ 时 $A_i\ge a_*$。在两个竖叠的副本中截断各位为一的列，得 $B_r\ge\exp(-2K\,2^{r+1})$。此后 $B_{i+1}\ge a_*^2 B_i$。取 $s=r+\lceil\sqrt r\rceil$，则}
+\[
+ \log Q_s\asymp_\gamma 2^s/s^\alpha,\qquad
+ \frac{\log Q_s}{K2^r+s}\longrightarrow\infty ,
+\]
+\bi{since $K=O_\gamma(r)$. Thus $Q_s B_{s-1}\to\infty$, so $A_s,B_s\to1$ by \eqref{eq:double}. Apply Lemma~\ref{le:disorder} at level $s+1$ to obtain $\chi\le C L_{s+1}^2$, with $C$ independent of $K$. For $\alpha=1$, both $\log n$ and $\log r$ equal $K/\gamma+O_\gamma(1)$. For $\alpha<1$, all of $n,r,s$ are asymptotic to $[(1-\alpha)K/\gamma]^{1/(1-\alpha)}$. Since $\log\log L_j=j\log2+O_\gamma(\log(j+1))$, the two estimates give \eqref{eq:chi1} and \eqref{eq:chi2}.}
+{因为 $K=O_\gamma(r)$。于是 $Q_s B_{s-1}\to\infty$，由式 \eqref{eq:double} 得 $A_s,B_s\to1$。在第 $s+1$ 层应用引理 \ref{le:disorder} 得 $\chi\le C L_{s+1}^2$，其中 $C$ 与 $K$ 无关。当 $\alpha=1$，$\log n$ 与 $\log r$ 均为 $K/\gamma+O_\gamma(1)$。当 $\alpha<1$，$n,r,s$ 均与 $[(1-\alpha)K/\gamma]^{1/(1-\alpha)}$ 渐近相等。由 $\log\log L_j=j\log2+O_\gamma(\log(j+1))$，上下估计给出式 \eqref{eq:chi1} 与 \eqref{eq:chi2}。}
+\end{proof}

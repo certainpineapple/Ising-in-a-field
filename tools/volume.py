@@ -16,6 +16,11 @@ with (P/'catalogue/papers.tsv').open(encoding='utf-8-sig') as src:
 out=P/'output/pdf'
 stage=P/'tmp/pdfs'
 preview=stage/'previews'
+CONTENTS = ('A','B','CD','E')
+FRONT = 1+len(CONTENTS)
+TOC_PAGE = {g: i for i, group in enumerate(CONTENTS,1) for g in group}
+assert ''.join(CONTENTS) == ''.join(groups)
+
 def code(i):
     return papers[i]['编号']
 def front(lang,starts,tmp,guide=False):
@@ -42,10 +47,10 @@ def front(lang,starts,tmp,guide=False):
     if zh:s.append(r"""\IfFontExistsTF{Noto Sans CJK SC}{\newfontfamily\zhfont{Noto Sans CJK SC}}{\newfontfamily\zhfont{Microsoft YaHei}}
 \IfFontExistsTF{Noto Serif CJK SC}{\newfontfamily\zhtitle{Noto Serif CJK SC}}{\newfontfamily\zhtitle{SimSun}[BoldFont=SimHei]}""")
     s.append(r'\begin{document}\sheet')
-    def title(x,y,txt,size,font='sf',col='ink',right=False,bold=False):
+    def title(x,y,txt,size,font='sf',col='ink',right=False,bold=False,center=False):
         family={'sf':r'\sffamily','rm':r'\rmfamily','local':tr(r'\zhfont',r'\sffamily'),'serif':tr(r'\zhtitle',r'\rmfamily')}[font]
         style=family+(r'\bfseries' if bold else '')
-        s.append(r'\node[anchor=base '+('east'if right else 'west')+',inner sep=0pt,text='+col+'] at ('+str(x)+','+str(y)+r') {'+style+r'\fontsize{'+str(size)+'bp}{'+str(size*1.2)+'bp}'+r'\selectfont '+txt+'};')
+        s.append(r'\node[anchor=base'+('' if center else ' east' if right else ' west')+',inner sep=0pt,text='+col+'] at ('+str(x)+','+str(y)+r') {'+style+r'\fontsize{'+str(size)+'bp}{'+str(size*1.2)+'bp}'+r'\selectfont '+txt+'};')
     def box(x,y,w,h,col):
         s.append(r'\fill['+col+'] ('+str(x)+','+str(y)+') rectangle ('+str(x+w)+','+str(y+h)+');')
     links=[]
@@ -81,37 +86,44 @@ def front(lang,starts,tmp,guide=False):
         title(86,y,tr(*pair),tr(13,15.5),'serif','ink')
         title(544,y,str(starts[f]+1),11,'sf','deep',right=True)
         box(51,y+11,493,.45,'rule')
-        go(0,50,y-21,495,32,1+int(j>=2))
+        go(0,50,y-21,495,32,TOC_PAGE[g])
     title(51,771,credit,11,'rm','ash')
     title(544,771,tr('中文','EN'),9,'local','deep',right=True,bold=True)
     s.append(r'\finish')
-    for t in range(2):
+    for idx, topics in enumerate(CONTENTS,1):
         s.append(r'\newpage\sheet')
-        idx=t+1
         title(49,64,tr('目 录','Contents'),tr(24,30),'serif',bold=True)
-        title(544,61,f'0{idx}  /  02',10,col='leaf',right=True,bold=True)
-        go(idx,480,37,65,36,3-idx)
+        # Tabs mirror the four destinations, including the joint C and D page.
+        for dest, label in enumerate(CONTENTS,1):
+            x=366+46*(dest-1)
+            box(x,41,40,25,'deep' if dest==idx else 'paper')
+            title(x+20,58.5,label[0] if len(label)==1 else 'C + D',10.5,'sf',
+                  'paper' if dest==idx else 'deep',bold=True,center=True)
+            if dest!=idx:go(idx,x,40,40,26,dest)
         box(51,80,493,.8,'deep')
-        y=113 if t==0 else 109
-        for g in ('AB','CDE')[t]:
-            title(51,y,g,11,'sf','bronze',bold=True)
-            title(89,y,tr(*groups[g]),tr(13,14),'local','deep',bold=True)
-            y+=35 if t==0 else 27
+        count=sum(r['专题'] in topics for r in papers)
+        step=min(76,(631-40*(len(topics)-1))//count)
+        assert step>=45
+        y=119
+        for g in topics:
+            title(51,y,g,12,'sf','bronze',bold=True)
+            title(89,y,tr(*groups[g]),tr(15,16),'local','deep',bold=True)
+            y+=38
             for i,r in enumerate(papers):
                 if r['专题']!=g:continue
-                title(51,y,code(i),9,'sf','ash')
-                title(89,y,r[tr('中文短题','英文短题')],tr(12.4,13.8),'serif','ink')
-                title(89,y+16,r[tr('导读','英文导读')],tr(9.35,9.4),'local','ash')
+                title(51,y,code(i),10,'sf','ash')
+                title(89,y,r[tr('中文短题','英文短题')],tr(13.1,14.4),'serif','ink')
+                title(89,y+20,r[tr('导读','英文导读')],tr(10,10.1),'local','ash')
                 title(544,y,str(starts[i]+1),11,'sf','leaf',right=True,bold=True)
-                go(idx,48,y-15,499,36,starts[i])
-                box(89,y+23,455,.38,'rule')
-                y+=46 if t==0 else 43
-            y+=14 if t==0 else 10
-        assert y<790,y
+                go(idx,48,y-16,499,43,starts[i])
+                box(89,y+30,455,.38,'rule')
+                y+=step
+            y+=11
+        assert y-step+19<771,y
         box(51,776,493,.5,'rule')
         title(51,797,tr('点击篇名在 GitHub 阅读单篇，右侧为合订本页码。','Titles open papers on GitHub. Page numbers refer to the collected volume.') if guide else tr('点击篇名跳转，点击正文页脚返回目录。','Select a title to open a paper. Its footer returns here.'),9,'local','ash')
-        title(544,797,tr('下一页' if not t else '上一页','Next page' if not t else 'Previous page'),9.6,'local','deep',right=True,bold=True)
-        go(idx,457,779,90,29,3-idx)
+        title(544,797,tr('返回封面','Cover'),9.6,'local','deep',right=True,bold=True)
+        go(idx,477,779,70,29,0)
         s.append(r'\finish')
     s.append(r'\end{document}')
     (tmp/'start.tex').write_text('\n'.join(s),encoding='utf8')
@@ -133,15 +145,15 @@ def guide(lang,starts):
     base='https://github.com/certainpineapple/Ising-in-a-field/blob/main/output/pdf/'
     target=directory/f'Ising-results-{lang}.pdf'
     with pdf.open(src) as book:
-        assert len(book)==3
+        assert len(book)==FRONT
         for page,rect,to in links:
-            if to<3:
+            if to<FRONT:
                 book[page].insert_link(dict(kind=pdf.LINK_GOTO, page=to, to=pdf.Point(0,0), **{'from': rect}))
             else:
                 slug=papers[starts.index(to)]['稿号']
                 book[page].insert_link(dict(kind=pdf.LINK_URI, uri=base+slug+'-'+lang+'.pdf', **{'from': rect}))
         book.set_metadata({'title':title,'author':''})
-        book.set_toc([[1,title,1],[1,'A – B',2],[1,'C – E',3]])
+        book.set_toc([[1,title,1]]+[[1,' + '.join(item),i+2] for i,item in enumerate(CONTENTS)])
         book.save(target,deflate=True,garbage=3)
     with pdf.open(target) as g:
         assert [a['uri'] for p in g for a in p.get_links() if a['kind']==pdf.LINK_URI]==[base+r['稿号']+'-'+lang+'.pdf' for r in papers]
@@ -152,7 +164,7 @@ def make(lang):
     zh=lang=='zh'
     preview.mkdir(parents=True,exist_ok=True)
     tmp=Path(tempfile.mkdtemp(dir=stage,prefix='reader-'+lang))
-    starts=[];files=[];n=3
+    starts=[];files=[];n=FRONT
     for r in papers:
         f=out/(r['稿号']+'-'+lang+'.pdf');files.append(f)
         starts.append(n)
@@ -162,7 +174,7 @@ def make(lang):
     frontfile,links=front(lang,starts,tmp)
     d=pdf.open()
     with pdf.open(frontfile) as f:
-        assert len(f)==3
+        assert len(f)==FRONT
         d.insert_pdf(f,links=False)
     title='Ising 模型研究' if zh else 'The Ising Model'
     toc=[[1,title,1],[1,'目录' if zh else 'Contents',2]]
@@ -183,7 +195,7 @@ def make(lang):
                 w,h=dst.rect.width,dst.rect.height
                 text=code(k)+'     /     '+str(start+ix+1)
                 dst.insert_text((w-107,h-30),text,fontname='helv',fontsize=8,color=(.19,.37,.39))
-                links.append((start+ix,pdf.Rect(w-122,h-45,w-48,h-17),1 if g in 'AB' else 2))
+                links.append((start+ix,pdf.Rect(w-122,h-45,w-48,h-17),TOC_PAGE[g]))
                 for a in page.get_links():
                     if a['kind']==2:
                         dst.insert_link({'kind':2,'uri':a['uri'],'from':a['from']})
@@ -204,14 +216,14 @@ def make(lang):
         assert len(d)==n and not d.metadata['author'] and len(d.get_toc())==len(toc)
         got=collections.Counter();internal=0
         for i,p in enumerate(d):
-            if i<3:
+            if i<FRONT:
                 p.get_pixmap(matrix=pdf.Matrix(1.45,1.45)).save(preview/f'book-{lang}-{i}.png')
                 assert '\ufffd' not in p.get_text()
             for a in p.get_links():
                 if a['kind']==2:got[a['uri']]+=1;continue
                 assert a['kind']==1 and 0<=a['page']<n
                 internal+=1
-                if i>=3 and a['page']>=3:
+                if i>=FRONT and a['page']>=FRONT:
                     start=next(v for v in log if v['begin']<=i+1<=v['end'])
                     assert start['begin']<=a['page']+1<=start['end']
         assert got==url and internal==local+len(links),(got-url,url-got,internal,local+len(links))
@@ -221,7 +233,7 @@ def make(lang):
                     b=d[starts[k]+j]
                     assert page.get_text().strip() in b.get_text()
                     baseline=[(l['page']+starts[k],round(l['from'].y0,1)) for l in page.get_links()if l['kind']!=2]
-                    actual=[(l['page'],round(l['from'].y0,1)) for l in b.get_links() if l['kind']==1 and l['page']>=3]
+                    actual=[(l['page'],round(l['from'].y0,1)) for l in b.get_links() if l['kind']==1 and l['page']>=FRONT]
                     assert baseline==actual,(k,j)
         result=dict(pages=n,bookmarks=len(toc),internal=internal,article_links=local,external=sum(got.values()),sha256=digest(final),articles=log)
         print(lang,n,'pages',internal,'internal',sum(got.values()),'URI links',len(toc),'bookmarks',flush=True)

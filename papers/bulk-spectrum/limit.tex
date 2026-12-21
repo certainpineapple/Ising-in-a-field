@@ -1,0 +1,35 @@
+\section{\bi{Continuum limit}{连续极限}}
+\bi{Identify $z=(x,y)$ with $x+\ii y$ and use $y=0$ on the limiting row. Let $f:D\to\D$ map the square conformally to the unit disk, with $f(0)=0$, $f'(0)>0$. It is odd and real on the real axis by uniqueness. Write}
+{将 $z=(x,y)$ 写为 $x+\ii y$，极限行取 $y=0$。取正方形到单位圆盘的共形映射 $f:D\to\D$，满足 $f(0)=0$，$f'(0)>0$。由唯一性，$f$ 为奇函数且在实轴上取实值。记}
+\[
+ r=|z-\theta w|,\quad u=f(z),\quad v=f(\theta w),\quad
+ U=|u-v|,\quad V=|1-u\bar v|,\quad \rho=U/V.
+\]
+\bi{Use $R(z)=(1-|u|^2)/|f'(z)|$ and $R(\theta w)=R(w)$. With area or length as appropriate, the kernels are}
+{用 $R(z)=(1-|u|^2)/|f'(z)|$ 及 $R(\theta w)=R(w)$，按取样方式分别采用面积或线长，积分核为}
+\begin{equation}\label{kernels}
+ K_d^\pl(z,w)=\amp r^{-p},\qquad
+ K_d^\sq(z,w)=\amp [R(z)R(w)]^{-1/8}\rho^{-p}\sqrt{1-\rho}.
+\end{equation}
+\bi{These are the spin limits of Chelkak, Hongler and Izyurov \cite[Theorem~1.1, (1.2)--(1.3), p.~7 and Sec.~2.8]{CHI} in disk coordinates. We use their normalization by the planar two-point function at unit macroscopic distance. In half-diagonal mesh $\delta=1/(\sqrt 2 L)$ the one-spin constant is $2^{1/6}e^{3\zeta'(-1)/2}$ by \cite[(1.8)]{CHI2}. We follow this sign of $\zeta'(-1)$ in the exponent, which differs from the one printed in \cite[(1.1)]{CHI}. Squaring it and multiplying by $(\delta L)^p$ gives $\amp$. For the uniform full-plane asymptotic see Chelkak, Izyurov and Mahfouf \cite[Theorem~4.13]{CIM}. The bounded-domain input here is for the square grid and allows the corners.}
+{这是 Chelkak、Hongler 与 Izyurov \cite[定理 1.1，式 (1.2)--(1.3)，第 7 页与第 2.8 节]{CHI} 的自旋极限写在圆盘坐标下的形式。我们采用该文以宏观距离为一的平面两点函数作归一化的表述。以小格对角线的一半 $\delta=1/(\sqrt 2 L)$ 为网格单位时，单个自旋的常数为 $2^{1/6}e^{3\zeta'(-1)/2}$，见 \cite[式 (1.8)]{CHI2}。这里指数中 $\zeta'(-1)$ 的系数取该式的正号，与 \cite[式 (1.1)]{CHI} 印出的符号不同。将单自旋常数平方再乘 $(\delta L)^p$ 得到 $\amp$。全平面一致渐近见 Chelkak、Izyurov 与 Mahfouf \cite[定理 4.13]{CIM}。有界域部分用的是允许角点的正方晶格结论。}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{th:limit}}{定理 \ref{th:limit} 的证明}]
+\bi{The reflected matrices are positive semidefinite. Across the cut, each bond has matrix $(e^{Kst})_{s,t=\pm1}$ with eigenvalues $2\cosh K,2\sinh K$. Their tensor product is positive, and summing each half with an observable gives a Gram form. Symmetric exhaustion gives the plane case. The second Griffiths inequality \cite{Gr} bounds the square entries by the plane entries. To see this directly, the derivative in a coupling is the covariance of two spin products. With independent copies $\sigma,\tau$ it is half the expectation of the product of their two differences. Write $a_i=(\sigma_i+\tau_i)/2$, $b_i=(\sigma_i-\tau_i)/2$. Each difference expands with nonnegative coefficients in $a,b$, as does the doubled weight $\exp(2\sum K_{ij}(a_i a_j+b_i b_j))$. The sum of each monomial over spin pairs is nonnegative by the four possible values of $(a_i,b_i)$.}
+{镜像矩阵半正定。跨切口每条键给出矩阵 $(e^{Kst})_{s,t=\pm1}$，本征值为 $2\cosh K,2\sinh K$。这些矩阵的张量积为正，将两侧各自连同观测量求和即得 Gram 型。对称穷竭给出平面结论。由 Griffiths 第二不等式 \cite{Gr}，方格的各矩阵元均以平面值为上界。也可直接看出这一点。关于一条键的导数是两个自旋乘积的协方差。取独立副本 $\sigma,\tau$，协方差等于两个副本间相应差值乘积的期望的一半。写 $a_i=(\sigma_i+\tau_i)/2$，$b_i=(\sigma_i-\tau_i)/2$。两个差值和双副本权重 $\exp(2\sum K_{ij}(a_i a_j+b_i b_j))$ 展成 $a,b$ 的级数后系数均非负。由 $(a_i,b_i)$ 的四种取值，每一单项式对自旋求和非负。}
+
+\bi{In the embedding of the theorem the step kernel is $L^p M_{d,L}^b(z,w)$ at cell centers. It converges pointwise almost everywhere, also along the diagonal. The kernel is bounded by $C(x+x')^{-p}$ for horizontal coordinates $x,x'$ anywhere in the cells, since their sum is at most twice the sum of the center coordinates. The square of this bound is integrable and the diagonal bound $C x^{-p}$ is integrable. Thus we have Hilbert--Schmidt convergence and convergence of diagonal integrals.}
+{在定理的嵌入下，分块常数核取对应格心处的 $L^p M_{d,L}^b(z,w)$。它在几乎处处收敛，对角线上也几乎处处收敛。对小格内任意横坐标 $x,x'$，核均以 $C(x+x')^{-p}$ 为上界，因为两横坐标之和至多为格心横坐标之和的两倍。此上界的平方可积，对角上界 $C x^{-p}$ 也可积。因此有 Hilbert--Schmidt 收敛和对角积分的收敛。}
+
+\bi{The limit $B$ is positive. On compact interior rectangles the trace of its compression equals the diagonal integral. Indeed, projections onto constants on successively halved cells increase to the identity there, and uniform continuity gives convergence of the projected traces to that integral. The same monotone trace argument along an exhaustion now gives $\tr B<\infty$ and $\tr B_L\to\tr B$ for the embedded operators $B_L$.}
+{极限 $B$ 是正算子。压缩至内部紧矩形后，迹等于对角积分。事实上，将矩形逐次对半细分，分片常数投影递增趋于该处的恒等算子，由一致连续性，投影的迹趋于对角积分。沿紧矩形穷竭再用一次迹的单调收敛，得到 $\tr B<\infty$ 以及嵌入算子的 $\tr B_L\to\tr B$。}
+
+\bi{Choose a finite-rank projection $P$ with $\tr (1-P) B<\eps$. The $P$ blocks converge in trace norm and the complementary traces converge. For $S=B_L$ or $B$, factor through $S^{1/2}$ to get}
+{取有限秩投影 $P$ 使 $\tr (1-P) B<\eps$。$P$ 块按迹范数收敛，补块的迹也收敛。对 $S=B_L$ 或 $B$，经由 $S^{1/2}$ 分解得}
+\[
+ \norm{P S(1-P)}_1\le
+ \sqrt{\tr(P S)\tr((1-P) S)} .
+\]
+\bi{Letting $\eps\downarrow0$ proves \eqref{tracenorm}. Convergence of individual singular values and of their sums yields the assertion on lists. Subtraction gives the assertion for $\Delta_d$.}
+{令 $\eps\downarrow0$ 即得 \eqref{tracenorm}。奇异值逐项收敛且总和收敛，故序列在 $\ell^1$ 中收敛。相减给出 $\Delta_d$ 的结论。}
+\end{proof}

@@ -1,8 +1,8 @@
 # Reproduction and checks · 复算与核验
 
-The release contains 25 pairs of papers, two collected editions and two short guides. The checks cover selected finite calculations, references and document assembly. A successful check cannot certify a mathematical proof, originality or completeness of the literature search.
+The release contains 34 pairs of papers, two collected editions and two short guides. The checks cover selected finite calculations, references and document assembly. A successful check cannot certify a mathematical proof, originality or completeness of the literature search.
 
-本版含 25 篇论文的中英文稿、两本合订本及两份导读。程序检查部分有限计算、引文对应和文档装配。证明的正确性、结果的原创性和文献覆盖程度仍需读者独立判断。
+本版含 34 篇论文的中英文稿、两本合订本及两份导读。程序检查部分有限计算、引文对应和文档装配。证明的正确性、结果的原创性和文献覆盖程度仍需读者独立判断。
 
 E23 also has a [Lean 4 proof and axiom audit](lean/). The [correspondence table](lean/COVERAGE.md) links the manuscript statements to the formal declarations.
 
@@ -23,9 +23,9 @@ python -B -X utf8 tools/run_checks.py
 
 - [references.py](tools/references.py) checks citation keys against bibliography entries and their locations in [references.tsv](catalogue/references.tsv). Running it without `--check` rewrites the index. Links are extracted from the TeX files. The tool does not query external sites.
 - [verify.py](tools/verify.py) compares each article with the text in its volume and checks guide targets, article links, the credit line and the blank PDF author fields.
-- [run_checks.py](tools/run_checks.py) runs 30 scripts on copies in `tmp/`. It regenerates five JSON files and compares the parsed values against the checked-in data. Individual outputs and exit codes go to `logs/checks.json`.
+- [run_checks.py](tools/run_checks.py) runs 44 scripts on copies in `tmp/`. It regenerates five JSON files and compares the parsed values against the checked-in data. Individual outputs and exit codes go to `logs/checks.json`.
 
-引文脚本按篇核对引文键、书目和源码位置。省略 `--check` 会重新生成索引。工具只核对链接在文档中的对应关系，外部网页的可用性需另查。文档核查脚本逐页比对合订本与单篇正文，检查导读目标、文献链接、贡献句和作者字段。复算脚本在 `tmp/` 的副本中运行 30 个程序，重新生成五份 JSON，并逐项比较解析后的数据。各程序输出和退出码记录在 `logs/checks.json`。
+引文脚本按篇核对引文键、书目和源码位置。省略 `--check` 会重新生成索引。工具只核对链接在文档中的对应关系，外部网页的可用性需另查。文档核查脚本逐页比对合订本与单篇正文，检查导读目标、文献链接、贡献句和作者字段。复算脚本在 `tmp/` 的副本中运行 44 个程序，重新生成五份 JSON，并逐项比较解析后的数据。各程序输出和退出码记录在 `logs/checks.json`。
 
 ## Scope of the calculations · 计算范围
 
@@ -33,11 +33,19 @@ python -B -X utf8 tools/run_checks.py
 | --- | --- | --- |
 | [A01](checks/interval/) | Coefficient rows, displayed bounds and finite graph identities | 系数行、表中界值及有限图恒等式 |
 | [A02](checks/algebra/) · [A03](checks/covers/) · [A04](checks/rings/) | Box counts, Fourier reconstruction, spectral moments, derivative counts, cover interpolation and rooted increments | 长方体计数、Fourier 重建、谱矩、导数计数、覆盖插值和逐点增量 |
-| [A25](checks/integrals/) | Small integer terms, finite boxes, field coefficients, two test integrals and finite-set criteria. The full Ising integral is beyond these tests. | 整数项、小盒、强场系数、两种测试积分与有限集判据。未计算完整的 Ising 积分。 |
+| [A25](checks/integrals/) | Small integer terms, finite boxes, field coefficients, two test integrals, finite-set criteria and frame geometry. The full Ising integral is beyond these tests. | 整数项、小盒、强场系数、两种测试积分、有限集判据和外框几何。未计算完整的 Ising 积分。 |
 | [A06](checks/recurrence/) · [B08](checks/critical/) · [B09](checks/jump/) | Product cuts, carpet geometry and embeddings | 乘积图割边、地毯几何和嵌入 |
 | [C12](checks/agler/) · [C13](checks/trees/) · [C14](checks/slopes/) | Finite responses, chain cumulants and directional coefficients | 有限图响应、链累积量和方向系数 |
 | [C15](checks/layer-edge/) · [C16](checks/shear/) · [D18](checks/droplet/) | Transfer derivatives, short periods and moment identities | 转移矩阵导数、短周期及矩恒等式 |
 | [E20](checks/grid/) · [E21](checks/layer-spectrum/) · [E23](checks/critical-matrix/) | Window ranks, layer correlations, fermionic signs and finite Schmidt spectra | 窗口秩、层关联、费米重排符号及有限系统的 Schmidt 谱 |
+| [B26](checks/radial-order/) · [B27](checks/rim-width/) | Frame cells, oscillating tails, rectangle duality and channel recursion | 外框格点、振荡尾、矩形对偶和通道递推 |
+| [B28](checks/pressure-states/) · [B34](checks/contour-response/) | Cut geometry, corner response and the junction after a modified frame | 割的几何、角点响应及修改外框后的接缝 |
+| [B29](checks/ball-moments/) | Hyperbolic layers, shell moments and finite Gram matrices | 双曲层计数、壳层矩和有限 Gram 矩阵 |
+| [A30](checks/recovery/) | Cumulative field expansion through order ten with exact arithmetic | 精确算术核对到第十阶的累计外场展开 |
+| [D31](checks/pinning/) | Finite spin sums and cavity identities on a 3 by 3 torus | 3 × 3 环面的自旋求和和空腔恒等式 |
+| [E22](checks/power-rank/) | Target kernels on integer windows and the logarithmic range | 整数窗口内的目标核和对数长度 |
+| [E32](checks/bulk-spectrum/) | Conformal kernels, signed model spectra and trial spaces near the outer side | 共形核、模型谱的符号与外侧边界试探空间 |
+| [E33](checks/strip-rank/) | Modular minors at widths 2–9 and the integer separation test at widths 2–18 | 宽 2 至 9 的模素数子式和宽 2 至 18 的整数分离检验 |
 | [fixed](checks/fixed/) · [hankel](checks/hankel/) | Supplementary tests on digit patterns and earlier Hankel tables | 数字规则图案与早期 Hankel 数据的补充核查 |
 
 Some programs check exact identities. Others report floating-point comparisons on small systems. The supplementary programs concern earlier calculations and do not add papers to this edition. Their presence implies no change in the [status of the earlier manuscripts](ARCHIVE.md).
@@ -47,6 +55,10 @@ Some programs check exact identities. Others report floating-point comparisons o
 The [A25 program](checks/integrals/integrals.py) checks 1,856 rounded divisions and 240 dyadic grid points for two finite-set tests on the single site and the 3 by 3 square. Both integration checks use the geometric sequence 2^(-j) on 16 cells. The first uses a moderate smoothing scale and the second a wider contour. Neither evaluates the full Ising kernel or determines a critical constant.
 
 [A25 程序](checks/integrals/integrals.py)核对了 1,856 组整除舍入，并在单格点和 3 × 3 方盒上对两种有限集判据检验了共 240 个二进网格点。两种积分都以几何数列 2^(-j) 的前 16 项作测试，分别使用适中的平滑尺度与较宽的围道。程序没有对完整 Ising 核求积，也没有计算临界常数。
+
+The collected editions are self-contained. Each starts with a cover and four contents pages. The two stand-alone guides have the same page numbers but link to individual papers on the main branch. In a checkout containing local revisions, use the volumes or the local PDF links in [README](README.md).
+
+中英文合订本都可离线阅读，卷首有封面和四页目录。独立导读沿用合订本的页码，点击题名会打开主分支的单篇。在本地修订版中请使用合订本或 [README](README.md) 的本地链接。
 
 ## Rebuild all PDFs · 重新编译
 

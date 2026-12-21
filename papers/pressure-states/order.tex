@@ -1,0 +1,50 @@
+\section{\bi{Uniform order and failure of crossings}{一致有序与横穿受阻}}\label{sec:order}
+\bi{For a connected graph write $\phi(n)$ for the infimum of boundary sizes of finite sets of size at least $n$, imposing the upper limit of half the volume in a finite graph and setting the empty infimum to infinity. On the base of $\Gp$, each $C_q$, and each body, we have uniformly}
+{对连通图，令 $\phi(n)$ 为至少含 $n$ 点的有限集边界大小的下确界，有限图还限制到一半体积，空族下确界取无穷。在 $\Gp$ 的底图、各 $C_q$ 以及各主体上一致地有}
+\[
+ \phi(2^i)<2^r\ \Longrightarrow\ i\le C(r+1)^s,\qquad
+ \sum_{i\ge0}\frac1{\phi(2^i)}
+   \le C'\sum_{r\ge1} 2^{-r}(r+1)^s<\infty .
+\]
+\bi{These follow from the ordinary-level estimate in Lemma~\ref{lem:cut}, its internal proof, and the bound $H_1$. Give every edge weight $\lambda_*$ sufficiently large that the reciprocal sum for the weighted profile is below $1/2500$. By \cite[Theorem 1.1 and Remark 1.2]{HST}, for independent bonds of probability $p_*=1-e^{-\lambda_*}$, all point-to-infinity probabilities on this base and all pair connection probabilities in the finite graphs are at least $\delta_*=1-e^{-\lambda_*/2}$. Here every nontrivial cut has weight at least $\lambda_*$. A body reaches the base through one prescribed contact with uniformly positive probability. The exceptional path is finite. Thus the entire graph $\Gp$ has uniform percolation at $p_*$.}
+{这些结论来自引理 \ref{lem:cut} 的普通层估计及其段内证明和 $H_1$ 界。令每条边的权重 $\lambda_*$ 足够大，使加权剖面的倒数和小于 $1/2500$。由 \cite[定理 1.1 和注 1.2]{HST}，在开率 $p_*=1-e^{-\lambda_*}$ 的独立键模型中，上述底图的各点到无穷远概率、上述有限图中任意两点的连通概率均至少为 $\delta_*=1-e^{-\lambda_*/2}$。这里各非平凡割权重至少为 $\lambda_*$。每个主体经选定的一个接点到达底图的概率都有共同正下界。例外路径只有有限长。因此整个 $\Gp$ 在 $p_*$ 一致渗流。}
+
+\bi{In the Edwards--Sokal representation \cite{ES} the zero-field FK--Ising conditional probabilities lie between $\tanh K$ and $1-e^{-2K}$. For $\tanh K\ge p_*$ the plus magnetization, computed as connection to a wired boundary, is uniformly positive on $\Gp$. Indeed an independent path to infinity must hit every exterior boundary. Fixing the exterior spins to plus changes $\log Z_F$ by at most $K|\bnd F|$. At zero field the finite plus-boundary magnetization is bounded below by the infinite plus value, by monotone boundary comparison. The supporting-line inequality for $p_F^+$ at zero thus yields $M(K)\ge\inf_{v\in\Gp}m_v^+>0$.}
+{在 Edwards--Sokal 表示 \cite{ES} 下，零场 FK--Ising 单键条件概率介于 $\tanh K$ 和 $1-e^{-2K}$。当 $\tanh K\ge p_*$ 时，正边界磁化等于接到接线边界的概率，在 $\Gp$ 上一致为正，因为独立开路到达无穷远必碰到任一外边界。固定外部自旋全正改变 $\log Z_F$ 至多 $K|\bnd F|$。在零场由边界单调性，有限正边界磁化不小于无限正边界值。故 $p_F^+$ 在零点的支撑直线不等式给出 $M(K)\ge\inf_{v\in\Gp}m_v^+>0$。}
+
+\begin{lemma}\label{lem:cross}
+\bi{On either modified graph take independent bonds with probability $1-e^{-\lambda}$, $0<\lambda<\infty$. For even $j$ tending to infinity, the probability of a left-to-right crossing within segment $j$ is at most $\exp\{-L_j\exp(-o(j))\}$.}
+{在任一改图上，取开率 $1-e^{-\lambda}$ 的独立键，$0<\lambda<\infty$。当偶数 $j$ 趋于无穷时，第 $j$ 段内部的左右横穿概率至多为 $\exp\{-L_j\exp(-o(j))\}$。}
+\end{lemma}
+\begin{proof}
+\bi{Set $p=p_j$ and $r=\max\{i:p+n_i\le j\}\asymp\log j$. Write $B_i=L_{p+n_i}/L_{p+n_{i-1}}$ at complete groups, adjusting the numerator in the last partial group if present. Let $A_i$ be the probability of no internal crossing in a block after $i$ groups. In $C_p$ the column with all mixed digits equal to one has just $2^p$ bonds to its right, one per full row. The two-row obstruction of Section~\ref{sec:frames} gives}
+{取 $p=p_j$ 和 $r=\max\{i:p+n_i\le j\}\asymp\log j$。完整组写 $B_i=L_{p+n_i}/L_{p+n_{i-1}}$，若有末尾截断组则相应调整分子。记 $A_i$ 为完成 $i$ 组后单块内部无横穿的概率。在 $C_p$ 内混合进制各位均为一的列只有 $2^p$ 条向右的键，每条完整行一条。第 \ref{sec:frames} 节的双排阻断给出}
+\[
+ A_0\ge e^{-\lambda2^p},\qquad
+ A_i\ge [1-(1-A_{i-1})^{Q_i}]^2,\qquad Q_i=B_i-3\ge5 .
+\]
+\bi{If $Q_i A_{i-1}<1$ up to $l=\lceil\sqrt r\rceil$, the inequality $1-e^{-x}\ge(1-e^{-1})x$ on $[0,1]$ gives}
+{若直到 $l=\lceil\sqrt r\rceil$ 均有 $Q_i A_{i-1}<1$，在 $[0,1]$ 用 $1-e^{-x}\ge(1-e^{-1})x$ 得}
+\[
+ 0\le-2^{-l}\log A_l
+ \le\lambda2^p-\sum_{i=1}^l2^{1-i}\big(\log Q_i+\log(1-e^{-1})\big).
+\]
+\bi{For large complete $i$ the increasing $b_k$ give $\log B_i\ge \log L_{n_i}-\log L_{n_{i-1}}\gtrsim 2^i/i$, since $n_i^s\sim 2^i/i$. The sum grows at least as $c\log r-O(1)$ while $2^p=o(\log r)$. Thus $A_i\ge(1-e^{-1})^2$ at some $i\le l$. One more step gives $z_{i+1}=-\log(1-A_{i+1})\ge1$. Thereafter $z_{k+1}\ge Q_{k+1}z_k-\log2\ge B_{k+1}z_k/2$, including the possible partial group. The negative logarithm of the final crossing probability is at least}
+{对充分大的完整组 $i$，由 $b_k$ 单调不减和 $n_i^s\sim 2^i/i$ 有 $\log B_i\ge\log L_{n_i}-\log L_{n_{i-1}}\gtrsim 2^i/i$。上式的和至少为 $c\log r-O(1)$，而 $2^p=o(\log r)$。故某个 $i\le l$ 有 $A_i\ge(1-e^{-1})^2$。再走一步有 $z_{i+1}=-\log(1-A_{i+1})\ge1$。此后 $z_{k+1}\ge Q_{k+1}z_k-\log2\ge B_{k+1}z_k/2$，末尾截断组亦然。因此整段横穿概率的负对数至少为}
+\[
+ L_j/(2^{r+1} L_{p+n_{l+1}}).
+\]
+\bi{The logarithm of the denominator is $o(j)$ because $r=O(\log j)$ and $\log L_{p+n_{l+1}}\le\exp(O(\sqrt{\log j}))$.}
+{由 $r=O(\log j)$ 和 $\log L_{p+n_{l+1}}\le\exp(O(\sqrt{\log j}))$，分母的对数为 $o(j)$。}
+\end{proof}
+
+\bi{Let $F_j$ be the first $j$ segments including their attached regions. For a fixed $v$ and all large $j$, a connection from $v$ to the exterior must cross the last even segment in $F_j$ internally. No attachment bypasses a segment. Wired FK comparison at $\lambda=2K$ and the lemma give, for $K>0$,}
+{记 $F_j$ 为前 $j$ 段及其附加区域。固定 $v$ 后，对所有充分大的 $j$，从 $v$ 到外面的连线必须在 $F_j$ 最后一个偶数段内部横穿。没有附加区域可以绕过一段。以 $\lambda=2K$ 作接线 FK 比较，由引理得，对 $K>0$，}
+\begin{equation}\label{eq:prefix}
+ m_{v,F_j}^+(0)\le \exp\{-L_{j-1} e^{-o(j)}\},\qquad |F_j|\le C V_j .
+\end{equation}
+\bi{The size bound follows from the placement of the attachments. Spin reversal and monotone coupling of the extremal states now give uniqueness, completing Theorem~\ref{th:graphs}. At $K=0$ this is immediate.}
+{体积界来自附加区域的安放条件。由自旋反演与极端边界态的单调耦合得到唯一性，定理 \ref{th:graphs} 得证。$K=0$ 时结论直接成立。}
+
+\bi{For $h>0$ the finite-volume averaged magnetizations, free or plus, are nonnegative, bounded by one and concave by GHS \cite{GHS,Leb}. On $h\ge h_0>0$ their slopes are at most $1/h_0$. Equicontinuity and integration show convergence to $\partial_h p$ along any {\LatinNames Følner} sequence. By Griffiths inequalities \cite{GKS} and boundary comparison, $m_v(h)$ exists and lies between the two corresponding finite-volume values. This proves \eqref{eq:limits} since the modified graphs have zero pointwise spontaneous magnetization.}
+{当 $h>0$ 时，由 GHS 不等式 \cite{GHS,Leb}，自由或正边界下的有限体积平均磁化均非负、不超过一且凹。在 $h\ge h_0>0$ 上斜率至多 $1/h_0$。由等度连续及积分，沿任一 {\LatinNames Følner} 序列均收敛到 $\partial_h p$。由 Griffiths 不等式 \cite{GKS} 及边界比较，$m_v(h)$ 存在且介于两种相应的有限体积值之间。改图后各点的自发磁化为零，故式 \eqref{eq:limits} 成立。}

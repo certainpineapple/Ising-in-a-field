@@ -1,0 +1,92 @@
+\newcommand{\shortTitle}{\bi{Ising moments in hyperbolic balls}{双曲球内的 Ising 矩}}
+\input{preamble}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\bd}{\partial_E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\geo}{\mathrm{geo}}
+\newcommand{\bulk}{\mathrm{bulk}}
+\newcommand{\htn}{\mathfrak h}
+\title{\bi{Free boundaries, small cuts and Ising moments\\ in regular hyperbolic tilings}{正则双曲镶嵌中的自由边界、割边数与 Ising 矩}}
+\author{}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的候选稿，2026年12月21日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{In a graph ball of a regular hyperbolic tiling, the fewest internal edges separating $k$ vertices from the others have order $\log(k+1)$ up to half the volume. The same bounds hold at every volume in every local limit viewed from bounded depth. We establish convergence of uniformly rooted balls and recover each limiting local probability from a fixed number of consecutive finite counts. Graph balls and geodesic disks have different limiting mean degrees for every such tiling. For either exhaustion the average Ising magnetization has a maximal visible activity index that grows exponentially with the allowed low-temperature degree. We use this growth to exclude polynomial relations on infinite sets of coefficient windows, even with coefficients of the complete tiling included. For graph balls the result applies to every transcendental bond weight. At fixed algebraic weights we obtain a restriction on rational updates from one previous moment.}
+{正则双曲镶嵌的图距离球内，取恰好 $k$ 个顶点，割边数最小值在半球体积以内为 $\log(k+1)$ 同阶。从有界深度观察的每个局部极限在全部体积上都满足同样的界。我们证明均匀取根的图球整列收敛，且每个局部概率可由固定项数的相邻有限球计数恢复。对每种这样的镶嵌，图球与测地盘的极限平均度均不同。两种截球下，平均磁化在给定低温次数内可见的最高活度阶数都按指数增长。利用这一点，即使同时加入完整格的系数，也能排除在无穷多个起点成立的有限窗口多项式关系。图球的结论适用于每个超越键权。对固定代数键权，我们给出由一个旧矩作有理更新的限制。}
+\end{abstract}
+
+\section{\bi{Two ways of cutting the lattice}{两种截球方式}}
+\bi{Let $G$ be the vertex graph of the regular tiling $\{p,q\}$ of the hyperbolic plane of curvature $-1$. Each face has $p$ edges, each vertex degree $q$, with $3\le p,q<\infty$ and $(p-2)(q-2)>4$. Write $d$ for graph distance and $d_h$ for hyperbolic distance. Center both induced subgraphs at a vertex $o$,}
+{令 $G$ 为曲率 $-1$ 双曲平面的正则镶嵌 $\{p,q\}$ 的顶点图，面有 $p$ 条边，顶点度数为 $q$，满足 $3\le p,q<\infty$ 和 $(p-2)(q-2)>4$。图距离和双曲距离分别记为 $d,d_h$。两种诱导子图均以顶点 $o$ 为心，记}
+\[
+ X_R=G[d(o,\cdot)\le R],\qquad Z_R=G[d_h(o,\cdot)\le R].
+\]
+\bi{Use integer $R$ for $X_R$. Depth equals $R$ minus the distance used for the cutoff. A boundary limit is any rooted local limit with $R\to\infty$ and bounded root depth. Local convergence means agreement on every fixed graph neighborhood, eventually for specified roots or in distribution for random roots. We keep the root component.}
+{图球 $X_R$ 取整数半径。深度等于 $R$ 减去截球所用距离。令 $R\to\infty$，根深度有界时的任一带根局部极限称为边界极限。局部收敛就每个固定图邻域而言，指定根时要求最终相同，随机根时要求分布收敛。取根所在分量。}
+
+\begin{theorem}\label{geom}
+\bi{For a graph $H$ put $I_H(k)=\min_{|A|=k}|\bd^H A|$, counting only edges of $H$ with exactly one endpoint in $A$. No connectivity is required of $A$. There are constants depending only on $p,q$ such that}
+{在图 $H$ 中置 $I_H(k)=\min_{|A|=k}|\bd^H A|$，只计 $H$ 中恰有一端在 $A$ 内的边。集合 $A$ 无需连通。存在只依赖 $p,q$ 的常数使}
+\begin{equation}\label{profile}
+ c\log(k+1)\le I_H(k)\le C\log(k+1)
+\end{equation}
+\bi{for $H=X_R$, $1\le k\le |X_R|/2$, and for every boundary limit of $X_R$ or $Z_R$, $k\ge1$.}
+{对 $H=X_R$ 和 $1\le k\le |X_R|/2$ 成立。对 $X_R,Z_R$ 的每个边界极限，上式对所有 $k\ge1$ 成立。}
+\end{theorem}
+
+\bi{In the full tiling the profile is linear \cite[Theorem 4.1]{HJL}, with fixed-volume minimizers studied in \cite[Theorem 1.1]{DJR}. Berger et al.\ \cite[Propositions 1.2 and 2.3]{BKMP} obtain cut-width $O(\log |X_R|)$ under planar hypotheses. This already gives the order of our upper bound at a fixed fraction of the volume. Their inequality (13) is an assumption on the ambient graph. Here we need the lower bound inside the ball and the dependence of both bounds on the size of the smaller side.}
+{完整格的剖面是线性的 \cite[定理 4.1]{HJL}，定体积极小形状见文献 \cite[定理 1.1]{DJR}。Berger 等 \cite[命题 1.2、2.3]{BKMP} 在平面图条件下得到割宽 $O(\log |X_R|)$，取球体积的固定比例时已有这里的上界量级。该文式 (13) 是对环境图的假设。这里需要球内下界，还需上下界都反映较小一侧的大小。}
+
+\begin{theorem}\label{law}
+\bi{Each of $X_R,Z_R$ with a uniform root converges in law along the full sequence. Write $\lambda=\lim |X_R|^{1/R}>1$. For graph balls the limiting probability of every radius-$r$ event is in $F=\Q(\lambda)$ and can be recovered from a fixed number of consecutive counts starting at $2r+O(1)$, with constants independent of the event and of $r$. One positive integer clears the algebraic denominators of all these probabilities at once. For geodesic disks every such probability $u$ satisfies $e^{2\pi\ii u}\in\overline{\Q}$. The limiting mean degrees differ.}
+{分别对 $X_R$ 和 $Z_R$ 均匀取根，两者均沿整列依分布收敛。记 $\lambda=\lim |X_R|^{1/R}>1$。图球每个半径 $r$ 事件的极限概率都属于 $F=\Q(\lambda)$，且可由从 $2r+O(1)$ 开始的固定项数的连续计数恢复，常数与事件及 $r$ 无关。所有这些概率同乘一个固定正整数后都是代数整数。测地盘每个此类概率 $u$ 都满足 $e^{2\pi\ii u}\in\overline{\Q}$。两种极限的平均度不同。}
+\end{theorem}
+
+\bi{Benjamini \cite[p.~1]{Ben} asks about convergence along balls and explicitly allows subsequences. We use the planar order of distance levels, which need not be available in general Cayley graphs. The two limiting rooted laws will be denoted by $\gr$ and $\geo$.}
+{Benjamini \cite[第 1 页]{Ben} 提出了整列球的收敛问题，并明确允许先取子列。下面使用距离层的平面顺序，一般 Cayley 图未必有这种结构。将两种极限根分布分别记为 $\gr,\geo$。}
+
+\bi{Use free boundaries and weights $\exp(K\sum_{ij\in E}\sigma_i\sigma_j+h\sum_i\sigma_i)$, $K,h>0$, spins $\pm1$, counting edges once. Write $M$ for the limiting mean magnetization per site. Put}
+{取自由边界和权重 $\exp(K\sum_{ij\in E}\sigma_i\sigma_j+h\sum_i\sigma_i)$，$K,h>0$，自旋取 $\pm1$，每边计一次。以 $M$ 记每点平均磁化的极限。置}
+\begin{equation}\label{ising}
+ s=e^{-2K},\quad z=e^{-2h},\quad x=\sech^2 h,\quad
+ \frac{M}{\tanh h}=\sum_{n\ge0} a_n(s)x^n,\quad
+ \ell_n=\frac{a_n}{\beta_n},\qquad \beta_n=4^{-n}\binom{2n}{n}.
+\end{equation}
+\bi{The same notation with superscript $\bulk$ refers to the plus magnetization at one site of $G$. Use a superscript $H\in\{\gr,\geo\}$ for either average. Let $E_H$ be the field generated over $\Q$ by its finite rooted neighborhood probabilities.}
+{上标 $\bulk$ 表示完整格 $G$ 的单点正边界磁化。用上标 $H\in\{\gr,\geo\}$ 表示一种平均。记 $E_H$ 为其全部有限根邻域概率在 $\Q$ 上生成的域。}
+
+\begin{theorem}\label{shift}
+\bi{Fix $H$, $r\ge0$, and choose $c=a$ or $c=\ell$. For any nonzero polynomial $P$ over $\C$ in the displayed arguments,}
+{固定 $H$ 和 $r\ge0$，选 $c=a$ 或 $c=\ell$。对以所列各项为自变量的任意非零复多项式 $P$，}
+\[
+ P\big(n,s,\beta_n,(c^H_{n+j}(s))_{0\le j\le r},
+                    (c^\bulk_{n+j}(s))_{0\le j\le r}\big)=0
+\]
+\bi{holds identically in $s$ at only finitely many $n$. The same finite-zero assertion holds at any fixed $s_0\in(0,1)$ transcendental over $E_H$, with $s$ removed from the argument list and $s_0$ used in the coefficients $c$. In particular every transcendental $s_0$ works for graph balls.}
+{作为 $s$ 的恒等式只能在有限多个 $n$ 上成立。若固定的 $s_0\in(0,1)$ 在 $E_H$ 上超越，从自变量中删除 $s$，并在系数 $c$ 中代入 $s_0$，仍只有有限多个零点。对图球可以取任意超越数 $s_0$。}
+\end{theorem}
+
+\bi{One may omit all bulk entries. We make no joint assertion about the two boundary laws. The proof combines the bulk result of the companion paper \cite{A06} with a separate analysis of the mean coefficients. The phase-transition estimates of \cite{B11} enter only an application in Section~\ref{mom}.}
+{可以删去全部完整格自变量。本文没有同时处理两种边界分布之间的关系。证明把配套稿 \cite{A06} 的完整格结果与对平均系数的单独分析结合起来。配套稿 \cite{B11} 的相变估计仅用于第 \ref{mom} 节的一项应用。}
+
+\begin{theorem}\label{ar}
+\bi{Fix algebraic $s\in(0,1)$ and a positive integer $d_0$. Let $a_n$ be the graph-ball average. If $a_{n+d_0}=R(n,a_n)$ eventually for a rational function over $\C$ defined on that tail, then $R(T,X)=A(T)X+B(T)$ with $A,B\in F(s)(T)$ and $A\ne0$.}
+{固定代数数 $s\in(0,1)$ 和正整数 $d_0$。取图球平均 $a_n$。如果某个复有理函数 $R$ 从某个阶数起处处有定义且满足 $a_{n+d_0}=R(n,a_n)$，则 $R(T,X)=A(T)X+B(T)$，其中 $A,B\in F(s)(T)$，$A\ne0$。}
+\end{theorem}
+\bi{This leaves affine updates and recurrences involving several old terms at algebraic weights open. It concerns the moments $a_n$, with no corresponding height claim for $\ell_n$.}
+{代数键权下的仿射更新和涉及多个旧项的递推仍未判定。该结论涉及矩 $a_n$，本文不对 $\ell_n$ 的高度作同一断言。}
+
+\input{layers}
+\input{cuts}
+\input{law}
+\input{disk}
+\input{moments}
+\input{poles}
+\input{height}
+\input{contributions}
+\input{sources}
+\end{document}

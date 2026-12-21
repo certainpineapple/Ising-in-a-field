@@ -1,0 +1,68 @@
+\section{\bi{Which activity orders survive averaging?}{平均后能看到哪些活度阶数？}}\label{polesec}
+\bi{Fix one boundary law and suppress its superscript. In a sample $H$ the cut cost of a finite set counts only edges present in $H$. Put}
+{固定一种边界分布，以下略去其上标。在样本图 $H$ 内，有限集的割只计 $H$ 中的边。置}
+\[
+ B(k)=\min\{m:\Prob(\exists A\subset H,\ |A|=k,\ |\bd^H A|=m)>0\},
+ \qquad v_k=\ord_{s=0}D_k.
+\]
+\bi{Use $+\infty$ for the order of the zero polynomial. These events are measurable by taking a union over finite search radii. Almost surely all finite sets satisfy the corresponding lower bounds simultaneously, and $B(k)\asymp\log(k+1)$ by Theorem~\ref{geom}.}
+{零多项式的阶取 $+\infty$。在有限搜索半径上取可数并可知这些事件可测。几乎必然全部有限集同时满足相应下界，且由定理 \ref{geom} 有 $B(k)\asymp\log(k+1)$。}
+
+\begin{lemma}\label{budget}
+\bi{For all $k$, $v_k\ge c\log(k+1)$. At strict record lows of $B(k)/k$, one has $v_k=B(k)$ and $[s^{B(k)}]D_k>0$. Consequently}
+{对所有 $k$，有 $v_k\ge c\log(k+1)$。在 $B(k)/k$ 严格创新低时，$v_k=B(k)$ 且 $[s^{B(k)}]D_k>0$。从而}
+\begin{equation}\label{highest}
+ L(m)=\max(\{0\}\cup\{k:v_k\le m\})=\exp(\Theta(m)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Expand the logarithm. A product of nonempty configurations of total size $k=\sum k_i$, allowing repetitions, costs at least $\sum_i B(k_i)\ge c\log(1+k)$ since $\prod_i(1+k_i)\ge1+k$. We have used no subadditivity for the random environment. At a strict record every proper partition costs strictly more than $B(k)$. Minimizers must be connected by the same inequality applied to components. At cost $B(k)$ only the linear term contributes to the derivative, counting minimizing sets containing the root.}
+{展开对数，允许重复的非空构型乘积若总大小为 $k=\sum k_i$，代价至少为 $\sum_i B(k_i)\ge c\log(1+k)$，因为 $\prod_i(1+k_i)\ge1+k$。此处无需随机环境下的次可加性。在严格新低处，任何真分拆的代价都严格超过 $B(k)$。将同一比较用于连通分量可知极小集必连通。在代价 $B(k)$ 处仅对数的一次项对导数有贡献，计数包含根的极小集。}
+
+\bi{Mark every site covered by such a set. This is a bounded-radius test by connectivity. If the probability of a mark at the root were zero, so would be the expected number of marks within any fixed distance $l$. Indeed in finite graphs with a uniform root, summing over pairs gives the latter expectation as $\E[\ind_{\{\mathrm{root\ marked}\}}|B_H(o,l)|]$, an identity that passes to the local limit. The countable union over $l$ contradicts the defining positive probability. This is the bounded-range mass-transport argument \cite{AL}.}
+{标记被此类集合覆盖的每个点。由连通性，这是有界半径的检验。若根被标记的概率为零，则每个固定距离 $l$ 以内的标记数期望也为零。事实上在均匀取根的有限图上，对有序点对求和可将该期望写成 $\E[\ind_{\{\text{根有标记}\}}|B_H(o,l)|]$，等式可传到局部极限。对 $l$ 取可数并即与定义中的正概率矛盾。这是有界距离的质量输运论证 \cite{AL}。}
+
+\bi{For any $n$ choose the first minimizer $j$ of $B(i)/i$ over $i\le n$. Then $v_j=B(j)\le B(n)$ and $j\ge n/B(n)$, since $B(j)\ge1$. Taking $n=\lfloor e^{m/(2C)}\rfloor$ for $B(n)\le C\log(n+1)$ yields the exponential lower bound for every sufficiently large $m$. The bound on $v_k$ gives the upper one.}
+{任取 $n$，在 $i\le n$ 中取 $B(i)/i$ 首次达最小值的下标 $j$。则 $v_j=B(j)\le B(n)$，且因 $B(j)\ge1$ 有 $j\ge n/B(n)$。若 $B(n)\le C\log(n+1)$，取 $n=\lfloor e^{m/(2C)}\rfloor$，即得对全部充分大 $m$ 的指数下界。上界由 $v_k$ 的下界得到。}
+\end{proof}
+
+\paragraph{\bi{Mixing a bulk window with a boundary window.}{同时使用完整格与边界平均的窗口。}}
+\bi{We adapt the pole argument of \cite[Sections 2--4]{A06}. In the full tiling the positive edge constant $\iota=(q-2)\sqrt{1-4/((p-2)(q-2))}$ from \cite[Theorem 4.1 and discussion following (27)]{HJL} gives $\ord_s D_k^\bulk\ge\iota k$ by the same partition bound. It is irrational, since $m(m-4)$ lies strictly between $(m-3)^2$ and $(m-2)^2$ for $m=(p-2)(q-2)>4$. Hence the bulk shifts alone satisfy the conclusion of \cite[Theorem 1.1]{A06}. For either family introduce}
+{采用配套稿 \cite[第 2--4 节]{A06} 的极点论证。完整格的边等周常数为 $\iota=(q-2)\sqrt{1-4/((p-2)(q-2))}$ \cite[定理 4.1 及式 (27) 后的说明]{HJL}，同样的分拆下界给出 $\ord_s D_k^\bulk\ge\iota k$。该常数无理，因为对 $m=(p-2)(q-2)>4$，$m(m-4)$ 严格介于 $(m-3)^2$ 与 $(m-2)^2$ 之间。故只含完整格移位时适用配套稿 \cite[定理 1.1]{A06}。对任一族置}
+\begin{equation}\label{series}
+ U(T,s)=1-2\sum_{k\ge1}D_k(s)\prod_{i=0}^{k-1}\frac{T-i}{T+1+i}
+ \in\C(T)[[s]],\qquad U(n,s)=\ell_n(s).
+\end{equation}
+\bi{Each power uses finitely many terms, and the evaluation follows from \eqref{transform}. Bulk shifts of this series are algebraically independent over $\C(T,s)$ by the cited result, since a cleared formal relation would specialize at every nonnegative integer. For the boundary average all poles through power $m$ are among $-1,\ldots,-L(m)$. If $L(t)>L(t-1)$ the coefficient $[s^t]U$ has an actual simple pole at $-L(t)$, since only that final term reaches it and its numerator is nonzero there.}
+{每个幂只用有限项，整数处的取值来自式 \eqref{transform}。由所引结果，完整格级数的各移位在 $\C(T,s)$ 上代数独立，因为清分母后的形式关系可在每个非负整数处专化。边界平均到 $m$ 次为止的极点只可能在 $-1,\ldots,-L(m)$。若 $L(t)>L(t-1)$，则 $[s^t]U$ 在 $-L(t)$ 有真简单极点，因为仅末项能到达那里且分子不为零。}
+
+\bi{Suppose the two lists $U(T+j,s),U^\bulk(T+j,s)$ together have a nonzero polynomial relation $P$ with coefficients in $\C[T,s]$. Minimize total degree in the series variables. Some boundary variable occurs. For each such index $j$ the corresponding partial derivative evaluated on the series is nonzero by minimality. Denote its order by $b_j$ and its leading coefficient by $g_j(T)$. Take the least $b_j$, breaking ties by the largest $j$, say $j_*$. There are arbitrarily large $t$ with}
+{若两列 $U(T+j,s),U^\bulk(T+j,s)$ 合在一起有非零多项式关系 $P$，系数属 $\C[T,s]$，取级数变量总次数最小者。它必含边界变量。对每个出现的边界指标 $j$，由最低次数知相应偏导代入级数后非零。记其阶为 $b_j$，首项系数为 $g_j(T)$。选 $b_j$ 最小者，平局取最大 $j$，记作 $j_*$。有任意大的 $t$ 满足}
+\[
+ L(t)-L(t-1)>r,\qquad L(t)>(t+b_{j_*})/\iota+r .
+\]
+\bi{The first follows infinitely often from superlinear growth, the second eventually from \eqref{highest}. Set $m=t+b_{j_*}$. Truncate every series through $\lfloor m/2\rfloor$ to form a vector $V$, with remainder vector $W$. Since two remainders exceed degree $m$,}
+{第一式由超线性增长知无穷多次成立，第二式由式 \eqref{highest} 知最终成立。令 $m=t+b_{j_*}$。将全部级数截至 $\lfloor m/2\rfloor$ 得向量 $V$，余项向量记为 $W$。两个余项的乘积已超过 $m$ 次，故}
+\[
+ 0=[s^m]\left(P(V)+\sum_i (\partial_i P)(V)W_i\right).
+\]
+\bi{At $T=-L(t)-j_*$ the truncations and all bulk coefficients through order $m$ are regular. For large $m$ the derivative orders and leading terms for the boundary variables are unchanged by truncation. Only $g_{j_*}(T)[s^t]U(T+j_*,s)$ can have the displayed pole. A greater derivative order reaches at most $L(t-1)+r$, and a tied order has smaller shift. The fixed nonzero rational function $g_{j_*}$ cannot cancel poles at infinitely many distinct points. This proves joint formal independence.}
+{在 $T=-L(t)-j_*$ 处，截断部分以及至 $m$ 次的全部完整格系数均正则。充分大的 $m$ 下，截断不改变各边界偏导的阶及首项。只有 $g_{j_*}(T)[s^t]U(T+j_*,s)$ 能有该极点。偏导阶较大者至多达到 $L(t-1)+r$，同阶者的移位较小。固定非零有理函数 $g_{j_*}$ 无法在无穷多个不同点消去极点。联合形式独立性得证。}
+
+\paragraph{\bi{Sparsity and specialization.}{稀疏阶与专化。}}
+\bi{A nontrivial finite sum $\sum_d f_d(n)\beta_n^d$, with integer powers and rational-function coefficients over $\C$, has only finitely many positive integer zeros. We recall the argument from \cite[Section 4]{A06}, related to the product criterion in \cite[Theorems 9.1--9.2]{Sch}. Take a nontrivial real or imaginary part. Prove eventual strict sign for real sums by induction on the number of powers. Divide by one term, then take the first difference. Each remaining term $g(n)\beta_n^e$, $e\ne0$, acquires the coefficient}
+{有限和 $\sum_d f_d(n)\beta_n^d$ 若各幂为不同整数，系数为复有理函数且不全为零，则只有有限多个正整数零点。重述配套稿 \cite[第 4 节]{A06} 的论证，其依据与文献 \cite[定理 9.1、9.2]{Sch} 的乘积判据有关。取非平凡的实部或虚部。对实系数按项数归纳证明最终严格同号。除以一项后再作一阶差分，其余项 $g(n)\beta_n^e$，$e\ne0$，所得系数为}
+\[
+ g(n+1)\left(\frac{n+1/2}{n+1}\right)^e-g(n).
+\]
+\bi{It cannot vanish identically, since orders of a rational shift quotient sum to zero on each orbit modulo $\Z$, which fails here on the half-integers. The difference has one fewer term and eventually has strict sign. The normalized sum is then strictly monotone eventually, proving the induction since a single term is immediate.}
+{它不能恒零，因为有理函数移位商的零极点阶在模 $\Z$ 每条轨道上相加为零，而这里半整数轨道不满足。差分恰少一项，故最终严格同号，于是归一化的和最终严格单调。单项显然，归纳完成。}
+
+\bi{If the asserted identity held on an infinite set of orders, substitute \eqref{series}, using $a_{n+j}=\beta_n R_j(n)\ell_{n+j}$ with $R_j(n)=\beta_{n+j}/\beta_n$ rational. This substitution with $\beta_n$ kept as a variable is injective. At every power of $s$, the preceding argument forces each coefficient of a power of $\beta_n$ to vanish identically as a rational function of $n$. Joint formal independence excludes this.}
+{假设无穷多个阶数满足恒等式。代入式 \eqref{series}，再用有理函数 $R_j(n)=\beta_{n+j}/\beta_n$ 写出 $a_{n+j}=\beta_n R_j(n)\ell_{n+j}$。保留 $\beta_n$ 为变量时此代换为单射。固定每一个 $s$ 次数后，由上一段可知 $\beta_n$ 各幂的系数作为 $n$ 的有理函数均恒零，违反联合形式独立性。}
+
+\bi{At fixed $s_0$ use the distinct monomials of a proposed relation as columns and the infinite set of orders as rows, evaluating at symbolic $s$. Entries lie in $E_H[s]$. All full column minors vanish at $s_0$ despite possible arbitrary complex coefficients in the relation. Transcendence over $E_H$ forces those minors to vanish identically. A maximal independent set of rows over $E_H(s)$ then yields a nonzero common column relation. Clearing denominators contradicts the symbolic case, proving Theorem~\ref{shift}. The possible exceptional set for disks is countable, but the field argument does not reduce it to algebraic numbers.}
+{固定 $s_0$ 时，取假设关系中不同单项式为列、无穷多个阶数为行，保留 $s$ 为符号求值。矩阵元属 $E_H[s]$。即使关系中允许任意复系数，所有满列阶子式在 $s_0$ 处仍为零。因 $s_0$ 在 $E_H$ 上超越，子式均恒零。于是取 $E_H(s)$ 上极大无关行组就得到非零的公共列关系。清分母后与符号结论矛盾，定理 \ref{shift} 得证。测地盘的可能例外集可数，但这条域论证无法将它缩至代数数集。}
+
+\bi{In particular a fixed number $d$ of scalar registers, a finite table of rational instructions and arbitrary branch choices supplying no numeric data cannot emit either average sequence with bounded mean work at these fixed weights. Indeed for any instruction cap, $d+1$ consecutive outputs have finitely many possible short paths. On each valid path they are rational functions of $d$ initial values over $\C(n)$, hence algebraically dependent. Multiply the cleared nonzero relations and use Theorem~\ref{shift}. Only finitely many blocks can meet the cap, which may be taken arbitrarily large. This is the elimination argument of \cite[Theorem 7.1]{Cad}, \cite[Theorem 5]{Cle}. The only additional numeric inputs allowed here are fixed constants and the output index. This gives no general complexity bound.}
+{特别地，在上述固定键权下，用 $d$ 个标量寄存器、一张有限的有理运算指令表和不提供数值的任意分支，不能以有界平均步数依次输出任一平均序列。任给步数上限，连续 $d+1$ 项只有有限多条短路径。每条有效路径上这些输出都是 $d$ 个起始值在 $\C(n)$ 上的有理函数，故代数相关。将各非零关系清分母后相乘，再用定理 \ref{shift}，便知仅有限个块可满足该上限，而上限可任意大。这里使用文献 \cite[定理 7.1]{Cad}、\cite[定理 5]{Cle} 的消元论证。额外数值输入只允许固定常数和输出序号。不涉及一般算法的复杂度下界。}

@@ -1,0 +1,127 @@
+\section{\bi{Differentiability at an explicit placement}{一种具体排法下的可微阶数}}\label{sec:smooth}
+\subsection{\bi{The second term in the count}{计数的第二项}}
+\bi{For fixed $\rho>0$, beginning at a sufficiently large integer $l_0$, take}
+{给定 $\rho>0$，从充分大的整数 $l_0$ 开始，取}
+\begin{equation}\label{eq:placement}
+ j_l=\left\lceil l\sqrt{\log(l+2)}/\rho\right\rceil,\quad
+ k_l=\left\lceil j_l\sqrt{\log(j_l+2)}\right\rceil,\quad I=\{k_l:l\ge l_0\}.
+\end{equation}
+\bi{Writing $y=\log l$ gives $\log j_l=y+\tfrac12\log y-\log\rho+o(1)$ and hence}
+{写 $y=\log l$，则 $\log j_l=y+\tfrac12\log y-\log\rho+o(1)$，从而}
+\[
+ k_l=\frac l\rho\big(y+\tfrac14\log y-\tfrac12\log\rho+o(1)\big).
+\]
+\bi{First $l\sim\rho k/\log k$, then $\log l=\log k-\log\log k+\log\rho+o(1)$ for $k_l\le k<k_{l+1}$. Consecutive $k_l$ differ by $O_\rho(\log k_l)$ by the mean value theorem before rounding. Thus with $Y=\log k$,}
+{对 $k_l\le k<k_{l+1}$，先有 $l\sim\rho k/\log k$，再得 $\log l=\log k-\log\log k+\log\rho+o(1)$。取整前应用中值定理，可知相邻 $k_l$ 间距为 $O_\rho(\log k_l)$。故令 $Y=\log k$，有}
+\[
+ F_I(k)=\frac{\rho k}{Y}
+ \left(1+\frac{\tfrac34\log Y-\tfrac12\log\rho+o(1)}Y\right).
+\]
+\bi{Set $\ell(X)=\log\log X/\log X$. At fixed $K>\KL$, for $\sigma=\rho\lambda(K)/A_0$,}
+{置 $\ell(X)=\log\log X/\log X$。固定 $K>\KL$，令 $\sigma=\rho\lambda(K)/A_0$，有}
+\begin{equation}\label{eq:second}
+ \lambda F_I(k)=\sigma U_k+(3\sigma/4+o(1))U_k\ell(U_k).
+\end{equation}
+\bi{When $\sigma=1$, \eqref{eq:volume} and $m_k=O(U_k^{1/s})$ imply summability at equality in \eqref{eq:chi}. More precisely, for $Y_R=\log R$,}
+{若 $\sigma=1$，则式 \eqref{eq:volume} 和 $m_k=O(U_k^{1/s})$ 给出式 \eqref{eq:chi} 在等号处的可和性。更精确地，令 $Y_R=\log R$，有}
+\[
+ \log\big(\chi_v-\XI_v(R)\big)=-(3/4+o(1))Y_R\ell(Y_R).
+\]
+\bi{For the upper bound only groups with $U_k\ge Y_R-O(Y_R^{1/s})$ can contribute. Retain $\exp(-\eps U_k\ell(U_k))$ for summation, use eventual monotonicity of $U\ell(U)$, and send $\eps$ to zero. For the lower bound choose a group with $U_k=Y_R+Y_R^\zeta+O(1)$ where $1/s<\zeta<1$. Its first left buffer lies beyond the ball by \eqref{eq:volume} and contributes the required logarithmic order by \eqref{eq:two}.}
+{上界只需计入 $U_k\ge Y_R-O(Y_R^{1/s})$ 的各组。保留 $\exp(-\eps U_k\ell(U_k))$ 用于求和，使用 $U\ell(U)$ 最终单调递增，再令 $\eps$ 趋零。下界取 $U_k=Y_R+Y_R^\zeta+O(1)$ 的组，其中 $1/s<\zeta<1$。由式 \eqref{eq:volume}，其首个左缓冲框在球外，由式 \eqref{eq:two} 给出所需对数量级。}
+
+\subsection{\bi{A strip estimate}{复带内的估计}}
+\bi{Write $\mn$ for the free response on $\fp_k$ and $g_k=\mn-m_{v,k-1}$. Start after a fixed prefix containing $v$. For any $I$, \eqref{eq:plus}, GHS and spin reversal give $\sup_\R|g_k|\le C e^{-\lambda F_I(k)}$ since successive counts differ by at most one. On $|\Im h|\le1/(2N_k)$ the partition function has real part at least $\cos(1/2)$ times its value at $\Re h$, so each magnetization is bounded in absolute value by $1/\cos(1/2)$. Apply the three-lines theorem on both sides of the real axis. On $|\Im h|\le1/(4N_k(1+F_I(k)))$ the bound for $g_k$ loses at most a constant factor since the logarithmic loss in the exponential is at most $\lambda/2$. Cauchy's inequality yields for fixed integer $j\ge0$}
+{记 $\mn$ 为 $\fp_k$ 上的自由响应，$g_k=\mn-m_{v,k-1}$，从含 $v$ 的固定前缀之后开始。对任一 $I$，由式 \eqref{eq:plus}、GHS 和自旋反演，且相继两次计数至多相差一，有 $\sup_\R|g_k|\le C e^{-\lambda F_I(k)}$。在 $|\Im h|\le1/(2N_k)$ 内，配分函数实部至少为其在 $\Re h$ 处值的 $\cos(1/2)$ 倍，故每个磁化绝对值至多为 $1/\cos(1/2)$。在实轴上下分别应用三线定理。在 $|\Im h|\le1/(4N_k(1+F_I(k)))$ 内，$g_k$ 的界至多损失常数因子，指数项的对数损失至多为 $\lambda/2$。对固定整数 $j\ge0$，柯西不等式给出}
+\begin{equation}\label{eq:strip}
+ \sup_\R|g_k^{(j)}|\le C_j e^{-\lambda F_I(k)}[N_k(1+F_I(k))]^j .
+\end{equation}
+\bi{This bound holds also after changing to $u=\tanh h$ for $|u|\le1/2$. For \eqref{eq:placement} its logarithm is}
+{在 $|u|\le1/2$ 上换元为 $u=\tanh h$ 后也有此界。对式 \eqref{eq:placement} 的排法，右端对数为}
+\begin{equation}\label{eq:logupper}
+ (j-\sigma)U_k-(3\sigma/4+o(1))U_k\ell(U_k).
+\end{equation}
+\bi{The derivative bounds are summable for $j\le\sigma$, including integer equality. This proves the claimed positive differentiability assertion.}
+{当 $j\le\sigma$ 时导数界可和，包括整数等号情形。这就证明了所述各阶连续导数的存在性。}
+
+\subsection{\bi{A positive contribution from one group}{单组给出的正贡献}}
+\bi{For a finite free graph put $x=1-u^2$, $F_v=\av{\sigma_v}/u$ and $U_{va}=\Cov(\sigma_v,\sigma_a)$. The variable $x$ for magnetization goes back at least to Bessis, Drouffe and Moussa \cite{BDM}. We recall from \cite{Rep} that $U_{va}$ and $F_v$ have nonnegative coefficients at $x=0$ and that the latter are nondecreasing in the couplings. Their radii exceed one. Indeed the Lee--Yang circle theorem \cite{LY} puts finite poles at $x=\sec^2\theta>1$ after folding the conjugate zeros, and spin reversal gives rationality in $x$. Thus the comparisons also hold in powers of $y=x-1$.}
+{对有限自由图，置 $x=1-u^2$、$F_v=\av{\sigma_v}/u$ 和 $U_{va}=\Cov(\sigma_v,\sigma_a)$。用 $x$ 展开磁化至少可追溯到 Bessis、Drouffe 和 Moussa \cite{BDM}。这里回顾 \cite{Rep} 的结论，$U_{va}$ 与 $F_v$ 在 $x=0$ 处的系数非负，后者随各耦合不减。展开半径大于一。事实上，由 Lee--Yang 圆定理 \cite{LY}，折叠共轭零点后有限极点在 $x=\sec^2\theta>1$，由自旋反演得关于 $x$ 的有理性。故按 $y=x-1$ 展开也有相同的比较。}
+
+\bi{Use independent copies $\sigma,\tau$ with half-sums $s_i$ and half-differences $d_i$. For $e=ab$ write}
+{取独立副本 $\sigma,\tau$，半和、半差为 $s_i,d_i$。对 $e=ab$ 记}
+\[
+ P=Ze^{-\sum K_e}/(2\cosh h)^{|V|},\quad R_D=P_{G-D}/P_G,\quad
+ L_e=1-\av{\sigma_a\sigma_b}.
+\]
+\bi{The covariance identities are}
+{协方差恒等式给出}
+\[
+ U_{va}=2\av{d_vd_a},\qquad u\partial_{K_e} F_v=2\av{d_v(d_a s_b+s_a d_b)} .
+\]
+\bi{Expand each $e^{2K_{ij}d_i d_j}$ as one plus its difference from one. The selected component $D$ of $v$ must contain the other difference insertion by sign reversal, and exclude a sum insertion. On it $s_i=0$ and $d_i=\pm1$. The remaining sum gives the two-copy weight on $G-D$, hence}
+{把每条边的 $e^{2K_{ij}d_i d_j}$ 展为一加其与一之差。由反号对称，所选边中 $v$ 的分量 $D$ 必含另一个差变量插入点且不含和变量插入点。其上 $s_i=0$、$d_i=\pm1$。余下求和给出 $G-D$ 的双副本权重，故}
+\begin{align*}
+ U_{va}&=\sum_{D\supseteq\{v,a\}}W_D(v,a),\\
+ \partial_{K_e} F_v&=\sum_{D\ni v,a,\ D\not\ni b}W_D(v,a)F_b^{G-D}
+              +\sum_{D\ni v,b,\ D\not\ni a}W_D(v,b)F_a^{G-D}.
+\end{align*}
+\bi{Here $W_D(v,a)=2(x/2)^{|D|}R_D^2 e^{-2\sum_{e\cap D\ne\varnothing}K_e}T_D(v,a)$. The factor $T_D$ averages $d_vd_a$ times the sum over connected spanning edge sets of $D$ of products of $\cosh(2K_{ij})-1+d_i d_j\sinh(2K_{ij})$, over independent signs on $D$. Only nonnegative terms survive. The identities}
+{其中 $W_D(v,a)=2(x/2)^{|D|}R_D^2 e^{-2\sum_{e\cap D\ne\varnothing}K_e}T_D(v,a)$。因子 $T_D$ 的求法为在 $D$ 的连通生成边集上求和，每项是各边的 $\cosh(2K_{ij})-1+d_i d_j\sinh(2K_{ij})$ 之积，再乘 $d_vd_a$ 后对独立符号平均。只有非负项留下来。恒等式}
+\[
+ 2x L_e'=\sum_v\partial_{K_e} F_v,\qquad
+ P_{G\setminus e}/P_G=1+(e^{2K_e}-1)L_e/2
+\]
+\bi{follow by differentiating $-2x\partial_x\log P=\sum_v(F_v-1)$ and deleting the edge. Induct on degree for all finite graphs simultaneously. At zero degree $R_D,F_v$ are one and $U_{va},L_e,\partial_{K_e}F_v$ are zero. The factors $x^{|D|}$ then give nonnegativity of the next coefficients of $U_{va},\partial_{K_e}F_v$, hence of $L_e$. Delete all bonds meeting $D$ one by one to obtain the claim for $R_D$ by multiplication. Integrating in the couplings gives it for $F_v$ together with monotonicity.}
+{分别由对 $-2x\partial_x\log P=\sum_v(F_v-1)$ 求导和删除该边得到。在所有有限图上同时按次数归纳。零次项中 $R_D,F_v$ 为一，$U_{va},L_e,\partial_{K_e}F_v$ 为零。因子 $x^{|D|}$ 让 $U_{va},\partial_{K_e}F_v$ 的下一阶系数非负，进而 $L_e$ 也如此。逐条删除碰到 $D$ 的边，乘积给出 $R_D$ 的结论。沿耦合积分即得 $F_v$ 的结论及其单调性。}
+
+\bi{Let $D_k=F_v^{\fp_k}-F_v^{\fp_{k-1}}$ and $a_{n,k}=[y^n]D_k(1+y)$. To extend the prefix, first attach the first left buffer of the next group only by the height-zero bond $ab$, with $a$ in the old graph. Direct summation gives}
+{令 $D_k=F_v^{\fp_k}-F_v^{\fp_{k-1}}$ 和 $a_{n,k}=[y^n]D_k(1+y)$。扩大前缀时先只以高度零的键 $ab$ 接到下一组第一个左缓冲框，$a$ 在旧图中。直接求和得}
+\[
+ F_v^{\rm joined}-F_v^{\rm old}
+  =\frac{t U_{va}^{\rm old} F_b^{\rm buffer}}
+         {1-t y F_a^{\rm old}F_b^{\rm buffer}},\qquad t=\tanh K .
+\]
+\bi{In powers of $y$ this dominates $t C_{\rm old}(v,a) F_b^{\rm buffer}$ coefficient by coefficient. Restoring all remaining bonds preserves the bound. Write $F_b^{\rm buffer}=\sum_i c_i x^i$. By \eqref{eq:HST} and FK comparison, $\sum_i c_i\ge cV$ with $V=V_{m_k}$. Set $z'=64/(cV)^2$, $J=\lfloor1/(4z')\rfloor$. Since $(1-z')^J\ge1/2$ for large $V$,}
+{按 $y$ 展开时，各阶系数至少为 $t C_{\rm old}(v,a) F_b^{\rm buffer}$ 的相应值。恢复其余键保留下界。写 $F_b^{\rm buffer}=\sum_i c_i x^i$。由式 \eqref{eq:HST} 及 FK 比较，$\sum_i c_i\ge cV$，其中 $V=V_{m_k}$。取 $z'=64/(cV)^2$、$J=\lfloor1/(4z')\rfloor$。大 $V$ 时 $(1-z')^J\ge1/2$，故}
+\[
+ \sum_{i\le J}c_i\le 2 F_b^{\rm buffer}(1-z')\le2/\sqrt{z'}=cV/4.
+\]
+\bi{Multiply the remaining terms by $\binom{i}{n}$ for a fixed $n$. This gives at least $c_n V^{2n+1}$ in degree $n$ at $x=1$. From \eqref{eq:two} in the old prefix and \eqref{eq:strip} in variable $u$, for $r=2n+1$ we obtain}
+{对余下各项乘 $\binom{i}{n}$，其中 $n$ 固定。由此在 $x=1$ 的 $n$ 次项得到至少 $c_n V^{2n+1}$。由旧前缀上的式 \eqref{eq:two} 和变量 $u$ 下的式 \eqref{eq:strip}，对 $r=2n+1$ 得}
+\begin{equation}\label{eq:coef}
+ c_n e^{-\lambda F_I(k)} V_{m_k}^r
+ \le a_{n,k}\le C_n e^{-\lambda F_I(k)}[N_k(1+F_I(k))]^r .
+\end{equation}
+
+\subsection{\bi{The first term beyond the Taylor polynomial}{Taylor 多项式以后的首项}}
+\bi{Take $r=2n+1$ to be the least positive odd integer strictly exceeding $\sigma$. All derivatives of $D_k$ are nonnegative on $[0,1]$ by the coefficient comparison at zero. For $u>0$ put}
+{令 $r=2n+1$ 为严格超过 $\sigma$ 的最小正奇数。由零点处的系数比较，$D_k$ 的各阶导数在 $[0,1]$ 非负。对 $u>0$ 置}
+\[
+ R_{n,k}=(-1)^n\left[uD_k(1-u^2)-\sum_{j<n}(-1)^j a_{j,k}u^{2j+1}\right].
+\]
+\bi{Taylor's integral remainder at $x=1$, applied at two successive orders, gives}
+{在 $x=1$ 处连续用两阶 Taylor 积分余项，得}
+\[
+ 0\le R_{n,k}\le a_{n,k}u^r,\qquad
+ R_{n,k}\ge a_{n,k}u^r-a_{n+1,k}u^{r+2}.
+\]
+\bi{These also hold for $n=0$ by monotonicity and for the first finite prefix with its own coefficients. By \eqref{eq:strip} the subtracted derivatives sum to the Taylor coefficients of the limiting magnetization in $u$. Thus the absolute value of the total remainder is the sum of all these nonnegative terms.}
+{当 $n=0$ 时由单调性也成立，首个有限前缀用其自身系数亦成立。由式 \eqref{eq:strip}，所减的各阶导数求和给出极限磁化按 $u$ 的 Taylor 系数。故总余项的绝对值正是这些非负项的和。}
+
+\bi{Write $X=\log(1/u)$ and choose $k$ with $U_k=X-X^\zeta+O(1)$, $1/s<\zeta<1$, possible since $U_{k+1}-U_k=o(1)$. By \eqref{eq:coef},}
+{写 $X=\log(1/u)$。取 $U_k=X-X^\zeta+O(1)$，其中 $1/s<\zeta<1$，这由 $U_{k+1}-U_k=o(1)$ 保证。由式 \eqref{eq:coef} 得}
+\[
+ \log(a_{n+1,k}u^2/a_{n,k})\le -2X+2U_k+O_n(U_k^{1/s}+\log k)\longrightarrow-\infty.
+\]
+\bi{This one term gives a lower bound for the log remainder of $-\sigma X-(3\sigma/4+o(1))X\ell(X)$ by \eqref{eq:second}, since $X^\zeta=o(X\ell(X))$. For $U_k\le X$ apply the upper bound $a_{n,k}u^r$. For small $\eps>0$ the function $(r-\sigma)U-(3\sigma/4-\eps)U\ell(U)$ eventually increases, so evaluating at $U=X$ and summing $O(X\log X)$ terms gives the required upper bound with $\eps$ loss. The initial terms cost $O(u^r)$.}
+{由式 \eqref{eq:second} 且 $X^\zeta=o(X\ell(X))$，单取这一项便给出对数余项的下界 $-\sigma X-(3\sigma/4+o(1))X\ell(X)$。对 $U_k\le X$ 用上界 $a_{n,k}u^r$。给定小 $\eps>0$，函数 $(r-\sigma)U-(3\sigma/4-\eps)U\ell(U)$ 最终递增，故以 $U=X$ 的值控制并加总 $O(X\log X)$ 项，得到带 $\eps$ 损失的上界。初始各项为 $O(u^r)$。}
+
+\bi{For $U_k>X$ use the definition of $R_{n,k}$ and \eqref{eq:strip} for the unexpanded increment. The terms are bounded by a constant times}
+{对 $U_k>X$ 用 $R_{n,k}$ 的定义，并对未展开的增量用式 \eqref{eq:strip}。各项至多为常数乘}
+\[
+ \exp\big(-jX+(j-\sigma)U_k-(3\sigma/4-\eps)U_k\ell(U_k)\big),
+ \quad j\in\{0\}\cup\{1,3,\ldots,r-2\}.
+\]
+\bi{As $j\le\sigma$, the first two terms in the exponent sum to at most $-\sigma X$. Retain $\eps U_k\ell(U_k)$ in the decay for summation and use monotonicity on the rest. Let $\eps\downarrow0$. Substituting $u=\tanh h$ changes the Taylor remainder by $O(|h|^r)$ and the logarithmic variable by $o(1)$ for $h>0$. Spin reversal gives \eqref{eq:rest} on both sides. This remainder is larger in magnitude than any constant times $|h|^{\lfloor\sigma\rfloor+1}$ near zero, excluding that order of continuous differentiability and proving Theorem~\ref{th:tune}.}
+{因 $j\le\sigma$，指数的前两项之和至多为 $-\sigma X$。留出 $\eps U_k\ell(U_k)$ 的衰减求和，余下部分用单调性。令 $\eps\downarrow0$。代回 $u=\tanh h$，在 $h>0$ 时 Taylor 余项只增加 $O(|h|^r)$ 的误差，对数变量只改变 $o(1)$。由自旋反演即得两侧的式 \eqref{eq:rest}。趋于零时该余项的绝对值大于 $|h|^{\lfloor\sigma\rfloor+1}$ 的任意常数倍，排除了该阶连续可微性，定理 \ref{th:tune} 得证。}

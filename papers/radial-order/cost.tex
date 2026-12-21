@@ -1,0 +1,185 @@
+\section{\bi{Necessary cost of crossing a frame}{穿过外框的必要代价}}\label{sec:cost}
+\subsection{\bi{Pressure and a change of radial units}{压强与径向尺度变换}}
+\bi{Write $Q(v,R)$ for the closed box of radius $R$ in $d$. On layer $r$ abbreviate $a=L_{r-1}$, $V=V_{r-1}$ and $b=b_r$. Since $F(x)/x$ is nondecreasing and jumps by factors in $[8/3,4)$,}
+{记 $Q(v,R)$ 为按 $d$ 取的闭方盒。处在第 $r$ 层时简记 $a=L_{r-1}$、$V=V_{r-1}$、$b=b_r$。因 $F(x)/x$ 非减，跳跃倍数在 $[8/3,4)$ 中，故}
+\[
+ 2F(x)\le F(2x)\le8F(x),\qquad K_0=\sup_{z\ne0} F(|z|_\infty)^2J(z)<\infty.
+\]
+\bi{Here we used equivalence of norms. For $a\le R<ba$ a box meets a bounded number of $r$-frames and $O(1+R/a)$ children in each. Summing over dyadic shells gives}
+{第二式用了范数等价性。对 $a\le R<ba$，方盒只遇有界个 $r$ 级外框，各有 $O(1+R/a)$ 个子块与之相交。按二进壳层求和得}
+\begin{equation}\label{eq:tail}
+ |Q(v,R)|\le C F(R),\qquad
+ \sum_{d(v,y)\ge R}J(y-v)\le CK_0/F(R).
+\end{equation}
+\bi{Thus edges touching $Q(v,8R)$ with length $\ge\eta R$ have total coupling $O_\eta(K_0)$ at fixed $\eta>0$, using a constant adjustment at small radii. Constants below may vary.}
+{所以固定 $\eta>0$ 后，触及 $Q(v,8R)$ 的长度至少为 $\eta R$ 的边总耦合至多为 $O_\eta(K_0)$，小半径处另调常数。下文常数可变。}
+
+\bi{We recall the pressure argument of \cite[Sec.~1]{jump}. Truncate at fixed range $R$ and cut the bonds between copies of $C_n$. Only outer strips are affected, costing $O_{\beta,R}(L_n/V_n)$ per site. Since $L_n/V_n\le(3/8)^n$, this proves convergence of the truncated pressure. Equation~\eqref{eq:tail} restores all ranges and the same limit holds for plus boundaries uniformly over copies. Let $T_n(x)$ denote the $n$-block of $x$. Put}
+{重述文献 \cite[第 1 节]{jump} 的压强论证。先在固定距离 $R$ 截断，再切开各份 $C_n$ 之间的边。只影响外沿条带，每点代价为 $O_{\beta,R}(L_n/V_n)$。由 $L_n/V_n\le(3/8)^n$，截断压强收敛。再由式 \eqref{eq:tail} 恢复全部距离，正边界压强也对各副本一致趋于同一极限。令 $T_n(x)$ 为 $x$ 所在的 $n$ 级块。记}
+\[
+ \rho_{n,x}=\av{\sigma_x}_{T_n(x),\beta,0}^{+},\qquad
+ M_n=\sup_{T\simeq C_n} V_n^{-1}\sum_{x\in T}\rho_{n,x}.
+\]
+\bi{The supremum is over aligned copies. By boundary monotonicity $M_n$ decreases. Field convexity gives $M\ge\lim M_n$ using the positive secants of plus-boundary pressures. Conversely, imposing plus boundaries on every $n$-block bounds the average magnetization of a larger free block at field $h>0$ by $M_n+h V_n$, by the covariance bound. Integrate over the field, let the large volume tend to infinity, then $h\downarrow0$, then $n\to\infty$. Thus $M_n\downarrow M$. Uniform bounds on the $\beta$-derivatives at fixed $n$ follow from summability. Hence $M$ is upper semicontinuous and, by ferromagnetic monotonicity, right continuous. Also $\inf_v m_v^+>0$ implies $M>0$.}
+{上确界取遍实际对齐副本。由边界单调性 $M_n$ 递减，正边界压强对场的凸性及正向割线给 $M\ge\lim M_n$。反向在每个 $n$ 级块施加正边界，利用协方差界，较大自由块在 $h>0$ 时的平均磁化至多为 $M_n+hV_n$。先对场积分，依次令大体积趋于无穷、$h\downarrow0$、$n\to\infty$。于是 $M_n\downarrow M$。可和性给出固定 $n$ 时关于 $\beta$ 的一致导数界。故 $M$ 上半连续，再由铁磁单调性知其右连续。还有 $\inf_v m_v^+>0$ 推出 $M>0$。}
+
+\bi{We use the ferromagnetic inequalities and the random-cluster representation \cite{GKS,Holley,Grimmett}. In the wired law $\phi_X^w$ on a finite domain, endpoints outside $X$ are identified but edges retain their labels. The plus magnetization equals the probability of exiting by actual open edges. The single-edge conditional probabilities are $\tanh(\beta J)$ or $1-e^{-2\beta J}$. Consequently a prescribed set of bonds can be closed at a cost at most $2\beta\sum J$ in negative logarithm. The wired law on a subdomain bounds increasing events from above if only edges not touching it and possibly some closed edges touching it have been revealed. Decreasing events are positively associated. Infinite families of edges incident to finite domains are handled by truncation using \eqref{eq:tail}.}
+{采用铁磁不等式和随机簇表示 \cite{GKS,Holley,Grimmett}。在有限域的接线律 $\phi_X^w$ 下，域外端点视为同一点，边仍保留标签。正边界磁化等于经真实开边走出该域的概率。单边条件开率为 $\tanh(\beta J)$ 或 $1-e^{-2\beta J}$，故关闭指定一批边的负对数代价至多为 $2\beta\sum J$。若已揭示的边不触及子域，或虽触及子域但已知关闭，则增事件概率至多为该子域接线律下的概率。减事件正关联。对触及有限域的无穷多条边，可先按式 \eqref{eq:tail} 截断。}
+
+\bi{For the rest of this section suppose $S=\infty$. For fixed $c>0$ put $g_c(x)=F(x)^2f(\defn{cx})$. This function is bounded. We will use}
+{本节以下设 $S=\infty$。固定 $c>0$，置 $g_c(x)=F(x)^2f(\defn{cx})$，这是有界函数。下面将使用}
+\begin{equation}\label{eq:units}
+ \int_1^R w(x)g_c(x)\frac{\dd x}x
+   =c^{-2}\int_1^R w(y)g_1(y)\frac{\dd y}y+O_c(1).
+\end{equation}
+\bi{Indeed set $y=cx$. When $x,y$ lie in the same layer the integrands match after the factor $c^{-2}$. For the exceptions, each endpoint $L_r$ contributes at most $O_c(2^{-r})$ since the logarithmic width is at most $|\log c|$ and only a bounded number of layers can intervene. The two outer endpoint shifts cost $O_c(1)$.}
+{令 $y=cx$。当 $x,y$ 同层时，被积式相差因子 $c^{-2}$。余下部分中，每个层端点 $L_r$ 的贡献为 $O_c(2^{-r})$，因为对数宽度至多为 $|\log c|$，中间只能隔有界个层。两端积分限的变化只需 $O_c(1)$。}
+
+\subsection{\bi{Bridges across a strip}{越过条带的桥}}
+\bi{Fix a coordinate direction $e$ and put $c=N(e)$. In a rectangle of $k$ aligned consecutive columns of $C_{r-1}$ and $h=1,2$ rows, all present, the length is $\ell=ka$. Here $h$ counts rows and the external field is zero. A crossing goes from longitudinal coordinate $\le\ell/8$ to $\ge7\ell/8$ by internal open edges of length $<\ell/64$, and may switch rows. Set}
+{固定坐标方向 $e$，置 $c=N(e)$。取连续 $k$ 列、$h=1,2$ 排对齐的 $C_{r-1}$，每个副本都实际存在，矩形长度为 $\ell=ka$。此处 $h$ 指排数，外场为零。横穿指由纵向坐标 $\le\ell/8$ 经长度 $<\ell/64$ 的内部开边到达 $\ge7\ell/8$ 处，允许换排。记}
+\[
+ Q_{r,h}^e(k)=\sup_X[-\log \phi_X^w(\text{\bi{no crossing}{无横穿}})],
+ \qquad q_{r-1,h}^e=Q_{r,h}^e(1).
+\]
+\bi{The supremum runs over those rectangles and is zero for an empty family. Closing all internal bonds gives finiteness. We refine the recursion of \cite[Sec.~2]{jump}, following the exposure in \cite[Supplement X, (S74)--(S82)]{Wang}.}
+{上确界取遍上述矩形，空集时取零。关闭全部内部边即知其有限。下面细化文献 \cite[第 2 节]{jump} 的递推，采用文献 \cite[补充材料 X，式 (S74)--(S82)]{Wang} 的揭示方法。}
+
+\begin{lemma}\label{le:bridge}
+\bi{For every $\eps>0$, all sufficiently large $r$, every integer $\lambda\ge128$ and $1\le k\le b/(128\lambda)$, suppressing $e,r$ on the left and right,}
+{对任意 $\eps>0$、所有充分大 $r$、每个整数 $\lambda\ge128$ 及 $1\le k\le b/(128\lambda)$，省略 $e,r$ 后有}
+\begin{equation}\label{eq:step}
+ \begin{split}
+ Q_h(\lambda k)\le{}&\pos{Q_h(k)-\log\lambda}+C_\eps\\
+ &+2\beta h^2\left(M^2\int_{ka}^{\lambda ka}g_c(x)\frac{\dd x}x+\eps\log\lambda\right).
+ \end{split}
+\end{equation}
+\bi{The constant can depend on $\beta,J,N$ but is independent of $\lambda,k,r$.}
+{常数可依赖 $\beta,J,N$，与 $\lambda,k,r$ 无关。}
+\end{lemma}
+
+\begin{proof}
+\bi{Fix $n$ and take $L_n<a/128$. Call an internal edge $xy$ of length at least $a$ a bridge if it opens and both endpoints can exit their own $n$-blocks without it. Its probability in the wired rectangle of length $\lambda\ell$ is at most}
+{先固定 $n$，取 $L_n<a/128$。若长度至少为 $a$ 的内部边 $xy$ 打开，且两端都能不经该边走出各自的 $n$ 级块，就称其为桥。在长 $\lambda\ell$ 的接线矩形中，其概率至多为}
+\[
+ 2\beta J(y-x)(\rho_{n,x}\rho_{n,y}+\delta_r),\qquad
+ \delta_r=2\beta K_0 V_n^2/F(a-2L_n)^2 .
+\]
+\bi{First extract the conditional opening bound. In the original law charge any open edge between the two blocks, including $xy$, to $\delta_r$. Given all those edges closed, expose the edges touching the first block. This determines its exit event and still leaves the second exit bounded by the wired probability. The first exit has the same wired comparison.}
+{先提出该边的条件开率上界。在原测度下，把两块间任一开边的概率计入 $\delta_r$，其中包括 $xy$。条件于这些边全闭，揭示触及第一块的边即可确定其逃逸事件，第二块的逃逸概率仍有接线律上界。第一块也适用同样的接线比较。}
+
+\bi{In the middle half choose between $\lambda/8$ and $\lambda$ disjoint candidate strips of length $\ell$, aligned with the columns and separated by at least $\ell$. A strip qualifies if}
+{在中间一半区域内按列选取 $\lambda/8$ 至 $\lambda$ 个长度为 $\ell$ 的候选段，相邻间隔至少 $\ell$。称候选段合格，若}
+\begin{enumerate}
+\item \bi{no open edge of length $\ge\ell/64$, including an exterior edge, touches a point of the large rectangle within $\ell/8$ of the candidate, and}
+{没有长度 $\ge\ell/64$ 的开边触及大矩形中距候选段 $\ell/8$ 以内的点，包括出域边，且}
+\item \bi{no internal bridge of length $<\lambda\ell/64$ spans the strip from strictly left to strictly right.}
+{没有长度 $<\lambda\ell/64$ 的内部桥从候选段严格左侧直达严格右侧。}
+\end{enumerate}
+\bi{The first requirement has bounded cost by \eqref{eq:tail}. For the second, bridge probabilities are uniformly $o_r(1)$, so association of their complements bounds the cost by $1+o_r(1)$ times their sum. At separation $p$ columns, $k+1\le p\le\lambda k$, at most $h^2p$ pairs of children span the strip. Each pair satisfies $\sum_{x,y}\rho_{n,x}\rho_{n,y}\le V^2M_n^2$. Choose an integer $D\ge1+2N(e^\perp)/c$. For $p>D$, $N(y-x)\ge c(p-D)a$ by the triangle inequality. The finite-range addition vanishes at large $r$. Terms with $p\le D$ cost $O(1)$ since $d(x,y)>(p-1)a$. For the others}
+{第一项由式 \eqref{eq:tail} 只需有界代价。第二项中，单桥概率一致为 $o_r(1)$，故由补事件正关联，代价至多为各桥概率之和的 $1+o_r(1)$ 倍。间隔 $p$ 列时，$k+1\le p\le\lambda k$，跨越该段的子块对至多 $h^2p$ 个。每对满足 $\sum_{x,y}\rho_{n,x}\rho_{n,y}\le V^2M_n^2$。取整数 $D\ge1+2N(e^\perp)/c$。当 $p>D$ 时，由三角不等式 $N(y-x)\ge c(p-D)a$。大层上有限程项消失。因 $d(x,y)>(p-1)a$，$p\le D$ 的各项总共只需 $O(1)$。其余各项满足}
+\[
+ V^2\!\!\!\sum_{\substack{k<p\le\lambda k\\p>D}}
+ p f(\defn{c(p-D)a})
+ \le \int_{ka}^{\lambda ka}g_c(x)\frac{\dd x}x+O(1).
+\]
+\bi{Indeed write $j=p-D$. We have $V^2 f(\defn{cja})\le C/j^2$ by norm scaling and \eqref{eq:scale}. Discarding the $O(D)$ end terms costs a constant. For $j>k$ the integral on $[(j-1)a,ja]$ contributes at least $V^2(j-1/2)f(\defn{cja})$, and the coefficient error sums to $O(1)$. Since $g_c$ is bounded, first taking $n$ large and then $r$ large yields a cost bound $B$ equal to the last line of \eqref{eq:step} plus a constant independent of $\lambda$.}
+{令 $j=p-D$。范数伸缩与式 \eqref{eq:scale} 给 $V^2 f(\defn{cja})\le C/j^2$。略去 $O(D)$ 个端项只需常数代价。当 $j>k$，区间 $[(j-1)a,ja]$ 上的积分至少为 $V^2(j-1/2)f(\defn{cja})$，系数误差之和为 $O(1)$。由 $g_c$ 有界，先选大 $n$，再选大 $r$，得到合格事件的负对数代价上界 $B$，等于式 \eqref{eq:step} 末行加上与 $\lambda$ 无关的常数。}
+
+\bi{A simple crossing path must cross every qualifying strip. Between the last visit strictly to its left before first reaching its right and that first arrival, a direct jump would be a bridge, since both remaining arms exit the endpoint blocks. Otherwise the path enters and leaves the strip by short edges and crosses it internally.}
+{简单横穿路径必须穿过每个合格段。取首次到达其严格右侧前最后一次位于其严格左侧的点。若一步直达，则两端余下路径均走出端点小块，该步为桥。否则路径经短边进入和离开该段，并在段内横穿。}
+
+\bi{Reveal the edges of length $\ge\ell/64$ touching the large rectangle, then the shorter edges touching the $n$-blocks of endpoints of open internal long edges. This determines the set $U$ of qualifying strips. Because $L_n+\ell/64<\ell/8$, no short edge touching a qualifying strip has been seen. Reveal these strips successively. Wired domination bounds each conditional chance of crossing by $1-e^{-Q_h(k)}$. With $|U|\le\lambda$ and $\E|U|\ge\lambda e^{-B}/8$,}
+{先揭示触及大矩形的长度 $\ge\ell/64$ 的边，再揭示触及已开内部长边端点所在 $n$ 级块的短边。这就确定合格段集合 $U$。因 $L_n+\ell/64<\ell/8$，触及合格段的短边均未被看过。依次揭示各合格段，接线支配给每一次横穿的条件概率上界 $1-e^{-Q_h(k)}$。由 $|U|\le\lambda$ 和 $\E|U|\ge\lambda e^{-B}/8$，}
+\[
+ e^{-Q_h(\lambda k)}
+ \ge (1-e^{-1})\min(e^{-Q_h(k)},1/\lambda)\,\lambda e^{-B}/8 .
+\]
+\bi{Here the bound holds for each large rectangle before taking the infimum. Taking logarithms finishes the proof.}
+{这里对每个大矩形先有相同下界，再取下确界。取对数即得结论。}
+\end{proof}
+\subsection{\bi{Completing a frame and blocking several annuli}{整框拼接和多圈阻断}}
+\bi{For the fixed $\lambda$ put}
+{固定 $\lambda$，置}
+\[
+ N_r=\max(0,\lfloor\log_\lambda(b_r/128)\rfloor),\qquad k_i=\lambda^i,\qquad
+ k_*=k_{N_r}.
+\]
+\bi{Suppressing $e$, we have}
+{省略方向 $e$，则}
+\begin{equation}\label{eq:frame}
+ q_{r,1}\le 2Q_{r,1}(k_*)+C_\lambda,\qquad
+ q_{r,2}\le 2Q_{r,1}(k_*)+Q_{r,2}(k_*)+C_\lambda .
+\end{equation}
+\bi{Take $k_*$ central columns in each passage along the chosen axis, or one central column if $b<128$. One frame has two single rows. A stacked pair has two single rows and one double row at the seam. Close all internal edges of length at least $k_*a/64$, costing $C_\lambda$ by \eqref{eq:tail} since $b/k_*\le128\lambda$. Require all the indicated crossings to fail, using wired domination and positive association. A path between the two end bands would have to cross a central piece without changing passage. The gaps between passages are at least $(b-2)a$ and the central piece separates the end bands even for $b=3$. This proves \eqref{eq:frame}.}
+{沿所选方向各通道取居中 $k_*$ 列，$b<128$ 时取中间一列。单框有两条单排，叠放的双框有两条单排和接缝处一条双排。关闭所有长度至少 $k_*a/64$ 的内部边。因 $b/k_*\le128\lambda$，由式 \eqref{eq:tail} 代价至多 $C_\lambda$。利用接线支配与正关联，要求上述各段横穿均失败。连接左右端带的路径必在同一通道内穿过中段。各通道间距至少 $(b-2)a$，即使 $b=3$ 中段仍把两端带分开。式 \eqref{eq:frame} 得证。}
+
+\begin{lemma}\label{le:rings}
+\bi{Suppose at each of $m$ scales $s$ there are at most $C$ prescribed rectangles in $Q(v,7s)\setminus Q(v,s)$, with crossing costs at most $C$. Suppose failure of all their crossings and absence of open edges of length $\ge\eta s$ touching $Q(v,8s)$ prevent escape from this latter box. If $T\ge16$, $s_1\ge T/\eta$, and $s_{i+1}>T^2s_i$, then in any wired domain containing $Q(v,Ts_m)$,}
+{设在 $m$ 个尺度 $s$ 上各有至多 $C$ 个指定矩形位于 $Q(v,7s)\setminus Q(v,s)$，横穿失败的负对数代价至多 $C$。假定若这些矩形均无横穿且无长度 $\ge\eta s$ 的开边触及 $Q(v,8s)$，则不能逃出后一方盒。若 $T\ge16$、$s_1\ge T/\eta$、$s_{i+1}>T^2s_i$，则在包含 $Q(v,Ts_m)$ 的接线域内，}
+\[
+ \phi^w(v\conn Q(v,8s_m)^c)\le(1-\delta)^m+C' m/T
+\]
+\bi{with $\delta>0,C'<\infty$ independent of $m,T$.}
+{其中 $\delta>0,C'<\infty$ 与 $m,T$ 无关。}
+\end{lemma}
+\begin{proof}
+\bi{Inspect only edges within $Q(v,Ts)\setminus Q(v,s/T)$ for that scale. Conditional on earlier edge states, positive association, wired domination and \eqref{eq:tail} give a probability at least $\delta$ of all required failures and closures among these edges. Omitted long edges have an endpoint in $Q(v,s/T)$ or an endpoint beyond $Q(v,Ts)$ and the other in $Q(v,8s)$. Their open probability in total is bounded by}
+{每个尺度只检查两端均在 $Q(v,Ts)\setminus Q(v,s/T)$ 内的边。给定此前各圈的具体边状态，正关联、接线支配和式 \eqref{eq:tail} 使该圈所需失败和关边的条件概率至少为 $\delta$。漏查的长边或触及 $Q(v,s/T)$，或从 $Q(v,8s)$ 内伸至 $Q(v,Ts)$ 外。其开率之和至多为}
+\[
+ C_{\beta,\eta}\left[\frac{F(s/T)}{F(\eta s)}+
+ \frac{F(8s)}{F((T-8)s)}\right]\le C'/T .
+\]
+\bi{Use a union bound over scales for these omissions.}{对各圈漏边用并集界即可。}
+\end{proof}
+
+\subsection{\bi{Single rows seen with positive volume fraction}{占有正体积比例的孔侧单排}}
+\bi{Suppose $M>0$. For each fixed direction and fixed $\lambda$, all sufficiently large $r$ with $b_r\ge128$ obey}
+{设 $M>0$。对固定方向和固定 $\lambda$，所有满足 $b_r\ge128$ 的充分大层均有}
+\begin{equation}\label{eq:typ}
+       Q_{r,1}^e(k_i)\ge\log\lambda\qquad (0\le i\le N_r).
+\end{equation}
+\bi{Otherwise select one violating $k=k_i$ in each of infinitely many layers and put $s=ka\le L_r/128$. Sample a uniform vertex $v$ in a large frame. Its successive child indices are independent and uniform on the corresponding rings. In the horizontal case require its $C_r$ to be a noncorner child along the top or bottom of $C_{r+1}$. Require its $C_{r-1}$ to lie in the middle half of the horizontal side of this $C_r$ facing the parent hole. These requirements together have probability at least $1/64$. They involve just two successive indices. In $Q(v,8s)$ only one row is present. With the column of $v$ indexed by zero, require failure in columns $3k,\ldots,4k-1$ and $-4k,\ldots,-3k-1$. The two costs are at most $\log\lambda$. With no edge of length $\ge s/64$ touching the box, escape would force one of these crossings.}
+{否则可在无穷多个违例层各取一个相应的 $k=k_i$，置 $s=ka\le L_r/128$。在大框中均匀抽取顶点 $v$，其各层子块编号相互独立且在相应外圈上均匀分布。以水平方向为例，要求其 $C_r$ 在 $C_{r+1}$ 的上边或下边且不在角上，再要求其 $C_{r-1}$ 位于该 $C_r$ 朝向母孔的水平边的中间一半。两项合计概率至少 $1/64$，只涉及相邻两个编号。此时 $Q(v,8s)$ 内仅有单排。以 $v$ 所在列为零，在 $3k,\ldots,4k-1$ 和 $-4k,\ldots,-3k-1$ 两个区间要求横穿失败。各自代价至多为 $\log\lambda$。若盒内无长度 $\ge s/64$ 的开边触及，逃逸必迫使其中之一横穿。}
+
+\bi{Thin the sequence to $P$ layers separated by at least two indices and by the scale ratios in Lemma~\ref{le:rings}. For fixed choices the fraction of points near the outer boundary of the large frame tends to zero, by $L_n/V_n\to0$. This applies uniformly over its copies. Averaging the wired escape bound and using \S\ref{sec:cost} gives}
+{抽取 $P$ 层，使编号相差至少二，尺度满足引理 \ref{le:rings} 的分离要求。固定所选层后，由 $L_n/V_n\to0$，大框靠近外边界的点比例一致趋零。平均接线逃逸界并用第 \ref{sec:cost} 节得到}
+\[
+ M\le\Prb\{\mathrm{Bin}(P,1/64)<m\}+(1-\delta)^m+C'm/T .
+\]
+\bi{Taking $m$, then $T$, then $P$ sufficiently large contradicts $M>0$. The vertical case uses the same geometry.}
+{依次选取足够大的 $m,T,P$ 即矛盾。竖直方向几何相同。}
+
+\subsection{\bi{Stopping partway through a layer}{在一层中途停止}}
+\bi{Define $\gamma=1-C_\eps/\log\lambda-2\beta\eps$ and $I_r(t)=\int_a^{ta}g_c(x)\dd x/x$, still with $c=N(e)$. By \eqref{eq:typ}, all positive parts used in the single row can now be expanded. With $q_r=q_{r,1}^e$, summing \eqref{eq:step} and applying \eqref{eq:frame} gives}
+{定义 $\gamma=1-C_\eps/\log\lambda-2\beta\eps$ 和 $I_r(t)=\int_a^{ta}g_c(x)\dd x/x$，仍取 $c=N(e)$。由式 \eqref{eq:typ}，单排用到的每个正部都可以展开。记 $q_r=q_{r,1}^e$，累加式 \eqref{eq:step} 并用式 \eqref{eq:frame} 得}
+\begin{align*}
+ q_r&\le 2q_{r-1}-2\gamma\log b_r+4\beta M^2 I_r(b_r)+O_{\eps,\lambda}(1),\\
+ 0&\le q_{r-1}-\gamma\log t+2\beta M^2 I_r(t)+O_{\eps,\lambda}(1)
+     \qquad (1\le t\le b_r).
+\end{align*}
+\bi{For the second inequality stop at the largest $k_i\le t$, $i\le N_r$, and use nonnegativity of the cost. The remaining logarithmic distance is at most $\log(128\lambda)$ in either bound, including $N_r=0$. Take the first bound on each preceding layer $s$ starting from a fixed sufficiently large index, with multiplier $2^{-(s+1)}$, and the second on layer $r$ with multiplier $2^{-r}$. The $q$ terms cancel except for an initial constant. Thus for every sufficiently large $R=ta$}
+{第二式在不超过 $t$ 的最大 $k_i$、$i\le N_r$ 处停止，再用代价非负性。两式余下的对数长度均不超过 $\log(128\lambda)$，包括 $N_r=0$ 的情形。从固定的充分大层起，对之前各层 $s$ 的第一式乘 $2^{-(s+1)}$，对本层 $r$ 的第二式乘 $2^{-r}$。累加后 $q$ 项只留下起始常数。所以对每个充分大的 $R=ta$ 都有}
+\[
+ \gamma D(R)\le 2\beta M^2\int_1^R w(x)g_c(x)\frac{\dd x}x+O_{\eps,\lambda}(1).
+\]
+\bi{Divide by $D(R)$ and use \eqref{eq:units} along a sequence attaining the lower limit in \eqref{eq:A}. First let $\lambda\to\infty$ and then $\eps\downarrow0$. This proves \eqref{eq:amp} for both axes.}
+{除以 $D(R)$，在实现式 \eqref{eq:A} 下极限的序列上使用式 \eqref{eq:units}。再依次令 $\lambda\to\infty$ 和 $\eps\downarrow0$，两根轴上都得式 \eqref{eq:amp}。}
+
+\subsection{\bi{A fixed vertex at zero bulk magnetization}{体相为零时的固定点}}\label{sec:zero}
+\bi{Assume $M=0$. Choose $\eps$ sufficiently small and then $\lambda$ large. By \eqref{eq:step} the quantities}
+{设 $M=0$。先取足够小的 $\eps$，再取大 $\lambda$。由式 \eqref{eq:step}，量}
+\[
+ W_i=\max_e\max\{Q_{r,1}^e(k_i),Q_{r,2}^e(k_i)/2\},\qquad
+ w_{r-1}=W_0,\qquad d_0=\tfrac14\log\lambda
+\]
+\bi{satisfy $W_{i+1}\le\max(W_i-d_0,d_0)$, since the double row loses $(\log\lambda)/2$ before adding the error at most $d_0$. Also $w_r\le2W_{N_r}+C_\lambda$ by \eqref{eq:frame}. Along some subsequence $N_r\to\infty$, $w_{r-1}\le d_0 N_r$. Otherwise we would have $w_r\le2w_{r-1}-2d_0 N_r+C'_\lambda$ on all large layers, absorbing bounded $N_r$ in the constant. This contradicts $\sum 2^{-r}N_r=\infty$. Thus $W_{N_r}\le d_0$ on that subsequence.}
+{满足 $W_{i+1}\le\max(W_i-d_0,d_0)$，因为双排除以二后先减 $(\log\lambda)/2$，再加至多 $d_0$ 的误差。由式 \eqref{eq:frame} 又有 $w_r\le2W_{N_r}+C_\lambda$。存在 $N_r\to\infty$ 的子列满足 $w_{r-1}\le d_0N_r$。否则把有界的 $N_r$ 吸收入常数，所有大层均有 $w_r\le2w_{r-1}-2d_0 N_r+C'_\lambda$，与 $\sum 2^{-r}N_r=\infty$ 矛盾。该子列上 $W_{N_r}\le d_0$。}
+
+\bi{For any $v$, put $s=L_r$. Choose on either side of $v$ a vertical grid midline through centers of level $r$ squares at distance between $3s$ and $4s$, and likewise horizontally. Around each midline use the central $k_*$ columns or rows. In the vertical bands, vertices occur only along horizontal seams in single or double rows. The horizontal bands have the transposed description. Take all such rectangles meeting $Q(v,6s)$. There are boundedly many, inside $Q(v,7s)\setminus Q(v,s)$, with costs at most $2d_0$. Close edges touching $Q(v,8s)$ of length $\ge s/(8192\lambda)$, a threshold no greater than $k_*a/64$. A path to the exterior first leaving the rectangle bounded by the far sides of the four bands must traverse a band. It cannot change seams inside, since consecutive seams are separated by at least $s-2a$. Thus absence of all prescribed crossings blocks escape. Lemma~\ref{le:rings}, first with large $m$ then large $T$, gives}
+{对任意 $v$ 置 $s=L_r$。在其左右两侧距 $3s$ 至 $4s$ 处各选一条通过 $r$ 级方格中心的竖直网格中线，上下方向同理。每条线旁取居中的 $k_*$ 列或行。竖带内只在水平接缝处有单排或双排点，横带情形转置。取与 $Q(v,6s)$ 相交的所有此类矩形，数量有界，均在 $Q(v,7s)\setminus Q(v,s)$ 内，代价至多 $2d_0$。关闭触及 $Q(v,8s)$ 且长度 $\ge s/(8192\lambda)$ 的边，门槛不超过 $k_*a/64$。向外路径首次离开四条带外沿所围矩形时，必须穿过某条带，在带内无法换缝，因为相邻接缝距离至少 $s-2a$。故各指定横穿均失败即可阻断逃逸。在引理 \ref{le:rings} 中先取大 $m$ 再取大 $T$ 得}
+\begin{equation}\label{eq:uniform}
+ \lim_{R\to\infty}\sup_v\phi^w_{Q(v,R)}(v\conn Q(v,R)^c)=0 .
+\end{equation}
+\bi{The same scales work for all $v$. In particular this proves \eqref{eq:zero}.}
+{所用尺度对所有 $v$ 共用。特别地，式 \eqref{eq:zero} 成立。}

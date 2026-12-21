@@ -1,0 +1,99 @@
+\section{\bi{Consequences and examples}{推论与例子}}\label{sec:examples}
+\subsection{\bi{Independent and random-cluster bonds}{独立边与随机簇边}}
+\begin{corollary}
+\bi{Under the hypotheses of Theorem~\ref{th:order} fix $1\le q<\infty$. For the free or wired random-cluster measure with parameters $1-e^{-tJ}$ and cluster weight $q$, positive probability of an infinite cluster at some finite $t$ has the same criterion. When it holds, one can choose $t$ with a uniform positive probability at each vertex. This includes independent bonds at $q=1$.}
+{在定理 \ref{th:order} 的假设下固定 $1\le q<\infty$。对边参数 $1-e^{-tJ}$、簇权 $q$ 的自由或接线随机簇测度，某个有限 $t$ 下以正概率出现无穷簇具有相同判据。成立时可选一个 $t$ 使每个点属于无穷簇的概率有一致正下界。这包括 $q=1$ 的独立边。}
+\end{corollary}
+\begin{proof}
+\bi{Each law is sandwiched between independent bonds of intensities $tJ/q$ and $tJ$. Indeed the smaller conditional probability is $(e^{tJ}-1)/(e^{tJ}+q-1)\ge 1-e^{-tJ/q}$ by convexity \cite{Grimmett}. The comparisons pass to infinite volume on increasing cylinder events, then to paths to the exterior of finite sets by limits. Sufficiency follows from Section~\ref{sec:growth}. Conversely, any percolation implies independent percolation at intensity $tJ$ and thus positive plus magnetization somewhere at $\beta=t$.}
+{两种测度都夹在强度 $tJ/q$ 和 $tJ$ 的独立渗流之间。事实上，由凸性，较小条件开率为 $(e^{tJ}-1)/(e^{tJ}+q-1)\ge 1-e^{-tJ/q}$ \cite{Grimmett}。先对递增柱事件取无限体积极限，再用极限处理通往有限集外部的路径。充分性来自第 \ref{sec:growth} 节。反过来，若发生渗流，则强度 $tJ$ 的独立边也渗流，故在 $\beta=t$ 至少有一点具有正的正边界磁化。}
+\end{proof}
+
+\subsection{\bi{A prescribed average at fixed upper and lower limits}{固定上下极限并指定平均值}}
+\bi{Here take $N=|\cdot|_\infty$, $J_0=0$. Define the unweighted dyadic statistic}
+{本小节取 $N=|\cdot|_\infty$、$J_0=0$。定义无权二进统计量}
+\[
+ B=\liminf_{n\to\infty}\frac1n\sum_{j=0}^{n-1} F(2^j)^2 f(2^j).
+\]
+
+\begin{proposition}\label{pr:osc}
+\bi{For every sequence of ratios with $S=\infty$ and every $\theta\in[0,1]$ there is a positive nonincreasing $f$ satisfying}
+{对每个 $S=\infty$ 的倍率序列和每个 $\theta\in[0,1]$，存在正的非增作用 $f$ 满足}
+\[
+ \liminf_{n\to\infty} F(n)^2f(n)=0,\qquad
+ \limsup_{n\to\infty} F(n)^2f(n)=\sup_n F(n)^2f(n)=1,
+\]
+\bi{for which the average in \eqref{eq:A} converges to $\theta$. For $b_r=2^{2^r}$ these examples also have $B=0$ for every $\theta$.}
+{且式 \eqref{eq:A} 的平均收敛于 $\theta$。取 $b_r=2^{2^r}$ 时，这些例子对每个 $\theta$ 还都满足 $B=0$。}
+\end{proposition}
+\begin{proof}
+\bi{On the coordinate $t=D(x)$ declare $[0,1)$ active. In each interval $[m^2,(m+1)^2)$, $m\ge1$, activate the initial half-open segment of length}
+{在坐标 $t=D(x)$ 上令 $[0,1)$ 活跃。对每个 $m\ge1$，在区间 $[m^2,(m+1)^2)$ 中令起始的左闭右开一段活跃，其长度为}
+\[
+ l_m=\max\{\sqrt m,\min(\theta(2m+1),2m+1-\sqrt m)\}.
+\]
+\bi{Both the active and inactive lengths diverge. The active proportion in $[0,T]$ tends to $\theta$ since $\sum_{m\le\sqrt T}\sqrt m=O(T^{3/4})$ and the final interval has length $O(\sqrt T+1)$. For integer $n$ let $a(n)$ be the first integer $k\ge n$ with $D(k)$ active, and set $f(n)=F(a(n))^{-2}$. Since $\dd D\le\dd x/(2x)$, infinitely many active integers exist. This gives a positive nonincreasing sequence with normalized value one at each active integer. Near the beginning of a long inactive interval the ratio $a(n)/n$ tends to infinity, giving the stated lower limit.}
+{活跃和不活跃段长度均趋于无穷。因 $\sum_{m\le\sqrt T}\sqrt m=O(T^{3/4})$，末尾一段长 $O(\sqrt T+1)$，在 $[0,T]$ 内活跃比例趋于 $\theta$。对整数 $n$，记 $a(n)$ 为使 $D(k)$ 活跃的首个整数 $k\ge n$，取 $f(n)=F(a(n))^{-2}$。由 $\dd D\le\dd x/(2x)$ 知活跃整数有无穷多个。该序列正且非增，每个活跃整数处归一化值均为一。在长不活跃段的起始处，$a(n)/n$ 趋于无穷，故得所述下极限。}
+
+\bi{On active portions where $\defn{x}$ remains active and in the same layer, the integrand $F(x)^2f(\defn{x})$ equals $(x/\defn{x})^2$. Its error from one is integrable against $\dd D$. Exceptions lie within unit distance before a layer endpoint or switch. The first kind has bounded total $D$-length by $\sum_r 2^{-r}<\infty$, the second contributes $O(\sqrt{D(R)}+1)$ up to $R$. On an inactive interval ending at radius $y$, we have $a(\defn{x})\ge y$ and hence the integrand is at most $(x/y)^2$, of integral at most $1/2$ against $\dd D$ even for a partial interval. There are $O(\sqrt{D(R)}+1)$ intervals. Thus the average tends to $\theta$.}
+{在活跃段内，若 $\defn{x}$ 仍活跃且同层，则被积函数 $F(x)^2f(\defn{x})$ 为 $(x/\defn{x})^2$，与一的误差按 $\dd D$ 可积。例外只发生在层端点或状态切换点之前的单位长度内。前者由 $\sum_r 2^{-r}<\infty$ 知总 $D$ 长度有界，后者在半径 $R$ 前只贡献 $O(\sqrt{D(R)}+1)$。在终止半径为 $y$ 的不活跃段内，$a(\defn{x})\ge y$，被积函数至多为 $(x/y)^2$，按 $\dd D$ 积分即使截断也至多为 $1/2$。这样的段只有 $O(\sqrt{D(R)}+1)$ 个，故平均趋于 $\theta$。}
+
+
+\bi{For $b_r=2^{2^r}$ each layer has $D$-length $\log 2$ and contains $2^r$ dyadic sample points. Take runs of consecutive complete inactive layers of lengths tending to infinity. At the end of such a run the fraction of samples from earlier layers tends to zero. Within the run the normalized samples sum to at most $4/3$, by $F(2x)\ge2F(x)$ and the common next active integer. This proves $B=0$.}
+{当 $b_r=2^{2^r}$，每层 $D$ 长度为 $\log 2$，含有 $2^r$ 个二进采样点。取长度趋于无穷的连续完整不活跃层。在这些连续层末尾，更早的层所占采样比例趋于零。由 $F(2x)\ge2F(x)$ 和共同的下一个活跃整数，这些连续层中的归一化采样值总和不超过 $4/3$，故 $B=0$。}
+\end{proof}
+
+\bi{Thus $\theta=0$ gives uniqueness at all positive temperatures while every $\theta>0$ gives order at a positive temperature. With $K_\infty=\limsup_n F(n)^2 f(n)=1$, the latter examples obey}
+{因此 $\theta=0$ 时所有正温度下都唯一，而每个 $\theta>0$ 都在某个正温度下有序。记 $K_\infty=\limsup_n F(n)^2 f(n)=1$，后者满足}
+\[
+ 2\bc K_\infty M(\bc)^2\ge1/\theta.
+\]
+\bi{Consequently the upper pointwise limit cannot replace the constant in the jump identity of \cite{jump}. A matching upper bound with $A$ is open in general. The dilation examples of \cite[Supplement XV, (S104)--(S109)]{Wang} use a different mechanism on the line.}
+{因此不能把文献 \cite{jump} 中跳跃等式的常数换成逐点上极限。一般情形下本文尚未得到关于 $A$ 的匹配上界。文献 \cite[补充材料 XV，式 (S104)--(S109)]{Wang} 在整链上以不同机制给出支撑膨胀例。}
+
+\begin{example}\label{ex:layers}
+\bi{With the same double-exponential ratios one may activate all dyadic bins of layers $4^l\le r<2\cdot4^l$ for $l=0,1,\dots$. If $\mathcal P$ consists of their indices $j$ with $L_{r-1}\le2^j<L_r$, take}
+{对同一双指数倍率，还可激活 $4^l\le r<2\cdot4^l$ 各层的全部二进档，$l=0,1,\dots$。记 $\mathcal P$ 为这些层中 $L_{r-1}\le2^j<L_r$ 的指标 $j$ 的集合，取}
+\[
+ f(n)=\sup_{j\in\mathcal P,\ 2^j\ge n}F(2^j)^{-2}.
+\]
+\bi{Again $B=0$ by the long inactive runs. Within an active layer, except in its last bin, $F(x)^2 f(\defn{x})=(x/2^{j+1})^2$ on $2^j<x<2^{j+1}$. Its integral against $\dd x/x$ is $3/8$. The last bin and each inactive layer contribute $O(2^{-r})$ after weighting, using the bound $(x/y)^2$ up to the next active radius $y$ for an inactive layer. The lower density of active layers is $1/3$, from counting at the ends of inactive runs. The partial last layer is negligible. Hence $A=1/(8\log 2)$ and $2\bc M(\bc)^2\ge8\log 2$.}
+{因存在长的不活跃层段仍有 $B=0$。在活跃层内，除最后一档外，$2^j<x<2^{j+1}$ 时 $F(x)^2 f(\defn{x})=(x/2^{j+1})^2$，按 $\dd x/x$ 积分为 $3/8$。最后一档及每个不活跃层加权后只贡献 $O(2^{-r})$，后者使用到下个活跃半径 $y$ 为止的上界 $(x/y)^2$。在不活跃段末尾计数，得到活跃层的下密度为 $1/3$。末层截断的影响可略，故 $A=1/(8\log 2)$，$2\bc M(\bc)^2\ge8\log 2$。}
+\end{example}
+
+
+\subsection{\bi{A jump identity with sparse increases in the normalized tail}{归一化尾稀疏增大时的跳跃等式}}
+\bi{Return to a general norm $N$ in \eqref{eq:coupling}. Write}
+{回到式 \eqref{eq:coupling} 的一般范数 $N$。记}
+\[
+ K_-=\liminf_{|z|_\infty\to\infty} F(|z|_\infty)^2J(z),\qquad
+ A_*=\frac{A}{\max_i N(e_i)^2}.
+\]
+
+\begin{corollary}\label{co:jump}
+\bi{Suppose $S=\infty$ and $K_-=A_*>0$. Using also the strict-surplus implication in \cite[(1.6), Theorem~6.1, (6.1)]{jump}, we have}
+{设 $S=\infty$ 且 $K_-=A_*>0$。结合文献 \cite[式 (1.6) 及定理 6.1 式 (6.1)]{jump} 的严格不等式推论，有}
+\[
+ 2\bc K_- M(\bc)^2=1,\qquad
+ \inf_v m_v^+(\beta)>0\quad(\beta>\bc).
+\]
+\bi{At $\beta<\bc$ all $m_v^+$ vanish.}
+{当 $\beta<\bc$ 时所有 $m_v^+$ 均为零。}
+\end{corollary}
+\begin{proof}
+\bi{The kernel is even, nonnegative, finite at each displacement and satisfies the required uniform bound $K_0<\infty$ from Section~\ref{sec:cost}. Thus \cite[(1.6), Theorem~6.1, (6.1)]{jump} applies to this same displacement kernel and pressure. It gives $2\bc K_- M(\bc)^2\le1$ and, whenever $2\beta K_- M(\beta)^2>1$, uniform positive magnetization at some $\beta'<\beta$. Equation~\eqref{eq:amp} at criticality gives the reverse bound under $K_-=A_*$. Monotonicity now gives strict inequality above $\bc$ and transfers uniform order from $\beta'$ to $\beta$. Below $\bc$ apply \eqref{eq:zero}.}
+{核为非负偶函数，在每个位移上有限，并且满足第 \ref{sec:cost} 节的统一界 $K_0<\infty$。故可对同一位移核和压强使用文献 \cite[式 (1.6) 及定理 6.1 式 (6.1)]{jump}。该文给出 $2\bc K_- M(\bc)^2\le1$，且当 $2\beta K_- M(\beta)^2>1$ 时，某个 $\beta'<\beta$ 已有一致正磁化。在 $K_-=A_*$ 下，式 \eqref{eq:amp} 在临界点给出反向界。单调性在 $\bc$ 以上给出严格不等式，并把一致有序从 $\beta'$ 传给 $\beta$。在 $\bc$ 以下用式 \eqref{eq:zero}。}
+\end{proof}
+
+\begin{example}\label{ex:spikes}
+\bi{For any sequence with $S=\infty$, take $N=|\cdot|_\infty$, $J_0=0$ and $0<K<H$. Choose integers $n_j$ with $D(n_j)\ge j^2$ and $n_{j+1}>4\sqrt{H/K}\,n_j$. Define}
+{对任一 $S=\infty$ 的倍率序列，取 $N=|\cdot|_\infty$、$J_0=0$ 和 $0<K<H$。取整数 $n_j$ 满足 $D(n_j)\ge j^2$、$n_{j+1}>4\sqrt{H/K}\,n_j$。取}
+\[
+ f(n)=\max\left\{\frac{K}{F(n)^2},\sup_{j:\,n_j\ge n}\frac{H}{F(n_j)^2}\right\}.
+\]
+\bi{This is nonincreasing. Its normalized values lie in $[K,H]$, attaining $H$ at each $n_j$ and $K$ at $2n_j$ by the spacing. Thus $K_-=K$ while the upper limit along either coordinate axis is $H$. The axis coefficient in \cite{jump} is $H$, so its bounds alone leave an interval.}
+{该作用非增，归一化值在 $[K,H]$ 中。每个 $n_j$ 处取 $H$，由间距条件知 $2n_j$ 处取 $K$。故 $K_-=K$，两根坐标轴上的上极限都是 $H$。文献 \cite{jump} 的轴向系数为 $H$，只用其夹界还留有区间。}
+
+\bi{The base term has average tending to $K$, by the rounding estimate in Proposition~\ref{pr:osc}. A term indexed by $j$ can increase the integrand only if $x\le n_j$ and $F(\defn{x})/F(n_j)>\sqrt{K/H}$. Since $F(y)/y$ is nondecreasing, this requires $x>n_j\sqrt{K/H}-1$. Each affected interval has bounded logarithmic length, up to finitely many initial terms. If it meets $[1,R]$, then $j^2\le D(n_j)\le D(R)+O(1)$. Their total contribution to the change of the numerator in \eqref{eq:A} is $O(1+\sqrt{D(R)})$, so $A=K$. Corollary~\ref{co:jump} now determines the product even at arbitrarily large fixed $H/K$. This example does not decide the case $K_-<A_*$.}
+{由命题 \ref{pr:osc} 中的取整估计，底项的平均趋于 $K$。第 $j$ 项要使被积函数增大，须有 $x\le n_j$ 且 $F(\defn{x})/F(n_j)>\sqrt{K/H}$。因 $F(y)/y$ 非减，必有 $x>n_j\sqrt{K/H}-1$。除去有限个首项，受影响区间的对数长度一致有界。若其中一段与 $[1,R]$ 相交，则 $j^2\le D(n_j)\le D(R)+O(1)$。所有这些区间对式 \eqref{eq:A} 分子的改变量合计为 $O(1+\sqrt{D(R)})$，故 $A=K$。即使固定的 $H/K$ 任意大，推论 \ref{co:jump} 也能确定跳跃乘积。此例仍未判定 $K_-<A_*$ 的情形。}
+\end{example}

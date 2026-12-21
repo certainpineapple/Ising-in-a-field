@@ -1,0 +1,120 @@
+\section{\bi{The central row}{中心行}}
+\subsection{\bi{A power at one corner}{单个角点的幂核}}
+\bi{For $-1<\beta<1$, $\beta\ne0$, let $\sigma=\sgn\beta$, $b=1-\beta$, and on $(0,l)$ let $Q_\beta$ have kernel $(x+y)^{-\beta}$. Here $y$ denotes the second horizontal coordinate. The leading count for positive $\beta$ is a special case of \cite[(3)]{L74}. We give a calculation with an error estimate that covers both signs.}
+{设 $-1<\beta<1$，$\beta\ne0$，令 $\sigma=\sgn\beta$，$b=1-\beta$，在 $(0,l)$ 上取核为 $(x+y)^{-\beta}$ 的算子 $Q_\beta$。本节中 $y$ 表示第二个横坐标。正 $\beta$ 的计数首项是 \cite[式 (3)]{L74} 的特例。下面给出含误差估计且兼顾两种符号的计算。}
+
+\begin{lemma}\label{lem:log}
+\[
+ N_+(e^{-T},\sigma Q_\beta)=\frac{T^2}{2\pi^2 b}+O(T^{3/2}),
+ \qquad N_-(e^{-T},\sigma Q_\beta)=O(1).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Dilation lets us take $l=1$ up to a constant factor, which shifts $T$ by $O(1)$. When $\beta<0$ add the rank-at-most-two kernel $x^{-\beta}+y^{-\beta}$ to $\sigma Q_\beta$. This gives the covariance used by Lei and Nualart \cite[(3.2)--(3.3)]{LN}, up to normalization. With $x=e^{-u}$, the unitary map $g\mapsto e^{-u/2}g(e^{-u})$ gives in both cases}
+{由伸缩可取 $l=1$，相应的常数倍只使 $T$ 平移 $O(1)$。当 $\beta<0$ 时，给 $\sigma Q_\beta$ 加上秩至多为二的核 $x^{-\beta}+y^{-\beta}$，所得核在常数倍下即 Lei 与 Nualart 采用的协方差 \cite[式 (3.2)--(3.3)]{LN}。以 $x=e^{-u}$ 换元，对两种情形作酉变换 $g\mapsto e^{-u/2}g(e^{-u})$，均得到}
+\[
+ e^{-b(u+v)/2}g_\beta(u-v),\quad u,v>0,\qquad
+ g_\beta(t)=
+ \begin{cases}
+ (2\cosh(t/2))^{-\beta},&\beta>0,\\
+ 2\cosh(\beta t/2)-(2\cosh(t/2))^{-\beta},&\beta<0 .
+ \end{cases}
+\]
+\bi{For the transform $\widehat g(\xi)=\int_\R g(t)e^{-\ii t\xi}\dd t$,}
+{按 $\widehat g(\xi)=\int_\R g(t)e^{-\ii t\xi}\dd t$ 的约定，}
+\begin{equation}\label{gamma}
+ \widehat g_\beta(\xi)=
+ \frac{|\Gamma(\beta/2+\ii\xi)|^2}{|\Gamma(\beta)|}>0,\qquad
+ \log\widehat g_\beta(\xi)=-\pi|\xi|+O(\log(2+|\xi|)).
+\end{equation}
+\bi{For $\beta>0$ this is the beta integral and Stirling's formula. For $\beta=-k<0$ see Lifshits and Volkova \cite[Sec.~4.3]{LV}. Directly, $(\partial_t^2-k^2/4)g_{-k}=-k(1-k)(2\cosh(t/2))^{k-2}$. The beta integral and gamma recurrence then give \eqref{gamma}. This proves positivity after the rank correction.}
+{对 $\beta>0$，这是 Beta 积分和 Stirling 公式。$\beta=-k<0$ 的情形见 Lifshits 与 Volkova \cite[第 4.3 节]{LV}。也可直接计算 $(\partial_t^2-k^2/4)g_{-k}=-k(1-k)(2\cosh(t/2))^{k-2}$，再由 Beta 积分及 Gamma 递推式得到 \eqref{gamma}。这证明了有限秩修正后的正性。}
+
+\bi{Even for $\beta<0$ the leading term follows from Laptev's positive-power-parameter theorem. Put $\alpha=\beta+2$. By \eqref{gamma}, for $0<\eta<1$,}
+{即使 $\beta<0$，首项仍能从 Laptev 关于正参数的定理推出。令 $\alpha=\beta+2$。由 \eqref{gamma}，当 $0<\eta<1$ 时有}
+\[
+ c_\eta\,\widehat g_\alpha(\xi/\eta)/\eta
+ \le\widehat g_\beta(\xi)\le C\widehat g_\alpha(\xi).
+\]
+\bi{Here $g_\alpha(t)=(2\cosh(t/2))^{-\alpha}$, with transform given by the same beta integral. The upper bound follows by gamma recurrence and the lower by Stirling. Multiply the two convolution bounds on both sides by the same spatial weight. Rescaling $u'=\eta u$ on the lower side gives, up to constants, the kernel $(xy)^\gamma/(x+y)^\alpha$ with $\gamma=(b/\eta+\alpha-1)/2$, and the upper side uses $\eta=1$. Thus \cite[(3)]{L74} brackets the coefficient between $\eta/(2\pi^2 b)$ and $1/(2\pi^2 b)$. Let $\eta\uparrow1$. To obtain an error bound we proceed directly.}
+{这里 $g_\alpha(t)=(2\cosh(t/2))^{-\alpha}$，其变换仍由同一 Beta 积分给出。上界由 Gamma 递推式得出，下界用 Stirling 公式。分别给两个卷积界左右乘同一空间权重。下界换元 $u'=\eta u$ 后，除常数倍外对应核 $(xy)^\gamma/(x+y)^\alpha$，其中 $\gamma=(b/\eta+\alpha-1)/2$。上界则取 $\eta=1$。故 \cite[式 (3)]{L74} 将系数夹在 $\eta/(2\pi^2 b)$ 和 $1/(2\pi^2 b)$ 之间，令 $\eta\uparrow1$ 即可。为估计余项，下面直接计算。}
+
+\bi{Restrict to $[0,J a]$ with $a=\sqrt T$, $J=\lceil 6T/(ba)\rceil$. The omitted part has norm $O(e^{-3T})$ by a Hilbert--Schmidt bound. Divide this interval into $J$ consecutive intervals of length $a$. To accuracy $O(e^{-2T})$ in operator norm, we may remove all blocks between distinct intervals and replace the convolution on each diagonal block by the periodic convolution of period $a$, at a total cost $O(JT)$ in rank. Here are the estimates.}
+{限于 $[0,J a]$，取 $a=\sqrt T$，$J=\lceil 6T/(ba)\rceil$。由 Hilbert--Schmidt 估计，舍去部分的范数为 $O(e^{-3T})$。把该区间分成 $J$ 个长为 $a$ 的相邻区间。我们可删去不同区间之间的块，并把各对角块的卷积换成周期为 $a$ 的周期卷积，算子范数误差为 $O(e^{-2T})$，共需扣除 $O(JT)$ 的秩。具体估计如下。}
+
+\bi{For $t\ge0$, $g_\beta(t)$ is a finite sum of terms $e^{-\gamma t}F(e^{-t})$ with $\gamma>0$ and $F$ analytic near $[0,1]$. For $-k$ one uses $e^{-kt/2}$ and $e^{-(1-k/2)t}(1-(1+z)^k)/z$ at $z=e^{-t}$. Approximate $F$ to $e^{-4T}$ by a polynomial of degree $O(T)$, by the convergent Taylor series at $1/2$ for these functions. For $u$ in a given interval and $v$ in the union of all earlier intervals, $t=u-v\ge0$. Each exponential separates, giving rank $O(T)$ on this entire rectangle. Include its transpose. On one diagonal block the images have $t=ja\pm(u-v)$, $j\ge1$. For each exponential the sum over $j$ is geometric and still separates. Errors sum uniformly since $a\ge1$ and $\gamma>0$. The total interval length is $O(T)$ and the weights are at most one, proving the estimates.}
+{对 $t\ge0$，$g_\beta(t)$ 为有限个 $e^{-\gamma t}F(e^{-t})$ 之和，$\gamma>0$，$F$ 在 $[0,1]$ 附近解析。对 $-k$，两项是 $e^{-kt/2}$ 及 $e^{-(1-k/2)t}(1-(1+z)^k)/z$，其中 $z=e^{-t}$。对这里的函数，在 $1/2$ 处展开 Taylor 级数，用 $O(T)$ 次多项式即可把 $F$ 逼近到 $e^{-4T}$。令 $u$ 落在某一区间，$v$ 落在所有更早的区间之并，则 $t=u-v\ge0$。每个指数都可分离，整个矩形上只需秩 $O(T)$。再计入转置。在同一个对角块内，周期像满足 $t=ja\pm(u-v)$，$j\ge1$。每个指数对 $j$ 求和构成几何级数，仍可分离。由 $a\ge1$ 和 $\gamma>0$，误差一致可和。整个区间长 $O(T)$，权重至多为一，估计得证。}
+
+\bi{On the block $[ja,(j+1)a]$ the periodic convolution has eigenvalues $\widehat g_\beta(2\pi m/a)$, $m\in\Z$. After weighting on both sides its ordered eigenvalues are bounded below and above by the unweighted ones times $e^{-b(j+1)a}$ and $e^{-bja}$ respectively. This follows by moving the square root of the positive convolution to the outside. By \eqref{gamma}, uniformly for $|S|=O(T)$,}
+{在块 $[ja,(j+1)a]$ 上，周期卷积本征值为 $\widehat g_\beta(2\pi m/a)$，$m\in\Z$。两边加权后，排序本征值以下界因子 $e^{-b(j+1)a}$ 和上界因子 $e^{-bja}$ 分别乘原本征值夹住。将正卷积算子的平方根移到两侧即可看出。由 \eqref{gamma}，当 $|S|=O(T)$ 时一致有}
+\[
+ \#\{m:\widehat g_\beta(2\pi m/a)>e^{-S}\}
+ =\frac{a}{\pi^2}(S)_++O(1+a\log(2+T)).
+\]
+\bi{Sum the bounds at $S=T-bja$ and $T-b(j+1)a$. Their main terms bracket $\pi^{-2}\int_0^\infty(T-bu)_+\dd u$ within $O(aT)$. The norm errors change $T$ by $O(1)$ and the rank cost is $O(JT)$. This proves the lemma.}
+{分别在 $S=T-bja$ 和 $T-b(j+1)a$ 处求和。两种主项夹住 $\pi^{-2}\int_0^\infty(T-bu)_+\dd u$，误差为 $O(aT)$。范数误差只使 $T$ 平移 $O(1)$，秩的代价为 $O(JT)$，结论得证。}
+\end{proof}
+
+\subsection{\bi{An analytic multiplier}{解析乘子}}
+\bi{A higher power of $x+y$ can still have a count of order $T^2$. Thus discarding the next terms in a local expansion by a separate singular value bound would lose the leading constant. We compare the quadratic forms on a common subspace.}
+{即使提高 $x+y$ 的幂次，计数仍可能是 $T^2$ 阶。因此若对局部展开中的后续项分别估计奇异值再舍去，可能丢失首项常数。下面改在同一个子空间上比较二次型。}
+\begin{lemma}\label{lem:analytic}
+\bi{Let $B$ be real symmetric, analytic near $(0,0)$, with $B(0,0)>0$. For all sufficiently small fixed $l>0$, let $Q_{\beta,B}$ have kernel $B(x,y)(x+y)^{-\beta}$ on $(0,l)$. Then}
+{设 $B$ 实对称，在 $(0,0)$ 附近解析，且 $B(0,0)>0$。对充分小的固定 $l>0$，令 $Q_{\beta,B}$ 是 $(0,l)$ 上以 $B(x,y)(x+y)^{-\beta}$ 为核的算子。则}
+\[
+ N_+(e^{-T},\sigma Q_{\beta,B})=\frac{T^2}{2\pi^2 b}+O(T^{3/2}),
+ \qquad N_-(e^{-T},\sigma Q_{\beta,B})=O(T).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Write $B=\sum b_{ij}x^i y^j$ with $|b_{ij}|\le C R_0^{-i-j}$. Fix $0<l<R_0/4$. Choose $0<\delta<\min(1,R_0/4)$ so small that}
+{写 $B=\sum b_{ij}x^i y^j$，其中 $|b_{ij}|\le C R_0^{-i-j}$。固定 $0<l<R_0/4$，取 $0<\delta<\min(1,R_0/4)$ 充分小，使}
+\[
+ 2\sum_{i+j>0}|b_{ij}|\delta^{i+j}<b_{00}/2 .
+\]
+\bi{Let $M=\lceil c T\rceil$, for a sufficiently large fixed $c$, and $U=D M$ with fixed $D$ to be chosen large. Replace $B$ by the polynomial $B_M$ with $i,j<M$. The operator error is $O(e^{-3T})$, by the uniformly small multiplier error and the square integrability of $(x+y)^{-\beta}$.}
+{令 $M=\lceil c T\rceil$，$c$ 为充分大的固定常数，再令 $U=D M$，$D$ 随后选为充分大的固定常数。将 $B$ 换成仅保留 $i,j<M$ 的多项式 $B_M$，由乘子的一致误差及 $(x+y)^{-\beta}$ 的平方可积性，算子误差为 $O(e^{-3T})$。}
+
+\bi{Use the identity for $s>0$}
+{对 $s>0$ 有}
+\[
+ \Gamma(\beta)s^{-\beta}
+  =\int_0^\infty t^{\beta-1}
+   (e^{-ts}-\ind_{\{\beta<0\}})\dd t .
+\]
+\bi{On $0<t<U$ approximate the exponential by the first $m=\lceil C_D T\rceil$ Taylor terms for $s=x+y$. The integrated remainder is bounded by $U^\beta(2lU)^m/((m+\beta)m!)=O(e^{-3T})$ for large enough $C_D$. For negative $\beta$ the subtraction cancels the constant at zero, and its integral from $U$ to infinity is a constant in $s$. After multiplication by $B_M$, all polynomial terms together have rank $O(m+M)=O(T)$ by their degree in $x$. The same argument applies to the multiplier $1$.}
+{在 $0<t<U$ 上取 $s=x+y$，把指数换成前 $m=\lceil C_D T\rceil$ 项 Taylor 和。积分余项不超过 $U^\beta(2lU)^m/((m+\beta)m!)=O(e^{-3T})$，这里 $C_D$ 充分大。对负 $\beta$，减项在零点消去常数，而减项从 $U$ 到无穷的积分与 $s$ 无关。乘上 $B_M$ 后，按 $x$ 的次数计算，全部多项式项的总秩为 $O(m+M)=O(T)$。对乘子 $1$ 也可作同样处理。}
+
+\bi{For a test function $\varphi$ write}
+{对试探函数 $\varphi$ 记}
+\[
+ F(t)=\int_0^l e^{-tx}\varphi(x)\dd x,\qquad
+ E_j^2=\int_U^\infty t^{-b}|F^{(j)}(t)|^2\dd t .
+\]
+\bi{Restrict to the subspace $F^{(j)}(U)=0$ for $0\le j<M$, of codimension at most $M$. We claim that on this subspace}
+{限制在 $F^{(j)}(U)=0$（$0\le j<M$）的子空间上，余维至多 $M$。断言在该子空间上}
+\begin{equation}\label{deriv}
+ E_j\le \delta^j(E_0+e^{-3T}\norm{\varphi}_2),\qquad 0\le j<M.
+\end{equation}
+\bi{For nonzero $\varphi$ all $E_j$ are positive by Laplace uniqueness. Integration by parts gives $E_j^2\le E_{j-1}E_{j+1}+(b/U)E_{j-1}E_j$ for $1\le j<M$. Indeed $F^{(j)}(t)=O_j(t^{-j-1/2})$ by Cauchy--Schwarz. Thus successive ratios $E_j/E_{j-1}$ can drop by at most $b/U$ per step. If any of the first $j$ ratios exceeds $\delta$, each subsequent ratio through $M$ is at least $\delta/2$ for $D\ge2b/\delta$. Hence either $E_j\le\delta^j E_0$ or $E_j\le(2/\delta)^{M-j}E_M$. Finally,}
+{若 $\varphi\ne0$，由 Laplace 唯一性，各 $E_j$ 均为正。分部积分得 $E_j^2\le E_{j-1}E_{j+1}+(b/U)E_{j-1}E_j$，$1\le j<M$，其中无穷端由 Cauchy--Schwarz 不等式给出的 $F^{(j)}(t)=O_j(t^{-j-1/2})$ 控制。因此相邻比值 $E_j/E_{j-1}$ 每步至多下降 $b/U$。若前 $j$ 个比值中有一个超过 $\delta$，则当 $D\ge2b/\delta$ 时，此后直到第 $M$ 个比值均至少为 $\delta/2$。故或有 $E_j\le\delta^j E_0$，或有 $E_j\le(2/\delta)^{M-j}E_M$。最后，}
+\[
+ |F^{(M)}(t)|\le
+ \frac{\sqrt{(2M)!}}{(2t)^{M+1/2}}\norm{\varphi}_2,\qquad
+ E_M\le C (M/U)^M U^{-b/2}\norm{\varphi}_2 .
+\]
+\bi{Increasing $D$ gives \eqref{deriv}.}
+{增大 $D$ 即得 \eqref{deriv}。}
+
+\bi{The retained tail form for $|\Gamma(\beta)|\sigma Q_{\beta,B}$ is}
+{对 $|\Gamma(\beta)|\sigma Q_{\beta,B}$，保留的尾部二次型为}
+\[
+ \sum_{i,j<M} b_{ij}(-1)^{i+j}\int_U^\infty t^{-b}
+   \overline{F^{(i)}(t)}F^{(j)}(t)\dd t .
+\]
+\bi{The constant term is $b_{00}E_0^2$. By \eqref{deriv} and the choice of $\delta$, the absolute contribution of all other terms is at most $b_{00}E_0^2/2+O(e^{-6T})\norm{\varphi}_2^2$. Intersect the subspace with the kernels of the finite-rank terms for both multipliers. On this common subspace of codimension $O(T)$, the forms of $\sigma Q_{\beta,B}$ and $\sigma Q_\beta$ are each bounded above and below by fixed positive multiples of $E_0^2$, up to additive errors $O(e^{-3T})\norm{\varphi}_2^2$.}
+{常数项是 $b_{00}E_0^2$。由 \eqref{deriv} 及 $\delta$ 的选取，其余项贡献的绝对值之和至多为 $b_{00}E_0^2/2+O(e^{-6T})\norm{\varphi}_2^2$。再将子空间与两个乘子所对应的有限秩项的零空间相交。在这个余维 $O(T)$ 的公共子空间上，$\sigma Q_{\beta,B}$ 和 $\sigma Q_\beta$ 的二次型均夹在 $E_0^2$ 的固定正倍数之间，允许加法误差 $O(e^{-3T})\norm{\varphi}_2^2$。}
+
+\bi{By min--max, the negative count at $e^{-T}$ is at most the codimension. The positive count lies between the corresponding counts for $\sigma Q_\beta$ at two fixed positive multiples of $e^{-T}$, up to $O(T)$ indices. Lemma~\ref{lem:log} completes the proof.}
+{由极小极大原理，阈值 $e^{-T}$ 处的负支计数不超过该余维。正支计数夹在 $\sigma Q_\beta$ 于 $e^{-T}$ 的两个固定正倍数处的相应计数之间，允许 $O(T)$ 个指标的误差。再用引理 \ref{lem:log} 即得。}
+\end{proof}

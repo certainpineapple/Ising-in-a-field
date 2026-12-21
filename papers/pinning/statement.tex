@@ -1,0 +1,66 @@
+\section{\bi{The uniform and the randomized fields}{均匀场与随机场}}
+
+\bi{Take the periodic square $\Lambda=(\Z/L\Z)^2$, $L\ge3$, $N=L^2$. With each nearest-neighbour edge counted once, let}
+{取周期方格 $\Lambda=(\Z/L\Z)^2$，$L\ge3$，$N=L^2$。每条最近邻边计一次，置}
+\[
+ p_L(K,H)=N^{-1}\log\sum_{\sigma\in\{\pm1\}^\Lambda}
+ \exp\left(K\sum_{i\sim j}\sigma_i\sigma_j+H\sum_i\sigma_i\right),
+ \qquad \Kc=\tfrac12\log(1+\sqrt 2).
+\]
+\bi{All fields are dimensionless. Denote zero-field expectation by $\langle\cdot\rangle_0$.
+Independently draw $A_i\in[0,1]$ with laws $\nu_i$ and common mean $0<v<1$. Put}
+{所有场均无量纲。以 $\langle\cdot\rangle_0$ 表示零场平均。各点独立抽取 $A_i\in[0,1]$，分布为 $\nu_i$，共同均值为 $0<v<1$。记}
+\begin{align}
+ Z(A,h)&=\left\langle e^{h\sum_i\sigma_i}\prod_i(1+A_i\sigma_i)\right\rangle_0,
+ &w_i&=\Var A_i,\qquad \tm=N^{-1}\sum_i w_i,\label{factor}\\
+ F&=N^{-1}\E\log Z(A,h),& M&=\partial_hF,\notag\\
+ f&=N^{-1}\log\E Z(A,h),& m&=\partial_hf.\notag
+\end{align}
+\bi{Here $h\ge0$ is an additional uniform field. The derivative keeps $K$ and the laws fixed and counts all spins. Independence makes $f$ the result of putting $A_i=v$ everywhere, so for $H_v=\atanh v$,}
+{这里 $h\ge0$ 是额外的均匀场。求导时固定 $K$ 和所有分布，磁化计入全部自旋。由独立性，$f$ 等于各点均取 $A_i=v$ 的结果。故对 $H_v=\atanh v$ 有}
+\[
+ f=p_L(K,h+H_v)-p_L(K,0)-\log\cosh H_v,\qquad
+ m=\partial_H p_L(K,h+H_v).
+\]
+\bi{At $A_i=1$ the factor is $2\ind_{\{\sigma_i=+1\}}$. Using only the constraint would lower $F$ by $N^{-1}\sum_i\Pr(A_i=1)\log 2$. We keep the factor $2$.}
+{当 $A_i=1$ 时，因子为 $2\ind_{\{\sigma_i=+1\}}$。若只施加约束，要从 $F$ 中减去 $N^{-1}\sum_i\Pr(A_i=1)\log 2$。本文保留因子 $2$。}
+
+\bi{Use arbitrary simultaneous limits}
+{沿任意满足下式的序列取同时极限}
+\begin{equation}\label{window}
+ v\downarrow0,\qquad n=v^{-8/15},\qquad L/n\to\infty,\qquad
+ K=\Kc+x/n,\qquad h=cv .
+\end{equation}
+\bi{The scale $n$ can be real. Throughout, $|x|\le X$ and $0\le c\le C_0$ with $X,C_0$ fixed. The uniform-field function used below is}
+{标度长度 $n$ 可取实数。全文取 $|x|\le X$ 和 $0\le c\le C_0$，其中 $X,C_0$ 固定。下文的均匀场函数为}
+\begin{equation}\label{purelimit}
+ \mf(x,y)=\lim v^{-1/15}\partial_H p_L(\Kc+x/n,yv),\qquad y>0 .
+\end{equation}
+
+\begin{theorem}\label{loss}
+\bi{The limit \eqref{purelimit} and the limits of all its $y$ derivatives hold locally uniformly in $(x,y)\in\R\times(0,\infty)$. Both $\mf$ and $\mf_y=\partial_y\mf$ are strictly positive there. At $y=1+c$,}
+{式 \eqref{purelimit} 及其关于 $y$ 的各阶导数极限在 $(x,y)\in\R\times(0,\infty)$ 上局部一致成立。此处 $\mf$ 与 $\mf_y=\partial_y\mf$ 均严格为正。取 $y=1+c$，则}
+\begin{align}
+ f-F &= \tm\,v^{2/15}\left[\tfrac12\mf(x,y)^2+o(1)\right],\label{floss}\\
+ m-M &= \tm\,v^{-13/15}\left[\mf(x,y)\mf_y(x,y)+o(1)\right].\label{mloss}
+\end{align}
+\bi{The errors in brackets tend to zero uniformly over the window and all such product laws, which may vary with $L,v,x,c$. For $\tm>0$ the leading terms give relative asymptotics. For $\tm=0$ both losses vanish identically.}
+{方括号内的误差对整个窗口和所有满足条件的乘积分布一致趋于零。分布可随 $L,v,x,c$ 改变。当 $\tm>0$ 时，首项给出相对渐近。当 $\tm=0$ 时，两项损失恒为零。}
+\end{theorem}
+
+\bi{For example, $\Pr(A_i=a)=v/a$ and $\Pr(A_i=0)=1-v/a$ give $\tm=v(a-v)$. At $c=0$, uniformly in $v<a\le1$,}
+{例如取 $\Pr(A_i=a)=v/a$、$\Pr(A_i=0)=1-v/a$，则 $\tm=v(a-v)$。在 $c=0$ 时，对 $v<a\le1$ 一致有}
+\[
+ \frac{f-F}{(a-v)v^{17/15}}\longrightarrow \tfrac12\mf(x,1)^2,\qquad
+ \frac{m-M}{(a-v)v^{2/15}}\longrightarrow \mf(x,1)\mf_y(x,1).
+\]
+\bi{These arrows denote uniform approximation even for varying $x$. At $x=0$ the two values reduce to $B_*^2/2$ and $B_*^2/15$, where $B_*$ is the critical isotherm amplitude \cite[Theorem 4]{CJN}. If only one site is randomized in this way and all other factors have $A_i=v$, divide both leading losses by $N$. A fixed-$v$ thermodynamic limit of the inhomogeneous random system is unnecessary.}
+{箭头表示一致逼近，允许 $x$ 改变。在 $x=0$ 两个值分别化为 $B_*^2/2$ 和 $B_*^2/15$，其中 $B_*$ 是临界等温线振幅 \cite[定理 4]{CJN}。若只在一点这样随机化，其余点取 $A_i=v$，两项损失首项均须除以 $N$。论证无须假定非均匀随机系统在固定 $v$ 下存在热力学极限。}
+
+\subsection{\bi{Scope and previous work}{范围与前作}}
+
+\bi{The project's earlier manuscript \cite[Theorem 2.1]{Old} gives the Bernoulli case at $x=c=0$ with the volume limit first, uniformly for $v<a\le1$. The concentration and the small positive background in its proof reappear here. The present argument treats a joint thermal and volume limit, uses a separate variance for each site and gives a sitewise susceptibility estimate. The field scaling form has a long history, for example \cite[(3.19)--(3.20)]{FZ}. The project manuscripts \cite[Theorem 6.1]{OldC} and \cite[Theorem 7.1]{OldF} address the pure crossover and finite-size effects. Section~\ref{pure} proves the specific input needed here directly.}
+{本项目早期稿 \cite[定理 2.1]{Old} 已处理 $x=c=0$ 的 Bernoulli 情形，先取体积极限，对 $v<a\le1$ 一致有效。本文沿用其集中估计及微小正背景场的想法，处理温度和体积的联合极限，引入逐点不同的方差，并给出逐点磁化率估计。场的标度形式已有长期研究，例见 \cite[式 (3.19)--(3.20)]{FZ}。本项目稿件 \cite[定理 6.1]{OldC} 与 \cite[定理 7.1]{OldF} 讨论纯系统的标度过渡及有限尺寸效应。第 \ref{pure} 节直接证明本文所用的部分。}
+
+\bi{For a Gaussian random field, integration by parts relates the pressure derivative to a replica overlap \cite[(4)]{Ch}. The square of a local mean in \eqref{floss} has this precedent. Caravenna, Sun and Zygouras \cite[Theorem 3.14, Conjecture 3.19]{CSZ} study a centred random field of scale $\delta^{7/8}$ with bias $\delta^{15/8}$ at criticality. Their partition-function theorem concerns a bounded domain. Bowditch and Sun \cite[Theorem 1.1]{BS} obtain the corresponding quenched field limit. Ding, Huang and Xia \cite[Theorems 1.1--1.2]{DHX} address sensitivity to the boundary. Here $\delta=1/n$ gives $\operatorname{sd}(A_i)\le\sqrt v=\delta^{15/16}=o(\delta^{7/8})$. This compares the normalized factors, since $\atanh A_i$ can be infinite. The losses resolve a smaller order than the pure response and do not settle the fixed-strength continuum free-energy conjecture.}
+{对于高斯随机场，分部积分把压强导数与副本重叠联系起来 \cite[式 (4)]{Ch}，可见局部均值的平方在式 \eqref{floss} 中出现有其前例。Caravenna、Sun 和 Zygouras \cite[定理 3.14、猜想 3.19]{CSZ} 研究临界温度下尺度为 $\delta^{7/8}$ 的中心化随机场与 $\delta^{15/8}$ 量级的偏置，配分函数定理针对有界区域。Bowditch 和 Sun \cite[定理 1.1]{BS} 得到相应的淬火场极限。Ding、Huang 和 Xia \cite[定理 1.1--1.2]{DHX} 研究边界影响。本文取 $\delta=1/n$，有 $\operatorname{sd}(A_i)\le\sqrt v=\delta^{15/16}=o(\delta^{7/8})$。这里比较的是归一化因子，因为 $\atanh A_i$ 可能无穷大。本文分辨出比纯系统响应更低阶的损失，尚未解决连续极限中固定无序强度的自由能猜想。}

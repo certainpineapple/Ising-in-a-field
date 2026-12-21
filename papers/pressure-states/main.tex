@@ -1,0 +1,105 @@
+\newcommand{\shortTitle}{\bi{Ising pressure and Gibbs states on subgraphs}{子图上的 Ising 压强与 Gibbs 态}}
+\input{preamble}
+\title{\bi{Equal Ising pressures and minimum flip energies\\with different Gibbs states on square lattice subgraphs}{压强和最低翻转能相同、相结构不同的\\正方格子图 Ising 模型}}
+\author{}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的候选稿，2026年12月21日}}
+\newcommand{\Gp}{G_+}
+\newcommand{\Gb}{G_{\mathrm b}}
+\newcommand{\Gs}{G_{\mathrm s}}
+\newcommand{\bnd}{\partial_{\!E}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ar}{\alpha}
+\newcommand{\amp}{a_s}
+\newcommand{\sided}{\mathscr H}
+\newcommand{\reach}{\leftrightarrow}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{We construct connected subgraphs of the square lattice with unit ferromagnetic bonds. They have the same pressure at every positive temperature and real magnetic field along every {\LatinNames Følner} sequence. They also have the same minimum cost of flipping any prescribed number of spins. One graph has phase coexistence at low temperature. Deleting bonds of zero density leaves a unique zero-field Gibbs state at every positive temperature, although the pressure retains its low-temperature cusp. At every fixed vertex of the modified graph the magnetization is smooth. At low temperature the absolute values of its odd derivatives at zero grow as $(l!)^2\exp\{\Theta(l(\log l)^\alpha)\}$ for any chosen $1/2\le\alpha<1$. We give a leading constant in the correction when $\alpha>1/2$ and obtain a corresponding estimate for the local Lee--Yang weights.}
+{在单位铁磁耦合的正方格子图上，我们构造了一组连通图。它们在所有正温度和实外场、任意 {\LatinNames Følner} 序列上有相同的压强，且翻转任意指定数量自旋的最低能量代价逐项相同。一张图在低温下有相共存。删去零密度的键后，零场 Gibbs 态在所有正温度下唯一，低温压强仍保留尖点。改图后每个固定点的磁化都光滑。给定任意 $1/2\le\alpha<1$，可使低温零场的奇数阶导数绝对值按 $(l!)^2\exp\{\Theta(l(\log l)^\alpha)\}$ 增长。在 $\alpha>1/2$ 时我们给出修正项的主常数，并得到局部 Lee--Yang 权重的相应估计。}
+\end{abstract}
+
+\section{\bi{Two measurements of order}{有序性的两种测量}}
+\bi{In a finite vertex set $F$ of a graph $G$, put}
+{在图 $G$ 的有限点集 $F$ 上取}
+\[
+ Z_F(K,h)=\sum_{\sigma\in\{\pm1\}^F}
+  \exp\!\left(K\sum_{\{x,y\}\in E(G[F])}\sigma_x\sigma_y+h\sum_{x\in F}\sigma_x\right),
+ \qquad p_F=|F|^{-1}\log Z_F .
+\]
+\bi{Here $K=J/(k_{\rm B}T)\ge0$, $J>0$, and $h$ is the dimensionless field. A {\LatinNames Følner} sequence has $|F|\to\infty$ and $|\bnd F|/|F|\to0$, with $\bnd F$ the edges having just one endpoint in $F$. No nesting, centering or connectedness is required. When the pressure limit $p$ exists, the bulk order parameter is $M(K)=\partial_{h+}p(K,0)$. A second question is whether the infinite graph supports more than one zero-field Gibbs state, equivalently whether the plus boundary condition gives positive magnetization $m_v^+$ at some fixed vertex.}
+{其中 $K=J/(k_{\rm B}T)\ge0$，$J>0$，$h$ 为无量纲场。$\bnd F$ 为恰有一个端点在 $F$ 内的边集。{\LatinNames Følner} 序列满足 $|F|\to\infty$ 且 $|\bnd F|/|F|\to0$，无须递增、定中心或连通。当压强极限 $p$ 存在时，体相序参量取 $M(K)=\partial_{h+}p(K,0)$。另一个问题是无限图的零场 Gibbs 态是否多于一个，等价地，正边界条件能否在某个固定点产生正磁化 $m_v^+$。}
+
+\bi{A chain of growing squares joined by single bonds already illustrates why care is needed. Each bond can block long connections while most of the free energy comes from the square interiors. We ask how much information can agree even when all separating cuts grow with the enclosed volume, the geometry has growth exponent one and the two systems can be compared at the same spin positions.}
+{用单键串联越来越大的方格就能说明区分二者的必要。单键能阻断远程连接，而自由能主要由方格内部贡献。若所有割都随包围体积增大，图的增长指数为一，还能在完全相同的自旋位置比较，两个系统能有多少相同的信息？}
+
+\begin{theorem}\label{th:graphs}
+\bi{For each $1<s\le2$ there are three infinite connected subgraphs $\Gs\subset\Gb\subset\Gp$ of $\Z^2$ with unit nearest-neighbour bonds. The two extreme graphs are induced. The graphs $\Gp,\Gb$ have the same vertices and the same {\LatinNames Følner} sequences. The endpoints of the deleted bonds have density zero along every such sequence. The following assertions hold.}
+{给定 $1<s\le2$，存在三张无限连通的正方格子图 $\Gs\subset\Gb\subset\Gp$，各键为单位最近邻键。两端的图均为诱导子图。$\Gp,\Gb$ 有相同的顶点集和相同的 {\LatinNames Følner} 序列，删键端点在每种这样的序列中密度为零。它们有以下性质。}
+\begin{enumerate}
+\item \bi{In each graph, the intrinsic balls $B(v,R)$ satisfy $|B(v,R)|=R^{1+o(1)}$ uniformly in $v$. Balls with arbitrary moving centres and radii tending to infinity are {\LatinNames Følner}. Every fixed rooted neighbourhood has the same limiting frequency on all three graphs along any {\LatinNames Følner} sequence. The pressure has this same independence of graph and sequence for every $K\ge0$ and $h\in\R$.}
+{三图的内禀球均满足 $|B(v,R)|=R^{1+o(1)}$，对 $v$ 一致。任意移动球心、半径趋于无穷的球构成 {\LatinNames Følner} 序列。每种固定带根邻域沿任意 {\LatinNames Følner} 序列都有相同的三图极限频率。每个 $K\ge0$、$h\in\R$ 的压强极限同样与图和序列无关。}
+\item \bi{A common function $\kappa$ satisfies, for every integer $n\ge1$,}
+{存在共同的函数 $\kappa$，使对每个整数 $n\ge1$ 都有}
+\[
+ \min_{|A|=n}|\bnd A|=\min_{n\le |A|<\infty}|\bnd A|=\kappa(n),
+ \qquad \kappa(n)\asymp\log n\log\log n\quad(n\to\infty).
+\]
+\bi{Either minimum is unchanged if $A$ and its complement must both be connected. The minimum energy cost at zero field of flipping $n$ spins from all plus is $2J\kappa(n)$.}
+{附加 $A$ 和补集各自连通的要求后两处最小值均不变。在零场全正构型中翻转 $n$ 个自旋的最低能量代价是 $2J\kappa(n)$。}
+\item \bi{For all sufficiently large $K$, $\inf_{v\in\Gp}m_v^+>0$ and $M(K)>0$. On $\Gb$ and $\Gs$ the zero-field Gibbs state is unique for every finite $K$.}
+{对所有充分大的 $K$，有 $\inf_{v\in\Gp}m_v^+>0$ 且 $M(K)>0$。在 $\Gb,\Gs$ 上每个有限 $K$ 的零场 Gibbs 态均唯一。}
+\end{enumerate}
+\end{theorem}
+
+\bi{Write $m_v(h)$ for the infinite-volume free magnetization at $v$, $C(v,u)$ for the free zero-field correlation, and $d$ for intrinsic distance. In each finite volume with free boundary, define the probability measure $\nu_{v,F}$ by}
+{记 $m_v(h)$ 为自由边界下的无限体积单点磁化，$C(v,u)$ 为自由零场两点函数，$d$ 为内禀距离。有限自由体积下的概率测度 $\nu_{v,F}$ 由下式定义}
+\begin{equation}\label{eq:rep}
+ m_{v,F}(h)=\int_{[0,\pi/2]}\frac{u}{\sin^2\theta+u^2\cos^2\theta}\,\dd\nu_{v,F}(\theta),
+ \qquad u=\tanh h,\quad h>0 .
+\end{equation}
+\bi{Its support is contained in the folded Lee--Yang angles $\theta=|\arg z|/2$, $z=e^{-2h}$. Averaging over the vertices gives the empirical measure of these angles, counting multiplicities. We write $\nu_v$ for the limit under exhaustion at a fixed vertex and $\nu$ for the limiting empirical measure along a {\LatinNames Følner} sequence. Section~\ref{sec:zeros} justifies these definitions. Put}
+{其支撑包含于折叠的 Lee--Yang 角 $\theta=|\arg z|/2$，$z=e^{-2h}$。对各点取平均得到按重数计的零点角经验测度。记固定点沿耗尽的极限为 $\nu_v$，沿 {\LatinNames Følner} 序列的经验测度极限为 $\nu$。第 \ref{sec:zeros} 节证明这些定义有效。置}
+\[
+ \ar=1/s,\qquad \amp=(\log4)(s/\log2)^{1/s},\qquad
+ T_v(R)=\nu_v([0,\operatorname{arccot} R]).
+\]
+
+\begin{theorem}\label{th:response}
+\bi{On either $\Gb$ or $\Gs$, at every fixed $v$ and finite $K$, $m_v$ is smooth on $\R$, and for each $0<\delta<1$,}
+{在 $\Gb$ 或 $\Gs$ 上，对每个固定点 $v$ 和有限 $K$，$m_v$ 在 $\R$ 上光滑。每个 $0<\delta<1$ 都有}
+\[
+ C(v,u)\le C_{v,K,\delta}e^{-d(v,u)^\delta},\qquad
+ \chi_v=m'_v(0)=\sum_u C(v,u)<\infty.
+\]
+\bi{For sufficiently large fixed $K$, $\chi_v\to\infty$ as $v$ leaves every finite set, and $-\log C(v,u)/d(v,u)\to0$ along any sequence of pairs with diverging distance. In this regime put}
+{对充分大的固定 $K$，当 $v$ 离开任一有限集时 $\chi_v\to\infty$，沿任意距离发散的点对都有 $-\log C(v,u)/d(v,u)\to0$。在此温区令}
+\[
+ U_v(l)=\frac{\log\big(|m_v^{(l)}(0)|/(l!)^2\big)}{l(\log l)^\ar},
+ \qquad W_v(R)=\frac{\log R-\log(-\log T_v(R))}{(\log R)^\ar}.
+\]
+\bi{For $1<s<2$, $U_v(l)\to\amp$ along odd integers and $W_v(R)\to\amp$. For $s=2$, both quantities stay between positive constants at large arguments with the same parity convention. The upper bound on $U_v$ also holds with $\sup_{h\in\R}|m_v^{(l)}(h)|$ at all large integer orders. The common empirical measure on all three graphs satisfies}
+{当 $1<s<2$ 时，沿奇数阶 $U_v(l)\to\amp$，且 $W_v(R)\to\amp$。当 $s=2$ 时，按同一奇偶约定，两量在自变量充分大时均处于两个正常数之间。将导数换成 $\sup_{h\in\R}|m_v^{(l)}(h)|$ 后，$U_v$ 的上界对所有充分大的整数阶仍成立。三张图共同的经验测度满足}
+\begin{equation}\label{eq:bulk}
+ \nu([0,\theta])=\frac{2M(K)}{\pi}\theta+o(\theta),\qquad\theta\downarrow0.
+\end{equation}
+\end{theorem}
+
+\bi{In particular, on either $\Gb$ or $\Gs$ each fixed-vertex response has Taylor radius zero at low temperature. Its derivatives satisfy a Gevrey bound $A B^l(l!)^\gamma$ for every $\gamma>2$, and fail that bound for $\gamma=2$. The pressure derivative and the pointwise limit give the two orders of limits}
+{特别地，在 $\Gb$ 和 $\Gs$ 这两张改图上，每个固定点的响应在低温下的 Taylor 半径为零。任意 $\gamma>2$ 时各阶导数有 Gevrey 界 $A B^l(l!)^\gamma$，在 $\gamma=2$ 时不成立。压强导数与逐点极限给出两种不同的极限次序}
+\begin{equation}\label{eq:limits}
+ \lim_{F}\lim_{h\downarrow0}\frac{1}{|F|}\sum_{v\in F} m_v(h)=0,\qquad
+ \lim_{h\downarrow0}\lim_F\frac{1}{|F|}\sum_{v\in F} m_v(h)=M(K)>0.
+\end{equation}
+
+\input{prior}
+\input{frames}
+\input{matching}
+\input{density}
+\input{order}
+\input{smooth}
+\input{zeros}
+\input{contributions}
+\input{sources}
+\end{document}

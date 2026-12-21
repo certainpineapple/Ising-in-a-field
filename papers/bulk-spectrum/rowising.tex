@@ -1,0 +1,30 @@
+\subsection{\bi{The free row and the difference}{自由方格的中心行与差算子}}
+\begin{proof}[\bi{Counts and the upper bound in Theorem~\ref{th:line}}{定理 \ref{th:line} 的计数公式与上界}]
+\bi{For $x,y\in(0,1)$ write $u=f(x)$ and $v_0=f(y)$. The reflected image is $-v_0$. Substituting $\rho=(u+v_0)/(1+uv_0)$ into \eqref{kernels} gives}
+{对 $x,y\in(0,1)$，记 $u=f(x)$，$v_0=f(y)$。反射点的像为 $-v_0$。将 $\rho=(u+v_0)/(1+uv_0)$ 代入 \eqref{kernels} 得}
+\begin{align}
+ K_1^\sq(x,y)&=\amp a(x)a(y)[(u+v_0)(1+uv_0)]^{-p},\label{rowfree}\\
+ a(x)&=f'(x)^{1/8}(1-u)^{3/8}(1+u)^{-1/8}.\nonumber
+\end{align}
+\bi{The factors $a$ are bounded. On $y\ge l>0$ the two powers in \eqref{rowfree} are analytic in $u$ on a disk about $1/2$ of radius strictly larger than $1/2$, uniformly in $v_0\in[f(l),1]$. Taylor approximation in $u$ gives error $O(e^{-3T})$ with rank $O_l(T)$. Transposition treats $x\ge l,y<l$. The plane power admits the same approximation away from $(0,0)$. Thus all blocks outside $(0,l)^2$ cost $O_l(T)$ in the counts, allowing a bounded shift of $T$.}
+{因子 $a$ 有界。在 $y\ge l>0$ 时，\eqref{rowfree} 的两个幂在以 $1/2$ 为圆心、半径严格大于 $1/2$ 的某个圆盘上关于 $u$ 解析，对 $v_0\in[f(l),1]$ 一致。对 $u$ 作 Taylor 逼近，秩 $O_l(T)$ 即可达到 $O(e^{-3T})$ 的误差。转置处理 $x\ge l,y<l$。平面幂核在远离 $(0,0)$ 的相应区域也有同样的逼近。因此 $(0,l)^2$ 外各块对计数的代价为 $O_l(T)$，允许 $T$ 作有界平移。}
+
+\bi{The ratio $J(x,y)=K_1^\sq/K_1^\pl$ extends real analytically near $(0,0)$ since $(f(x)+f(y))/(x+y)$ is nonvanishing there. At $y=-x$ this divided difference equals $f'(x)$ and $a(x)a(-x)=f'(x)^{1/4}(1-u^2)^{1/4}$. Thus $J(x,-x)=1$ exactly. The quotient $(1-J)/(x+y)$ is analytic, with value $1/(2R(0))$ at the origin by \eqref{ratio}. Consequently, near the origin}
+{因 $(f(x)+f(y))/(x+y)$ 在原点附近解析且非零，比值 $J(x,y)=K_1^\sq/K_1^\pl$ 也可实解析延拓。在 $y=-x$ 处，此差商等于 $f'(x)$，且 $a(x)a(-x)=f'(x)^{1/4}(1-u^2)^{1/4}$，故严格有 $J(x,-x)=1$。因此 $(1-J)/(x+y)$ 解析，由 \eqref{ratio} 知它在原点取值 $1/(2R(0))$。于是原点附近有}
+\[
+ K_1^\sq(x,y)=\amp J(x,y)(x+y)^{-p},\qquad
+ \Delta_1(x,y)=\amp\frac{1-J(x,y)}{x+y}(x+y)^{1-p}.
+\]
+\bi{Apply Lemmas~\ref{lem:log} and \ref{lem:analytic} with $\beta=p$ for the original operators and $\beta=p-1$ for the difference. This gives \eqref{row1}, the negative count in \eqref{row2} and the upper bound for the positive count. The logarithmic estimates follow by monotone inversion.}
+{对原算子取 $\beta=p$，对差算子取 $\beta=p-1$，应用引理 \ref{lem:log}、\ref{lem:analytic} 即得 \eqref{row1}、\eqref{row2} 的负支计数以及正支上界。由单调反演得对数估计。}
+\end{proof}
+
+\begin{remark}
+\bi{For the leading free-row count alone there is a shorter reduction. Put $t(u)=u/(1+u^2)$. Then}
+{若只求自由方格中心行的计数首项，还可用较短的化简。取 $t(u)=u/(1+u^2)$，则}
+\[
+ (u+v_0)(1+uv_0)=(1+u^2)(1+v_0^2)(t(u)+t(v_0)).
+\]
+\bi{The unitary changes of variables turn \eqref{rowfree} into a power kernel with separate weights, bounded above and below by positive constants near zero. The Jacobian can make the weights unbounded at the far end, but they are square integrable by change of variables. Away from the origin the power admits an exponentially accurate separated approximation, which remains accurate in Hilbert--Schmidt norm with the weights. One may therefore use \cite[(3)]{L74} on a small interval. This change of variables depends on the domain and does not by itself compare the two kernels on the same row.}
+{作酉换元后，\eqref{rowfree} 变为带两个分离权重的幂核，权重在零点附近有正的上下界。Jacobi 因子可使远端权重无界，但换元公式保证其平方可积。远离原点时幂核有指数精度的分离逼近，乘权后按 Hilbert--Schmidt 范数仍有此精度。因此可以在小区间上用 \cite[式 (3)]{L74}。该换元依赖于区域，仅靠它还不能在相同物理坐标上将两核相减。}
+\end{remark}

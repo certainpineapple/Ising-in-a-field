@@ -1,0 +1,99 @@
+\section{\bi{Subdividing frames and estimating cuts}{细分外框并估计割}}\label{sec:geometry}
+
+\bi{We turn to sufficiency. An independent bond of intensity $z$ is open with probability $1-e^{-z}$. We will prove uniform percolation with intensities $\beta J$ at a finite $\beta$. This implies uniform positive magnetization since $\tanh(\beta J)\ge1-e^{-\beta J}$, by comparison first in finite wired domains.}
+{下面证明充分性。强度 $z$ 的独立边以概率 $1-e^{-z}$ 打开。我们将证明某个有限 $\beta$ 下，强度 $\beta J$ 的独立渗流具有一致为正的无穷连接概率。由 $\tanh(\beta J)\ge1-e^{-\beta J}$，先在有限接线域内比较，即得一致正磁化。}
+
+\subsection{\bi{Nested cells}{嵌套单元}}
+\bi{Start with the singleton partition $\PP_0$. Insert $m_r=\defn{\log_2 b_r}$ steps per layer. A step $i=(r,j)$ with $1\le j\le m_r$ is also indexed by the total number of steps since the start. At $j=m_r$ the cells of $\PP_i$ are full $r$-frames. For intermediate steps divide the rim into four sides of $b_r-1$ children each, including the starting corner and omitting the final one in cyclic order. Bisect each side $m_r-j$ times, each split using the floor and ceiling halves. Thus the cells are consecutive runs of $\lfloor u_i\rfloor$ or $\defn{u_i}$ children, where}
+{从单点划分 $\PP_0$ 开始。每层插入 $m_r=\defn{\log_2 b_r}$ 步，用 $i=(r,j)$、$1\le j\le m_r$ 和从起点算起的累计步数两种方式编号。第 $j=m_r$ 步的划分 $\PP_i$ 以完整 $r$ 级框为单元。中间步先沿环分成四边，每边含起始角，末角归下一边，各有 $b_r-1$ 个子块。连续二分各边 $m_r-j$ 次，每次两半长度分别向下和向上取整。这样每个单元含连续的 $\lfloor u_i\rfloor$ 或 $\defn{u_i}$ 个子块，其中}
+\[
+ u_i=(b_r-1)/2^{m_r-j}\ge1.
+\]
+\bi{These partitions are nested. A cell can stay unchanged for one step. Define a reference volume, a distance bound and a channel count by}
+{各步划分嵌套，允许某个单元保持一步不变。定义体积标尺、距离上界和通道数标尺为}
+\[
+ (n_i,R_i,\tau_i)=
+ \begin{cases}
+ (1,16,1)&i=0,\\
+ (u_i V_{r-1},16 L_r/2^{m_r-j},2^{r-1})&j<m_r,\\
+ (V_r,16L_r,2^r)&j=m_r.
+ \end{cases}
+\]
+\bi{Cells are connected, with sizes in $[n_i/2,2n_i]$. Adjacency means a skeleton edge joins the cells. Distances within a cell or a pair of adjacent cells are at most $R_i$ by the run lengths. We have $F(R_i)\asymp n_i$ by doubling, so \eqref{eq:tail} bounds the degree of the adjacency graph by an absolute constant $\Delta$. Consecutive $R_i$ have ratio between one and two. For $v\ge u$,}
+{单元连通，点数介于 $n_i/2$ 与 $2n_i$ 之间。相邻指有骨架边相连。按各段长度，同一单元或相邻单元内的点距不超过 $R_i$。由倍增界得 $F(R_i)\asymp n_i$，再由式 \eqref{eq:tail}，单元相邻图的度数有绝对上界 $\Delta$。相邻两步 $R_i$ 的比在一和二之间。对 $v\ge u$ 有}
+\begin{equation}\label{eq:growth}
+ n_v/n_u\ge 2^{v-u-1},\qquad \tau_v/\tau_u\le 2^{(v-u+1)/2}.
+\end{equation}
+\bi{Indeed the first volume ratio in a layer is in $[1,2]$, intermediate ratios are two and the last is eight. Every layer contains at least two steps.}
+{这是因为一层内体积首步比在 $[1,2]$ 中，中间步比为二，末步比为八。每层至少两步。}
+
+\subsection{\bi{Two cut bounds}{两种割界}}
+\bi{Let $\Omega$ be one $t$-cell or the union of two adjacent $t$-cells. On contracting its $u$-cells for $u\le t$, keep one edge for each adjacency, obtaining the simple graph $\Gamma_u(\Omega)$. In the next three sections $N$ in a vertex count denotes the number of vertices of a finite graph. For a two-coloring of $\Gamma_u(\Omega)$ let $s$ be the smaller color class size and $k$ the number of bichromatic edges.}
+{令 $\Omega$ 为一个 $t$ 步单元或相邻两个 $t$ 步单元的并。对 $u\le t$，将其中各 $u$ 步单元缩点，每对相邻者只连一条边，得简单图 $\Gamma_u(\Omega)$。本节和以下两节在计数时用 $N$ 表示有限图顶点总数。给 $\Gamma_u(\Omega)$ 的顶点染两色，以 $s$ 表示较小颜色类的点数，$k$ 为异色边数。}
+
+\begin{lemma}\label{le:rel}
+\bi{For an absolute $c>0$ and all $u\le i\le t$,}
+{存在绝对常数 $c>0$，使每个 $u\le i\le t$ 都有}
+\begin{equation}\label{eq:profile}
+ k\ge c\frac{\tau_t}{\tau_u}\frac{s}{N},\qquad
+ k\ge c\frac{\tau_i}{\tau_u}\min(1,s n_u/n_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{First count volume in original vertices. Let $r_0$ be the layer of $u$, with $r_0=0$ if $u=0$. In a full $C_r$, $r\ge r_0$, view each $C_{r_0}$ as a square. Keep rows and columns whose mixed-radix coordinates above $r_0$ have only zero and maximal digits. There are $P_r=2^{r-r_0}$ full lines in each direction. Include the entire squares on each line. They remain connected after contraction. Parallel lines are disjoint, so at most $k$ lines in each direction use both colors, counting only internal bichromatic edges here. If $k<P_r/2$, monochromatic lines occur in both directions and their common color is determined by intersections. Call this the base color.}
+{先按原始点计体积。记 $r_0$ 为 $u$ 所处层号，$u=0$ 时取零。在完整 $C_r$ 内，$r\ge r_0$，把每个 $C_{r_0}$ 当作方格。选取高于 $r_0$ 的混合进制坐标各位为零或最大值的整行和整列，各有 $P_r=2^{r-r_0}$ 条贯通线。每条线包括所经的完整方格，缩点后仍连通。平行线不交，故各方向至多 $k$ 条线含两色，这里 $k$ 只计框内异色边。若 $k<P_r/2$，两个方向都有单色线，且由交点知各单色线都有相同颜色，称为底色。}
+
+\bi{The volume off the base color is at most $2kV_r/P_r$, allowing an arbitrary base color when $k\ge P_r/2$. In this latter case the bound is trivial, and for $r=r_0$ it follows by connectivity. Otherwise each child meets $P_r/2$ parallel lines in at least one direction and hence a monochromatic one. Its restriction is a full line of the child, so each child with a determined base color has the parent's color. Writing $k_j$ for the internal counts in the children, induction gives}
+{偏离底色的体积至多为 $2kV_r/P_r$。当 $k\ge P_r/2$ 时任取底色，此时由平凡界即得。起始 $r=r_0$ 情形由连通性成立。其余情形中每个子块至少在一个方向上遇到 $P_r/2$ 条平行母线，故必遇到一条单色母线。在子块内其限制仍为贯通线，故凡有确定底色的子块都和母框同色。记子块内异色边数为 $k_j$，归纳给出}
+\[
+ \sum_j 2k_j V_{r-1}/P_{r-1}\le 2k V_r/P_r.
+\]
+\bi{In two adjacent full frames of this size, align the parallel rows or columns crossing their seam. For total $k<P_r/2$ at least one such line remains monochromatic across the seam, yielding a common base color. The same holds in any connected assembly of these frames with the same bound on total $k$. Sum the volume estimates, using the trivial bound for larger $k$. Apply this to $\Omega$, assembled from full frames of its own layer if $t$ ends a layer and of the previous layer otherwise. If that layer is below $r_0$, connectivity suffices since $\tau_t/\tau_u$ is bounded. As $2^{r_0}$ differs from $\tau_u$ by at most a factor two, and contracted volumes differ by at most a factor four, this proves the first inequality.}
+{在两份同级相邻完整框内，取跨过接缝的对齐整行或整列。若总数 $k<P_r/2$，至少一条贯通线跨缝保持单色，故底色一致。这对任意连通拼接且总数仍满足此界的一组同级框也成立。逐框加总体积估计，较大的 $k$ 用平凡界。把这个论证用于 $\Omega$。若 $t$ 为层末则用本层完整框拼接，否则用前一层完整框拼接。若拼接层低于 $r_0$，则 $\tau_t/\tau_u$ 有界，连通性已足够。因 $2^{r_0}$ 与 $\tau_u$ 至多相差两倍，缩点体积至多相差四倍，第一式得证。}
+
+\bi{Give each $i$-cell its majority color among the contracted vertices, breaking ties arbitrarily. Each contains between $n_i/(4n_u)$ and $4n_i/n_u$ vertices. If adjacent cells have different majorities, both colors have positive absolute fractions in their union, and the first inequality there suffices. Otherwise all majorities agree by connectivity. Sum the first inequality over cells, using $s$ as the sum of their minority counts.}
+{每个 $i$ 步单元按所含缩点的多数色着色，平局任取。其缩点数介于 $n_i/(4n_u)$ 与 $4n_i/n_u$ 之间。若相邻单元多数色不同，其并中每色占比都有绝对正下界，在并上用第一式即可。否则由连通性知多数色全同，逐单元相加第一式，此时各少数色点数之和即为 $s$。}
+\end{proof}
+
+\bi{At step $i$ put intensity $a_i(n_u/n_i)^2$, $a_i\ge0$, on each distinct pair of contracted vertices in the same or adjacent $i$-cells. When $s\ge\delta N$, $0<\delta\le1/2$, the total intensity across the cut at this step satisfies}
+{在第 $i$ 步，对同一或相邻 $i$ 步单元中每对不同的缩点给强度 $a_i(n_u/n_i)^2$，其中 $a_i\ge0$。若 $s\ge\delta N$，$0<\delta\le1/2$，则该步跨割总强度满足}
+\begin{equation}\label{eq:macro}
+ \sum_{\text{\bi{across cut}{跨割点对}}} a_i(n_u/n_i)^2
+ \ \ge\ c\,\delta a_i\,\tau_t/\tau_i .
+\end{equation}
+\bi{Indeed, if at least $\delta N/2$ vertices are in local minorities, within-cell pairs alone give $c\delta a_i n_t/n_i$, enough by \eqref{eq:growth}. Otherwise each majority color covers cells containing at least $\delta N/2$ vertices, hence at least a fraction $c\delta$ of the cells. Apply \eqref{eq:profile} on $\Gamma_i(\Omega)$. Every adjacency of distinct majority colors contributes at least $c a_i$ from pairs between the two majorities.}
+{若至少 $\delta N/2$ 个点属于各自单元的少数色，单元内部点对已给出 $c\delta a_i n_t/n_i$，由式 \eqref{eq:growth} 足够。否则每种多数色所属单元至少覆盖 $\delta N/2$ 个点，从而至少占单元数的 $c\delta$。对 $\Gamma_i(\Omega)$ 用式 \eqref{eq:profile}，多数色不同的每对相邻单元，仅两侧多数色间的点对就贡献至少 $c a_i$。}
+
+\subsection{\bi{Allocating the interaction}{分配作用强度}}
+\bi{Suppose $S=\infty$ and $A>0$. Choose $C_*\ge1$ with $N(z)\le C_* |z|_\infty$ and put $\widehat f(n)=f(\defn{C_*n})$. Then $F(x)^2\widehat f(\defn{x})\ge g_{2C_*}(x)$, so its lower average is positive by \eqref{eq:units}. We first work with $\widehat f(d)$, restoring finite changes at the end. For steps $i\ge1$ let}
+{设 $S=\infty$ 且 $A>0$。取 $C_*\ge1$ 使 $N(z)\le C_* |z|_\infty$，置 $\widehat f(n)=f(\defn{C_*n})$。由 $F(x)^2\widehat f(\defn{x})\ge g_{2C_*}(x)$ 和式 \eqref{eq:units} 知新核下平均也为正。先处理 $\widehat f(d)$，最后恢复有限改动。对各步 $i\ge1$ 置}
+\begin{align*}
+ f_i&=\widehat f(\defn{R_i}),\qquad a_i=n_i^2(f_i-f_{i+1}),\\
+ D_t&=\sum_{i=1}^t1/\tau_i,\qquad G_t=\sum_{i=1}^t a_i/\tau_i,\qquad Z_t=\tau_t D_t.
+\end{align*}
+\bi{Thus $0\le a_i\le K'$ for a constant $K'$. Allocate $a_i/n_i^2$ at step $i$ to each original pair within one or two adjacent $i$-cells. The total allocated to a fixed pair is at most $\widehat f(d)$ by summing all differences from the first eligible step, since then $R_i\ge d$. Independent trials may therefore be combined by taking unions.}
+{于是 $0\le a_i\le K'$，其中 $K'$ 为常数。第 $i$ 步给同一或相邻 $i$ 步单元中的每对原始点分配强度 $a_i/n_i^2$。对固定点对，从首次获得分配的步骤起已有 $R_i\ge d$，累加其后全部差分也不超过 $\widehat f(d)$。故各独立试验可取并。}
+
+\begin{lemma}\label{le:avg}
+\bi{We have $D_t\to\infty$, and for fixed $a_*>0$ and $B_*<\infty$ and all large $t$,}
+{有 $D_t\to\infty$，且存在固定 $a_*>0$、$B_*<\infty$，使充分大 $t$ 满足}
+\[
+ a_*D_t\le G_t\le B_*D_t .
+\]
+\end{lemma}
+\begin{proof}
+\bi{A full layer adds $(2m_r-1)2^{-r}$ to $D_t$, comparable with $2^{-r}\log b_r$. At $t=(r,j)$ we have $\log(R_t/L_{r-1})=j\log 2+O(1)$. Thus $D_t\asymp D(R_{t+1})$ for large $t$, including partial layers, since a bounded shift on the logarithmic scale costs $O(1)$. On $[R_i,R_{i+1})$, $w\le C/\tau_i$ and $F\le Cn_i$. Positivity of the lower average for $\widehat f$ gives, using $f_i\downarrow0$,}
+{完整一层给 $D_t$ 增加 $(2m_r-1)2^{-r}$，与 $2^{-r}\log b_r$ 同阶。在 $t=(r,j)$ 有 $\log(R_t/L_{r-1})=j\log 2+O(1)$。对数尺度上的有界平移只耗费 $O(1)$，故对充分大 $t$ 有 $D_t\asymp D(R_{t+1})$，包括未完成的层。在 $[R_i,R_{i+1})$ 上有 $w\le C/\tau_i$ 和 $F\le Cn_i$。由 $\widehat f$ 的正下平均和 $f_i\downarrow0$ 得}
+\[
+ D_t \le C_0+C\sum_{i\le t} n_i^2 f_i/\tau_i
+   = C_0+C\sum_{i\le t}\sum_{j\ge i}(n_i/n_j)^2 a_j/\tau_i .
+\]
+\bi{For $j\le t$ the coefficients sum over $i$ to at most $C/\tau_j$ by \eqref{eq:growth}, using $\sum_{l\ge0}2^{-2l+l/2}<\infty$. For $j>t$ the total is $O(K')$ by the geometric decay in $j-i$. This proves the lower bound. The upper bound is immediate.}
+{当 $j\le t$，由式 \eqref{eq:growth} 及 $\sum_{l\ge0}2^{-2l+l/2}<\infty$，对 $i$ 的系数和至多为 $C/\tau_j$。当 $j>t$，由关于 $j-i$ 的几何衰减知总和为 $O(K')$。由此得到下界。上界直接成立。}
+\end{proof}
+
+\bi{Fix $H>\max(2,2B_*/a_*)$. A round from sufficiently large $u$ ends at the first step $t$ with $D_t\ge H D_u$. Hence}
+{固定 $H>\max(2,2B_*/a_*)$。从充分大的 $u$ 开始，每轮到首个 $D_t\ge H D_u$ 的步骤 $t$ 结束。于是}
+\begin{equation}\label{eq:round}
+ H D_u\le D_t\le(H+1)D_u,\qquad G_t-G_u\ge a_*D_t/2 .
+\end{equation}

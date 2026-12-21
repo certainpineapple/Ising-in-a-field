@@ -5,12 +5,18 @@ A	covers	绕行秩与多素数覆盖	Winding rank and cyclic covers	组合小覆
 A	rings	拆点环接后的逐点系数	Rooted coefficients on rings of split graphs	增加一份图，哪个格点在哪一阶最先改变？	At which order can a marked site detect a longer ring?	A04
 A	chain-width	正链混合中的有限信息	Finite information in positive chain mixtures	给定有限个强场系数后，磁化还可变化多少？	How much uncertainty remains after matching the first coefficients?	A05
 A	recurrence	割边数与代数递推	Can the coefficients obey an algebraic recurrence?	从单棵树到两棵树的乘积，为什么可递推性会消失？	Two trees have algebraic magnetizations. What changes on their product?	A06
-A	integrals	Ising 压强的初等积分表示	Elementary integrals for the Ising pressure	压强与临界量能否写成一次积分？这样的表示能用于求值吗？	Can one integral represent the pressure or a critical value, and how useful is it numerically?	A25
+A	integrals	Ising 压强的初等积分表示	Elementary integrals for the Ising pressure	何时能把压强写成一个初等积分？哪些临界读数不能同时拟合？	When does one integral suffice for pressure, and which critical samples resist a joint fit?	A25
+A	recovery	恢复临界关联需要多少阶？	How many terms recover a critical correlation?	固定距离下各阶贡献怎样分布？固定阶数时响应又集中在哪里？	How are series orders distributed at a given distance, and distances at a given cutoff?	A30
 B	profiles	等周下界能否保证渗流？	Isoperimetry and the onset of percolation	等周条件在固定维数的格点子图中有多强？	Does restricting to induced lattice subgraphs improve the criterion?	B07
 B	critical	增长指数一的临界地毯	Critical correlations on carpets of growth exponent one	相同的体积增长指数能容纳哪些临界衰减？	Identical volume exponents allow different critical decay laws.	B08
 B	jump	变倍率外框上的磁化跳跃	The magnetization jump on variable frames	稀薄图上哪种长程作用会固定跳跃振幅？	Which long-range interaction fixes the amplitude at the jump?	B09
 B	cohesion	加权割与一致有序	Weighted cuts and uniform order	什么条件能让各起点的渗流概率有共同的正下界？	When is the probability of reaching infinity uniform in the root?	B10
 B	balls	双曲球边缘的相变	Ordering near the boundary of hyperbolic balls	从球的外层看，临界值为何与完整格的唯一性有关？	Why does the bulk uniqueness threshold appear near the boundary?	B11
+B	radial-order	变倍率外框上的长程有序判据	Long-range order on square frames	归一化尾强度反复趋于零时，哪些距离仍能维持正温有序？	When can order persist if the normalized tail repeatedly approaches zero?	B26
+B	rim-width	外框宽度与临界温度	Rim width and critical temperature	边框加厚时，临界温度怎样趋近平面值？	How does thickening the rim move the transition toward the planar one?	B27
+B	pressure-states	相同压强与最低翻转能，不同相结构	Equal pressures and flip energies, different Gibbs states	知道整个压强曲面和逐体积的最低翻转能，能否判定相共存？	Do the full pressure and all minimum flip energies determine coexistence?	B28
+B	ball-moments	双曲镶嵌的图球与测地盘	Graph balls and geodesic disks in hyperbolic tilings	边界占正比例时，截球方式怎样改变等周问题和平均磁化矩？	How do the boundary and the shape of the cutoff affect small cuts and moments?	B29
+B	contour-response	相同的低能畴壁与不同的局部响应	Common low-energy contours and different local responses	多少层含根畴壁的计数一致，仍可有不同的磁化率？	How far can rooted contour counts agree while local susceptibilities differ?	B34
 C	agler	有外场时远点的总响应	The total response beyond a graph distance	如何直接控制所有远点的响应之和？	What bounds the summed effect of all distant spins?	C12
 C	trees	最短网络和三点关联	The shortest network for spin cumulants	两点关联的方向衰减率怎样约束多点关联？	Does the two-point decay norm control every branch?	C13
 C	slopes	质量的场导数随方向如何改变？	Field derivatives of the directional mass	轴向和对角都超过二时，中间方向可以低于二。	An intermediate direction can lie below both symmetry directions.	C14
@@ -19,8 +25,11 @@ C	shear	剪切环面上的双向交叉	Competing windings on sheared tori	两个
 D	edge	从磁场边缘到复温度零点	From the field edge to Fisher zeros	高温一侧的边缘能约束哪些复温度区域？	What does the high-temperature field edge force in complex temperature?	D17
 D	droplet	Wulff 过渡处的零点	Zeros at the Wulff transition	离整条实轴最近和离原点最近，是两个问题。	Distance to the real axis and distance to the origin probe different scales.	D18
 D	sampling	在分形上取样临界自旋	Fractal samples of critical planar spins	分布趋于高斯时，高阶累积量和首零还留下什么？	Which features survive Gaussian normalization?	D19
+D	pinning	随机钉扎的压强与磁化损失	The cost of random pinning near criticality	平均钉扎强度相同时，随机性怎样影响压强和磁化？	At fixed mean pinning, how much pressure and magnetization does randomness cost?	D31
 E	grid	镜像窗口的精确秩	Exact ranks of reflected spin windows	单自旋和整块联合分布各传递多少独立信息？	How many independent observables cross a reflection line?	E20
 E	layer-spectrum	自由边界附近的层组合	Spin combinations near a free boundary	消去最慢的模式后，跨切口的谱还剩多少？	What remains after the slowest layer combination is removed?	E21
-E	power-rank	逼近临界关联需要多少条链？	Approximating a critical correlation by chains	相对误差怎样随矩阵秩和观测长度改变？	How does relative error depend on rank and observation length?	E22
+E	power-rank	逼近临界关联需要多少条链？	Approximating a critical correlation by chains	只看指定距离窗口时，最佳相对误差如何依赖秩和窗口宽度？	How does relative error depend on rank and the range of observed distances?	E22
 E	critical-matrix	临界压强的双矩阵误差	Two-matrix error at criticality	有限矩阵维数对变分压强造成多大限制？	How costly is finite bond dimension at the critical point?	E23
 E	renewal	边界连续段与更新方程	Boundary runs and renewal equations	从一条连续正自旋段能读出哪些体相信号？	How much bulk information is encoded in a boundary run?	E24
+E	bulk-spectrum	临界方格的体内谱与中心截线谱	Spectra of the critical square and its centre line	从整个半方格改到一条截线，关联算子的谱尾怎样变化？	How does restricting the observation to a line change the spectral tail?	E32
+E	strip-rank	自由长条带的单行秩与联合秩	Row ranks on long Ising strips	固定条带宽度，哪些行可以分辨截面的全部奇方向？	At fixed width, which rows can distinguish the whole odd subspace?	E33

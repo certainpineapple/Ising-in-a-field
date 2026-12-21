@@ -1,0 +1,122 @@
+\newcommand{\shortTitle}{\bi{Ising contours and local response}{Ising 畴壁与局部响应}}
+\input{preamble}
+\title{\bi{Common low-energy contours and different local\\responses on square lattice Ising graphs}{正方格子图上相同的低能畴壁\\与不同的 Ising 局部响应}}
+\author{}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的候选稿，2026年12月21日}}
+\newcommand{\bnd}{\partial_{\!E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CG}{\mathcal C}
+\newcommand{\XI}{\mathcal X}
+\newcommand{\fp}{\mathcal P}
+\newcommand{\al}{\alpha}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{G_I}
+\newcommand{\Gz}{G_{\varnothing}}
+\newcommand{\KL}{K_{\rm L}}
+\newcommand{\Kx}{K_{\chi}}
+\newcommand{\mm}{m_v}
+\newcommand{\mn}{m_{v,k}}
+\newcommand{\wt}{\omega}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\fol}{{\LatinNames Følner}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{On a fixed subset of the square lattice we vary only the presence of unit ferromagnetic bonds. We keep the pressure and every sufficiently low-energy rooted contour, including its location, unchanged. The common range at volume $n$ extends to a boundary size $\exp((c+o(1))(\log n)^\alpha)$, with any prescribed $1/2\le\alpha<1$. The minimum is of order $\log n\log\log n$. One additional boundary edge separates the counts at selected volumes. The same family has examples with phase coexistence and examples with a unique zero-field Gibbs state at every positive temperature. In the latter case we compute a transmission factor that controls the local susceptibility. We vary its divergence law and determine the differentiability of a local magnetization for an explicit placement of the missing bonds.}
+{在正方格子的一个固定点集上，我们只改变单位铁磁键的有无，保持压强和一整段低能范围内的每个含根畴壁及其位置不变。在体积 $n$ 处，共同范围可达到 $\exp((c+o(1))(\log n)^\alpha)$ 条边，其中 $1/2\le\alpha<1$ 可任意指定，而最小边数为 $\log n\log\log n$ 量级。在选定体积上，多一条边即能区分计数。同一族中有相共存的例子，也有在每个正温度下零场 Gibbs 态都唯一的例子。对后者，我们算出控制局部磁化率的传递因子，调节磁化率发散的方式，并对一种明确的删键排法确定单点磁化的可微阶数。}
+\end{abstract}
+\section{\bi{What a contour records}{畴壁记录什么}}
+\bi{For a graph $G$ with a fixed vertex $o$, let $\bnd A$ be the set of edges with just one endpoint in $A$. Put}
+{给定图 $G$ 和一个固定顶点 $o$，记 $\bnd A$ 为恰有一个端点在 $A$ 中的边集。置}
+\[
+ \CG_G(n,d)=\{(A,\bnd A):o\in A,\ |A|=n,\ |\bnd A|=d,\
+                     G[A],G[A^c]\ \text{\bi{connected}{连通}}\}.
+\]
+\bi{Both spins and edges retain their lattice locations. The connected complement condition is relative to the graph. In an all-plus background, changing the spins in $A$ costs $2Jd$ at zero field. Our conventions in a free finite set $F$ are}
+{点和边都保留格子坐标。补集连通是在图中定义的。在全正背景中翻转 $A$ 内自旋的零场代价是 $2Jd$。自由有限体积 $F$ 中的约定为}
+\[
+ Z_F=\sum_{\sigma\in\{\pm1\}^F}
+ \exp\!\left(K\sum_{\{x,y\}\in E(G[F])}\sigma_x\sigma_y+h\sum_{x\in F}\sigma_x\right),
+ \quad K=J/(k_{\rm B}T)\ge0,\quad J>0 .
+\]
+\bi{Write $C(v,u)$ for the free zero-field correlation, $\mm(h)$ for the free infinite-volume magnetization in a uniform field, and $\chi_v=\sum_u C(v,u)$ for the susceptibility. For $h\ge0$ take the increasing limit over finite volumes. Use spin reversal at negative fields. All logarithms without a base are natural.}
+{记 $C(v,u)$ 为自由零场关联，$\mm(h)$ 为均匀场下的无限体积自由磁化，$\chi_v=\sum_u C(v,u)$ 为磁化率。对 $h\ge0$ 取有限体积递增极限。负场用自旋反演。未标底的对数都是自然对数。}
+
+\begin{theorem}\label{th:contour}
+\bi{Fix $1<s\le2$, $\al=1/s$, $a=(\log2)/s$. There are connected subgraphs $\G$ of $\Z^2$ on the same vertices with unit nearest-neighbour bonds, indexed by arbitrary subsets $I$ of the integers $k\ge k_0$. The graph $\G$ is obtained from $\Gz$ by deletions in group $k$ for each $k\in I$. There are increasing integers $0=N_1<N_2<\cdots$ and integers $w_k$ such that for $N_{k-1}<n\le N_k$,}
+{给定 $1<s\le2$，令 $\al=1/s$、$a=(\log2)/s$。存在具有相同点集、只用单位最近邻键的连通正方格子图 $\G$，由整数 $k\ge k_0$ 的任一子集 $I$ 编号。从 $\Gz$ 出发，对每个 $k\in I$ 在第 $k$ 组删键即得 $\G$。存在递增整数 $0=N_1<N_2<\cdots$ 和整数 $w_k$，当 $N_{k-1}<n\le N_k$ 时，}
+\begin{align}
+ \CG_{\G}(n,d)&=\CG_{\Gz}(n,d)\quad(0\le d\le w_k),\label{eq:same}\\
+ \log w_k&=((\log2)a^{-1/s}+o(1))(\log n)^\al\quad(n\to\infty),\nonumber\\
+ k=\min_{n\le |A|<\infty}|\bnd A|
+ &\le D(n):=\min\{d:\CG_{\G}(n,d)\ne\varnothing\}\le64k\le w_k .
+ \label{eq:minimum}
+\end{align}
+\bi{Here $k\asymp\log n\log\log n$. For each boundary budget $k\ge2$ the unique finite set of largest size has $N_k$ vertices and is the same on every graph. For each $k\ge k_0$ there is a common $n_k^*$ in the indicated interval such that, at $d_k=w_k+1$,}
+{这里 $k\asymp\log n\log\log n$。对每个边界预算 $k\ge2$，点数最多的有限集唯一、含 $N_k$ 点，且各图完全相同。对每个 $k\ge k_0$，上述区间内有一个共同的 $n_k^*$，在 $d_k=w_k+1$ 时满足}
+\begin{equation}\label{eq:count}
+ |\CG_{\G}(n_k^*,d_k)|\
+ \begin{cases}
+ \le e^{C d_k},& k\notin I,\\
+ \ge e^{c d_k\sqrt{\log\log k}},& k\in I.
+ \end{cases}
+\end{equation}
+\bi{The ball volumes are $R^{1+o(1)}$ uniformly over centres in intrinsic distance. Along every \fol\ sequence, $|F|^{-1}\log Z_F$ has the same limit for all graphs at each $K,h$. This pressure has a cusp at zero field at low temperature. If $I$ is finite, the zero-field Gibbs states coexist at low temperature. If $I$ is infinite, the state is unique at every positive temperature.}
+{按内禀距离，球体积为 $R^{1+o(1)}$，对球心一致。在每个 $K,h$ 处，沿任一 \fol\ 序列，$|F|^{-1}\log Z_F$ 的极限对所有图相同。低温时这个压强在零场有尖点。若 $I$ 有限，则低温零场有 Gibbs 态共存。若 $I$ 无限，则在每个正温度下零场 Gibbs 态唯一。}
+\end{theorem}
+
+\bi{With a sufficiently large fixed constant $D_0$, use}
+{取充分大的常数 $D_0$，置}
+\[
+ m_k=\left\lceil D_0\left(\frac{k}{\log(k+1)}\right)^{1/s}\right\rceil,\qquad
+ A_0=aD_0^s,\qquad U_k=A_0k/\log k,\qquad F_I(k)=|I\cap[2,k]|.
+\]
+\bi{The number $h_m$ denotes the least odd integer above $e^{2m}$ and $V_m$ the number of sites in a frame of level $m$, defined below.}
+{以 $h_m$ 表示大于 $e^{2m}$ 的最小奇数，$V_m$ 表示下文定义的 $m$ 级外框点数。}
+\begin{theorem}\label{th:transmission}
+\bi{For $K>\KL$ with $\KL<\infty$, two corner magnetizations $M_A,M_B$ defined in Section~\ref{sec:transfer} give}
+{存在有限的 $\KL$，当 $K>\KL$ 时，由第 \ref{sec:transfer} 节的两个角点磁化 $M_A,M_B$ 得到}
+\begin{align}
+ \Theta(K)&=\tanh K\,M_A(K)M_B(K),\quad \lambda(K)=-\log\Theta(K),\nonumber\\
+ C(v,u)&\asymp \Theta(K)^{F_I(k)}
+ \quad \text{\bi{for regular sites $u$ of group $k$}{对第 $k$ 组的常规点 $u$}},\label{eq:two}\\
+ \chi_v(K)&\asymp 1+\sum_{k\ge2}h_{m_k}V_{m_k}\Theta(K)^{F_I(k)} .
+ \label{eq:chi}
+\end{align}
+\bi{Only sites in the modified middle frames are excluded from the lower bound in \eqref{eq:two}. Constants may depend on fixed $v$ and are uniform on compact low-temperature intervals. The function $\lambda$ is smooth, $\lambda'<0$ and $\lambda=2z+98z^2+O(z^3)$ as $z=e^{-2K}\downarrow0$. If $F_I(k)\sim\rho k/\log k$ and $\rho$ is large enough, $\Kx=\inf\{K:\chi_v(K)=\infty\}$ is given by}
+{只有被改动中框内部的点不在式 \eqref{eq:two} 的下界范围内。常数可依赖固定的 $v$，在低温紧区间上一致。函数 $\lambda$ 光滑，$\lambda'<0$，且当 $z=e^{-2K}\downarrow0$ 时 $\lambda=2z+98z^2+O(z^3)$。若 $F_I(k)\sim\rho k/\log k$ 且 $\rho$ 充分大，则 $\Kx=\inf\{K:\chi_v(K)=\infty\}$ 满足}
+\[
+ \rho\lambda(\Kx)=A_0,\qquad
+ \Kx=\tfrac12\log(2\rho/A_0)+49A_0/(4\rho)+O(\rho^{-2}).
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:tune}
+\bi{Fix $K_*>\KL$. With the same leading $F_I(k)\sim A_0k/(\lambda(K_*)\log k)$ one can arrange $\Kx=K_*$ and any of the following behaviours. Put $\Delta=K_*-K\downarrow0$ and $\XI_v(R)=\sum_{d(v,u)\le R}C(v,u)$ at $K_*$, with $d$ graph distance. Both observables in the last column are taken at $K_*$ as $R\to\infty$.}
+{给定 $K_*>\KL$。保持相同首项 $F_I(k)\sim A_0k/(\lambda(K_*)\log k)$，可使 $\Kx=K_*$ 并得到下表任一种行为。令 $\Delta=K_*-K\downarrow0$，在 $K_*$ 处置 $\XI_v(R)=\sum_{d(v,u)\le R}C(v,u)$，其中 $d$ 为图距离。最后一列两量都在 $K_*$ 处取 $R\to\infty$。}
+\[
+\begin{array}{cc}
+ \chi_v(K)&\XI_v(R),\ R\mm(1/R)\\\hline
+ \bi{\text{finite limit}}{\text{有限极限}}&\bi{\text{finite limit}}{\text{有限极限}}\\
+ \asymp\log(1/\Delta)&\asymp\log\log R\\
+ \asymp\Delta^{-\eta},\quad \eta>0&\asymp(\log R)^\eta
+\end{array}
+\]
+\bi{There are also examples growing faster than every power of $1/\Delta$, with leading logarithmic constants in Section~\ref{sec:tune}. For the explicit choice \eqref{eq:placement} and each fixed $K>\KL$, set $\sigma=\rho\lambda(K)/A_0$. Then $\mm$ is $C^{\lfloor\sigma\rfloor}$ on the real axis and fails to be $C^{\lfloor\sigma\rfloor+1}$ at zero. For its Taylor polynomial $P$ of degree at most $\lfloor\sigma\rfloor$ there, as $X=\log(1/|h|)\to\infty$,}
+{另有比 $1/\Delta$ 的任意幂增长更快的例子，取对数后的首项常数见第 \ref{sec:tune} 节。对式 \eqref{eq:placement} 的具体排法和任一固定 $K>\KL$，置 $\sigma=\rho\lambda(K)/A_0$。则 $\mm$ 在实轴上属于 $C^{\lfloor\sigma\rfloor}$，在零处不属于 $C^{\lfloor\sigma\rfloor+1}$。记该处直到 $\lfloor\sigma\rfloor$ 阶的 Taylor 多项式为 $P$，当 $X=\log(1/|h|)\to\infty$ 时，}
+\begin{equation}\label{eq:rest}
+ \log|\mm(h)-P(h)|=-\sigma X-(3\sigma/4+o(1))X\frac{\log\log X}{\log X}.
+\end{equation}
+\end{theorem}
+
+\input{prior}
+\input{graph}
+\input{cuts}
+\input{wide}
+\input{transfer}
+\input{tune}
+\input{smooth}
+\input{contributions}
+\input{sources}
+\end{document}

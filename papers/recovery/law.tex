@@ -1,0 +1,54 @@
+\section{\bi{A distribution on orders}{阶数分布}}\label{sec:law}
+\bi{Suppose $m=0$ and let $0<\Delta<d/2$, $Y=d-\Delta>1$,}
+{设 $m=0$，并取 $0<\Delta<d/2$，$Y=d-\Delta>1$，令}
+\[
+ a=\frac{1}{2Y},\qquad \gamma=\frac{\Delta}{Y},\qquad
+ q=\frac{1-\gamma}{2}=a(d-2\Delta).
+\]
+\bi{Let $s_R$ be continuous, eventually strictly increasing and regularly varying at infinity with index $Y$, so $s_{\lambda R}/s_R\to\lambda^Y$ for $\lambda>0$. Put $b_R=R^d/s_R$. Our inputs are the following limits for all $y/R\to z\ne0$, a continuous $C$ on $(0,\infty)$ and positive constants $c_0,B$:}
+{设 $s_R$ 连续、最终严格递增且在无穷处正则变化，指数为 $Y$，即对 $\lambda>0$ 有 $s_{\lambda R}/s_R\to\lambda^Y$。令 $b_R=R^d/s_R$。所用前提是对任意 $y/R\to z\ne0$，存在正半轴上连续的 $C$ 和正常数 $c_0,B$，使}
+\begin{align}
+ b_R^2 G(y)&\longrightarrow c_0 |z|^{-2\Delta},&
+ b_R^2 U_y(1/s_R)&\longrightarrow C(|z|),\label{eq:scal}\\
+ b_R M(1/s_R)&\longrightarrow B,&
+ 0<C(u)&\le C_1 e^{-c_1u}\quad(u\ge1).\label{eq:mag}
+\end{align}
+\bi{No pure power is required of $s_R$. The limits in \eqref{eq:scal} are locally uniform away from the origin in the sequential sense indicated above.}
+{这里不要求 $s_R$ 为纯幂。\eqref{eq:scal} 采用上面的序列含义，在离开原点的紧集上一致。}
+
+\begin{theorem}\label{th:law}
+\bi{Under \eqref{eq:scal}--\eqref{eq:mag}, as $y/R\to z\ne0$,}
+{在 \eqref{eq:scal}--\eqref{eq:mag} 下，若 $y/R\to z\ne0$，则}
+\[
+ \frac{J_y}{s_R^2}\Longrightarrow |z|^{2Y} T,\qquad
+ \frac{n_\rho(y)}{s_R^2}\longrightarrow |z|^{2Y} F^{-1}(\rho),\qquad
+ L(t):=\E e^{-tT}=t^\gamma C(t^a)/c_0.
+\]
+\bi{The law of $T$ is supported on $[0,\infty)$, with no atom at zero and a real analytic density on $(0,\infty)$. Its distribution function $F$ is strictly increasing there. The number $\kappa=-\lim_{u\to\infty}u^{-1}\log C(u)$ exists in $(0,\infty)$ and}
+{$T$ 的分布支撑为 $[0,\infty)$，在零点无原子，在 $(0,\infty)$ 有实解析密度，其分布函数 $F$ 在此严格递增。极限 $\kappa=-\lim_{u\to\infty}u^{-1}\log C(u)$ 存在且属于 $(0,\infty)$，并有}
+\begin{equation}\label{eq:sm}
+ -\log F(v)\sim (1-a)\kappa(a\kappa/v)^{a/(1-a)}\qquad(v\downarrow0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{Use the exact transform}
+{使用精确变换}
+\[
+ \E e^{-tJ_y/s_R^2}=U_y(h)/G(y),\qquad
+ h=\operatorname{arcosh}\exp(t/(2s_R^2))\sim\sqrt t/s_R.
+\]
+\bi{If $s_{R'}=1/h$, then $R'/R\to t^{-a}$ by monotonicity and $b_{R'}/b_R\to t^{-\gamma/2}$. Thus the right side tends to $L(t|z|^{2Y})$. The missing mass at $t=0$ is controlled by $0\le G(y)-U_y(h)\le M(h)^2$, from positivity and the raw correlation inequality \cite{GKS}. In particular $1-L(t)\le B^2t^\gamma/c_0$. By the continuity theorem for Laplace transforms the laws converge. Exponential decay implies $L(+\infty)=0$.}
+{取 $s_{R'}=1/h$。由单调性有 $R'/R\to t^{-a}$ 且 $b_{R'}/b_R\to t^{-\gamma/2}$。因此右端趋于 $L(t|z|^{2Y})$。由正性和未截断关联的不等式 \cite{GKS}，$0\le G(y)-U_y(h)\le M(h)^2$，从而 $1-L(t)\le B^2t^\gamma/c_0$。拉普拉斯变换的连续性定理给出分布收敛。指数衰减保证 $L(+\infty)=0$。}
+
+\bi{We give the spectral step explicitly. On a cylinder of finite periodic transverse section the symmetric transfer matrix is $D A D$ with $D$ positive diagonal and $A$ a tensor product of matrices $(e^{Kss'})_{s,s'=\pm1}$, positive definite for $K>0$. Divide by the top eigenvalue. In the infinite axial limit the centred covariance at separation $n$ is a positive mixture of $\lambda^n$, $0\le\lambda\le1$, by expanding the centred spin applied to the top eigenvector. Take larger sections at fixed positive field and use uniqueness. Weak compactness of the measures (mass at most one) gives the same representation in the plane or full lattice.}
+{下面给出谱论步骤。在横截面有限且周期的柱上，对称转移矩阵为 $D A D$，其中 $D$ 是正对角矩阵，$A$ 是矩阵 $(e^{Kss'})_{s,s'=\pm1}$ 的张量积，在 $K>0$ 时正定。将转移矩阵除以最大特征值。沿轴取无限长极限，将中心化自旋作用于最大特征向量后作谱展开，可见轴向距离 $n$ 的协方差是 $\lambda^n$ 的正混合，$0\le\lambda\le1$。在固定正场下扩大横截面，由唯一性及测度的弱紧性（总质量至多为一），得到整个晶格上的同一表示。}
+
+\bi{At field $1/s_R$ push the measures multiplied by $b_R^2$ forward by $p=-R\log\lambda$, dropping $\lambda=0$. Their transforms at $u>0$ converge to $C(u)$ by squeezing between the adjacent integer separations. Bounds at $u/2$ give local compactness and uniformly negligible tails at $u$. Hence $C(u)=\int e^{-up}\dd\nu(p)$ for a positive measure. Its support infimum is $\kappa$ by the elementary Laplace principle, positive by \eqref{eq:mag} and finite by nonvanishing.}
+{在场 $1/s_R$ 下，将测度乘 $b_R^2$ 后按 $p=-R\log\lambda$ 推前，去掉 $\lambda=0$。在 $u>0$ 处用相邻整数距离夹逼，所得变换趋于 $C(u)$。在 $u/2$ 处的界给出局部紧性以及 $u$ 处一致可忽略的尾部。故有正测度使 $C(u)=\int e^{-up}\dd\nu(p)$。由初等拉普拉斯原理，其支撑下确界为 $\kappa$，由 \eqref{eq:mag} 为正，由非零性有限。}
+
+\bi{Continue $L(w)=w^\gamma C(w^a)/c_0$ with principal powers. In every sector $|\arg w|\le\theta$ with $\pi/2<\theta<\pi$ we have $\Re(w^a)\ge c_\theta |w|^a$ since $a<1/2$. For real $u>0$, $C(u)\le c_0 u^{-2\Delta}$ by \eqref{eq:scal}. Therefore $L$ is bounded near zero on this sector, and $|L(w)|\le C_\theta |w|^\gamma e^{-c'_\theta |w|^a}$ for large $|w|$. Its restriction to the imaginary axis is integrable. Fourier inversion gives a continuous density. For a positive argument $v$, rotate the two halves of the inversion contour for $e^{wv}L(w)$ to the rays $\arg w=\pm\theta$. Both circular arcs vanish by the preceding bounds. The ray integrals are holomorphic for $|\arg v|<\theta-\pi/2$. A nonzero analytic density cannot vanish throughout any open subinterval. This gives strict increase and hence convergence of every fixed quantile.}
+{取主值幂延拓 $L(w)=w^\gamma C(w^a)/c_0$。对 $\pi/2<\theta<\pi$，在扇区 $|\arg w|\le\theta$ 上，由 $a<1/2$ 有 $\Re(w^a)\ge c_\theta |w|^a$。对实数 $u>0$，\eqref{eq:scal} 给出 $C(u)\le c_0 u^{-2\Delta}$。所以 $L$ 在扇区的零点附近有界，且 $|w|$ 充分大时有 $|L(w)|\le C_\theta |w|^\gamma e^{-c'_\theta |w|^a}$。它在虚轴上可积，傅里叶反演给出连续密度。对正实自变量 $v$，将 $e^{wv}L(w)$ 反演围道的两半旋转到 $\arg w=\pm\theta$。由上述界，大小圆弧积分都消失。射线积分在 $|\arg v|<\theta-\pi/2$ 全纯。非零解析密度不能在任一开区间恒为零，故分布函数严格递增，各固定分位数均收敛。}
+
+\bi{Finally $-\log L(t)\sim\kappa t^a$. Formula \eqref{eq:sm} is de Bruijn's exponential Tauberian theorem \cite{Voss}. To check the constant, $F(v)\le e^{tv}L(t)$ with $v=a\kappa t^{a-1}$. Under the tilt $e^{-tT}/L(t)$, $T/v\to1$ in probability. Indeed the exponential bounds for either deviation by $\epsilon$ use $L((1\pm\delta)t)/L(t)$ and give upper bounds $e^{-ct^a}$ for fixed small $\delta>0$, by $(1\pm\delta)^a=1\pm a\delta+O(\delta^2)$. Undoing the tilt gives $F((1+\epsilon)v)\ge(1-o(1))L(t)e^{(1-\epsilon)tv}$. Let $\epsilon\downarrow0$.}
+{最后 $-\log L(t)\sim\kappa t^a$。\eqref{eq:sm} 即 de Bruijn 指数型陶伯定理 \cite{Voss}。为核对常数，取 $v=a\kappa t^{a-1}$，则 $F(v)\le e^{tv}L(t)$。以 $e^{-tT}/L(t)$ 改变测度后，$T/v$ 依概率趋于一。事实上，对任一偏差 $\epsilon$，两侧指数界分别用 $L((1\pm\delta)t)/L(t)$，由 $(1\pm\delta)^a=1\pm a\delta+O(\delta^2)$，固定足够小的 $\delta>0$ 后，两侧概率均至多为 $e^{-ct^a}$。还原测度得 $F((1+\epsilon)v)\ge(1-o(1))L(t)e^{(1-\epsilon)tv}$。再令 $\epsilon\downarrow0$ 即可。}
+\end{proof}

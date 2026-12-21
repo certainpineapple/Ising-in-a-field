@@ -1,0 +1,66 @@
+\section{\bi{Positivity and two envelopes}{正性和两侧包络}}\label{sec:series}
+\bi{Write $m=M(0+)$ and let $\mu$ be the limiting probability measure of Lee--Yang angles $\theta\in[-\pi,\pi]$ in the activity $e^{-2h}$, splitting endpoint atoms symmetrically. The circle theorem and the moment expansion \cite{LY,BDM,Mou,Li} give}
+{记 $m=M(0+)$。以 $e^{-2h}$ 为活动度，令 $\mu$ 为 Lee--Yang 零点角 $\theta\in[-\pi,\pi]$ 的极限概率测度，端点原子对称分配。由圆定理和矩展开 \cite{LY,BDM,Mou,Li}，}
+\[
+ M(h)=\int\frac{\sinh(2h)}{\cosh(2h)-\cos\theta}\dd\mu
+ =\tanh h\sum_{n\ge0}a_n x^n,\qquad
+ a_n=\int \cos^{2n}(\theta/2)\dd\mu .
+\]
+\bi{For example, the finite-volume identity follows by logarithmic differentiation. Subsequential angle limits agree by these moments and symmetry. For a site-weighted finite-graph version see also Watanabe \cite{Wat}. Set $\beta_n=4^{-n}\binom{2n}n$, $\ell_n=a_n/\beta_n$, $X_N=\sum_{k=0}^N a_k$, and $H_N=\sum_{k=0}^N a_k a_{N-k}$.}
+{例如，对有限体积配分函数取对数导数可得上述恒等式。这些矩和对称性保证各子列极限一致。按点加权的有限图版本另见 Watanabe \cite{Wat}。置 $\beta_n=4^{-n}\binom{2n}n$，$\ell_n=a_n/\beta_n$，$X_N=\sum_{k=0}^N a_k$，$H_N=\sum_{k=0}^N a_k a_{N-k}$。}
+
+\begin{lemma}\label{le:coeff}
+\bi{For $K>0$, $g_k(y)\ge0$, with $g_k(y)=0$ for $k\le r$ and, for $s=e^{-2K}$,}
+{当 $K>0$ 时，$g_k(y)\ge0$，$k\le r$ 时为零。令 $s=e^{-2K}$，则}
+\[
+ g_{r+1}(y)=\frac{r!}{\prod_i |y_i|!}
+ \left(\frac{\sinh 2K}{2}\right)^r s^{2d(r+1)-r}.
+\]
+\bi{Including the origin in all spatial sums,}
+{所有空间和均计入原点，有}
+\begin{align}
+ \sum_y g_{n+1}(y)&=(2n+1)\beta_n(\ell_n-\ell_{n+1}),&
+ W_N&=X_{N-1}-2Na_N, \label{eq:row}\\
+ 0\le G(y)-S_N(y)&\le H_N-m^2,& H_N&\downarrow m^2.\label{eq:diag}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{We use the finite-graph replica identities of \cite{previous}. We recall their induction to specify the positivity needed here. For finite $G_0$ let $P$ be the partition function divided by $\exp(\sum_e K_e)(2\cosh h)^{|V|}$, $R_D=P_{G_0-D}/P$, $F_i=\langle\sigma_i\rangle/\tanh h$ and $L_{ab}=1-\langle\sigma_a\sigma_b\rangle$. For any nonempty vertex set $D$ put}
+{采用文献 \cite{previous} 的有限图双副本恒等式。下面回顾其归纳步骤，明确所需的正性。对有限图 $G_0$，令 $P$ 等于配分函数除以 $\exp(\sum_e K_e)(2\cosh h)^{|V|}$，$R_D=P_{G_0-D}/P$，$F_i=\langle\sigma_i\rangle/\tanh h$，$L_{ab}=1-\langle\sigma_a\sigma_b\rangle$。对非空点集 $D$ 置}
+\[
+ V_D(i,j)=2(x/2)^{|D|}R_D^2\!\!\prod_{e\cap D\ne\varnothing}e^{-2K_e}
+ \ \E_\epsilon\!\left[\epsilon_i\epsilon_j
+ \sum_{\substack{A\subset E(D)\\(D,A)\ {\rm connected}}}
+ \prod_{ab\in A}(e^{2K_{ab}\epsilon_a\epsilon_b}-1)\right],
+\]
+\bi{with independent fair signs on $D$ and the full edge set allowed. The bracketed average is nonnegative by expansion into $\cosh(2K)-1$ and $\sinh(2K)$ terms. In two independent copies take the component of differences containing $i$, expanding the interactions between differing spins into $1$ plus the displayed bond factor. The other vertices contribute two copies on $G_0-D$. Flipping all differences on $D$ cancels an unpaired insertion. This gives}
+{其中 $\epsilon$ 为 $D$ 上独立均匀符号，求和允许全边集。将各因子按 $\cosh(2K)-1$ 与 $\sinh(2K)$ 展开，括号内平均非负。取两个独立副本，将差自旋之间的作用展开为一加上式中的边因子，取包含 $i$ 的差自旋分量。外部给出 $G_0-D$ 上的两份配分函数。翻转 $D$ 上所有差自旋可抵消未配对的插入，得到}
+\[
+ U_{ij}=\sum_{D\ni i,j} V_D(i,j),\qquad
+ \partial_{K_{ab}}F_i=\sum_{\substack{D\ni i,a\\ b\notin D}}
+ V_D(i,a) F_b^{G_0-D}+(a\leftrightarrow b).
+\]
+\bi{Since $2xL'_{ab}=\sum_i\partial_{K_{ab}}F_i$, the factor $x^{|D|}$ gives nonnegative coefficients of $U$, $\partial_K F$ and $L$ at the next order. For $R_D$ delete incident edges in succession, using $P_{G_0\setminus e}/P=1+(e^{2K_e}-1)L_e/2$. For $F$ integrate from zero coupling. This proves the induction simultaneously on all graphs, starting with $F_i(0)=R_D(0)=1$. One may mark any pair by a zero coupling. A minimal component is an induced shortest path, giving the stated first term.}
+{由 $2xL'_{ab}=\sum_i\partial_{K_{ab}}F_i$，因子 $x^{|D|}$ 先给出 $U$、$\partial_K F$ 与 $L$ 下一阶系数的非负性。求 $R_D$ 时逐条删去相接的边，用 $P_{G_0\setminus e}/P=1+(e^{2K_e}-1)L_e/2$。求 $F$ 时从零耦合积分。以 $F_i(0)=R_D(0)=1$ 为起点，对所有图同时归纳即可。任意两点可用零耦合标记。最小分量是无弦最短路，给出所列首项。}
+
+\bi{The finite series converge for $|x|<1$ by Lee--Yang, or by positivity and regularity along $0<x<1$. Fixed orders stabilize on large tori. In the log partition function, a monomial in separate down-spin activities must have connected support, so at order $k$ only the ball of radius $k-1$ about a marked site and its true degrees are needed. The substitution $x=4e^{-2h}/(1+e^{-2h})^2$ preserves locality. Positivity bounds the covariance tails on compact subintervals by geometric tails since $U_{ij}\le1$. Differentiating the finite magnetization in $h$ and passing coefficientwise gives \eqref{eq:row} and $\ell_n\downarrow m$ (use $\sum\beta_n x^n=(1-x)^{-1/2}$). Thus $\sum_y U_y(h)=M'(h)$ for $h>0$. Finally $U_0-U_y=L_{0y}$ has nonnegative coefficients and $U_0=1-M^2$, whence $S_N(0)=1-H_N$. Summing at $x=1$ by monotone convergence proves \eqref{eq:diag}, with equality on the diagonal.}
+{由 Lee--Yang 定理，或由正性和 $0<x<1$ 上的正则性，有限图级数在 $|x|<1$ 收敛。固定阶在充分大的环面上稳定。对数配分函数中各点负自旋活动度的单项式必须具有连通支撑，因此第 $k$ 阶只需要标记点周围半径 $k-1$ 的球及其真实度数。代换 $x=4e^{-2h}/(1+e^{-2h})^2$ 保持局部性。因 $U_{ij}\le1$，正性在紧子区间上给出几何尾界。有限图磁化对 $h$ 求导后逐阶取极限得到 \eqref{eq:row} 和 $\ell_n\downarrow m$，后者用到 $\sum\beta_n x^n=(1-x)^{-1/2}$。故 $h>0$ 时 $\sum_y U_y(h)=M'(h)$。最后，$U_0-U_y=L_{0y}$ 的系数非负，而 $U_0=1-M^2$，所以 $S_N(0)=1-H_N$。在 $x=1$ 用单调收敛求和即得 \eqref{eq:diag}，对角取等。}
+\end{proof}
+
+\begin{lemma}\label{le:env}
+\bi{Put $u_h(j)=U_{je_1}(h)$ and $h_N=\atanh(1/\sqrt{N+1})$. For $R=\norm{y}_\infty$ and $V_R=\#\{z:\norm{z}_1\le R\}$,}
+{置 $u_h(j)=U_{je_1}(h)$，$h_N=\atanh(1/\sqrt{N+1})$。令 $R=\norm{y}_\infty$，$V_R=\#\{z:\norm{z}_1\le R\}$，则}
+\begin{align}
+ u_h(r)&\le U_y(h)\le u_h(R),&
+ S_N(y)&\le 2eX_N/V_R,\label{eq:env}\\
+ X_N&\asymp\sqrt N M(h_N),&
+ \ell_N^2&\le H_N\le M(h_N)^2/(1-e^{-1}).\label{eq:mm}
+\end{align}
+\end{lemma}
+\begin{proof}
+\bi{Use the reflection comparison of Messager and Miracle-Sol\'e \cite{MMS,AD}. For clarity, in a reflection-symmetric finite region, fold the two halves together. Conditional on the sites with opposite paired spins and on the equal spins, the signs on opposite pairs have a zero-field ferromagnetic law. Bond terms across a mid-edge mirror are constant at a fixed pair type, and the two contributions from a site on the mirror cancel on opposite pairs. Thus the expectation of the product of two reflected spin differences is nonnegative. This proves the comparison in a uniform field. Pass to infinite volume. After sign changes, reducing any coordinate increases the correlation, while reflecting $(a,b)$ across $x_i-x_j=a$ to $(a+b,0)$ decreases it. The same applies after subtracting $M^2$.}
+{采用 Messager 与 Miracle-Sol\'e 的反射比较 \cite{MMS,AD}。为说明均匀场的情形，在反射对称的有限区域将两侧折叠。给定成对自旋相反的位置和其余相等的自旋后，反向对的符号服从零场铁磁分布。穿过边中点镜面的键项在对类型给定后为常数，镜面上格点对反向对的两项作用相消。于是两个反射自旋差的乘积期望非负。取热力学极限，将坐标化为非负，减小任一坐标使关联不减，而将 $(a,b)$ 关于 $x_i-x_j=a$ 反射到 $(a+b,0)$ 使关联不增。减去 $M^2$ 后比较仍成立。}
+
+\bi{Consequently $V_R U_y(h)\le M'(h)\le M(h)/h$ by \eqref{eq:row} and concavity. For $x_N=N/(N+1)$ we have $x_N^N\ge e^{-1}$. Truncating $M(h_N)$ gives a lower bound $e^{-1}X_N/\sqrt{N+1}$ and an upper bound $X_N/\sqrt{N+1}+\ell_N$. Now $X_N\ge\ell_N(2N+1)\beta_N\ge\ell_N\sqrt{N+1}$ by induction. This proves the envelope. Use $\sum_{k=0}^N\beta_k\beta_{N-k}=1$ for the lower bound on $H_N$. For the upper bound use $M(h_N)^2=(1-x_N)\sum H_k x_N^k$ and monotonicity.}
+{由 \eqref{eq:row} 和凹性，$V_R U_y(h)\le M'(h)\le M(h)/h$。令 $x_N=N/(N+1)$，有 $x_N^N\ge e^{-1}$。截断 $M(h_N)$ 得下界 $e^{-1}X_N/\sqrt{N+1}$ 和上界 $X_N/\sqrt{N+1}+\ell_N$。又由归纳可得 $X_N\ge\ell_N(2N+1)\beta_N\ge\ell_N\sqrt{N+1}$，包络得证。由 $\sum_{k=0}^N\beta_k\beta_{N-k}=1$ 得 $H_N$ 的下界，上界则由 $M(h_N)^2=(1-x_N)\sum H_k x_N^k$ 和单调性得到。}
+\end{proof}

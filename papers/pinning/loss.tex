@@ -1,0 +1,129 @@
+\section{\bi{The contribution of a single variance}{单点方差的贡献}}\label{local}
+
+\bi{We assume $K\ge0$ throughout the finite-volume bounds. This holds eventually in every bounded thermal window considered here. We use the Griffiths--Kelly--Sherman (GKS), FKG and Griffiths--Hurst--Sherman (GHS) inequalities \cite[(1.5)--(1.8)]{Leb}. With nonnegative fields, spin means are nonnegative and nondecreasing in each field, and spin covariances are nonnegative and nonincreasing in each field. For a repeated index the third cumulant is $-2\langle\sigma_i\rangle\Cov(\sigma_i,\sigma_j)$.
+A factor $1+A_i\sigma_i$ adds field $\atanh A_i$, with hard pins obtained by continuity. All field derivatives in this section are finite-volume derivatives. The all-plus term gives a positive lower bound on $Z$ at fixed volume, uniform over the factors.}
+{本节有限体积估计均取 $K\ge0$。对本文任一有界热标度窗口，该条件最终自动满足。用 Griffiths--Kelly--Sherman（GKS）、FKG 和 Griffiths--Hurst--Sherman（GHS）不等式 \cite[式 (1.5)--(1.8)]{Leb}。在非负场下，自旋均值非负且随各点场非降，自旋协方差非负且随各点场非增。指标重复时三阶累积量等于 $-2\langle\sigma_i\rangle\Cov(\sigma_i,\sigma_j)$。因子 $1+A_i\sigma_i$ 施加场 $\atanh A_i$，硬钉扎由连续性得到。本节所有场导数均在有限体积中计算。固定体积时，全正自旋项给出对全部因子一致的 $Z$ 正下界。}
+
+\subsection{\bi{Interpolation and thinning}{分布插值与再抽稀}}
+
+\bi{Interpolate independently at all sites with laws $(1-t)\delta_v+t\nu_i$, $0\le t\le1$. Write $\E_t$ for this average, $F(t)$ for the pressure increment and $M_i(t)=\E_t X_i$ for the average of the sample mean $X_i=\langle\sigma_i\rangle$. Then $F(0)=f$, $F(1)=F$, and $N^{-1}\sum_i M_i(1)=M$. Delete only the factor at $j$, leaving the spin and $h$ intact. In that system write}
+{各点独立按 $(1-t)\delta_v+t\nu_i$ 插值，$0\le t\le1$。记分布平均为 $\E_t$，压强增量为 $F(t)$，样本均值 $X_i=\langle\sigma_i\rangle$ 的平均为 $M_i(t)=\E_t X_i$。于是 $F(0)=f$、$F(1)=F$ 且 $N^{-1}\sum_i M_i(1)=M$。只删去 $j$ 处的因子，保留自旋和 $h$。在此系统中记}
+\[
+ \mu_j=\langle\sigma_j\rangle_{-j},\qquad
+ C_{ij}=\Cov_{-j}(\sigma_i,\sigma_j),\qquad
+ T_j=\partial_h\mu_j=\sum_i C_{ij}.
+\]
+\bi{Restoring a factor of strength $z$ multiplies $Z$ by $1+z\mu_j$ and adds $z C_{ij}/(1+z\mu_j)$ to the mean at $i$. Define $g_j(u)=\log(1+vu)-\int\log(1+zu)\dd\nu_j(z)$. Direct subtraction gives}
+{放回强度 $z$ 的因子，$Z$ 乘以 $1+z\mu_j$，$i$ 点均值增加 $z C_{ij}/(1+z\mu_j)$。令 $g_j(u)=\log(1+vu)-\int\log(1+zu)\dd\nu_j(z)$。直接相减得}
+\begin{equation}\label{jensen}
+ g_j'(u)=\frac{u}{(1+vu)^2}\int\frac{(z-v)^2}{1+zu}\dd\nu_j(z),
+ \qquad 0\le g_j'(u)\le w_j u\quad (0\le u\le1).
+\end{equation}
+\bi{Differentiating the product law changes one marginal at a time. Thus}
+{对乘积分布求导，每一项只改变一个边缘分布。故}
+\begin{align}
+ -F'(t)&=N^{-1}\sum_j\E_t g_j(\mu_j),\label{interp}\\
+ -M_i'(t)&=\sum_j\E_t[C_{ij}g_j'(\mu_j)],\qquad
+ -N^{-1}\sum_i M_i'(t)=N^{-1}\sum_j\E_t[T_j g_j'(\mu_j)].\notag
+\end{align}
+\bi{In particular $0\le\E_t\mu_i\le M_i(t)\le m$ and $M_i(t)-\E_t\mu_i\le v$ by the insertion formula.}
+{特别地，$0\le\E_t\mu_i\le M_i(t)\le m$，且由插入公式 $M_i(t)-\E_t\mu_i\le v$。}
+
+\bi{A different variation bounds the sum over deleted sites in a fixed row. After choosing the factors, retain each independently with probability $\lambda$. Denote the resulting mean at $i$ by $R_i(\lambda)$, suppressing $t,h$. Let $B_j(u)=\E_t[A_j/(1+A_ju)]$ for deterministic $u$. At full retention,}
+{用另一种变化控制固定一行中对删除位置的求和。抽取因子后，再独立地以概率 $\lambda$ 保留每一个。相应的 $i$ 点平均记为 $R_i(\lambda)$，省去 $t,h$。对确定的 $u$，置 $B_j(u)=\E_t[A_j/(1+A_ju)]$。在全部保留端点有}
+\begin{equation}\label{thin}
+ D_i=\sum_j\E_t C_{ij},\quad
+ R_i'(1)=\sum_j\E_t[C_{ij} B_j(\mu_j)],\quad
+ v\max(1/2,1-m)D_i\le R_i'(1)\le M_i(t).
+\end{equation}
+\bi{Indeed the derivative at any $\lambda$ sums the same insertion terms with the other sites thinned. They decrease as more factors are present by GHS, so $R_i$ is concave and $R_i'(1)\le R_i(1)-R_i(0)$. Also $B_j(u)\ge v/(1+u)\ge v\max(1/2,1-u)$. Under a product law an increasing and a decreasing function have nonpositive covariance, by conditioning successively on single coordinates. In particular}
+{在任意 $\lambda$ 求导，仍是同样的插入项之和，其余点按 $\lambda$ 抽稀。由 GHS，保留的因子越多，插入项越小，所以 $R_i$ 凹且 $R_i'(1)\le R_i(1)-R_i(0)$。又有 $B_j(u)\ge v/(1+u)\ge v\max(1/2,1-u)$。对乘积分布，逐个坐标条件化可得非降函数与非增函数的协方差非正。特别地，}
+\begin{equation}\label{anti}
+ \E_t[C_{ij}\mu_j]\le(\E_t C_{ij})(\E_t\mu_j)\le m\E_t C_{ij}.
+\end{equation}
+\bi{The concavity just used is a standard consequence of diminishing marginal influence. For hard pins, submodularity in the pin set is explicit for the total magnetization in \cite[Theorem 5]{LL} and the individual means in \cite[Theorem 3.6]{BKMM}.}
+{这里的凹性是边际影响递减的直接推论。对硬钉扎，钉点集合的次模性在总磁化情形见 \cite[定理 5]{LL}，逐点均值情形见 \cite[定理 3.6]{BKMM}。}
+
+\bi{This proves \eqref{thin}. Since $w_j\le v$, \eqref{jensen}--\eqref{anti} give $-M_i'(t)\le vmD_i\le 2m^2$. Consequently $m-2m^2\le M_i(t)\le m$.}
+{这就证明了式 \eqref{thin}。由 $w_j\le v$ 及式 \eqref{jensen}--\eqref{anti}，有 $-M_i'(t)\le vmD_i\le 2m^2$。从而 $m-2m^2\le M_i(t)\le m$。}
+
+\bi{We record a positive version useful on small tori. The function $z/(1+z\mu_j)$ is concave. At given mean the endpoint law on $\{0,1\}$ therefore minimizes every expected site mean, by replacing one law at a time. For these endpoint laws all $M_i(t)$ agree. Replacing the last $m$ in \eqref{anti} by this common mean gives $-M_i'(t)\le2M_i(t)^2$. Integration yields $M_i(1)\ge m/(1+2m)$ for the endpoint laws and hence for all laws. The Bernoulli estimate in \cite{Old} is sharper.}
+{另记一个小环面上也为正的界。函数 $z/(1+z\mu_j)$ 凹。固定均值时，逐点替换分布可见，支撑在 $\{0,1\}$ 的端点分布使每点的平均磁化最小。对这种分布，各 $M_i(t)$ 相同。把式 \eqref{anti} 最后的 $m$ 换成该共同均值，便有 $-M_i'(t)\le2M_i(t)^2$。积分即得端点分布下 $M_i(1)\ge m/(1+2m)$，从而对所有分布成立。文献 \cite{Old} 的 Bernoulli 估计更强。}
+
+\subsection{\bi{Susceptibility at a specified site}{指定点的磁化率}}
+
+\begin{lemma}\label{chi}
+\bi{In \eqref{window}, uniformly in $i,t$ and the laws, with $y=1+c$,}
+{在式 \eqref{window} 下取 $y=1+c$，对 $i,t$ 及各点分布一致有}
+\begin{align}
+ M_i(t)&=v^{1/15}\left[\mf(x,y)+o(1)\right],\label{means}\\
+ \chi_i:=\partial_h M_i(t)&=v^{-14/15}\left[\mf_y(x,y)+o(1)\right],\qquad
+ \chi_i\le \E_t T_i\le \chi_i/(1-2v) \quad(v<1/2).\label{sus}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\bi{Apply \eqref{purelimit} from Section~\ref{pure} and $H_v/v\to1$ to $m$, then use the finite bounds. At fixed $0<\lambda\le1$ the thinned laws have common mean $\lambda v$. The same bounds with this mean give $R_i(\lambda)=v^{1/15}[\mf(x,c+\lambda)+o(1)]$. The temperature in this comparison is unchanged and the pure field argument is $c+H_{\lambda v}/v$.}
+{对 $m$ 使用第 \ref{pure} 节的式 \eqref{purelimit} 和 $H_v/v\to1$，再用有限体积界。固定 $0<\lambda\le1$，抽稀后各点共同均值为 $\lambda v$。按此均值使用同样的界，得 $R_i(\lambda)=v^{1/15}[\mf(x,c+\lambda)+o(1)]$。比较时温度保持不变，纯系统的场变量为 $c+H_{\lambda v}/v$。}
+
+\bi{By GHS, $\chi_i\le D_i$. For $0<\ep<1$ concavity in $h$ and in $\lambda$ gives}
+{由 GHS 得 $\chi_i\le D_i$。取 $0<\ep<1$，分别由关于 $h$ 和 $\lambda$ 的凹性可得}
+\[
+ \frac{M_i(t,h+\ep v)-M_i(t,h)}{\ep}
+ \le v\chi_i
+ \le \frac{R_i(1)-R_i(1-\ep)}{\ep(1-m)} .
+\]
+\bi{Divide by $v^{1/15}$, take \eqref{window} and then send $\ep$ to zero. Continuity of $\mf_y$ on compact sets matches the two bounds even at $h=0$. Finally the sample mean at $i$ is $(\mu_i+A_i)/(1+A_i\mu_i)$. Its derivative in $h$ is $T_i(1-A_i^2)/(1+A_i\mu_i)^2$, with multiplier between $1-2A_i$ and $1$. Independence of $A_i$ and $(\mu_i,T_i)$ gives the last inequalities.}
+{除以 $v^{1/15}$，先取式 \eqref{window} 的极限，再令 $\ep$ 趋于零。由 $\mf_y$ 在紧集上的连续性，两界相合，包括 $h=0$。最后，$i$ 点样本均值是 $(\mu_i+A_i)/(1+A_i\mu_i)$。其 $h$ 导数为 $T_i(1-A_i^2)/(1+A_i\mu_i)^2$，乘在 $T_i$ 上的因子介于 $1-2A_i$ 与 $1$ 之间。利用 $A_i$ 与 $(\mu_i,T_i)$ 的独立性即得末尾的不等式。}
+\end{proof}
+
+\subsection{\bi{Concentration and the two losses}{集中估计与两项损失}}
+
+\bi{Let $r=\lfloor n\rfloor$ and $d$ be periodic sup distance. From the zero-field bound \eqref{pair} below and GHS,}
+{令 $r=\lfloor n\rfloor$，以 $d$ 表示周期最大范数距离。由下文零场界 \eqref{pair} 及 GHS 得}
+\[
+ 0\le C_{ij}\le C(1+\min(d(i,j),r))^{-1/4}.
+\]
+\bi{Changing $A_j$ to $A_j'$ changes $X_i$ by at most $C_{ij}|A_j-A_j'|$. Reveal independent coordinates one by one. Orthogonality of the successive conditional mean differences and Jensen's inequality bound $\Var_t X_i$ by the sum of expected single-coordinate conditional variances. Each is at most $v\E_t C_{ij}^2$ since $\Var_t A_j\le v$. Sum both factors up to radius $r$. Beyond it keep one factor in $D_i$. This gives}
+{把 $A_j$ 换为 $A_j'$，$X_i$ 的变化至多为 $C_{ij}|A_j-A_j'|$。逐个揭示独立坐标。由条件均值增量的正交性及 Jensen 不等式，$\Var_t X_i$ 至多为各单坐标条件方差的期望之和。因 $\Var_t A_j\le v$，每一项至多为 $v\E_t C_{ij}^2$。半径 $r$ 内对平方求和，外部保留一个因子用 $D_i$ 求和。于是}
+\[
+ \Var_t X_i\le C(vr^{3/2}+vr^{-1/4}D_i)
+ \le C(vr^{3/2}+r^{-1/4}m)=O(v^{1/5}).
+\]
+\bi{As $\E_t|X_i-\mu_i|^2\le \E_t A_i^2\le v$, Lemma~\ref{chi} gives, uniformly in every index and law,}
+{因 $\E_t|X_i-\mu_i|^2\le \E_t A_i^2\le v$，由引理 \ref{chi} 对全部指标和分布一致得到}
+\begin{equation}\label{l2}
+ b=v^{1/15}\mf(x,1+c),\qquad
+ \E_t|\mu_i-b|^2=o(v^{2/15}).
+\end{equation}
+
+\begin{proof}[\bi{Proof of \eqref{floss} and \eqref{mloss}}{式 \eqref{floss} 和 \eqref{mloss} 的证明}]
+\bi{For $w_i>0$ set $l_i=g_i'/w_i$. Formula \eqref{jensen} shows that $0\le l_i(u)\le u$, $l_i(u)=u+O(u^2)$ and $l_i$ has a bounded Lipschitz constant on $[0,1]$, independently of the law. Indeed the integrand after normalization is $u/[(1+vu)^2(1+zu)]$ under a probability law. From \eqref{l2} and Cauchy--Schwarz,}
+{对 $w_i>0$ 令 $l_i=g_i'/w_i$。由式 \eqref{jensen}，$0\le l_i(u)\le u$、$l_i(u)=u+O(u^2)$，且 $l_i$ 在 $[0,1]$ 上的 Lipschitz 常数一致有界。这是因为归一化后得到对某个概率分布积分的 $u/[(1+vu)^2(1+zu)]$。由式 \eqref{l2} 及 Cauchy--Schwarz 不等式，}
+\[
+ \frac{\E_t g_i(\mu_i)}{w_i}
+ =\frac{g_i(b)}{w_i}+O\big(\E_t|\mu_i^2-b^2|\big)
+ =\tfrac12 b^2+o(v^{2/15}).
+\]
+\bi{For the response, $T_i$ decreases in all remaining factors by GHS. Thus}
+{对于响应，由 GHS 知 $T_i$ 随其余因子非增。故}
+\[
+ \E_t[T_i l_i(\mu_i)]\le \E_t[T_i\mu_i]
+ \le(\E_t T_i)(\E_t\mu_i)
+ =v^{-13/15}[\mf(x,y)\mf_y(x,y)+o(1)] .
+\]
+\bi{For the lower bound increase only the field used to evaluate $T_i$ to $s=h+\ep v$ for fixed $\ep>0$. By GHS, $T_i(h)\ge T_i(s)$ and $T_i(s)\le \partial_H^2 p_L(K,s)$, the susceptibility with no factors. Therefore}
+{为得下界，固定 $\ep>0$，只把计算 $T_i$ 所用的场升至 $s=h+\ep v$。由 GHS，$T_i(h)\ge T_i(s)$ 且 $T_i(s)\le\partial_H^2 p_L(K,s)$，后者为没有附加因子时的磁化率。故}
+\[
+ \E_t[T_i(h)l_i(\mu_i(h))]
+ \ge l_i(b)\chi_i(s)-C\,\partial_H^2 p_L(K,s)\,\E_t|\mu_i(h)-b|.
+\]
+\bi{The pure susceptibility is $O_\ep(v^{-14/15})$ by \eqref{purelimit} and its first $y$ derivative. Thus on multiplying by $v^{13/15}$ the error vanishes by \eqref{l2}. The first term after multiplication is $\mf(x,y)\mf_y(x,y+\ep)+o_\ep(1)$ by Lemma~\ref{chi}. Now send $\ep$ to zero. For zero variances both terms of \eqref{interp} at that site are zero. Multiply the estimates by $w_i$, sum, divide by $N$ and integrate in $t$. The error retains the factor $\tm$ throughout.}
+{由式 \eqref{purelimit} 及其一阶 $y$ 导数，纯系统磁化率为 $O_\ep(v^{-14/15})$。乘以 $v^{13/15}$ 后，式 \eqref{l2} 使误差消失。由引理 \ref{chi}，乘后首项为 $\mf(x,y)\mf_y(x,y+\ep)+o_\ep(1)$。再令 $\ep$ 趋于零。方差为零的点在式 \eqref{interp} 中两项贡献都为零。将估计乘回 $w_i$，求和除以 $N$，再对 $t$ 积分。误差始终保留因子 $\tm$。}
+\end{proof}
+
+\bi{Independence matters. If every site uses the same Bernoulli bit, all strengths are one with probability $v$ and all are zero otherwise. At $h=0$ the sample-averaged magnetization is exactly $v$. Its gap from the deterministic field is then of order $v^{1/15}$. Even the annealed reduction to a deterministic field is lost in this example.}
+{独立性很重要。若各点共用一个 Bernoulli 变量，以概率 $v$ 全部取一，否则全部取零，则在 $h=0$ 样本平均磁化恰为 $v$。它与确定性均匀场的差达到 $v^{1/15}$ 量级。此例中的退火平均也已无法化成原来的确定性均匀场。}
+
+\bi{The accompanying program \texttt{pinning.py} enumerates $3$ by $3$ tori. It compares direct losses with successive one-site replacements, including a single Bernoulli factor with $a-v=2^{-90}$. It uses rational spin sums and high-precision logarithms. These checks concern the finite identities only.}
+{随附程序 \texttt{pinning.py} 枚举 $3\times3$ 环面，以有理数计算自旋和，以高精度计算对数。它对照直接计算的损失与逐点替换法，包括单个 Bernoulli 因子且 $a-v=2^{-90}$ 的情形。这些检验仅针对有限体积公式。}

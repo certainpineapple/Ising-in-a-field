@@ -1,0 +1,33 @@
+\newcommand{\shortTitle}{\bi{Long-range order on square frames}{方形外框上的长程有序}}
+\input{preamble}
+\title{\bi{A criterion for ferromagnetic order on square frames\\with oscillating interaction tails}
+{方形外框上具有振荡尾的铁磁作用\\与正温有序判据}}
+\author{}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的候选稿，2026年12月21日}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\conn}{\leftrightarrow}
+\newcommand{\bc}{\beta_{\rm c}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\defn}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{A square frame is built by placing copies of the previous frame around the rim of a square, with an arbitrary integer side ratio $b_r\ge3$ at step $r$. For the Ising ferromagnet assume a nonincreasing radial interaction bounded by a constant times the inverse square of the volume scale. We consider the regime $\sum_r2^{-r}\log b_r=\infty$, where nearest neighbors alone do not order. We give a criterion for order at some positive temperature. Average the interaction times the square of the volume scale over logarithmic distance, giving layer $r$ the additional weight $2^{-r}$. The lower limit of this average must be positive, and this suffices even with arbitrarily long weak intervals. The criterion uses the same average for every fixed norm on the plane. Its necessity yields a lower bound on the jump of the bulk magnetization. Combined with an earlier upper bound, it fixes the critical product for normalized tails with sparse upward excursions above a positive baseline. The proof adapts crossing and density estimates for Ising chains to a sequence of finite networks whose cross sections double from one layer to the next.}
+{从一个格子起步，每层用旧框沿正方形外圈排布，边长倍率可取任意整数 $b_r\ge3$。考虑铁磁 Ising 模型，径向作用非增，且不超过体积标尺平方倒数的常数倍。当 $\sum_r2^{-r}\log b_r=\infty$ 时，单靠最近邻不能产生正温有序。我们给出此时某个正温度下有序的判据。将作用乘以体积标尺的平方，按对数距离取平均，并给第 $r$ 层附加权重 $2^{-r}$。这个平均的下极限必须为正，即使有任意长的弱作用区间，该条件也已充分。平面上任意固定范数均可沿用同一判据。必要性论证还给出体相磁化跳跃的下界。结合早先的上界，可以确定归一化尾在正底值上稀疏增大时的临界乘积。证明将 Ising 链的横穿与密度估计改写到一列有限网络上，每过一层，横截通道数翻倍。}
+\end{abstract}
+\input{model}
+\input{cost}
+\input{geometry}
+\input{network}
+\input{growth}
+\input{examples}
+\input{contributions}
+\input{sources}
+\end{document}

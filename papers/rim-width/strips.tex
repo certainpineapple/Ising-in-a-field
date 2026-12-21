@@ -1,0 +1,78 @@
+\section{\bi{Crossings of solid strips}{实心条带的穿越}}
+\bi{We use the zero-field random-cluster measure with cluster weight two and edge parameter $p_F=1-e^{-2K}$. By Edwards--Sokal \cite{ES}, free spin correlations are connection probabilities, and plus magnetization is the probability of reaching the wired boundary. Given the other edges, a single edge has open probability in $[\tanh K,p_F]$. By the domain Markov property and positive association, an increasing event in a subgraph is bounded between its free and wired probabilities, wiring only vertices incident to the exterior. Throughout, crossings use actual open edges. Conditional bounds on edge-disjoint supports may be multiplied. We use these standard facts as in \cite{BD,DM}.}
+{采用零场随机簇模型，簇权为二，边参数 $p_F=1-e^{-2K}$。由 Edwards--Sokal 耦合 \cite{ES}，自由自旋关联等于连通概率，正边界磁化等于接到接线边界的概率。给定其余边，单边开通概率在 $[\tanh K,p_F]$ 内。由区域马尔可夫性及正关联，子图中递增事件的概率介于自由与接线两种概率之间，只需对邻接外部的点接线。全文的穿越都走实际开边。在边集互不相交的区域上，条件概率界可以相乘。这些基本性质见 \cite{BD,DM}。}
+
+\bi{Write $f(L,h)$ for the probability of no horizontal crossing of a full $L$ by $h$ rectangle, counting vertices. A path of length zero gives $f(1,h)=0$. For $L,h\ge2$ the failure event is the event of a dual vertical crossing, with a dual open edge for each closed primal edge. The interior faces form an $(L-1)$ by $(h-1)$ dual grid. Attach one leaf per perimeter edge. A vertical crossing must actually join top and bottom leaves, without identifications along the way. For free primal boundary the dual leaves are wired, and for fully wired primal boundary they are free \cite{BD}. One way to see the latter convention is to add a forced open exterior circuit through all perimeter vertices and delete its closed dual edges. The dual parameter is $p^*=1-e^{-2K^*}$.}
+{记 $f(L,h)$ 为按顶点数计的实心 $L\times h$ 矩形无水平穿越的概率。允许零步路径，因此 $f(1,h)=0$。以下对偶图的描述取 $L,h\ge2$。原边关闭对应对偶边打开，此事件即对偶竖向穿越。内面形成 $(L-1)\times(h-1)$ 的对偶网格，每条周界边另接一片叶。竖穿必须实际连接顶叶和底叶，途中不用接线认同。原边界自由时对偶叶接线，原边界全接线时对偶叶自由 \cite{BD}。后一约定可由外加一圈经过周界顶点的强制开边、再删除其关闭的对偶边看出。对偶参数为 $p^*=1-e^{-2K^*}$。}
+
+\begin{lemma}\label{le:strip}
+\bi{For $K>\Ks$ and any exterior condition, with absolute positive constants,}
+{对 $K>\Ks$ 与任意外部条件，存在绝对正常数使}
+\begin{align}
+ f(L,h)&\ge 1-\exp(-c Lh^{-3}e^{-h\tau}), &&L\ge h\ge2,\label{eq:barrier}\\
+ f(L,h)&\le C L e^{-h\tau}, &&\tau\ge3\log h,\ h\ge2.\label{eq:cold}
+\end{align}
+\bi{For $0<\tau\le3\log h$ and $h\tau\ge C_0\log h$,}
+{对 $0<\tau\le3\log h$ 且 $h\tau\ge C_0\log h$，}
+\begin{equation}\label{eq:hot}
+ f(L,h)\le C L h^{C_1}e^{-h\tau}+Ch^{-20}.
+\end{equation}
+\bi{The additive error occurs only at the two ends.}
+{加性误差只出现在两端。}
+\end{lemma}
+
+\begin{proof}[\bi{Proof of \eqref{eq:barrier} and \eqref{eq:cold}}{式 \eqref{eq:barrier} 和 \eqref{eq:cold} 的证明}]
+\bi{Let $g(x)$ be the plane two-point function at $K^*$. The axial inverse correlation length is $\tau$ by \cite[Thm.~2]{BD}, taking the unit axis vector. Supermultiplicativity gives $g(ne_1)\le e^{-n\tau}$. Reflecting a displacement and concatenating two connections gives $g(x)^2\le g(2\norm{x}_\infty e_1)$ after rotation.}
+{记 $g(x)$ 为 $K^*$ 下的平面两点函数。将单位轴向量代入 \cite[定理 2]{BD}，轴向关联长度的倒数为 $\tau$。超乘性给出 $g(ne_1)\le e^{-n\tau}$。反射位移、拼接两次连通并旋转，得到 $g(x)^2\le g(2\norm{x}_\infty e_1)$。}
+
+\bi{For $S=[-r,r]^2\cap\Z^2$ let $g_S$ have free boundary. The modified Simon inequality \cite[Lemma 2.7]{DT} gives}
+{对 $S=[-r,r]^2\cap\Z^2$，以 $g_S$ 表示自由边界关联。由修正的 Simon 不等式 \cite[引理 2.7]{DT}，}
+\[
+ a_r=\sum_{\substack{u\in S,\ v\notin S\\u\sim v}}\tanh K^*\, g_S(0,u)
+ \ \ge\ e^{-(r+1)\tau}.
+\]
+\bi{Indeed the inequality bounds $g(y)$ by the corresponding sum with factors $g(y-v)$ when $y\notin S$. For $y=n(r+1)e_1$ iterate $n$ times and take $n$th roots. As $\tanh K^*=e^{-\tau}\tanh K$, some top site connects to the centre with probability at least $c(r+1)^{-1} e^{-r\tau}$, by symmetry. Request the reflected bottom connection too. Inside the dual of an $h$ by $h$ square take the largest $2r+1\le h-1$. Extending to the two leaves costs $h-2r\in\{2,3\}$ further edges, each of conditional probability at least $e^{-\tau}\tanh\Ks$. Positive association gives a dual traversal with probability at least $ch^{-2}e^{-h\tau}$, even with free leaves. Use $\lfloor L/h\rfloor$ disjoint windows, conditioning successively, to get \eqref{eq:barrier}.}
+{事实上，当 $y\notin S$ 时，该不等式用上式各项再乘 $g(y-v)$ 后的和控制 $g(y)$。取 $y=n(r+1)e_1$，迭代 $n$ 次并开 $n$ 次方即得。因 $\tanh K^*=e^{-\tau}\tanh K$，利用对称性可在顶边找到一点，以至少 $c(r+1)^{-1}e^{-r\tau}$ 的概率与中心相连。再要求底边的反射事件。在 $h\times h$ 方块的对偶内部取最大奇数边长 $2r+1\le h-1$。补到上下叶只需 $h-2r\in\{2,3\}$ 条边，每条的条件概率至少为 $e^{-\tau}\tanh\Ks$。由正关联，即便对偶叶自由，竖穿概率也至少为 $ch^{-2}e^{-h\tau}$。对 $\lfloor L/h\rfloor$ 个互不相交的窗口依次条件化，得到式 \eqref{eq:barrier}。}
+
+\bi{For \eqref{eq:cold} use wired dual leaves, hence plus spins on them. Set $t=\tanh K^*=e^{-2K}$ and $a=(1+\tanh(4K^*))/2$. A simple physical path from a top leaf to a bottom leaf of length $n$ needs $n-1$ internal plus spins, each of conditional probability at most $a$, and $n$ open bonds given these spins. The path probability is at most $2r_0^n$, where $r_0=p^*a\le t(1+4t)$. Mark the first $h$ downward steps. There are at most $L\binom nh4^{n-h}$ possibilities. Here $t\le e^{-\tau}\le h^{-3}$, so $4r_0\le3/4$. Summation gives $2Lr_0^h/(1-4r_0)^{h+1}\le CLe^{-h\tau}$ as claimed.}
+{为证式 \eqref{eq:cold}，取对偶叶接线，相应叶自旋固定为正。令 $t=\tanh K^*=e^{-2K}$，$a=(1+\tanh(4K^*))/2$。从顶叶到底叶长为 $n$ 的实际简单路径需要 $n-1$ 个内部自旋为正，每个的条件概率至多 $a$，给定自旋后还需 $n$ 条边开通。路径概率至多 $2r_0^n$，其中 $r_0=p^*a\le t(1+4t)$。标出前 $h$ 个向下步，至多有 $L\binom nh4^{n-h}$ 种可能。这里 $t\le e^{-\tau}\le h^{-3}$，所以 $4r_0\le3/4$。求和得 $2Lr_0^h/(1-4r_0)^{h+1}\le CLe^{-h\tau}$。}
+\end{proof}
+
+\begin{lemma}\label{le:end}
+\bi{For $2\le L\le h$ and $K>\Ks$, even with free primal boundary,}
+{对 $2\le L\le h$ 与 $K>\Ks$，即便取自由原边界也有}
+\[
+ f(L,h)\le C\exp[-c h\min(\tau,1)] .
+\]
+\end{lemma}
+\begin{proof}
+\bi{By monotonicity it suffices to consider small positive $\tau$. We first treat a square of side $L$. Write $\Lambda_r=[-r,r]^2\cap\Z^2$. In the full dual plane the rate of connection from $0$ to $\partial\Lambda_n$ is $\tau$, by the axial rate and the bound $g(x)\le e^{-\tau\norm{x}_\infty}$. Thus the characteristic length $\ell$ at $p^*$ is comparable with $1/\tau$ \cite[Thm.~1.3]{DM}. For a fixed sufficiently large $d$ and arbitrarily small $\delta>0$, choose $R=\lceil A/\tau\rceil$ with $A=A(\delta)$ large. The conditional probability of a dual connection from $\Lambda_R$ to $\partial\Lambda_{2R}$ is at most $\delta$ whenever $\Lambda_{dR}$ lies inside the dual interior, given edges outside this larger box. Indeed, cover the two sets by boxes of radius $\ell$ and apply \cite[Prop.~2.12]{DM} in the plane for a bound $C(1+R/\ell)^4 e^{-cR/\ell}$. Stop the connection at its first hit on $\partial\Lambda_{2R}$, so it uses only edges inside $\Lambda_{2R}$. Choose $d$ so the relative mixing error $(2/d)^{c_{\rm mix}}$ in \cite[Prop.~2.9]{DM} is at most $1/2$. Comparing any exterior condition with the plane then costs at most a factor two independently of $\delta$.}
+{由单调性只需考虑充分小的正 $\tau$。先取边长 $L$ 的正方形。记 $\Lambda_r=[-r,r]^2\cap\Z^2$。根据轴向速率及 $g(x)\le e^{-\tau\norm{x}_\infty}$，对偶全平面中从 $0$ 连到 $\partial\Lambda_n$ 的指数速率为 $\tau$。于是 $p^*$ 下的特征长度 $\ell$ 与 $1/\tau$ 同阶 \cite[定理 1.3]{DM}。固定充分大的 $d$，给定任意小的 $\delta>0$，取 $R=\lceil A/\tau\rceil$，其中 $A=A(\delta)$ 足够大。只要 $\Lambda_{dR}$ 位于对偶内部，给定大盒外部边后，从 $\Lambda_R$ 到 $\partial\Lambda_{2R}$ 的对偶连通概率至多 $\delta$。事实上，用半径为 $\ell$ 的盒覆盖两集合，在全平面应用 \cite[命题 2.12]{DM} 得上界 $C(1+R/\ell)^4 e^{-cR/\ell}$。连通路径在首次到达 $\partial\Lambda_{2R}$ 时停下，故事件仅用 $\Lambda_{2R}$ 内的边。选取 $d$ 使 \cite[命题 2.9]{DM} 的相对混合误差 $(2/d)^{c_{\rm mix}}$ 至多为 $1/2$。于是任意外部条件与全平面比较至多损失因子二，且 $d$ 与 $\delta$ 无关。}
+
+\bi{Partition the $(L-1)$ by $(L-1)$ interior into $R$ by $R$ cells, allowing a partial last row and column. Write $k=\lfloor(L-1)/R\rfloor$. For $k>10(d+10)$ include the first and last $d+4$ layers on every side in a collar of at most $C_d k$ cells. In every complete row of cells outside the top and bottom collars, ask for two primal horizontal crossings, from the two sides of the original square inward across strips of width $(d+7)R$, with vertical range inside that row. More precisely, for face rows $j,\ldots,j+R-1$ indexed by their lower vertex, use vertex rows $j+1,\ldots,j+R-1$. By critical rectangle crossing bounds \cite[Thm.~1]{DH}, monotonicity and positive association, each pair has conditional probability at least $\eta_d>0$ given the other rows. The number of successful rows dominates a binomial variable. Except on an event of probability $Ce^{-c_d k}$ at least $c_d k$ rows succeed.}
+{将 $(L-1)\times(L-1)$ 的对偶内部划成 $R\times R$ 小格，末行末列可不足一格。记 $k=\lfloor(L-1)/R\rfloor$。对 $k>10(d+10)$，把各边最外 $d+4$ 层小格并成一圈，至多 $C_d k$ 格。对上下两圈之外每一完整格行，要求原图从正方形左右两侧分别向内水平穿过宽 $(d+7)R$ 的条带，竖向范围限制在该行。具体说，以面下端顶点编号，面行 $j,\ldots,j+R-1$ 使用顶点行 $j+1,\ldots,j+R-1$。由临界矩形穿越界 \cite[定理 1]{DH}、单调性及正关联，给定其他行的边后，两侧都成功的概率至少为 $\eta_d>0$。成功行数随机支配二项变量。除去概率 $Ce^{-c_d k}$ 的事件，至少有 $c_d k$ 行成功。}
+
+\bi{A physical dual top--bottom path must then visit at least $c_d k$ cells off the collar. In each successful row take a subpath traversing that row from top to bottom. It cannot stay in either side collar because it would cross a primal open path. Add the whole collar to the visited cells. The set is connected, contains a prescribed corner and has size at most $j+C_d k$ if $j$ interior cells were visited. Depth-first traversals of spanning trees give at most $C16^{j+C_d k}$ choices. For each interior cell the path witnesses an annulus connection centred in that cell. Greedy selection retains at least $j/C'_d$ cells with disjoint boxes of radius $dR$. For each fixed set their joint probability is at most $\delta^{j/C'_d}$. Since $d,\eta_d$ were fixed before $\delta$, summing over $j\ge c_d k$ gives $Ce^{-c_d k}$ by choosing $\delta$ small.}
+{于是实际的对偶上下路径至少访问 $c_d k$ 个圈外小格。每一成功行中，取一段从该行顶端到底端的子路径。若始终留在任一侧边圈内，就必须横断原图开路。将整个边圈添入访问过的格集。所得连通集包含指定角格，若访问了 $j$ 个内部小格，其大小至多 $j+C_d k$。生成树的深度优先遍历给出至多 $C16^{j+C_d k}$ 种选择。对每个内部小格，路径都实现以该格中心为原点的环带连通。贪心选出至少 $j/C'_d$ 个半径 $dR$ 的盒互不相交的小格。对每个固定格集，这些事件同时发生的概率至多 $\delta^{j/C'_d}$。因 $d,\eta_d$ 先于 $\delta$ 固定，取 $\delta$ 足够小，对 $j\ge c_d k$ 求和得到 $Ce^{-c_d k}$。}
+
+\bi{Together with the uniform square crossing lower bound \cite{DH}, this gives $f(L,L)\le \exp(-c L\tau)$ also for bounded $k$, after decreasing $c$. Use $\lfloor h/L\rfloor$ disjoint squares to finish.}
+{结合正方形穿越的一致下界 \cite{DH}，减小 $c$ 后，$k$ 有界时也有 $f(L,L)\le\exp(-cL\tau)$。沿高度放入 $\lfloor h/L\rfloor$ 个互不相交的正方形即得结论。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of \eqref{eq:hot}}{式 \eqref{eq:hot} 的证明}]
+\bi{Choose $s=\lceil A\log h/\tau\rceil+10$ with a sufficiently large absolute $A$. Increasing $C_0$ ensures $s<h/10$. The case $L\le h$ follows from Lemma~\ref{le:end}. In a subrectangle of sides at most $4h$ at distance at least $s$ from the original boundary, a horizontal failure across height $h'$ has probability at most}
+{先取充分大的绝对常数 $A$，令 $s=\lceil A\log h/\tau\rceil+10$。增大 $C_0$ 可使 $s<h/10$。$L\le h$ 时直接用引理 \ref{le:end}。在边长至多 $4h$、距原边界至少 $s$ 的子矩形内，若高度为 $h'$，水平穿越失败概率至多}
+\begin{equation}\label{eq:buffer}
+ C h^2 e^{-\tau(h'-2)} .
+\end{equation}
+\bi{To check this, enlarge the rectangle by $\lfloor s/2\rfloor$ on each side and use free primal boundary there. In the enlarged dual let $B$ denote the leaves and $I$ all endpoints of the dual edges needed for the event $E$. Wiring $B$ is equivalent on edges to conditioning the free dual spins on $B+$, all spins there positive. Conditional on the spins of $I$, $E$ and $B+$ are independent, and monotonicity maximizes the probability of $B+$ at $I+$. Thus}
+{验证时将子矩形向各侧扩展 $\lfloor s/2\rfloor$，取扩展后的自由原边界。在扩展对偶图中，记 $B$ 为叶集，$I$ 为事件 $E$ 需要的全部对偶边的端点。就边分布而言，接线 $B$ 等于对自由对偶自旋施加条件 $B+$，即其上自旋全正。给定 $I$ 的自旋后，$E$ 与 $B+$ 独立，而由单调性 $B+$ 的条件概率在 $I+$ 时最大。于是}
+\[
+ \Prb(E\mid B+)\le \Prb(E)\frac{\Prb(B+\mid I+)}{\Prb(B+)}.
+\]
+\bi{Factor the ratio by pinning $B$ successively. In each factor add the pins in $I$ one at a time. A new pin $u$ increases the mean spin at $v$ by $\Cov(\sigma_u,\sigma_v)/(1+\av{\sigma_u})$, at most $g(u-v)$ by GHS and volume monotonicity \cite{LE}. Each plus probability is at least $1/2$. The logarithm of the ratio is at most $Ch^4 e^{-\tau(s/2-3)}$, uniformly bounded. A union bound over endpoint pairs under free dual conditions proves \eqref{eq:buffer}.}
+{依次固定 $B$ 的自旋，将比值分解。在每个因子中逐个加上 $I$ 中的钉扎。新固定 $u$ 使 $v$ 处的自旋均值增加 $\Cov(\sigma_u,\sigma_v)/(1+\av{\sigma_u})$，由 GHS 与体积单调性 \cite{LE} 至多为 $g(u-v)$。各正自旋概率至少为 $1/2$。比值的对数至多 $Ch^4e^{-\tau(s/2-3)}$，一致有界。在自由对偶条件下对端点对取并界，即得式 \eqref{eq:buffer}。}
+
+\bi{Remove $s$ rows or columns on each side. In this core of height $h'=h-2s$, concatenate horizontal crossings in rectangles of length at most $2h'$ with overlaps of width $h'$ and vertical crossings in the overlaps. For example, step by $h'$ and truncate the last rectangle. There are at most $CL$ requests, each bounded in failure by \eqref{eq:buffer}. At each end also request a vertical crossing in the first $s$ core columns, and a horizontal crossing from the true end over the first $3s$ original columns, both over the core height. They join the long crossing by planarity. The two extra failure costs per end are at most $Ch^2 e^{-\tau(s-2)}$ by rotation and $Ce^{-c h\min(\tau,1)}$ by Lemma~\ref{le:end}. Take $A$ and then $C_0$ large enough. These costs are $O(h^{-20})$ and $e^{\tau(2s+2)}\le h^{C_1-2}$ since $\tau\le3\log h$. This proves the assertion.}
+{各侧去掉 $s$ 行或列。在高度 $h'=h-2s$ 的核心区内，把长度至多 $2h'$ 的矩形水平穿越用宽 $h'$ 的重叠区内的竖穿接起来。例如每次平移 $h'$，在末端截短最后一个矩形。至多有 $CL$ 个要求，各自的失败概率由式 \eqref{eq:buffer} 控制。另在两端各要求核心区最外 $s$ 列有竖穿，并从真实端点向内取原矩形最外 $3s$ 列要求横穿，高度均为核心区的高度。由平面性，两者接上长横穿。每端这两项的失败概率以旋转后的式 \eqref{eq:buffer} 及引理 \ref{le:end} 分别控制在 $Ch^2e^{-\tau(s-2)}$ 和 $Ce^{-ch\min(\tau,1)}$。先取 $A$ 再取 $C_0$ 充分大，两项均为 $O(h^{-20})$，且因 $\tau\le3\log h$ 有 $e^{\tau(2s+2)}\le h^{C_1-2}$。结论得证。}
+\end{proof}

@@ -1,0 +1,52 @@
+\section{\bi{The order on a sphere}{球面上的顺序}}\label{shell}
+\bi{Put $S_n=X_n\setminus X_{n-1}$ for $n\ge1$, $S_0=\{o\}$. A parent is a neighbor one level nearer to $o$. We use the recurrences of Paul and Pippenger \cite[Sections 3--4]{PP}. We give a construction because the cyclic order and the paths across gaps matter here, including for odd $p$ and $q=3$, where the case analysis is omitted on p.~10 of \cite{PP}.}
+{对 $n\ge1$ 置 $S_n=X_n\setminus X_{n-1}$，$S_0=\{o\}$。近一层的邻点称为父点。以下使用 Paul 和 Pippenger \cite[第 3、4 节]{PP} 的递推。这里需要循环顺序及跨越间隙的路径，故给出构造，包括文献 \cite[第 10 页]{PP} 略去分类证明的奇数 $p$、$q=3$ 情形。}
+
+\begin{lemma}\label{order}
+\bi{Each $S_n$, $n\ge1$, has a cyclic order. Consecutive vertices are joined in $X_n$ by a path of length at most $2p$. Edges within $S_n$ join consecutive vertices. Every vertex has a child. The parents of a cyclic interval form a cyclic interval. With $I\subset S_n$ an interval and $J$ its set of parents, there are at most $2q$ edges from $J$ to $S_n\setminus I$.}
+{每个 $S_n$（$n\ge1$）有循环顺序。相邻位置在 $X_n$ 内有长至多 $2p$ 的路径相连。同层边只接相邻位置。每个顶点都有子点。循环区间的全体父点组成循环区间。若 $I\subset S_n$ 是区间，$J$ 是其父点集，则从 $J$ 到 $S_n\setminus I$ 至多有 $2q$ 条边。}
+\end{lemma}
+
+\begin{proof}
+\bi{First take $p\ge4$ and $l=\lfloor p/2\rfloor$. Draw $q$ children of $o$ in cyclic order. Each gap between them has age one. At each subsequent level draw for each vertex a consecutive list of new children, one per unused edge. The lists follow the order of the parents. Between siblings in a list start a new gap of age one. Across an old gap increase the age by one and apply the following rule to the last and first children on its two sides.}
+{先取 $p\ge4$，令 $l=\lfloor p/2\rfloor$。将中心 $o$ 的 $q$ 个子点依次围成一圈，间隙的初始年龄为一。以后每层按父点顺序，给每个顶点的每条未用边画一个新子点，构成连续的一列。列内相邻子点间新开年龄一的间隙。跨过旧间隙时年龄增加一，对其两侧前一列末点和后一列首点采用以下规则。}
+\begin{itemize}
+\item \bi{For $p=2l$ identify the pair at age $l$ and end the gap.}
+{若 $p=2l$，在年龄 $l$ 合并这两点，间隙消失。}
+\item \bi{For $p=2l+1$ join the pair by an edge at age $l$, keep the gap, and identify the new pair at age $2l$, ending the gap.}
+{若 $p=2l+1$，在年龄 $l$ 连接两点并保留该间隙，到年龄 $2l$ 时合并新的一对点，间隙消失。}
+\end{itemize}
+\bi{The unmentioned pairs stay distinct with no edge. Call a vertex $B$ at an identification, $C$ at an end of a same-level edge and $A$ otherwise. Their numbers of children, in order $A,B,C$, are $q-1,q-2,q-2$. When $q\ge4$ every list has at least two entries, so the two ends cannot be used twice. When $q=3$ we have $l\ge3$. Inductively, a $B$ has gaps of age one on both sides, and a $C$ has ages $1,l$. Neither type touches a gap about to require a join or identification, whose current age must be $l-1$ or, in the odd case for an identification, $2l-1$. Both lists involved therefore come from $A$ vertices, have length two, and supply the fresh age-one gaps claimed in the induction. The number of vertices never decreases. Indeed the number of identifications is at most the number of lists with two or more entries.}
+{其余相邻列的端点分开且不连边。合并点记作 $B$，同层边端点记作 $C$，其余记作 $A$。按 $A,B,C$ 顺序，子点数为 $q-1,q-2,q-2$。当 $q\ge4$ 时各列长度至少为二，首末点互不干扰。当 $q=3$ 时有 $l\ge3$。归纳保持如下条件，$B$ 的两侧年龄均为一，$C$ 的两侧年龄为 $1,l$。即将连接或合并的间隙，当前年龄必须为 $l-1$，或在奇数面合并前为 $2l-1$，故两侧都没有上述两类点。所用两列都来自 $A$，列长为二，恰好提供了归纳所需的新间隙。每层点数不会减少，因为合并次数不超过长度至少为二的列数。}
+
+\bi{To see that this constructs the tiling, draw the lists in successive annuli. Between the two extreme edges along a gap the same sector continues until it closes. Its boundary consists of two length-$l$ sides for even $p$. For odd $p$ the joining edge closes one face and starts the next, each with two length-$l$ sides and that one edge. This also supplies a short path across each unfinished sector using its inner sides. One can subdivide each annulus with temporary arcs between consecutive vertices. In the union, deleting these arcs wherever they are not actual edges joins exactly the pieces of each sector just described. Every sector closes after boundedly many levels. The resulting plane cellulation has degree $q$ and all faces of size $p$.}
+{为验证这确实给出原镶嵌，将各列画在相继的环带上。间隙两侧的极端边之间延续同一扇区，直至封口。偶数面由两条长 $l$ 的侧边链围成。奇数面的同层边封住一个面并开启下一个面，两面各有两条长 $l$ 的边链和这条边。沿未封口扇区的内侧也就得到跨越间隙的短路。具体可先在每层相邻位置间加临时弧，细分各环带。最后删去不是真实边的临时弧，恰将同一扇区的各片接起。每个扇区在有界层数内封口，所得平面胞腔分解处处为 $q$ 度、面长为 $p$。}
+
+\bi{For $p=3$ use the quadrilateral construction with central degree $q$ and other degrees $Q=q-2$. Add the same-level diagonal of every quadrilateral. All gaps on every positive level now carry edges, adding two to each degree there. In each construction glue regular hyperbolic $p$-gons of angle $2\pi/q$. This yields a simply connected surface of curvature $-1$ without cone points. It is complete since the closed star of the vertices of any face contains a uniform metric neighborhood of the face, by the identical finite local geometry. A Cauchy tail thus lies in a compact union of faces. Developing into $\HH$ gives the regular tiling. Edges change levels by at most one, and the parent paths show these levels are graph distances. Finally the edges between two levels appear in cyclic order, consecutively at each end. The edges incident to $I$ form one run, cutting at most two parent lists. This proves the interval assertions.}
+{若 $p=3$，用中心度数 $q$、其余度数 $Q=q-2$ 的四边形构造。在每个四边形内添加同层对角线，于是正层的每个间隙都连边，各点度数增加二。上述构造均可粘合内角 $2\pi/q$ 的正双曲 $p$ 边形，得到无锥点、曲率 $-1$ 的单连通曲面。任一面及与其共顶点的面之并，因有限局部几何相同，包含该面的一致宽邻域。Cauchy 列的尾部因此落在有限个紧面中，曲面完备。展开到 $\HH$ 即得正则镶嵌。每边至多改变一层，沿父边又确实能回到中心，故层号就是图距离。最后，两层间的边按循环顺序排列，每个端点所接的边都是连续的。以 $I$ 为端点的边构成连续段，至多切开两个父点的子点列，得到区间结论。}
+\end{proof}
+
+\paragraph{\bi{Counts and growth.}{计数与增长。}}
+\bi{For triangles count types before the diagonals are added, and use $(Q,l)=(q-2,2)$. Otherwise $Q=q$. Let $\epsilon=1$ for odd $p\ge5$ and zero otherwise, and $D=(1+\epsilon)l$. Take $A_n,B_n,C_n$ to be the counts, zero at nonpositive indices, $T_0=q$, $T_j=0$ for $j<0$. Counting parent edges and new gaps gives, for $n\ge1$,}
+{三角格在加对角线前计类型，取 $(Q,l)=(q-2,2)$。其余情形 $Q=q$。奇数 $p\ge5$ 时 $\epsilon=1$，其余取零，置 $D=(1+\epsilon)l$。三类点数记作 $A_n,B_n,C_n$，非正下标均为零，另置 $T_0=q$，$j<0$ 时 $T_j=0$。计父边及新间隙，对 $n\ge1$ 得}
+\begin{align}
+ A_n+2B_n+C_n&=(Q-1)A_{n-1}+(Q-2)(B_{n-1}+C_{n-1})+q\ind_{n=1},\notag\\
+ T_n&=(Q-2)A_n+(Q-3)(B_n+C_n),\qquad
+ B_n=T_{n-D},\quad C_n=2\epsilon T_{n-l}.\label{counts}
+\end{align}
+\bi{The determinant of this linear generating system is $(1-u)P(u)$, where}
+{该线性生成函数组的行列式为 $(1-u)P(u)$，其中}
+\begin{equation}\label{growth}
+ P(u)=1+u^D-(Q-2)\sum_{j=1}^{D-1}u^j+2\epsilon u^l .
+\end{equation}
+\bi{In the triangular case the last sign of $1-(q-4)u+u^2$ follows from the two recurrences on pp.~9--10 of \cite{PP}, correcting a minus sign in the printed quotient. The 2012 addendum concerns references. See also \cite[formulas (1)--(2), Theorem 1 and Corollary 3]{BC}.}
+{三角格的 $1-(q-4)u+u^2$ 末项正号由文献 \cite[第 9--10 页]{PP} 的两条递推得到，修正该处商式中的负号。2012 年的补遗涉及参考文献。另见文献 \cite[式 (1)、(2)，定理 1 和推论 3]{BC}。}
+
+\bi{Indeed $P(1)<0$. At $\theta=2\pi j/D$ for $1\le j<D$, the real function $e^{-\ii D\theta/2}P(e^{\ii\theta})$ equals $(-1)^jQ+2\epsilon$. The $D-2$ intervening roots, together with the positive reciprocal pair $t<1$ and $\lambda=1/t$, exhaust all roots and are simple. The sum for the spheres obtained from \eqref{counts} is}
+{事实上 $P(1)<0$。在 $\theta=2\pi j/D$，$1\le j<D$ 处，实函数 $e^{-\ii D\theta/2}P(e^{\ii\theta})$ 等于 $(-1)^jQ+2\epsilon$。相邻取值间的 $D-2$ 个根，加上互反正根 $t<1$ 和 $\lambda=1/t$，已给出全部根且均为单根。由式 \eqref{counts} 得球面生成函数}
+\[
+ \sum_{n\ge0}|S_n|u^n=
+ \frac{1+u^D+2\sum_{j=1}^{D-1}u^j+2\epsilon u^l+2\ind_{p=3}u}{P(u)} .
+\]
+\bi{Thus $|S_n|=c_*\lambda^n+O(1)$ for $c_*>0$ and $|X_n|\sim c_V\lambda^n$, $c_V=c_* /(1-t)\in\Q(\lambda)$. Both $t,\lambda$ are algebraic units. They are conjugate since the conjugates of $t$ have absolute product one and only $\lambda$ has modulus greater than one.}
+{故 $|S_n|=c_*\lambda^n+O(1)$，$c_*>0$，且 $|X_n|\sim c_V\lambda^n$，$c_V=c_* /(1-t)\in\Q(\lambda)$。两个根都是代数单位。由于 $t$ 的全体共轭之积的绝对值为一，且仅 $\lambda$ 模长大于一，它们互为共轭。}

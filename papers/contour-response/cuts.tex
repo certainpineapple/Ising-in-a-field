@@ -1,0 +1,70 @@
+\section{\bi{A common range of contours}{共同的畴壁范围}}\label{sec:cuts}
+\subsection{\bi{Colouring one frame}{单框着色}}
+\begin{lemma}\label{lem:colours}
+\bi{Colour the vertices of a frame or a branch tile red and white. Suppose $d>0$ internal edges change colour. The smaller class contains at most}
+{将外框或支路方块各点涂红、白两色。若有 $d>0$ 条内部异色边，则较小色类的点数至多为}
+\[\begin{aligned}
+ H_0(d)&=\exp(C_0\log^s(d+1))\quad\text{\bi{in ordinary frames and tiles}{在普通框和支路方块中}},
+ \\ H(d)&=\exp(C_0' d/\log(d+1))\quad\text{\bi{in all cases}{在所有情形中}}.
+\end{aligned}
+\]
+\bi{If there are at least $j=1+\lfloor\log_2 d\rfloor$ effective levels, there is a common colour with the following property. Every connected component of the other colour meets at most two rows and two columns of level-$j$ subframes, using effective levels.}
+{若有效层数至少为 $j=1+\lfloor\log_2 d\rfloor$，则存在公共颜色，使另一颜色的每个连通分量按有效层计至多碰到两行、两列 $j$ 级子框。}
+\end{lemma}
+\begin{proof}
+\bi{In each level-$j$ subframe there are $2^j>d$ complete lines of either orientation, obtained by endpoint digits. Some line of each orientation is uncut, so every uncut line has their common colour. Across a retained seam between two such subframes there are $2^j$ matching complete lines, even in a tile where the higher digits are fixed by the seam. One is uncut through the pair, so the common colour agrees throughout.}
+{每个 $j$ 级子框中按端点数字选取的横、竖完整线各有 $2^j>d$ 条。每个方向至少有一条未切断，故全部未切断的线同色。两个相邻子框间只要保留了接缝，就有 $2^j$ 条相配的完整线，支路方块中接缝固定了高位数字也如此。至少有一条贯穿两框未被切断，故公共色处处一致。}
+
+\bi{A component crossing three columns must traverse the middle column internally, between its last departure from the first and its first arrival at the third. The subframes visited in that column form a vertical string with retained seams. Among the $2^j$ vertical lines through this string one is uncut, separating the two sides in the plane. Thus the other colour cannot so cross. Interchange the axes. There are at most $d$ exceptional components since each has an incident change. If $l_j$ denotes the side at level $j$, the exceptional count is at most $4d l_j^2$. When there are too few levels use the full side for $l_j$ and bound the whole volume.}
+{若某个分量跨过三列，它在首次进入第三列前最后一次离开第一列之后必在中列内部横过。经过的子框组成由保留接缝连接的竖串。在贯穿整串的 $2^j$ 条竖线中有一条未被切断，在平面中隔开两侧，故另一色无法通过。交换两轴同理。每个例外分量都邻接异色边，故至多有 $d$ 个。若第 $j$ 级边长为 $l_j$，例外点数至多为 $4d l_j^2$。级数不足时以全框边长代替 $l_j$，直接控制总体积。}
+
+\bi{Ordinary levels give $\log l_j=O(j^s)$. For merged levels and $j>p$ the ordinary index is at most $p+n_{j-p}$, even after returning to single levels since $n_{i+1}\ge n_i+1$. Hence}
+{普通层给出 $\log l_j=O(j^s)$。含合并层且 $j>p$ 时，对应的普通层号至多为 $p+n_{j-p}$，因为 $n_{i+1}\ge n_i+1$，恢复单层后仍然成立。故}
+\[
+ \log l_j\le C\big(j^s+2^{j-p}/(j-p)\big)\le C'2^j/j .
+\]
+\bi{This proves the bounds, also for the entire exceptional colour when the common colour is defined. Set $H_0(0)=H(0)=0$.}
+{这就证明了所述界。在有公共色时，这些界控制另一色的总点数。置 $H_0(0)=H(0)=0$。}
+\end{proof}
+
+\subsection{\bi{Largest volume and exact volumes}{最大体积与指定体积}}
+\bi{Take $D_0$ large enough that $L_{m_k}>10^4 k^3 H(k)$ for all $k\ge2$. This is possible by the lower bound $\log L_m\ge a m^s$. Colour a finite set red with total budget $k$. In any segment of group $j\ge k$ the three main frames have the same majority, since otherwise a full seam would cost at least $L_{m_j}-2H(k)$. In each branch tile, $W_j\ge2j$ complete lines run in each direction. Their uncut members have the common colour of Lemma~\ref{lem:colours}, with the monochromatic case immediate. Across each turn and seam some uncut line propagates the common colour. At the entrance the $W_j$ lines continue vertically through the lower left $C_{q_j}$ of the buffer. One line is uncut and meets uncut lines of the buffer subframes, so the branch agrees with the main frames. At most $k$ constituent frames or tiles have internal changes. The segment thus has at most $kH(k)$ exceptions.}
+{取 $D_0$ 使对每个 $k\ge2$ 均有 $L_{m_k}>10^4 k^3 H(k)$，这是因为 $\log L_m\ge a m^s$。把总预算为 $k$ 的有限集涂红。在组号 $j\ge k$ 的任一段中，三个主框的多数色相同，否则一道完整接缝至少耗费 $L_{m_j}-2H(k)$。每个支路方块沿两个方向各有 $W_j\ge2j$ 条完整线，未被切断的线均有引理 \ref{lem:colours} 的公共色，单色时直接成立。经过接缝和转角都有未被切断的线传递公共色。在入口处，$W_j$ 条竖线延入缓冲框左下角的 $C_{q_j}$。至少一条未被切断，与缓冲框内子框的未切断线相交，故支路与主框同色。内部混色的框或方块至多 $k$ 个，故全段例外点数至多为 $kH(k)$。}
+
+\bi{If the final red-majority segment belongs to group $j\ge k$, the next seam costs at least $j-z$, where $z$ counts seam endpoints departing from their respective majorities. Each such endpoint has two edge-disjoint paths in its buffer of length $\lceil kH(k)\rceil+1$ along the outer sides, going up and down except at height zero where the second goes inward along the bottom. The spacing makes all paths edge-disjoint. Each must pay at least one change, giving total cost at least $j+z$. Thus $j=k$, $z=0$ and no other change is possible. The red set is a prefix, largest only at the end of group $k$. If every segment from group $k$ onwards has white majority, at most $k$ such segments can contain any red sites. Then $|A|\le N_{k-1}+k^2 H(k)<N_k$. This proves unique maximality. No edge is a bridge, including the single exit which lies on a cycle. Applying the result also to budget $k-1$ for $k>2$ proves the first equality in \eqref{eq:minimum}.}
+{若最后一个红色多数段位于第 $j\ge k$ 组，下一道缝至少花费 $j-z$，其中 $z$ 为偏离各自多数色的接缝端点数。每个偏差端点在缓冲框外边上有两条长度 $\lceil kH(k)\rceil+1$ 的边不交路径，分别向上、向下，若高度为零则第二条沿底边向内。端点间距保证全部路径边不交。每条至少花费一条割边，总代价至少为 $j+z$，故 $j=k$、$z=0$，再无其他异色边。红色为一个前缀，只有切在第 $k$ 组末尾才最大。若从第 $k$ 组开始全部白色占优，后面的段中至多 $k$ 个含红点。此时 $|A|\le N_{k-1}+k^2 H(k)<N_k$。唯一最大性得证。没有一条边是桥，单键出口也位于圈中。对 $k>2$ 再用预算 $k-1$ 的结论，即得式 \eqref{eq:minimum} 的第一个等号。}
+
+\bi{To realize each volume, order a tile from lower left to upper right so every prefix is connected to the first corner and every suffix to the last. Visit the lower left subframe, then follow the lower and right sides up to but excluding the upper right subframe, then follow the left and top sides, finally taking the upper right subframe. Recurse within each in the same orientation. Corner bonds to a preceding neighbour on the left or below, and to a succeeding one on the right or above, prove the claim. At each level at most four seams meet the cut. The internal boundary in one tile is bounded by}
+{为实现每个体积，在方块内从左下角到右上角排序，使每个前缀连到起角，每个后缀连到末角。先取左下子框，沿底边、右边走到右上子框以前，再沿左边、顶边走完另一侧，最后取右上子框。各子框同向递归。与先取的左邻或下邻以及后取的右邻或上邻相连的角点键保证所需连通性。每级至多四道接缝碰到割。单块内部边界至多为}
+\[
+ 4\sum_{i\le\tau}L_{i-1}+4\sum_{\tau<i\le q}2^{i-1}<6W .
+\]
+\bi{Reflect this order as needed along the branch. Starting at the upper left corner and crossing each tile diagonally, odd $t,b$ give the lower right and upper right corners at the two turns, then the upper right at the end. Allowing two further interfaces gives a branch cost at most $8W$.}
+{沿支路按需反射上述顺序。从左上角起步，每块走到对角，因 $t,b$ 为奇数，两次拐弯分别走到右下角和右上角，终点也是右上角。再计两道接缝，支路代价至多为 $8W$。}
+
+\bi{Colour whole earlier segments red, later ones white. If the remaining required volume in the current segment is $1\le v'\le S_k+1$, take just the lower left main corner and $v'-1$ branch sites. For $3V_m-1\le v'<3V_m+S_k$, take all main sites except the lower right corner and the first $v'-3V_m+1$ branch sites. Take the entire segment for equality at the endpoint. Since $S_k\ge3V_m$ these cases cover all volumes. The two corners have height-zero joins where applicable. Each buffer stays connected on deleting a corner by the outer cycle of its finest subframe and the remaining seams. Thus both colours are connected and the root is included. The cost is at most $8W+W+1+2+2k\le64k$.}
+{目标段之前的各段全红，之后全白。若目标段中还需 $1\le v'\le S_k+1$ 个点，取主框左下角和支路前 $v'-1$ 点。若 $3V_m-1\le v'<3V_m+S_k$，取除右下角外的全部主框点和支路前 $v'-3V_m+1$ 点。达到右端点时取全段。因 $S_k\ge3V_m$，以上覆盖全部体积。两角在有相邻段时都接高度零的键。由最细子框的外圈和余下接缝，缓冲框去掉一角仍连通。故两色各自连通且含根。代价至多为 $8W+W+1+2+2k\le64k$。}
+
+\subsection{\bi{Where a change can first be detected}{第一次能看到改动的位置}}
+\bi{Index individual segments consecutively. Suppose the desired volume falls in segment $i$, so it exceeds the size of the preceding prefix and is at most the size through $i$. If the middle frame of segment $j$ is mixed, then $|j-i|\le d+2$. Indeed red must reach at least $i$ from the root, and white connects to infinity. When $j<i$ the intervening segments contain both colours. When $j>i+1$ at least one white site occurs through $i+1$, while red reaches $j$. Every intervening mixed segment costs at least one internal edge.}
+{给所有段连续编号。若所求体积落在第 $i$ 段，即超过该段前的前缀体积且不超过该段末的体积，若第 $j$ 段中框混色，则 $|j-i|\le d+2$。事实上红色从根出发至少到达 $i$，白色连至无穷远。当 $j<i$ 时，中间各段均有两色。当 $j>i+1$ 时，截至 $i+1$ 处已有至少一个白点，且红色到达 $j$。每个混色段至少花一条内部割边。}
+
+\bi{For $i$ in group $k$ and $d\le w_k+1$, a changeable mixed frame can therefore only occur in its own group. The central segments of adjacent groups are at least $(h_{m_{k\pm1}}-1)/2$ segments beyond the corresponding endpoints, much farther than $w_k+3$ by \eqref{eq:width}. Choose $D_0$ also so $h_{m_k}/2>64(k+1)+10$ for all $k$. Thus the same exclusion applies to initial groups.}
+{当 $i$ 位于第 $k$ 组且 $d\le w_k+1$ 时，能改动而又混色的中框只能在本组。相邻组的中央段离本组相应端点至少有 $(h_{m_{k\pm1}}-1)/2$ 段，由式 \eqref{eq:width} 远大于 $w_k+3$。再取 $D_0$ 使各 $k$ 均有 $h_{m_k}/2>64(k+1)+10$，则对最初各组也能排除。}
+
+\bi{In the two buffers of the central segment, the level $j'=1+\lfloor\log_2 d\rfloor$ is at most $m-2$ for large $k$. By Lemma~\ref{lem:colours} the horizontal span of each connected component of the exceptional colour is at most $2L_{m-2}$. If the middle frame is mixed, each colour needs a path from it through a buffer to the exterior or to a branch contact. After the last visit to the middle and before the first such exit the horizontal extent in that buffer is at least $L_m-L_q-1$. Hence the two buffers have opposite common colours. This argument uses the span of one connected component. A bound on the total number of exceptional vertices would be weaker here.}
+{在中央段两侧缓冲框内，大 $k$ 时 $j'=1+\lfloor\log_2 d\rfloor$ 至多为 $m-2$。由引理 \ref{lem:colours}，例外颜色的单个连通分量水平跨度至多为 $2L_{m-2}$。若中框混色，每种颜色都需要从中框经缓冲框通到段外或支路接点的路径。在最后离开中框到首次这样走出之间，路径在该缓冲框的水平跨度至少为 $L_m-L_q-1$。故两个缓冲框的公共色相反。此处只控制单个连通分量的跨度，单用例外点总数的界会较弱。}
+
+\bi{Extend the $w_k$ complete horizontal lines through both buffers. Each meets both common colours by the span bound, so costs an edge. Another edge is required along the two exterior vertical sides joined via the branch, which meet the common colours by the vertical span bound. An intact middle frame would give $2^m+1$ instead. A monochromatic middle frame can be changed freely without altering connectivity or the cut. This proves \eqref{eq:same}, equality of $D(n)$, and independence of all other groups at $d_k=w_k+1$.}
+{把 $w_k$ 条完整横线贯穿两缓冲框。由跨度界，每条都遇到两侧公共色，故各花一条边。由竖向跨度界，两边最外竖列均遇到各自公共色，经支路连接后另需一条割边。原封未动的中框则至少需 $2^m+1$ 条。单色中框可任意改动而不改变连通性或割。由此得到式 \eqref{eq:same}、$D(n)$ 的共同性，以及在 $d_k=w_k+1$ 时与其余组的无关性。}
+
+\bi{To prove the lower count in \eqref{eq:count}, use a modified frame. In $C_p$, colour through the column whose digits all equal one red and the rest white. Exactly $2^p$ bonds cross the division, one in each full row. Both sides are connected because every point reaches the lower left by coordinate-nonincreasing steps and the upper right by coordinate-nondecreasing steps. This follows by induction along the outer ring of subframes. At each merged level $i$ of ratio $B_i$, choose one intermediate subframe on each of the top and bottom rows, avoiding the single attachment column. In each chosen subframe use an independent preceding division. The rest of each row is red to the left and white to the right. Give the interior the colour of its attachment. Both sides are connected, with full red and white vertical sides. Since the mixed subframe in each row is identifiable, the numbers of divisions $T_i$ obey}
+{为证式 \eqref{eq:count} 的计数下界，取改动中框。在 $C_p$ 内，从左侧直到各位数字全为一的列涂红，其余涂白。分界处恰有 $2^p$ 条键，每条完整行一条。各点沿坐标不增的步子可达左下角，沿坐标不减的步子可达右上角，故两侧各自连通。这可沿子框的外圈归纳。在倍率 $B_i$ 的合并层 $i$ 上，于顶排、底排各选一个中间子框，避开唯一连接内区的列。两个子框内各自独立取上一步的切法。排中其余部分左红右白，内区同接点所在子框颜色。两色各自连通，左右侧边分别全红、全白。因每排可识别混色子框，切法数 $T_i$ 满足}
+\[
+ T_0=1,\qquad T_i\ge((B_i-3)T_{i-1})^2,\qquad
+ \frac{\log T_r}{2^{p+r}}
+     \ge 2^{-p}\sum_{i<r}2^{1-i}\log(B_i-3)
+     \ge c\sqrt{\log\log k}.
+\]
+\bi{Indeed for large complete $i$, $\log B_i\gtrsim n_i^s-n_{i-1}^s\gtrsim 2^i/i$ by monotonicity of the radices and $n_i^s\sim2^i/i$, while $2^p\asymp\sqrt{\log r}$. The last $m-u$ levels each at least square the count and double the width, as do the preceding levels for the width. Thus the logarithm per cut edge retains this lower bound. Take all preceding segments, the left buffer and the branch red, and the right buffer and all later segments white. Just the exit bond is added to the cut. Among at most $N_k$ possible volumes let $n_k^*$ be the smallest with maximal multiplicity. Since $\log N_k=o(w_k)$ this gives the required lower bound at that single volume.}
+{事实上，对充分大的完整组 $i$，由倍率单调不减及 $n_i^s\sim2^i/i$，有 $\log B_i\gtrsim n_i^s-n_{i-1}^s\gtrsim 2^i/i$，而 $2^p\asymp\sqrt{\log r}$。最后 $m-u$ 级每级至少将计数平方，割宽与此前各级一样翻倍。因此每条割边平均的对数计数保留此下界。令之前各段、左缓冲框和支路全红，右缓冲框及之后各段全白。只多切出口一键。在至多 $N_k$ 个可能体积中，取出现最多者中最小的作为 $n_k^*$。因 $\log N_k=o(w_k)$，遂得单个体积上的计数下界。}

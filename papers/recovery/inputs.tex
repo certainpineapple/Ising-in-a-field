@@ -1,0 +1,57 @@
+\section{\bi{Deriving the inputs from zero field}{从零场推出所需输入}}\label{sec:in}
+\bi{We give a route to the two distributional limits that does not require a magnetic mass-gap theorem. Its ingredients are a zero-field scaling limit, a wired one-arm estimate and the field inequalities. This also specifies which conclusions survive if one withholds the stronger magnetic estimates in three dimensions.}
+{两个分布极限有一条不需要磁场质量隙定理的证明路线。所需的是零场标度极限、接线单臂上界和外场不等式。这样也能看清，暂不采用三维较强的有场估计时仍有哪些结论。}
+
+\begin{proposition}\label{pr:soft}
+\bi{Use the notation of Section~\ref{sec:law}. In the unique zero-field state assume convergence in law and second moments, jointly on smooth compactly supported tests, of}
+{沿用第~\ref{sec:law} 节的记号。在唯一零场态下，假定对光滑紧支撑测试函数，以下随机变量联合依分布收敛，且二阶矩也收敛，}
+\[
+ X_R(f)=s_R^{-1}\sum_z f(z/R)\sigma_z\quad\Longrightarrow\quad \Phi(f).
+\]
+\bi{Suppose $\Phi$ is rotation invariant with covariance kernel $c_0|z-w|^{-2\Delta}$, $c_0>0$. In a cube of radius $L$ with plus boundary let $m_L^+(0)$ be the magnetization at its centre at zero field. Assume}
+{设 $\Phi$ 旋转不变，协方差核为 $c_0|z-w|^{-2\Delta}$，$c_0>0$。令 $m_L^+(0)$ 为半径 $L$ 的立方盒中正边界下的零场中心磁化，假定}
+\begin{equation}\label{eq:arm}
+ m_L^+(0)\le C/b_L .
+\end{equation}
+\bi{Then \eqref{eq:scal} and the magnetization limit in \eqref{eq:mag} hold. The order law, analytic density and quantile assertions of Theorem~\ref{th:law} hold, and the spatial limit of Theorem~\ref{th:space} holds with quantiles and positive moments of orders less than $\Delta$. We reserve positivity of the exponential rate, \eqref{eq:sm} and the higher moment claims for the stronger inputs.}
+{则 \eqref{eq:scal} 和 \eqref{eq:mag} 中的磁化极限成立。定理~\ref{th:law} 的阶数分布、解析密度与分位数结论成立。定理~\ref{th:space} 的空间极限、分位数及小于 $\Delta$ 的正阶矩收敛也成立。指数速率的严格正性、\eqref{eq:sm} 和更高阶矩的断言留给较强输入。}
+\end{proposition}
+
+\begin{proof}
+\bi{\emph{Cutting off the field.} Take $h=1/s_R$. For a nonnegative test equal to one on a large fixed cube the second moment bounds and translation invariance imply $\sum_{|y|\le CR}G(y)=O_C(s_R^2/R^d)$, by counting pairs. The expected spin at any site under the uniform field is bounded by the plus-boundary value in a box of radius $\lfloor R\rfloor$. Integrating the field derivative there and using GHS \cite{GHS} to remove both pins and fields in the covariance gives}
+{\emph{截去远处外场。} 取 $h=1/s_R$。用在固定大立方体上等于一的非负测试函数，计数点对，由二阶矩界和平移不变性得 $\sum_{|y|\le CR}G(y)=O_C(s_R^2/R^d)$。均匀场下任一点的平均自旋不超过半径 $\lfloor R\rfloor$ 盒中的正边界值。在盒内对场导数积分，由 GHS \cite{GHS} 在协方差中去掉固定自旋和外场，得到}
+\[
+ M(h)\le C/b_R+h\sum_{|y|\le C R}G(y)\le C'/b_R .
+\]
+\bi{Use a smooth radial cutoff $0\le\phi\le1$ of compact support equal to one on $|z|\le A$. At field $h\phi(\cdot/R)$ the limit is the tilt by $e^{\Phi(\phi)}$ after normalization. To justify moment convergence, for every fixed nonnegative test the log moment generating function has second derivative bounded by its zero-field variance by GHS and spin symmetry. This gives uniform exponential moments under zero field. Under the two fields in the comparison, absolute moments of all orders stay bounded by stochastic domination between the states at $\pm h$ on nonnegative tests. For these extreme states use the same second derivative bound for positive tilts, the bound on $b_R M(h)$ and spin reversal. Signed tests are differences of nonnegative tests.}
+{取光滑径向紧支撑截断函数 $0\le\phi\le1$，在 $|z|\le A$ 上等于一。场为 $h\phi(\cdot/R)$ 时，极限是以 $e^{\Phi(\phi)}$ 加权后归一化的分布。为说明矩收敛，注意对任意固定非负测试函数，由 GHS 和自旋反转，对数矩母函数的二阶导数不超过零场方差，故零场下指数矩一致有界。在所比较的两种场下，对非负测试函数用均匀场 $\pm h$ 夹住分布，得到各阶绝对矩一致有界。对这两个端点态用正向加权时的同一二阶导数界、$b_R M(h)$ 的界和自旋反转。一般实测试函数可分解为两个非负测试函数之差。}
+
+\bi{For $|y|\le AR/2$ the uniform and cutoff spin means differ by at most $C/b_{AR}$, uniformly in $A\ge2$ and large $R$. Indeed replace the exterior by plus pins on the boundary of an inscribed cube of radius comparable to $AR$. By GHS the increase from imposing those pins is at most the increase at zero field, bounded by \eqref{eq:arm}. In a monotone coupling the mean absolute difference for a fixed smear inside this region is therefore at most $C_f b_R/b_{AR}$. Its limsup tends to zero with $A^{-1}$. This proves convergence of uniform-field smears and their moments, with a rotation-invariant limit. This cutoff argument for means and covariances may be compared with \cite[Thm.~1.4]{CGN2} and the stronger comparison in \cite[\S5.2]{Goel}.}
+{当 $|y|\le AR/2$ 时，均匀场与截断场下的平均自旋之差至多为 $C/b_{AR}$，对 $A\ge2$ 和充分大的 $R$ 一致成立。事实上，在内接的半径与 $AR$ 同阶的立方盒边界固定正自旋。由 GHS，施加这些固定自旋引起的增量不超过零场时的增量，故可用 \eqref{eq:arm}。在单调耦合下，支撑在这一区域内的固定测试函数对应的加权和之差的绝对值期望至多为 $C_f b_R/b_{AR}$。其上极限随 $A\to\infty$ 趋零。于是均匀场下的加权和及其矩均收敛，极限旋转不变。对均值和协方差的这一截断论证可与 \cite[定理 1.4]{CGN2} 及 \cite[第 5.2 节]{Goel} 中更强的比较对照。}
+
+\bi{Testing the mean gives a limit $B$ for $b_R M(h)$. It is positive. A fixed nonzero smooth test $0\le f\le1$ has a nonconstant symmetric limit at zero field. Its mean after tilting by $e^{\Phi(f)}$ is positive and monotonicity gives $B\int f$ at least that large.}
+{对均值取测试函数可得 $b_R M(h)$ 的极限 $B$，且 $B>0$。事实上，固定非零光滑函数 $0\le f\le1$，零场极限变量非恒定且对称。以 $e^{\Phi(f)}$ 加权后的均值为正，由单调性 $B\int f$ 至少有这么大。}
+
+\bi{\emph{From smears to sites.} We spell out the two-point version of the transfer argument, cf.\ \cite[(1.17)]{DP} and \cite[Prop.~8.1]{Goel}. By reflection comparison and the ball sum above, $G(ne_1)=O(b_n^{-2})$. Write $y=(n,w)$ with $n=\norm{y}_\infty$ after a signed permutation. In the cylinder proof of Theorem~\ref{th:law} a transverse shift is unitary and commutes with the normalized transfer matrix. Bounding each eigenspace contribution by Cauchy--Schwarz gives, at zero or uniform positive field, for $n\ge2$,}
+{\emph{从加权和到格点。} 写出转移矩阵论证的两点版本，参见 \cite[式 (1.17)]{DP} 及 \cite[命题 8.1]{Goel}。由反射比较和上述球内和，$G(ne_1)=O(b_n^{-2})$。经带符号置换写 $y=(n,w)$，$n=\norm{y}_\infty$。在定理~\ref{th:law} 所用的柱上，横向平移为酉算子，且与归一化转移矩阵对易。各特征子空间用 Cauchy--Schwarz，得到在零场或均匀正场、$n\ge2$ 时，}
+\[
+ |U_{(n+1,w)}-U_{(n,w)}|
+ \le u_h(n)-u_h(n+1)\le (C/n)G(\lfloor n/2\rfloor e_1).
+\]
+\bi{Here $(1-\lambda)\lambda^n\le C\lambda^{\lfloor n/2\rfloor}/n$ and GHS removes the field. For a transverse unit step, diagonal reflections bound the new value between $U_{(n+1,w)}$ and $U_{(n-1,w)}$. For a positive step in coordinate $j$, use the planes $x_1-x_j=n-y_j$ and $x_1+x_j=n+y_j$. Coordinate ties are allowed. Thus after multiplication by $b_R^2$ all nearest-neighbour differences on compact annuli are $O(1/R)$. The locally uniform subsequential limits are uniquely determined by the covariances of pairs of disjoint smears. This proves \eqref{eq:scal}.}
+{这里用到 $(1-\lambda)\lambda^n\le C\lambda^{\lfloor n/2\rfloor}/n$，并由 GHS 去掉外场。若横向移动一步，对角反射将新值夹在 $U_{(n+1,w)}$ 与 $U_{(n-1,w)}$ 之间。沿第 $j$ 个坐标正向移动时，取平面 $x_1-x_j=n-y_j$ 和 $x_1+x_j=n+y_j$。最大坐标允许并列。于是乘 $b_R^2$ 后，紧圆环上的近邻差均为 $O(1/R)$。局部一致的各子列极限由支撑分离的两测试函数的协方差唯一确定。这就证明了 \eqref{eq:scal}。}
+
+\bi{\emph{Tails.} At $h=1/s_R$, switch off the field outside $|y|\le AR$. The loss of magnetization at the origin is at most $C/b_{AR}$ by the same pin comparison. GHS gives a lower bound on that loss by first switching off only a finite subset and then exhausting the exterior. Hence}
+{\emph{尾部。} 在 $h=1/s_R$ 时关掉 $|y|\le AR$ 以外的场。由同一固定边界比较，原点磁化的损失至多为 $C/b_{AR}$。先仅关掉一个有限子集的场，再穷尽外部，由 GHS 得到损失的下界。于是}
+\[
+ h\sum_{|y|>AR}U_y(h)\le C/b_{AR},\qquad
+ \frac{b_R^2}{R^d}\sum_{|y|>AR} S_N(y)
+ \le C'\frac{b_R}{b_{AR}}\le C_\epsilon A^{-\Delta+\epsilon}
+ \quad(s_R=\sqrt N).
+\]
+\bi{This replaces \eqref{eq:tail} in the proof of Theorem~\ref{th:space}, with the stated moment restriction by dyadic summation.}
+{在定理~\ref{th:space} 的证明中，这可代替 \eqref{eq:tail}。按二进尺度求和即得所列阶数的矩收敛。}
+
+\bi{To finish the order-law argument without exponential decay, the small-$u$ bound $C(u)\ge c_0u^{-2\Delta}-B^2$ gives nonvanishing. The axial spectral representation still applies, so $C$ is positive everywhere. By Lemma~\ref{le:env} or $V_{\lfloor Ru\rfloor}u_h(\lfloor Ru\rfloor)\le M(h)/h$, $C(u)\le C'u^{-d}$. Thus $L(w)=O(|w|^{-q})$ at infinity on the sectors used above. For inversion use $L(w)/(1+w)^2$, the transform after adding an independent variable of density $v e^{-v}\ind_{v>0}$. This is integrable on the imaginary axis and the same contour rotation proves analyticity of the convolved density on the positive axis. Applying $(1+\partial_v)^2$ in distributions recovers the original law there, hence an analytic density. Since $L(+\infty)=0$, no atom remains at zero. This completes both distributional arguments.}
+{最后，在没有指数衰减的前提下，$C(u)\ge c_0u^{-2\Delta}-B^2$ 保证其在小 $u$ 处非零。轴向谱表示仍成立，所以 $C$ 处处为正。由 $V_{\lfloor Ru\rfloor}u_h(\lfloor Ru\rfloor)\le M(h)/h$ 得 $C(u)\le C'u^{-d}$。故在上述扇区无穷远处，$L(w)=O(|w|^{-q})$。反演时用 $L(w)/(1+w)^2$，这等于加上一个独立的密度为 $v e^{-v}\ind_{v>0}$ 的变量后的变换。它在虚轴上可积，旋转围道同样证明卷积密度在正半轴解析。在分布意义下作用 $(1+\partial_v)^2$，便在该处恢复原分布，得到解析密度。因 $L(+\infty)=0$，零点无原子。两个分布结论均得证。}
+\end{proof}

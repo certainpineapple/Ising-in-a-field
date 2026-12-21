@@ -1,0 +1,120 @@
+\section{\bi{Fixed algebraic bond weights}{固定代数键权}}\label{heightsec}
+\bi{The pole proof depends on a formal variable. This section uses another property, the fixed denominator in Theorem~\ref{law}. We first record a bound that needs no arithmetic assumption.}
+{极点证明依赖形式变量。本节改用定理 \ref{law} 中的统一分母。先给出一个不需要算术假设的界。}
+
+\begin{lemma}\label{gram}
+\bi{On any infinite connected graph of degree at most $q$ with common $s\in(0,1)$, or after any average over such rooted graphs, put $\eta=s^{q-2}(1-s^2)/4$. For all $n,m\ge0$ and real monic $P$ of degree $m$, the moment law of \eqref{transform} satisfies}
+{在任一度数至多 $q$、键权同为 $s\in(0,1)$ 的无限连通图上，或对这类带根图作任意平均，令 $\eta=s^{q-2}(1-s^2)/4$。对所有 $n,m\ge0$ 和首一实多项式 $P$，$\deg P=m$，式 \eqref{transform} 的矩测度满足}
+\[
+ \int u^n(1-u)P(u)^2\dd\nu\ge s^q\eta^{n+2m}.
+\]
+\bi{In particular, putting $H_m^{(n)}=(a_{n+i+j})_{i,j=0}^m$,}
+{特别地，置 $H_m^{(n)}=(a_{n+i+j})_{i,j=0}^m$，则}
+\begin{equation}\label{hankel}
+ \det H_m^{(n)}\ \ge\ \det(H_m^{(n)}-H_m^{(n+1)})
+ \ \ge\ s^{q(m+1)}\eta^{(m+1)(n+m)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Write $r=n+2m$, $k=r+1$. Reverse the signs of the activities on the sphere at distance $r$ from the root. By connected support, moments below $k$ are unchanged. At order $k$ only square-free monomials on shortest paths from the root to this sphere can change. Such a path is induced and has a single terminal vertex on the sphere, also for $r=0$. Its logarithm coefficient before sign reversal is}
+{令 $r=n+2m$，$k=r+1$。将距根 $r$ 的球面上的活度变号。由支撑连通性，低于 $k$ 阶的矩不变。恰在 $k$ 阶，只有沿根到该球面的最短路且每个变量只出现一次的单项式会变化。最短路是诱导路径，球面上只有一个端点，$r=0$ 亦然。变号前其对数系数为}
+\[
+ W(\gamma)=s^{\sum_{v\in\gamma}\deg v}(s^{-2}-1)^r .
+\]
+\bi{Indeed factor out the vertex weights $s^{\deg v}$ and expand the remaining factor $1+(s^{-2}-1)$ on each internal edge. Retaining connected edge sets in the logarithm leaves precisely the full path. More explicitly, an edge selection with $a$ components contributes with the factor $\sum_{j=1}^a(-1)^{j-1}(j-1)!\left\{\begin{smallmatrix}a\\j\end{smallmatrix}\right\}=\ind_{a=1}$ by partitioning its components into blocks, or by $\log(e^u)=u$.}
+{事实上提出各点权重 $s^{\deg v}$ 后，将每条内边的剩余因子展开为 $1+(s^{-2}-1)$。对数中只保留连通边集，故恰剩整条路。具体地，若所选边在该支撑上有 $a$ 个分量，将分量分块所得因子为 $\sum_{j=1}^a(-1)^{j-1}(j-1)!\left\{\begin{smallmatrix}a\\j\end{smallmatrix}\right\}=\ind_{a=1}$，这也由 $\log(e^u)=u$ 得出。}
+
+\bi{Equation \eqref{transform} now increases the $k$th moment by $4^{-r}\sum_\gamma W(\gamma)\ge s^q\eta^r$. There is at least one path. The new law still has nonnegative integral against $u^n(1-u)P^2$, whose leading coefficient is $-1$. This proves the first bound, also after averaging. Orthogonalizing monomials for the two positive weights $u^n$ and $u^n(1-u)$ gives the determinant bounds by multiplication of the minimal monic squared norms.}
+{由式 \eqref{transform}，第 $k$ 个矩增加了 $4^{-r}\sum_\gamma W(\gamma)\ge s^q\eta^r$，因为至少有一条路径。新测度对 $u^n(1-u)P^2$ 的积分仍非负，而其首项系数是 $-1$，即得第一式，平均后仍然成立。对 $u^n$ 和 $u^n(1-u)$ 两种非负权下的单项式分别作正交化，将各阶首一多项式平方范数的最小值相乘即得行列式界。}
+\end{proof}
+
+\bi{This excludes constant-coefficient linear recurrences at every weight. It allows variable coefficients, as the chain example $a_n=\beta_n(1-s^2)^n$ illustrates.}
+{这排除了任一键权下的常系数线性递推，仍允许变系数递推。一维链 $a_n=\beta_n(1-s^2)^n$ 就是例子。}
+
+\begin{lemma}\label{bounds}
+\bi{For algebraic $s$ and the graph-ball moments, set $k_0=F(s)$. The $a_n$ are integral outside a fixed finite set $S$ of places of $k_0$, including all infinite places in $S$. For the absolute logarithmic height $\htn$,}
+{对代数 $s$ 和图球平均矩，取 $k_0=F(s)$。存在 $k_0$ 中包含全部无穷处的固定有限处集 $S$，使 $a_n$ 在 $S$ 外整。对绝对对数高度 $\htn$，有}
+\begin{equation}\label{h}
+ \htn(a_n)=O(n+1),\qquad \limsup_n\htn(a_n)/n>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Here $\htn(x)$ sums $\log^+|x|_v$ with local degree weights divided by the field degree, using the standard extensions of the usual absolute values. Integrality follows from \eqref{transform}, Theorem~\ref{law} and the integral occupation polynomials, excluding the primes above 2, denominators of $s$ and the fixed clearing integer. We give the size estimate at each remaining exceptional place.}
+{高度 $\htn(x)$ 将 $\log^+|x|_v$ 按局部次数加权求和后除以数域次数，各处使用通常绝对值的标准延拓。由式 \eqref{transform}、定理 \ref{law} 及占据多项式的整系数可知，只需排除二、$s$ 的分母及固定清分母整数上方的素位。再估计各例外处的大小。}
+
+\bi{On an individual graph let $F_A$ be the probability that all sites in $A$ are negative. For $i\in A$, let $A'=A\setminus\{i\}$, $U=N(i)\setminus A'$, $b_i=|N(i)\cap A'|$. Comparing configurations with site $i$ switched gives the lattice gas Kirkwood--Salsburg identity, in the form of \cite[Section 5]{LR},}
+{对单个图，以 $F_A$ 表示点集 $A$ 上自旋全负的概率。取 $i\in A$，令 $A'=A\setminus\{i\}$，$U=N(i)\setminus A'$，$b_i=|N(i)\cap A'|$。比较翻转 $i$ 前后的构型，得到格气 Kirkwood--Salsburg 恒等式，其形式见文献 \cite[第 5 节]{LR}，}
+\[
+ F_A=z s^{\deg i-2b_i}
+ \sum_{B\subseteq U}(s^{-2}-1)^{|B|}
+ \left(F_{A'\cup B}-F_{A\cup B}\right).
+\]
+\bi{Indeed each other negative neighbor multiplies the flip weight by $s^{-2}$ and the difference restricts $i$ to be positive before the flip. With $F_\varnothing=1$, each descent in order has bounded branching and a fixed finite set of multipliers. Thus $D_{n,o}=[z^n]F_{\{o\}}$ and $a_{n,o}$ grow at most exponentially at each exceptional place, uniformly over the graphs. The average at infinite places requires a count of summands. By \eqref{filter} it is a fixed linear combination of rescaled finite counts at radii $2n+O(1)$ applied to the local observable $a_{n,o}$. All those volumes and all powers of the conjugate scaling factors are at most exponential. This proves the height upper bound.}
+{因为每多一个负邻点，翻转权重多乘 $s^{-2}$，差值则将翻转前的 $i$ 限为正。取 $F_\varnothing=1$，每降一阶分支数有界，乘子来自固定有限集。故各例外处的 $D_{n,o}=[z^n]F_{\{o\}}$ 及 $a_{n,o}$ 至多指数增长，且对图一致。无穷处取平均还需控制项数。由式 \eqref{filter}，对局部量 $a_{n,o}$ 使用半径 $2n+O(1)$ 的有限计数并缩放后，作固定线性组合即得平均。各体积及共轭缩放因子的相应幂都至多指数增长。高度上界得证。}
+
+\bi{At the chosen real place $0<\det H_m^{(0)}\le 2^{-m(m+1)}$. Positivity is \eqref{hankel}, and the upper bound follows by using $(u-1/2)^i$ in the Gram determinant. At all other places in $S$ the logarithm of the determinant modulus is at most $C(m+1)\max_{j\le2m}\htn(a_j)+O(m\log(m+1))$ by expansion. Outside $S$ it is nonpositive. The product formula now gives $\max_{j\le2m}\htn(a_j)\ge c m$ for large $m$.}
+{在指定实嵌入下 $0<\det H_m^{(0)}\le 2^{-m(m+1)}$。正性来自式 \eqref{hankel}，上界在 Gram 行列式中改用 $(u-1/2)^i$ 即得。对 $S$ 中其余各处，按行列式展开，其绝对值的对数至多 $C(m+1)\max_{j\le2m}\htn(a_j)+O(m\log(m+1))$。在 $S$ 外均非正。乘积公式遂给出充分大 $m$ 时 $\max_{j\le2m}\htn(a_j)\ge c m$。}
+\end{proof}
+
+\begin{proposition}\label{implicit}
+\bi{If $P\in k_0(T)[X,Y]$ is irreducible and $P(n,a_n,a_{n+d_0})=0$ eventually, its two partial degrees agree.}
+{若 $P\in k_0(T)[X,Y]$ 不可约，且 $P(n,a_n,a_{n+d_0})=0$ 最终成立，则两变量的偏次数相等。}
+\end{proposition}
+\begin{proof}
+\bi{Compare height quasi-equivalence \cite[Theorem 1]{Hab} and the rational-iteration test of \cite[(4)--(5)]{Hal}. We give a short argument over the function field. Evaluation of any fixed rational-function coefficient at large $n$ costs height $O(\log n)$. A root of a nonzero bounded-degree polynomial with such coefficients also has height $O(\log n)$ by the local root bounds after division by the leading coefficient. This excludes a univariate equation by \eqref{h}.}
+{相关的一般方法见高度准等价 \cite[定理 1]{Hab} 和有理迭代判据 \cite[式 (4)、(5)]{Hal}。这里给出函数域上的短证。任一固定有理函数系数在大整数 $n$ 处的高度为 $O(\log n)$。将次数有界的非零多项式除以首项系数再用各处的根界，可知此类系数给出的根高度同样为 $O(\log n)$。结合式 \eqref{h} 即排除单变量方程。}
+
+\bi{Suppose the partial degrees are $a>b>0$. In the domain $k_0(T)[X,Y]/(P)$ write $V_{i,j}$ for the image of polynomials of bidegree at most $(i,j)$. Take $A=a-1$, $B=M-a$ with $M$ large. Subtracting the dimension of multiples of $P$ gives}
+{设两偏次数为 $a>b>0$。在整环 $k_0(T)[X,Y]/(P)$ 中记 $V_{i,j}$ 为双次数至多 $(i,j)$ 的多项式的像。取 $A=a-1$，$B=M-a$，$M$ 充分大。扣除 $P$ 的倍数所占维数得}
+\[
+ \dim V_{A,B}=a(B+1)>Mb,\qquad
+ \dim V_{A+M,B}=a(B+1)+Mb.
+\]
+\bi{Thus $V_{A,B}$ and $X^M V_{A,B}$ intersect nontrivially. Write $X^M Q_0=Q_1$ in the quotient with both representatives of bidegree at most $(A,B)$ and nonzero modulo $P$. At $x=a_n,y=a_{n+d_0}$, when $Q_0$ does not vanish, the homogeneous height of $[Q_1:Q_0]$ gives}
+{故 $V_{A,B}$ 与 $X^M V_{A,B}$ 非平凡相交。在商环中写 $X^M Q_0=Q_1$，两代表双次数至多 $(A,B)$ 且模 $P$ 非零。在 $x=a_n,y=a_{n+d_0}$ 处，若 $Q_0$ 不为零，取 $[Q_1:Q_0]$ 的射影高度得}
+\[
+ M\htn(x)\le A\htn(x)+B\htn(y)+O(\log n).
+\]
+\bi{This uses the same monomial bound for both coordinates at each place. If $Q_0$ vanishes, the nonzero resultant in $Y$ of $P,Q_0$ bounds $\htn(x)$ by $O(\log n)$ outside finitely many bad specializations. Either way $\htn(y)\ge (1+1/B)\htn(x)-O(\log n)$. Iterating backwards from arbitrarily distant future indices kills the final term by \eqref{h} and yields $\htn(a_n)=O(\log n)$. If $b>a$, exchanging variables gives a contraction forward along each residue class. Both contradict \eqref{h}.}
+{这里在每处用同一单项式界估计两坐标。若 $Q_0$ 消失，$P,Q_0$ 对 $Y$ 的非零结式在除有限个例外的专化后给出 $\htn(x)=O(\log n)$。两种情形均有 $\htn(y)\ge (1+1/B)\htn(x)-O(\log n)$。从任意远的未来项反向迭代，利用式 \eqref{h} 消去该远项，可得 $\htn(a_n)=O(\log n)$。若 $b>a$，交换变量后沿每个剩余类向前迭代即收缩。两者均与式 \eqref{h} 矛盾。}
+\end{proof}
+
+\begin{lemma}\label{orbit}
+\bi{Let $y_n$ in a number field be integral outside a fixed finite set of places and satisfy $y_n y_{n+d_0}=P(n)$ eventually for a nonzero polynomial over that field. Then $\htn(y_n)=O(\log n)$.}
+{数域中的 $y_n$ 若在固定有限处集外整，并对该域上的非零多项式最终满足 $y_n y_{n+d_0}=P(n)$，则 $\htn(y_n)=O(\log n)$。}
+\end{lemma}
+\begin{proof}
+\bi{Pass to a splitting field and enlarge the exceptional set for denominators and the leading coefficient. In an orbit of roots modulo $d_0\Z$ write the multiplicities at $\alpha+j d_0$ as $m_j$, supported on $0\le j\le l$ after shifting $\alpha$. We show $\sum_j(-1)^jm_j=0$.}
+{扩至分裂域，将分母和首项系数涉及的素位纳入例外。按模 $d_0\Z$ 把根分轨道。在一条轨道上记 $\alpha+j d_0$ 的重数为 $m_j$，平移 $\alpha$ 使支撑落在 $0\le j\le l$。以下证明 $\sum_j(-1)^jm_j=0$。}
+
+\bi{There are arbitrarily large residue characteristics with a prime ideal at which $\alpha$ is congruent to an integer. Indeed apply the elementary prime-divisor argument of Schur to a cleared norm polynomial of $T-\alpha$. If a nonconstant integer polynomial $f$ had just finitely many prime divisors of its nonzero values, take their product $M$, choose $f(a)\ne0$, and consider $f(a+Mf(a)t)/f(a)$. It is an integer polynomial congruent to one modulo $M$ and unbounded. A prime dividing a norm value outside the denominators supplies the desired ideal.}
+{存在剩余特征任意大的素理想，使得 $\alpha$ 在该处与某个整数同余。事实上对 $T-\alpha$ 的范数多项式清分母，用 Schur 的初等素因子论证。若非常数整系数多项式 $f$ 的非零值只有有限多个素因子，取它们的乘积 $M$，选 $f(a)\ne0$，考虑 $f(a+Mf(a)t)/f(a)$。它是模 $M$ 余一的无界整系数多项式，矛盾。在分母之外，范数取值的素因子给出所需素理想。}
+
+\bi{Avoid also ramified primes and all nonzero differences $\alpha+j d_0-\gamma$ with $\gamma$ any root and $-1\le j\le l+1$. More precisely avoid their prime divisors. Choose an arbitrarily large integer $N$ with $\operatorname{ord}_{\mathfrak p}(N-\alpha)=1$ by adjusting by the rational prime, a uniformizer. At $N+j d_0$ we now have}
+{再避开分歧素数，以及全部非零差 $\alpha+j d_0-\gamma$ 的素因子，其中 $\gamma$ 遍历所有根，$-1\le j\le l+1$。因相应的有理素数是局部素元，改变其整数倍可选任意大的 $N$ 使 $\operatorname{ord}_{\mathfrak p}(N-\alpha)=1$。在 $N+j d_0$ 处于是有}
+\[
+ u_j+u_{j+1}=m_j,\qquad u_j=\operatorname{ord}_{\mathfrak p}(y_{N+j d_0})\ge0
+ \qquad(-1\le j\le l+1).
+\]
+\bi{The zero multiplicities at both ends force $u_0=u_{l+1}=0$, giving the alternating sum. Consequently on each orbit one can solve $w_j+w_{j+1}=m_j$ with finitely supported integers $w_j$, starting with $w_0=0$. Taking these orders for a rational function $W$ gives $P(T)=cW(T)W(T+d_0)$, $c\ne0$. Then $y_n/W(n)$ eventually has period $2d_0$. This proves the height bound, including the constant case.}
+{两端的零重数迫使 $u_0=u_{l+1}=0$，从而交替和为零。故从 $w_0=0$ 开始可在每条轨道上解出有限支撑的整数 $w_j$，满足 $w_j+w_{j+1}=m_j$。取这些整数作为有理函数 $W$ 的零极点阶，便有 $P(T)=cW(T)W(T+d_0)$，$c\ne0$。于是 $y_n/W(n)$ 最终以 $2d_0$ 为周期，高度界得证，也包括常数情形。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{ar}}{定理 \ref{ar} 的证明}]
+\bi{Write $R=U/V$ in lowest terms. The orbit $(n,a_n)$ has no eventual polynomial relation over $k_0$ by the height root bound. The same holds over $\C$ by expanding the finitely many coefficients in a basis of their span over $k_0$. Expanding $U,V$ together in this way gives $a_{n+d_0}V_i(n,a_n)=U_i(n,a_n)$ for each coordinate. Choose $V_i\ne0$. Then $UV_i-U_iV$ vanishes eventually on the orbit and hence identically. Thus $R$ is defined over $k_0(T)$. For its reduced representation there, $VY-U$ is irreducible. Proposition~\ref{implicit} forces $R$ to be a M\"obius transformation.}
+{将 $R=U/V$ 约分。由根的高度界知，轨道 $(n,a_n)$ 不满足任何最终成立的 $k_0$ 上多项式关系。将有限多个系数按其在 $k_0$ 上张成的空间的一组基分解，可知复系数时亦然。将 $U,V$ 一同按此分解，每个坐标均满足 $a_{n+d_0}V_i(n,a_n)=U_i(n,a_n)$。选 $V_i\ne0$，则 $UV_i-U_iV$ 在轨道上最终消失，故恒零。因此 $R$ 定义于 $k_0(T)$ 上。取该域上既约表示后，$VY-U$ 不可约，由命题 \ref{implicit} 知 $R$ 为一次分式变换。}
+
+\bi{A M\"obius map and its inverse have coefficients of height $O(\log n)$ at time $n$, whence consecutive heights at stride $d_0$ differ by $O(\log n)$ by the homogeneous bound. By \eqref{h}, on infinitely many blocks of $|S|+1$ terms at this stride each term has height at least $cn$. Two terms in each block have absolute value at least $e^{c'n}$ at the same place in $S$. If their composite transformation had a nonzero lower left entry, a first argument that large would force its image to have absolute value at most polynomial in $n$ at that place. Indeed every nonzero specialized matrix entry and its reciprocal have at most polynomial size there. Passing to fixed offsets gives a composite that fixes infinity identically.}
+{一次分式及其逆在时刻 $n$ 的系数高度均为 $O(\log n)$，由射影高度界，相距 $d_0$ 的相邻项高度之差为 $O(\log n)$。由式 \eqref{h}，无穷多个按此步长取的 $|S|+1$ 项块中，各项高度均至少 $cn$。每块内有两项在 $S$ 的同一处绝对值至少为 $e^{c'n}$。若两项间的复合变换左下元非零，则首项如此大时，其像在该处的绝对值至多随 $n$ 多项式增长，因为各非零矩阵元专化后的绝对值及其倒数均至多为多项式量级。取固定偏移的子列，得到恒等地固定无穷远点的复合变换。}
+
+\bi{On $\mathbb P^1(k_0(T))$ let $b_0=\infty$ and $b_{j+1}(T+d_0)=R(T,b_j(T))$. This is iteration of a bijection. Let $m$ be the least positive return time of infinity. If $m\ge3$, the $m$-step affine map carries the distinct finite values $b_1(n),b_2(n)$ to their values at $n+md_0$. Thus $(a_n-b_1(n))/(b_2(n)-b_1(n))$ is eventually periodic, contrary to \eqref{h}. If $m=2$, $R(T,\cdot)$ has pole $b_1(T)$ and sends infinity to $b_1(T+d_0)$. Hence}
+{在 $\mathbb P^1(k_0(T))$ 上取 $b_0=\infty$，令 $b_{j+1}(T+d_0)=R(T,b_j(T))$。这给出双射迭代。设 $m$ 为无穷远点最短正返回时间。若 $m\ge3$，$m$ 步仿射映射将不同的有限值 $b_1(n),b_2(n)$ 带到它们在 $n+md_0$ 的值。于是 $(a_n-b_1(n))/(b_2(n)-b_1(n))$ 最终周期，与式 \eqref{h} 矛盾。若 $m=2$，则 $R(T,\cdot)$ 在 $b_1(T)$ 处有极点，将无穷远点送到 $b_1(T+d_0)$。故}
+\[
+ (a_n-b_1(n))(a_{n+d_0}-b_1(n+d_0))=D_0(n),\qquad D_0\in k_0(T)^\times .
+\]
+\bi{Choose a nonzero polynomial $J$ clearing both $b_1$ and $D_0$. Then $y_n=J(n)(a_n-b_1(n))$ is integral outside a fixed finite set and its product with $y_{n+d_0}$ is polynomial in $n$. Lemma~\ref{orbit} again contradicts \eqref{h}. Hence $m=1$, proving affinity.}
+{选非零多项式 $J$ 同时清去 $b_1,D_0$ 的分母。于是 $y_n=J(n)(a_n-b_1(n))$ 在固定有限处集外整，与 $y_{n+d_0}$ 之积为 $n$ 的多项式。引理 \ref{orbit} 再次给出与式 \eqref{h} 的矛盾。故 $m=1$，即为仿射。}
+\end{proof}
+
+\bi{The same height proof applies to a fixed root on any infinite connected bounded-degree graph and to a fixed finite average with nonnegative algebraic weights summing to one, over the enlarged number field. An arbitrary random average need not satisfy the denominator hypothesis. In particular this section makes no such assertion about the geodesic disk law.}
+{同一高度证明也适用于任一无限连通有界度图的固定根，以及权重为非负代数数且和为一的固定有限平均，此时相应扩大数域。任意随机平均未必满足分母条件。本节对测地盘分布没有作此断言。}

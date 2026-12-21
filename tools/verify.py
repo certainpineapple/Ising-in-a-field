@@ -8,6 +8,7 @@ import re
 
 import pymupdf as pdf
 
+from volume import FRONT, TOC_PAGE
 from references import P, INDEX, table, papers, references
 
 CREDIT = 'prepared by Xiang-Jian Hou with advice from Ying-Hai Wu'
@@ -56,19 +57,23 @@ def built_pair(slug, keys):
 def edition(slugs, urls, lang, build_logs):
     book_path = PDF / ('Ising-' + lang + '.pdf')
     guide_path = PDF / 'overview' / ('Ising-results-' + lang + '.pdf')
+    topics = {r['稿号']:r['专题'] for r in papers()}
     files = [PDF / (slug + '-' + lang + '.pdf') for slug in slugs]
     with pdf.open(guide_path) as guide:
-        check(len(guide) == 3 and not guide.metadata['author'], guide_path)
+        check(len(guide) == FRONT and not guide.metadata['author'], guide_path)
         check(links(guide) == Counter(GUIDE_BASE + f.name for f in files), lang, 'guide links')
-    pos = 3
+    pos = FRONT
     external = Counter()
     with pdf.open(book_path) as book:
         check(not book.metadata['author'] and len(book.get_toc()) >= len(slugs), book_path)
         check(normalized(CREDIT) in normalized(book[0].get_text()), lang, 'cover')
-        toc = {entry.get('page') for page in (book[1], book[2]) for entry in page.get_links()}
+        toc = {entry.get('page') for page in (book[i] for i in range(1, FRONT)) for entry in page.get_links()}
         for slug, path in zip(slugs, files):
             with pdf.open(path) as paper:
-                check(pos in toc, lang, slug, 'contents')
+                home = TOC_PAGE[topics[slug]]
+                check(pos in toc and pos in {a.get('page') for a in book[home].get_links()}, lang, slug, 'contents')
+                check(all(any(link.get('page') == home for link in book[j].get_links())
+                          for j in range(pos,pos+len(paper))), lang, slug, 'return links')
                 check(not paper.metadata['author'], path, 'author field')
                 actual = links(paper)
                 check(urls[slug] <= set(actual), path, urls[slug] - set(actual))
@@ -96,7 +101,10 @@ def main():
     entries = papers()
     slugs = [p['稿号'] for p in entries]
     codes = [p['编号'] for p in entries]
-    check(len(slugs) == len(set(slugs)) == len(set(codes)) == 25, 'catalogue')
+    check(len(slugs) == len(set(slugs)) == len(set(codes)) == 34, 'catalogue')
+    check(set(slugs) == {p.parent.name for p in (P/'papers').glob('*/main.tex')}, 'paper directories')
+    check(sorted(int(c[1:]) for c in codes) == list(range(1,len(slugs)+1)), 'article numbers')
+    check([s['专题'] for s in entries] == sorted(s['专题'] for s in entries), 'group order')
     check(all(re.fullmatch(r'[A-E][0-9]{2}', code) and code[0] == row['专题']
               for code, row in zip(codes, entries)), 'paper identifiers')
     check(table() == read(INDEX), 'outdated bibliography index')

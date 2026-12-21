@@ -2,7 +2,7 @@
 \input{preamble}
 \title{\bi{How many chains approximate the critical Ising\\ correlation along a diagonal?}{沿对角线逼近临界 Ising 关联需要多少条链？}}
 \author{}
-\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的候选稿，2026年12月21日}}
 \newcommand{\err}{\mathcal E}
 \newcommand{\ep}{\varepsilon}
 \newcommand{\rank}{\operatorname{rank}}
@@ -12,8 +12,8 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\bi{Let $D_n$ be the critical zero-field two-point function at displacement $(n,n)$ on the infinite square lattice. Starting from the diagonal product formula of Wu, we approximate the matrix $D_{i+j}$, $1\le i,j\le M$, in maximum entrywise relative error by a matrix of rank at most $q$. Put $T=\log(M/q)$. If $T$ and $q/T$ both tend to infinity, the negative logarithm of the optimal error is asymptotic to $\pi^2q/T$. Mixtures of $q$ ferromagnetic chain correlations achieve the same leading order. We use the exact lattice product to construct a positive spectral density with analytic continuation and a lower bound by a gamma density. The same rank law holds for every fixed positive power of the correlation and for inverse power kernels. A geometric application bounds how accurately spins along a carpet hole can reproduce the planar correlation after arbitrary site-dependent rescaling.}
-{令 $D_n$ 为无穷正方格零场临界模型中位移 $(n,n)$ 处的两点函数。从 Wu 的对角线乘积公式出发，用秩至多为 $q$ 的矩阵逼近 $D_{i+j}$（$1\le i,j\le M$），以逐项相对误差的最大值衡量精度。记 $T=\log(M/q)$。若 $T$ 与 $q/T$ 均趋于无穷，最优误差的负对数渐近等于 $\pi^2q/T$。用 $q$ 条铁磁链的关联作概率混合也能达到同一主阶。证明由真实格点乘积式构造正谱密度，给出其解析延拓及 Gamma 密度下界。同一秩规律也适用于关联的任意固定正次幂和负幂核。作为几何应用，本文限制了地毯孔边自旋在逐点任意正重标度之后拟合平面关联所能达到的精度。}
+\bi{Let $D_n$ be the critical zero-field two-point function at displacement $(n,n)$ on the infinite square lattice. Starting from the diagonal product formula of Wu, we approximate the matrix $D_{i+j}$, $1\le i,j\le M$, in maximum entrywise relative error by a matrix of rank at most $q$. Put $T=\log(M/q)$. If $T$ and $q/T$ both tend to infinity, the negative logarithm of the optimal error is asymptotic to $\pi^2q/T$. Mixtures of $q$ ferromagnetic chain correlations achieve the same leading order. We use the exact lattice product to construct a positive spectral density with analytic continuation and a lower bound by a gamma density. The same rank law holds for every fixed positive power of the correlation and for inverse power kernels. A geometric application bounds how accurately spins along a carpet hole can reproduce the planar correlation after arbitrary site-dependent rescaling. The bound persists when both offsets are restricted to any fixed power window $[L^u,L^v]$, $0<u<v<1$, on frames of side $L$.}
+{令 $D_n$ 为无穷正方格零场临界模型中位移 $(n,n)$ 处的两点函数。从 Wu 的对角线乘积公式出发，用秩至多为 $q$ 的矩阵逼近 $D_{i+j}$（$1\le i,j\le M$），以逐项相对误差的最大值衡量精度。记 $T=\log(M/q)$。若 $T$ 与 $q/T$ 均趋于无穷，最优误差的负对数渐近等于 $\pi^2q/T$。用 $q$ 条铁磁链的关联作概率混合也能达到同一主阶。证明由真实格点乘积式构造正谱密度，给出其解析延拓及 Gamma 密度下界。同一秩规律也适用于关联的任意固定正次幂和负幂核。作为几何应用，本文限制了地毯孔边自旋在逐点任意正重标度之后拟合平面关联所能达到的精度。对边长为 $L$ 的外框，即使两侧偏移量都限制在任一固定幂次窗口 $[L^u,L^v]$，$0<u<v<1$，仍有误差下界。}
 \end{abstract}
 
 \section{\bi{Two notions of approximation}{两种逼近方式}}
@@ -46,8 +46,8 @@
 \bi{For example, take the smallest $q$ giving relative error at most $M^{-\zeta}$, for fixed $\zeta>0$. Both versions give $q\sim\zeta(\log M)^2/\pi^2$. At accuracy $\exp(-M^\zeta)$ with $0<\zeta<1$, both give $q\sim(1-\zeta)M^\zeta\log M/\pi^2$. These follow by testing the proposed values times $1\pm\ep$ and using monotonicity. In the second example replacing $\log(M/q)$ by $\log M$ would miss a factor.}
 {例如，固定 $\zeta>0$，求相对误差至多为 $M^{-\zeta}$ 的最小 $q$。两种方式均给出 $q\sim\zeta(\log M)^2/\pi^2$。若要求误差至多为 $\exp(-M^\zeta)$，其中 $0<\zeta<1$，则均有 $q\sim(1-\zeta)M^\zeta\log M/\pi^2$。将候选值分别乘以 $1\pm\ep$ 代入并使用单调性即可。第二个例子中若将 $\log(M/q)$ 换为 $\log M$ 就会丢失常数因子。}
 
-\bi{The Cauchy case $\alpha=1$ of the unrestricted problem admits the exact Zolotarev characterization of Moussa \cite[Theorem~1]{Mou}, also for finite sets. Exponential sums for power laws obtained by a logarithmic change of variables, trapezoidal quadrature and subsequent compression are studied in \cite[pp.~5--10]{McL}. For absolute error on functions with rates in a compact positive interval, see Koyama \cite[Theorem 2.14]{Koy}. Here the upper construction compresses both ends of a positive quadrature by matching moments. Integer distances make it possible to match the short distances exactly in one part of the quadrature. The lower bound allows arbitrary real factors and uses a well-spaced set of integer sites. For Ising correlations, an asymptotic replacement of $D_n$ by a power law would give no control at the accuracies in \eqref{th}.}
-{在无因子限制的 $\alpha=1$ 情形，Moussa 给出用 Zolotarev 数描述极小误差的精确公式，有限点集也包括在内 \cite[定理1]{Mou}。通过对数换元、梯形求积与后续压缩构造负幂的指数和可参见 \cite[第5–10页]{McL}。对支撑于正实轴紧区间的速率分布，绝对误差估计见 Koyama \cite[定理 2.14]{Koy}。本文通过匹配矩压缩正求积公式的两端。整数距离允许其中一部分求积在短距离精确匹配。下界允许任意实因子，关键在于选取对数间距合适的整数格点。对于 Ising 关联，仅以渐近幂律代替 $D_n$ 将无法控制式 \eqref{th} 所涉及的精度。}
+\bi{The Cauchy case $\alpha=1$ of the unrestricted problem admits the exact Zolotarev characterization of Moussa \cite[Theorem~1]{Mou}, also for finite sets. Beckermann and Townsend \cite[Theorem~2.1]{BT} use Zolotarev numbers to bound singular values under a displacement-rank assumption. Our error is measured entry by entry. For uniform relative approximation of a power by an infinite exponential sum see Beylkin and Monz\'on \cite[Theorem~3]{BM}. Exponential sums for power laws obtained by a logarithmic change of variables, trapezoidal quadrature and subsequent compression are studied in \cite[pp.~5--10]{McL}. For absolute error on functions with rates in a compact positive interval, see Koyama \cite[Theorem 2.14]{Koy}. Braess and Hackbusch \cite[Theorem 4.5, (4.16)]{BH} give a relative exponential-sum upper bound for inverse powers on continuous positive intervals. Here the upper construction compresses both ends of a positive quadrature by matching moments. Integer distances make it possible to match the short distances exactly in one part of the quadrature. The lower bound allows arbitrary real factors and uses a well-spaced set of integer sites. For Ising correlations, an asymptotic replacement of $D_n$ by a power law would give no control at the accuracies in \eqref{th}.}
+{在无因子限制的 $\alpha=1$ 情形，Moussa 给出用 Zolotarev 数描述极小误差的精确公式，有限点集也包括在内 \cite[定理1]{Mou}。Beckermann 与 Townsend \cite[定理 2.1]{BT} 在位移秩有界的条件下用 Zolotarev 数估计奇异值。这里逐项测量相对误差。用无穷指数和一致逼近幂函数的相对误差界见 Beylkin 与 Monz\'on \cite[定理 3]{BM}。通过对数换元、梯形求积与后续压缩构造负幂的指数和可参见 \cite[第5–10页]{McL}。对支撑于正实轴紧区间的速率分布，绝对误差估计见 Koyama \cite[定理 2.14]{Koy}。Braess 和 Hackbusch \cite[定理 4.5，式 (4.16)]{BH} 给出连续正区间上负幂的指数和相对误差上界。本文通过匹配矩压缩正求积公式的两端。整数距离允许其中一部分求积在短距离精确匹配。下界允许任意实因子，关键在于选取对数间距合适的整数格点。对于 Ising 关联，仅以渐近幂律代替 $D_n$ 将无法控制式 \eqref{th} 所涉及的精度。}
 
 
 \section{\bi{A positive density for the lattice correlation}{格点关联的正谱密度}}
@@ -217,6 +217,32 @@
 \end{proof}
 
 
+\subsection{\bi{Omitting all short distances}{去掉全部短距离}}
+\bi{A bound on the full matrix leaves open whether a few short distances cause the error. For $1\le A\le M$ let $\err_q(F;A,M)$ and $\err_q^+(F;A,M)$ denote the two errors with $A\le i,j\le M$, retaining the mass constraint for $D^\la$. The following consequence of the proof identifies the change of scale when $A$ passes $q$.}
+{全矩阵的误差下界仍允许误差集中在少数短距离。对 $1\le A\le M$，以 $\err_q(F;A,M)$ 和 $\err_q^+(F;A,M)$ 表示限制在 $A\le i,j\le M$ 的两种误差。对 $D^\la$ 仍要求总质量为一。下面由前面的证明看出，$A$ 越过 $q$ 后，控制误差的尺度怎样改变。}
+
+\begin{corollary}\label{window}
+\bi{For either kernel in Theorem~\ref{main}, put $U=\max(A,q)$ and $T_A=\log(M/U)$. If $T_A\to\infty$ and $q/T_A\to\infty$, then}
+{取定理 \ref{main} 中任一种核，置 $U=\max(A,q)$ 和 $T_A=\log(M/U)$。若 $T_A\to\infty$ 且 $q/T_A\to\infty$，则}
+\[
+ -\log\err_q(F;A,M)\sim-\log\err_q^+(F;A,M)\sim \pi^2 q/T_A .
+\]
+\end{corollary}
+\begin{proof}
+\bi{In the proof of \eqref{lo} use $h=(T_A-\log 4)/q$ and take $i_l$ nearest to $2Ue^{lh}-1/4$, $0\le l\le q$. The unrounded shifted positions range from $2U$ to $M/2$. The spacing is at least $2Uh\to\infty$, and the logarithmic perturbations are $O(U^{-1})=o(h)$. The same lower bound therefore applies within the window.}
+{在式 \eqref{lo} 的证明中，改取 $h=(T_A-\log 4)/q$，令 $i_l$ 为最接近 $2Ue^{lh}-1/4$ 的整数，$0\le l\le q$。取整前的平移坐标从 $2U$ 到 $M/2$，间距至少为 $2Uh\to\infty$。对数扰动为 $O(U^{-1})=o(h)$。故同一下界在窗口内仍成立。}
+
+\bi{If $A\le q$, restrict the approximant on the full matrix. Otherwise set $w=(1-\ep)2\pi a\,q/T_A$ as above, with $0<a<\pi/2$ and $0<\ep<1$ fixed. Compress the rates below $w/M$ as before. Keep the ones from $w/M$ to $w/A$. For $2A\le n\le2M$ the discarded part satisfies}
+{若 $A\le q$，限制全矩阵上的逼近即可。否则按前文取 $w=(1-\ep)2\pi a\,q/T_A$，固定 $0<a<\pi/2$ 和 $0<\ep<1$。照原法压缩低于 $w/M$ 的衰减率，保留 $w/M$ 至 $w/A$ 的各项。对 $2A\le n\le2M$，舍去部分满足}
+\[
+  \sum_{t_l>w/A}\omega_l e^{-nt_l}
+    \le e^{-w} S(\lfloor n/2\rfloor)
+    \le C_a e^{-w} F(n).
+\]
+\bi{For $D^\la$ put its discarded mass at rate $w+1$. The mass is at most $S(0)=1+O_a(e^{-w})$, so the relative cost is $O(n^\alpha e^{-n(w+1)})=O(e^{-w})$. Normalization works as before. For a power kernel no mass replacement is needed. At most $2+wT_A/(2\pi a)+\lceil10w\rceil$ terms suffice, eventually fewer than $q$. The limits $\ep\downarrow0$ and $a\uparrow\pi/2$ finish the proof.}
+{对 $D^\la$，把舍去的质量集中到衰减率 $w+1$ 处。质量至多为 $S(0)=1+O_a(e^{-w})$，相对代价为 $O(n^\alpha e^{-n(w+1)})=O(e^{-w})$，再按原法归一化。负幂核无须补回质量。总项数至多为 $2+wT_A/(2\pi a)+\lceil10w\rceil$，最终小于 $q$。令 $\ep\downarrow0$、$a\uparrow\pi/2$ 即得结论。}
+\end{proof}
+
 \section{\bi{What a hole boundary can reproduce}{孔边关联能复现何种精度}}
 
 \bi{For a separate application, consider a finite planar zero-field Ising ferromagnet with free boundary. Take two disjoint ordered lists of distinct vertices $a_1,\ldots,a_M$ and $b_1,\ldots,b_M$ on a common face, the first list followed cyclically by the reversed second list. If a set of at most $q$ vertices meets every path between the lists, then}
@@ -252,8 +278,23 @@
 \[
  \exp\left[-\left(\frac{\pi^2}{2\log3}+o(1)\right)n^\nu\right].
 \]
-\bi{In particular no bound $O(L^{-\delta})$ with fixed $\delta>0$ can hold on these full segments. This is a constraint on a fit along the hole. It does not determine a critical exponent for the carpet interior or an optimum over Ising networks.}
-{所以在这两整段上不可能有固定 $\delta>0$ 的 $O(L^{-\delta})$ 误差界。这是孔边拟合的限制，未确定地毯内部的临界指数或 Ising 网络中的最优误差。}
+\bi{In fact fix any $0<u<v<1$ and restrict both indices to the integer interval $I=[L^u,L^v]\cap\Z$. This lies inside the same two lists for all large $n$. Write $C_{ij}$ for the spin correlations between the sites at offsets $i,j$. For both target kernels of Theorem~\ref{main} and arbitrary positive $A_i,B_j$,}
+{进一步，任取固定的 $0<u<v<1$，把两个下标都限制在整数区间 $I=[L^u,L^v]\cap\Z$。对充分大的 $n$，这些点仍在原来的两列之内。记偏移量为 $i,j$ 的点间自旋关联为 $C_{ij}$。对定理 \ref{main} 的两类目标核以及任意正数 $A_i,B_j$，}
+\[
+ \max_{i,j\in I}\left|1-\frac{C_{ij}}{A_iB_jF(i+j)}\right|
+ \ge \exp\left[-\left(\frac{\pi^2}{2(v-u)\log3}+o(1)\right)n^\nu\right].
+\]
+\bi{Indeed $q=2^n=o(L^u)$, so Corollary~\ref{window} gives $T_A\sim(v-u)\log L$ for $A=\lceil L^u\rceil$, $M=\lfloor L^v\rfloor$. Restriction and diagonal rescaling cannot increase rank. Thus even after short distances have been removed, no error bound $O(L^{-\delta})$ with fixed $\delta>0$ is possible throughout this window. Sharpness for unrestricted rank does not imply sharpness for Ising networks. The argument determines no bulk critical exponent of the carpet.}
+{事实上，$q=2^n=o(L^u)$。在推论 \ref{window} 中取 $A=\lceil L^u\rceil$、$M=\lfloor L^v\rfloor$，即得 $T_A\sim(v-u)\log L$。取子矩阵和对角重标度都不增加秩。因此即使去掉短距离，在该窗口内仍不可能有固定 $\delta>0$ 的一致误差界 $O(L^{-\delta})$。一般低秩逼近的尖锐性不能推出 Ising 网络上的尖锐性。这个论证也没有确定地毯体内的临界指数。}
+
+\bi{The same conclusion holds along a subsequence in a frame with oscillating multipliers. Set $b_i=3^{s_i}$. For $a=1,4,16,\ldots$ use}
+{在倍率振荡的外框上，沿子列也有相同结论。取 $b_i=3^{s_i}$，其中 $a=1,4,16,\ldots$，规定}
+\[
+ s_i=\left\lceil 2^i/i^\nu\right\rceil\quad(a\le i\le2a),\qquad
+ s_i=s_{4a-i}\quad(2a<i<4a).
+\]
+\bi{At $n=2a$ the indices below $a$ contribute $O(a2^{a/2})$ to $\log L$, since their largest unreflected index is at most $a/2$. The terminal block therefore gives the same equivalent for $\log L$. Both error bounds follow on these levels with the displayed constants.}
+{在 $n=2a$ 时，早于 $a$ 的项对 $\log L$ 的贡献为 $O(a2^{a/2})$，因为逐次反射还原后的下标最大为 $a/2$。末段因此给出相同的 $\log L$ 等价式。在这些层级上，两项误差下界的常数都保持不变。}
 \end{example}
 
 \input{contributions}
@@ -262,6 +303,13 @@
 \bibitem{Mou} J. E. Moussa.
 \href{https://arxiv.org/abs/1909.06911}{Minimax separation of the Cauchy kernel}.
 arXiv:1909.06911.
+\bibitem{BH} D. Braess and W. Hackbusch, On the approximation of Stieltjes functions by exponential sums and rational functions with applications to partial differential equations, \href{https://doi.org/10.1007/s00211-025-01523-1}{Numer. Math. 158 (2026), 455--490}.
+\bibitem{BT} B. Beckermann and A. Townsend.
+\href{https://arxiv.org/abs/1609.09494}{On the singular values of matrices with displacement structure}.
+\href{https://doi.org/10.1137/16M1096426}{SIAM J. Matrix Anal. Appl. 38 (2017), 1227--1248}.
+\bibitem{BM} G. Beylkin and L. Monz\'on.
+\href{https://doi.org/10.1016/j.acha.2009.08.011}{Approximation by exponential sums revisited}.
+Appl. Comput. Harmon. Anal. 28 (2010), 131--149.
 \bibitem{Koy} Y. M. Koyama. Exponential sum approximations of finite completely monotonic functions. \href{https://arxiv.org/abs/2301.08931}{arXiv:2301.08931}.
 \bibitem{McL} W. McLean.
 \href{https://arxiv.org/abs/1606.00123}{Exponential sum approximations for $t^{-\beta}$}.

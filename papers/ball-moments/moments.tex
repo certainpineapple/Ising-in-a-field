@@ -1,0 +1,53 @@
+\section{\bi{From roots to magnetic response}{从根邻域到磁化响应}}\label{mom}
+\bi{We give the normalization to keep apart occupation coefficients and moments. The moment expansion goes back to Bessis, Drouffe and Moussa as discussed in \cite[pp.~315--316]{Mou}. On a finite graph $H$ divide by the all-plus weight, allowing site activities $z_i$. Write}
+{以下写明归一化以区分占据系数和矩。矩展开源自 Bessis、Drouffe 和 Moussa，出处见文献 \cite[第 315--316 页]{Mou}。在有限图 $H$ 上除去全正构型的权重，允许各点活度为 $z_i$。记}
+\[
+ Q_H=\sum_{A\subseteq V(H)}s^{|\bd^H A|}\prod_{i\in A}z_i,\qquad
+ D_{k,o}=[z^k]\left.z_o\partial_{z_o}\log Q_H\right|_{z_i=z}.
+\]
+\bi{The derivative is the probability of a negative spin. Logarithmic monomials have connected support since restricting to disconnected sites factors the partition sum. The derivative forces $o$ into that support. Thus $D_{k,o}$ uses the radius-$k$ rooted neighborhood, including the true degrees at distances below $k$, and stabilizes on exhausting an infinite graph. Its coefficients in $s$ are integers by expanding $1/Q_H$. The mean $D_k=\E D_{k,o}$ is the limit of the finite means by Theorem~\ref{law}.}
+{对数导数给出负自旋的概率。对数中单项式的支撑连通，因为限制到不连通的点集时配分和按分量相乘。求导又迫使 $o$ 在支撑内。因此 $D_{k,o}$ 只需半径 $k$ 的根邻域，其中包括距离小于 $k$ 的点的真实度数，在无限图上作耗尽即稳定。由 $1/Q_H$ 展开可知它关于 $s$ 的系数为整数。由定理 \ref{law}，均值 $D_k=\E D_{k,o}$ 是有限图相应均值的极限。}
+
+\bi{In the open unit polydisk $Q_H$ has no zeros. For completeness the disk case of Asano--Ruelle contraction \cite[Lemma 2.4]{LRS} starts with edge factors $1+s(u+v)+uv$, nonzero since $|s+u|<|1+su|$. Contract two copies at a vertex by replacing $A+Bu+Cv+Duv$ by $A+Dw$. The diagonal quadratic has no root in the disk, so $A\ne0$, $|D|\le|A|$ by the product of roots, trivially also for $D=0$. This proves preservation under contraction. Isolated vertices give $1+z_i$. Writing $Q_H=A+z_o B$ now gives $|B/A|\le1$. The root magnetization $(A-z_o B)/(A+z_o B)$ has positive real part even when each $z_i$ is replaced by $\epsilon_i z$, $\epsilon_i=\pm1$. The bound $(1+|z|)/(1-|z|)$ and coefficient stabilization give convergence on compact subdisks.}
+{在开单位多圆盘中 $Q_H$ 无零点。简述 Asano--Ruelle 收缩 \cite[引理 2.4]{LRS} 的圆盘情形。边因子 $1+s(u+v)+uv$ 由 $|s+u|<|1+su|$ 知非零。同一顶点的两个副本用 $A+Dw$ 代替 $A+Bu+Cv+Duv$。对角二次式在盘内无根，由根的乘积知 $A\ne0$，$|D|\le |A|$，$D=0$ 时也显然。因此收缩保持无零性。孤立点贡献 $1+z_i$。再写 $Q_H=A+z_oB$，便有 $|B/A|\le1$。即使将各活度改为 $\epsilon_i z$，$\epsilon_i=\pm1$，根磁化 $(A-z_o B)/(A+z_o B)$ 仍有正实部。用上界 $(1+|z|)/(1-|z|)$ 及系数稳定性可知紧子盘上一致收敛。}
+
+\bi{Any of these functions $M_o(z)$ has value one at zero and real Taylor coefficients. A weak limit as $\rho\uparrow1$ of $\Re M_o(\rho e^{\ii\theta})\dd\theta/(2\pi)$ gives a symmetric probability $\mu$ such that $[z^k]M_o=2\int\cos(k\theta)\dd\mu$ for $k\ge1$. With $\nu$ its image under $u=(1+\cos\theta)/2$ we obtain}
+{上述任一函数 $M_o(z)$ 在零处取一，且 Taylor 系数为实数。取 $\Re M_o(\rho e^{\ii\theta})\dd\theta/(2\pi)$ 在 $\rho\uparrow1$ 时的弱极限，得对称概率测度 $\mu$，满足 $[z^k]M_o=2\int\cos(k\theta)\dd\mu$，$k\ge1$。将其按 $u=(1+\cos\theta)/2$ 推前为 $\nu$，得}
+\begin{equation}\label{transform}
+ a_{n,o}=\int u^n\dd\nu
+ =4^{-n}\left[\binom{2n}{n}-2\sum_{k=1}^n\binom{2n}{n-k}D_{k,o}\right]
+\end{equation}
+\bi{for positive activities, and likewise with modified coefficients after sign changes. Indeed expanding $u^n=\cos^{2n}(\theta/2)$ gives the binomials. Summing the cosine series and dividing by $(1-z)/(1+z)$ gives $\int(1-xu)^{-1}\dd\nu$, $x=4z/(1+z)^2$. These formulas pass to averages. In particular $2a_1=1-\E s^{\deg o}$, so the two first polynomials differ by \eqref{means}, by differentiating at $s=1$.}
+{这里先取正活度，变号后用相应系数同样成立。展开 $u^n=\cos^{2n}(\theta/2)$ 即得二项式系数。将余弦级数求和后除以 $(1-z)/(1+z)$ 得 $\int(1-xu)^{-1}\dd\nu$，其中 $x=4z/(1+z)^2$。这些公式均可取平均。特别地 $2a_1=1-\E s^{\deg o}$，在 $s=1$ 求导并用式 \eqref{means} 可知两种平均的首个多项式不同。}
+
+\bi{For the pressure $\psi$, the limit of the log partition function per vertex, integration from large field gives}
+{对压强 $\psi$，即每点配分函数对数的极限，从大场积分得}
+\begin{equation}\label{pressure}
+ \psi(K,h)=K\bar d/2+\log(2\cosh h)-\tfrac12\sum_{n\ge1}a_n x^n/n.
+\end{equation}
+\bi{Indeed the constant comes from the all-plus term, and spin reversal handles negative fields. At $h_N=\atanh(1/\sqrt{N+1})$, monotonicity of the moments in $n$ and $(N/(N+1))^N\ge e^{-1}$ imply}
+{常数来自全正项，负场用自旋反演。取 $h_N=\atanh(1/\sqrt{N+1})$，利用矩随 $n$ 不增及 $(N/(N+1))^N\ge e^{-1}$ 得}
+\begin{equation}\label{trunc}
+ \sqrt{N+1}\,a_{N,o}\le e\, M_o(h_N)\le e .
+\end{equation}
+\bi{This uniform estimate also gives \eqref{pressure} at $h=0$ by absolute convergence. In particular the pressure difference at fixed $K>0$ tends to $K(\bar d_{\gr}-\bar d_{\geo})/2\ne0$ as $h\to\infty$.}
+{这一致估计通过绝对收敛也给出 $h=0$ 的式 \eqref{pressure}。特别地，固定 $K>0$，两种压强之差在 $h\to\infty$ 时趋于 $K(\bar d_{\gr}-\bar d_{\geo})/2\ne0$。}
+
+\paragraph{\bi{Application of the companion small-field estimate.}{配套稿小场估计的应用。}}
+\bi{Taking Theorem 1.2 of \cite{B11} as input, both limiting means turn on at its $K_{\rm u}$ in the order of limits $R\to\infty$, $h\downarrow0$. Write $\Delta=(K-K_{\rm u})_+$. By \eqref{trunc} and $\beta_N\asymp N^{-1/2}$, in the range $0<K\le K_{\rm u}+\varepsilon$ of that theorem, for $N\ge2$,}
+{以配套稿 \cite[定理 1.2]{B11} 为输入，按 $R\to\infty$ 再 $h\downarrow0$ 的次序，两种极限均值均在该文的 $K_{\rm u}$ 处发生转变。令 $\Delta=(K-K_{\rm u})_+$。由式 \eqref{trunc} 及 $\beta_N\asymp N^{-1/2}$，在该定理的 $0<K\le K_{\rm u}+\varepsilon$ 范围内，对 $N\ge2$ 有}
+\[
+ \ell_N\le C\big(\Delta^\kappa+\log^{-\kappa}(2N)\big),\qquad
+ 0\le\psi_N-\psi\le C x^{N+1}N^{-1/2}
+ \big(\Delta^\kappa+\log^{-\kappa}(2N)\big),
+\]
+\bi{where $\psi_N$ truncates \eqref{pressure}. Sum the tail and increase the constant for the finitely many small $N$. The positive-field mean has a right limit at zero by convexity of the pressure. The existence of the full radius limit removes the inner lower limit of \cite{B11}.}
+{其中 $\psi_N$ 将式 \eqref{pressure} 截至 $N$ 项，误差界由尾项求和得到，有限多个小 $N$ 可放大常数处理。由压强凸性，正场平均磁化在零处有右极限。整列半径极限的存在使文献 \cite{B11} 的内层下极限可换成极限。}
+
+\bi{At equality the pointwise bound in the last section of \cite{B11}, with its cutoff $T$ a sufficiently small multiple of $\log(2/h)$, also gives $\E M_o(h)^2\le C\log^{-2\kappa}(2/h)$ for small $h$. Indeed below depth $T$ the bound is $C(1+\mathrm{depth})^\kappa T^{-\kappa}+Ch e^{C_4 T}$ and the depth tail is exponential. The estimate passes to the limit at fixed $h$ by local approximation. For $j\le N/2$ bound $a_{N-j,o}$ by \eqref{trunc} at $\lfloor N/2\rfloor$, and $\sum_{j\le N/2}a_{j,o}\le C\sqrt N\, M_o(h_{\lfloor N/2\rfloor})$ by retaining those terms. Symmetry gives}
+{在等号处，用文献 \cite{B11} 最后一节的逐点界，将该处的截断 $T$ 取为 $\log(2/h)$ 的充分小常数倍，还可得小场下 $\E M_o(h)^2\le C\log^{-2\kappa}(2/h)$。事实上深度不超过 $T$ 时界为 $C(1+\text{深度})^\kappa T^{-\kappa}+Ch e^{C_4 T}$，深度尾部又指数衰减。固定 $h$ 时由局部逼近传到极限。对 $j\le N/2$，用式 \eqref{trunc} 在 $\lfloor N/2\rfloor$ 处控制 $a_{N-j,o}$，另由保留前段项得 $\sum_{j\le N/2}a_{j,o}\le C\sqrt N\, M_o(h_{\lfloor N/2\rfloor})$。由对称性得}
+\[
+ \E\sum_{j=0}^N a_{j,o}a_{N-j,o}\le C\log^{-2\kappa}(2N).
+\]
+\bi{The expectation follows the convolution. None of the recurrence arguments below uses a phase-transition estimate.}
+{这里先作卷积再取平均。后续的递推证明均不依赖相变估计。}

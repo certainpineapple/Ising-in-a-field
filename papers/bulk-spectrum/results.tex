@@ -1,0 +1,84 @@
+\section{\bi{Two measurements across a cut}{两种跨切口测量}}
+\bi{At zero field take the nearest-neighbor Ising model with edge weights $\exp(K\sigma_i\sigma_j)$, $\sigma_i=\pm1$, $K=\tfrac12\log(1+\sqrt 2)$. Tile $D=(-1,1)^2$ by squares of side $1/L$ and put a spin at each center. We use the free square ($\sq$) and, on the same sites, the restriction of the infinite-volume free state ($\pl$). Let $\theta(x,y)=(-x,y)$. We measure}
+{取零场最近邻 Ising 模型，每条边权重为 $\exp(K\sigma_i\sigma_j)$，其中 $\sigma_i=\pm1$，$K=\tfrac12\log(1+\sqrt 2)$。将 $D=(-1,1)^2$ 分成边长为 $1/L$ 的方格，每格中心放一个自旋。分别取自由边界正方形（$\sq$）和无穷体积自由态在相同格点上的限制（$\pl$）。令 $\theta(x,y)=(-x,y)$，测量}
+\[
+ M_{d,L}^b(z,w)=\langle \sigma_z\sigma_{\theta w}\rangle_b,\qquad b=\sq,\pl.
+\]
+\bi{For $d=2$ we keep all centers in $X_2=(0,1)\times(-1,1)$. For $d=1$ we use the row $y=1/(2L)$ on the right and identify its horizontal coordinates with centers in $X_1=(0,1)$. Use Lebesgue measure on $X_d$.}
+{当 $d=2$ 时保留 $X_2=(0,1)\times(-1,1)$ 内的全部格心。当 $d=1$ 时取右侧 $y=1/(2L)$ 的一行，将横坐标对应到 $X_1=(0,1)$ 中的小区间中心。在 $X_d$ 上取 Lebesgue 测度。}
+
+\bi{For a compact self-adjoint operator $B$ let $N_\pm(t,B)$ count eigenvalues of $\pm B$ strictly above $t>0$. Arrange them downwards as $\lambda_n^\pm(B)$, padding by zeros. Write $s_n(B)$ for singular values, $N=N_++N_-$ and put}
+{对紧自伴算子 $B$，记 $N_\pm(t,B)$ 为 $\pm B$ 严格大于 $t>0$ 的本征值个数。将各支的正数按降序排为 $\lambda_n^\pm(B)$，不足处补零。记奇异值为 $s_n(B)$，令 $N=N_++N_-$，并取}
+\[
+ p=\tfrac14,\qquad \amp=2^{5/24}e^{3\zeta'(-1)},\qquad
+ R(z)=\rad_D(z).
+\]
+\bi{Here $\amp$ is the planar two-point amplitude in Euclidean lattice units, and $R(z)$ is the conformal radius.}
+{这里 $\amp$ 是以格距为单位、按欧氏距离定义的平面两点振幅，$R(z)$ 是共形半径。}
+
+\begin{theorem}\label{th:limit}
+\bi{Embed each coordinate vector as the normalized indicator of its cell in $X_d$ and extend by zero on the orthogonal complement. There are positive trace class integral operators $K_d^b$, given in \eqref{kernels}, such that}
+{将每个坐标向量嵌为 $X_d$ 内相应小格的归一化示性函数，算子在正交补上补零。存在由 \eqref{kernels} 给出的正迹类积分算子 $K_d^b$，使得}
+\begin{equation}\label{tracenorm}
+ \lim_{L\to\infty}\norm{L^{p-d}M_{d,L}^b-K_d^b}_1=0 .
+\end{equation}
+\bi{In particular, the singular value lists converge in $\ell^1$. The same norm limit holds for differences, with limiting operator $\Delta_d=K_d^\pl-K_d^\sq$.}
+{特别地，奇异值序列在 $\ell^1$ 中收敛。两者之差也按同一范数收敛，极限记为 $\Delta_d=K_d^\pl-K_d^\sq$。}
+\end{theorem}
+
+\bi{To specify the constants for area sampling, use $\beta=p$ or $p-1$. Set $a_\beta=2-\beta$, $q_\beta=1/a_\beta$. Define the Hankel operator $H_\beta$ on $L^2(0,\infty)$ by the kernel $h_\beta(s+t)$, where}
+{为写出面积取样的常数，取 $\beta=p$ 或 $p-1$，令 $a_\beta=2-\beta$，$q_\beta=1/a_\beta$。在 $L^2(0,\infty)$ 上定义 Hankel 算子 $H_\beta$，核为 $h_\beta(s+t)$，其中}
+\begin{equation}\label{normal}
+ h_\beta(u)=\frac{\sqrt{\pi}}{\Gamma(\beta/2)}
+ \int_0^\infty v^{(\beta-1)/2-1}\exp(-vu^2-1/(4v))\dd v .
+\end{equation}
+\[
+ W_\beta^\pm=\frac1\pi\sum_{j\ge1}\lambda_j^\pm(H_\beta)^{q_\beta}.
+\]
+\begin{theorem}\label{th:area}
+\bi{For area sampling, as $t\downarrow0$,}
+{面积取样时，当 $t\downarrow0$，}
+\begin{align}
+ t^{4/7} N(t,K_2^b)&\longrightarrow 2 \amp^{4/7} W_p^+,\qquad b=\pl,\sq,\label{area}\\
+ t^{4/11} N_\pm(t,\Delta_2)&\longrightarrow
+ W_{p-1}^\pm \int_{-1}^1 \left(\frac{\amp}{2 R(\ii y)}\right)^{4/11}\dd y .\label{corr}
+\end{align}
+\bi{All displayed limits are finite and strictly positive. Equivalently $s_n(K_2^b)\sim c n^{-7/4}$ and $\lambda_n^\pm(\Delta_2)\sim c_\pm n^{-11/4}$, where $c,c_\pm$ are the respective limits raised to powers $7/4,11/4$.}
+{上述各极限均有限且严格为正。等价地，$s_n(K_2^b)\sim c n^{-7/4}$，$\lambda_n^\pm(\Delta_2)\sim c_\pm n^{-11/4}$，其中 $c,c_\pm$ 由相应极限分别取 $7/4,11/4$ 次幂得到。}
+\end{theorem}
+
+\begin{theorem}\label{th:line}
+\bi{For row sampling, as $T\to\infty$,}
+{中心行取样时，当 $T\to\infty$，}
+\begin{align}
+ N(e^{-T},K_1^b)&=\frac{2T^2}{3\pi^2}+O(T^{3/2}),\qquad b=\pl,\sq,\label{row1}\\
+ N_-(e^{-T},\Delta_1)&=\frac{2T^2}{7\pi^2}+O(T^{3/2}),\qquad
+ N_+(e^{-T},\Delta_1)\asymp T.\label{row2}
+\end{align}
+\bi{In particular $-\log s_n(K_1^b)=\pi\sqrt{3n/2}+O(n^{1/4})$ and $-\log\lambda_n^-(\Delta_1)=\pi\sqrt{7n/2}+O(n^{1/4})$.}
+{特别地，$-\log s_n(K_1^b)=\pi\sqrt{3n/2}+O(n^{1/4})$，$-\log\lambda_n^-(\Delta_1)=\pi\sqrt{7n/2}+O(n^{1/4})$。}
+\end{theorem}
+
+\bi{No entry increases upon passing from the plane to the free square. Yet the quadratic form can increase for observables with signed weights. For any fixed $k$, the difference of the two lattice matrices has at least $k$ negative eigenvalues for all sufficiently large $L$, by \eqref{tracenorm}. The same holds for positive eigenvalues in both geometries. The row estimate gives $-\log\lambda_n^+(\Delta_1)\asymp n$, with no claim about the coefficient of $n$. These statements concern the spectrum of the difference. They give no termwise expansion for the difference of the ordered eigenvalues. All tail limits follow the continuum limit.}
+{从平面改到自由方格时各矩阵元都不增，带正负权重的观测量所给的二次型却能增大。由 \eqref{tracenorm}，给定任意 $k$，对充分大的 $L$，两个格点矩阵之差至少有 $k$ 个负本征值。两种取样的正本征值也都有这一性质。对中心行只给出 $-\log\lambda_n^+(\Delta_1)\asymp n$，尚未确定 $n$ 的系数。这些结论针对差算子的谱，不能据此给出排序后本征值之差的逐项展开。所有谱尾极限均在连续极限之后。}
+
+\begin{corollary}\label{cor:trace}
+\bi{Fix $b=\sq$ or $\pl$. Let $r_{d,L}(\eps)$ be the least number of leading singular values of $M_{d,L}^b$ whose sum is at least $(1-\eps)\tr M_{d,L}^b$, $0<\eps<1$. Write $\tau=\tr K_2^b$ and let $c$ be as in Theorem~\ref{th:area}. For either choice of $\liminf$ or $\limsup$ in $L$, the resulting quantities have the following asymptotics as $\eps\downarrow0$.}
+{固定 $b=\sq$ 或 $\pl$，取 $0<\eps<1$。记 $r_{d,L}(\eps)$ 为使 $M_{d,L}^b$ 前若干项奇异值之和至少达到 $(1-\eps)\tr M_{d,L}^b$ 所需的最少项数。记 $\tau=\tr K_2^b$，$c$ 同定理 \ref{th:area}。对 $L$ 取下极限或上极限，所得量在 $\eps\downarrow0$ 时均满足以下渐近式。}
+\[
+ \limsup_{L\to\infty}r_{2,L}(\eps)\sim\left(\frac{4c}{3\tau\eps}\right)^{4/3},
+ \qquad
+ \limsup_{L\to\infty}r_{1,L}(\eps)\sim\frac{2}{3\pi^2}\log^2(1/\eps).
+\]
+\end{corollary}
+\begin{proof}
+\bi{Beyond $r$ terms the limiting area tail is asymptotic to $(4c/3)r^{-3/4}$. The negative logarithm of the row tail is asymptotic to $\pi\sqrt{3r/2}$, by bracketing with $\sum_{j>r}e^{-a\sqrt j}\asymp_a\sqrt r\,e^{-a\sqrt r}$ for $a$ just below or above $\pi\sqrt{3/2}$. Test the stated equivalents multiplied by $1\pm\eta$, rounding to integers. For fixed small $\eta>0$ the resulting strict inequalities hold first for sufficiently small $\eps$ in the limit operator and then for sufficiently large $L$ by Theorem~\ref{th:limit}. Let $\eta\downarrow0$.}
+{前 $r$ 项之后的极限面积谱尾和渐近为 $(4c/3)r^{-3/4}$。取 $a$ 略小或略大于 $\pi\sqrt{3/2}$，用 $\sum_{j>r}e^{-a\sqrt j}\asymp_a\sqrt r\,e^{-a\sqrt r}$ 夹逼，得中心行谱尾和的负对数渐近为 $\pi\sqrt{3r/2}$。将上述等价量乘 $1\pm\eta$ 后取整。固定小的 $\eta>0$，当 $\eps$ 充分小时，相应的严格不等式对极限算子成立。再由定理 \ref{th:limit} 知对充分大的 $L$ 也成立。令 $\eta\downarrow0$ 即得。}
+\end{proof}
+
+\subsection{\bi{Relation to earlier results}{与前作的关系}}
+\bi{Laptev's theorem \cite[p.~1039, (3)]{L74} already gives the leading term of \eqref{row1} in the plane. His work on reflections and integral operators \cite{L77,L81} gives the local models of \eqref{area} and \eqref{corr}, including the half-line operators and signed counts. We give the flat calculation under our Fourier convention and estimate the singular coefficient at both endpoints. The coefficient in \eqref{corr} comes from the spin fusion rule \cite[Theorem~6.3, (6.12)]{CHI2}. For the row we control a nonseparable analytic multiplier after the leading singularity cancels.}
+{平面情形 \eqref{row1} 的首项已有 Laptev 的定理 \cite[第 1039 页，式 (3)]{L74}。他对反射与积分算子的工作 \cite{L77,L81} 也给出了 \eqref{area}、\eqref{corr} 的局部模型，包括半轴算子与分符号计数。下文按本文的 Fourier 约定给出平直切口的计算，并估计两个端点的奇异系数。式 \eqref{corr} 中的系数来自自旋融合规则 \cite[定理 6.3，式 (6.12)]{CHI2}。中心行的关键在于首项抵消后控制不可直接分离的解析因子。}
+
+\bi{Earlier notes in this series study exact rank in an interior window \cite{Grid}, a logarithmic count for a fixed number of layers near a free side \cite{Layers}, and maximum entrywise relative error on a diagonal \cite{Chains}. An earlier calculation for the present geometry gave two-sided bounds at the orders $n^{-7/4}$ and $\exp(-\Theta(\sqrt n))$. Here we compare the two limiting states and determine the tails of the change itself.}
+{本系列前作分别研究了内区窗口的精确秩 \cite{Grid}、自由边附近固定层数的对数计数 \cite{Layers}，以及对角线上的最大逐项相对误差 \cite{Chains}。本项目对当前几何的早期计算给出了 $n^{-7/4}$ 和 $\exp(-\Theta(\sqrt n))$ 两种阶的双边估计。本文比较两个极限态，并求边界引起的变化本身的谱尾。}

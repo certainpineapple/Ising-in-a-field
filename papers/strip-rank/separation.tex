@@ -1,0 +1,72 @@
+\section{\bi{Two separation arguments}{两条谱分离论证}}\label{sec:nr}
+\bi{Set $Q_x=\cosh(2K)=(1+t^2)/(1-t^2)$. By the tridiagonal recurrence, cf.\ \cite[(45)]{Hucht},}
+{置 $Q_x=\cosh(2K)=(1+t^2)/(1-t^2)$。由三对角递推，参见 \cite[式 (45)]{Hucht}，}
+\begin{gather}
+ \lambda_i=\cosh(2h) Q-\sinh(2h)u x_i,\qquad
+ U_k(x_i)-2Q_x w U_{k-1}(x_i)+w^2 U_{k-2}(x_i)=0,\label{eq:ch}\\
+ U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta .\nonumber
+\end{gather}
+\bi{Indeed the two endpoint shifts divided by $\xi$ have sum $2Q_x w$ and product $w^2$. At all positive finite couplings the $\lambda_i$ are simple and greater than one. The issue is whether the $\gamma_i=\operatorname{arcosh}\lambda_i$ can have an identically vanishing linear combination on a given curve.}
+{事实上，两个端点修正除以 $\xi$ 后的和为 $2Q_x w$，积为 $w^2$。在所有有限正耦合下，各 $\lambda_i$ 互异且大于一。问题在于 $\gamma_i=\operatorname{arcosh}\lambda_i$ 的线性组合是否可沿整条给定曲线恒为零。}
+
+\subsection{\bi{Fixed anisotropy as temperature varies}{定各向异性比的变温路径}}
+\bi{As $K\downarrow0$ and $H=\rho K$, $w=\rho t+O(t^3)$. Set $N=k+1$ and $x=(z+z^{-1})/2$ locally. Each simple root continuing $\cos(\pi j/N)$, $1\le j\le k$, satisfies}
+{当 $K\downarrow0$ 且 $H=\rho K$ 时，$w=\rho t+O(t^3)$。置 $N=k+1$，局部取 $x=(z+z^{-1})/2$。从 $\cos(\pi j/N)$，$1\le j\le k$，延拓的各简单根满足}
+\[
+ z=\zeta\left(\frac{1-2Q_x w z+w^2 z^2}{1-2Q_x w/z+w^2/z^2}\right)^{1/(2N)},
+ \qquad \zeta=e^{\ii\pi j/N}.
+\]
+\bi{Take the branch with quotient power one at zero. Temporarily regard $\zeta$ as indeterminate. Iteration shows the coefficient of $t^l$ in $z/\zeta$ has Laurent frequencies of absolute value at most $l$, since a factor $z$ or $1/z$ is accompanied by $w$. Products, inverses with constant term one, and their logarithms preserve the bound. The same holds for}
+{取零点处商的幂为一的分支。暂将 $\zeta$ 看成不定元。因 $z$ 或 $1/z$ 出现时伴随因子 $w$，逐次代入可知 $z/\zeta$ 中 $t^l$ 的系数只含绝对值至多 $l$ 的 Laurent 频率。乘积、常数项为一时的逆与对数均保持此界。以下两式也满足该界，}
+\[
+ 2t\lambda=(1+t^2)Q-(1-t^2)u(z+z^{-1})/2,\qquad
+ \gamma+\log t=\log(2t\lambda)+f(\lambda^{-2}),
+\]
+\bi{where $f$ is analytic with $f(0)=0$. Symmetry under $\zeta\mapsto\zeta^{-1}$ makes the order-$l$ coefficient a polynomial of degree at most $l$ in $(\zeta+\zeta^{-1})/2$. To find its leading Laurent frequency, keep precisely the terms $t^l\zeta^l$. This operation respects multiplication because lower frequencies cannot catch up. The $f$ term drops out by its extra factor $t^2$. With $Y=\rho t\zeta$, the surviving part of $\rho t z$ solves $v=Y(1-v)^{1/N}$ and that of $\gamma+\log t$ is $\log(1-v)$. Lagrange inversion gives}
+{其中 $f$ 在零点解析且 $f(0)=0$。由 $\zeta\mapsto\zeta^{-1}$ 的对称性，第 $l$ 阶系数是 $(\zeta+\zeta^{-1})/2$ 的至多 $l$ 次多项式。为求最高频，只保留 $t^l\zeta^l$ 各项。低频无法在乘积中赶上最高频，因此该操作保持乘法。$f$ 项因多出 $t^2$ 因子而消失。令 $Y=\rho t\zeta$，则 $\rho t z$ 保留下来的部分满足 $v=Y(1-v)^{1/N}$，而 $\gamma+\log t$ 保留 $\log(1-v)$。由 Lagrange 反演，}
+\[
+ [Y^l]\log(1-v)=-\frac{(-1)^{l-1}}{l}\binom{l/N-1}{l-1}\ne0
+ \qquad (1\le l\le k-1).
+\]
+\bi{Thus the logarithmic term and the next $k-1$ coefficients give an invertible polynomial evaluation matrix at the $k$ distinct cosines.}
+{故对数项及随后 $k-1$ 阶系数在 $k$ 个互异余弦值上的取值矩阵可逆。}
+
+\subsection{\bi{Varying anisotropy along the critical curve}{沿临界线改变各向异性}}
+\bi{Now $H=h$ so $2Q_x w=1+w^2$. Write $n=2k+1$. Near $w=0$ the numerator in \eqref{eq:ch} reduces, after division by $2\sin(\theta/2)$, to}
+{现在 $H=h$，故 $2Q_x w=1+w^2$。写 $n=2k+1$。在 $w=0$ 附近，将 \eqref{eq:ch} 化成三角形式，分子除以 $2\sin(\theta/2)$ 后为}
+\[
+ \cos(n\theta/2)-w^2\cos((n-2)\theta/2).
+\]
+\bi{The initial angles are $\theta_j=(2j-1)\pi/n$, $1\le j\le k$. Put $Z=e^{\ii\theta/2}$ and $\zeta=e^{\ii\theta_j/2}$. The local equation and the positive real branch of the rate are}
+{起始角为 $\theta_j=(2j-1)\pi/n$，$1\le j\le k$。置 $Z=e^{\ii\theta/2}$，$\zeta=e^{\ii\theta_j/2}$。局部方程和速率的正实分支分别为}
+\[
+ Z=\zeta\left(\frac{1-w^2 Z^2}{1-w^2/Z^2}\right)^{1/(2n)},\qquad
+ \gamma=2\operatorname{arsinh}\left(\frac{w(Z-Z^{-1})}{\ii(1-w^2)}\right).
+\]
+\bi{Indeed $\cosh\gamma=1+u^2(1-\cos\theta)$. At each odd order $l$ the coefficient of $\gamma$ is antisymmetric in $\zeta,\zeta^{-1}$, with odd frequencies of absolute value at most $l$ by the same iteration. It is an odd polynomial of degree at most $l$ in $\sin(\theta_j/2)$. Keeping the top frequencies and writing $Y=w\zeta$ gives $v=Y(1-v^2)^{1/(2n)}$ and $-2\ii\arcsin v$. For $l=2b+1$,}
+{事实上 $\cosh\gamma=1+u^2(1-\cos\theta)$。在各奇数阶 $l$，由同样的迭代，$\gamma$ 的系数关于 $\zeta,\zeta^{-1}$ 反对称，只含绝对值至多为 $l$ 的奇频率。因此它是 $\sin(\theta_j/2)$ 的至多 $l$ 次奇多项式。保留最高频并令 $Y=w\zeta$，得到 $v=Y(1-v^2)^{1/(2n)}$ 和 $-2\ii\arcsin v$。当 $l=2b+1$ 时，}
+\[
+ [Y^l](-2\ii\arcsin v)=-\frac{2\ii}{l}(-1)^b
+  \binom{l/(2n)-1/2}{b}\ne0\qquad(0\le b<k).
+\]
+\bi{The first $k$ odd coefficients are independent since the positive sines have distinct squares. This argument is separate from the temperature-ray argument.}
+{这些正弦值均为正且平方互异，所以前 $k$ 个奇数阶系数独立。这条论证与定比变温路径的证明分开。}
+
+\subsection{\bi{Finiteness of the exceptional set}{例外集的有限性}}
+\bi{For $z+z^{-1}=2\lambda_i$ choose either root in each coordinate. Multiply $\prod_i z_i^{d_i}-1$ over all finitely many nonzero vectors $d$ in \eqref{eq:nr}. This Laurent polynomial is invariant under permutations and each inversion $z_i\mapsto z_i^{-1}$. It is a symmetric polynomial in the $\lambda_i$ by the recurrence for $z^a+z^{-a}$. Hence it is rational in $t,w$ with denominators nonzero in the open square. Neither argument above permits any factor to vanish identically on its curve. On the critical line $t=(1-w)/(1+w)$ the numerator becomes a nonzero polynomial after clearing denominators. On a temperature ray substitute $t=\tanh K$ and $w=\tanh(\rho K)$. Clearing positive denominators gives a finite nonzero sum of exponentials with real rates. After combining equal rates this has finitely many zeros by induction, dividing by one exponential and applying Rolle's theorem. This also covers irrational $\rho$.}
+{在每个坐标选取 $z+z^{-1}=2\lambda_i$ 的任一根。将 $\prod_i z_i^{d_i}-1$ 对 \eqref{eq:nr} 中所有非零向量 $d$ 取积。所得 Laurent 多项式在置换和各个反演 $z_i\mapsto z_i^{-1}$ 下不变。由 $z^a+z^{-a}$ 的递推，它是 $\lambda_i$ 的对称多项式，因而为 $t,w$ 的有理函数，分母在开单位正方形中非零。上面两条论证分别保证在对应曲线上无因子恒为零。在临界线上 $t=(1-w)/(1+w)$，清分母后分子是非零多项式。在定比变温路径上代入 $t=\tanh K$ 和 $w=\tanh(\rho K)$，清去正分母得非零的有限实指数和。合并同指数后，除以一项指数函数再用 Rolle 定理归纳，即知零点有限。这也包括无理比值 $\rho$。}
+
+\subsection{\bi{Resonance without loss of rank}{共振而秩不降的例子}}
+\bi{Condition \eqref{eq:nr} is sufficient. To see why it need not be necessary, take $k=2$ and put $C_H=\cosh H$, $U_H=\sinh H$. In the bases $(1,\sigma_1\sigma_2)$ and $(\sigma_1,\sigma_2)$ the even and odd blocks of $S$ are}
+{式 \eqref{eq:nr} 给出充分条件。取 $k=2$ 即可看出它未必必要。记 $C_H=\cosh H$，$U_H=\sinh H$。在基 $(1,\sigma_1\sigma_2)$ 和 $(\sigma_1,\sigma_2)$ 下，$S$ 的偶块和奇块分别为}
+\[
+ \begin{pmatrix}C_H&tU_H\\ tU_H&t^2C_H\end{pmatrix},
+ \qquad t\begin{pmatrix}C_H&U_H\\ U_H&C_H\end{pmatrix}.
+\]
+\bi{Their eigenvalues are $te^{\pm\ell}$ and $te^{\pm H}$, with $\cosh\ell=C_H\cosh(2h)$ and $\ell>H$. Flipping the two occupations separately from the largest eigenstate gives the two rates $\ell-H$ and $\ell+H$. Along any ray $H=\rho K$ the equation}
+{两块本征值分别为 $te^{\pm\ell}$ 和 $te^{\pm H}$，其中 $\cosh\ell=C_H\cosh(2h)$ 且 $\ell>H$。从最大本征态出发分别翻转两个占据数，即得两速率 $\ell-H$ 与 $\ell+H$。沿每条射线 $H=\rho K$，方程}
+\[
+ \cosh(2h)=4 C_H^2-3
+\]
+\bi{has a unique positive solution, as the left side decreases from infinity to one and the right side increases from one to infinity. Then $\ell=3H$, violating \eqref{eq:nr}. Yet $v_{11}=t^{-1/2}\sigma_1$ and the coefficient of $\sigma_2$ in $v_{12}=S^{-1}O_1S\vac$ equals $C_HU_H(t^2-1)t^{-3/2}\ne0$. Thus either row, and hence any nonempty set of rows, gives rank two for every $K,H>0$ and $L\ge2$.}
+{有唯一正解，因为左侧从无穷降至一，右侧从一增至无穷。此时 $\ell=3H$，不满足式 \eqref{eq:nr}。但 $v_{11}=t^{-1/2}\sigma_1$，且 $v_{12}=S^{-1}O_1S\vac$ 的 $\sigma_2$ 系数为 $C_HU_H(t^2-1)t^{-3/2}\ne0$。因此对所有 $K,H>0$ 和 $L\ge2$，任一单行均给出秩二，任意非空行集也一样。}

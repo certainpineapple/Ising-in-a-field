@@ -3,11 +3,11 @@
 \bi{The cusp at coexistence immediately rules out a jointly analytic kernel on a compact domain extending through both signs of the field. A stronger test asks what can hold on the positive side alone. Fix $d\ge2$ and an isotropic $K$ sufficiently large. Isakov \cite[Theorem 5 and (3.16)]{Isakov} gives a $C^\infty$ right extension of $P(H)=p_d(K,H)$ to zero with}
 {在两相共存处，一阶尖点已经排除了在紧积分域上联合解析且跨越正负场的核。更进一步，可以只考察正场一侧。固定 $d\ge2$ 及充分大的各向同性 $K$。由 Isakov \cite[定理 5 及式 (3.16)]{Isakov}，$P(H)=p_d(K,H)$ 从右侧光滑至零点，且}
 \begin{equation}\label{isakov}
- |P^{(m)}(0^+)|\ge c^m(m!)^{d/(d-1)}
- \qquad\bi{\text{along an unbounded sequence of orders }m}{\text{对一列无界的阶数 }m}
+ c^m(m!)^{d/(d-1)}\le |P^{(m)}(0^+)|\le C^m(m!)^{d/(d-1)}
+ \qquad(m\ge m_0)
 \end{equation}
-\bi{for some $c>0$. In the normalization of \cite[p.~429]{Isakov}, a disagreement costs $E=2K$ and a negative spin has field weight $e^h$ with $h=-2H$. Thus $P=dK+H+F(2K,-2H)$. Fixed boundary terms vanish per site. For $m\ge2$ the factor in taking field derivatives is $(-2)^m$, and passage from Taylor coefficients to derivatives contributes $m!$. The infinite-volume statement on pp.~438--439 is needed here. See also Friedli and Pfister \cite[Proposition 2.4 and Lemmas 2.6--2.7]{FP}. We use no assertion for the entire ordered phase.}
-{其中 $c>0$。按文献 \cite[第 429 页]{Isakov} 的归一化，异号边代价为 $E=2K$，负自旋场权重为 $e^h$，$h=-2H$。故 $P=dK+H+F(2K,-2H)$。固定边界项除以体积后消失。对 $m\ge2$，外场求导产生 $(-2)^m$，由泰勒系数换成导数还要乘 $m!$。这里需要原文第 438--439 页的无限体积结论。另见 Friedli 和 Pfister \cite[命题 2.4 与引理 2.6--2.7]{FP}。以下不将这一输入推广至整个有序相。}
+\bi{for some $0<c<C$. See also Friedli's explicit restatement \cite[Theorem 1.1, (1.35)--(1.36)]{Friedli}. In the normalization of \cite[p.~429]{Isakov}, a disagreement costs $E=2K$ and a negative spin has field weight $e^h$ with $h=-2H$. Thus $P=dK+H+F(2K,-2H)$. Fixed boundary terms vanish per site. For $m\ge2$ the factor in taking field derivatives is $(-2)^m$, and passage from Taylor coefficients to derivatives contributes $m!$. The infinite-volume statement on pp.~438--439 is needed here. See also Friedli and Pfister \cite[Proposition 2.4 and Lemmas 2.6--2.7]{FP}. We use no assertion for the entire ordered phase.}
+{其中 $0<c<C$。两侧估计亦见 Friedli 的转述 \cite[定理 1.1，式 (1.35)--(1.36)]{Friedli}。按文献 \cite[第 429 页]{Isakov} 的归一化，异号边代价为 $E=2K$，负自旋场权重为 $e^h$，$h=-2H$。故 $P=dK+H+F(2K,-2H)$。固定边界项除以体积后消失。对 $m\ge2$，外场求导产生 $(-2)^m$，由泰勒系数换成导数还要乘 $m!$。这里需要原文第 438--439 页的无限体积结论。另见 Friedli 和 Pfister \cite[命题 2.4 与引理 2.6--2.7]{FP}。以下不将这一输入推广至整个有序相。}
 
 \begin{proof}[\bi{Proof of C}{定理 C 的证明}]
 \bi{By \eqref{isakov} the Taylor series of $P$ has radius zero. This also holds for $P^{(l)}$, since otherwise integrating its series $l$ times would give a positive radius for $P$. Write $a_j=P^{(l+j)}(0^+)/j!$. For each $j$ consider}
@@ -52,7 +52,3 @@
 \]
 \bi{The derivative formula follows by domination at each fixed order. This elementary integral attains exactly the factorial order $d/(d-1)$ up to exponential factors. Growth alone cannot exclude this order.}
 {逐阶用支配收敛即得导数公式。略去指数因子，该初等积分恰有 $d/(d-1)$ 的阶乘增长阶。单凭增长阶无法排除等号情形。}
-
-\section{\bi{Scope of the construction}{构造的适用范围}}
-\bi{The integral formulas settle a question about allowed operations. They retain the cost of counting spin configurations, together with the cost of resolving increasingly fine oscillations. For example, a three-dimensional box of side eight in \eqref{boxvalue} already has $2^{512}$ spin configurations. Lemma~\ref{sum} replaces enumeration by operations on very large integers. Even the smooth endpoint in A does not give practical bounds for quadrature. For critical parameters the finite-set test supplies convergence without an effective error estimate in the present argument. The obstruction concerns a fixed low temperature and a whole one-sided field germ. It leaves open the search for substantially simpler representations, particularly ones useful for estimating observables.}
-{这些积分公式回答了在给定运算规则下能否表示的问题。计算时仍须承担自旋构型计数的代价，还要分辨越来越细的振荡。例如在 \eqref{boxvalue} 中，边长仅为八的三维盒就有 $2^{512}$ 个构型。引理~\ref{sum} 将枚举改写成了对极大整数的运算。即使 A 的端点光滑，本文的估计也不足以指导实际数值求积。对临界参数，有限集判据在这里给出了收敛性，但没有给出有效的误差估计。排除结论针对固定低温下的整个单侧外场函数芽。寻找更简单、特别是能实际估计物理量的表示，仍是开放的问题。}

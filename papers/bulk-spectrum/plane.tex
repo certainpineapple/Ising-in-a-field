@@ -1,0 +1,99 @@
+\section{\bi{The flat cut}{平直切口}}\label{sec:flat}
+\bi{The following calculation specializes the boundary spectral law of Laptev \cite[Theorem~1 and Sec.~4]{L77}, \cite[Theorems~1, 5, 6 and Lemma~11]{L81}. In particular, the use of periodic tangential modes and an operator on the normal half-line follows \cite[pp.~103--107, 111--113]{L81}. We include details to fix constants and handle the ends of a finite segment.}
+{下列计算是 Laptev 边界谱律 \cite[定理 1 和第 4 节]{L77}、\cite[定理 1、5、6 和引理 11]{L81} 的特例。沿切向取周期模、沿法向取半轴算子的做法见 \cite[第 103--107、111--113 页]{L81}。为核定常数并处理有限线段的两端，下面给出细节。}
+
+\subsection{\bi{Estimates for localized kernels}{局部核的估计}}
+\bi{We use $N(t,B)=\#\{j:s_j(B)>t\}$ also without self-adjointness. The min--max principle gives}
+{非自伴算子也记 $N(t,B)=\#\{j:s_j(B)>t\}$。由极小极大原理，}
+\begin{equation}\label{fan}
+ N_\pm(t+u,B+E)\le N_\pm(t,B)+N(u,E)
+\end{equation}
+\bi{for self-adjoint sums with self-adjoint summands, and analogously for singular values. One intersects the two subspaces on which the respective bounds hold. Thus a limit of $t^{1/a}N_\pm(t,B)$ is unchanged by an error $s_n(E)=o(n^{-a})$. More generally one may pass from approximants to $B$ if the error obeys $\limsup_n n^a s_n(E)\le\eps$ with $\eps\to0$. Apply \eqref{fan} in both directions, first taking $u=\eta t$ with fixed $\eta>0$, then sending $\eps$ and finally $\eta$ to zero.}
+{此式适用于自伴算子相加，奇异值计数有同样的不等式。只需将满足相应上界的两个子空间相交。因此，$s_n(E)=o(n^{-a})$ 的误差不改变 $t^{1/a}N_\pm(t,B)$ 的极限。更一般地，若一系列近似的误差满足 $\limsup_n n^a s_n(E)\le\eps$ 且 $\eps\to0$，则可由近似算子传递此极限。对两个方向使用 \eqref{fan}，先取 $u=\eta t$ 且固定 $\eta>0$，再令 $\eps$ 和 $\eta$ 依次趋于零。}
+
+\bi{Call a compact operator rapidly decreasing if $s_n=O_m(n^{-m})$ for every $m>0$. We record two elementary approximation estimates.}
+{若对任意 $m>0$ 都有 $s_n=O_m(n^{-m})$，以下称该紧算子的奇异值快速下降。先记下两条初等逼近估计。}
+
+\begin{lemma}\label{lem:blocks}
+\bi{Suppose $s_n(E_j)\le C 2^{-\gamma j} n^{-a}$ for $j\ge0$, $\gamma,a>0$. Then $s_n(\sum_{j\ge k}E_j)\le C'2^{-\gamma k} n^{-a}$.}
+{若 $j\ge0$ 时 $s_n(E_j)\le C2^{-\gamma j} n^{-a}$，其中 $\gamma,a>0$，则 $s_n(\sum_{j\ge k}E_j)\le C'2^{-\gamma k} n^{-a}$。}
+
+\bi{Consider next a kernel on a bounded rectangle in $X_2$ supported at $r\le C_0 d$, $0<d\le 2$, with $y$ ranging over an interval of length $O(d)$. On each shell $r\asymp h\le C_0d$ assume its derivatives of order $m$ in the output variable are bounded by $C_m B h^{a-2-m}$ for all $m\ge0$. Then}
+{再考虑 $X_2$ 内有界矩形上的核，其支撑满足 $r\le C_0 d$，$0<d\le 2$，且 $y$ 落在长为 $O(d)$ 的区间。设在各壳层 $r\asymp h\le C_0d$ 上，核对输出变量各阶导数均以 $C_m B h^{a-2-m}$ 为界，$m\ge0$。则}
+\begin{equation}\label{local}
+ s_n\le C' B d^a n^{-a}.
+\end{equation}
+\bi{If on each shell the allowed $y$ lie in a bounded number of intervals of length $O(h)$, the singular values decrease rapidly. The estimates allow bounded multipliers of modulus at most one in each variable separately, outside the differentiated kernel.}
+{若每层允许的 $y$ 都落在有界个长度为 $O(h)$ 的区间中，则奇异值快速下降。被求导的核之外可在两个变量上各自另乘模至多为一的有界函数。}
+\end{lemma}
+\begin{proof}
+\bi{For the sum, give term $j$ rank $\lfloor n\,2^{-\gamma(j-k)/(2a)}\rfloor$. The total is $O(n)$ and the norm errors sum to $O(2^{-\gamma k} n^{-a})$.}
+{对和式，给第 $j$ 项分配秩 $\lfloor n\,2^{-\gamma(j-k)/(2a)}\rfloor$。总秩为 $O(n)$，各项范数误差之和为 $O(2^{-\gamma k} n^{-a})$。}
+
+\bi{Insert a smooth dyadic partition in $r$, with order $m$ derivatives $O_m(h^{-m})$. Each shell occupies $x,x'\le Ch$, $|y-y'|\le Ch$. Subdivide its output strip into squares of side $h/k$ and use Taylor polynomials of degree $m-1$ there. Their coefficients depend freely on the input. This gives rank $O_m((d/h)k^2)$ and pointwise error $O_m(B h^{a-2}k^{-m})$. The enlarged support has area $O(h^2)$ in either variable for the other fixed, so the Schur bound for the operator error is $O_m(Bh^a k^{-m})$. The norm itself is $O(Bh^a)$.}
+{对 $r$ 插入光滑二进分割，$m$ 阶导数为 $O_m(h^{-m})$。每层满足 $x,x'\le Ch$、$|y-y'|\le Ch$。把输出条带分成边长为 $h/k$ 的方块，分别取 $m-1$ 次 Taylor 多项式，系数可以依赖输入变量。所得秩为 $O_m((d/h)k^2)$，逐点误差为 $O_m(B h^{a-2}k^{-m})$。固定任一变量，放宽后的支撑在另一变量中的面积为 $O(h^2)$，故由 Schur 估计，算子误差为 $O_m(Bh^a k^{-m})$。原算子在该层的范数为 $O(Bh^a)$。}
+
+\bi{Drop $h<\tau=d/n$. On larger shells use $k=\lceil(h/\tau)^{1/3}\rceil$ with $m>3a$. The ranks sum to $O(n)$ and the errors to $O(B\tau^a)$. This proves \eqref{local} after reindexing. In the last case each rank is only $O_m(k^2)$, so each shell has $s_n\le C_m B h^a n^{-m/2}$ and the first assertion sums the shells. Bounded multipliers preserve the estimates by multiplication of the approximants.}
+{舍去 $h<\tau=d/n$ 的各层。对较大层取 $k=\lceil(h/\tau)^{1/3}\rceil$，选 $m>3a$，则总秩为 $O(n)$，总误差为 $O(B\tau^a)$，重排指标即得 \eqref{local}。最后一种情形下，每层所需秩仅为 $O_m(k^2)$，故逐层有 $s_n\le C_m B h^a n^{-m/2}$，再用第一条结论求和。给逼近核乘上同样的有界因子即保留估计。}
+\end{proof}
+
+\subsection{\bi{Tangential frequencies}{切向频率}}
+\begin{lemma}\label{lem:symbol}
+\bi{The operator $H_\beta$ in \eqref{normal} has rapidly decreasing singular values. $H_p$ is positive and nonzero. $H_{p-1}$ has exactly one negative eigenvalue and infinitely many positive eigenvalues.}
+{式 \eqref{normal} 的 $H_\beta$ 有快速下降的奇异值。$H_p$ 为非零正算子，$H_{p-1}$ 恰有一个负本征值并有无穷多个正本征值。}
+\end{lemma}
+\begin{proof}
+\bi{Differentiating the Gaussian in \eqref{normal} yields $|h_\beta^{(m)}(u)|\le C_m u^{-m}e^{-c u}$, $u>0$. Indeed one can absorb the polynomial in $\sqrt v u$ into half of the Gaussian and extract $e^{-cu}$ by $vu^2+1/(4v)\ge u$. The remaining integral is bounded since $\beta<1$. On each output interval $l<s<2l$, $l=2^j$, $j\in\Z$, subdivide into $k$ equal pieces. Taylor approximation as above gives rank $mk$ and Hilbert--Schmidt error $O_m(l^{1/2}e^{-cl}k^{-m})$. Summing the two geometric tails by Lemma~\ref{lem:blocks} gives the claim.}
+{微分 \eqref{normal} 的高斯函数得到 $|h_\beta^{(m)}(u)|\le C_m u^{-m}e^{-c u}$，$u>0$。用一半高斯因子吸收 $\sqrt v u$ 的多项式，再由 $vu^2+1/(4v)\ge u$ 提出 $e^{-cu}$，余下积分因 $\beta<1$ 而有界。在每个输出区间 $l<s<2l$，$l=2^j$，$j\in\Z$，等分为 $k$ 段，像上文那样取 Taylor 逼近，秩为 $mk$，Hilbert--Schmidt 误差为 $O_m(l^{1/2}e^{-cl}k^{-m})$。利用引理 \ref{lem:blocks} 将两侧几何衰减的界求和即可。}
+
+\bi{Write $\alpha=1-\beta/2$ and $c_\beta=2^{2-\beta}\pi\Gamma(\alpha)/\Gamma(\beta/2)$. Gaussian integration gives}
+{写 $\alpha=1-\beta/2$ 和 $c_\beta=2^{2-\beta}\pi\Gamma(\alpha)/\Gamma(\beta/2)$。由高斯积分，}
+\[
+ h_\beta(u)=\frac{c_\beta}{2\pi}\int_\R(1+\xi^2)^{-\alpha}e^{\ii u\xi}\dd \xi.
+\]
+\bi{For $A>0$, the beta integral gives}
+{当 $A>0$ 时，由 Beta 积分，}
+\[
+ A^{-\alpha}=\frac{\sin(\pi\alpha)}{\pi}\int_0^\infty v^{-\alpha}
+ \left(\frac1{A+v}-\frac{\ind_{\{\alpha>1\}}}{A}\right)\dd v .
+\]
+\bi{Use $A=1+\xi^2$. The integrand in parentheses has constant sign, so absolute integration in $v,\xi$ is valid. With $g_v(s)=e^{-\sqrt{1+v}\,s}$ this gives $H_\beta$ as a positive constant times}
+{取 $A=1+\xi^2$。括号内符号固定，故可对 $v,\xi$ 绝对积分。写 $g_v(s)=e^{-\sqrt{1+v}\,s}$，则 $H_\beta$ 等于下式乘正常数，}
+\[
+ \int_0^\infty v^{-\alpha}
+ \left(\frac{g_v\otimes g_v}{2\sqrt{1+v}}-
+ \ind_{\{\alpha>1\}}\frac{g_0\otimes g_0}{2}\right)\dd v .
+\]
+\bi{Indeed $c_\beta\sin(\pi\alpha)>0$ and the integral converges in trace norm by first-order cancellation at zero when $\alpha>1$. Uniqueness of the Laplace transform gives strict positivity on $g_0^\perp$, and on the entire space when $\alpha<1$. For $\beta=p-1$, \eqref{normal} is pointwise negative, giving a negative direction as well.}
+{这是因为 $c_\beta\sin(\pi\alpha)>0$，且 $\alpha>1$ 时在零点一阶抵消，积分按迹范数收敛。由 Laplace 变换唯一性，在 $g_0^\perp$ 上二次型严格为正，$\alpha<1$ 时在全空间严格为正。对 $\beta=p-1$，\eqref{normal} 逐点为负，因而还存在负方向。}
+\end{proof}
+
+\begin{proposition}\label{prop:flat}
+\bi{On $(0,1)\times I$, where $I$ is a bounded interval of length $\ell$, let $P_\beta$ have kernel $r^{-\beta}$. Then}
+{在 $(0,1)\times I$ 上，令 $I$ 为长 $\ell$ 的有界区间，$P_\beta$ 的核为 $r^{-\beta}$。则}
+\[
+ \lim_{t\downarrow0} t^{q_\beta}N_\pm(t,P_\beta)=\ell W_\beta^\pm .
+\]
+\end{proposition}
+\begin{proof}
+\bi{Put $s=x+x'$, $v=y-y'$, $k(s,v)=(s^2+v^2)^{-\beta/2}$. Periodize in $v$ by}
+{令 $s=x+x'$，$v=y-y'$，$k(s,v)=(s^2+v^2)^{-\beta/2}$。对 $v$ 作周期化，取}
+\[
+ k(s,v)+\sum_{j=1}^\infty
+ [k(s,v+j\ell)+k(s,v-j\ell)-2(j\ell)^{-\beta}].
+\]
+\bi{The paired tails and their derivatives converge locally away from the singular points since the bound is $O(j^{-2-\beta})$ and $\beta>-1$. Shifting by one period leaves an end difference $O(j^{-1-\beta})$ tending to zero. Only the images with $j=1$ can have a singularity on the closed rectangle, at opposite ends of $I$. On a shell of radius $h$ there, both tangential coordinates are within $O(h)$ of their respective ends. Translating one variable and using Lemma~\ref{lem:blocks} shows that the added terms have rapidly decreasing singular values. Smooth kernels have the same property by Taylor approximation.}
+{成对尾项及其各阶导数在远离奇点处局部收敛，因为它们为 $O(j^{-2-\beta})$ 且 $\beta>-1$。平移一个周期后只余一个趋于零的端差 $O(j^{-1-\beta})$。在闭矩形上，只有 $j=1$ 的像可能出现奇性，位置在 $I$ 的相反两端。在半径 $h$ 的壳层上，两个切向坐标各距相应端点 $O(h)$。平移其中一个变量，应用引理 \ref{lem:blocks} 即知新增项的奇异值快速下降。光滑核由 Taylor 逼近也有此性质。}
+
+\bi{The zero mode is a function of $s$ with $m$th derivative $O_m(s^{-m})$ for $0<s\le2$. Integrate over a centered period, using $\beta<1$ for the original term and smooth convergence for the rest. As in Lemma~\ref{lem:symbol} its singular values decrease rapidly. For a nonzero frequency $\omega=2\pi j/\ell$ the mode kernel, including integration over a period, equals}
+{零模是 $s$ 的函数，在 $0<s\le2$ 上其 $m$ 阶导数为 $O_m(s^{-m})$。在居中的周期上积分，对原项用 $\beta<1$，其余项用光滑收敛即可。与引理 \ref{lem:symbol} 相同，其奇异值快速下降。对非零频率 $\omega=2\pi j/\ell$，计入一个周期的积分后，模核为}
+\[
+ -\omega^{-2}\int_{\R}\partial_v^2 k(s,v)e^{-\ii\omega v}\dd v
+ =|\omega|^{\beta-1} h_\beta(|\omega|s).
+\]
+\bi{Here we take the tangential Fourier integral without a prefactor. To fix the normalization we evaluate it directly. The second derivative is integrable. For the equality write $k$ as the gamma integral of $e^{-u(s^2+v^2)}-\ind_{\{\beta<0\}}$ against $u^{\beta/2-1}\dd u/\Gamma(\beta/2)$. Two derivatives remove the subtraction and allow absolute integration since the $L^1(\dd v)$ norm of the differentiated Gaussian is $O(\sqrt u e^{-us^2})$.}
+{这里的切向 Fourier 积分不带前置因子。为确定常数，下面直接计算。二阶导数可积。为证等号，将 $k$ 写成 $e^{-u(s^2+v^2)}-\ind_{\{\beta<0\}}$ 对 $u^{\beta/2-1}\dd u/\Gamma(\beta/2)$ 的 Gamma 积分。两次微分去掉减项，且微分后高斯函数的 $L^1(\dd v)$ 范数为 $O(\sqrt u e^{-us^2})$，从而允许绝对积分。}
+
+\bi{Dilation turns this block into $|\omega|^{-a_\beta} H_\beta$ compressed to $(0,|\omega|)$. The positive and negative eigenvalue magnitudes of the compression are bounded by those of $H_\beta$ and converge individually to them as $|j|\to\infty$. For a fixed eigenvalue magnitude $\mu$ of $H_\beta$, the two signs of the frequency give a limiting count $t^{q_\beta}N\to(\ell/\pi)\mu^{q_\beta}$ for that index and branch, by counting integers. This expression also bounds the scaled count from above. Summing by Lemma~\ref{lem:symbol} proves the formula.}
+{伸缩后，此块为 $|\omega|^{-a_\beta} H_\beta$ 在 $(0,|\omega|)$ 上的压缩。压缩的正负本征值绝对值各受原算子相应各项控制，并在 $|j|\to\infty$ 时逐项趋于原值。对 $H_\beta$ 的固定一支、固定序号的本征值绝对值 $\mu$，计数整数频率并计入正负频率后，其贡献满足 $t^{q_\beta}N\to(\ell/\pi)\mu^{q_\beta}$。右式也是缩放计数的上界。用引理 \ref{lem:symbol} 求和即得。}
+\end{proof}

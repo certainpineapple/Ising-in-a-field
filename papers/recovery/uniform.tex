@@ -1,0 +1,37 @@
+\section{\bi{The two lattices and uniform off-scale bounds}{两种晶格与偏离标度区的一致界}}\label{sec:uniform}
+\subsection{\bi{Square lattice}{正方格}}
+\bi{Here $\Delta=1/8$, $s_R=R^{15/8}$ and $b_R=R^{1/8}$. The zero-field input is the full-plane scaling limit of Camia, Garban and Newman \cite[Thm.~1.2]{CGN1}, also stated in \cite[Thm.~1.1]{CGN2}. For the two-point normalization see \cite[(15)]{CJN3}. The wired one-arm upper bound is \cite[Lemma 3]{CJN1}, using Edwards--Sokal \cite{ES}. In particular it bounds $G(y)$ by $C |y|^{-1/4}$ for $y\ne0$ since a connection needs arms in two disjoint boxes of radii comparable to $|y|$, each bounded conditionally by the wired probability. This gives bounded variances of compact smears. GHS gives their uniform exponential moments as above, justifying convergence of second moments.}
+{这里 $\Delta=1/8$，$s_R=R^{15/8}$，$b_R=R^{1/8}$。零场输入来自 Camia、Garban 和 Newman 的全平面标度极限 \cite[定理 1.2]{CGN1}，亦见 \cite[定理 1.1]{CGN2}。两点归一化见 \cite[式 (15)]{CJN3}。接线单臂上界见 \cite[引理 3]{CJN1}，这里用 Edwards--Sokal 耦合 \cite{ES}。特别地，对 $y\ne0$ 得 $G(y)\le C |y|^{-1/4}$，因为连通需要两个互不相交、半径与 $|y|$ 同阶的方盒内各有一条臂，每个条件概率都不超过接线概率。故紧支撑加权和的方差有界，GHS 如上给出一致指数矩，从而二阶矩也收敛。}
+
+\bi{To obtain rotation invariance in the whole plane, first enclose the supports of the test functions in a fixed disk about zero. Take a concentric disk of lattice radius $AR$, with $A$ sufficiently large, and couple its plus state monotonically above the zero-field plane state. At each site of the supports the expected spin difference is bounded by the wired one-arm probability in an inscribed box of radius comparable to $AR$, hence by $C(AR)^{-1/8}$. After summing against a test function $f$ and dividing by $s_R$, the $L^1$ error is at most $C_f A^{-1/8}$. For fixed $A$ the disk limit is rotation invariant by \cite[Thms.~1.3 and 1.8]{CGN1}. Taking $R\to\infty$ first and then $A\to\infty$ transfers this invariance to the plane.}
+{为得到全平面的旋转不变性，先用以原点为心的固定圆盘包住测试函数的支撑。取格点半径为 $AR$ 的同心圆盘，其中 $A$ 足够大。用单调耦合使盘内正边界态位于零场全平面态之上。支撑内每点的自旋均值差不超过以该点为心、半径与 $AR$ 同阶的内接方盒的接线单臂概率，故至多为 $C(AR)^{-1/8}$。以测试函数 $f$ 加权求和再除以 $s_R$，$L^1$ 误差至多为 $C_f A^{-1/8}$。固定 $A$ 时，圆盘极限由文献 \cite[定理 1.3 和 1.8]{CGN1} 具有旋转不变性。先令 $R\to\infty$，再令 $A\to\infty$，即得全平面的旋转不变性。}
+
+\bi{The magnetic covariance upper bound of Camia, Jiang and Newman \cite[Thm.~1]{CJN1} gives \eqref{eq:tail}. Their magnetization amplitude is \cite[Thm.~4]{CJN2}. Proposition~\ref{pr:soft} and Theorems~\ref{th:law} and \ref{th:space} now prove Theorem~\ref{th:plane}, since $a=4/15$ and $\gamma=1/15$. The magnetic continuum field itself and its change of scale are known \cite[Thm.~1.4]{CGN2}, \cite[Thm.~5]{CJN1}, \cite[(36)]{CJN3}.}
+{Camia、Jiang 和 Newman 的有场协方差上界 \cite[定理 1]{CJN1} 给出 \eqref{eq:tail}。其磁化振幅结论见 \cite[定理 4]{CJN2}。将 $a=4/15$、$\gamma=1/15$ 代入命题~\ref{pr:soft} 和定理~\ref{th:law}、\ref{th:space}，即证定理~\ref{th:plane}。有场连续极限本身及其标度变换已有文献 \cite[定理 1.4]{CGN2}、\cite[定理 5]{CJN1}、\cite[式 (36)]{CJN3}。}
+
+\begin{proposition}\label{pr:small}
+\bi{For $\alpha\ge0$, $0<\lambda<2$, the following two uniform estimates are equivalent on the lattices considered here, with $r=\norm{y}_1\ge1$, $p=2/(2-\lambda)$ and some fixed $0<h_0\le1$. We use $\asymp e^{-\Theta(v)}$ for upper and lower bounds by $Ce^{-cv}$ and $ce^{-Cv}$.}
+{令 $\alpha\ge0$，$0<\lambda<2$，$r=\norm{y}_1\ge1$，$p=2/(2-\lambda)$。在本文的晶格上，下列两个一致估计等价，其中 $0<h_0\le1$ 固定。记号 $\asymp e^{-\Theta(v)}$ 表示上界 $Ce^{-cv}$ 和下界 $ce^{-Cv}$。}
+\begin{align}
+ U_y(h)&\asymp r^{-\alpha}\exp[-\Theta(r h^\lambda)] &&(0<h\le h_0),\label{eq:uf}\\
+ S_N(y)&\asymp r^{-\alpha}\exp[-\Theta((r/N^{\lambda/2})^p)] &&(r<N).\label{eq:us}
+\end{align}
+\end{proposition}
+\begin{proof}
+\bi{For the forward implication $G(y)\asymp r^{-\alpha}$. Put $b=(r/N)^{1/(2-\lambda)}$, $v=Nb^2=rb^\lambda$. Use}
+{正向先得 $G(y)\asymp r^{-\alpha}$。令 $b=(r/N)^{1/(2-\lambda)}$，$v=Nb^2=rb^\lambda$。利用}
+\[
+ U_y(h)-x^{N+1}G(y)\le S_N(y)\le x^{-N} U_y(h),\qquad
+ c h^2\le-\log x\le h^2.
+\]
+\bi{For the upper bound take $h=\epsilon b$ with small fixed $\epsilon$. For the lower bound take $h=A\max(b,N^{-1/2})$. Choose $A$ large so the subtracted term is at most half the field lower bound, since $Nh^2=A^2\max(v,1)$ and $rh^\lambda\le A^\lambda\max(v,1)$. If $h>h_0$, either $N$ is bounded or $v\ge c_A N$. The first path term in Lemma~\ref{le:coeff} is at least $c e^{-Cr}$ and suffices. Conversely, use $U_y=(1-x)\sum_{N\ge0}x^NS_N(y)$. For the upper bound retain half the geometric exponent to sum and use $Nh^2+(r/N^{\lambda/2})^p\ge c rh^\lambda$ by minimization. For the lower bound use $U_y\ge x^N S_N(y)$ with $N=\lceil 2r h^{\lambda-2}\rceil$.}
+{上界取 $h=\epsilon b$，固定充分小的 $\epsilon$。下界取 $h=A\max(b,N^{-1/2})$。因 $Nh^2=A^2\max(v,1)$ 且 $rh^\lambda\le A^\lambda\max(v,1)$，固定充分大的 $A$ 即使减项至多为有场下界的一半。若 $h>h_0$，则 $N$ 有界或 $v\ge c_A N$，用引理~\ref{le:coeff} 首条路径项的下界 $c e^{-Cr}$ 即可。反向用 $U_y=(1-x)\sum_{N\ge0}x^NS_N(y)$。求上界时保留几何指数的一半用于求和，其余部分用极小化所得的 $Nh^2+(r/N^{\lambda/2})^p\ge c rh^\lambda$。求下界时取 $N=\lceil 2r h^{\lambda-2}\rceil$，用 $U_y\ge x^N S_N(y)$。}
+\end{proof}
+
+\bi{For the square lattice the matching lower field bound \cite[Thm.~1, (4)]{CJN2} is stated for $|y|\ge C_2 h^{-8/15}$, with prefactor $c h^{2/15}\ge c'|y|^{-1/4}$. At shorter distances increase the field to $(C_2/|y|)^{15/8}$ and apply GHS, using the first path term when this exceeds one. Together with \cite[Thm.~1]{CJN1} this proves \eqref{eq:uf} for $\alpha=1/4,\lambda=8/15$. Thus throughout $1\le r<N$,}
+{正方格相应的有场下界 \cite[定理 1，式 (4)]{CJN2} 只在 $|y|\ge C_2 h^{-8/15}$ 时给出，前因子为 $c h^{2/15}\ge c'|y|^{-1/4}$。较短距离将场增至 $(C_2/|y|)^{15/8}$ 再用 GHS，若所选场超过一则用首条路径项。结合 \cite[定理 1]{CJN1} 便得到 $\alpha=1/4,\lambda=8/15$ 时的 \eqref{eq:uf}。所以在整个 $1\le r<N$ 的范围，}
+\[
+ S_N(y)\asymp r^{-1/4}\exp[-\Theta((r/N^{4/15})^{15/11})].
+\]
+\bi{For $r\ge N$ the sum vanishes. This is a cumulative estimate. No single-order local limit is asserted. As a low-order check, \texttt{square\_tail.py} evaluates in $\mathbb Q(\sqrt2)$ all 30 symmetry classes of 181 sites with $r<10$, checking the first nonzero term and the row and diagonal identities. It gives $W_{10}\simeq0.161121$, $H_{10}\simeq0.889823$ and $S_{10}(e_1)\simeq0.010036$.}
+{当 $r\ge N$ 时，和为零。这里估计的是累计量，未断言单阶的局部极限定理。低阶检验程序 \texttt{square\_tail.py} 在 $\mathbb Q(\sqrt2)$ 中计算 $r<10$ 的 181 个位置的全部 30 个对称类，核对首个非零项、行和及对角恒等式。所得 $W_{10}\simeq0.161121$，$H_{10}\simeq0.889823$，$S_{10}(e_1)\simeq0.010036$。}

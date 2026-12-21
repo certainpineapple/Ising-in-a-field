@@ -1,0 +1,54 @@
+\section{\bi{Pressure at the same coefficient budget}{相同系数预算下的压强}}\label{sec:press}
+\bi{Write $p$ for the pressure per site, and $p_N$ for the sum through $n=N$ in}
+{记每点压强为 $p$，下式取到 $n=N$ 的部分和为 $p_N$，}
+\[
+ p(h)=dK+\log(2\cosh h)-\frac12\sum_{n\ge1}\frac{a_n}{n}x^n .
+\]
+\bi{This follows by integrating $M$ and matching at infinity. Recall the Chebyshev rule of \cite{quad}. For $h\ge0$ put}
+{这由对 $M$ 积分并在无穷远匹配得到。回顾文献 \cite{quad} 的切比雪夫求积。对 $h\ge0$ 记}
+\begin{align*}
+ D_j'&=-\int\cos(j\theta)\dd\mu,\qquad
+ M_L^-(u)=\frac{\sinh(2Lu)-2\sum_{j=1}^{L-1}D_j'\sinh(2(L-j)u)}{1+\cosh(2Lu)},\\
+ P_L^+(h)&=dK+h+\int_h^\infty(1-M_L^-(u))\dd u .
+\end{align*}
+\bi{The prime distinguishes the Fourier coefficients from $D_N$. Since $\cos(j\theta)=T_j(2\cos^2(\theta/2)-1)$ only $a_0,\ldots,a_{L-1}$ are needed. For $u>0$, multiplication by $\cosh(2u)-\cos\theta$ and telescoping give the exact residual}
+{撇号用于区别傅里叶系数与引理~\ref{le:taub} 的 $D_N$。因 $\cos(j\theta)=T_j(2\cos^2(\theta/2)-1)$，只需 $a_0,\ldots,a_{L-1}$。对 $u>0$，乘以 $\cosh(2u)-\cos\theta$ 后相消得到精确余项}
+\[
+ M(u)-M_L^-(u)=\int\frac{\sinh(2u)}{\cosh(2u)-\cos\theta}
+                 \frac{1+\cos L\theta}{1+\cosh(2Lu)}\dd\mu
+ \ \in [0,M(u)\sech^2(Lu)].
+\]
+\bi{At $u=0$ take the right limit after integration. This gives $M(0+)$ even when the spontaneous magnetization is positive. Substituting zero inside the integral need not give that limit.}
+{在 $u=0$ 处应先积分再取右极限。所得值为 $M(0+)$，包括自发磁化为正的情形。在被积函数内直接代入零未必能得到这个极限。}
+\begin{theorem}\label{th:quad}
+\bi{Under the regular variation hypothesis of Lemma~\ref{le:taub}, for $Lh_L\to y\in[0,\infty)$, $h_L\ge0$,}
+{在引理~\ref{le:taub} 的正则变化条件下，若 $Lh_L\to y\in[0,\infty)$ 且 $h_L\ge0$，则}
+\begin{align}
+ p_N(0)-p(0)&\sim\frac{M(N^{-1/2})}{(1+\gamma)\Gamma(q)\sqrt N},\label{eq:pd}\\
+ P_L^+(h_L)-p(h_L)&\sim\frac{M(1/L)}{L}\,\mathcal C_\gamma(y),\label{eq:pq}\\
+ \mathcal C_\gamma(y)&=
+ c_\gamma\int_y^\infty\!\int_{\R}
+ \frac{4v(1+\cos t)|t|^\gamma}{(4v^2+t^2)(1+\cosh 2v)}\dd t\dd v,\qquad
+ c_\gamma=\frac{\cos(\pi\gamma/2)}{2^{1+\gamma}\pi}.\nonumber
+\end{align}
+\bi{This last constant is finite and positive, with $\mathcal C_0(y)=\log(1+e^{-2y})$.}
+{最后的积分常数有限且严格为正，$\mathcal C_0(y)=\log(1+e^{-2y})$。}
+\end{theorem}
+\begin{proof}
+\bi{Sum the estimate for $a_n/(2n)$ from Lemma~\ref{le:taub} using regular variation \cite{BGT}, or integrate the rescaled sum with a slightly larger integrable power at infinity. This gives \eqref{eq:pd}. For \eqref{eq:pq}, let $\sigma_L$ be the image of $L\mu/M(1/L)$ under $t=L\theta$. For $T\ge1$,}
+{将引理~\ref{le:taub} 给出的 $a_n/(2n)$ 估计按正则变化求和 \cite{BGT}，或将缩放后的和化为积分，在无穷处以稍大的可积幂控制，即得 \eqref{eq:pd}。为证 \eqref{eq:pq}，设 $\sigma_L$ 为 $L\mu/M(1/L)$ 在 $t=L\theta$ 下的推前。对 $T\ge1$，}
+\[
+ \sigma_L([-T,T])\le C_\epsilon T^{1+\gamma+\epsilon}
+ \quad(0<\epsilon<1-\gamma).
+\]
+\bi{Indeed on $|\theta|\le T/L$ the magnetic kernel at $T/L\le1$ is at least $c L/T$, and $M(T/L)/M(1/L)\le C_\epsilon T^{\gamma+\epsilon}$ by regular variation. For larger $T$ use total mass. At $u=v/L$, divide the kernel by $L$ to get the limit $4v/(4v^2+t^2)$, with bound $C_v/(1+t^2)$ on $|t|\le\pi L$. Dyadic tails are negligible by the displayed growth. Any vague limit satisfies}
+{事实上，当 $T/L\le1$ 时，在 $|\theta|\le T/L$ 上，场为 $T/L$ 的磁化核至少为 $c L/T$，由正则变化 $M(T/L)/M(1/L)\le C_\epsilon T^{\gamma+\epsilon}$。更大 $T$ 用总质量。取 $u=v/L$，核除以 $L$ 后趋于 $4v/(4v^2+t^2)$，在 $|t|\le\pi L$ 上有界于 $C_v/(1+t^2)$。由上式按二进区间求和，尾部一致可忽略。任一局部弱极限都满足}
+\[
+ \int \frac{4v}{4v^2+t^2}\dd\sigma(t)=v^\gamma\qquad(v>0).
+\]
+\bi{Among symmetric measures the solution is unique. Send $\dd\sigma/(1+t^2)$ to $w=(1+t^2)^{-1}$ and expand $(1+(4v^2-1)w)^{-1}$ near $4v^2=1$ to determine all moments on $[0,1]$. Direct integration gives $\dd\sigma=c_\gamma|t|^\gamma\dd t$. This is the usual Stieltjes transform argument for the density of zeros, cf.\ \cite[\S7]{Goel}. The oscillating factor $1+\cos t$ survives at this scale. Apply the same tail argument with that bounded multiplier, then integrate in $v$. For $v\le1$ use monotonicity, and for $v>1$ concavity gives $M(v/L)/M(1/L)\le v$, so $(1+v)\sech^2v$ dominates. This proves \eqref{eq:pq}. At $\gamma=0$ the Fourier integral of the Cauchy kernel reduces the outer integrand to $1-\tanh v$.}
+{在对称测度中解唯一。将 $\dd\sigma/(1+t^2)$ 推到 $w=(1+t^2)^{-1}$，在 $4v^2=1$ 附近展开 $(1+(4v^2-1)w)^{-1}$，即可确定 $[0,1]$ 上全部矩。直接积分验证 $\dd\sigma=c_\gamma|t|^\gamma\dd t$。这是从 Stieltjes 变换恢复零点密度的常用论证，参见 \cite[第 7 节]{Goel}。在这一尺度上振荡因子 $1+\cos t$ 仍然保留。加上这个有界乘子后作同样的尾部控制，再对 $v$ 积分。$v\le1$ 时用单调性，$v>1$ 时由凹性得 $M(v/L)/M(1/L)\le v$，故可用 $(1+v)\sech^2v$ 支配。这就证明了 \eqref{eq:pq}。当 $\gamma=0$ 时，由 Cauchy 核的傅里叶积分，外层被积函数化为 $1-\tanh v$。}
+\end{proof}
+
+\bi{For the square lattice at criticality, $M(h)\sim B h^{1/15}$ \cite[Thm.~4]{CJN2}. At zero field and $L=N+1$ the respective leading errors are $15B N^{-8/15}/(16\Gamma(7/15))$ and $B\mathcal C_{1/15}(0)L^{-16/15}$. For general $\gamma$, combining $P_{2L}^+(0)$ and $P_L^+(0)$ with weights $2^{1+\gamma}/(2^{1+\gamma}-1)$ and $-1/(2^{1+\gamma}-1)$ cancels the leading term, losing the upper-bound guarantee. With only $M(h)=O(h^\gamma)$ the direct and Chebyshev errors are $O(N^{-(1+\gamma)/2})$ and $O(L^{-1-\gamma})$, by $a_N\le X_N/(N+1)$, \eqref{eq:mm} and the residual bound. In particular \eqref{eq:rough}'s field input gives cubic upper bounds of orders $N^{-3/5}$ and $L^{-6/5}$.}
+{正方格临界点处 $M(h)\sim B h^{1/15}$ \cite[定理 4]{CJN2}。取零场和 $L=N+1$，两项误差首项分别为 $15B N^{-8/15}/(16\Gamma(7/15))$ 和 $B\mathcal C_{1/15}(0)L^{-16/15}$。一般的 $\gamma$ 下，以权重 $2^{1+\gamma}/(2^{1+\gamma}-1)$ 和 $-1/(2^{1+\gamma}-1)$ 组合 $P_{2L}^+(0)$ 和 $P_L^+(0)$ 可消去首项，但不再保证为上界。仅有 $M(h)=O(h^\gamma)$ 时，由 $a_N\le X_N/(N+1)$、\eqref{eq:mm} 与余项界，直接截断及切比雪夫误差分别为 $O(N^{-(1+\gamma)/2})$ 与 $O(L^{-1-\gamma})$。特别地，\eqref{eq:rough} 所用场估计给出三维的 $N^{-3/5}$ 和 $L^{-6/5}$ 阶上界。}
