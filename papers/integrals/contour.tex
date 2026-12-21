@@ -1,0 +1,62 @@
+\subsection{\bi{A single integral by residues}{用留数化为一次积分}}
+\begin{proposition}\label{singleB}
+\bi{Under the hypotheses of B one may also use a single integral on $[0,1]$ with the same local holomorphy in the physical parameters. All integration derivatives of the kernel, including order zero, vanish at $1$.}
+{在 B 的假设下，也可以只用单位区间上的一次积分，同时保留物理参数的局部全纯性。核及其关于积分变量的各阶导数在 $1$ 处均为零。}
+\end{proposition}
+\begin{proof}
+\bi{We interpolate the $f_j$ exactly at the integers and use the residues of $\pi\cot(\pi z)$. Contour integrals have also been used to encode Diophantine counts \cite{SR}. Here the contour height has to vary to keep the arithmetic holomorphic. With $\mathcal R$ from \eqref{complexround}, a large integer $C$ and $h>m+4$ put}
+{先在整数处精确插值 $f_j$，再用 $\pi\cot(\pi z)$ 的留数。用围道积分编码丢番图计数已有先例 \cite{SR}。这里需改变围道高度，以使算术表达式保持全纯。采用 \eqref{complexround} 的 $\mathcal R$，取充分大的整数 $C$ 与 $h>m+4$，置}
+\begin{align}
+ d_1(z)&=\sin^2(\pi z)e^{-C-z},&
+ d_{k+1}(z)&=\frac{\sin^2(\pi z)}{E_{k+1}(C+\mathcal R_{d_k(z)}(z))},\notag\\
+ F(z,\theta)&=\widehat f_{d_h(z)}(\mathcal R_{d_h(z)}(z),\theta),&
+ P_*(z,\theta)&=\pi\cot(\pi z)F(z,\theta).\label{interp}
+\end{align}
+\bi{Use \eqref{complexround} also inside $\widehat f$. At every positive integer $j$ all $d_k(j)=0$, and $F(j,\theta)=f_j$. We justify the branches and the contour in two regions, writing $s=\Re z$.}
+{在 $\widehat f$ 内部也使用 \eqref{complexround}。每个正整数 $j$ 处都有 $d_k(j)=0$ 与 $F(j,\theta)=f_j$。下分两个区域验证分支与围道的合法性，记 $s=\Re z$。}
+
+\paragraph{\bi{Near integers.}{整数附近。}}
+\bi{On $\cos(2\pi s)>-1/3$, $|\Im z|<1/16$ around $j$, the real parts of $1+e^{\pm2\pi\ii z}$ exceed $1/2$. Thus $\mathcal R_0(z)=j$ by analytic continuation and $\mathcal R_\tau(z)=j+O(|\tau|)$ for small complex $\tau$, uniformly in $j$. With $X_0=C+j$, induction gives}
+{在 $j$ 附近满足 $\cos(2\pi s)>-1/3$、$|\Im z|<1/16$ 的区域，$1+e^{\pm2\pi\ii z}$ 的实部大于 $1/2$。解析延拓给出 $\mathcal R_0(z)=j$，故对小复数 $\tau$ 有 $\mathcal R_\tau(z)=j+O(|\tau|)$，关于 $j$ 一致。记 $X_0=C+j$，由归纳得}
+\[
+ |d_k(z)|\le C_0\exp(-E_{k-1}(X_0)/2).
+\]
+\bi{The first step is immediate. For $|w|=O(\exp(-E_{k-1}(X_0)/2))$, successive use of $|e^a-1|\le2|a|$ for $|a|\le1$ gives}
+{第一步由定义即得。若 $|w|=O(\exp(-E_{k-1}(X_0)/2))$，逐层使用 $|a|\le1$ 时的 $|e^a-1|\le2|a|$ 可得}
+\[
+ |E_{k-1}(X_0+w)-E_{k-1}(X_0)|
+ \le 2^{k-1}|w|\prod_{\ell=1}^{k-1} E_\ell(X_0)=o(1).
+\]
+\bi{All shorter products also tend to zero. Hence $\Re E_k(X_0+w)\ge E_k(X_0)/2$, proving the next step. Since $h$ is fixed, choose $C$ to make these inequalities and the integer-disc condition of Lemma~\ref{height} hold for every $j$. They only involve the arithmetic. The variation of $F$ from $f_j$ is bounded by the input error times a fixed lower tower, also after the final parameter operations on $\Omega$. Thus \eqref{decay} holds for $F$, and by Cauchy for all fixed $z$-derivatives on $\cos(2\pi s)\ge-1/4$, $|\Im z|\le1/32$.}
+{所有较短的乘积也趋于零。因此 $\Re E_k(X_0+w)\ge E_k(X_0)/2$，完成归纳。因 $h$ 固定，可选 $C$ 使这些不等式和引理~\ref{height} 的整数邻域条件对所有 $j$ 同时成立，它们仅涉及算术部分。$F$ 与 $f_j$ 之差至多是输入误差乘以固定的较低层塔，在 $\Omega$ 上进行末尾的参数运算后仍如此。故 $F$ 满足 \eqref{decay} 的衰减界。由 Cauchy 估计，其各固定阶 $z$ 导数在 $\cos(2\pi s)\ge-1/4$、$|\Im z|\le1/32$ 上也满足同型界。}
+
+\paragraph{\bi{Between the integer neighbourhoods.}{整数邻域之间。}}
+\bi{For $\cos(2\pi s)\le-1/4$ the real centre satisfies $\sin^2(\pi s)\ge5/8$ and $d_k(s)\ge(5/8)/E_k(C+s+1)$ by $|\mathcal R_\tau(s)-s|\le1/2$. There is a fixed $J$ such that $P_*$ is holomorphic for $|z-s|<1/T$, $T=E_J(C+s+3)$, and has modulus at most $C_\Omega T$ there. Indeed real-centre values, reciprocal positive margins of the $z$-dependent logarithms and radicands, and reciprocal divisors are bounded by fixed towers. The rounding logarithms have real parts of their arguments at least $d_k(s)$ at the corresponding steps, and the internal radicands are at least $d_h(s)^2$. The disc induction of Lemma~\ref{height} applies with these margins. The cotangent is separated from its poles. No physical parameter enters a branch choice in $z$, so $J$ is independent of $\Omega$. On the half-disc the derivative of order $r$ is bounded by $C_{r,\Omega}T^{r+1}$.}
+{若 $\cos(2\pi s)\le-1/4$，则在实中心 $\sin^2(\pi s)\ge5/8$，且由 $|\mathcal R_\tau(s)-s|\le1/2$ 得 $d_k(s)\ge(5/8)/E_k(C+s+1)$。存在固定的 $J$，使得令 $T=E_J(C+s+3)$ 后，$P_*$ 在 $|z-s|<1/T$ 内全纯且模至多为 $C_\Omega T$。事实上，实中心各值、依赖 $z$ 的对数真数实部及被开方数的正下界之倒数、各除数的倒数均受固定高度的塔控制。各次舍入的对数真数实部至少为对应的 $d_k(s)$，内部被开方数至少为 $d_h(s)^2$。以这些距离代入引理~\ref{height} 的圆盘归纳即可。余切远离极点。关于 $z$ 的分支选择不涉及物理参数，故 $J$ 与 $\Omega$ 无关。在半径减半的圆盘内，$r$ 阶导数至多为 $C_{r,\Omega}T^{r+1}$。}
+
+\bi{Now put $\eta=1/E_{J+4}(C+s+3)$ and use $b$ from \eqref{weights} to set}
+{取 $\eta=1/E_{J+4}(C+s+3)$，用 \eqref{weights} 中的 $b$ 定义}
+\begin{align}
+ \rho(s)&=2^{-6}\cos^2(\pi s)b_\eta(\cos(2\pi s)),\qquad z_\pm=s\pm\ii\rho(s),\notag\\
+ D(s,\theta)&=\frac{P_*(z_-,\theta)z_-'(s)-P_*(z_+,\theta)z_+'(s)}{2\pi\ii}.
+ \label{pair}
+\end{align}
+\bi{In the second region $\rho$ and its derivatives are bounded by $C_r\eta^{-C_r}e^{-c/\eta^2}$ and $\rho<1/(2T)$. In the first region they are bounded, and $\rho$ is bounded below when $|s-j|\le1/8$. Thus the paths avoid cotangent poles. Each cell closes at its two half-integers. Truncating both ends by $\epsilon>0$ and adding vertical segments encloses just $j$, with the lower path oriented to the right. The vertical integrals vanish as $\epsilon\downarrow0$ since $P_*$ is regular at both ends. The residue theorem gives}
+{第二区域内 $\rho$ 及各阶导数至多为 $C_r\eta^{-C_r}e^{-c/\eta^2}$，且 $\rho<1/(2T)$。第一区域内各阶导数有界，在 $|s-j|\le1/8$ 内 $\rho$ 有一致正下界。故路径避开余切极点。每段路径在两端的半整数处闭合。先在两端各截去 $\epsilon>0$ 并补竖线，下方路径朝右，围道只包围 $j$。两端 $P_*$ 正则，故令 $\epsilon\downarrow0$ 时竖线积分消失。留数定理给出}
+\[
+ \int_{j-1/2}^{j+1/2} D(s,\theta)\dd s=f_j .
+\]
+\bi{To estimate \eqref{pair} in the second region combine the two terms first. The numerator is}
+{估计第二区域的 \eqref{pair} 时先将两项合并。分子为}
+\[
+ -\ii\rho\int_{-1}^{1}P_*'(s+\ii v\rho,\theta)\dd v
+ -\ii\rho'\big(P_*(z_- ,\theta)+P_*(z_+,\theta)\big).
+\]
+\bi{This auxiliary integral is only an estimate. Each derivative retains a factor $\rho$ or one of its derivatives, absorbing every fixed power of $T$. In the first region the bound follows from \eqref{decay} and separation from the poles. Thus $D$ and all its $s$-derivatives decrease faster than any inverse power. With $s=1/2+t/(1-t)$,}
+{该辅助积分仅用于估计。求导后每项仍带 $\rho$ 或其导数，足以吸收 $T$ 的任意固定次幂。第一区域由 \eqref{decay} 与远离极点的条件得到所需估计。因此 $D$ 与各阶 $s$ 导数都比任意负幂衰减得快。取 $s=1/2+t/(1-t)$，有}
+\begin{equation}\label{singlehol}
+ \boxed{\quad p=\int_0^1\frac{D(s,\theta)+A_*e^{1/2-s}}{(1-t)^2}\dd t .\quad}
+\end{equation}
+\bi{The integrand is real for real parameters by reflection. Complex operations split into real elementary ones. For example, on the right half-plane use $\operatorname{Log}(a+\ii b)=\frac12\log(a^2+b^2)+\ii\arctan(b/a)$ and the square root is the exponential of half this logarithm. Use both paths for the holomorphic extension. The estimates give the claimed flat endpoint.}
+{由共轭对称性，实参数时核为实值。复运算均可拆为实初等运算。例如在右半平面取 $\operatorname{Log}(a+\ii b)=\frac12\log(a^2+b^2)+\ii\arctan(b/a)$，平方根为此对数之半的指数。全纯延拓时仍保留两条路径。端点平坦性由上述估计即得。}
+\end{proof}

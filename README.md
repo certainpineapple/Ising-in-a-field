@@ -2,9 +2,9 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-**24 manuscripts in English and Chinese** · [Reading guide](output/pdf/overview/Ising-results-en.pdf) · [Collected papers](output/pdf/Ising-en.pdf) · [Sources and scope](CITATIONS.md) · [Reproduce the checks](VERIFICATION.md)
+**25 manuscripts in English and Chinese** · [Reading guide](output/pdf/overview/Ising-results-en.pdf) · [Collected papers](output/pdf/Ising-en.pdf) · [Sources and scope](CITATIONS.md) · [Reproduce the checks](VERIFICATION.md)
 
-**24 篇中英文研究稿** · [三页导读](output/pdf/overview/Ising-results-zh.pdf) · [中文合订本](output/pdf/Ising-zh.pdf) · [文献与结论范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)
+**25 篇中英文研究稿** · [三页导读](output/pdf/overview/Ising-results-zh.pdf) · [中文合订本](output/pdf/Ising-zh.pdf) · [文献与结论范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)
 
 How much can one coefficient of a high-field expansion tell us about the critical temperature? Can two graphs of the same volume growth have different critical correlations? The papers below study these questions and related problems in five groups. Each title opens a full paper. The collected editions have clickable contents and bookmarks.
 
@@ -24,6 +24,7 @@ These are working papers with proposed proofs for review. AI systems contributed
 | [A04](CITATIONS.md#a04) | [Rooted coefficients on rings of split graphs](output/pdf/rings-en.pdf) | [拆点环接后的逐点系数](output/pdf/rings-zh.pdf) | [TeX](papers/rings/main.tex) · [Checks](checks/rings/) |
 | [A05](CITATIONS.md#a05) | [Finite information in positive chain mixtures](output/pdf/chain-width-en.pdf) | [正链混合中的有限信息](output/pdf/chain-width-zh.pdf) | [TeX](papers/chain-width/main.tex) |
 | [A06](CITATIONS.md#a06) | [Can the coefficients obey an algebraic recurrence?](output/pdf/recurrence-en.pdf) | [割边数与代数递推](output/pdf/recurrence-zh.pdf) | [TeX](papers/recurrence/main.tex) · [Checks](checks/recurrence/) |
+| [A25](CITATIONS.md#a25) | [Elementary integrals for the Ising pressure](output/pdf/integrals-en.pdf) | [Ising 压强的初等积分表示](output/pdf/integrals-zh.pdf) | [TeX](papers/integrals/main.tex) · [Checks](checks/integrals/) |
 
 ## B · Geometry and phase transitions · 图的几何与相变
 

@@ -93,8 +93,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build-logs', action='store_true', help='also verify fresh local compilation and calculation logs')
     args = parser.parse_args()
-    slugs = [p['稿号'] for p in papers()]
-    check(len(slugs) == len(set(slugs)) == 24, 'catalogue')
+    entries = papers()
+    slugs = [p['稿号'] for p in entries]
+    codes = [p['编号'] for p in entries]
+    check(len(slugs) == len(set(slugs)) == len(set(codes)) == 25, 'catalogue')
+    check(all(re.fullmatch(r'[A-E][0-9]{2}', code) and code[0] == row['专题']
+              for code, row in zip(codes, entries)), 'paper identifiers')
     check(table() == read(INDEX), 'outdated bibliography index')
     check(CREDIT in read(P / 'README.md') and CREDIT in read(P / 'AI_CONTRIBUTIONS.md'), 'credits')
     for f in P.glob('*.md'):

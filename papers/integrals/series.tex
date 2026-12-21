@@ -1,0 +1,66 @@
+\section{\bi{Keeping the physical parameters holomorphic}{保留物理参数的全纯性}}
+\subsection{\bi{A summable list of rational coefficients}{具有可求和上界的有理系数展开}}
+\bi{Suppose $K_i>0$, $H>0$. Put $X=e^{-2H}$ and $Y_i=e^{-4K_i}$. On a torus of side $L\ge3$, let $b_i(S)$ be the number of boundary bonds of the set $S$ of negative spins in direction $i$. Each periodic line changes sign an even number of times, so $0\le b_i/2\le |S|$ is integral. After removing the all-plus weight, define}
+{设 $K_i>0$、$H>0$。令 $X=e^{-2H}$、$Y_i=e^{-4K_i}$。对边长 $L\ge3$ 的环面，令 $b_i(S)$ 为负自旋集 $S$ 在第 $i$ 方向的边界边数。每条周期线上的符号改变次数为偶数，故 $b_i/2$ 是介于零与 $|S|$ 之间的整数。除去全正构型权重后，定义}
+\[
+ Q_L=\sum_S X^{|S|}\prod_i Y_i^{b_i(S)/2},\qquad
+ c_{n,L}=L^{-d}[X^n]\log Q_L,\qquad c_n=c_{n,2n+3}\ (n\ge1).
+\]
+\bi{For $L\ge2n+3$, $c_{n,L}=c_n$. Give each site its own variable and set those outside a proposed support to zero. The resulting partition polynomial factors over the connected components of that support. Thus the logarithm has only connected supports, with at most $n$ sites at total degree $n$. Distribute a monomial equally among its distinct sites and fix the receiving root at the origin. This accounts for $L^{-d}$ without any orbit-size assumption. Lifting a spanning tree from the root gives displacements at most $n-1$. Discrepancies between paths or across an additional edge have length at most $2n-1<L$ and cannot wind. This identifies exactly the same rooted supports, neighbour relations and multiplicities for every such $L$.}
+{当 $L\ge2n+3$ 时 $c_{n,L}=c_n$。给各格点单独的变量，把候选支撑以外的变量设为零，所得配分多项式按支撑的连通分量分解。故对数只含连通支撑，总次数为 $n$ 时至多有 $n$ 个格点。将每个单项式的贡献均分给支撑中的不同格点，并将接收贡献的根固定在原点，即实现 $L^{-d}$ 的归一化，无需假设平移轨道的大小。从根提升一棵生成树后，位移至多 $n-1$。两条路径之差或加入额外边后的闭合误差长度至多 $2n-1<L$，不可能绕过环面。因此这些 $L$ 下带根支撑、邻接关系与重数完全相同。}
+
+\bi{For real ferromagnetic couplings the Lee--Yang theorem \cite{LY} puts the roots $\zeta_\nu$ on the unit circle. Thus $c_{n,L}=-\sum_\nu\zeta_\nu^{-n}/(nL^d)$ and $|c_n|\le1/n$ on the whole real cube $[0,1]^d$ by continuity. At real parameters, periodic and free pressures differ by $O(L^{-1})$. Passing to the limit for $0<X<1$ gives the following series, which extends the normalized part to $|X|<1$}
+{实铁磁耦合下，Lee--Yang 定理 \cite{LY} 保证根 $\zeta_\nu$ 位于单位圆上。故 $c_{n,L}=-\sum_\nu\zeta_\nu^{-n}/(nL^d)$，由连续性，$|c_n|\le1/n$ 在整个实立方体 $[0,1]^d$ 上成立。在实参数下，周期边界与自由边界的压强相差 $O(L^{-1})$。在 $0<X<1$ 内逐项取极限得到下式，其中归一化部分延拓至 $|X|<1$}
+\begin{equation}\label{field}
+ p-\sum_i K_i-H=\Phi=\sum_{n\ge1} c_n(Y) X^n.
+\end{equation}
+
+\bi{Write $\phi_i=2\arctan\sqrt{(1-Y_i)/Y_i}$, so $Y_i=(1+\cos\phi_i)/2$. The polynomial $c_n$ has degree at most $n$ in each variable. Expand}
+{置 $\phi_i=2\arctan\sqrt{(1-Y_i)/Y_i}$，则 $Y_i=(1+\cos\phi_i)/2$。多项式 $c_n$ 对每个变量次数至多为 $n$。展开为}
+\begin{align}
+ c_n(Y)&=\sum_{0\le m_i\le n}a_{n,m}\prod_i\cos(m_i\phi_i),\qquad |a_{n,m}|\le 2^d/n,\label{cosine}\\
+ Y_i^r&=4^{-r}\sum_{k=0}^r(2-\ind_{k=0})\binom{2r}{r-k}\cos(k\phi_i).\notag
+\end{align}
+\bi{The bound follows by cosine orthogonality on $[0,\pi]^d$. Each $a_{n,m}$ is the difference of two integer terms divided by $L^d n!4^{dn}$, $L=2n+3$. Indeed use $(-1)^{l+1}(Q_L-1)^l/l$ for $1\le l\le n$. Encode the $l$ ordered nonempty subsets as $l$ successive blocks of $L^d$ bits and retain total size $n$. For each direction sum their half-boundaries to obtain $r_i$. Multiply the binomial factors in \eqref{cosine} by $4^{dn-\sum_i r_i}n!/l$ and separate signs. The identity $n!=\sum_{k=0}^n(-1)^{n-k}\binom nk k^n$ and Lemma~\ref{sum} suffice. Test $m_i\le r_i$ explicitly and use truncated differences even on the discarded terms.}
+{在 $[0,\pi]^d$ 上用余弦正交性即得系数界。每个 $a_{n,m}$ 是两个整数项的差除以 $L^d n!4^{dn}$，其中 $L=2n+3$。具体地，对 $1\le l\le n$ 取 $(-1)^{l+1}(Q_L-1)^l/l$。用 $l$ 个连续的 $L^d$ 位块编码有序的非空子集，保留总大小为 $n$ 的项。按方向将各子集的边界边数之半相加，得到 $r_i$。将 \eqref{cosine} 中的二项式及频率因子相乘，再乘 $4^{dn-\sum_i r_i}n!/l$ 并分离符号。使用恒等式 $n!=\sum_{k=0}^n(-1)^{n-k}\binom nk k^n$ 与引理~\ref{sum} 即可。显式检查 $m_i\le r_i$，对舍弃项也要使用截断减法。}
+
+\bi{For $n^{d+1}\le j<(n+1)^{d+1}$ use the first $(n+1)^d$ positions, reading $m$ from the base-$(n+1)$ digits of $j-n^{d+1}$. Set the remaining coefficients and frequencies to zero. This fits since the block length is at least $(n+1)^d$. Find $n$ by counting $1\le k\le j$ with $k^{d+1}\le j$. With $H_*=\sqrt{H^2}$, spin reversal now gives both signs of $H$. Write}
+{在 $n^{d+1}\le j<(n+1)^{d+1}$ 中取前 $(n+1)^d$ 个位置，由 $j-n^{d+1}$ 的 $n+1$ 进制数位读出 $m$。其余位置的系数与频率均取零。该区间的长度至少为 $(n+1)^d$，所以编号足够。统计满足 $k^{d+1}\le j$ 的 $1\le k\le j$ 即得 $n$。用 $H_*=\sqrt{H^2}$ 和自旋反演同时处理两种场符号。记}
+\begin{equation}\label{list}
+ \alpha_j=\ind_{j-n^{d+1}<(n+1)^d}a_{n,m},\qquad f_j=\alpha_j e^{-2nH_*}\prod_i\cos(m_i\phi_i),\qquad
+ p=\sum_i K_i+H_*+\sum_{j\ge1} f_j .
+\end{equation}
+\bi{Choose a relatively compact complex neighbourhood $\Omega$ of a real physical point where the indicated branches are holomorphic and $2\Re H_*-\sum_i|\Im\phi_i|>c>0$. Then}
+{在任一实物理点附近取相对紧的复邻域 $\Omega$，使所选分支全纯，且 $2\Re H_*-\sum_i|\Im\phi_i|>c>0$。于是}
+\begin{equation}\label{decay}
+ \sup_\Omega|f_j|\le C\exp(-c'j^{1/(d+1)}).
+\end{equation}
+\bi{Here $|\cos(m_i\phi_i)|\le e^{m_i|\Im\phi_i|}$. The integer terms for $n,m$ and the signed rational coefficient alone are smoothed in $\widehat f_\delta$. We guard the positive denominator before taking the signed quotient. All physical variables enter after this arithmetic.}
+{这里用到 $|\cos(m_i\phi_i)|\le e^{m_i|\Im\phi_i|}$。构造 $\widehat f_\delta$ 时只平滑 $n,m$ 与有符号有理系数的整数项，先保护正分母再计算带符号的商。全部物理变量都在这些算术运算之后引入。}
+
+\subsection{\bi{A real-variable construction on a square}{正方形上的实变量构造}}
+\bi{For $s\ge1/2$ use the second scale in \eqref{eps}. Put}
+{取 $s\ge1/2$，使用 \eqref{eps} 的第二种尺度。置}
+\begin{equation}
+ q=\cos^2(\pi s),\qquad W_\delta=\frac{\sqrt\pi\, e}{q+\delta}
+       e^{-1/(q+\delta)},\qquad Y(s,u)=W_\delta \widehat f_\delta(R_\delta(s),\theta).
+\end{equation}
+\bi{On the cell $|s-j|<1/2$ put $Y_0=W_0 f_j$, extending by zero at the ends. This extension is smooth because $e^{-1/q}$ is flat at zero. Substitution $v=\tan(\pi s)$ gives $W_0\dd s=e^{-v^2}\dd v/\sqrt\pi$, so the cell integral equals $f_j$. This use of periodic weights for summation has precedents in \cite{CMC,CO}.}
+{在 $|s-j|<1/2$ 内令 $Y_0=W_0 f_j$，两端补零。由于 $e^{-1/q}$ 在零处平坦，这给出光滑延拓。令 $v=\tan(\pi s)$ 得 $W_0\dd s=e^{-v^2}\dd v/\sqrt\pi$，故每段积分恰为 $f_j$。用周期权重实现求和的前例见 \cite{CMC,CO}。}
+
+\bi{For all fixed $a,b\ge0$ we claim, uniformly on $\Omega$,}
+{对任意固定 $a,b\ge0$，我们证明在 $\Omega$ 上一致有}
+\begin{equation}\label{errorB}
+ |\partial_s^a\partial_u^b(Y-Y_0)|=O_{a,b,\Omega}(\delta^{1/2}).
+\end{equation}
+\bi{Let $r=a+b$ and choose $0<\alpha<1$ small depending on $r$. Where $q\le\delta^\alpha$, derivatives of $W_\delta$ are bounded by $C_r\delta^{-C_r}\exp(-\delta^{-\alpha}/2)$. This absorbs the crude derivative bounds of Lemma~\ref{height}, including the final complex exponentials. The same estimate for $W_0$ follows from flatness. Where $q>\delta^\alpha$, integrate $\partial_\tau R_\tau(s)$ from $0$ to $\delta$. The denominator in \eqref{round} is $2q+\tau$, so the difference from $j$, through order $r$ after composition, is bounded by $C_r\delta^{1-o(1)} q^{-C_r}$. For derivatives at the upper limit each differentiated $\delta$ supplies the small factor. Take $\alpha C_r<1/4$. The integer-neighbourhood estimate following \eqref{eps} now applies. The smooth function $v\mapsto e^{-1/v}/v$ extended by zero at $v=0$ gives $W_\delta-W_0=O_r(\delta^{1-o(1)})$ through the same orders. This proves \eqref{errorB}.}
+{令 $r=a+b$，依 $r$ 选取充分小的 $0<\alpha<1$。当 $q\le\delta^\alpha$ 时，$W_\delta$ 的各阶导数至多为 $C_r\delta^{-C_r}\exp(-\delta^{-\alpha}/2)$，可吸收引理~\ref{height} 的粗略导数界，包括末尾的复指数。$W_0$ 的相应估计来自平坦性。当 $q>\delta^\alpha$ 时，将 $\partial_\tau R_\tau(s)$ 从 $0$ 积到 $\delta$。因 \eqref{round} 的分母是 $2q+\tau$，与 $j$ 的差在复合后至 $r$ 阶的界为 $C_r\delta^{1-o(1)} q^{-C_r}$。对上限求导时，$\delta$ 的导数提供小因子。取 $\alpha C_r<1/4$，即可应用 \eqref{eps} 后的整数邻域估计。将 $e^{-1/v}/v$ 在零处补零所得光滑函数给出相同阶数下的 $W_\delta-W_0=O_r(\delta^{1-o(1)})$。这证明了 \eqref{errorB}。}
+
+\bi{Set $s=1/2+t/(1-t)$ and $A_*=\sum_i K_i+H_*$. The identity $\int_0^1\partial_uY\dd u=Y(s,1)-Y_0(s)$ gives}
+{取 $s=1/2+t/(1-t)$ 与 $A_*=\sum_i K_i+H_*$。由 $\int_0^1\partial_uY\dd u=Y(s,1)-Y_0(s)$ 得}
+\begin{equation}\label{twoint}
+ \boxed{\quad p=\int_0^1\!\int_0^1\left(A_*+
+ \frac{Y(s,1)-\partial_uY(s,u)}{(1-t)^2}\right)\dd u\dd t .\quad}
+\end{equation}
+\bi{At $u=0$ put $\partial_uY=0$, and at $t=1$ put the fraction equal to zero. Equation \eqref{errorB} gives smoothness at $u=0$. All derivatives of $Y_0$ satisfy the decay in \eqref{decay}, which absorbs the powers of $s$ from the change of variables. This proves smoothness also at the corners. Uniformity on $\Omega$ proves holomorphy, with all parameter derivatives on smaller neighbourhoods by Cauchy's estimates. This proves B.}
+{在 $u=0$ 处令 $\partial_uY=0$，在 $t=1$ 处令分式为零。式 \eqref{errorB} 给出 $u=0$ 处的光滑性。$Y_0$ 的所有导数都满足 \eqref{decay} 的衰减界，可吸收换元产生的 $s$ 的幂，因此角点处也光滑。在 $\Omega$ 上的一致性保证全纯性，缩小邻域后由 Cauchy 估计可取各阶参数导数。这证明了 B。}

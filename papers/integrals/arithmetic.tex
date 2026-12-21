@@ -1,0 +1,93 @@
+\section{\bi{Integer expressions and their analytic replacements}{整数表达式及其解析替代}}
+\subsection{\bi{Elimination of bounded sums}{消去有界求和}}
+\bi{An integer term is a finite composition of nonnegative integer constants, projections, $+$, multiplication, $a\tsub b=\max(a-b,0)$, $2^a$, and $\lfloor a/b\rfloor$ with $b\ge1$. Remainders and comparisons are available, since $\ind_{a\le b}=1\tsub(a\tsub b)$. We use the bounded-sum construction of Marchenkov \cite{March}. For the earlier composition basis of Mazzanti \cite{Mazzanti} we follow the account in \cite[Sections 2--3]{PS}. We spell out the construction to identify the operations that later require smoothing.}
+{称由非负整数常量、变量、加法、乘法、$a\tsub b=\max(a-b,0)$、$2^a$ 及正分母整除 $\lfloor a/b\rfloor$ 有限复合得到的表达式为整数项。可由此求余和比较，例如 $\ind_{a\le b}=1\tsub(a\tsub b)$。以下使用 Marchenkov \cite{March} 的有界求和构造，具体列出需要平滑的运算。关于 Mazzanti \cite{Mazzanti} 先前的复合基结果，本文依据文献 \cite[第 2--3 节]{PS} 的介绍。}
+
+\begin{lemma}\label{sum}
+\bi{If $T(x,j)$ and $M(x)$ are integer terms, then $\sum_{0\le j<M(x)}T(x,j)$ is an integer term.}
+{若 $T(x,j)$ 和 $M(x)$ 是整数项，则 $\sum_{0\le j<M(x)}T(x,j)$ 也是整数项。}
+\end{lemma}
+\begin{proof}
+\bi{We use the counting argument of Marchenkov \cite[Lemmas 6--7, Theorem 2 and Corollary 1]{March} and the block identity in \cite[Lemmas 3.1--3.3]{PS}. First, $b^m$ is the remainder of $2^{hm}$ modulo $2^h-b$ for $h=(b+1)(m+1)+2$, since $b^m<2^h-b$. We take $0^0=1$. The digit of index $j$ (starting at zero) of $(1+Q)^a$ in base $Q=2^{a+1}$ gives $\binom aj$. For positive $a,b$ read the coefficient of $z^{b(a-1)}$ in}
+{采用 Marchenkov \cite[引理 6--7、定理 2 与推论 1]{March} 的计数论证和文献 \cite[引理 3.1--3.3]{PS} 的分块恒等式。取 $h=(b+1)(m+1)+2$，因 $b^m<2^h-b$，$2^{hm}$ 模 $2^h-b$ 的余数为 $b^m$，约定 $0^0=1$。从 $(1+Q)^a$ 的 $Q=2^{a+1}$ 进制展开中读取第 $j$ 位（从零开始）即得 $\binom aj$。对正整数 $a,b$，取下式中 $z^{b(a-1)}$ 的系数}
+\[
+ \left(\sum_{i<b}z^{ai}\right)\left(\sum_{k<a}z^{bk}\right).
+\]
+\bi{Both sums are geometric, and $z=2^{a+b+1}$ prevents carries. Replacing $k$ by $a-1-k$ shows that the digit counts $ai=bk$ in the indicated ranges and hence equals $\gcd(a,b)$. If $\wt(N)$ counts binary ones, $v_2(N!)=N-\wt(N)$ gives}
+{两因子皆为几何和，取 $z=2^{a+b+1}$ 即无进位。将 $k$ 换成 $a-1-k$ 可见该位统计给定范围内 $ai=bk$ 的解数，故为 $\gcd(a,b)$。记 $\wt(N)$ 为二进制中一的个数，由 $v_2(N!)=N-\wt(N)$ 得}
+\[
+ C=\binom{2N}{N},\qquad G=\gcd(C,2^C)=2^{\wt(N)},\qquad
+ \wt(N)=\frac{G^{C+1}-1}{2^{C+1}-1}\bmod(2^{C+1}-1).
+\]
+\bi{Indeed each summand in the last geometric sum is one modulo the modulus, which exceeds the number of terms.}
+{末式几何和的每一项模该模数均为一，项数小于模数。}
+
+\bi{Count pairs $j<M(x),\,q<T(x,j)$, with $j,q\ge0$. Introduce one variable for each gate value. Inequalities use unique nonnegative slacks, division uses $a=bz+r$, $r<b$, and truncated subtraction uses $z-w=a-b$, $zw=0$. Every admissible pair has a unique extension. All variables fit in $[0,R)^r$ with fixed $r$ and term $R=R(x)\ge2$. Indeed majorize $j$ by $M$, replace each subtraction and quotient by its left input, and bound each slack by the larger side of its defining inequality. Bound $r$ in the division relation by $a$, and $w$ by $b$. Add the external inputs, the bounds and two.}
+{统计非负整数对 $j<M(x),\,q<T(x,j)$。每步运算引入一个记录结果的变量。不等式用唯一的非负松弛变量改写，整除写成 $a=bz+r$、$r<b$，截断减法写成 $z-w=a-b$、$zw=0$。每个合格的整数对恰有一个扩充。全部变量落在 $[0,R)^r$ 内，$r$ 固定，$R=R(x)\ge2$ 为整数项。具体地，用 $M$ 控制 $j$，把每个减法与整除换成左输入，再用不等式较大一侧控制松弛量，余数以 $a$ 为界，$w$ 以 $b$ 为界。将外部输入、各界与二相加即可。}
+
+\bi{Let $F(\nu)$ be the sum of squared residuals, including equations $z=2^a$. Bound the absolute monomials using $R$ to choose a positive integer term $b$ with $F<2^b$ on the box. With $J=\sum_{k=1}^r\nu_kR^{k-1}$, form}
+{令 $F(\nu)$ 为各方程残差的平方和，其中包括 $z=2^a$。用 $R$ 控制各单项式绝对值，取正整数项 $b$ 使盒内 $F<2^b$。记 $J=\sum_{k=1}^r\nu_kR^{k-1}$，构造}
+\[
+ U=\sum_{\nu\in[0,R)^r\cap\Z^r}(2^b-1)(2^b-F(\nu)+1)\,2^{2bJ}.
+\]
+\bi{When $F=0$ the block contains $2b$ ones. Otherwise its two halves represent $2^b-F$ and $F-1$, which are complementary. Thus the count is $\lfloor\wt(U)/b\rfloor\tsub R^r$. To obtain $U$ without a variable sum, expand first. Each monomial separates into factors $\sum_{v<R}v^k z^v$, with fixed $k$ and integer base $z\ge2$ a power of two. Apply $(z\partial_z)^k$ to $(z^R-1)/(z-1)$ symbolically. Clearing denominators gives a fixed expression with exact division. Keep positive and negative parts separately until each nonnegative difference can be taken. This constructs the term.}
+{当 $F=0$ 时块中有 $2b$ 个一。其余各块的两半分别表示 $2^b-F$ 与 $F-1$，逐位互补。故解数为 $\lfloor\wt(U)/b\rfloor\tsub R^r$。为消去 $U$ 的变长求和，先展开再分离各变量，只需处理 $\sum_{v<R}v^k z^v$，其中 $k$ 固定，整数底数 $z\ge2$ 为二的幂。对 $(z^R-1)/(z-1)$ 作形式微分 $(z\partial_z)^k$，通分后即为含精确整除的固定表达式。正负项分开存放，到差已知非负时再相减。}
+\end{proof}
+
+\subsection{\bi{Smoothing and uniform scales}{平滑与统一尺度}}
+\bi{The rounding below is related to the regularized tangent construction of Bournez, {\LatinNames Graça} and Pouly \cite[Definition 37 and Lemma 38]{BGP}. For $0<\delta\le1$ set}
+{下面的舍入与 Bournez、{\LatinNames Graça} 和 Pouly 的正切正则化构造 \cite[定义 37、引理 38]{BGP} 有关。对 $0<\delta\le1$ 置}
+\begin{align}
+ R_\delta(x)&=x-\pi^{-1}\arctan\frac{\sin(2\pi x)}{1+\cos(2\pi x)+\delta},\label{round}\\
+ D_\delta(x)&=\tfrac12+\tfrac12\left(x-\tfrac12+
+       \sqrt{(x-\tfrac12)^2+\delta^2}\right).\label{guard}
+\end{align}
+\bi{On the real line $|R_\delta(x)-x|\le1/2$, $D_\delta\ge1/2$. Off half-integers $R_0$ is nearest-integer rounding. Use the following replacements, keeping $+$, multiplication and base-two exponentiation unchanged,}
+{在实轴上有 $|R_\delta(x)-x|\le1/2$、$D_\delta\ge1/2$。除半整数外，$R_0$ 取最近整数。加法、乘法和底二指数保持不变，另作替换}
+\begin{align}
+ \lfloor a/b\rfloor&\ \longmapsto\
+ R_\delta\left(\frac{a+1/2}{D_\delta(b)}-\frac12\right),\label{quot}\\
+ a\tsub b&\ \longmapsto\
+ \frac{a-b}{2}\left(1+\frac{a-b-1/2}{\sqrt{(a-b-1/2)^2+\delta^2}}\right).
+ \label{sub}
+\end{align}
+\bi{At integer inputs with $b\ge1$, \eqref{quot} is exact at $\delta=0$ and its argument has distance at least $1/(2b)$ from the half-integers. Equation \eqref{sub} is also exact there. A hat denotes the replacement of a whole term. We use $D_\delta$ for positive integer denominators and positive integer arguments of logarithms at the output.}
+{在整数输入且 $b\ge1$ 时，\eqref{quot} 在 $\delta=0$ 精确成立，舍入自变量到半整数的距离至少为 $1/(2b)$。式 \eqref{sub} 此时也精确成立。记号上的帽子表示整棵表达式作上述替换。输出中的正整数分母和对数的正整数真数还要经过 $D_\delta$ 保护。}
+
+\bi{Write $E_0(x)=x$ and $E_{k+1}(x)=\exp E_k(x)$. The following estimates concern finite expressions, however large. The height, once chosen, must work for all orders of differentiation.}
+{记 $E_0(x)=x$，$E_{k+1}(x)=\exp E_k(x)$。下面的估计只用到表达式的有限性。塔高一经选定，就要对所有微分阶数有效。}
+
+\begin{lemma}\label{height}
+\bi{Consider any fixed finite list of the smoothed terms, including the guarded output operations above. Let $s\ge1/2$ and bound the real inputs by $E_2(s+3)$ in absolute value. There is a fixed $m$ with $M=E_m(s+3)$ such that the following hold.}
+{固定有限多个平滑整数项，允许使用上面的输出保护运算。设 $s\ge1/2$，实输入的绝对值不超过 $E_2(s+3)$。存在固定的 $m$，使 $M=E_m(s+3)$ 满足下列估计。}
+\begin{enumerate}
+\item \bi{For $0<\delta\le1$ the outputs of complete operations have absolute value at most $M$. Partial derivatives of any fixed order $r$ in the inputs and $\delta$ are bounded by $C_r M\delta^{-C_r}$.}
+{当 $0<\delta\le1$ 时，完整运算的输出绝对值不超过 $M$。对输入与 $\delta$ 的任意固定 $r$ 阶偏导绝对值不超过 $C_rM\delta^{-C_r}$。}
+\item \bi{At valid integer inputs and $\delta=0$ the expressions extend holomorphically to the complex polydisc of radius $1/M$ about those data, with size at most $M$. On half this disc the derivative bounds are $C_r M^{r+1}$.}
+{在合法整数输入及 $\delta=0$ 处，表达式可全纯延拓到以这些数据为中心、半径为 $1/M$ 的复多圆盘，模不超过 $M$。在半径减半后，导数界为 $C_r M^{r+1}$。}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\bi{For real inputs $R_\delta$ differs from the identity by at most $1/2$, $D_\delta(x)\le2+|x|$, and \eqref{sub} has modulus at most $|a-b|$. In \eqref{quot} the divisor is at least $1/2$. Thus each complete operation increases a bound $B\ge2$ by at most a fixed polynomial or an exponential of one. This assertion excludes intermediate fractions inside \eqref{round}, which can diverge as $\delta\downarrow0$. In differentiating the internal formulas the sine and cosine are bounded, the denominator in \eqref{round} is at least $\delta$, and both square roots are at least $\delta$. The chain rule therefore costs fixed powers of $B$, the output bound and $\delta^{-1}$ at each fixed order. For every fixed $r$, any powers of a lower tower are absorbed by one more exponential with an order-dependent prefactor.}
+{对实输入，$R_\delta$ 与恒等映射相差至多 $1/2$，$D_\delta(x)\le2+|x|$，\eqref{sub} 的模至多为 $|a-b|$，\eqref{quot} 中除数至少为 $1/2$。因此每个完整运算至多将上界 $B\ge2$ 提高为固定多项式或该多项式的指数。这个结论不含 \eqref{round} 内部的分式，它可在 $\delta\downarrow0$ 时发散。对内部公式求导时，正弦和余弦有界，\eqref{round} 的分母至少为 $\delta$，两个根式也至少为 $\delta$。由链式法则，每个固定阶只损失 $B$、输出上界和 $\delta^{-1}$ 的固定次幂。下层塔的任意固定次幂都可由再加一层指数控制，前因子可依赖于阶数。}
+
+\bi{For complex continuation write the rounding as}
+{作复延拓时把舍入写成}
+\begin{equation}\label{complexround}
+ {\cal R}_\delta(z)=z+
+ \frac{\operatorname{Log}(1+\delta+e^{-2\pi\ii z})
+      -\operatorname{Log}(1+\delta+e^{2\pi\ii z})}{2\pi\ii}.
+\end{equation}
+\bi{This agrees with \eqref{round} on the real domain. Use right half-plane branches throughout. At valid integer data the radicands in \eqref{guard} and \eqref{sub} are at least $1/4$. In \eqref{quot}, if $b\le B$, both logarithm arguments have real part at least $c/B^2$ by the half-integer gap. To make the induction explicit, keep a bound $B$ for the values and the reciprocal available radius at the preceding level. On half that disc the first derivatives cost at most $C B^2$ by Cauchy's estimate. Shrink by a further factor $C B^k$ to keep each argument within half its margin and each exponent within one of its central value. This suffices since in a unit strip the derivatives of $e^{\pm 2\pi\ii z}$ are bounded, and reciprocals, logarithms and roots on these smaller discs cost at most fixed powers of $B$. The next bound for values and reciprocal radius can thus be taken as $\exp(C B^{k'})$ for fixed integers $C,k'$. Induction over the finite list and one last Cauchy estimate prove the claim.}
+{在实定义域上这与 \eqref{round} 相同。所有分支都取右半平面上的主支。在合法整数数据处，\eqref{guard} 和 \eqref{sub} 中的被开方数至少为 $1/4$。在 \eqref{quot} 中若 $b\le B$，由到半整数的距离，两对数真数实部至少为 $c/B^2$。归纳时用 $B$ 同时控制上一步的模和可用半径的倒数。将半径减半后由 Cauchy 估计，一阶导数至多为 $C B^2$。再将半径缩小 $C B^k$ 倍，使各真数的变化小于其安全距离之半，各指数的变化小于一。这样的固定 $k$ 存在，因为在单位宽的水平带内 $e^{\pm 2\pi\ii z}$ 的导数有界，在缩小的圆盘上取倒数、对数和平方根只损失 $B$ 的固定次幂。因此下一步可以用 $\exp(C B^{k'})$ 同时控制模与半径倒数，$C,k'$ 为固定正整数。有限次归纳后再用一次 Cauchy 估计即得结论。}
+\end{proof}
+
+\bi{We will increase $m$ to cover a fixed number of final sums, products, guarded divisions, cosines and exponentials with bounded complex parameters. On any bounded parameter set these cost at most a fixed number of extra tower levels, with a multiplicative constant depending on the set. For $h>m+3$ put}
+{下文适当增大 $m$，以涵盖末尾有限次含有界复参数的加法、乘法、受保护的除法、指数与余弦。在任意有界参数集上只需增加固定层数，乘法常数可依赖该集合。取 $h>m+3$，置}
+\begin{equation}\label{eps}
+ \eps(s)=E_h(s+3)^{-1},\qquad
+ \delta=\eps(s)\quad\bi{\text{or}}{\text{或}}\quad
+ \delta=\eps(s)e^{1-1/u},\quad 0<u\le1 .
+\end{equation}
+\bi{As $\delta\to0$, $M^a=\delta^{-o(1)}$ for fixed $a>0$. Every fixed derivative of $\delta$ is $O(\delta^{1-o(1)})$, since differentiation introduces only products of lower towers and powers of $1/u$. Consequently, if inputs differ from locally constant admissible integers by $O(\delta^{\alpha-o(1)})$ through order $r$ in $s,u$, $0<\alpha\le1$, the same estimate holds for the output error. Indeed for values use the segment to the integer data inside the disc of Lemma~\ref{height}. Each positive-order term of the chain rule contains a derivative of an input or of $\delta$. The estimate is pointwise on each local choice of integers.}
+{当 $\delta\to0$ 时，对固定 $a>0$ 有 $M^a=\delta^{-o(1)}$。对 $\delta$ 作任意固定阶微分只引入较低层的塔和 $1/u$ 的幂，故其导数为 $O(\delta^{1-o(1)})$。若输入与局部常值的合法整数在 $s,u$ 的零至 $r$ 阶导数上相差 $O(\delta^{\alpha-o(1)})$，$0<\alpha\le1$，输出误差也满足此界。对函数值，在引理~\ref{height} 的圆盘内沿连到整数数据的线段积分。对正阶导数，链式法则的每一项都含有输入或 $\delta$ 的导数。估计对每个局部选定的整数逐点成立。}

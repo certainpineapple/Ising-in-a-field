@@ -47,10 +47,10 @@ def table():
     buf = io.StringIO()
     out = csv.writer(buf, lineterminator='\n', delimiter='\t')
     out.writerow(['paper', 'slug', 'cite_key', 'bibliography', 'links', 'citation_locations'])
-    for i, row in enumerate(papers(), 1):
+    for row in papers():
         slug = row['稿号']
         for key, loc, urls, sites in references(slug):
-            out.writerow([row['专题'] + f'{i:02}', slug, key, loc, ' '.join(urls), ' '.join(sites)])
+            out.writerow([row['编号'], slug, key, loc, ' '.join(urls), ' '.join(sites)])
     return buf.getvalue()
 
 

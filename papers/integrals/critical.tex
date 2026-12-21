@@ -1,0 +1,97 @@
+\section{\bi{Critical parameters and response functions}{临界参数与响应函数}}
+\bi{In this section $d\ge2$ and all the couplings equal $K\ge0$. We write $p_d(K,H)$ for \eqref{pressure}. Formula \eqref{oneint} already represents $p_d(K_c,0)$ if $K_c$ is supplied. To specify the critical pressure without that input we need a criterion for the location of the transition.}
+{本节取 $d\ge2$，各向同性耦合 $K\ge0$。以 $p_d(K,H)$ 表示 \eqref{pressure}。给定 $K_c$ 时，直接代入 \eqref{oneint} 就能表示 $p_d(K_c,0)$。若要求公式本身不含未知的 $K_c$，还需要定位相变的判据。}
+
+\subsection{\bi{Three meanings of a critical value}{临界压强与两种渗流阈值}}
+\bi{Let $m_*(K)=\partial_H^+p_d(K,0)$ and $K_c=\inf\{K:m_*(K)>0\}$ \cite[Theorems 3.25 and 3.34]{FV}. We distinguish the critical pressure $p_c^{\rm press}=p_d(K_c,0)$, the wired critical bond parameter $p_c^{\rm FK}$ of the Ising random-cluster model ($q=2$) and the threshold $p_c^{\rm bond}$ of independent bond percolation ($q=1$) on $\Z^d$. In the Edwards--Sokal coupling \cite{ES}, an equal-spin edge is opened with probability $1-e^{-2K}$. With plus boundary, the origin magnetization equals the probability of a connection to the wired boundary, since all other clusters have symmetric signs. Taking limits gives}
+{令 $m_*(K)=\partial_H^+p_d(K,0)$，$K_c=\inf\{K:m_*(K)>0\}$ \cite[定理 3.25、3.34]{FV}。区分临界压强 $p_c^{\rm press}=p_d(K_c,0)$、Ising 随机簇模型（$q=2$）在有线边界下的临界键参数 $p_c^{\rm FK}$ 和 $\Z^d$ 上独立键渗流（$q=1$）的阈值 $p_c^{\rm bond}$。在 Edwards--Sokal 耦合 \cite{ES} 中，同号边按概率 $1-e^{-2K}$ 打开。取正边界时，未接边界的簇正负对称，故原点磁化等于原点连至有线边界的概率。取极限得}
+\begin{equation}\label{critdefs}
+ v_c=\tanh K_c,\qquad y_c=e^{-4K_c},\qquad
+ p_c^{\rm FK}=\frac{2v_c}{1+v_c}=1-\sqrt{y_c},\qquad
+ \frac{k_{\rm B}T_c}{J}=\frac1{K_c}.
+\end{equation}
+
+\begin{proposition}\label{critical}
+\bi{For fixed $d\ge2$ each of $K_c$, the quantities in \eqref{critdefs}, $p_c^{\rm press}$ and $p_c^{\rm bond}$ admits a single absolutely convergent improper integral of an elementary expression, with no critical constant supplied.}
+{固定 $d\ge2$ 后，$K_c$、\eqref{critdefs} 中各量、$p_c^{\rm press}$ 和 $p_c^{\rm bond}$ 均可写成初等式的一次绝对收敛瑕积分，式中不预置任何临界常数。}
+\end{proposition}
+\begin{proof}
+\bi{For a finite $S\ni0$ sum over all nearest-neighbour edges with $x\in S$, $y\notin S$, counting each such edge once. Put $v=\tanh K$, and use free, zero-field correlations on $S$. Define}
+{对含原点的有限集 $S$，求和遍历所有 $x\in S$、$y\notin S$ 的最近邻边，每条计一次。取 $v=\tanh K$，在 $S$ 内用自由边界零场关联函数。置}
+\begin{align}
+ \varphi^{\rm I}_v(S)&=v\sum_{xy\in\partial_E S}\langle\sigma_0\sigma_x\rangle_{S,K,0},\notag\\
+ \varphi^{\rm b}_p(S)&=p\sum_{xy\in\partial_E S}\mathbb P_p(0\longleftrightarrow x\text{ in } S).
+ \label{finitecrit}
+\end{align}
+\bi{By the finite-set criteria of Duminil-Copin and Tassion \cite[pp.~2, 9--10 and correction]{DCT}, the suprema of parameters admitting a finite $S$ with $\varphi<1$ are $v_c$ and $p_c^{\rm bond}$, respectively. It suffices to test $S=B_r=[-r,r]^d\cap\Z^d$. Below the threshold the corresponding infinite-volume two-point function is summable. By monotonicity each boundary sum is at most $2d$ times its sum on the shell $\norm{x}_\infty=r$, which tends to zero. Conversely every passing box is a finite set.}
+{由 Duminil-Copin 和 Tassion 的有限集判据 \cite[第 2、9--10 页及勘误]{DCT}，存在有限 $S$ 满足 $\varphi<1$ 的参数上确界分别为 $v_c$ 和 $p_c^{\rm bond}$。只检验 $S=B_r=[-r,r]^d\cap\Z^d$ 就够了。低于相应阈值时，无限体积两点函数可求和。由单调性，边界和至多为两点函数在壳层 $\norm{x}_\infty=r$ 上之和的 $2d$ 倍，因而趋于零。反过来，检验通过的盒本身就是有限集。}
+
+\bi{For each criterion let $x_n$ be the largest $a/2^n$, $0\le a<2^n$, passing for some $0\le r\le n$. Zero passes. The grids are nested and the tests continuous at each fixed box size, so $x_n$ increases to the respective threshold. Write $v_n,p_n^{\rm b}$ for these two sequences. Each numerator is an integer term. Indeed, for the first criterion the relative weight of a configuration with $b$ disagreeing edges out of $e$ is proportional to}
+{对每个判据，取在某个 $0\le r\le n$ 时通过检验的最大网格点 $x_n=a/2^n$，其中 $0\le a<2^n$。零总能通过。网格嵌套，各固定盒的检验函数连续，故 $x_n$ 单调趋于相应阈值。两列分别记为 $v_n,p_n^{\rm b}$。其分子均为整数项。对第一种判据，若 $e$ 条内边中有 $b$ 条异号边，则构型权重正比于}
+\[
+ (2^n-a)^b(2^n+a)^{e-b}.
+\]
+\bi{For the other criterion sum $a^b(2^n-a)^{e-b}$ over edge sets with $b$ open edges satisfying the connection event. Test connection by counting open paths of length below $|S|$ (including length zero) using bounded vertex lists. A positive count is one Boolean test, so multiple paths do not overcount. Clear denominators, compare signed sums, and select the largest passing index by requiring no larger index to pass. Lemma~\ref{sum} handles all these operations.}
+{第二种判据对满足连通事件且有 $b$ 条开边的边集求和，权重取 $a^b(2^n-a)^{e-b}$。用有界顶点序列统计长度小于 $|S|$ 的开路径（含零长度路径），计数为正时事件成立，存在多条路径也只计一次。通分后比较带符号的和，再要求没有更大的合格编号，即可选出最大者。上述运算均由引理~\ref{sum} 处理。}
+
+\bi{Set $K_n=\frac12\log((1+v_n)/(1-v_n))$. This increases to $K_c$. The substitutions in \eqref{critdefs} give monotone sequences, starting the reciprocal at a positive $K_n$ (or using $\max(v_n,1/(4d))$ throughout, since $S=\{0\}$ gives $v_c\ge1/(2d)$). For pressure use}
+{令 $K_n=\tfrac12\log((1+v_n)/(1-v_n))$，则 $K_n$ 单调趋于 $K_c$。将其代入 \eqref{critdefs} 即得各单调序列。取倒数时可始终用 $\max(v_n,1/(4d))$ 代替 $v_n$，因为 $S=\{0\}$ 给出 $v_c\ge1/(2d)$。压强取}
+\begin{equation}\label{pnc}
+ A_n=p_{2^n}(K_n,\ldots,K_n,0),\qquad
+ 0\le p_c^{\rm press}-A_n\le d(K_c-K_n)+dK_n 2^{-n}.
+\end{equation}
+\bi{Joining free boxes adds ferromagnetic bonds and increases the zero-field pressure by the Griffiths inequalities \cite{FV}. This gives monotonicity, and \eqref{cut} gives the bound. For an expression using logarithms of integer terms let $e$ count the free box edges, $a=2^n v_n$ and $R_\pm=2^n\pm a$. Then $2^{nd} A_n=\log\sum_\sigma R_-^{b(\sigma)}R_+^{e-b(\sigma)}-\frac e2\log(R_-R_+)$.}
+{拼接自由盒时加入铁磁边，由 Griffiths 不等式 \cite{FV}，零场压强不减。这给出单调性，\eqref{cut} 给出误差界。若自由盒有 $e$ 条边，$a=2^nv_n$，$R_\pm=2^n\pm a$，则用整数项的对数可写为 $2^{nd} A_n=\log\sum_\sigma R_-^{b(\sigma)}R_+^{e-b(\sigma)}-\frac e2\log(R_-R_+)$。}
+
+\bi{Finally, for any of the resulting bounded monotone sequences $A_n$ use its indicated arithmetic and logarithms, guarding positive integer inputs as in Section~2. In particular use $K_n=(\log R_+-\log R_-)/2$, $y_n=(R_-/R_+)^2$, $p_n^{\rm FK}=2a/R_+$ before replacing the positive integer arguments and divisors by their guarded versions. For the temperature conversion in \eqref{critdefs}, put $N=2^n$, $a_*=N+(4da\tsub N)$, and use $4dN\pm a_*$ in the logarithms for the clipped coupling. Guard this coupling before inversion by $x\mapsto c+(x-c+\sqrt{(x-c)^2+\delta^2})/2$, $c=1/(8d)$. With $\delta=\eps(s)$ put}
+{最后，对任一上述有界单调序列 $A_n$，采用给出的算术与对数表达式，按第 2 节保护正整数输入。具体地，先写成 $K_n=(\log R_+-\log R_-)/2$，$y_n=(R_-/R_+)^2$，$p_n^{\rm FK}=2a/R_+$，再保护正整数真数与除数。取耦合的倒数时，令 $N=2^n$、$a_*=N+(4da\tsub N)$，用 $4dN\pm a_*$ 作为截取下限后的对数真数。取倒数前，将该耦合输入保护函数 $x\mapsto c+(x-c+\sqrt{(x-c)^2+\delta^2})/2$，其中 $c=1/(8d)$。取 $\delta=\eps(s)$，置}
+\begin{equation}\label{improper}
+ U(s)=\sum_{i=0}^1 w_i(s)\widehat A_\delta(R_\delta(s+i/2)),\qquad
+ \boxed{\quad\lim_n A_n=\int_3^\infty\frac{\dd}{\dd s}\big[(1-e^{3-s})U(s)\big]\dd s .\quad}
+\end{equation}
+\bi{On $j\le s\le j+1$ each reliable branch uses $j$ or $j+1$, with error through first derivatives $O(2^{-j})$ by Section~2. A branch with cosine at most $-3/4$ is negligible together with its weight, as in \eqref{blend}. Since $\sum_i w_i'=0$, subtract $A_j$ before differentiating. We get}
+{在 $j\le s\le j+1$ 上，各可靠分支的最近整数为 $j$ 或 $j+1$，由第 2 节，值及一阶导数的误差为 $O(2^{-j})$。余弦不超过 $-3/4$ 的分支乘以权重后可按 \eqref{blend} 的估计处理。因 $\sum_i w_i'=0$，求导前可先减去 $A_j$，得到}
+\begin{equation}\label{bv}
+ |U(s)-A_j|+|U'(s)|\le C\left(|A_{j+1}-A_j|+2^{-j}\right).
+\end{equation}
+\bi{The differences are absolutely summable. This proves \eqref{improper} and absolute convergence. In particular the limit symbol on the left describes the value. Only the derivative of a finite expression, expanded by the chain rule, occurs on the right.}
+{相邻差的绝对值可求和，故 \eqref{improper} 成立且绝对收敛。左端的极限说明积分值的含义，右端只需对有限表达式用链式法则展开。}
+\end{proof}
+
+\bi{These tests yield no stated rate for $K_c-K_n$. Even deciding all the tests up to a single $n$ by the enumeration above is expensive. We make no claim of a smooth endpoint after compactifying \eqref{improper}. The coefficient procedures of Li et al.\ \cite[Section 8.1]{LiH} and the companion manuscript \cite{Interval} use different data. In particular the finite-order intervals in \cite{Interval} address a quantitative question left open by this construction.}
+{这里没有给 $K_c-K_n$ 指定收敛速度。即使只检验到某个 $n$，直接枚举的代价也很高。将 \eqref{improper} 压缩到有限区间后，本文没有证明端点光滑。Li 等 \cite[第 8.1 节]{LiH} 和本系列的另一稿 \cite{Interval} 使用系数数据。其中 \cite{Interval} 的有限阶区间回答了此处构造没有处理的定量问题。}
+
+\subsection{\bi{Field derivatives and the order of limits}{场导数与取极限的顺序}}
+\bi{For any fixed nonzero field and $K>0$, differentiating \eqref{singlehol} gives a single integral for magnetization and for each fixed-order response, by the common complex neighbourhood. At zero field instead form, for $h>0$,}
+{在任意固定的非零场与 $K>0$ 处，借助公共复邻域，对 \eqref{singlehol} 求导即得磁化与各固定阶响应的一重积分。在零场处则对 $h>0$ 构造}
+\[
+ D_h(K)=\frac{p_d(K,h)-p_d(K,0)}h,\qquad Q_h(K)=\frac{2D_h(K)}h .
+\]
+\bi{Convexity gives $D_h\downarrow m_*$ as $h\downarrow0$. This also gives an improper elementary integral for $m_*(K)$ without differentiating at zero. Take $h_n=\frac12\log(1+2^{-n})$. With side $2^n$, division by $h_n$ would cancel the decay in the box error. Use $L=2^{2n}$ in \eqref{blend}, compute \eqref{boxvalue} twice with identical rounded coupling numerators and field numerators $L+2^n,L$ respectively, and divide their difference by $h_n$. The quotient equals $D_{h_n}(K)+O_K(2^{-n})$ by \eqref{cut}.}
+{由凸性，当 $h\downarrow0$ 时 $D_h\downarrow m_*$。这也给出 $m_*(K)$ 的初等瑕积分，无需在零场求导。取 $h_n=\tfrac12\log(1+2^{-n})$。若用边长 $2^n$ 的盒，除以 $h_n$ 会抵消盒误差的衰减。因此在 \eqref{blend} 中改用边长 $L=2^{2n}$，两次计算 \eqref{boxvalue} 时共用一组舍入后的耦合分子，场分子分别取 $L+2^n,L$。由 \eqref{cut}，两值之差除以 $h_n$ 等于 $D_{h_n}(K)+O_K(2^{-n})$。}
+
+\bi{In the smoothed formula replace $n$ by $R_\delta(s+i/2)$ and retain the size weight and the $d$ coupling weights. Use $h_n=\frac12\log(1+1/2^n)$ directly. The real rounded $n$ lies in $[s-1/2,s+1]$, so $h_n^{-1}=O(2^s)$ and each fixed derivative in $n$ obeys the same bound. On a reliable branch $n$ and the rounded numerators approximate constants in value and first derivative as in \eqref{blend}. Subtract $D_{h_j}(K)$ on $[j,j+1]$ before differentiating. This proves \eqref{bv} with $A_j=D_{h_j}(K)$, hence \eqref{improper} for $m_*$.}
+{在平滑公式中将 $n$ 换成 $R_\delta(s+i/2)$，保留盒长权重和 $d$ 个耦合坐标的权重。直接用 $h_n=\tfrac12\log(1+1/2^n)$。舍入后的实数 $n$ 落在 $[s-1/2,s+1]$ 内，故 $h_n^{-1}=O(2^s)$，关于 $n$ 的各固定阶导数也满足同一上界。在可靠分支上，$n$ 和各舍入分子的值与一阶导数按 \eqref{blend} 逼近常量。在 $[j,j+1]$ 上先减去 $D_{h_j}(K)$ 再求导，即得 $A_j=D_{h_j}(K)$ 时的 \eqref{bv}，所以 \eqref{improper} 给出 $m_*$。}
+
+\bi{For $K\le K_c$ the zero-field susceptibility satisfies}
+{对 $K\le K_c$，零场磁化率满足}
+\begin{equation}\label{sus}
+ \lim_{h\downarrow0}Q_h(K)=\chi(K)=\sum_{x\in\Z^d}\langle\sigma_0\sigma_x\rangle^0_K,
+ \qquad m_*(K_c)=0,\qquad \chi(K_c)=+\infty .
+\end{equation}
+\bi{Vanishing of the critical magnetization is known in the plane \cite[Proposition 18 and (5.1)]{DHN} and in higher dimensions \cite[Corollaries 1.4--1.5]{ADS}. For divergence use the shell argument of \cite[Proposition 2.2]{DCT} directly in the free state. By continuity of each test, $1\le\varphi^{\rm I}_{v_c}(B_r)\le 2dv_c\sum_{\norm{x}_\infty=r}\langle\sigma_0\sigma_x\rangle^0_{K_c}$ for every $r$. Summing gives divergence. To verify the quotient limit take a free box and write $\chi_L=L^{-d}\sum_{x,y}\langle\sigma_x\sigma_y\rangle_L$. Monotonicity gives $\chi_L\le\chi$. Restricting to any fixed distance from each interior site and then increasing that distance gives $\chi_L\to\chi$. The GHS inequality \cite[Theorem 3.6]{GHS} gives $Q_{h,L}\le\chi_L$. Joining copies of the box increases magnetization in nonnegative field, so integration gives $Q_{h,L}\le Q_h$. Take $L\to\infty$ first for the upper bound and $h\downarrow0$ first for the lower bound. This proves \eqref{sus}, including the infinite limit. At $K>K_c$, $Q_h\sim2m_*/h$ measures the cusp. A pure-phase susceptibility requires subtracting the linear term.}
+{临界磁化为零在二维 \cite[命题 18 与式 (5.1)]{DHN} 及更高维 \cite[推论 1.4--1.5]{ADS} 均已有证明。对自由态直接用文献 \cite[命题 2.2]{DCT} 的逐壳论证。由各有限检验的连续性，对每个 $r$ 均有 $1\le\varphi^{\rm I}_{v_c}(B_r)\le 2dv_c\sum_{\norm{x}_\infty=r}\langle\sigma_0\sigma_x\rangle^0_{K_c}$。逐壳相加即得发散。为验证差商极限，取自由盒并记 $\chi_L=L^{-d}\sum_{x,y}\langle\sigma_x\sigma_y\rangle_L$。由单调性 $\chi_L\le\chi$。对每个内点先只保留固定距离内的相关和，再增大距离，得 $\chi_L\to\chi$。由 GHS 不等式 \cite[定理 3.6]{GHS} 有 $Q_{h,L}\le\chi_L$。拼接多个盒后非负场下的磁化不减，积分得 $Q_{h,L}\le Q_h$。上界先令 $L\to\infty$，下界先令 $h\downarrow0$，即得 \eqref{sus}，也包括极限无穷大的情形。当 $K>K_c$ 时，$Q_h\sim2m_*/h$ 反映一阶尖点，考察纯相磁化率需先扣除线性项。}
+
+\bi{In finite volume $Q_{h,L}=2\int_0^1(1-u)\partial_H^2p_L(K,uh)\dd u$, with the isotropic convention. GHS makes this nondecreasing as $h$ decreases. At each fixed $h>0$ passing to $L\to\infty$ preserves the monotonicity. Thus at $K<K_c$ the same construction gives a convergent integral for $\chi$ using $L=2^{3n}$, field numerators $L+2^{2n},L$, and denominator $h_n^2/2$. The error is again $O_K(2^{-n})$. At $K_c$ it is the divergence of this sequence that survives.}
+{在有限体积下，沿用各向同性记号，有 $Q_{h,L}=2\int_0^1(1-u)\partial_H^2p_L(K,uh)\dd u$。由 GHS 不等式，$h$ 减小时该量单调不减。固定正场再令 $L\to\infty$，单调性保留。因此对 $K<K_c$ 可同样构造 $\chi$ 的收敛积分，取 $L=2^{3n}$，场分子为 $L+2^{2n},L$，分母为 $h_n^2/2$。误差仍是 $O_K(2^{-n})$。在 $K_c$ 处，该序列则趋于无穷大。}
+
+\subsection{\bi{What the formulas say about exponents}{公式对临界指数能说明什么}}
+\bi{As an example consider the high-temperature specific heat in units of $k_{\rm B}$. With $g(\tau)=p_d(K_c(1-\tau),0)$ it is $(1-\tau)^2g''(\tau)$. Suppose $g''>0$ for small $\tau>0$ and its logarithmic exponent $\alpha=\lim_{\tau\downarrow0}\log g''(\tau)/\log(1/\tau)$ exists and is finite. The second difference used in \cite[Eq.~(8.11)]{LiH} then gives}
+{以高温侧比热为例，取 $k_{\rm B}$ 为单位，令 $g(\tau)=p_d(K_c(1-\tau),0)$，则比热为 $(1-\tau)^2g''(\tau)$。假设小正 $\tau$ 时 $g''>0$ 且对数指数 $\alpha=\lim_{\tau\downarrow0}\log g''(\tau)/\log(1/\tau)$ 存在且有限。用文献 \cite[式 (8.11)]{LiH} 中的二阶差分可得}
+\[
+ R(\tau)=\frac{g(\tau)-2g(2\tau)+g(3\tau)}{\tau^2}
+ =\int_0^1\!\int_0^1 g''((1+u+v)\tau)\dd u\dd v,\qquad
+ \alpha=\lim_{\tau\downarrow0}\frac{\log R(\tau)}{\log(1/\tau)}.
+\]
+\bi{Indeed $g''(x)$ lies between $x^{-\alpha+\epsilon}$ and $x^{-\alpha-\epsilon}$ for small $x$, uniformly on $[\tau,3\tau]$. A finite analytic background can mask an exponent of a vanishing singular part. This argument determines no such subleading exponent. Neither existence nor a numerical value of a three-dimensional critical exponent follows from an elementary integrand.}
+{这是因为对充分小的 $x$，$g''(x)$ 介于 $x^{-\alpha+\epsilon}$ 与 $x^{-\alpha-\epsilon}$ 之间，可在 $[\tau,3\tau]$ 上一致使用。有限解析背景可能遮住趋零的奇异部分，上式无法提取这种次领阶指数。被积函数为初等式也不足以证明三维临界指数存在或给出其数值。}

@@ -1,0 +1,63 @@
+\section{\bi{One integral for all real parameters}{全部实参数的一重积分}}
+\subsection{\bi{The box estimate}{有限盒估计}}
+\bi{Cutting a box of side $kL$ into boxes of side $L$ changes the energy per site by at most $\sum_i|K_i|/L$. Comparing two side lengths through a common multiple proves existence of the limit and gives}
+{将边长 $kL$ 的盒切成边长 $L$ 的小盒，每格能量的改变至多为 $\sum_i|K_i|/L$。通过公倍数比较任意两种边长，即得极限存在且}
+\begin{equation}\label{cut}
+ |p_L(\theta)-p(\theta)|\le L^{-1}\sum_{i=1}^d|K_i|,\qquad
+ |p_L(\theta)-p_L(\theta')|\le\norm{\theta-\theta'}_1 .
+\end{equation}
+\bi{The second inequality follows by comparing individual weights. Put $L=2^n$, $B_i=(L-1)L^{d-1}$ for $i\le d$, $B_{d+1}=L^d$. Let $r_i$ count agreeing bonds in direction $i$ and $r_{d+1}$ count up spins. For positive integers $a_i$ with $|a_i-Le^{2\theta_i}|\le2$ form}
+{第二式逐个比较构型权重即可。取 $L=2^n$，对 $i\le d$ 令 $B_i=(L-1)L^{d-1}$，另令 $B_{d+1}=L^d$。以 $r_i$ 计第 $i$ 方向两端同号的边数，$r_{d+1}$ 计正自旋数。对满足 $|a_i-Le^{2\theta_i}|\le2$ 的正整数 $a_i$，构造}
+\begin{align}
+ T(L,a)&=\sum_\sigma\prod_{i=1}^{d+1} a_i^{r_i} L^{B_i-r_i},\notag\\
+ P(L,a)&=L^{-d}\left(\log T(L,a)-\tfrac12\sum_{i=1}^{d+1} B_i\log(a_i L)\right).
+ \label{boxvalue}
+\end{align}
+\bi{Writing a spin configuration as an integer below $2^{L^d}$, site $v$ uses the bit of index $\sum_i v_iL^{i-1}$. The counts are bounded sums of comparisons of bits, hence $T$ is an integer term by Lemma~\ref{sum}. The normalization gives $P=p_L(\theta')$, $\theta'_i=\frac12\log(a_i/L)$. For every compact real parameter set $D$,}
+{将构型写成小于 $2^{L^d}$ 的非负整数，格点 $v$ 对应编号 $\sum_i v_iL^{i-1}$ 的二进制位。各计数都是位比较的有界和，由引理~\ref{sum}，$T$ 是整数项。由归一化可知 $P=p_L(\theta')$，其中 $\theta'_i=\tfrac12\log(a_i/L)$。于是对任意实参数紧集 $D$ 有}
+\begin{equation}\label{boxerr}
+ P(L,a)=p(\theta)+O_D(2^{-n})
+\end{equation}
+\bi{by \eqref{cut} and the mean value theorem. In $\widehat P_\delta$ use the guards of Section~2 on all positive integer divisors and logarithm arguments.}
+{这是 \eqref{cut} 与中值定理的推论。在 $\widehat P_\delta$ 中按第 2 节的规则保护全部正整数除数与对数真数。}
+
+\subsection{\bi{Two shifted grids}{两套错开的网格}}
+\bi{Earlier work on real computation mixes shifted grids \cite[Sections 8.2 and 9.2]{BGP2}. Here the weight on a poorly rounded input must also suppress all the derivatives of the subsequent arithmetic. Put}
+{实数计算中已有混合错位网格的做法 \cite[第 8.2、9.2 节]{BGP2}。这里还要使舍入不可靠时的权重足以压低后续算术的各阶导数。置}
+\begin{align}
+ b_\delta(c)&=\exp\left(-\frac1{\sqrt{c^2+\delta^2}+c}\right),\qquad
+ c_i(x)=\tfrac12+\cos(2\pi(x+i/2)),\notag\\
+ w_i(x)&=\frac{b_\delta(c_i(x))}{b_\delta(c_0(x))+b_\delta(c_1(x))},\qquad i=0,1 .
+ \label{weights}
+\end{align}
+\bi{At least one $c_i\ge1/2$, so the denominator is at least $e^{-1}$. All partial derivatives of the weights in $(x,\delta)$ are bounded for $0<\delta\le1$. Indeed for $v=\sqrt{c^2+\delta^2}+c$ the reciprocal of the root is at most $2/v$, and every $v^{-k}e^{-1/v}$ is bounded on the range. If $\cos(2\pi(x+i/2))\le-3/4$, then $v\le 2\delta^2$ for that branch. The weight and each fixed derivative then have size $O_r(e^{-1/(4\delta^2)})$. On the other branches the denominator in \eqref{round} stays above $1/4$ and $R_\delta$ differs from the locally constant nearest integer by $O_r(\delta)$ through any fixed order of pure $x$-differentiation.}
+{至少一个 $c_i\ge1/2$，故分母不小于 $e^{-1}$。当 $0<\delta\le1$ 时，权重关于 $(x,\delta)$ 的各阶偏导都有界。事实上，令 $v=\sqrt{c^2+\delta^2}+c$，根式的倒数不超过 $2/v$，而 $v^{-k}e^{-1/v}$ 在相应范围有界。若 $\cos(2\pi(x+i/2))\le-3/4$，则该支满足 $v\le2\delta^2$，权重与各固定阶导数均为 $O_r(e^{-1/(4\delta^2)})$。其余分支中 \eqref{round} 的分母大于 $1/4$，$R_\delta$ 与局部常值的最近整数之差及其任意固定阶纯 $x$ 导数均为 $O_r(\delta)$。}
+
+\bi{For $s\ge3$ take $\delta=\eps(s)$ from \eqref{eps} and define}
+{对 $s\ge3$ 取 \eqref{eps} 中的 $\delta=\eps(s)$，定义}
+\begin{align}
+ L_i&=2^{R_\delta(s+i/2)},\qquad x_{ir}=L_i e^{2\theta_r},\qquad
+ a_{ijr}=1+R_\delta(x_{ir}+j_r/2),\notag\\
+ B(s,\theta)&=\sum_{i=0}^1\sum_{j\in\{0,1\}^{d+1}}
+ w_i(s)\left(\prod_{r=1}^{d+1}w_{j_r}(x_{ir})\right)
+ \widehat P_\delta(L_i,a_{ij}).\label{blend}
+\end{align}
+\bi{The weights sum to one. Subtract $p$ inside every summand. On a fixed compact set $D$ the $L_i$, $a_{ijr}$ and corresponding integers are $O_D(2^s)$, hence below $E_2(s+3)$ for large $s$. If any of the outer roundings of the size or coordinates has cosine at most $-3/4$, the small factor in \eqref{weights} absorbs the tower and the powers of $\delta^{-1}$ in Lemma~\ref{height}, even after differentiating the preceding arguments. Otherwise let $n$ be the nearest integer to $s+i/2$. Through any fixed order in $s$, $L_i$ differs from $2^n$ by $\delta^{1-o(1)}$ in absolute value or less. The same holds for the components of $a_{ij}$ relative to $1$ plus the nearest integer to $2^n e^{2\theta_r}+j_r/2$. These are positive and within two of $2^n e^{2\theta_r}$. The uniform gap to half-integers ensures the choices agree locally.}
+{权重之和为一，在各项内部减去 $p$。在固定紧集 $D$ 上，$L_i$、$a_{ijr}$ 与对应整数均为 $O_D(2^s)$，故充分大的 $s$ 下不超过 $E_2(s+3)$。若盒长或坐标的外层舍入中有一次对应的余弦不超过 $-3/4$，则 \eqref{weights} 中的小因子能吸收引理~\ref{height} 中的塔和 $\delta^{-1}$ 的幂，包括对前面各自变量求导产生的因子。否则令 $n$ 为离 $s+i/2$ 最近的整数。直到任意固定阶 $s$ 导数，$L_i$ 与 $2^n$ 的差都至多为 $\delta^{1-o(1)}$。对 $a_{ij}$ 的各分量，与 $2^n e^{2\theta_r}+j_r/2$ 的最近整数加一相比，也有相同误差。这些整数为正，与 $2^n e^{2\theta_r}$ 相差至多二。到半整数的一致正距离保证了局部选择相同。}
+
+\bi{On such a branch every $s$-derivative of its weight is bounded. In particular, derivatives of positive order of $x_{ir}$ are small because $L_i$ approximates a constant. Apply \eqref{boxerr} and the last estimate of Section~2. For $r\ge0$ we obtain}
+{在这样的分支上，权重的各阶 $s$ 导数有界。特别是，因 $L_i$ 逼近常量，$x_{ir}$ 的正阶导数很小。应用 \eqref{boxerr} 和第 2 节末的估计，对 $r\ge0$ 得到}
+\begin{equation}\label{rateA}
+ \partial_s^r(B(s,\theta)-p(\theta))=O_{D,r}(2^{-s}).
+\end{equation}
+\bi{Put $s=2+(1-t)^{-1}$, $\psi=e^{3-s}$. The promised formula is}
+{令 $s=2+(1-t)^{-1}$、$\psi=e^{3-s}$，所求公式为}
+\begin{equation}\label{oneint}
+ \boxed{\quad G(t,\theta)=\frac{\psi B+(1-\psi)\partial_s B}{(1-t)^2},
+ \qquad p(\theta)=\int_0^1 G(t,\theta)\dd t .\quad}
+\end{equation}
+\bi{This is the $t$-derivative of $(1-\psi)B$. It integrates to the stated value by \eqref{rateA}, and every $t$-derivative vanishes at $1$ because its polynomial factors in $s$ multiply exponentially decreasing terms. Expand $\partial_s B$ by the ordinary chain rule on the fixed expression. This completes the proof of A.}
+{核是 $(1-\psi)B$ 对 $t$ 的导数。由 \eqref{rateA}，积分值即为所求。任意阶 $t$ 导数中的 $s$ 多项式因子都乘以指数衰减项，因此均在 $1$ 处趋于零。对固定表达式用通常的链式法则展开 $\partial_s B$ 即可。这证明了 A。}
+
+\bi{For comparison, the controlled limits of Campagnolo and Ojakian \cite[Theorem 3 and Lemmas 12--13]{CO} use a function algebra allowing linear differential equations. Related analytic approximations appear in \cite[Proposition 12]{COa}. In \eqref{oneint} all operations before integration are elementary. Even one application of Lemma~\ref{sum} may require extracting bits of integers far larger than the partition sum.}
+{作为比较，Campagnolo 和 Ojakian 的受控极限 \cite[定理 3、引理 12--13]{CO} 使用允许求解线性微分方程的函数代数，相关解析逼近见 \cite[命题 12]{COa}。式 \eqref{oneint} 中积分前的全部运算均为初等运算。即使只应用一次引理~\ref{sum}，也可能要从远大于配分函数的整数中提取二进制位。}

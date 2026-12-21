@@ -1,8 +1,8 @@
 # Sources and scope · 文献与结论范围
 
-The notes below identify a few inputs and the question addressed in each paper. The links use local bibliography keys. The [full index](catalogue/references.tsv) locates 255 entries across 24 papers, including repeated sources, at their definitions and uses in the TeX files. B07 also cites an unpublished project note. For precise hypotheses and proof dependencies see the manuscripts.
+The notes below identify a few inputs and the question addressed in each paper. The links use local bibliography keys. The [full index](catalogue/references.tsv) locates 287 entries across 25 papers, including repeated sources, at their definitions and uses in the TeX files. B07 also cites an unpublished project note. For precise hypotheses and proof dependencies see the manuscripts.
 
-下列短注列出各篇的主要文献和讨论范围，链接名沿用各篇的引文键。[完整索引](catalogue/references.tsv)给出 24 篇中 255 条书目及正文引用的源码位置，同一文献在不同论文中分别计数。B07 含一条未发表的项目笔记。完整假设和证明所依赖的结果见各篇正文。
+下列短注列出各篇的主要文献和讨论范围，链接名沿用各篇的引文键。[完整索引](catalogue/references.tsv)给出 25 篇中 287 条书目及正文引用的源码位置，同一文献在不同论文中分别计数。B07 含一条未发表的项目笔记。完整假设和证明所依赖的结果见各篇正文。
 
 ## Two points of attribution · 两处文献说明
 
@@ -39,6 +39,10 @@ Moussa 在原刊第 314–315 页给出经典的矩表示和 Stieltjes 表示。
 [LT1](https://arxiv.org/abs/2610.20569v1) · [LT2](https://arxiv.org/abs/2611.08033v1) · [LT2 (2)](https://arxiv.org/pdf/2611.08033v1#page=16) · [Li0](https://arxiv.org/abs/2612.02396) · [LiH](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf) · [Mixed](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/output/pdf/mixed-en.pdf) · [Tu](https://arxiv.org/abs/2611.37518)
 
 [Ost](https://arxiv.org/abs/2211.02088) · [Vis](https://doi.org/10.1103/PhysRevE.95.062138) · [Doub](https://doi.org/10.1017/S0004972710000031) · [Moussa](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf#page=7) · [vdD](https://doi.org/10.2307/2274572) · [EK](https://arxiv.org/abs/2002.07739) · [Rand](https://arxiv.org/abs/1303.4419) · [Kaiser](https://doi.org/10.1007/s00208-024-02802-2) · [Speis](https://doi.org/10.1515/crll.1999.508.189) · [LS](https://arxiv.org/abs/math/0602196)
+
+[A25](#a25) treats elementary kernels with unbounded oscillatory arguments and a separate low-temperature obstruction. The finite Fourier support assumption in A02 is essential to the comparison.
+
+[A25](#a25) 讨论含无界振荡自变量的初等积分核，另给出低温下的表示限制。比较两稿时须保留 A02 的有限 Fourier 支集假设。
 
 ## A03
 
@@ -79,6 +83,18 @@ A06 asks about algebraic recurrences in the coefficient index. A moving-pole arg
 研究系数阶数上的代数递推。移动极点论证适用于符号键权或固定超越键权，涵盖满足文中条件的无限传递图的笛卡尔积。指定代数键权的情形仍待解决。
 
 [BDM](https://doi.org/10.1088/0305-4470/9/12/015) · [Mou](https://www.numdam.org/article/AIHPA_1983__38_4_309_0.pdf) · [LiField](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf) · [BLPS](https://rdlyons.pages.iu.edu/pdf/invar.pdf) · [HJL](https://arxiv.org/abs/math/0008191) · [Cad](https://doi.org/10.1007/s00224-021-10046-9) · [Bez](https://doi.org/10.1016/S0012-365X%2899%2900013-8) · [AB](https://www.math.uni-bielefeld.de/ahlswede/homepage/public/99.pdf)
+
+## A25
+
+[Elementary integrals for the Ising pressure](output/pdf/integrals-en.pdf) · [Ising 压强的初等积分表示](output/pdf/integrals-zh.pdf) · [TeX](papers/integrals/main.tex)
+
+The paper builds on the integer encoding of [March](https://doi.org/10.1134/S1990478907030106) and [PS](https://arxiv.org/abs/2407.12928v1), controlled limits in [CO](https://fsw01.bcc.cuny.edu/kerry.ojakian/ResearchPages/Papers/campOjak2007.pdf), and rounding and shifted grids in [BGP](https://arxiv.org/abs/1602.00546v3) and [BGP2](https://arxiv.org/abs/1609.08059v3). The integrals retain the cost of the underlying counting. The critical-value construction uses the finite-set criteria of [DCT](https://arxiv.org/abs/1502.03050v3) with the [correction](https://doi.org/10.1007/s00220-018-3118-8). It gives no practical rate for locating the transition.
+
+论文采用已有的整数编码、受控极限、解析舍入和错位网格方法。积分仍保留原有计数的计算代价。临界量部分使用 Duminil-Copin 和 Tassion 的有限集判据及正式勘误，没有给出定位相变的实用收敛速度。
+
+The low-temperature result combines [Isakov](https://doi.org/10.1007/BF01210832) with [Soufflet](https://doi.org/10.1007/s005740200005). The closure and smooth-germ results used for powers and logarithms are due to [CCRS](https://arxiv.org/abs/2304.04538v3) and [CMS](https://arxiv.org/abs/2507.06142v1). See also [A01](#a01) on quantitative bounds and [A02](#a02) on finite Fourier support.
+
+低温结论结合了 Isakov 的单侧高阶导数下界与 Soufflet 的渐近展开定理。涉及幂与对数的积分封闭性、光滑函数芽的收敛性分别采用 CCRS 与 CMS 的已有结果。临界点的定量界见 [A01](#a01)，有限 Fourier 支集的限制见 [A02](#a02)。
 
 ## B07
 

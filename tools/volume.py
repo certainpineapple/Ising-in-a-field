@@ -17,7 +17,7 @@ out=P/'output/pdf'
 stage=P/'tmp/pdfs'
 preview=stage/'previews'
 def code(i):
-    return papers[i]['专题']+str(i+1).zfill(2)
+    return papers[i]['编号']
 def front(lang,starts,tmp,guide=False):
     zh=lang=='zh'
     def tr(z,e):return z if zh else e
@@ -105,7 +105,7 @@ def front(lang,starts,tmp,guide=False):
                 title(544,y,str(starts[i]+1),11,'sf','leaf',right=True,bold=True)
                 go(idx,48,y-15,499,36,starts[i])
                 box(89,y+23,455,.38,'rule')
-                y+=49 if t==0 else 43
+                y+=46 if t==0 else 43
             y+=14 if t==0 else 10
         assert y<790,y
         box(51,776,493,.5,'rule')

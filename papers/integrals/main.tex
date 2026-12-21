@@ -1,0 +1,77 @@
+\newcommand{\shortTitle}{\bi{Elementary integrals for the Ising pressure}{Ising 压强的初等积分表示}}
+\input{preamble}
+\newcommand{\Ran}{\mathbb R_{\mathrm{an},\exp}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tsub}{\mathbin{\dot{-}}}
+\newcommand{\wt}{\operatorname{wt}}
+\newtheorem*{resultA}{\bi{Theorem A}{定理 A}}
+\newtheorem*{resultB}{\bi{Theorem B}{定理 B}}
+\newtheorem*{resultC}{\bi{Theorem C}{定理 C}}
+\title{\bi{Elementary integral representations of the Ising pressure and a low-temperature obstruction}{Ising 压强的初等积分表示与低温下的表示限制}}
+\author{}
+\date{\bi{Candidate proof for review, 21 December 2026}{供复核的研究稿，2026年12月21日}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{For fixed dimension we represent the nearest-neighbour Ising pressure at all real couplings and fields by one integral of an elementary expression on $[0,1)$. Its extension by zero is smooth in the integration variable. For positive couplings and nonzero field another construction preserves local holomorphy in the physical parameters. Finite-set criteria give absolutely convergent improper integrals for the critical coupling, pressure at criticality and bond thresholds. These formulas encode large counting problems and give no efficient evaluation method. For equal positive couplings at sufficiently low temperature in $d\ge2$, we combine results of Isakov and Soufflet to show that no $\Ran$-definable function can agree with the pressure along a sequence of positive fields tending to zero.}
+{对每个固定维数，我们将最近邻 Ising 压强在全部实耦合、实外场下写成单位区间上的一次积分。被积函数由有限盒的整数编码经平滑化得到，在右端点以前是有限初等式，在端点补零后关于积分变量无限次可微。对严格正耦合及非零场，另一种构造保留了物理参数的局部全纯性。利用有限集判据还可将临界耦合、临界压强与渗流阈值写成绝对收敛的瑕积分。这些公式仍包含大规模计数，尚未给出高效的求值方法。对 $d\ge2$ 的各向同性铁磁模型，结合 Isakov 与 Soufflet 的结果可知，在充分低温下，没有 $\Ran$ 可定义函数能沿一列趋于零的正外场与压强重合。}
+\end{abstract}
+\begingroup
+\setlength{\parskip}{0pt}
+\linespread{1.01}\small
+\tableofcontents
+\endgroup
+\newpage
+
+\section{\bi{The question and three results}{问题与三个结论}}
+\bi{Fix $d\ge1$, write $\theta=(K_1,\ldots,K_d,H)$, and put $\Lambda_L=\{0,\ldots,L-1\}^d$. With free boundary conditions the dimensionless pressure per site is}
+{固定 $d\ge1$，记 $\theta=(K_1,\ldots,K_d,H)$，$\Lambda_L=\{0,\ldots,L-1\}^d$。取自由边界条件，每格无量纲压强为}
+\begin{equation}\label{pressure}
+\begin{split}
+ p(\theta)&=\lim_{L\to\infty}p_L(\theta),\\
+ p_L(\theta)&=L^{-d}\log\sum_{\sigma\in\{-1,1\}^{\Lambda_L}}
+ \exp\left(\sum_{i=1}^d K_i\!\!\sum_{v,v+e_i\in\Lambda_L}\!\!
+ \sigma_v\sigma_{v+e_i}+H\sum_{v\in\Lambda_L}\sigma_v\right).
+\end{split}
+\end{equation}
+\bi{How much freedom does a single definite integral allow? We use rational constants, arithmetic, $\exp,\log,\sqrt{\phantom{x}},\sin,\cos,\arctan$ and finite composition, with real branches on the real domain. In particular $\pi=4\arctan 1$. The expression may depend on $d$. Its length is independent of the physical parameters, box size and precision. Endpoint values are specified separately. All sums with variable bounds and all differentiations used to specify the expression will be eliminated before integration.}
+{一次定积分究竟容许多大的表示范围？这里允许有理常数、四则运算、指数、对数、平方根、正弦、余弦、反正切以及有限复合，对实输入取实分支。特别地 $\pi=4\arctan 1$。表达式可依赖于 $d$，长度与物理参数、盒长和所需精度无关。端点值另行指定。构造中用到的所有变上限求和与微分都在积分前消去。}
+
+\bi{The construction starts from a simple observation. If $B(s)$ approaches the pressure with enough control of its derivatives, the integral of a derivative recovers the limit. The difficulty is to give one analytic elementary expression for $B$ when the volume and the number of spin configurations grow with $s$. We use arithmetic on integers to describe the finite volumes and two staggered grids to pass between them.}
+{构造从一个简单的观察出发。若 $B(s)$ 趋于压强，且各阶导数受到足够的控制，就可对一个导数积分来恢复极限。困难在于，体积与构型数随 $s$ 增长，怎样始终用同一条解析初等式表示 $B$？下面用整数运算描述有限体积，再用两套错开的网格在各体积之间过渡。}
+
+\begin{resultA}
+\bi{For all $\theta\in\R^{d+1}$ one has $p(\theta)=\int_0^1 G(t,\theta)\dd t$ with the same elementary expression \eqref{oneint} for $0\le t<1$. It is jointly real analytic there. All $t$-derivatives, including order zero, tend to zero at $1$, locally uniformly in $\theta$.}
+{对所有 $\theta\in\R^{d+1}$，有 $p(\theta)=\int_0^1 G(t,\theta)\dd t$。在 $0\le t<1$ 上使用同一个联合实解析的初等式 \eqref{oneint}。当 $t$ 趋于 $1$ 时，函数值和所有阶 $t$ 导数都趋于零，且关于 $\theta$ 局部一致。}
+\end{resultA}
+
+\begin{resultB}
+\bi{If $K_i>0$ and $H\ne0$, formula \eqref{twoint} gives $p$ by an elementary integral on $[0,1]^2$. The kernel is jointly real analytic in the interior and smooth in the two integration variables up to the boundary. Near each physical point it and all these derivatives are holomorphic in $\theta$ on one common complex neighbourhood, with bounds uniform on the square for each derivative. Proposition~\ref{singleB} gives the same parameter regularity with one integration variable.}
+{若 $K_i>0$ 且 $H\ne0$，则 \eqref{twoint} 用单位正方形上的初等积分给出 $p$。核在内部联合实解析，关于两个积分变量光滑至边界。每个物理点都有一个公共复邻域，核及其所有积分变量偏导在其中关于 $\theta$ 全纯，各阶分别在整个正方形上一致有界。命题~\ref{singleB} 将积分降为一维并保留相同的参数正则性。}
+\end{resultB}
+
+\begin{resultC}
+\bi{Let $d\ge2$ and fix equal couplings $K$ sufficiently large. Write $P(H)=p(K,\ldots,K,H)$ for $H>0$. For any fixed $l\in\N_0$ and any real-valued germ $g$ at $0^+$ definable with real parameters in $\Ran$, $P^{(l)}-g$ has constant strict sign near $0^+$ and $|P^{(l)}(H)-g(H)|\ge c H^j$ there for some $c>0$, $j\in\N_0$. Here $\Ran$ denotes the real field with restricted analytic functions and unrestricted exponential.}
+{取 $d\ge2$，固定充分大的各向同性耦合 $K$，记 $P(H)=p(K,\ldots,K,H)$，$H>0$。对任意固定 $l\in\N_0$ 和任意允许实参数的 $\Ran$ 可定义实值右侧芽 $g$，$P^{(l)}-g$ 在 $0^+$ 附近严格同号，且存在 $c>0$ 和 $j\in\N_0$ 使 $|P^{(l)}(H)-g(H)|\ge c H^j$。这里 $\Ran$ 是加入限制解析函数与全局指数函数的实数域结构。}
+\end{resultC}
+
+\bi{Proposition~\ref{critical} below gives integrals for critical quantities that use no unknown critical constant. The integral in A covers the critical point. Its estimates do not justify field differentiation at phase coexistence. B avoids rounding the couplings by integrating a representation of the high-field coefficients. C distinguishes kernels whose integrals remain definable from those in A and B. In particular, a smooth extension in the integration variable does not force an analytic extension in the field.}
+{下文命题~\ref{critical} 给出不预置未知临界常数的临界量积分。A 的积分包含临界点。它的估计不足以保证在两相共存处可对外场求导。B 从强场系数入手，避开了耦合常数的舍入。C 区分了积分后仍可定义的一类核和 A、B 中的核。尤其是，积分变量的光滑延拓并不保证外场的解析延拓。}
+
+\subsection{\bi{Related representations}{与已有表示的关系}}
+\bi{Moussa \cite[pp.~313--315]{Moussa} integrates against a Lee--Yang measure. The measure carries model-specific information. Diego's formula \cite[Eq.~(42)]{Diego} for a finite two-dimensional system retains lattice sums and limits. Here the measure is Lebesgue measure and the only input beyond $d$ is $\theta$. The rapidly growing arithmetic inside the kernel still performs the finite-volume counting.}
+{Moussa \cite[第 313--315 页]{Moussa} 对 Lee--Yang 测度积分，测度本身包含模型的信息。Diego 对二维有限系统的公式 \cite[式 (42)]{Diego} 保留了格点求和与极限。这里采用 Lebesgue 测度，除 $d$ 外只需输入 $\theta$。有限体积的计数工作仍由核内急剧增长的算术表达式承担。}
+
+\bi{Differential transcendence results of Li, Li, Qi and Sun concern zero field \cite{Li0} and the field variable on the cubic lattice for transcendental $e^{-4K}$ \cite[Theorems 6.6 and 6.8]{LiH}. Luo and Tian \cite{LT} study the coupling $K$ on the square lattice at fixed nonzero dimensionless field $H$. Li et al.\ \cite[Section 6.7 and Appendix G.4]{LiH} also study logarithms of algebraic functions and jointly D-finite periods on fixed tori. The analytic version requires holomorphic branches near the torus. The companion manuscript \cite{Mixed} treats mixed derivatives and logarithmic integrals with finite Fourier support. None of the arguments below needs mixed derivative independence. The formulas below use oscillations with unbounded argument and allow a separate endpoint extension. The restrictions just described do not preclude them.}
+{Li、Li、Qi 和 Sun 的微分超越性工作涉及零场 \cite{Li0} 和立方格上 $e^{-4K}$ 为超越数时的外场变量 \cite[定理 6.6、6.8]{LiH}。Luo 和 Tian \cite{LT} 讨论方格上固定非零无量纲外场 $H$ 时的耦合 $K$。Li 等 \cite[第 6.7 节及附录 G.4]{LiH} 还考察固定环面上的代数函数的对数和联合 D-有限函数的周期积分，解析版本要求在环面邻域有全纯分支。本系列另一稿 \cite{Mixed} 研究混合偏导与有限 Fourier 支集的对数积分。下文不依赖混合偏导独立性。下文允许振荡函数的自变量无界，并对端点单独作延拓，因而上述限制没有排除这里的构造。}
+
+\input{arithmetic}
+\input{box}
+\input{series}
+\input{contour}
+\input{critical}
+\input{obstruction}
+\input{contributions}
+\input{sources}
+\end{document}

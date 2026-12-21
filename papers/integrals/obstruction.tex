@@ -1,0 +1,58 @@
+\section{\bi{A low-temperature obstruction}{低温下的表示限制}}
+\subsection{\bi{One-sided derivatives and definability}{单侧导数与可定义性}}
+\bi{The cusp at coexistence immediately rules out a jointly analytic kernel on a compact domain extending through both signs of the field. A stronger test asks what can hold on the positive side alone. Fix $d\ge2$ and an isotropic $K$ sufficiently large. Isakov \cite[Theorem 5 and (3.16)]{Isakov} gives a $C^\infty$ right extension of $P(H)=p_d(K,H)$ to zero with}
+{在两相共存处，一阶尖点已经排除了在紧积分域上联合解析且跨越正负场的核。更进一步，可以只考察正场一侧。固定 $d\ge2$ 及充分大的各向同性 $K$。由 Isakov \cite[定理 5 及式 (3.16)]{Isakov}，$P(H)=p_d(K,H)$ 从右侧光滑至零点，且}
+\begin{equation}\label{isakov}
+ |P^{(m)}(0^+)|\ge c^m(m!)^{d/(d-1)}
+ \qquad\bi{\text{along an unbounded sequence of orders }m}{\text{对一列无界的阶数 }m}
+\end{equation}
+\bi{for some $c>0$. In the normalization of \cite[p.~429]{Isakov}, a disagreement costs $E=2K$ and a negative spin has field weight $e^h$ with $h=-2H$. Thus $P=dK+H+F(2K,-2H)$. Fixed boundary terms vanish per site. For $m\ge2$ the factor in taking field derivatives is $(-2)^m$, and passage from Taylor coefficients to derivatives contributes $m!$. The infinite-volume statement on pp.~438--439 is needed here. See also Friedli and Pfister \cite[Proposition 2.4 and Lemmas 2.6--2.7]{FP}. We use no assertion for the entire ordered phase.}
+{其中 $c>0$。按文献 \cite[第 429 页]{Isakov} 的归一化，异号边代价为 $E=2K$，负自旋场权重为 $e^h$，$h=-2H$。故 $P=dK+H+F(2K,-2H)$。固定边界项除以体积后消失。对 $m\ge2$，外场求导产生 $(-2)^m$，由泰勒系数换成导数还要乘 $m!$。这里需要原文第 438--439 页的无限体积结论。另见 Friedli 和 Pfister \cite[命题 2.4 与引理 2.6--2.7]{FP}。以下不将这一输入推广至整个有序相。}
+
+\begin{proof}[\bi{Proof of C}{定理 C 的证明}]
+\bi{By \eqref{isakov} the Taylor series of $P$ has radius zero. This also holds for $P^{(l)}$, since otherwise integrating its series $l$ times would give a positive radius for $P$. Write $a_j=P^{(l+j)}(0^+)/j!$. For each $j$ consider}
+{由 \eqref{isakov}，$P$ 的泰勒级数收敛半径为零。$P^{(l)}$ 亦然，否则将其级数积分 $l$ 次就能使 $P$ 的级数有正收敛半径。记 $a_j=P^{(l+j)}(0^+)/j!$，对每个 $j$ 考察}
+\[
+ b_j(H)=H^{-j}\left(g(H)-\sum_{i<j}a_i H^i\right).
+\]
+\bi{Each $b_j$ has a limit in the extended reals by o-minimality \cite{DMM}. If all these limits were $a_j$, then $g$ would have the full asymptotic power series $\sum a_j H^j$. Soufflet's theorem \cite[Theorems 2.2 and 2.5]{Soufflet}, with only the ordinary powers in his asymptotic scale, states that this series converges near zero. This contradicts its radius. Choose the first index with different limit. Since the corresponding quotient for $P^{(l)}$ tends to $a_j$, their difference has strict eventual sign and magnitude at least a positive constant times $H^j$.}
+{由 o-极小性 \cite{DMM}，每个 $b_j$ 都有广义实极限。若这些极限均为 $a_j$，则 $g$ 具有完整的渐近幂级数 $\sum a_j H^j$。在 Soufflet 的渐近尺度中只取普通幂，其定理 \cite[定理 2.2、2.5]{Soufflet} 表明此级数在零点附近收敛，与收敛半径为零矛盾。取极限首次不符的阶数。$P^{(l)}$ 的相应商趋于 $a_j$，故两函数之差最终严格同号，绝对值至少为 $H^j$ 的某个正常数倍。}
+\end{proof}
+
+\bi{No equality of a definable germ with its Taylor sum is required. A flat term such as $e^{-1/H}$ would be invisible to the coefficients. The conclusion rules out agreement along any sequence decreasing to zero for a single fixed candidate. It gives no uniform order $j$ over all candidates.}
+{这里不要求可定义芽等于自己的泰勒级数之和。像 $e^{-1/H}$ 这样的平坦项无法从系数识别。结论排除了同一个固定候选式沿任一趋零序列与目标重合的可能，但没有对所有候选式给出统一的阶数 $j$。}
+
+\subsection{\bi{Which parameter integrals are excluded?}{可以排除哪些参数积分}}
+\bi{Take positive globally subanalytic functions $f_{ki},g_{kj}$ of the parameters and integration variables. Consider finite sums}
+{取参数与积分变量的正值全局次解析函数 $f_{ki},g_{kj}$，考虑有限和}
+\begin{equation}\label{power}
+ \sum_k c_k\prod_i f_{ki}^{\lambda_{ki}}\prod_j\log g_{kj}.
+\end{equation}
+\bi{Globally subanalytic domains may be imposed by indicators. For real constants and real powers this is the real power-constructible class. By Cluckers, Comte, Rolin and Servi \cite[Definition 2.2 and Theorem 2.4]{CCRS}, extending \cite[Theorem 1.3]{CM}, absolute parametric integration gives a function of the same class on the locus of integrability, in the sense of an extension agreeing there. Each successive integrand must remain in the class and be absolutely integrable in the variables being integrated. An inner representative must agree with the required values almost everywhere in each outer integral. The resulting functions are definable in $\Ran$. Hence C also rules out finite definable operations on these outputs, including implicit definitions with a definable choice of solution. Domains and choices must be definable and may use only values at integrable parameters.}
+{积分域可用全局次解析集的指示函数限制。当常数与幂次为实数时，这就是实幂构造函数类。Cluckers、Comte、Rolin 和 Servi \cite[定义 2.2 和定理 2.4]{CCRS} 推广了文献 \cite[定理 1.3]{CM}，证明参数积分在绝对可积处与某个同类函数一致。反复应用时，各层被积函数都须属于该类并满足绝对可积条件。内层代表函数在各外层积分所读取的位置须几乎处处给出原值。所得函数在 $\Ran$ 中可定义。因此 C 也排除对这些输出再作有限次可定义运算，包括采用可定义选支的隐式定义。所用定义域和选择须可定义，且只能读取可积参数处的值。}
+
+\bi{For example, take a finite trigonometric polynomial on a fixed compact box with coefficients analytic near $H=0$. Products of real powers and logarithms of its absolute value are covered whenever integrable, with null zero sets reassigned a finite value. The restriction of $e^{-2H}$ to a sufficiently small field interval is allowed. General integration of arbitrary $\Ran$-definable functions is outside this closure theorem.}
+{例如，在固定紧盒上取有限三角多项式，其系数在 $H=0$ 附近解析。只要可积，其绝对值的实幂和对数的乘积就在上述范围内，零测的零点集可另赋有限值。允许使用限制在足够小场区间上的 $e^{-2H}$。这项封闭性定理没有覆盖任意 $\Ran$ 可定义函数的积分。}
+
+\bi{There is also an exclusion for fixed complex powers, defined by the real logarithm, which allow $\cos(\lambda\log f)$ with real $\lambda$. The same stability theorem applies. By Comte, Miller and Servi \cite[Proposition 1.19 and Lemma 2.4]{CMS}, a one-variable output even after finite sums and multiplication by $e^{\ii\phi(H)}$ with real globally subanalytic $\phi$ has a convergent power series if smooth from the right at zero. Apply the expansion on a small positive interval after extension by zero outside the original interval, then use the smoothness lemma there. Thus it cannot equal $P^{(l)}$ on an interval adjacent to zero. Here the phases are applied after integration. Allowing phases $\phi(H,t)$ that also depend on the integration variables leads to a larger Fourier class \cite[Theorem 2.9 and Corollary 7.8]{CCS}. The sequence conclusion of C need not follow for oscillatory candidates. For instance $P(0^+)+\sin(\log H)$ meets $P(H)$ infinitely often by continuity.}
+{另一项限制适用于用实对数定义的固定复幂，其中可含实数 $\lambda$ 对应的 $\cos(\lambda\log f)$。同一封闭性定理仍适用。由 Comte、Miller 和 Servi \cite[命题 1.19 与引理 2.4]{CMS}，即使在积分输出上乘以 $e^{\ii\phi(H)}$ 并取有限和，其中 $\phi$ 为实值全局次解析函数，所得一元函数若从右侧光滑至零点，就有收敛的幂级数。具体地，先在原区间外补零，再缩到展开收敛的正区间上应用光滑性引理。因此它不能在紧邻零点的正场区间上等于 $P^{(l)}$。这里的相位加在积分之后。若允许相位 $\phi(H,t)$ 还依赖于积分变量，所得 Fourier 函数类更大 \cite[定理 2.9 与推论 7.8]{CCS}。对振荡的候选式，不能由此推出 C 的点列结论。例如由连续性，$P(0^+)+\sin(\log H)$ 与 $P(H)$ 有无穷多个交点。}
+
+\subsection{\bi{A direct test by derivative growth}{直接用导数增长检验}}
+\bi{Suppose $P(H)=\int F(H,t)\dd t$ on a fixed domain and each derivative can pass under the integral through $0^+$. Equation \eqref{isakov} excludes}
+{设 $P(H)=\int F(H,t)\dd t$，积分域固定，且各阶导数直到 $0^+$ 均可移入积分。由 \eqref{isakov} 可排除}
+\begin{equation}
+ \int|\partial_H^m F(0^+,t)|\dd t\le CA^m(m!)^\sigma,\qquad
+ \sigma<\frac{d}{d-1}.
+\end{equation}
+\bi{For instance, on $\R^k$ an integrand bound $CA^m(m!)^\sigma(1+|t|)^{bm+c}e^{-a|t|^r}$ with $a,r>0$ and $b,c\ge0$ suffices if $\sigma+b/r<d/(d-1)$. Radial integration costs at most an exponential in $m$ times $1+\Gamma((bm+c+k)/r)$, and Stirling's formula gives the assertion. The strict inequality matters. For}
+{例如在 $\R^k$ 上，若导数逐点上界为 $CA^m(m!)^\sigma(1+|t|)^{bm+c}e^{-a|t|^r}$，其中 $a,r>0$、$b,c\ge0$，则 $\sigma+b/r<d/(d-1)$ 时即可排除。径向积分至多引入关于 $m$ 的指数因子乘 $1+\Gamma((bm+c+k)/r)$，应用 Stirling 公式即得。严格不等号有实际意义。考虑}
+\[
+ I(H)=\int_0^\infty\frac{e^{-t^{d-1}}}{1+Ht}\dd t,\qquad
+ I^{(m)}(0^+)=\frac{(-1)^m m!}{d-1}\Gamma\left(\frac{m+1}{d-1}\right).
+\]
+\bi{The derivative formula follows by domination at each fixed order. This elementary integral attains exactly the factorial order $d/(d-1)$ up to exponential factors. Growth alone cannot exclude this order.}
+{逐阶用支配收敛即得导数公式。略去指数因子，该初等积分恰有 $d/(d-1)$ 的阶乘增长阶。单凭增长阶无法排除等号情形。}
+
+\section{\bi{Scope of the construction}{构造的适用范围}}
+\bi{The integral formulas settle a question about allowed operations. They retain the cost of counting spin configurations, together with the cost of resolving increasingly fine oscillations. For example, a three-dimensional box of side eight in \eqref{boxvalue} already has $2^{512}$ spin configurations. Lemma~\ref{sum} replaces enumeration by operations on very large integers. Even the smooth endpoint in A does not give practical bounds for quadrature. For critical parameters the finite-set test supplies convergence without an effective error estimate in the present argument. The obstruction concerns a fixed low temperature and a whole one-sided field germ. It leaves open the search for substantially simpler representations, particularly ones useful for estimating observables.}
+{这些积分公式回答了在给定运算规则下能否表示的问题。计算时仍须承担自旋构型计数的代价，还要分辨越来越细的振荡。例如在 \eqref{boxvalue} 中，边长仅为八的三维盒就有 $2^{512}$ 个构型。引理~\ref{sum} 将枚举改写成了对极大整数的运算。即使 A 的端点光滑，本文的估计也不足以指导实际数值求积。对临界参数，有限集判据在这里给出了收敛性，但没有给出有效的误差估计。排除结论针对固定低温下的整个单侧外场函数芽。寻找更简单、特别是能实际估计物理量的表示，仍是开放的问题。}
