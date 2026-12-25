@@ -6,15 +6,35 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 **34 篇中英文研究稿** · [五页导读](output/pdf/overview/Ising-results-zh.pdf) · [中文合订本](output/pdf/Ising-zh.pdf) · [文献与结论范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)
 
-How much can one coefficient of a high-field expansion tell us about the critical temperature? Can two graphs of the same volume growth have different critical correlations? How many terms of a field expansion recover a fixed fraction of a critical correlation? The papers below study these questions and related problems in five groups. Each title opens a full paper. The collected editions have clickable contents and bookmarks.
+## Selected results
 
-只知道强场展开的一个系数多项式，可以把临界温度限制在多小的区间里？体积增长指数相同的图，临界关联可以有多大差别？恢复临界关联的给定比例需要多少阶外场系数？下列五组稿件从这些问题出发。点击题名打开单篇，合订本可通过目录和书签跳转。
+**[Critical temperature from a high-field expansion](output/pdf/interval-en.pdf)** · For the nearest-neighbor Ising ferromagnet on a hypercubic lattice in **d ≥ 3**, one coefficient of the magnetization series gives **two-sided bounds on the zero-field critical coupling**. Expand the magnetization M divided by tanh h in powers of sech² h, where h is the dimensionless magnetic field. The input is the entire order-N coefficient as a polynomial in exp(−4K), where K is the coupling. The interval width is O(N<sup>−1/5</sup>) in three dimensions, O(N<sup>−1/3</sup>(1+log N)<sup>2/3</sup>) in four and O(N<sup>−1/3</sup>) in each fixed higher dimension. Large constants limit the precision at low orders.
+
+**[Ising pressure in a magnetic field](output/pdf/integrals-en.pdf)** · In every fixed dimension d ≥ 1, a single definite integral with an elementary integrand gives the pressure of the nearest-neighbor Ising model on a hypercubic lattice for all real directional couplings and all real uniform fields. Evaluating the integral still involves large configuration counts.
+
+**[Recovering critical spin correlations](output/pdf/recovery-en.pdf)** · At the square-lattice critical point, the order needed to recover a fixed fraction of the zero-field two-point function at distance R grows as **R<sup>15/4</sup>**. This holds for any fraction strictly between zero and one when summing the series in sech² h directly. The three-dimensional limit law assumes additional scaling-limit results.
+
+**[Equal pressures, different Gibbs states](output/pdf/pressure-states-en.pdf)** · Two connected subgraphs of the square lattice have identical pressure at all positive temperatures and real fields, and identical minimum energy costs for flipping any given number of spins. At zero field one exhibits phase coexistence at low temperature. The other has a unique Gibbs state at every positive temperature.
+
+## 主要结果
+
+**[从强场展开估计临界温度](output/pdf/interval-zh.pdf)**　在**三维及以上**超立方格的最近邻铁磁 Ising 模型中，记无量纲外场为 h、耦合为 K。将磁化强度 M 除以 tanh h，再按 sech² h 展开。只用第 N 阶系数关于 exp(−4K) 的完整多项式，就能给出**零场临界耦合的上下界**。区间宽度在三维为 O(N<sup>−1/5</sup>)，四维为 O(N<sup>−1/3</sup>(1+log N)<sup>2/3</sup>)，固定维数 d ≥ 5 时为 O(N<sup>−1/3</sup>)。显式常数较大，低阶时区间可能很宽。
+
+**[外场下的 Ising 压强](output/pdf/integrals-zh.pdf)**　在每个固定维数 d ≥ 1，超立方格上最近邻 Ising 模型的压强都可以写成一重定积分。被积函数是初等函数，公式适用于各方向的任意实耦合和任意实均匀外场。实际求值仍需大规模构型计数。
+
+**[强场展开恢复临界关联所需的阶数](output/pdf/recovery-zh.pdf)**　在临界正方格上，逐项累加 sech² h 展开，若要恢复距离 R 处零场两点函数的任意固定比例（介于 0 和 1 之间），所需阶数按 **R<sup>15/4</sup>** 增长。三维的极限分布另以相应的标度极限结论为前提。
+
+**[压强相同，Gibbs 态不同](output/pdf/pressure-states-zh.pdf)**　我们构造了两张连通的正方格子图。两者在所有正温度和实外场下压强相同，翻转任意指定数目自旋的最低能量代价也相同。零场下，一张图在低温时出现相共存，另一张图在所有正温度下都只有一个 Gibbs 态。
 
 These are working papers with proposed proofs for review. AI systems contributed substantially to the mathematics, literature review and writing. See [Human and AI contributions](AI_CONTRIBUTIONS.md). The [earlier edition](https://github.com/certainpineapple/Ising-in-a-field/tree/archive-40) and a [crosswalk](ARCHIVE.md) remain available.
 
 本辑为供复核的研究稿。AI 实质参与了推导、文献核查与撰写，详见[贡献说明](AI_CONTRIBUTIONS.md)。[旧版 40 篇](https://github.com/certainpineapple/Ising-in-a-field/tree/archive-40)完整保留，部分题目和范围的变化见[旧稿对照表](ARCHIVE.md)。
 
 ## A · High-field series and the critical point · 强场级数与临界点
+
+On a hypercubic lattice in d ≥ 2 with a nonzero uniform field, the [pressure and its mixed derivatives](output/pdf/algebra-en.pdf) with respect to the field and independent coupling parameters are algebraically independent on open regions of positive couplings. The paper specifies the coefficient field and treats linear families of couplings.
+
+在 d ≥ 2 的超立方格上，取非零均匀外场，在正耦合的开区域内，[压强及其关于外场和独立耦合参数的全部混合偏导](output/pdf/algebra-zh.pdf)在文中给定的系数域上代数独立。结论也适用于文中定义的线性耦合族。
 
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
@@ -28,6 +48,10 @@ These are working papers with proposed proofs for review. AI systems contributed
 | [A30](CITATIONS.md#a30) | [How many terms recover a critical correlation?](output/pdf/recovery-en.pdf) | [恢复临界关联需要多少阶？](output/pdf/recovery-zh.pdf) | [TeX](papers/recovery/main.tex) · [Checks](checks/recovery/) |
 
 ## B · Geometry and phase transitions · 图的几何与相变
+
+[Planar carpets](output/pdf/critical-en.pdf) with the same volume growth exponent one can have different rates of decay of critical spin correlations. On [regular hyperbolic tilings](output/pdf/balls-en.pdf), consider local limits rooted at bounded distance from the boundary of growing balls. Both free and wired FK-Ising percolation thresholds in these limits equal the uniqueness threshold of the full tiling.
+
+体积增长指数同为一的[平面地毯图](output/pdf/critical-zh.pdf)可以有不同的临界关联衰减规律。在[正则双曲镶嵌](output/pdf/balls-zh.pdf)中，从离球边界有界距离处取局部极限，自由与接线边界下的 FK-Ising 渗流阈值都等于完整镶嵌的唯一性阈值。
 
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
@@ -44,6 +68,10 @@ These are working papers with proposed proofs for review. AI systems contributed
 
 ## C · Correlations and transfer spectra · 关联衰减与转移谱
 
+For the nearest-neighbor ferromagnet on a hypercubic lattice in a positive field, the [shortest connecting network](output/pdf/trees-en.pdf) gives an exponential upper bound on spin cumulants of every fixed order. Its length is measured in the two-point inverse correlation norm. For three distinct macroscopic points the decay rate is exact.
+
+对正外场下超立方格上的最近邻铁磁模型，用两点逆关联长度定义的范数度量[最短连通网络](output/pdf/trees-zh.pdf)，其长度给出各固定阶自旋累积量绝对值的指数衰减上界。当三个点的宏观极限位置互异时，三点函数的连通部分恰好达到这一衰减率。
+
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
 | [C12](CITATIONS.md#c12) | [The total response beyond a graph distance](output/pdf/agler-en.pdf) | [有外场时远点的总响应](output/pdf/agler-zh.pdf) | [TeX](papers/agler/main.tex) · [Checks](checks/agler/) |
@@ -54,6 +82,10 @@ These are working papers with proposed proofs for review. AI systems contributed
 
 ## D · Zeros and critical fluctuations · 零点与临界涨落
 
+The [Lee–Yang edge bounds the distance to the nearest Fisher zero](output/pdf/edge-en.pdf). On a square torus of side L in a real field h, the distance in complex coupling from the zero-field critical point is O(h<sup>8/15</sup>) as h decreases to zero and Lh<sup>8/15</sup> tends to infinity. Whether the bound is sharp remains open.
+
+[从 Lee–Yang 边缘估计 Fisher 零点](output/pdf/edge-zh.pdf)　在边长 L 的正方格环面上，实外场 h 从正侧趋零且 Lh<sup>8/15</sup> 趋于无穷时，复耦合平面上零场临界点到最近 Fisher 零点的距离为 O(h<sup>8/15</sup>)。这一上界能否取到仍待确定。
+
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
 | [D17](CITATIONS.md#d17) | [From the field edge to Fisher zeros](output/pdf/edge-en.pdf) | [从磁场边缘到复温度零点](output/pdf/edge-zh.pdf) | [TeX](papers/edge/main.tex) |
@@ -62,6 +94,10 @@ These are working papers with proposed proofs for review. AI systems contributed
 | [D31](CITATIONS.md#d31) | [The cost of random pinning near criticality](output/pdf/pinning-en.pdf) | [随机钉扎的压强与磁化损失](output/pdf/pinning-zh.pdf) | [TeX](papers/pinning/main.tex) · [Checks](checks/pinning/) |
 
 ## E · Correlation matrices and boundary data · 关联矩阵与边界信息
+
+At the square-lattice critical point, take a fixed nonzero real linear combination of spins in the first J layers along a [free boundary](output/pdf/layer-spectrum-en.pdf). Its two-point function along the boundary has a decay exponent in **{1, 5, …, 4J−3}**. Two layers suffice for exponent 5 and three for exponent 9.
+
+在临界正方格的[自由边界](output/pdf/layer-spectrum-zh.pdf)附近，取前 J 层自旋的任一固定非零实线性组合。沿边界方向的两点关联衰减指数只能取 **1、5、…、4J−3** 中的值。选取两层就能实现指数 5，三层就能实现指数 9。
 
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
