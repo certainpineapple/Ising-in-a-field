@@ -2,7 +2,7 @@
 A	interval	由单个系数多项式估计临界点	Bracketing the transition from one coefficient	各维数下，阶数增加能把区间缩短多少？	How quickly does a certified temperature interval shrink with the order?	A01
 A	algebra	混合偏导与谱表示	Mixed derivatives and spectral representations	重建 Lee–Yang 测度及其耦合导数，最少需要几个基准测度？	How many reference measures recover the Lee–Yang measure and its coupling derivatives?	A02
 A	covers	绕行秩与多素数覆盖	Winding rank and cyclic covers	组合小覆盖怎样消掉越过周期边界的图？	How many series coefficients can a family of small covers recover?	A03
-A	rings	拆点环接后的逐点系数	Rooted coefficients on rings of split graphs	增加一份图，哪个格点在哪一阶最先改变？	At which order can a marked site detect a longer ring?	A04
+A	rings	拆点环接后的逐点系数	Rooted coefficients on rings of split graphs	原图中存在跨越圈时，增加一份图会从哪一阶开始改变系数？	With a crossing cycle, at what order does a marked site first detect a longer ring?	A04
 A	chain-width	正链混合中的有限信息	Finite information in positive chain mixtures	给定有限个强场系数后，磁化还可变化多少？	How much uncertainty remains after matching the first coefficients?	A05
 A	recurrence	割边数与代数递推	Can the coefficients obey an algebraic recurrence?	从单棵树到两棵树的乘积，为什么可递推性会消失？	Two trees have algebraic magnetizations. What changes on their product?	A06
 A	integrals	Ising 压强的初等积分表示	Elementary integrals for the Ising pressure	何时能把压强写成一个初等积分？哪些临界读数不能同时拟合？	When does one integral suffice for pressure, and which critical samples resist a joint fit?	A25

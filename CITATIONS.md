@@ -28,9 +28,9 @@ Earlier work gives the high-field moments and a one-sided estimate. A01 uses the
 
 [Mixed derivatives and spectral representations](output/pdf/algebra-en.pdf) · [混合偏导与谱表示](output/pdf/algebra-zh.pdf) · [TeX](papers/algebra/main.tex)
 
-The fixed-field argument follows the higher-dimensional approach announced by Luo and Tian. Li, Li, Qi and Sun treat differential transcendence in the field at a transcendental thermal weight. A02 also studies mixed derivatives and the common coupling scale at fixed nonzero dimensionless field in three dimensions, with positive rational coupling ratios. It makes no priority claim for the approach or overlapping results.
+The fixed-field argument follows the higher-dimensional approach announced by Luo and Tian. Li, Li, Qi and Sun treat differential transcendence in the field at a transcendental thermal weight. The mixed-derivative theorem in A02 lets the coupling parameters and nonzero field vary jointly. A separate result concerns differential transcendence in the common coupling scale at fixed nonzero dimensionless field in three dimensions with positive rational coupling ratios. It makes no priority claim for the approach or overlapping results.
 
-固定场部分沿用 Luo 与 Tian 预告的高维思路。Li、Li、Qi 和 Sun 已研究热权重为超越数时关于外场的微分超越性。A02 还讨论混合偏导，以及三维中固定非零无量纲外场、各方向耦合比为正有理数时对公共耦合尺度的微分超越性。对这一路线和可能重合的结论均不主张优先权。
+固定场部分沿用 Luo 与 Tian 预告的高维思路。Li、Li、Qi 和 Sun 已研究热权重为超越数时关于外场的微分超越性。A02 中混合偏导的代数独立性定理要求耦合参数与非零外场共同变化。另一个结果讨论三维中固定非零无量纲外场、各方向耦合比为正有理数时对公共耦合尺度的微分超越性。对这一路线和可能重合的结论均不主张优先权。
 
 Moussa gives the classical moment and Stieltjes formulas on pp. 314–315. A02 asks how many reference measures are needed to recover the Lee–Yang measure and a finite list of coupling derivatives by a specified linear procedure. It also studies the rank of the frequencies in logarithmic integrals and the limits of fitting field responses with a fixed definable family.
 
@@ -58,9 +58,9 @@ Starting from the helical lattice method of Bhanot and collaborators, A03 combin
 
 [Rooted coefficients on rings of split graphs](output/pdf/rings-en.pdf) · [拆点环接后的逐点系数](output/pdf/rings-zh.pdf) · [TeX](papers/rings/main.tex)
 
-Watanabe gives the ring construction, trace and first zero. A04 compares individual sites and coefficient orders under changes in ring length. Strictness requires a connecting path through the split graph.
+Watanabe gives the ring construction, trace and first zero. A04 compares individual sites and coefficient orders under changes in ring length. Strict increase at sufficiently high orders requires a simple cycle using both sides of the split. Without such a cycle, every coefficient is independent of the number of copies. The general covering problem remains open.
 
-环接构造、迹和首零见 Watanabe。A04 对不同环长逐点逐阶作比较，严格性要求拆点后的图有贯通路径。一般覆盖问题仍然开放。
+环接构造、迹和首零见 Watanabe。A04 对不同环长逐点逐阶作比较，足够高阶的严格不等式要求原图存在同时经过拆点两侧的简单圈。若没有这样的圈，各阶系数均与份数无关。一般覆盖问题仍然开放。
 
 [Wat](https://arxiv.org/pdf/2612.02542v1) · [old](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/replicas.tex) · [old (2)](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/covers.tex) · [Corr](https://arxiv.org/pdf/2611.09151)
 
@@ -246,9 +246,9 @@ For a square lattice at fixed positive coupling, C14 examines the field derivati
 
 [Transfer spectra at integer mass thresholds](output/pdf/layer-edge-en.pdf) · [整数质量阈值的转移谱](output/pdf/layer-edge-zh.pdf) · [TeX](papers/layer-edge/main.tex)
 
-C15 draws on earlier low-band analysis and the constrained XXZ model. It counts states at fixed integer multiples of the axial mass as circumference and field grow together. Weakly bound pairs affect some thresholds.
+C15 draws on earlier low-band analysis and the constrained XXZ model. It counts states at fixed integer multiples of the axial mass as circumference and field grow together. Weakly bound pairs contribute to the leading coefficient of this count exactly when exp(−4K) < 1/3. A decaying relative wave alone need not meet the global energy threshold.
 
-借鉴已有的低能带分析和受限 XXZ 模型，在周长与外场同时增大时，计算固定整数倍轴向质量阈值内的态数。部分阈值需要计入弱束缚对。
+借鉴已有的低能带分析和受限 XXZ 模型，在周长与外场同时增大时，计算固定整数倍轴向质量阈值内的态数。当且仅当 exp(−4K) < 1/3 时，计数的首项系数包含弱束缚对的贡献。相对波函数衰减本身不能保证总能量满足全局阈值。
 
 [Kh](https://doi.org/10.1007/BF01018259) · [Bands](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/bands) · [Disp](https://github.com/certainpineapple/Ising-in-a-field/tree/c03c196590d1fe884257690859237d558f2b5201/paper/dispersion) · [AB](https://arxiv.org/abs/cond-mat/9904042) · [XXZ](https://arxiv.org/abs/1309.1858) · [Kato](https://www.math.caltech.edu/SimonPapers/R62.pdf)
 
@@ -266,9 +266,9 @@ C16 uses helical cancellation to study competing windings on a sheared torus. Th
 
 [From the field edge to Fisher zeros](output/pdf/edge-en.pdf) · [从磁场边缘到复温度零点](output/pdf/edge-zh.pdf) · [TeX](papers/edge/main.tex)
 
-D17 uses results on the high-temperature Lee–Yang edge to bound the distance to Fisher zeros at small real field. It gives density estimates in specified regions and leaves the full limiting curve open.
+D17 uses results on the high-temperature Lee–Yang edge to bound the distance to Fisher zeros at small real field. The density bound applies to fixed open sets containing a full predicted radial segment or an entire upper or lower semicircle centred at the origin, including both endpoints, of radius greater than the predicted radius. The full limiting curve remains open.
 
-由实高温 Lee–Yang 边缘的已有结果，给出小实场下到 Fisher 零点的距离上界及指定区域内的密度估计。完整极限曲线仍待确定。
+由实高温 Lee–Yang 边缘的已有结果，给出小实场下到 Fisher 零点的距离上界及密度下界。该下界适用于包含整条预测径向线段的固定开集，也适用于包含以原点为圆心、半径大于预测值的整个上半圆或下半圆（含两端点）的固定开集。完整极限曲线仍待确定。
 
 [BCS](https://arxiv.org/abs/2609.25348v1) · [ZC](https://github.com/DelicateNorman/pc-90110/blob/61ae587be64d9b4979a72c506d858be47df405fb/proof.md) · [FZ](https://arxiv.org/abs/hep-th/0112167) · [IPZ](https://doi.org/10.1016/0550-3213%2883%2990499-6)
 
@@ -306,9 +306,9 @@ The earlier Bernoulli calculation at criticality is in archived paper 09. On squ
 
 [Exact ranks of reflected spin windows](output/pdf/grid-en.pdf) · [镜像窗口的精确秩](output/pdf/grid-zh.pdf) · [TeX](papers/grid/main.tex)
 
-E20 uses boundary Pfaffians and nonintersecting paths to determine reflection ranks for specified windows with free boundaries, zero field and reflection symmetry. Quantitative lower bounds need space around the windows.
+E20 uses boundary Pfaffians and nonintersecting paths to determine reflection ranks for specified windows with free boundaries, zero field and reflection symmetry. The volume-uniform lower bounds use the stated clearance conditions and fixed positive lower and finite upper bounds on every coupling.
 
-利用同面 Pfaffian 和不交路径，确定自由边界、零场和反射对称条件下指定窗口的镜像矩阵秩。量化下界还要求窗口周围有足够空间。
+利用同面 Pfaffian 和不交路径，确定自由边界、零场和反射对称条件下指定窗口的镜像矩阵秩。对外盒大小一致的定量下界还要求满足文中的留边条件，且所有耦合都有统一的正下界和有限上界。
 
 [GBK](https://www.lorentz.leidenuniv.nl/IL-publications/dissertations/sources/Boel_1978.pdf#page=21) · [Lis](https://arxiv.org/abs/1606.06068) · [Xia](https://arxiv.org/abs/1511.01230) · [Chen](https://arxiv.org/abs/1511.00778)
 

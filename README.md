@@ -32,9 +32,9 @@ These are working papers with proposed proofs for review. AI systems contributed
 
 ## A · High-field series and the critical point · 强场级数与临界点
 
-On a hypercubic lattice in d ≥ 2 with a nonzero uniform field, the [pressure and its mixed derivatives](output/pdf/algebra-en.pdf) with respect to the field and independent coupling parameters are algebraically independent on open regions of positive couplings. The paper specifies the coefficient field and treats linear families of couplings.
+On a hypercubic lattice in d ≥ 2, let the independent coupling parameters and the nonzero uniform field vary jointly. On every nonempty open subset of this parameter space where all directional couplings are positive, the [pressure and all its mixed derivatives](output/pdf/algebra-en.pdf) are algebraically independent over the function field specified in A02. This includes the linear coupling families defined there.
 
-在 d ≥ 2 的超立方格上，取非零均匀外场，在正耦合的开区域内，[压强及其关于外场和独立耦合参数的全部混合偏导](output/pdf/algebra-zh.pdf)在文中给定的系数域上代数独立。结论也适用于文中定义的线性耦合族。
+在 d ≥ 2 的超立方格上，让独立耦合参数和非零均匀外场共同变化。在各方向耦合均为正的联合参数域的任意非空开集上，[压强及其关于这些参数和外场的全部混合偏导](output/pdf/algebra-zh.pdf)在 A02 指定的函数域上代数独立。该结论也适用于文中定义的线性耦合族。
 
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
