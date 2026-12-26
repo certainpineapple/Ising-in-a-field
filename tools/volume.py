@@ -58,7 +58,7 @@ def front(lang,starts,tmp,guide=False):
     box(0,0,596,843,'paper')
     box(0,0,596,10,'leaf')
     title(51,59,'STATISTICAL MECHANICS',9,col='leaf',bold=True)
-    title(544,59,'21 DEC 2026',9,col='ash',right=True)
+    title(544,59,'26 DEC 2026',9,col='ash',right=True)
     box(51,78,493,.55,'rule')
     title(49,158,tr('Ising 模型研究','The Ising Model'),tr(46,59),'serif',bold=True)
     title(51,194,tr('级数、几何与临界现象','Series, geometry and critical phenomena'),tr(18,22),'serif','deep')
@@ -209,7 +209,7 @@ def make(lang):
                         local+=1
     for p,area,dest in links:d[p].insert_link({'kind':1,'page':dest,'from':area,'to':pdf.Point(0,0)})
     d.set_toc(toc,collapse=2)
-    d.set_metadata({'title':title,'subject':'Research manuscripts for review, 21 December 2026','author':''})
+    d.set_metadata({'title':title,'subject':'Research manuscripts for review, 26 December 2026','author':''})
     final=out/f'Ising-{lang}.pdf'
     d.save(final,garbage=3,deflate=True);d.close()
     with pdf.open(final) as d:

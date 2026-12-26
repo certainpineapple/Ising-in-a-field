@@ -316,9 +316,9 @@ E20 uses boundary Pfaffians and nonintersecting paths to determine reflection ra
 
 [Spin combinations near a free boundary](output/pdf/layer-spectrum-en.pdf) · [自由边界附近的层组合](output/pdf/layer-spectrum-zh.pdf) · [TeX](papers/layer-spectrum/main.tex)
 
-Building on Bariev’s boundary correlations and work on Hankel spectra, E21 studies powers and amplitudes after cancellation between layers. The number of layers and the coefficients of the combination stay fixed.
+Building on Bariev’s boundary correlations and work on Hankel spectra, E21 studies powers and amplitudes after cancellation between layers. The number of layers and the real coefficients stay fixed. For the [four-layer corollary](papers/layer-spectrum/four.tex) the same combination is used at both ends in the critical zero-field half-plane with a free boundary. The attainable exponents are 1, 5 and 9. The proof uses the lattice form factors derived in E21. It does not classify different combinations at the two ends or the attainable exponents for five or more layers.
 
-从 Bariev 的边界关联和已有 Hankel 谱理论出发，研究层间抵消后的衰减幂和振幅。层数与线性组合系数都须固定。
+从 Bariev 的边界关联和已有 Hankel 谱理论出发，研究层间抵消后的衰减幂和振幅。层数与实系数都须固定。[四层推论](papers/layer-spectrum/four.tex)考虑临界零场、自由边界的半平面，两端使用同一组层系数。由 E21 推导的晶格形状因子可得，可达指数恰为 1、5、9。该推论未对两端系数不同的互关联或五层以上的可达指数作分类。
 
 [Bar](https://www.mathnet.ru/eng/tmf2370) · [Wu](https://doi.org/10.1103/PhysRev.149.380) · [CHM](https://arxiv.org/abs/1904.09168v4) · [Fedele](https://arxiv.org/abs/1903.11572)
 

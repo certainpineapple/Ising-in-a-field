@@ -1,0 +1,139 @@
+\subsection{\bi{The first four layers}{前四层的衰减指数}}\label{sec:four}
+
+\bi{Adding a fourth layer allows one more cancellation in the one-particle sector. At this order the three-particle sector also matters.}
+{加入第四层后，单粒子项还能多消去一阶。此时要判断关联函数能否衰减得更快，还须检查三粒子项。}
+
+\begin{corollary}\label{cor:four}
+\bi{In the critical free half-plane let $J=4$ and take the same fixed $q\in\R^4\setminus\{0\}$ at both ends. With $p_j$ as in Lemma~\ref{le:poly}, put}
+{在临界自由半平面上取 $J=4$，两端使用同一个固定向量 $q\in\R^4\setminus\{0\}$。沿用引理 \ref{le:poly} 的 $p_j$，令}
+\begin{equation}\label{eq:fourorder}
+ p_q(\lambda)=\sum_{j=1}^4 q_jp_j(\lambda),\qquad
+ m=\operatorname{ord}_{\lambda=1}p_q .
+\end{equation}
+\bi{Here $m=0$ if $p_q(1)\ne0$. The exponent in Theorem~\ref{th:rates} is}
+{若 $p_q(1)\ne0$，则 $m=0$。定理 \ref{th:rates} 中的衰减指数为}
+\begin{equation}\label{eq:fourpowers}
+ \boxed{\,1+4n(q)=1+4\min\{m,2\}\,}.
+\end{equation}
+\bi{The attainable exponents are exactly $1,5,9$. When $m=3$, the entire leading term comes from the three-particle sector.}
+{可达指数恰为 $1,5,9$。当 $m=3$ 时，关联函数的首项全部来自三粒子扇区。}
+\end{corollary}
+
+\begin{proof}
+\bi{Put $y=1-\cosh\gamma=-\gamma^2/2+O(\gamma^4)$. The one-particle term has exponent $1+4m$. The degree bound in the proof of Theorem~\ref{th:rates} gives $\ell+2d_\ell\ge\ell^2$ and each nonzero sector has a positive leading coefficient. This proves \eqref{eq:fourpowers} for $m\le2$. By Lemma~\ref{le:poly} the four polynomials form a basis in degrees at most three, so $m=0,1,2,3$ all occur.}
+{令 $y=1-\cosh\gamma=-\gamma^2/2+O(\gamma^4)$。单粒子项的衰减指数为 $1+4m$。定理 \ref{th:rates} 证明中的次数下界给出 $\ell+2d_\ell\ge\ell^2$，且每个非零扇区的首项系数均为正。因此 $m\le2$ 时式 \eqref{eq:fourpowers} 已成立。由引理 \ref{le:poly}，四个多项式构成次数至多为三的多项式空间的一组基，故 $m=0,1,2,3$ 都能实现。}
+
+\bi{For $m=3$ the one-particle term decays as $r^{-13}$. Define $v_j$ by the degree-three term of the alternating three-particle function, with $F_{1,3}=0$,}
+{当 $m=3$ 时，单粒子项按 $r^{-13}$ 衰减。取 $F_{1,3}=0$，用三粒子反对称函数的三次项定义 $v_j$，即}
+\begin{equation}\label{eq:fourV}
+ F_{j,3}(\gamma_1,\gamma_2,\gamma_3)
+ =v_j\prod_{a<b}(\gamma_b-\gamma_a)+O(\|\gamma\|^5).
+\end{equation}
+\bi{If $\sum_j q_jv_j\ne0$, then $d_3=3$ and the three-particle exponent is $3+2\cdot3=9$. To rule out simultaneous cancellation, let $[y^i]$ denote coefficient extraction and define the matrix $M$ by its four rows}
+{若 $\sum_jq_jv_j\ne0$，则 $d_3=3$，三粒子项的指数为 $3+2\cdot3=9$。要排除同时消去的可能，记 $[y^i]$ 为提取 $y^i$ 的系数，逐行定义四阶矩阵 $M$，}
+\begin{equation}\label{eq:fourM}
+ M_{j,\cdot}=
+ \big([y^0]p_j(1-y),\ [y^1]p_j(1-y),\ [y^2]p_j(1-y),\ 2C_0v_j\big),
+ \qquad 1\le j\le4.
+\end{equation}
+\bi{The first three entries of $q^\top M$ vanish exactly when $m=3$. It remains to prove $\det M\ne0$.}
+{$q^\top M$ 的前三项全为零当且仅当 $m=3$。因此只需证明 $\det M\ne0$。}
+
+\medskip
+\noindent\textbf{\bi{Reduction to moments.}{化为矩的计算。}}
+\bi{For layer $j=n+1$, write $A_i(y)=P_i(1-y)$, $B_i(y)=Q_i(1-y)$ in \eqref{eq:forms}. In the contraction expansion of $X_{n+1}$ the rows occur in the order}
+{对第 $j=n+1$ 层，记式 \eqref{eq:forms} 中的 $A_i(y)=P_i(1-y)$、$B_i(y)=Q_i(1-y)$。在 $X_{n+1}$ 的收缩展开中，各行的顺序为}
+\[
+ A_0,B_0,A_1,B_1,\ldots,A_{n-1},B_{n-1},A_n .
+\]
+\bi{For $n=0$ only $A_0$ occurs. Put $\kappa=C_0/c$ and define}
+{$n=0$ 时只有 $A_0$。置 $\kappa=C_0/c$，并定义}
+\[
+ \mathcal L(f)=\int_{-1}^1 f(x-1)\sqrt{\frac{1+x}{3-x}}\dd x,
+ \qquad \eta_k=\mathcal L(y^k).
+\]
+\bi{Indeed $x=1+y=2-\cosh\gamma$ in \eqref{eq:density} gives the following entries for a free row and for a contraction, respectively,}
+{在式 \eqref{eq:density} 中取 $x=1+y=2-\cosh\gamma$，未收缩的行及收缩项分别为}
+\begin{equation}\label{eq:fourK}
+ \begin{aligned}
+ h_A(\gamma)&=A(y), &h_B(\gamma)&=-\frac{\sinh\gamma}{c}B(y),\\
+ \mathcal K(A,B)&=-\mathcal K(B,A)=-\kappa\mathcal L(AB),&
+ \mathcal K(A,\widetilde A)&=\mathcal K(B,\widetilde B)=0 .
+ \end{aligned}
+\end{equation}
+\bi{Here $\mathcal K$ denotes the skew matrix formed by putting the original ordered contractions above the diagonal and extending by antisymmetry. In the signed sum over pairings, a permutation of rows changes the sum by its sign. This follows by relabelling the pairs and permuting the free rows in their determinant. Thus the sum is alternating and multilinear in each list of polynomials. We change basis in this sum, keeping the common factor $(-1)^n$ from $X_{n+1}$.}
+{这里的 $\mathcal K$ 是反对称矩阵。先在上三角填入原顺序的收缩值，再按反对称性补全。置换各行时，将配对按同一置换重标，并在行列式中重排未收缩的行，整个带符号的配对和便乘以该置换的符号。因此配对和对两组多项式分别是交替多线性的。下面直接对这个和换基，保留 $X_{n+1}$ 中的公因子 $(-1)^n$。}
+
+\bi{Both lists are triangular in the basis $1,y,\ldots$ by the recurrences in Section~\ref{sec:strip}. Replacing $A_i$ and $B_i$ by $y^i$ removes the same nonzero factor from every entry in the row. This factor is the product of their leading coefficients,}
+{由第 \ref{sec:strip} 节的递推，两组多项式在基 $1,y,\ldots$ 下均呈三角形。将 $A_i$ 和 $B_i$ 都换成 $y^i$，相当于从这一行的每一项中提出同一个非零因子，即两组首项系数的乘积}
+\[
+ L_n=\prod_{i=0}^{n}\big([y^i]A_i\big)\prod_{i=0}^{n-1}\big([y^i]B_i\big)
+     =\frac{2^{n^2}}{(2s)^n}.
+\]
+
+\noindent\textbf{\bi{The four columns.}{四列的计算。}}
+\bi{In the one-particle term we leave one $A$ row free. Leaving $A_i$ gives the cofactor of $y^i$ in the last column below. Indeed, leaving $A_n$ pairs the first $n$ rows of each type, with the sign $(-1)^n$ cancelling the $n$ minus signs in \eqref{eq:fourK}. Moving $A_i$ to the last $A$ position gives $(-1)^{n-i}$. Hence}
+{单粒子项留下一行 $A_i$，对应下式最后一列中 $y^i$ 的代数余子式。具体地，留下 $A_n$ 时两类行各有前 $n$ 行参与配对，$(-1)^n$ 与式 \eqref{eq:fourK} 的 $n$ 个负号抵消。把 $A_i$ 移到最后一个 $A$ 的位置给出符号 $(-1)^{n-i}$。于是}
+\begin{equation}\label{eq:fourB}
+ \frac{p_{n+1}(1-y)}{L_n\kappa^n}
+ =U_n(y)=
+ \begin{vmatrix}
+ \eta_0&\cdots&\eta_{n-1}&1\\
+ \eta_1&\cdots&\eta_n&y\\
+ \vdots&&\vdots&\vdots\\
+ \eta_n&\cdots&\eta_{2n-1}&y^n
+ \end{vmatrix},
+ \qquad U_0(y)=1 .
+\end{equation}
+
+\bi{For the cubic term of a three-row determinant the three Taylor degrees must be $0,1,2$ in some order. The free rows $A_i,B_i$ start in degrees $2i,2i+1$. Only $A_0,B_0,A_1$ can contribute. Their matrix of coefficients in degrees $0,1,2$ is}
+{三行行列式的三次项必须分别取到 $0,1,2$ 次，次序可以互换。未收缩的 $A_i,B_i$ 分别从 $2i,2i+1$ 次开始，故只有 $A_0,B_0,A_1$ 能贡献。它们在 $0,1,2$ 次上的系数矩阵为}
+\[
+ \begin{pmatrix}
+ 1&0&0\\
+ 0&-1/c&0\\
+ 0&0&-1/2
+ \end{pmatrix}.
+\]
+\bi{Its determinant $1/(2c)$ multiplies the Vandermonde in \eqref{eq:fourV}. For $n\ge2$ the remaining rows $B_1,A_2,\ldots,B_{n-1},A_n$ start with a $B$, so each adjacent contraction has positive sign. Moving the contracted pairs past the three free rows costs an even permutation. Permuting the $A$ rows supplies the determinant signs. The $n-1$ contractions give a factor $\kappa^{n-1}$, and $2C_0\kappa^{n-1}/(2c)=\kappa^n$. Thus}
+{其行列式 $1/(2c)$ 正是式 \eqref{eq:fourV} 中 Vandermonde 因子的乘子。当 $n\ge2$ 时，剩余的行 $B_1,A_2,\ldots,B_{n-1},A_n$ 从 $B$ 开始，故相邻收缩取正号。把收缩的各对移过前三行是偶置换。置换剩下的 $A$ 行就给出行列式的各项符号。由 $n-1$ 次收缩提出 $\kappa^{n-1}$，再用 $2C_0\kappa^{n-1}/(2c)=\kappa^n$，得}
+\begin{equation}\label{eq:fourS}
+ \begin{aligned}
+ S_n&=\frac{2C_0v_{n+1}}{L_n\kappa^n}
+      =(-1)^n\det[\eta_{i+j}]_{\substack{1\le i\le n-1\\2\le j\le n}}
+                   &&(1\le n\le3),\\
+ (S_0,S_1,S_2,S_3)&=(0,-1,\eta_3,\eta_4^2-\eta_3\eta_5).
+ \end{aligned}
+\end{equation}
+\bi{For $n=1$ the empty determinant is one.}
+{$n=1$ 时空行列式取一。}
+
+\medskip
+\noindent\textbf{\bi{Nonvanishing.}{行列式非零。}}
+\bi{Set $x=1-2\cos t$ with $0\le t\le\pi/2$. Then $\sqrt{(1+x)/(3-x)}\dd x=2(1-\cos t)\dd t$. Integration by parts gives}
+{令 $x=1-2\cos t$，其中 $0\le t\le\pi/2$。此时 $\sqrt{(1+x)/(3-x)}\dd x=2(1-\cos t)\dd t$。由分部积分得}
+\[
+ \begin{gathered}
+ \eta_k=2(-2)^k(I_k-I_{k+1}),\qquad I_k=\int_0^{\pi/2}\cos^k t\dd t,\\
+ I_0=\frac\pi2,\qquad I_1=1,\qquad I_k=\frac{k-1}{k}I_{k-2}\quad(k\ge2).
+ \end{gathered}
+\]
+\bi{Replace $\pi$ in this recurrence by an indeterminate $z$. The moments become affine polynomials over $\mathbb Q$ with}
+{将递推中的 $\pi$ 换成不定元 $z$。各矩成为有理系数的一次多项式，且}
+\[
+ [z](\eta_0,\eta_1,\eta_2,\eta_3,\eta_4,\eta_5)=(1,1,2,3,6,10).
+\]
+\bi{Form the polynomial matrix $\mathcal R(z)$ whose row $n+1$ is $([y^0]U_n,[y^1]U_n,[y^2]U_n,S_n)$. Thus $M_{n+1,\cdot}=L_n\kappa^n \mathcal R_{n+1,\cdot}(\pi)$. In row $n+1$ the first three entries have degree at most $n$ in $z$, and the last has degree at most $n-1$ or is zero. Each nonzero determinant term uses the last column once. Its degree is at most $0+1+2+3-1=5$. To get the coefficient of $z^5$ it suffices to replace every $\eta_k$ in \eqref{eq:fourB} and \eqref{eq:fourS} by its coefficient of $z$. This gives}
+{构造多项式矩阵 $\mathcal R(z)$，第 $n+1$ 行为 $([y^0]U_n,[y^1]U_n,[y^2]U_n,S_n)$。于是 $M_{n+1,\cdot}=L_n\kappa^n \mathcal R_{n+1,\cdot}(\pi)$。在这一行中，前三项关于 $z$ 的次数至多为 $n$，最后一项为零或次数至多为 $n-1$。行列式的每个非零乘积恰取一次最后一列，总次数至多为 $0+1+2+3-1=5$。要得到 $z^5$ 的系数，只需将式 \eqref{eq:fourB} 和 \eqref{eq:fourS} 中的每个 $\eta_k$ 换成它的 $z$ 系数。由此得到}
+\begin{equation}\label{eq:fourdet}
+ [z^5]\det \mathcal R(z)=
+ \begin{vmatrix}
+  1& 0& 0& 0\\
+ -1& 1& 0&-1\\
+ -1&-1& 1& 3\\
+  1&-2&-1& 6
+ \end{vmatrix}=6 .
+\end{equation}
+\bi{Since $\pi$ is transcendental, $\det \mathcal R(\pi)\ne0$. Thus $M$ is invertible. When $m=3$, its last column forces $\sum_j q_jv_j\ne0$. The resulting positive $r^{-9}$ term proves \eqref{eq:fourpowers}.}
+{由于 $\pi$ 是超越数，$\det \mathcal R(\pi)\ne0$，从而 $M$ 可逆。当 $m=3$ 时，前三个条件已满足，故必有 $\sum_jq_jv_j\ne0$。三粒子项因此给出严格为正的 $r^{-9}$ 首项，式 \eqref{eq:fourpowers} 得证。}
+\end{proof}

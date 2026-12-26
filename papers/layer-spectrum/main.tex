@@ -13,17 +13,18 @@
 \title{\bi{Layer combinations at a free Ising boundary:\\decay exponents and the spectrum across a cut}
 {Ising 自由边界的分层自旋组合\\衰减指数与跨切口关联谱}}
 \author{}
-\date{\bi{Candidate proof for review, 20 December 2026}{供复核的候选稿，2026年12月20日}}
+\date{\bi{Candidate proof for review, revised 26 December 2026}{供复核的修订稿，2026年12月26日}}
 \begin{document}
 \maketitle
 \begin{abstract}
-\bi{Building on the study of correlations near a free edge by Bariev, we determine the leading power and amplitude of the two-point function for a fixed nonzero real linear combination of finitely many layers at the square-lattice Ising critical point. On the first $J$ layers the exponent is congruent to one modulo four and is at most $4J-3$. Two and three layers suffice to realize the powers five and nine. The boundary amplitude at depth $j$ grows as an explicit constant times $j^{3/8}$. For reflected correlations in a free square only one combination contributes a logarithmically growing number of singular values above a fixed threshold. We give the counting law. Removing that combination yields trace norm convergence to the corresponding half-plane matrix.}
-{在 Bariev 对自由边界附近关联的研究基础上，我们考察正方晶格 Ising 模型的临界点，给出边界附近有限层自旋的固定非零实线性组合的两点关联首项，包括幂次与系数。取前 $J$ 层时，衰减指数模四余一且不超过 $4J-3$。两层与三层分别可实现五次与九次衰减。深度 $j$ 处的边界振幅渐近为显式常数乘 $j^{3/8}$。对自由方格的镜像关联，超过固定阈值的奇异值计数中，仅一个层组合产生对数增长。我们求出计数律，并证明去掉这个组合后，有限矩阵按迹范数收敛到相应的半平面矩阵。}
+\bi{Building on the study of correlations near a free edge by Bariev, we determine the leading power and amplitude of the two-point function for a fixed nonzero real linear combination of finitely many layers at the square-lattice Ising critical point. On the first $J$ layers the exponent is congruent to one modulo four and is at most $4J-3$. Two layers suffice for exponent $5$ and three for $9$. For four layers the attainable exponents are exactly $1,5,9$. The only combination up to scale that gives exponent $13$ in the one-particle sector has a nonzero three-particle term of order $r^{-9}$. The boundary amplitude at depth $j$ grows as an explicit constant times $j^{3/8}$. For reflected correlations in a free square only one combination contributes a logarithmically growing number of singular values above a fixed threshold. We give the counting law. Removing that combination yields trace norm convergence to the corresponding half-plane matrix.}
+{在 Bariev 对自由边界附近关联的研究基础上，我们考察正方晶格 Ising 模型的临界点，给出边界附近有限层自旋的固定非零实线性组合的两点关联首项，包括幂次与系数。取前 $J$ 层时，衰减指数模四余一且不超过 $4J-3$。两层可以实现指数 $5$，三层可以实现指数 $9$。前四层的可达指数仍为 $1,5,9$。把单粒子项调至 $r^{-13}$ 的组合只差一个非零常数因子。此时三粒子项仍给出非零的 $r^{-9}$ 首项。深度 $j$ 处的边界振幅渐近为显式常数乘 $j^{3/8}$。对自由方格的镜像关联，超过固定阈值的奇异值计数中，仅一个层组合产生对数增长。我们求出计数律，并证明去掉这个组合后，有限矩阵按迹范数收敛到相应的半平面矩阵。}
 \end{abstract}
 \tableofcontents
 \input{statement}
 \input{strip}
 \input{rates}
+\input{four}
 \input{depth}
 \input{ends}
 \input{count}

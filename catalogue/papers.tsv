@@ -27,7 +27,7 @@ D	droplet	Wulff 过渡处的零点	Zeros at the Wulff transition	离整条实轴
 D	sampling	在分形上取样临界自旋	Fractal samples of critical planar spins	分布趋于高斯时，高阶累积量和首零还留下什么？	Which features survive Gaussian normalization?	D19
 D	pinning	随机钉扎的压强与磁化损失	The cost of random pinning near criticality	平均钉扎强度相同时，随机性怎样影响压强和磁化？	At fixed mean pinning, how much pressure and magnetization does randomness cost?	D31
 E	grid	镜像窗口的精确秩	Exact ranks of reflected spin windows	单自旋和整块联合分布各传递多少独立信息？	How many independent observables cross a reflection line?	E20
-E	layer-spectrum	自由边界附近的层组合	Spin combinations near a free boundary	消去最慢的模式后，跨切口的谱还剩多少？	What remains after the slowest layer combination is removed?	E21
+E	layer-spectrum	自由边界附近的层组合	Spin combinations near a free boundary	前四层的最快衰减指数为 9。消去最慢的模式后，跨切口的谱还剩多少？	Four layers reach 9 but cannot reach 13. What survives across the cut after cancellation?	E21
 E	power-rank	逼近临界关联需要多少条链？	Approximating a critical correlation by chains	只看指定距离窗口时，最佳相对误差如何依赖秩和窗口宽度？	How does relative error depend on rank and the range of observed distances?	E22
 E	critical-matrix	临界压强的双矩阵误差	Two-matrix error at criticality	有限矩阵维数对变分压强造成多大限制？	How costly is finite bond dimension at the critical point?	E23
 E	renewal	边界连续段与更新方程	Boundary runs and renewal equations	从一条连续正自旋段能读出哪些体相信号？	How much bulk information is encoded in a boundary run?	E24

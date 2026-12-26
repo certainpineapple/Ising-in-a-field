@@ -435,16 +435,16 @@ E20	grid	PEPS	papers/grid/main.tex:378	https://arxiv.org/abs/0707.2260	papers/gr
 E20	grid	SFB	papers/grid/main.tex:374	https://arxiv.org/abs/2111.14961	papers/grid/main.tex:71 papers/grid/main.tex:72
 E20	grid	Sul	papers/grid/main.tex:372	https://arxiv.org/abs/2507.23056	papers/grid/main.tex:71 papers/grid/main.tex:72
 E20	grid	Xia	papers/grid/main.tex:368	https://arxiv.org/abs/1511.01230	papers/grid/main.tex:68 papers/grid/main.tex:69
-E21	layer-spectrum	BE	papers/layer-spectrum/sources.tex:6	https://arxiv.org/abs/2008.04274	papers/layer-spectrum/statement.tex:56 papers/layer-spectrum/statement.tex:57
-E21	layer-spectrum	Bar	papers/layer-spectrum/sources.tex:4	https://www.mathnet.ru/eng/tmf2370	papers/layer-spectrum/statement.tex:56 papers/layer-spectrum/statement.tex:57
-E21	layer-spectrum	Barnes	papers/layer-spectrum/sources.tex:20	https://dlmf.nist.gov/5.17	papers/layer-spectrum/depth.tex:69 papers/layer-spectrum/depth.tex:70
-E21	layer-spectrum	CHM	papers/layer-spectrum/sources.tex:18	https://arxiv.org/abs/1904.09168v4	papers/layer-spectrum/depth.tex:61 papers/layer-spectrum/depth.tex:62
-E21	layer-spectrum	DIK	papers/layer-spectrum/sources.tex:14	https://arxiv.org/abs/0905.0443	papers/layer-spectrum/depth.tex:34 papers/layer-spectrum/depth.tex:35
-E21	layer-spectrum	Fedele	papers/layer-spectrum/sources.tex:12	https://arxiv.org/abs/1903.11572	papers/layer-spectrum/count.tex:12 papers/layer-spectrum/count.tex:13 papers/layer-spectrum/count.tex:32 papers/layer-spectrum/count.tex:33 papers/layer-spectrum/statement.tex:59 papers/layer-spectrum/statement.tex:60
-E21	layer-spectrum	Gr	papers/layer-spectrum/sources.tex:2	https://doi.org/10.1063/1.1705219	papers/layer-spectrum/statement.tex:10 papers/layer-spectrum/statement.tex:9
-E21	layer-spectrum	Hucht	papers/layer-spectrum/sources.tex:10	https://arxiv.org/abs/1609.01963	papers/layer-spectrum/statement.tex:59 papers/layer-spectrum/statement.tex:60
-E21	layer-spectrum	Kaufman	papers/layer-spectrum/sources.tex:8	https://doi.org/10.1103/PhysRev.76.1232	papers/layer-spectrum/statement.tex:59 papers/layer-spectrum/statement.tex:60
-E21	layer-spectrum	Wu	papers/layer-spectrum/sources.tex:16	https://doi.org/10.1103/PhysRev.149.380	papers/layer-spectrum/depth.tex:61 papers/layer-spectrum/depth.tex:62
+E21	layer-spectrum	BE	papers/layer-spectrum/sources.tex:7	https://arxiv.org/abs/2008.04274	papers/layer-spectrum/statement.tex:59 papers/layer-spectrum/statement.tex:60
+E21	layer-spectrum	Bar	papers/layer-spectrum/sources.tex:5	https://www.mathnet.ru/eng/tmf2370	papers/layer-spectrum/statement.tex:59 papers/layer-spectrum/statement.tex:60
+E21	layer-spectrum	Barnes	papers/layer-spectrum/sources.tex:21	https://dlmf.nist.gov/5.17	papers/layer-spectrum/depth.tex:69 papers/layer-spectrum/depth.tex:70
+E21	layer-spectrum	CHM	papers/layer-spectrum/sources.tex:19	https://arxiv.org/abs/1904.09168v4	papers/layer-spectrum/depth.tex:61 papers/layer-spectrum/depth.tex:62
+E21	layer-spectrum	DIK	papers/layer-spectrum/sources.tex:15	https://arxiv.org/abs/0905.0443	papers/layer-spectrum/depth.tex:34 papers/layer-spectrum/depth.tex:35
+E21	layer-spectrum	Fedele	papers/layer-spectrum/sources.tex:13	https://arxiv.org/abs/1903.11572	papers/layer-spectrum/count.tex:12 papers/layer-spectrum/count.tex:13 papers/layer-spectrum/count.tex:32 papers/layer-spectrum/count.tex:33 papers/layer-spectrum/statement.tex:62 papers/layer-spectrum/statement.tex:63
+E21	layer-spectrum	Gr	papers/layer-spectrum/sources.tex:3	https://doi.org/10.1063/1.1705219	papers/layer-spectrum/statement.tex:10 papers/layer-spectrum/statement.tex:9
+E21	layer-spectrum	Hucht	papers/layer-spectrum/sources.tex:11	https://arxiv.org/abs/1609.01963	papers/layer-spectrum/statement.tex:62 papers/layer-spectrum/statement.tex:63
+E21	layer-spectrum	Kaufman	papers/layer-spectrum/sources.tex:9	https://doi.org/10.1103/PhysRev.76.1232	papers/layer-spectrum/statement.tex:62 papers/layer-spectrum/statement.tex:63
+E21	layer-spectrum	Wu	papers/layer-spectrum/sources.tex:17	https://doi.org/10.1103/PhysRev.149.380	papers/layer-spectrum/depth.tex:61 papers/layer-spectrum/depth.tex:62
 E22	power-rank	BH	papers/power-rank/main.tex:306	https://doi.org/10.1007/s00211-025-01523-1	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
 E22	power-rank	BM	papers/power-rank/main.tex:310	https://doi.org/10.1016/j.acha.2009.08.011	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50
 E22	power-rank	BT	papers/power-rank/main.tex:307	https://arxiv.org/abs/1609.09494 https://doi.org/10.1137/16M1096426	papers/power-rank/main.tex:49 papers/power-rank/main.tex:50

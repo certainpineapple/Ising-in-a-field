@@ -95,9 +95,9 @@ The [Lee–Yang edge bounds the distance to the nearest Fisher zero](output/pdf/
 
 ## E · Correlation matrices and boundary data · 关联矩阵与边界信息
 
-At the square-lattice critical point, take a fixed nonzero real linear combination of spins in the first J layers along a [free boundary](output/pdf/layer-spectrum-en.pdf). Its two-point function along the boundary has a decay exponent in **{1, 5, …, 4J−3}**. Two layers suffice for exponent 5 and three for exponent 9.
+In the critical zero-field Ising model on the square-lattice half-plane with a [free boundary](output/pdf/layer-spectrum-en.pdf), take the same fixed nonzero real combination of the first J spin layers at both ends. Its correlation along the boundary has an exponent in **{1, 5, …, 4J−3}**. Two layers suffice for 5 and three for 9. **For four layers the attainable exponents are exactly 1, 5 and 9.** Tuning the one-particle term to exponent 13 leaves a positive three-particle term with exponent 9. [Four-layer proof](papers/layer-spectrum/four.tex) · [Exact check](checks/layer-spectrum/four_layers.py)
 
-在临界正方格的[自由边界](output/pdf/layer-spectrum-zh.pdf)附近，取前 J 层自旋的任一固定非零实线性组合。沿边界方向的两点关联衰减指数只能取 **1、5、…、4J−3** 中的值。选取两层就能实现指数 5，三层就能实现指数 9。
+在临界零场的正方格 Ising 半平面上，从[自由边界](output/pdf/layer-spectrum-zh.pdf)起取前 J 层自旋，两端固定使用同一组实系数（不全为零）。沿边界方向的自关联衰减指数属于 **{1, 5, …, 4J−3}**。两层可以实现指数 5，三层可以实现指数 9。**前四层的可达指数恰为 1、5、9。** 即使把单粒子项调到指数 13，三粒子项仍以指数 9 给出正的首项。[四层证明](papers/layer-spectrum/four.tex) · [精确复算](checks/layer-spectrum/four_layers.py)
 
 | ID | English PDF | 中文 PDF | Source · 源码 |
 | --- | --- | --- | --- |
